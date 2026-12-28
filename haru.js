@@ -22,6 +22,8 @@ let stars=new Set(get('saved').split(',').filter(Boolean));
 function starState(){for(const btn of $$('[data-star]')){const on=stars.has(btn.dataset.star);btn.setAttribute('aria-pressed',String(on));btn.setAttribute('title',on?'저장 취소':'도구 저장');let label=btn.querySelector('span');if(label)label.textContent=on?'저장됨':'도구 저장'}if($('#nstar'))$('#nstar').textContent=stars.size}
 for(const b of $$('[data-star]'))b.onclick=()=>{const id=b.dataset.star,del=stars.has(id);del?stars.delete(id):stars.add(id);save('saved',[...stars].join(','));starState();say(storageOK?(del?'저장을 취소했습니다.':'이 브라우저에 도구를 저장했습니다.'):'이 화면에서만 기억합니다.');if($('#cards'))filter()};
 starState();
+window.addEventListener('pageshow',()=>{stars=new Set(get('saved').split(',').filter(Boolean));starState();if($('#cards'))filter()});
+window.addEventListener('storage',()=>{stars=new Set(get('saved').split(',').filter(Boolean));starState();if($('#cards'))filter()});
 function simplify(s){return s.toLowerCase().normalize('NFC').replace(/[^a-z가-힣0-9]/g,'')}
 let scope='all';
 function filter(){
@@ -37,12 +39,14 @@ if($('#cards')){
  $('#clear').onclick=()=>{$('#finder').value='';filter();$('#finder').focus()};
  $('#again').onclick=()=>{$('#finder').value='';pick('all');$('#finder').focus()};
  for(const e of $$('.try'))e.onclick=()=>{$('#finder').value=e.textContent;pick('all');$('#topics').scrollIntoView({block:'start'})};
- if(location.hash==='#saved'){pick('star');$('#topics').scrollIntoView()}else filter()
+ if(location.hash.startsWith('#topic-')&&$('#category').options[Number(location.hash.slice(7))+1]){pick($('#category').options[Number(location.hash.slice(7))+1].value);$('#topics').scrollIntoView()}else if(location.hash==='#saved'){pick('star');$('#topics').scrollIntoView()}else filter()
 }
 function mount(id,calc){
+ const crumbs=document.querySelectorAll('.crumb a');const index=['금융·저축','생활비·주거','겨울·가족여행','데이트·주말','방한여행','신앙·일상','시니어·디지털','가족·문화','계절·쇼핑','일·학습','AI·개발','이동·교통','취미·야외'].indexOf(crumbs[1]?.textContent);if(index>=0)crumbs[1].href='./#topic-'+index;
  const box=$('#inputs'),rows=$('#rows'),fields=$$('#inputs input,#inputs select'),state=$('#state');
- const reset=()=>{box.reset();fields.forEach(f=>{if(f.dataset.date)f.value=u.add(u.today,Number(f.dataset.date))});display(false)};
+ const reset=()=>{HTMLFormElement.prototype.reset.call(box);fields.forEach(f=>{if(f.dataset.date)f.value=u.add(u.today,Number(f.dataset.date))});display(false)};
  function display(changed=true){
+  $('button#reset').setAttribute('aria-label','처음 예시로 되돌리기');
   const invalid=fields.some(f=>!f.validity.valid);
   if(invalid){state.textContent='입력값을 확인하세요';rows.replaceChildren(make('p','비어 있거나 범위를 벗어난 항목이 있어요. 아래 결과 보기 버튼으로 위치를 확인하세요.'));return}
   const vals=fields.map(f=>f.type==='time'?+f.value.slice(0,2)*60+Number(f.value.slice(3)):['number','select-one'].includes(f.type)?Number(f.value):f.value);
