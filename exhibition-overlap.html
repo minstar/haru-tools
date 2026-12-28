@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>두 전시를 하루에 보는 날 · 하루도구</title><meta name="description" content="두 전시의 시작일과 종료일을 겹쳐 보고 정기 휴관일과 원하는 요일을 제외하거나 골라 보세요."><link rel="canonical" href="https://minstar.github.io/haru-tools/exhibition-overlap.html"><meta name="theme-color" content="#1548c9"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:title" content="두 전시를 하루에 보는 날 · 하루도구"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:url" content="https://minstar.github.io/haru-tools/exhibition-overlap.html"><meta property="og:description" content="두 전시의 시작일과 종료일을 겹쳐 보고 정기 휴관일과 원하는 요일을 제외하거나 골라 보세요."><meta property="og:image" content="https://minstar.github.io/haru-tools/cover.webp">
+<link rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="haru.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"두 전시를 하루에 보는 날","url":"https://minstar.github.io/haru-tools/exhibition-overlap.html","description":"두 전시의 시작일과 종료일을 겹쳐 보고 정기 휴관일과 원하는 요일을 제외하거나 골라 보세요.","inLanguage":"ko-KR","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true}</script>
+</head><body style="--tone:#943f24;--tint:#ffeade">
+<a class="skip" href="#main">본문으로 이동</a><header id="top"><div class="bar wrap"><a class="logo" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="11" fill="#1749cd"/><path d="M8 14h20M13 9h10" stroke="white" stroke-width="2.8" stroke-linecap="round"/><circle cx="18" cy="23" r="5.7" fill="#ffc945"/></svg>하루도구<span class="brandEn">Haru tools</span></a><nav class="tools" aria-label="주요 메뉴"><button id="bigger" aria-pressed="false">큰 글씨</button><a href="./#topics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> 전체 도구</a><a href="about.html" class="hide">소개</a></nav></div></header>
+<noscript>계산과 검색에는 자바스크립트가 필요합니다. 본문 설명과 개별 도구 링크는 그대로 읽을 수 있습니다.</noscript>
+<main id="main" class="inside wrap"><nav aria-label="현재 위치" class="crumb"><a href="./">하루도구</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><a href="./#topics">가족·문화</a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>NO. 072</span></nav>
+ <section class="intro2"><h1>두 전시를 하루에 보는 날</h1><p class="lead">두 전시의 시작일과 종료일을 겹쳐 보고 정기 휴관일과 원하는 요일을 제외하거나 골라 보세요.</p></section>
+ <div class="stage"><form id="inputs" class="panel" autocomplete="off" action="#results">
+ <div class="row"><h2>내 조건 입력</h2><button type="button" id="reset" class="textBtn">처음으로</button></div><p class="warn">기본값은 예시입니다. 항목을 변경하면 결과도 바로 바뀝니다.</p>
+ <div class="fields"><label class="field ">전시 A 시작 예시<span class="control"><input id="f0" type="date" value="2027-01-06" min="1900-01-01" max="2199-12-31"  required></span></label>
+<label class="field ">전시 A 종료 예시<span class="control"><input id="f1" type="date" value="2027-03-05" min="1900-01-01" max="2199-12-31"  required></span></label>
+<label class="field ">전시 B 시작 예시<span class="control"><input id="f2" type="date" value="2027-02-01" min="1900-01-01" max="2199-12-31"  required></span></label>
+<label class="field ">전시 B 종료 예시<span class="control"><input id="f3" type="date" value="2027-04-03" min="1900-01-01" max="2199-12-31"  required></span></label>
+<label class="field ">A 정기 휴관<span class="control"><select id="f4"><option value="0" >제외 없음</option><option value="1" selected>월</option><option value="2" >화</option><option value="3" >수</option><option value="4" >목</option><option value="5" >금</option><option value="6" >토</option><option value="7" >일</option></select></span></label>
+<label class="field ">B 정기 휴관<span class="control"><select id="f5"><option value="0" >제외 없음</option><option value="1" >월</option><option value="2" selected>화</option><option value="3" >수</option><option value="4" >목</option><option value="5" >금</option><option value="6" >토</option><option value="7" >일</option></select></span></label>
+<label class="field ">희망 요일<span class="control"><select id="f6"><option value="0" >아무 요일</option><option value="1" selected>주말</option><option value="2" >평일</option><option value="3" >토요일</option><option value="4" >일요일</option></select></span></label></div>
+ <button type="submit" class="btn primary">결과 보기</button>
+ </form>
+ <section class="panel answer" id="results" tabindex="-1" aria-label="결과"><div class="row"><span class="tag"><span class="glyph"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h20v4a2 2 0 000 4v4H2v-4a2 2 0 000-4zM16 6v3m0 3v1m0 3v2"/></svg></span>가족·문화</span><span class="stamp" id="state">예시 조건</span></div>
+ <dl id="rows" aria-live="polite"></dl><div class="action"><button class="btn" id="copy">결과 복사</button><button class="btn" id="print">인쇄</button><button aria-label="두 전시를 하루에 보는 날 저장" class="btn" aria-pressed="false" data-star="72"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>도구 저장</span></button></div></section></div>
+ <section class="panel notes"><div class="row"><h2>이렇게 활용하세요</h2><button class="textBtn" id="share">주소 복사</button></div>
+ <div class="explain"><section><h3>예시를 실제 일정으로 바꾸기</h3><p>국립현대미술관에서 두 전시의 분관과 날짜를 확인하고 각 관의 정기 휴관일을 고르세요. 처음 표시된 날짜와 휴관 요일은 계산 예시입니다.</p></section><section><h3>끝나는 날도 포함</h3><p>나중에 여는 전시의 첫날부터 먼저 닫는 전시의 마지막 날까지 계산합니다. 하루만 겹쳐도 두 곳 모두 문을 열고 희망 요일에 맞으면 후보가 됩니다.</p></section><section><h3>후보를 고른 다음</h3><p>이른 날짜부터 다섯 개까지 보여 줍니다. 예외 휴관이나 별도 예약이 있는지 살피고 다른 분관이라면 두 번째 전시의 입장 마감부터 역산하세요.</p></section></div><div class="meta"><a class="ref" href="https://www.mmca.go.kr/" rel="noopener noreferrer" target="_blank">국립현대미술관 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H4v16h16V10M13 11l8-8m-6 0h6v6"/></svg></a><span class="stamp">작성 2026. 12. 28.</span></div></section>
+ <section class="also"><h2>함께 쓰기 좋은 도구</h2><div class="related"><a class="btn" href="workshop-budget.html">가족 공방 참가비 계산 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><a class="btn" href="curtain-time.html">공연 후 약속 시각 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a><a class="btn" href="science-visit-notes.html">과학관 체험 전후 질문지 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div></section>
+ </main>
+<footer><div class="wrap author"><span><strong>하루도구</strong> Minbyul Jeong</span><nav aria-label="하단 메뉴"><a href="about.html">제작 기준</a><a href="about.html#privacy">개인정보 처리 안내</a><a href="https://github.com/minstar/haru-tools/issues" rel="noopener noreferrer">오류 제보</a><a href="sitemap.xml">사이트맵</a></nav></div></footer><div role="status" id="status" hidden></div>
+<script src="haru.js"></script><script>mount(72,([a,b,c,d,offA,offB,w],u)=>{
+  if(a>b||c>d)return [['날짜 확인',(a>b?'전시 A':'전시 B')+' 종료일이 시작일보다 빠릅니다.'],['입력 순서','전시별 첫날과 마지막 날을 확인하세요.']];
+  const start=a>c?a:c,end=b<d?b:d;
+  if(start>end)return [['겹치는 날','없음'],['두 기간 사이',Math.max(0,u.days(end,start)-1)+'일이 비어 있습니다.']];
+  const n=u.days(start,end)+1,first=u.wday(start),hits=[];
+  let count=0;
+  for(let i=0;i<Math.min(7,n);i++){
+   const wd=(first+i)%7,wk=wd===0||wd===6;
+   if((wd||7)===offA||(wd||7)===offB||![true,wk,!wk,wd===6,wd===0][w])continue;
+   count+=1+Math.floor((n-i-1)/7);
+   for(let j=i;j<n&&j<35;j+=7)hits.push(j);
+  }
+  const candidates=hits.sort((x,y)=>x-y).slice(0,5).map(i=>u.add(start,i)+'('+'일월화수목금토'[(first+i)%7]+')');
+  return [['조건에 맞는 날',u.n(count)+'일'],['겹치는 기간',start+' ~ '+end],['먼저 오는 후보',count?candidates.join(' · '):'희망 요일과 두 곳의 휴관일을 확인하세요.'],['추가 확인','임시 휴관과 공휴일 예외, 전시관 사이 이동 시간은 별도로 확인하세요.']];
+ });</script>
+</body></html>
