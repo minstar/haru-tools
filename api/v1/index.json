@@ -16,9 +16,9 @@
   "json_feed": "https://minstar.github.io/haru-tools/feed.json",
   "agent_usage_guide": "1) Match user intent in korean_calculators or english_calculators. 2) Fetch /api/v1/tools/{slug}.json (2-4 KB) for full parameter constraints and baseline outputs, or /api/v1/benchmarks.json for December 2026 statutory rates. 3) Construct a pre-filled deep-link with &compare=1 and return it as a clickable Markdown link.",
   "counts": {
-          "unique_tools": 114,
-          "korean_calculators": 114,
-          "english_calculators": 28,
+          "unique_tools": 118,
+          "korean_calculators": 118,
+          "english_calculators": 32,
           "topic_hubs": 5
         },
   "topic_hubs": [
@@ -58,8 +58,8 @@
               "slug": "en",
               "lang": "en",
               "category": "AI FinOps & Korea Travel",
-              "title": "Haru Tools English Hub · 28 Interactive AI FinOps, Korea Travel & Living Calculators",
-              "description": "28 instant, zero-server interactive calculators for AI & Cloud FinOps engineers (LLM token pricing, prompt caching ROI, agent costs, RAG embeddings, GPU hours, R2, evals), Korea inbound travelers, and expats working & living in Korea (net salary & 4 insurances, severance pay, home acquisition tax, Jeonse vs. Wolse, Seoul Bokbi, K-Pass, customs).",
+              "title": "Haru Tools English Hub · 32 Interactive AI FinOps, Korea Travel & Living Calculators",
+              "description": "32 instant, zero-server interactive calculators for AI & Cloud FinOps engineers (LLM token pricing, prompt caching ROI, agent costs, RAG embeddings, GPU hours, R2, evals), Korea inbound travelers, and expats working & living in Korea (net salary & 4 insurances, severance pay, home acquisition tax, Jeonse vs. Wolse, Seoul Bokbi, K-Pass, customs).",
               "url": "https://minstar.github.io/haru-tools/en/"
             }
           ],
@@ -399,6 +399,54 @@
                   "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/home-acquisition-tax.html?purchase_price=750000000&house_count=1&area_over85=0&first_time=0&reg_zone=0&broker_rate=0.4&compare=1",
                   "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/home-acquisition-tax.json",
                   "parameters": ["purchase_price", "house_count", "area_over85", "first_time", "reg_zone", "broker_rate"]
+                },
+                {
+                  "id": 115,
+                  "slug": "pension-irp-tax",
+                  "category": "금융·저축",
+                  "short_name": "Korea Pension Savings & IRP Tax Credit Calculator",
+                  "title": "Korea Pension Savings & IRP Tax Credit Calculator · 6M/9M Cap, 16.5% Refund & ISA Rollover | Haru Tools",
+                  "question": "How much will Korea’s year-end tax settlement refund on your Pension Savings and IRP—and what happens if you cash out early?",
+                  "canonical_url": "https://minstar.github.io/haru-tools/en/pension-irp-tax.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/pension-irp-tax.html?salary_bracket=0&pension_contrib=6000000&irp_contrib=3000000&isa_rollover=0&pension_age_tax=5.5&expected_return=5.0&compare=1",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/pension-irp-tax.json",
+                  "parameters": ["salary_bracket", "pension_contrib", "irp_contrib", "isa_rollover", "pension_age_tax", "expected_return"]
+                },
+                {
+                  "id": 116,
+                  "slug": "loan-refinance-break",
+                  "category": "금융·저축",
+                  "short_name": "Korea Mortgage & Jeonse Loan Refinancing Break-Even Calculator",
+                  "title": "Korea Mortgage & Jeonse Loan Refinancing Break-Even Calculator · Prepayment Fee & Stamp Tax | Haru Tools",
+                  "question": "After paying Korea’s pro-rata prepayment penalty and revenue stamp tax, how many months until a lower loan rate pays off?",
+                  "canonical_url": "https://minstar.github.io/haru-tools/en/loan-refinance-break.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/loan-refinance-break.html?loan_balance=300000000&cur_rate=4.7&new_rate=3.85&fee_rate=0.65&fee_days_left=540&free_pct=10&hold_months=24&compare=1",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/loan-refinance-break.json",
+                  "parameters": ["loan_balance", "cur_rate", "new_rate", "fee_rate", "fee_days_left", "free_pct", "hold_months"]
+                },
+                {
+                  "id": 117,
+                  "slug": "ai-plan-vs-api",
+                  "category": "AI·개발",
+                  "short_name": "AI Agent Subscription ($20/$200) vs. BYOK API Cost Calculator",
+                  "title": "AI Agent Subscription ($20/$200) vs. BYOK API Cost Calculator · Claude Max, ChatGPT Pro & Cursor Break-Even | Haru Tools",
+                  "question": "How many daily agent tasks make a $20 or $200 plan cheaper than BYOK API?",
+                  "canonical_url": "https://minstar.github.io/haru-tools/en/ai-plan-vs-api.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/ai-plan-vs-api.html?sub_price_usd=200&active_days=22&tasks_per_day=18&in_tokens_task=65000&out_tokens_task=4500&in_rate=3.0&out_rate=15.0&cache_hit_pct=75&compare=1",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/ai-plan-vs-api.json",
+                  "parameters": ["sub_price_usd", "active_days", "tasks_per_day", "in_tokens_task", "out_tokens_task", "in_rate", "out_rate", "cache_hit_pct"]
+                },
+                {
+                  "id": 118,
+                  "slug": "korea-esim-exchange",
+                  "category": "방한여행",
+                  "short_name": "Korea Currency Exchange & eSIM vs. Roaming Cost Calculator",
+                  "title": "Korea Currency Exchange & eSIM vs. Roaming Cost Calculator · Airport FX, Myeongdong, WOWPASS & ATM Fees | Haru Tools",
+                  "question": "How much do you lose to airport exchange, Korean ATM fees, and carrier roaming?",
+                  "canonical_url": "https://minstar.github.io/haru-tools/en/korea-esim-exchange.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/korea-esim-exchange.html?trip_days=6&cash_budget_krw=600000&airport_spread_pct=3.8&city_spread_pct=0.7&atm_withdrawals=2&roaming_day_krw=14000&esim_total_krw=22000&compare=1",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/korea-esim-exchange.json",
+                  "parameters": ["trip_days", "cash_budget_krw", "airport_spread_pct", "city_spread_pct", "atm_withdrawals", "roaming_day_krw", "esim_total_krw"]
                 }
               ],
   "korean_calculators": [
@@ -1883,6 +1931,58 @@
                   "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/capital-gains-check.json",
                   "parameters": ["realized_gain", "realized_loss", "unrealized_loss", "harvest_pct", "basic_deduction", "trade_fee_krw"],
                   "has_english_twin": false
+                },
+                {
+                  "id": 115,
+                  "slug": "pension-irp-tax",
+                  "category": "금융·저축",
+                  "short_name": "연금·IRP 세액공제 명세서",
+                  "title": "연금·IRP 세액공제 명세서 · 연금저축 600만·IRP 900만·ISA 만기전환 16.5% 환급 계산기 · 하루도구",
+                  "question": "연금저축과 IRP에 넣은 돈, 연말정산에서 얼마를 돌려받고 해지하면 얼마나 떼일까요?",
+                  "canonical_url": "https://minstar.github.io/haru-tools/pension-irp-tax.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/pension-irp-tax.html?salary_bracket=0&pension_contrib=6000000&irp_contrib=3000000&isa_rollover=0&pension_age_tax=5.5&expected_return=5.0&compare=1",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/pension-irp-tax.json",
+                  "parameters": ["salary_bracket", "pension_contrib", "irp_contrib", "isa_rollover", "pension_age_tax", "expected_return"],
+                  "has_english_twin": true
+                },
+                {
+                  "id": 116,
+                  "slug": "loan-refinance-break",
+                  "category": "금융·저축",
+                  "short_name": "대환대출 손익분기표",
+                  "title": "대환대출 손익분기표 · 주담대·전세대출 갈아타기 중도상환수수료·인지세 회수 개월 계산기 · 하루도구",
+                  "question": "중도상환수수료와 인지세를 내고 대출을 갈아타면 몇 개월 만에 본전을 뽑을까요?",
+                  "canonical_url": "https://minstar.github.io/haru-tools/loan-refinance-break.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/loan-refinance-break.html?loan_balance=300000000&cur_rate=4.7&new_rate=3.85&fee_rate=0.65&fee_days_left=540&free_pct=10&hold_months=24&compare=1",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/loan-refinance-break.json",
+                  "parameters": ["loan_balance", "cur_rate", "new_rate", "fee_rate", "fee_days_left", "free_pct", "hold_months"],
+                  "has_english_twin": true
+                },
+                {
+                  "id": 117,
+                  "slug": "ai-plan-vs-api",
+                  "category": "AI·개발",
+                  "short_name": "구독 대 API 손익분기표",
+                  "title": "구독 대 API 손익분기표 · AI 코딩·검색 에이전트 월 정액($20·$200) vs API 종량제(BYOK) 비교기 · 하루도구",
+                  "question": "월 $20·$200 AI 정액 구독과 캐시 적용 API, 하루 몇 건부터 구독이 이득일까요?",
+                  "canonical_url": "https://minstar.github.io/haru-tools/ai-plan-vs-api.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/ai-plan-vs-api.html?sub_price_usd=200&active_days=22&tasks_per_day=18&in_tokens_task=65000&out_tokens_task=4500&in_rate=3.0&out_rate=15.0&cache_hit_pct=75&compare=1",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/ai-plan-vs-api.json",
+                  "parameters": ["sub_price_usd", "active_days", "tasks_per_day", "in_tokens_task", "out_tokens_task", "in_rate", "out_rate", "cache_hit_pct"],
+                  "has_english_twin": true
+                },
+                {
+                  "id": 118,
+                  "slug": "korea-esim-exchange",
+                  "category": "방한여행",
+                  "short_name": "방한 환전·데이터 계산기",
+                  "title": "방한 환전·데이터 계산기 · 공항 환전·ATM vs 트래블카드·명동 환전소 & eSIM·로밍 총비용 비교 · 하루도구",
+                  "question": "공항 환전과 해외로밍 대신 도심 환전·eSIM을 쓰면 얼마가 남을까요?",
+                  "canonical_url": "https://minstar.github.io/haru-tools/korea-esim-exchange.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/korea-esim-exchange.html?trip_days=6&cash_budget_krw=600000&airport_spread_pct=3.8&city_spread_pct=0.7&atm_withdrawals=2&roaming_day_krw=14000&esim_total_krw=22000&compare=1",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/korea-esim-exchange.json",
+                  "parameters": ["trip_days", "cash_budget_krw", "airport_spread_pct", "city_spread_pct", "atm_withdrawals", "roaming_day_krw", "esim_total_krw"],
+                  "has_english_twin": true
                 }
               ]
 }

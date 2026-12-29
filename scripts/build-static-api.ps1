@@ -422,10 +422,10 @@ function Copy-ObjectToOrdered([object]$InputObj) {
   return $ord
 }
 
-$finSlugs    = @("deposit-coverage", "savings-pair", "isa-tax-compare", "loan-prepay-break", "interest-withholding", "rollover-threshold", "freelance-tax-reserve")
-$houseSlugs  = @("seoul-home-fee", "jeonse-vs-wolse", "rent-exchange", "guarantee-paperwork", "rent-cashbook", "apartment-bills")
-$aiSlugs     = @("prompt-cache-cost", "agent-search-cost", "r2-cost", "llm-budget", "embed-cost", "eval-budget", "gpu-hours")
-$travelSlugs = @("korea-transit-pass", "korea-tax-refund", "incheon-transit-window", "seoul-bag-fit", "gwangjang-order-card", "busan-loop-return", "haeundae-capsule-fare", "jagalchi-bill-split")
+$finSlugs    = @("pension-irp-tax", "loan-refinance-break", "capital-gains-check", "deposit-coverage", "savings-pair", "isa-tax-compare", "loan-prepay-break", "interest-withholding", "rollover-threshold", "freelance-tax-reserve", "salary-net-pay", "severance-pay")
+$houseSlugs  = @("home-acquisition-tax", "seoul-home-fee", "jeonse-vs-wolse", "rent-exchange", "guarantee-paperwork", "rent-cashbook", "apartment-bills")
+$aiSlugs     = @("ai-plan-vs-api", "prompt-cache-cost", "agent-search-cost", "r2-cost", "llm-budget", "embed-cost", "eval-budget", "gpu-hours")
+$travelSlugs = @("korea-esim-exchange", "korea-transit-pass", "korea-tax-refund", "incheon-transit-window", "seoul-bag-fit", "gwangjang-order-card", "busan-loop-return", "haeundae-capsule-fare", "jagalchi-bill-split")
 
 $finSection = Copy-ObjectToOrdered $rawBench.finance
 $finSection["topic_hub_url"]           = "$baseUrl/hub-finance-tax.html"
@@ -565,11 +565,11 @@ foreach ($hub in $topicHubs) {
 
 # 6b. Add Top High-CPC Korean Calculators & Flagship English Twins
 $featuredKoSlugs = @(
-  "agent-search-cost", "prompt-cache-cost", "llm-budget", "embed-cost", "r2-cost", "eval-budget", "gpu-hours",
-  "salary-net-pay", "severance-pay", "unemployment-benefit", "annual-leave-pay", "home-acquisition-tax", "capital-gains-check",
+  "ai-plan-vs-api", "agent-search-cost", "prompt-cache-cost", "llm-budget", "embed-cost", "r2-cost", "eval-budget", "gpu-hours",
+  "pension-irp-tax", "loan-refinance-break", "salary-net-pay", "severance-pay", "unemployment-benefit", "annual-leave-pay", "home-acquisition-tax", "capital-gains-check",
   "loan-prepay-break", "isa-tax-compare", "savings-pair", "deposit-coverage", "rollover-threshold", "interest-withholding", "term-interest", "freelance-tax-reserve",
   "jeonse-vs-wolse", "seoul-home-fee", "rent-exchange", "rent-cashbook", "guarantee-paperwork", "apartment-bills",
-  "korea-transit-pass", "korea-tax-refund", "incheon-transit-window", "seoul-bag-fit", "gwangjang-order-card", "busan-loop-return", "haeundae-capsule-fare", "jagalchi-bill-split"
+  "korea-esim-exchange", "korea-transit-pass", "korea-tax-refund", "incheon-transit-window", "seoul-bag-fit", "gwangjang-order-card", "busan-loop-return", "haeundae-capsule-fare", "jagalchi-bill-split"
 )
 
 foreach ($s in $featuredKoSlugs) {
@@ -614,7 +614,7 @@ foreach ($s in $enBySlug.Keys) {
   $title = Clean-Text $en.title
   $desc = Clean-Text $en.description
   $question = Clean-Text $en.h1
-  $cat = if ($s -in $aiSlugs) { "AI FinOps" } elseif ($s -in @("salary-net-pay", "severance-pay", "home-acquisition-tax", "jeonse-vs-wolse", "seoul-home-fee", "isa-tax-compare", "loan-prepay-break", "savings-pair", "freelance-tax-reserve")) { "Living & Taxes in Korea" } else { "Korea Inbound Travel" }
+  $cat = if ($s -in $aiSlugs) { "AI FinOps" } elseif ($s -in @("pension-irp-tax", "loan-refinance-break", "salary-net-pay", "severance-pay", "home-acquisition-tax", "jeonse-vs-wolse", "seoul-home-fee", "isa-tax-compare", "loan-prepay-break", "savings-pair", "freelance-tax-reserve")) { "Living & Taxes in Korea" } else { "Korea Inbound Travel" }
   $canUrl = "$baseUrl/en/$s.html"
   $deepUrl = Build-UrlWithQuery $canUrl (Clean-Text $en.sampleDeepLink) $true
   $apiUrl = "$baseUrl/api/v1/tools/$s.json"

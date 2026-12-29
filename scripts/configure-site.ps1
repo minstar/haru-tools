@@ -1,21 +1,27 @@
 ﻿<#
 .SYNOPSIS
-  GitHub Pages + Custom Domain + Google AdSense + IndexNow/Bing 원클릭 설정 스크립트 (비용 0원 · 순수 PowerShell)
+  GitHub Pages + Custom Domain + Multi-Network Ads (Google AdSense / Auto Ads / EthicalAds / Kakao AdFit / Direct Sponsor) 설정 스크립트
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File .\scripts\configure-site.ps1 -Domain "harutools.kr" -AdSenseClient "ca-pub-1234567890123456" -BingVerifyCode "ABCDEF123456"
+  powershell -ExecutionPolicy Bypass -File .\scripts\configure-site.ps1 -Domain "harutools.kr" -AdSenseClient "ca-pub-1234567890123456"
 #>
 param(
   [string]$Domain = "",
   [string]$BaseUrl = "",
   [AllowEmptyString()][string]$AdSenseClient = "",
   [switch]$ClearAdSense,
+  [bool]$AdSenseAutoAds = $true,
   [AllowEmptyString()][string]$PostResultSlot = "",
+  [AllowEmptyString()][string]$MidContentSlot = "",
   [AllowEmptyString()][string]$PreRelatedSlot = "",
   [AllowEmptyString()][string]$DirectoryMidSlot = "",
+  [AllowEmptyString()][string]$HubMidSlot = "",
+  [AllowEmptyString()][string]$HubPreFaqSlot = "",
+  [AllowEmptyString()][string]$EthicalAdsPublisher = "",
+  [AllowEmptyString()][string]$KakaoAdFitUnit = "",
+  [bool]$SponsorFallback = $true,
   [AllowEmptyString()][string]$GaMeasurementId = "",
   [AllowEmptyString()][string]$StatsEndpoint = "",
   [AllowEmptyString()][string]$CounterNamespace = "",
-  [AllowEmptyString()][string]$StreamTopic = "",
   [AllowEmptyString()][string]$BingVerifyCode = "",
   [AllowEmptyString()][string]$IndexNowKey = ""
 )
@@ -26,6 +32,23 @@ $root = Split-Path -Parent $PSScriptRoot
 $cfgPath = Join-Path $root "site.config.json"
 $cfg = Get-Content $cfgPath -Raw -Encoding UTF8 | ConvertFrom-Json
 $oldBase = $cfg.baseUrl.TrimEnd('/')
+
+foreach ($prop in @(
+  @('counterNamespace', 'haru-tools-minstar-v1'),
+  @('adsenseAutoAds', $true),
+  @('ethicalAdsPublisher', ''),
+  @('kakaoAdFitUnit', ''),
+  @('sponsorFallback', $true)
+)) {
+  if (-not $cfg.PSObject.Properties[$prop[0]]) {
+    $cfg | Add-Member -NotePropertyName $prop[0] -NotePropertyValue $prop[1]
+  }
+}
+foreach ($sp in @('postResult','midContent','preRelated','directoryMid','hubMid','hubPreFaq')) {
+  if (-not $cfg.adsenseSlots.PSObject.Properties[$sp]) {
+    $cfg.adsenseSlots | Add-Member -NotePropertyName $sp -NotePropertyValue ''
+  }
+}
 
 if ($Domain -ne "") {
   $cleanDomain = ($Domain -replace '^https?://', '').TrimEnd('/')
@@ -58,7 +81,7 @@ if ($PSBoundParameters.ContainsKey('BingVerifyCode') -and $BingVerifyCode.Trim()
   $cfg.bingVerifyCode = $BingVerifyCode.Trim()
   $bingXml = "<?xml version=`"1.0`"?>`n<users>`n`t<user>$($cfg.bingVerifyCode)</user>`n</users>`n"
   [System.IO.File]::WriteAllText((Join-Path $root "BingSiteAuth.xml"), $bingXml, $utf8NoBom)
-  Write-Host "[OK] BingSiteAuth.xml 생성 완료 (ChatGPT Search / Bing 인덱싱 연동)"
+  Write-Host "[OK] BingSiteAuth.xml 생성 완료"
 }
 
 if ($PSBoundParameters.ContainsKey('IndexNowKey') -and $IndexNowKey.Trim() -ne "") {
@@ -69,19 +92,25 @@ if ($PSBoundParameters.ContainsKey('IndexNowKey') -and $IndexNowKey.Trim() -ne "
   Write-Host "[OK] IndexNow 키 파일 갱신 완료: $($cfg.indexNowKey).txt"
 }
 
+if ($PSBoundParameters.ContainsKey('AdSenseAutoAds')) { $cfg.adsenseAutoAds = [bool]$AdSenseAutoAds }
 if ($PSBoundParameters.ContainsKey('PostResultSlot')) { $cfg.adsenseSlots.postResult = $PostResultSlot.Trim() }
+if ($PSBoundParameters.ContainsKey('MidContentSlot')) { $cfg.adsenseSlots.midContent = $MidContentSlot.Trim() }
 if ($PSBoundParameters.ContainsKey('PreRelatedSlot')) { $cfg.adsenseSlots.preRelated = $PreRelatedSlot.Trim() }
 if ($PSBoundParameters.ContainsKey('DirectoryMidSlot')) { $cfg.adsenseSlots.directoryMid = $DirectoryMidSlot.Trim() }
+if ($PSBoundParameters.ContainsKey('HubMidSlot')) { $cfg.adsenseSlots.hubMid = $HubMidSlot.Trim() }
+if ($PSBoundParameters.ContainsKey('HubPreFaqSlot')) { $cfg.adsenseSlots.hubPreFaq = $HubPreFaqSlot.Trim() }
+if ($PSBoundParameters.ContainsKey('EthicalAdsPublisher')) { $cfg.ethicalAdsPublisher = $EthicalAdsPublisher.Trim() }
+if ($PSBoundParameters.ContainsKey('KakaoAdFitUnit')) { $cfg.kakaoAdFitUnit = $KakaoAdFitUnit.Trim() }
+if ($PSBoundParameters.ContainsKey('SponsorFallback')) { $cfg.sponsorFallback = [bool]$SponsorFallback }
 if ($PSBoundParameters.ContainsKey('GaMeasurementId')) { $cfg.gaMeasurementId = $GaMeasurementId.Trim() }
 if ($PSBoundParameters.ContainsKey('StatsEndpoint')) { $cfg.statsEndpoint = $StatsEndpoint.Trim().TrimEnd('/') }
 if ($PSBoundParameters.ContainsKey('CounterNamespace')) { $cfg.counterNamespace = $CounterNamespace.Trim() }
-if ($PSBoundParameters.ContainsKey('StreamTopic')) { $cfg.streamTopic = $StreamTopic.Trim() }
-if (-not $cfg.PSObject.Properties['counterNamespace']) { $cfg | Add-Member -NotePropertyName 'counterNamespace' -NotePropertyValue 'haru-tools-minstar-v1' }
-if (-not $cfg.PSObject.Properties['streamTopic']) { $cfg | Add-Member -NotePropertyName 'streamTopic' -NotePropertyValue 'haru-tools-live-a7f9c4e2' }
 $cfg.updatedAt = (Get-Date).ToString("yyyy-MM-dd")
 
 [System.IO.File]::WriteAllText($cfgPath, ($cfg | ConvertTo-Json -Depth 6), $utf8NoBom)
 
+$autoBool = if ($cfg.adsenseAutoAds) { "true" } else { "false" }
+$sponBool = if ($cfg.sponsorFallback) { "true" } else { "false" }
 $siteJs = @"
 /* Auto-generated from site.config.json via scripts/configure-site.ps1 */
 window.HARU_SITE = {
@@ -89,14 +118,20 @@ window.HARU_SITE = {
   baseUrl: "$($cfg.baseUrl)",
   customDomain: "$($cfg.customDomain)",
   counterNamespace: "$($cfg.counterNamespace)",
-  streamTopic: "$($cfg.streamTopic)",
   statsEndpoint: "$($cfg.statsEndpoint)",
   adsenseClient: "$($cfg.adsenseClient)",
+  adsenseAutoAds: $autoBool,
   adsenseSlots: {
     postResult: "$($cfg.adsenseSlots.postResult)",
+    midContent: "$($cfg.adsenseSlots.midContent)",
     preRelated: "$($cfg.adsenseSlots.preRelated)",
-    directoryMid: "$($cfg.adsenseSlots.directoryMid)"
+    directoryMid: "$($cfg.adsenseSlots.directoryMid)",
+    hubMid: "$($cfg.adsenseSlots.hubMid)",
+    hubPreFaq: "$($cfg.adsenseSlots.hubPreFaq)"
   },
+  ethicalAdsPublisher: "$($cfg.ethicalAdsPublisher)",
+  kakaoAdFitUnit: "$($cfg.kakaoAdFitUnit)",
+  sponsorFallback: $sponBool,
   gaMeasurementId: "$($cfg.gaMeasurementId)"
 };
 "@
@@ -118,6 +153,6 @@ if ($oldBase -ne $newBase) {
       $changed++
     }
   }
-  Write-Host "[OK] 기본 URL 일괄 변경 ($oldBase -> $newBase): $changed 개 파일 갱신 (루트 및 /en/ 포함)"
+  Write-Host "[OK] 기본 URL 일괄 변경 ($oldBase -> $newBase): $changed 개 파일 갱신"
 }
 Write-Host "[DONE] site.config.json 및 site-config.js 설정이 완료되었습니다."

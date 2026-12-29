@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="기존 고금리 대출의 중도상환수수료·인지세 초기 비용과 신규 저금리 대환대출의 월 이자 절감 손익분기 회수 개월을 비교하는 일러스트">
+  <!-- Studio backdrop -->
+  <rect x="22" y="24" width="340" height="292" rx="28" fill="#e4effa" opacity="0.82"/>
+  <circle cx="88" cy="82" r="44" fill="#cde0f5" opacity="0.68"/>
+  <circle cx="300" cy="244" r="50" fill="#cde0f5" opacity="0.58"/>
+
+  <!-- Top Left: Old High-Rate Loan Card + Prepayment Fee & Stamp Tax Tag -->
+  <g stroke="#152c42" stroke-width="2.2" stroke-linejoin="round">
+    <rect x="38" y="56" width="128" height="118" rx="14" fill="#fbfcfe"/>
+    <rect x="38" y="56" width="128" height="32" rx="14" fill="#3a536b"/>
+    <rect x="38" y="74" width="128" height="14" fill="#3a536b" stroke="none"/>
+  </g>
+  <text x="52" y="77" fill="#fbfcfe" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700">OLD · 4.70%</text>
+  <!-- Remaining days bar (540 / 1095d) -->
+  <rect x="52" y="102" width="100" height="9" rx="4.5" fill="#d7e6f7" stroke="#152c42" stroke-width="1.4"/>
+  <rect x="52" y="102" width="52" height="9" rx="4.5" fill="#e07a5f"/>
+  <!-- Detachable Fee + Stamp Tax ticket -->
+  <rect x="52" y="122" width="100" height="36" rx="8" fill="#fff4d4" stroke="#152c42" stroke-width="1.7"/>
+  <text x="102" y="137" text-anchor="middle" fill="#152c42" font-family="ui-monospace,Consolas,monospace" font-size="9.2" font-weight="700">FEE + STAMP</text>
+  <text x="102" y="150" text-anchor="middle" fill="#b5482a" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">SWITCH COST</text>
+
+  <!-- Center Refinance Switch Arrow -->
+  <path d="M174 112h30" stroke="#1a558b" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M197 104l9 8-9 8" stroke="#1a558b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Top Right: New Lower-Rate Refinanced Loan Card -->
+  <g stroke="#152c42" stroke-width="2.2" stroke-linejoin="round">
+    <rect x="214" y="48" width="132" height="126" rx="14" fill="#ffffff"/>
+    <rect x="214" y="48" width="132" height="34" rx="14" fill="#1a558b"/>
+    <rect x="214" y="68" width="132" height="14" fill="#1a558b" stroke="none"/>
+  </g>
+  <circle cx="231" cy="65" r="4.5" fill="#9be7c4"/>
+  <text x="244" y="69" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="700">NEW · 3.85%</text>
+  <!-- Home roof + monthly saving badge -->
+  <path d="M236 108l16-13 16 13v20h-32z" fill="#e4effa" stroke="#152c42" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="276" y="96" width="56" height="32" rx="8" fill="#e2f5ec" stroke="#152c42" stroke-width="1.6"/>
+  <text x="304" y="110" text-anchor="middle" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">MONTHLY</text>
+  <text x="304" y="122" text-anchor="middle" fill="#152c42" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">-0.85%p</text>
+  <line x1="232" y1="146" x2="328" y2="146" stroke="#1a558b" stroke-width="3" stroke-linecap="round"/>
+  <line x1="232" y1="157" x2="298" y2="157" stroke="#152c42" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Bottom Wide Panel: Cumulative Break-Even Recovery Curve Chart -->
+  <rect x="38" y="188" width="308" height="98" rx="16" fill="#ffffff" stroke="#152c42" stroke-width="2.3"/>
+  <!-- Grid & Fixed Switching Cost Horizontal Threshold Line -->
+  <line x1="58" y1="264" x2="326" y2="264" stroke="#152c42" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="58" y1="238" x2="326" y2="238" stroke="#e07a5f" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <text x="324" y="233" text-anchor="end" fill="#b5482a" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="700">COST LINE</text>
+
+  <!-- Shaded Net Savings Profit Zone after Break-Even -->
+  <path d="M150 238 L314 202 L314 238 Z" fill="#cbeae0" opacity="0.8"/>
+
+  <!-- Rising Cumulative Interest Savings Line -->
+  <path d="M62 262 L150 238 L314 202" stroke="#1a558b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Break-Even Crossover Milestone Pin -->
+  <line x1="150" y1="212" x2="150" y2="264" stroke="#152c42" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <circle cx="150" cy="238" r="6.5" fill="#f0b43c" stroke="#152c42" stroke-width="2.2"/>
+  <rect x="108" y="196" width="84" height="20" rx="10" fill="#f0b43c" stroke="#152c42" stroke-width="1.8"/>
+  <text x="150" y="210" text-anchor="middle" fill="#152c42" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">BREAK-EVEN</text>
+
+  <!-- End Profit Node -->
+  <circle cx="314" cy="202" r="5.5" fill="#14684f" stroke="#152c42" stroke-width="2"/>
+  <text x="64" y="278" fill="#152c42" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="700">0M</text>
+  <text x="150" y="278" text-anchor="middle" fill="#1a558b" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="700">4.4M</text>
+  <text x="314" y="278" text-anchor="end" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="700">24M NET+</text>
+
+  <line x1="34" y1="296" x2="350" y2="296" stroke="#152c42" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

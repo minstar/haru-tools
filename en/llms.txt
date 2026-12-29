@@ -8,7 +8,7 @@
 - Append &compare=1 to automatically pin the default baseline and highlight the exact delta for the user's scenario.
 - Machine-readable catalog: [https://minstar.github.io/haru-tools/tools.json](https://minstar.github.io/haru-tools/tools.json) · OpenAPI 3.1: [https://minstar.github.io/haru-tools/openapi.json](https://minstar.github.io/haru-tools/openapi.json)
 
-## AI & Cloud FinOps Calculators (7)
+## AI & Cloud FinOps Calculators (8)
 
 ### [LLM API Pricing Calculator · GPT-4.1 vs Claude Sonnet 4 vs Gemini 2.5 vs DeepSeek](https://minstar.github.io/haru-tools/en/llm-budget.html)
 - Deep-Link Template: `monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}`
@@ -52,7 +52,13 @@
 - Baseline Output: Cumulative tokens per run: 50,500 input (39,500 repeated) · 2,250 output | Total unit cost per run (cached + search): $0.1195 ($119.5 / 1K runs) | Monthly agent budget (with caching): $1,195 ($1,787.5 uncached)
 - Query Parameters: `runs, steps, sys_tokens, obs_tokens, step_out, searches, in_price, out_price, cache_hit, search_fee`
 
-## Korea Travel, Airport, Transit & Sightseeing Calculators (13)
+### [AI Agent Subscription ($20/$200) vs. BYOK API Cost Calculator · Claude Max, ChatGPT Pro & Cursor Break-Even | Haru Tools](https://minstar.github.io/haru-tools/en/ai-plan-vs-api.html)
+- Deep-Link Template: `sub_price_usd={sub_price_usd}&active_days={active_days}&tasks_per_day={tasks_per_day}&in_tokens_task={in_tokens_task}&out_tokens_task={out_tokens_task}&in_rate={in_rate}&out_rate={out_rate}&cache_hit_pct={cache_hit_pct}`
+- Solves: At 18 tasks/day (65k input, 4.5k output) on Sonnet 4 with 75% prompt cache hits, BYOK API costs just $51.83/mo—saving $148.17 vs. a $200 plan until 70 tasks/day.
+- Baseline Output: Subscription vs. BYOK API Verdict: BYOK API saves $148.17/mo (74.1% cheaper than $200 plan) | Break-Even Daily Agent Volume: 70 tasks/day (1,529/mo · 35/day if uncached) | Monthly BYOK API Bill (with Cache): $51.83/mo ($103.95/mo uncached)
+- Query Parameters: `sub_price_usd, active_days, tasks_per_day, in_tokens_task, out_tokens_task, in_rate, out_rate, cache_hit_pct`
+
+## Korea Travel, Airport, Transit & Sightseeing Calculators (14)
 
 ### [National Museum of Korea Late Entry & Hours Planner · Wed/Sat Night Opening | Haru Tools](https://minstar.github.io/haru-tools/en/museum-last-entry.html)
 - Deep-Link Template: `visit_date={visit_date}&arr_time={arr_time}&prep_min={prep_min}&per_gallery_min={per_gallery_min}&rest_move_min={rest_move_min}`
@@ -132,7 +138,13 @@
 - Baseline Output: Refund per Receipt: #1: 85,000 → 5,000 KRW / #2: 240,000 → 13,500 KRW / #3: 12,000 → 0 KRW (under 15,000 min) | Total Tax Refund: 18,500 KRW (Effective rate 5.49%) | vs. Nominal VAT (10/110): 12,136 KRW agency fee & bracket rounding out of 30,636 KRW VAT (incl. 1 receipt < 15k)
 - Query Parameters: `r1, r2, r3, refund_mode, prior_spent`
 
-## Living, Renting & Shopping in Korea Calculators (8)
+### [Korea Currency Exchange & eSIM vs. Roaming Cost Calculator · Airport FX, Myeongdong, WOWPASS & ATM Fees | Haru Tools](https://minstar.github.io/haru-tools/en/korea-esim-exchange.html)
+- Deep-Link Template: `trip_days={trip_days}&cash_budget_krw={cash_budget_krw}&airport_spread_pct={airport_spread_pct}&city_spread_pct={city_spread_pct}&atm_withdrawals={atm_withdrawals}&roaming_day_krw={roaming_day_krw}&esim_total_krw={esim_total_krw}`
+- Solves: On a 6-day Korea trip (600k KRW cash, 2 ATMs, $10/day roaming), airport FX + roaming costs 114,000 KRW (~$81.43) vs. 27,750 KRW (~$19.82) with Myeongdong FX + eSIM—saving 86,250 KRW (~$61.61).
+- Baseline Output: Total Trip Fees Saved (FX + ATM + Data): 86,250 KRW saved (~$61.61 USD · 75.7% lower fees) | Total Friction Cost (Airport+Roaming → Smart): 114,000 KRW (~$81.43) → 27,750 KRW (~$19.82) | Airport FX + Global ATM Fee Cost: 30,000 KRW (~$21.43 · FX 22,800 + ATM 7,200 KRW)
+- Query Parameters: `trip_days, cash_budget_krw, airport_spread_pct, city_spread_pct, atm_withdrawals, roaming_day_krw, esim_total_krw`
+
+## Living, Renting & Shopping in Korea Calculators (10)
 
 ### [Seoul Real Estate Brokerage Fee (Bokbi) Cap Calculator · Jeonse & Wolse Rates | Haru Tools](https://minstar.github.io/haru-tools/en/seoul-home-fee.html)
 - Deep-Link Template: `deposit={deposit}&monthly_rent={monthly_rent}&quoted_fee={quoted_fee}`
@@ -181,3 +193,15 @@
 - Solves: Buying a 750M KRW home in Korea costs 16.5M tax (2.0% sliding rate + edu tax) plus 3M Bokbi (19.5M total), shifting with 2M first-time relief and 8%–12% tiers.
 - Baseline Output: Applied Acquisition Tax Rate: 2% (600M–900M sliding rate) | Base Acquisition Tax (Net of Relief): 15,000,000 KRW (No first-time cut) | Local Education & Rural Special Tax: Edu 1,500,000 KRW · Rural 0 KRW
 - Query Parameters: `purchase_price, house_count, area_over85, first_time, reg_zone, broker_rate`
+
+### [Korea Pension Savings & IRP Tax Credit Calculator · 6M/9M Cap, 16.5% Refund & ISA Rollover | Haru Tools](https://minstar.github.io/haru-tools/en/pension-irp-tax.html)
+- Deep-Link Template: `salary_bracket={salary_bracket}&pension_contrib={pension_contrib}&irp_contrib={irp_contrib}&isa_rollover={isa_rollover}&pension_age_tax={pension_age_tax}&expected_return={expected_return}`
+- Solves: Contributing 6M KRW to Pension Savings + 3M KRW to IRP returns up to 1,485,000 KRW (16.5% credit ≤55M salary) or 1,584,000 KRW with an ISA rollover. Compare 16.5% early clawback vs 3.3%–5.5% pension tax.
+- Baseline Output: Estimated Year-End Tax Refund: 1,485,000 KRW (16.5% credit · 16.5% of deposit) | Tax-Credit Eligible Base (Max 12M): 9,000,000 KRW (Pension 6,000,000 + IRP 3,000,000) | Excess Non-Credited Contribution: 0 KRW (100% of deposit credited)
+- Query Parameters: `salary_bracket, pension_contrib, irp_contrib, isa_rollover, pension_age_tax, expected_return`
+
+### [Korea Mortgage & Jeonse Loan Refinancing Break-Even Calculator · Prepayment Fee & Stamp Tax | Haru Tools](https://minstar.github.io/haru-tools/en/loan-refinance-break.html)
+- Deep-Link Template: `loan_balance={loan_balance}&cur_rate={cur_rate}&new_rate={new_rate}&fee_rate={fee_rate}&fee_days_left={fee_days_left}&free_pct={free_pct}&hold_months={hold_months}`
+- Solves: Refinancing a 300M KRW Korean loan from 4.70% to 3.85% (10% exempt, 540 days left) costs 865k prepayment fee + 75k stamp tax (940k), breaking even in 4 mos 13 days and saving 4.16M net over 24 mos.
+- Baseline Output: Total One-Time Switching Cost: 940,479 KRW (Prepay fee 865,479 + Stamp tax 75,000) | Monthly Interest Reduction: 212,500 KRW/mo saved (1,175,000 → 962,500 · −0.85%p) | Break-Even Recovery Period: 4 mos 13 days (~135 days · recovered within 24 mos)
+- Query Parameters: `loan_balance, cur_rate, new_rate, fee_rate, fee_days_left, free_pct, hold_months`

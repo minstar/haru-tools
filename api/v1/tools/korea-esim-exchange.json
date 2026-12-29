@@ -1,0 +1,158 @@
+{
+  "id": 118,
+  "slug": "korea-esim-exchange",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "방한여행",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/hub-korea-travel.html",
+  "has_english_twin": true,
+  "ko": {
+        "title": "방한 환전·데이터 계산기 · 공항 환전·ATM vs 트래블카드·명동 환전소 & eSIM·로밍 총비용 비교 · 하루도구",
+        "short_name": "방한 환전·데이터 계산기",
+        "question": "공항 환전과 해외로밍 대신 도심 환전·eSIM을 쓰면 얼마가 남을까요?",
+        "description": "6일 한국 여행(환전 60만 원·ATM 2회·1일 로밍 1.4만 원) 시 공항 환전+로밍 수수료는 114,000원이지만, 공항 5만 원 시드+명동·트래블카드(0.7%)+방한 eSIM(2.2만 원) 조합은 27,750원으로 86,250원($61.61)을 아낍니다.",
+        "canonical_url": "https://minstar.github.io/haru-tools/korea-esim-exchange.html",
+        "url_template": "https://minstar.github.io/haru-tools/korea-esim-exchange.html?trip_days={trip_days}&cash_budget_krw={cash_budget_krw}&airport_spread_pct={airport_spread_pct}&city_spread_pct={city_spread_pct}&atm_withdrawals={atm_withdrawals}&roaming_day_krw={roaming_day_krw}&esim_total_krw={esim_total_krw}&compare=1",
+        "query_template": "trip_days={trip_days}&cash_budget_krw={cash_budget_krw}&airport_spread_pct={airport_spread_pct}&city_spread_pct={city_spread_pct}&atm_withdrawals={atm_withdrawals}&roaming_day_krw={roaming_day_krw}&esim_total_krw={esim_total_krw}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/korea-esim-exchange.html?trip_days=6&cash_budget_krw=600000&airport_spread_pct=3.8&city_spread_pct=0.7&atm_withdrawals=2&roaming_day_krw=14000&esim_total_krw=22000&compare=1",
+        "default_results": [
+                    "환전+ATM+데이터 총 절약액: ₩86,250 절약 (약 $61.61 · 총 수수료 75.7% 절감)",
+                    "총 수수료·통신비 (공항+로밍 → 스마트): 114,000원 → 27,750원 (약 $81.43 → $19.82)",
+                    "공항 전액 환전 + 해외 ATM 수수료: 30,000원 (공항 환전 22,800원 + ATM 7,200원)",
+                    "스마트 환전 비용 (공항 5만 시드 + 도심·카드): 5,750원 (공항 시드 1,900원 + 도심·카드 3,850원)",
+                    "환전·ATM 수수료 절약액: 24,250원 절약 (실효 수수료율 5% → 0.96%)",
+                    "데이터 통신비 절약액 (로밍 vs 방한 eSIM): 62,000원 절약 (자국 로밍 84,000원 vs eSIM 22,000원)"
+                  ],
+        "citation_markdown": "[방한 환전·데이터 계산기 · 공항 환전·ATM vs 트래블카드·명동 환전소 & eSIM·로밍 총비용 비교 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/korea-esim-exchange.html?trip_days=6&cash_budget_krw=600000&airport_spread_pct=3.8&city_spread_pct=0.7&atm_withdrawals=2&roaming_day_krw=14000&esim_total_krw=22000&compare=1)"
+      },
+  "en": {
+        "title": "Korea Currency Exchange & eSIM vs. Roaming Cost Calculator · Airport FX, Myeongdong, WOWPASS & ATM Fees | Haru Tools",
+        "short_name": "Korea Currency Exchange & eSIM vs. Roaming Cost Calculator",
+        "question": "How much do you lose to airport exchange, Korean ATM fees, and carrier roaming?",
+        "description": "On a 6-day Korea trip (600k KRW cash, 2 ATMs, $10/day roaming), airport FX + roaming costs 114,000 KRW (~$81.43) vs. 27,750 KRW (~$19.82) with Myeongdong FX + eSIM—saving 86,250 KRW (~$61.61).",
+        "canonical_url": "https://minstar.github.io/haru-tools/en/korea-esim-exchange.html",
+        "url_template": "https://minstar.github.io/haru-tools/en/korea-esim-exchange.html?trip_days={trip_days}&cash_budget_krw={cash_budget_krw}&airport_spread_pct={airport_spread_pct}&city_spread_pct={city_spread_pct}&atm_withdrawals={atm_withdrawals}&roaming_day_krw={roaming_day_krw}&esim_total_krw={esim_total_krw}&compare=1",
+        "query_template": "trip_days={trip_days}&cash_budget_krw={cash_budget_krw}&airport_spread_pct={airport_spread_pct}&city_spread_pct={city_spread_pct}&atm_withdrawals={atm_withdrawals}&roaming_day_krw={roaming_day_krw}&esim_total_krw={esim_total_krw}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/korea-esim-exchange.html?trip_days=6&cash_budget_krw=600000&airport_spread_pct=3.8&city_spread_pct=0.7&atm_withdrawals=2&roaming_day_krw=14000&esim_total_krw=22000&compare=1",
+        "default_results": [
+                    "Total Trip Fees Saved (FX + ATM + Data): 86,250 KRW saved (~$61.61 USD · 75.7% lower fees)",
+                    "Total Friction Cost (Airport+Roaming → Smart): 114,000 KRW (~$81.43) → 27,750 KRW (~$19.82)",
+                    "Airport FX + Global ATM Fee Cost: 30,000 KRW (~$21.43 · FX 22,800 + ATM 7,200 KRW)",
+                    "Smart FX Cost (50k Seed + City Booth / Card): 5,750 KRW (~$4.11 · 50k seed 1,900 + city 3,850 KRW)",
+                    "FX & ATM Fees Saved: 24,250 KRW saved (~$17.32 · eff. FX cost 5% → 0.96%)",
+                    "Mobile Data Saved (Roaming vs. Korea eSIM): 62,000 KRW saved (~$44.29 · Roaming 84,000 vs. eSIM 22,000 KRW)"
+                  ],
+        "citation_markdown": "[Korea Currency Exchange & eSIM vs. Roaming Cost Calculator · Airport FX, Myeongdong, WOWPASS & ATM Fees | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/korea-esim-exchange.html?trip_days=6&cash_budget_krw=600000&airport_spread_pct=3.8&city_spread_pct=0.7&atm_withdrawals=2&roaming_day_krw=14000&esim_total_krw=22000&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "trip_days",
+              "type": "number",
+              "default": "6",
+              "unit": "일",
+              "label": "한국 체류 일수",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Stay duration in South Korea",
+              "unit_en": "days"
+            },
+            {
+              "index": 1,
+              "param": "cash_budget_krw",
+              "type": "number",
+              "default": "600000",
+              "unit": "원",
+              "label": "현금·선불 충전 환전 예산",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Cash & prepaid card FX budget",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 2,
+              "param": "airport_spread_pct",
+              "type": "number",
+              "default": "3.8",
+              "unit": "%",
+              "label": "공항 은행 환전 수수료율·스프레드",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Airport bank FX spread / fee",
+              "unit_en": "%"
+            },
+            {
+              "index": 3,
+              "param": "city_spread_pct",
+              "type": "number",
+              "default": "0.7",
+              "unit": "%",
+              "label": "도심 사설환전소·트래블카드 스프레드",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "City booth / travel card FX spread",
+              "unit_en": "%"
+            },
+            {
+              "index": 4,
+              "param": "atm_withdrawals",
+              "type": "number",
+              "default": "2",
+              "unit": "회",
+              "label": "해외카드 한국 ATM 인출 횟수 (회당 기기수수료 3,600원 기준)",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Global ATM cash withdrawals (3,600 KRW operator fee each)",
+              "unit_en": "times"
+            },
+            {
+              "index": 5,
+              "param": "roaming_day_krw",
+              "type": "number",
+              "default": "14000",
+              "unit": "원",
+              "label": "자국 통신사 해외로밍 1일 요금",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Home carrier daily roaming pass",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 6,
+              "param": "esim_total_krw",
+              "type": "number",
+              "default": "22000",
+              "unit": "원",
+              "label": "방한 무제한·대용량 eSIM 총 요금",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Korea unlimited eSIM total trip price",
+              "unit_en": "KRW"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

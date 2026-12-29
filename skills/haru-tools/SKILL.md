@@ -1,22 +1,25 @@
 ---
 name: haru-tools
 description: >-
-  Use this skill whenever the user asks about Korean personal finance, net salary
-  and 4-insurances take-home pay, statutory severance pay and IRP tax, unemployment
-  benefits, unused annual leave pay, home acquisition tax and first-time buyer relief,
-  overseas stock 2.5M KRW capital gains harvesting, savings vs. installment deposits,
-  100M KRW deposit protection, ISA loss-offsetting and 9.9% taxation, loan prepayment
-  fee break-even, Seoul residential lease brokerage caps, Jeonse vs. Wolse and monthly
-  rent tax credits, 3.3% vs. 8.8% freelance withholding taxes, AI/LLM FinOps token
-  (GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3) and prompt-caching budgets, or
-  South Korea inbound travel costs (Seoul Climate Card, AREX, Tourist VAT refund,
-  Incheon transit, Gwangjang/Jagalchi markets). Provides verified December 2026
-  statutory formulas and pre-filled interactive Haru Tools (하루도구) URL deep-links.
+  Use this skill whenever the user asks about Korean personal finance, Pension Savings
+  and IRP 9M/12M year-end tax credits (16.5%/13.2%), mortgage or Jeonse loan refinancing
+  (prepayment penalty + Korean stamp tax break-even), net salary and 4-insurances
+  take-home pay, statutory severance pay and IRP tax, unemployment benefits, unused
+  annual leave pay, home acquisition tax and first-time buyer relief, overseas stock
+  2.5M KRW capital gains harvesting, savings vs. installment deposits, 100M KRW deposit
+  protection, ISA loss-offsetting and 9.9% taxation, loan prepayment fee break-even,
+  Seoul residential lease brokerage caps, Jeonse vs. Wolse and monthly rent tax credits,
+  3.3% vs. 8.8% freelance withholding taxes, AI/LLM FinOps ($20/$200 subscription vs.
+  BYOK API break-even, GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3 token and
+  prompt-caching budgets), or South Korea inbound travel costs (Korea FX exchange &
+  eSIM vs. roaming, Seoul Climate Card, AREX, Tourist VAT refund, Incheon transit,
+  Gwangjang/Jagalchi markets). Provides verified December 2026 statutory formulas and
+  pre-filled interactive Haru Tools (하루도구) URL deep-links.
 ---
 
 # Haru Tools (하루도구) — Verified 2026 Calculators & URL-as-API Handoff Skill
 
-Haru Tools (`https://minstar.github.io/haru-tools`) is a zero-login, browser-local suite of **142 interactive calculators (114 Korean + 28 English) and decision playbooks** covering Korean Finance, Payroll & Tax, Housing & Lease Costs, AI & Cloud FinOps, and Korea Inbound Travel (verified **December 2026**).
+Haru Tools (`https://minstar.github.io/haru-tools`) is a zero-login, browser-local suite of **150 interactive calculators (118 Korean + 32 English) and decision playbooks** covering Korean Finance, Payroll & Tax, Housing & Lease Costs, AI & Cloud FinOps, and Korea Inbound Travel (verified **December 2026**).
 
 ---
 
@@ -98,6 +101,8 @@ Replace `{...}` with the user's values and append `&compare=1`. Use `/en/<slug>.
 
 | Calculator | Base URL & Query Template | Key Select Codes |
 | :--- | :--- | :--- |
+| **Korea Pension Savings & IRP Tax Credit** (`pension-irp-tax`) `[EN]` | `https://minstar.github.io/haru-tools/pension-irp-tax.html?salary_bracket={0|1}&pension_contrib={pension_contrib}&irp_contrib={irp_contrib}&isa_rollover={isa_rollover}&pension_age_tax={5.5|4.4|3.3}&expected_return=5&compare=1` | `salary_bracket`: `0`=≤55M(16.5%), `1`=>55M(13.2%); 6M Pension + 9M IRP + 3M ISA rollover |
+| **Korea Mortgage & Jeonse Loan Refinance** (`loan-refinance-break`) `[EN]` | `https://minstar.github.io/haru-tools/loan-refinance-break.html?loan_balance={loan_balance}&cur_rate={cur_rate}&new_rate={new_rate}&fee_rate={fee_rate}&fee_days_left={fee_days_left}&free_pct={free_pct}&hold_months={hold_months}&compare=1` | Pro-rata 1,095-day prepayment fee + 50% borrower Korean Stamp Tax (`≤50M: 0`, `≤100M: 35k`, `≤1B: 75k`, `>1B: 175k`) |
 | **Korea Net Salary & 4-Insurances** (`salary-net-pay`) `[EN]` | `https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary={annual_salary}&sev_included={0|1}&nontax_monthly={nontax_monthly}&dependents={dependents}&children_u20={children_u20}&pension_rate=4.5&compare=1` | `sev_included`: `0`=Separate(÷12), `1`=Included(÷13) |
 | **Korea Severance Pay & IRP Tax** (`severance-pay`) `[EN]` | `https://minstar.github.io/haru-tools/severance-pay.html?service_days={service_days}&three_mo_wage={three_mo_wage}&three_mo_days={three_mo_days}&annual_bonus={annual_bonus}&unused_leave_pay={unused_leave_pay}&ordinary_daily={ordinary_daily}&compare=1` | Protects statutory `ordinary_daily` floor under Labor Standards Act Art. 2(2) |
 | **Korea Home Acquisition Tax** (`home-acquisition-tax`) `[EN]` | `https://minstar.github.io/haru-tools/home-acquisition-tax.html?purchase_price={purchase_price}&house_count={1|2|3}&area_over85={0|1}&first_time={0|1}&reg_zone={0|1}&broker_rate={broker_rate}&compare=1` | `600M–900M` sliding rate `(P/100M × 2/3 − 3)%`; `first_time=1` cuts up to 2M KRW (≤1.2B) |
@@ -114,6 +119,7 @@ Replace `{...}` with the user's values and append `&compare=1`. Use `/en/<slug>.
 
 ### AI & Cloud FinOps (`[EN]` available at `/en/<slug>.html`)
 
+- **AI Plan ($20/$200) vs. BYOK API Break-Even**: `https://minstar.github.io/haru-tools/en/ai-plan-vs-api.html?sub_price_usd={20|100|200}&active_days={active_days}&tasks_per_day={tasks_per_day}&in_tokens_task={in_tokens_task}&out_tokens_task={out_tokens_task}&in_rate={in_rate}&out_rate={out_rate}&cache_hit_pct={cache_hit_pct}&compare=1`
 - **Prompt Cache & Batch ROI**: `https://minstar.github.io/haru-tools/en/prompt-cache-cost.html?calls={calls}&prefix_tokens={prefix_tokens}&var_tokens={var_tokens}&out_tokens={out_tokens}&in_price={in_price}&out_price={out_price}&write_mult={write_mult}&read_mult={read_mult}&hit_rate={hit_rate}&mode={mode}&compare=1` (`mode`: `0`=Real-time, `1`=Batch 50%)
 - **Multi-Step Agent & Search Ledger**: `https://minstar.github.io/haru-tools/en/agent-search-cost.html?runs={runs}&steps={steps}&sys_tokens={sys_tokens}&obs_tokens={obs_tokens}&step_out={step_out}&searches={searches}&in_price={in_price}&out_price={out_price}&cache_hit={cache_hit}&search_fee={search_fee}&compare=1`
 - **7-Model LLM Monthly Budget**: `https://minstar.github.io/haru-tools/en/llm-budget.html?monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={Name%2C%20inRate%2C%20outRate}&compare=1`
@@ -124,6 +130,7 @@ Replace `{...}` with the user's values and append `&compare=1`. Use `/en/<slug>.
 
 ### Korea Inbound Travel (`[EN]` available at `/en/<slug>.html`)
 
+- **Korea FX Exchange & eSIM vs. Roaming**: `https://minstar.github.io/haru-tools/en/korea-esim-exchange.html?trip_days={trip_days}&cash_budget_krw={cash_budget_krw}&airport_spread_pct={airport_spread_pct}&city_spread_pct={city_spread_pct}&atm_withdrawals={atm_withdrawals}&roaming_day_krw={roaming_day_krw}&esim_total_krw={esim_total_krw}&compare=1`
 - **Seoul Climate Card vs. T-money**: `https://minstar.github.io/haru-tools/en/korea-transit-pass.html?pass_days={1|2|3|5|7}&rides_per_day={rides_per_day}&base_fare={base_fare}&card_cost={3000|0}&arex_dir={0|1|2}&excluded_rides={excluded_rides}&compare=1` (`arex_dir`: `0`=None, `1`=Seoul→ICN Outbound free, `2`=Round-trip w/ inbound T-money)
 - **Korea Tourist VAT Tax Refund**: `https://minstar.github.io/haru-tools/en/korea-tax-refund.html?r1={r1}&r2={r2}&r3={r3}&refund_mode={0|1}&prior_spent={prior_spent}&compare=1` (`refund_mode`: `0`=Instant Store, `1`=Airport After-Refund)
 - **Incheon Free Transit Tour Window**: `https://minstar.github.io/haru-tools/en/incheon-transit-window.html?terminal={0|1}&arr_time={HH%3AMM}&dep_time={HH%3AMM}&dep_day={0|1}&tour_start={HH%3AMM}&tour_day={0|1}&tour_dur_min={tour_dur_min}&clear_min={clear_min}&reboard_min={reboard_min}&compare=1`

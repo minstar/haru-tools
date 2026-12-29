@@ -100,9 +100,12 @@ if (Test-Path $framingPath) {
   if ($rawFraming.en) { foreach ($p in $rawFraming.en.PSObject.Properties) { $framingEn[$p.Name] = [string]$p.Value } }
 }
 
-$invList = Get-Content (Join-Path $scratch "tools_inventory.json") -Raw -Encoding UTF8 | ConvertFrom-Json
 $cardLookup = @{}
-foreach ($item in $invList) { $cardLookup[$item.slug] = $item }
+$invPath = Join-Path $scratch "tools_inventory.json"
+if (Test-Path $invPath) {
+  $invList = Get-Content $invPath -Raw -Encoding UTF8 | ConvertFrom-Json
+  foreach ($item in $invList) { $cardLookup[$item.slug] = $item }
+}
 
 $newCards = @()
 foreach ($nf in @("new_cards_A.json", "new_cards_B.json", "new_cards_C.json", "new_cards_D.json")) {
@@ -110,6 +113,21 @@ foreach ($nf in @("new_cards_A.json", "new_cards_B.json", "new_cards_C.json", "n
   if (Test-Path $np) {
     $arr = Get-Content $np -Raw -Encoding UTF8 | ConvertFrom-Json
     foreach ($nc in $arr) { $newCards += $nc; $cardLookup[$nc.slug] = $nc }
+  }
+}
+
+# Always sync/override card metadata directly from index.html so all 118 cards work standalone without scratch/
+$idxRawForLookup = [System.IO.File]::ReadAllText((Join-Path $root "index.html"), [System.Text.Encoding]::UTF8)
+foreach ($cmMatch in [regex]::Matches($idxRawForLookup, '(?s)<article class="card"[^>]*?data-id="(\d+)"[^>]*?data-cat="([^"]+)"[^>]*?data-words="([^"]*)"[^>]*?>.*?<h3><a href="([^"]+?)\.html">([^<]+)</a></h3><p>([^<]+)</p><div class="low"><span>([^<]+)</span>')) {
+  $cSlug = $cmMatch.Groups[4].Value.Trim()
+  $cardLookup[$cSlug] = [PSCustomObject]@{
+    id        = [int]$cmMatch.Groups[1].Value
+    slug      = $cSlug
+    category  = [System.Net.WebUtility]::HtmlDecode($cmMatch.Groups[2].Value.Trim())
+    keywords  = [System.Net.WebUtility]::HtmlDecode($cmMatch.Groups[3].Value.Trim())
+    shortName = [System.Net.WebUtility]::HtmlDecode($cmMatch.Groups[5].Value.Trim())
+    question  = [System.Net.WebUtility]::HtmlDecode($cmMatch.Groups[6].Value.Trim())
+    subtitle  = [System.Net.WebUtility]::HtmlDecode($cmMatch.Groups[7].Value.Trim())
   }
 }
 
@@ -611,7 +629,7 @@ JSON.stringify({rows: outRows, focus: outFocus, driverIdx: chosenIdx, tiers: tie
 
 # Process 108 Korean tools
 $koToolFiles = Get-ChildItem -Path $root -Filter *.html | Where-Object {
-  $_.Name -notin @("index.html", "about.html", "stats.html", "google6e3a6c244703d545.html") -and ($_.Name -notmatch '^hub-')
+  $_.Name -notin @("index.html", "about.html", "stats.html", "advertise.html", "google6e3a6c244703d545.html") -and ($_.Name -notmatch '^hub-')
 }
 $koCatalog = @()
 foreach ($f in ($koToolFiles | Sort-Object Name)) {
@@ -649,10 +667,10 @@ if ($idxHtml -match '<a href="en/">EN \(\d+\)</a>') {
 
 $hubStripHtml = @"
 <section class="wrap hub-strip" aria-label="주제별 의사결정 플레이북"><div class="row"><h2>주제별 심화 플레이북 · Global Calculators</h2><span class="small">기준 검증 · 2026. 12.</span></div><div class="hub-grid">
-<a class="hub-card" href="hub-finance-tax.html"><small>금융·절세 16선</small><strong>예적금·중도상환·ISA·양도세</strong><span>대출 상환 vs 예치, 손익통산·예금보호 1억 점검</span></a>
+<a class="hub-card" href="hub-finance-tax.html"><small>금융·절세 18선</small><strong>예적금·IRP·대환·ISA·양도세</strong><span>연금 16.5% 공제, 대출 갈아타기, 손익통산</span></a>
 <a class="hub-card" href="hub-housing-living.html"><small>주거·취득세 14선</small><strong>전월세·취득세·복비 플레이북</strong><span>전세대출 vs 월세공제, 매매 취득세·중개보수</span></a>
-<a class="hub-card" href="hub-ai-finops.html"><small>AI·클라우드 7선</small><strong>LLM·캐싱·에이전트 원가 허브</strong><span>프롬프트 캐시, 멀티스텝 검색 토큰, R2·GPU 견적</span></a>
-<a class="hub-card" href="hub-korea-travel.html"><small>방한·국내 여행 10선</small><strong>기후동행·면세환급·공항 허브</strong><span>관광권 손익분기, 부가세 환급표, 시장 주문 카드</span></a>
+<a class="hub-card" href="hub-ai-finops.html"><small>AI·클라우드 8선</small><strong>LLM·구독vsAPI·캐싱 원가 허브</strong><span>$200 구독 vs BYOK API, 프롬프트 캐시, 에이전트</span></a>
+<a class="hub-card" href="hub-korea-travel.html"><small>방한·국내 여행 11선</small><strong>환전·eSIM·기후동행·면세 허브</strong><span>트래블카드·명동 환전, 관광권, 부가세 환급표</span></a>
 <a class="hub-card" href="en/" hreflang="en"><small>ENGLISH · $totalEnCount TOOLS</small><strong>AI FinOps, Travel &amp; Living</strong><span>Interactive English calculators with URL deep-links</span></a>
 </div></section>
 "@
@@ -707,6 +725,9 @@ foreach ($eitem in $sortedEn) {
   $smLines += "<url><loc>$($eitem.url)</loc><lastmod>$todayStr</lastmod></url>"
 }
 $smLines += "<url><loc>$baseUrl/about.html</loc><lastmod>$todayStr</lastmod></url>"
+if (Test-Path (Join-Path $root "advertise.html")) {
+  $smLines += "<url><loc>$baseUrl/advertise.html</loc><lastmod>$todayStr</lastmod></url>"
+}
 $smLines += '</urlset>'
 [System.IO.File]::WriteAllText((Join-Path $root "sitemap.xml"), ($smLines -join "`n"), $utf8NoBom)
 

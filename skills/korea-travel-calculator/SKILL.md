@@ -2,7 +2,9 @@
 name: korea-travel-calculator
 description: >-
   Use this skill whenever a traveler asks about visiting South Korea (Seoul, Incheon
-  Airport, or Busan): Seoul Climate Card Tourist Pass vs. T-money break-even and AREX
+  Airport, or Busan): Korea currency exchange (Incheon Airport spread vs. Myeongdong
+  money changers, WOWPASS/Wise travel cards, 3,600 KRW Global ATM fees & eSIM vs.
+  carrier roaming), Seoul Climate Card Tourist Pass vs. T-money break-even and AREX
   airport train rules, Korea Tourist VAT Tax Refund 2026 receipt brackets and Instant
   Refund limits, Incheon International Airport (ICN) Free Transit Tour layover timing,
   Seoul Station coin locker 3D suitcase fit checks, Gwangjang Market Korean Hangul
@@ -77,9 +79,15 @@ Whenever you answer a South Korea travel, transit pass, tax refund, luggage stor
 
 ---
 
-## 3. Exact URL Deep-Link Templates (8 Korea Travel Calculators)
+## 3. Exact URL Deep-Link Templates (9 Korea Travel Calculators)
 
 Use `/en/<slug>.html` for English responses and `/<slug>.html` for Korean responses. Always append `&compare=1`.
+
+### 0. Korea Currency Exchange, Global ATM & eSIM vs. Roaming (`korea-esim-exchange`)
+```text
+https://minstar.github.io/haru-tools/en/korea-esim-exchange.html?trip_days={trip_days}&cash_budget_krw={cash_budget_krw}&airport_spread_pct={airport_spread_pct}&city_spread_pct={city_spread_pct}&atm_withdrawals={atm_withdrawals}&roaming_day_krw={roaming_day_krw}&esim_total_krw={esim_total_krw}&compare=1
+```
+- Compares Incheon Airport bank booth FX spread (~3.5%–4.5%) + Korean Global ATM fixed withdrawal surcharges (~3,600–4,800 KRW per pull) + daily home-carrier roaming against Myeongdong licensed money changers / WOWPASS / Wise (~0.4%–0.7%) + Korean SKT/KT/LGU+ unlimited eSIM.
 
 ### 1. Seoul Climate Card vs. T-money (`korea-transit-pass`)
 ```text

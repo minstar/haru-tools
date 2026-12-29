@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>광고 · 카테고리 스폰서 미디어킷 (Live Telemetry Media Kit) · 하루도구 Haru Tools</title>
+<meta name="description" content="하루도구(Haru Tools) AI FinOps, 금융·연금·절세, 주거·대출, 방한 여행(Korea Travel) 카테고리 직접 스폰서십 및 실시간 검증 트래픽 DB 기반 미디어킷입니다.">
+<link rel="canonical" href="https://minstar.github.io/haru-tools/advertise.html">
+<meta name="theme-color" content="#1548c9">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="haru.css">
+<style>
+  .mk{padding:32px 0 80px}
+  .mk-hero{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:22px;padding:clamp(24px,3.4vw,40px);margin-bottom:24px}
+  .mk-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .mk-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;background:#e3f6ec;color:#0f6b3e;font-size:.8rem;font-weight:760}
+  .mk-pill i{width:8px;height:8px;border-radius:50%;background:#18925a;display:inline-block}
+  .lang-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f8fafd}
+  .lang-seg button{padding:7px 13px;font-size:.83rem;font-weight:720;color:var(--sub)}
+  .lang-seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+  .mk-hero h1{font-size:clamp(1.75rem,3vw,2.45rem);margin:6px 0 12px;line-height:1.25}
+  .mk-lead{font-size:1.02rem;color:var(--sub);max-width:880px;line-height:1.72}
+  .mk-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:24px}
+  .mk-stat{background:#f8fafd;border:1px solid #e4ebf5;border-radius:14px;padding:15px 16px}
+  .mk-stat span{display:block;font-size:.78rem;color:var(--sub);font-weight:660}
+  .mk-stat strong{display:block;font-size:1.5rem;font-weight:850;color:var(--fg);margin:5px 0 2px;font-variant-numeric:tabular-nums}
+  .mk-stat small{font-size:.76rem;color:var(--blue);font-weight:680}
+  .mk-sec{margin:34px 0}
+  .mk-sec h2{font-size:1.35rem;letter-spacing:-.04em;margin-bottom:6px}
+  .mk-sec .sub{font-size:.92rem;color:var(--sub);margin-bottom:16px}
+  .v-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .v-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,box-shadow .15s}
+  .v-card.active{border:2px solid var(--blue);box-shadow:0 8px 24px #1548c914}
+  .v-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .v-badge{padding:4px 10px;border-radius:99px;font-size:.76rem;font-weight:780;background:#edf2ff;color:#1548c9}
+  .v-count{font-size:.8rem;font-weight:720;color:var(--sub)}
+  .v-card h3{font-size:1.12rem;font-weight:800;letter-spacing:-.03em}
+  .v-card p{font-size:.9rem;color:var(--sub);line-height:1.64}
+  .v-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+  .v-tags code{font-size:.76rem;padding:3px 8px;border-radius:6px;background:#f4f6fb;color:#2c3e5d}
+  .fmt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+  .fmt-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+  .fmt-box strong{display:block;font-size:1.02rem;margin-bottom:6px}
+  .fmt-box p{font-size:.88rem;color:var(--sub);line-height:1.62}
+  .cta-panel{background:#101f3d;color:#fff;border-radius:20px;padding:clamp(22px,3vw,34px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:32px}
+  .cta-panel h2{font-size:1.35rem;margin-bottom:6px;color:#fff}
+  .cta-panel p{font-size:.92rem;color:#c9d6ea;max-width:640px;line-height:1.65}
+  .cta-btns{display:flex;gap:10px;flex-wrap:wrap}
+  .cta-btns a{padding:12px 20px;border-radius:12px;font-weight:760;font-size:.92rem;display:inline-flex;align-items:center;gap:7px}
+  .cta-primary{background:#ffc945;color:#101f3d}
+  .cta-primary:hover{background:#ffd66b;color:#101f3d}
+  .cta-sec{background:#ffffff1a;color:#fff;border:1px solid #ffffff38}
+  .cta-sec:hover{background:#ffffff2b;color:#fff}
+  [data-en]{display:none}
+  html[lang="en"] [data-ko]{display:none}
+  html[lang="en"] [data-en]{display:revert}
+  @media(max-width:1020px){.mk-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.v-grid,.fmt-grid{grid-template-columns:1fr}}
+</style>
+</head><body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header id="top"><div class="bar wrap"><a class="logo" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="11" fill="#1749cd"/><path d="M8 14h20M13 9h10" stroke="white" stroke-width="2.8" stroke-linecap="round"/><circle cx="18" cy="23" r="5.7" fill="#ffc945"/></svg>하루도구<span class="brandEn">Media Kit &amp; Sponsorship</span></a><nav class="tools" aria-label="주요 메뉴"><a href="./" data-ko>한국어 도구</a><a href="en/" data-en>English Hub</a><a href="stats.html" data-ko>실시간 트래픽 DB</a><a href="stats.html" data-en>Live Traffic DB</a><a href="about.html" class="hide" data-ko>제작 기준</a><a href="about.html" class="hide" data-en>Standards</a></nav></div></header>
+
+<main id="main" class="wrap mk">
+  <section class="mk-hero">
+    <div class="mk-top">
+      <span class="mk-pill"><i></i><span data-ko>실시간 Telemetry DB 검증 미디어킷 · 쿠키 무사용 문맥 타깃</span><span data-en>Live Telemetry-Verified Media Kit · Zero-Cookie Contextual Targeting</span></span>
+      <div class="lang-seg" role="group" aria-label="Language toggle">
+        <button type="button" id="btnKo" aria-pressed="true">한국어</button>
+        <button type="button" id="btnEn" aria-pressed="false">English</button>
+      </div>
+    </div>
+
+    <h1 data-ko>AI 에이전트와 사용자가 실제 금액·원가를 계산하는 결정적 순간에 도달하세요</h1>
+    <h1 data-en>Reach Developers, Expats &amp; Decision-Makers at the Exact Moment of Calculation</h1>
+
+    <p class="mk-lead" data-ko>하루도구(Haru Tools)는 ChatGPT·Perplexity·Claude·Gemini 및 CLI/MCP 에이전트가 <strong>조건 프리필 딥링크(<code>?param=val&amp;compare=1</code>)</strong>로 사용자를 핸드오프하는 한·영 양방향 시뮬레이터 플랫폼입니다. 일반 블로그와 달리 사용자가 <strong>LLM API 예산, 연금·IRP 세액공제, 주담대 대환, 방한 환전·eSIM 비용</strong>을 직접 계산한 직후에 비침습 네이티브 스폰서 지면이 노출됩니다.</p>
+    <p class="mk-lead" data-en>Haru Tools is a bilingual suite of deterministic interactive calculators engineered for AI Search &amp; Agentic Handoff (<code>llms.txt</code>, <code>OpenAPI 3.1</code>, <code>WebMCP</code>, and <code>npx skills</code>). Unlike passive articles, every visitor is actively modeling real numbers—comparing GPT-4.1 vs. Claude token budgets, prompt-caching ROI, Korea travel eSIM/FX spreads, or Korean tax &amp; lease brackets—with zero invasive tracking cookies.</p>
+
+    <div class="mk-stats" aria-label="실시간 플랫폼 지표">
+      <div class="mk-stat">
+        <span data-ko>가동 중인 시뮬레이터</span><span data-en>Live Interactive Calculators</span>
+        <strong id="mTotalTools">150</strong>
+        <small id="mToolsSub">118 KO + 32 EN · 4 Playbooks</small>
+      </div>
+      <div class="mk-stat">
+        <span data-ko>에이전트 디스커버리 표면</span><span data-en>Agent Discovery Surfaces</span>
+        <strong>6 Channels</strong>
+        <small>llms.txt · MCP · Skills · OpenAPI · SSR</small>
+      </div>
+      <div class="mk-stat">
+        <span data-ko>실시간 웹·봇 누적 탐색</span><span data-en>Live Web &amp; Crawler Hits</span>
+        <strong id="mLiveHits">-</strong>
+        <small id="mLiveSub">Abacus 실시간 DB 연동</small>
+      </div>
+      <div class="mk-stat">
+        <span data-ko>GitHub 생태계 클론 (14일)</span><span data-en>GitHub Ecosystem Clones (14d)</span>
+        <strong id="mClones">46</strong>
+        <small id="mClonesSub">고유 클로너·에이전트 29곳</small>
+      </div>
+      <div class="mk-stat">
+        <span data-ko>AdBlock · 프라이버시 호환성</span><span data-en>AdBlock &amp; Privacy Resilience</span>
+        <strong>100% Native</strong>
+        <small data-ko>쿠키 0개 · CLS 0.00 정적 렌더링</small><small data-en>Zero cookies · 0.00 CLS static slot</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="mk-sec">
+    <h2 data-ko>카테고리별 타깃 오디언스 &amp; 스폰서십 버티컬 (4대 고관여 영역)</h2>
+    <h2 data-en>4 High-Intent Contextual Sponsorship Verticals</h2>
+    <p class="sub" data-ko>광고주의 서비스 성격에 맞는 특정 카테고리(또는 영문 <code>/en/</code> 전용 지면)만 선택해 단독 스폰서로 집행할 수 있습니다.</p>
+    <p class="sub" data-en>Sponsor an entire high-intent calculator cluster exclusively—across Korean, English (<code>/en/</code>), or both.</p>
+
+    <div class="v-grid">
+      <article class="v-card" data-cat="ai-finops">
+        <div class="v-head"><span class="v-badge">1 · AI &amp; Cloud FinOps (KO + EN)</span><span class="v-count">16 Pages (8 KO + 8 EN + Hub)</span></div>
+        <h3 data-ko>AI 엔지니어링 · LLM API · 클라우드 인프라</h3>
+        <h3 data-en>AI Engineering, LLM APIs &amp; Cloud Infrastructure</h3>
+        <p data-ko>GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek 토큰 견적, 프롬프트 캐싱·배치 손익분기, 멀티스텝 검색 에이전트 원가, $20/$200 월 구독 vs BYOK API, RAG 임베딩, GPU·Cloudflare R2 비용을 설계하는 실무 개발자·CTO 타깃.</p>
+        <p data-en>Reaches AI engineers and CTOs sizing GPT-4.1 vs. Claude Sonnet 4 vs. Gemini 2.5 bills, prompt-caching TTL break-evens, $20/$200 Agent Subscriptions vs. BYOK API, multi-step ReAct search costs, RAG embeddings, GPU rentals, and R2 storage.</p>
+        <div class="v-tags"><code>llm-budget</code><code>prompt-cache-cost</code><code>agent-search-cost</code><code>ai-plan-vs-api</code><code>gpu-hours</code><code>r2-cost</code></div>
+      </article>
+
+      <article class="v-card" data-cat="finance-tax">
+        <div class="v-head"><span class="v-badge">2 · Personal Finance, Pension &amp; Loans</span><span class="v-count">22+ Pages (KO + EN + Hub)</span></div>
+        <h3 data-ko>금융 · 연금저축/IRP · ISA · 대환대출</h3>
+        <h3 data-en>Banking, Pension/IRP Tax Credits, ISA &amp; Loan Refinancing</h3>
+        <p data-ko>연금저축·IRP 세액공제(16.5%/13.2%) 및 ISA 만기 전환, 주담대·전세대출 갈아타기(대환) 손익분기, 중도상환수수료, 해외주식 250만 양도세 손익통산, 예금자보호 1억 분산을 계산하는 금융 실수요자 타깃.</p>
+        <p data-en>Reaches high-intent savers and investors comparing Korean IRP/Pension 16.5% tax refunds, mortgage/Jeonse refinancing break-even months, ISA 9.9% loss-netting, overseas stock capital gains harvesting, and 100M KRW deposit protection.</p>
+        <div class="v-tags"><code>pension-irp-tax</code><code>loan-refinance-break</code><code>isa-tax-compare</code><code>capital-gains-check</code><code>loan-prepay-break</code><code>savings-pair</code></div>
+      </article>
+
+      <article class="v-card" data-cat="korea-travel">
+        <div class="v-head"><span class="v-badge">3 · Korea Inbound Travel &amp; Expat Fintech</span><span class="v-count">22+ Pages (EN + KO + Hub)</span></div>
+        <h3 data-ko>방한 외국인 여행 · 환전(트래블카드) · eSIM · 면세환급</h3>
+        <h3 data-en>Korea Inbound Travel, eSIMs, FX Cards &amp; Tourist VAT Refund</h3>
+        <p data-ko>인천공항 환전·ATM 수수료 vs 명동·트래블카드(WOWPASS) &amp; eSIM vs 로밍 비교, 서울 기후동행카드 관광권 vs 티머니 손익분기, 부가세 즉시·사후 환급, 광장·자갈치시장 한영 주문 카드를 사용하는 글로벌 방한 여행객 타깃.</p>
+        <p data-en>Ideal for Korea eSIM providers, prepaid FX cards (WOWPASS/Wise/Revolut), and OTAs. Reaches English-speaking tourists calculating Korea eSIM vs. roaming, Airport vs. Myeongdong FX spreads, Seoul Climate Card vs. T-money, and VAT refunds.</p>
+        <div class="v-tags"><code>en/korea-esim-exchange</code><code>en/korea-transit-pass</code><code>en/korea-tax-refund</code><code>en/incheon-transit-window</code></div>
+      </article>
+
+      <article class="v-card" data-cat="housing-loan">
+        <div class="v-head"><span class="v-badge">4 · Housing, Real Estate Tax &amp; Payroll</span><span class="v-count">30+ Pages (KO + EN + Hub)</span></div>
+        <h3 data-ko>주택 취득세 · 전월세 · 연봉 실수령 · 퇴직금</h3>
+        <h3 data-en>Korea Real Estate Acquisition Tax, Lease &amp; Expat Payroll</h3>
+        <p data-ko>주택 매매 취득세(6~9억 사선세율·생애최초 감면), 전세대출 vs 월세 세액공제, 서울 복비 상한, 연봉 4대보험 실수령액, 퇴직금 통상임금 하한, 실업급여·3.3% 세금 환급을 계산하는 직장인·입주 예정자 타깃.</p>
+        <p data-en>Reaches homebuyers, expat professionals, and HR users modeling Korean home acquisition tax, Jeonse vs. Wolse rent credits, Seoul realtor fee caps, 2026 Korean net salary (4-insurances), and statutory severance pay.</p>
+        <div class="v-tags"><code>home-acquisition-tax</code><code>jeonse-vs-wolse</code><code>salary-net-pay</code><code>severance-pay</code><code>freelance-tax-reserve</code></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="mk-sec">
+    <h2 data-ko>스폰서십 집행 포맷 (사용자 경험을 해치지 않는 클린 지면)</h2>
+    <h2 data-en>Clean, High-Trust Sponsorship Formats</h2>
+    <div class="fmt-grid">
+      <div class="fmt-box">
+        <strong data-ko>1. 계산 결과 하단 네이티브 스폰서 카드</strong>
+        <strong data-en>1. Post-Calculation Native Sponsor Card</strong>
+        <p data-ko>사용자가 계산 결과를 확인한 직후 시선이 머무는 하단 지면에 브랜드 로고·핵심 혜택 2줄·전용 랜딩 CTA 버튼을 정적 렌더링합니다(AdBlock 영향 없음, CLS 0).</p>
+        <p data-en>Static, zero-CLS native card rendered directly below the calculator result table and chart—100% immune to third-party cookie/script blockers.</p>
+      </div>
+      <div class="fmt-box">
+        <strong data-ko>2. 의사결정 플레이북 허브 단독 배너</strong>
+        <strong data-en>2. Decision Playbook Hub Featured Slot</strong>
+        <p data-ko>AI FinOps, 금융·절세, 주거·전월세, 방한 여행 4대 통합 플레이북 허브의 단계별 가이드와 마스터 비교표 사이에 단독 파트너로 노출됩니다.</p>
+        <p data-en>Featured placement between the step-by-step decision flowchart and master deep-link matrix on our 4 flagship Topic Hubs.</p>
+      </div>
+      <div class="fmt-box">
+        <strong data-ko>3. 공식 요금·상품 프리셋 스폰서 버튼</strong>
+        <strong data-en>3. Verified Preset Benchmark Integration</strong>
+        <p data-ko>검증된 공식 요금제·수수료율 기반인 경우 계산기 상단 예시 프리셋(예: 특정 LLM 게이트웨이 단가, 트래블카드 환율 스프레드)으로 정식 비교를 지원합니다(편향 없는 투명 산식 원칙 유지).</p>
+        <p data-en>For transparent pricing products (LLM routers, Korea eSIMs, FX cards), offer a one-click verified benchmark preset while preserving 100% neutral deterministic math.</p>
+      </div>
+    </div>
+
+    <div class="cta-panel">
+      <div>
+        <h2 data-ko>실시간 트래픽 대시보드 확인 및 스폰서십 문의</h2>
+        <h2 data-en>Inspect Live Traffic Telemetry &amp; Request Sponsorship</h2>
+        <p data-ko>하루도구는 모든 에이전트·크롤러·방문자 유입 통계를 실시간 공개 대시보드(<code>stats.html</code>)로 투명하게 운영합니다. 희망 카테고리·집행 기간(월 단위)·타깃 언어(KO/EN)를 남겨 주시면 빠르게 회신드립니다.</p>
+        <p data-en>Verify our real-time visitor, AI referral, and crawler metrics openly on <code>stats.html</code>, then open a sponsorship inquiry specifying your target vertical (KO, EN, or Global) and campaign duration.</p>
+      </div>
+      <div class="cta-btns">
+        <a class="cta-primary" id="btnSponsorIssue" href="https://github.com/minstar/haru-tools/issues/new?title=%5BSponsorship%20Inquiry%5D%20Category%20Partner&amp;body=Target%20Category%20(AI%20FinOps%20%2F%20Finance%20%2F%20Korea%20Travel%20%2F%20Housing)%3A%20%0ATarget%20Language%20(KO%20%2F%20EN%20%2F%20Both)%3A%20%0AProduct%20URL%3A%20%0AContact%20Email%3A%20" target="_blank" rel="noopener noreferrer">
+          <span data-ko>스폰서·제휴 문의 등록하기 →</span><span data-en>Open Sponsorship Inquiry →</span>
+        </a>
+        <a class="cta-sec" href="stats.html">
+          <span data-ko>실시간 통계 DB 열기</span><span data-en>View Live Traffic DB</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap author"><span><strong>하루도구 · Haru Tools</strong> Minbyul Jeong</span><nav aria-label="하단 메뉴"><a href="./">한국어 홈</a><a href="en/">English Hub</a><a href="stats.html">실시간 통계</a><a href="about.html#privacy">개인정보·광고 정책</a></nav></div></footer>
+<div role="status" id="status" hidden></div>
+<script src="site-config.js"></script>
+<script src="haru.js"></script>
+<script>
+(function(){
+  const sp=new URLSearchParams(location.search);
+  const setLang=(lang)=>{
+    const en=lang==='en';
+    document.documentElement.lang=en?'en':'ko';
+    document.getElementById('btnKo').setAttribute('aria-pressed',String(!en));
+    document.getElementById('btnEn').setAttribute('aria-pressed',String(en));
+  };
+  if(sp.get('lang')==='en'||(!sp.get('lang')&&/^en/i.test(navigator.language||'')))setLang('en');
+  document.getElementById('btnKo').onclick=()=>setLang('ko');
+  document.getElementById('btnEn').onclick=()=>setLang('en');
+
+  const cat=sp.get('cat');
+  if(cat){
+    const card=document.querySelector('.v-card[data-cat="'+cat+'"]');
+    if(card){card.classList.add('active');setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'center'}),150);}
+  }
+
+  // Hydrate live verified metrics from tools.json, telemetry-snapshot.json, and Abacus
+  const ns=((window.HARU_SITE&&window.HARU_SITE.counterNamespace)||'haru-tools-minstar-v1').trim();
+  const getAb=(k)=>fetch('https://abacus.jasoncameron.dev/get/'+encodeURIComponent(ns)+'/'+encodeURIComponent(k),{cache:'no-store'}).then(r=>r.ok?r.json():{value:0}).then(j=>Number(j.value)||0).catch(()=>0);
+
+  Promise.all([
+    fetch('tools.json').then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch('api/v1/telemetry-snapshot.json?t='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null),
+    getAb('pv_total'),
+    getAb('bot_total'),
+    getAb('headless_total')
+  ]).then(([tools,snap,abPv,abBot,abHead])=>{
+    if(tools){
+      const ko=Number(tools.totalKoreanTools)||118, en=Number(tools.totalEnglishTools)||32;
+      document.getElementById('mTotalTools').textContent=String(ko+en);
+      document.getElementById('mToolsSub').textContent=ko+' KO + '+en+' EN · 4 Playbooks';
+    }
+    const pv=Math.max(Number(snap?.kpis?.total_human_pageviews)||0, abPv);
+    const bots=Math.max(Number(snap?.kpis?.total_bot_crawls)||0, Math.max(abBot,abHead));
+    document.getElementById('mLiveHits').textContent=(pv+bots).toLocaleString();
+    document.getElementById('mLiveSub').textContent='Web '+pv.toLocaleString()+' · Crawlers '+bots.toLocaleString();
+    if(snap?.githubTraffic){
+      document.getElementById('mClones').textContent=Number(snap.githubTraffic.clones14d||46).toLocaleString();
+      document.getElementById('mClonesSub').textContent='Unique Cloners/Agents: '+Number(snap.githubTraffic.uniqueCloners14d||29).toLocaleString();
+    }
+  });
+})();
+</script>
+</body></html>

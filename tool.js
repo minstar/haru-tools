@@ -276,6 +276,12 @@ function initMonetizationAndAnalytics(toolId){
   }else if(isDarkAgent){
     trackEvent('ai_agent_referral',{agent_source:'dark_app_or_cli_agent',traffic_channel:'dark_agent_deeplink',tool_id:toolId,lang:IS_EN?'en':'ko',deeplink:true,param_count:nonUtmKeys.length,has_compare:sp.get('compare')==='1'});
   }
+  let mountedExternalAd=false;
+  const isDevOrEn=document.body.classList.contains('lab')||IS_EN;
+  const postResTarget=$('#results')?.parentElement?.querySelector('.muted')||$('#results');
+  const midTarget=$('#scenarios')||$('#reference');
+  const preRelTarget=$('.more');
+
   if(cfg.adsenseClient && /^ca-pub-\d{10,20}$/.test(cfg.adsenseClient)){
     if(!window.__haruAdScript){
       window.__haruAdScript=true;
@@ -285,6 +291,7 @@ function initMonetizationAndAnalytics(toolId){
       adScript.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+cfg.adsenseClient;
       document.head.appendChild(adScript);
     }
+    if(cfg.adsenseAutoAds!==false)mountedExternalAd=true;
     const slots=cfg.adsenseSlots||{};
     const mountSlot=(slotId,target,where)=>{
       if(!slotId||!target)return;
@@ -301,10 +308,88 @@ function initMonetizationAndAnalytics(toolId){
       wrap.append(cap,ins);
       if(where==='after')target.after(wrap);
       else if(where==='before')target.before(wrap);
+      mountedExternalAd=true;
       try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch{}
     };
-    mountSlot(slots.postResult,$('#results')?.parentElement?.querySelector('.muted')||$('#results'),'after');
-    mountSlot(slots.preRelated,$('.more'),'before');
+    mountSlot(slots.postResult,postResTarget,'after');
+    mountSlot(slots.midContent,midTarget,'after');
+    mountSlot(slots.preRelated,preRelTarget,'before');
+  }
+
+  if(cfg.ethicalAdsPublisher && isDevOrEn && preRelTarget){
+    if(!window.__haruEaScript){
+      window.__haruEaScript=true;
+      const ea=document.createElement('script');
+      ea.async=true;
+      ea.src='https://media.ethicalads.io/media/client/ethicalads.min.js';
+      document.head.appendChild(ea);
+    }
+    const eaWrap=make('aside','','ad-unit compact');
+    eaWrap.setAttribute('aria-label',IS_EN?'Developer Sponsor':'개발자 스폰서');
+    const eaDiv=document.createElement('div');
+    eaDiv.className='flat';
+    eaDiv.dataset.eaPublisher=String(cfg.ethicalAdsPublisher);
+    eaDiv.dataset.eaType='text';
+    eaWrap.append(eaDiv);
+    preRelTarget.before(eaWrap);
+    mountedExternalAd=true;
+  }
+
+  if(cfg.kakaoAdFitUnit && /^DAN-[A-Za-z0-9]+$/.test(cfg.kakaoAdFitUnit) && !IS_EN && preRelTarget){
+    const kaWrap=make('aside','','ad-unit compact');
+    kaWrap.setAttribute('aria-label','광고');
+    kaWrap.append(make('span',I18N.adLabel,'ad-label'));
+    const kaIns=document.createElement('ins');
+    kaIns.className='kakao_ad_area';
+    kaIns.style.display='none';
+    kaIns.dataset.adUnit=String(cfg.kakaoAdFitUnit);
+    kaIns.dataset.adWidth='320';
+    kaIns.dataset.adHeight='100';
+    kaWrap.append(kaIns);
+    preRelTarget.before(kaWrap);
+    if(!window.__haruAdFitScript){
+      window.__haruAdFitScript=true;
+      const kaS=document.createElement('script');
+      kaS.async=true;
+      kaS.src='https://t1.daumcdn.net/kas/static/ba.min.js';
+      document.body.appendChild(kaS);
+    }
+    mountedExternalAd=true;
+  }
+
+  if(!mountedExternalAd && cfg.sponsorFallback!==false && preRelTarget){
+    const cl=document.body.classList;
+    const vKey=cl.contains('lab')?'ai-finops':(cl.contains('money')?'finance-tax':(cl.contains('home')?'housing-loan':(cl.contains('travel')||cl.contains('transit')?'korea-travel':(cl.contains('desk')?'payroll-career':'general'))));
+    const copyMap=IS_EN?{
+      'ai-finops':['SPONSOR THIS AI FINOPS CALCULATOR','Reach AI engineers comparing GPT-4.1, Claude, Prompt Caching, Agents & Cloud GPU/R2 budgets','Zero-cookie contextual placement · View live traffic DB & media kit'],
+      'finance-tax':['SPONSOR THIS KOREA FINANCE CALCULATOR','Reach high-intent expats & investors modeling Korean tax, ISA, pension & banking','Zero-cookie contextual placement · View live traffic DB & media kit'],
+      'housing-loan':['SPONSOR THIS KOREA HOUSING CALCULATOR','Reach expats & homebuyers calculating Jeonse/Wolse, acquisition tax & brokerage caps','Zero-cookie contextual placement · View live traffic DB & media kit'],
+      'korea-travel':['SPONSOR THIS KOREA TRAVEL CALCULATOR','Reach inbound travelers planning Korea eSIMs, FX/WOWPASS, Climate Card & VAT refunds','Zero-cookie contextual placement · View live traffic DB & media kit'],
+      'payroll-career':['SPONSOR THIS KOREA PAYROLL CALCULATOR','Reach professionals & HR teams modeling Korean net salary, 4-insurances & severance','Zero-cookie contextual placement · View live traffic DB & media kit'],
+      'general':['PARTNER & SPONSORSHIP','Reach high-intent decision-makers right after interactive calculation','Zero-cookie contextual placement · View live traffic DB & media kit']
+    }:{
+      'ai-finops':['AI · 클라우드 FINOPS 카테고리 스폰서 지면','LLM API·프롬프트 캐싱·에이전트 인프라 의사결정 엔지니어에게 귀사 서비스를 소개하세요','쿠키 무사용 문맥 타깃 · 실시간 통계 DB 기반 미디어킷 보기'],
+      'finance-tax':['금융 · 연금 · 절세 카테고리 스폰서 지면','예적금·ISA·IRP 세액공제·대환대출을 직접 계산 중인 고관여 사용자에게 도달하세요','쿠키 무사용 문맥 타깃 · 실시간 통계 DB 기반 미디어킷 보기'],
+      'housing-loan':['주거 · 부동산 · 취득세 카테고리 스폰서 지면','전월세·매매 취득세·중개보수를 검증하는 실수요자에게 프롭테크·금융 상품을 알리세요','쿠키 무사용 문맥 타깃 · 실시간 통계 DB 기반 미디어킷 보기'],
+      'korea-travel':['방한 · 국내 여행 카테고리 스폰서 지면','교통패스·환전·eSIM·면세 환급을 계산하는 여행자에게 직접 도달하세요','쿠키 무사용 문맥 타깃 · 실시간 통계 DB 기반 미디어킷 보기'],
+      'payroll-career':['급여 · 퇴직금 · 세무 카테고리 스폰서 지면','연봉 실수령·퇴직금·실업급여·3.3% 세금을 정산 중인 직장인·프리랜서 타깃 지면','쿠키 무사용 문맥 타깃 · 실시간 통계 DB 기반 미디어킷 보기'],
+      'general':['하루도구 카테고리 스폰서 · 제휴 안내','계산 직후 의사결정 순간에 노출되는 비침습 네이티브 파트너 지면입니다','쿠키 무사용 문맥 타깃 · 실시간 통계 DB 기반 미디어킷 보기']
+    };
+    const [tagTxt,titleTxt,subTxt]=copyMap[vKey]||copyMap.general;
+    const spBox=make('aside','','sponsor-slot');
+    spBox.setAttribute('aria-label',IS_EN?'Sponsorship information':'스폰서 제휴 안내');
+    const meta=make('div','','sp-meta');
+    meta.append(make('span',tagTxt,'sp-tag'),make('strong',titleTxt,'sp-title'),make('span',subTxt,'sp-sub'));
+    const cta=make('a',IS_EN?'Advertise · Media Kit →':'광고·스폰서 문의 →','sp-cta');
+    cta.href=(IS_EN?'../advertise.html?lang=en&cat=':'advertise.html?cat=')+vKey;
+    cta.onclick=()=>{
+      const ns=(cfg.counterNamespace||'').trim();
+      if(ns && location.protocol!=='file:' && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname)){
+        hitAbacus(ns,['sponsor_click_total','sp_'+vKey]);
+      }
+    };
+    spBox.append(meta,cta);
+    preRelTarget.before(spBox);
   }
 }
 

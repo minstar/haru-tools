@@ -117,7 +117,7 @@ body.hub-travel{--tone:#0e5c86;--tint:#e5f4fc;--blue:#0e5c86;--accent-line:#bee0
   .hub-table caption span{display:block;margin:4px 0 0}
 }
 @media print{
-  .hub-jumps,.dl-chip code{display:none!important}
+  .hub-jumps,.dl-chip code,.ad-dir,.sponsor-dir{display:none!important}
   .hub-hero,.step-card,.hub-table-wrap,.rule-box,.faq-item{box-shadow:none;break-inside:avoid}
   .hub-table{min-width:0;font-size:9pt}
 }

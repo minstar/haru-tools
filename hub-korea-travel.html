@@ -43,8 +43,8 @@
     {
       "@type": "ItemList",
       "@id": "https://minstar.github.io/haru-tools/hub-korea-travel.html#tool-list",
-      "name": "방한·국내 여행 교통·환급·시장 시뮬레이터 10종 (Korea Travel Calculators)",
-      "numberOfItems": 10,
+      "name": "방한·국내 여행 교통·환전·환급·시장 시뮬레이터 11종 (Korea Travel Calculators)",
+      "numberOfItems": 11,
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "itemListElement": [
         {
@@ -116,6 +116,13 @@
           "name": "자갈치 한 상 · 자갈치시장 일행별 예상 결제액 (Jagalchi Market Bill Split)",
           "description": "활어 무게별 생선값(1kg/100g 기준)과 인당 초장집 상차림비·매운탕 조리비를 합산해 1인당 분담액과 한영 확인 문장을 산출합니다.",
           "url": "https://minstar.github.io/haru-tools/jagalchi-bill-split.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "방한 환전·데이터 계산기 · 공항 환전·ATM vs 트래블카드·명동 환전소 & eSIM·로밍 비교 (Korea FX & eSIM)",
+          "description": "인천공항 은행 환전 스프레드(3.8%)·해외카드 ATM 인출 수수료와 명동 환전소·무수수료 트래블카드(WOWPASS) 및 한국 eSIM vs 해외로밍 총비용을 비교합니다.",
+          "url": "https://minstar.github.io/haru-tools/korea-esim-exchange.html"
         }
       ]
     },
@@ -260,6 +267,7 @@
         <p>인천공항 경유 시 입국 심사(약 80~90분)와 재탑승 보안검색(150~180분)을 뺀 순수 가용 시간이 환승 투어 등록 마감 안에 드는지 먼저 확인하세요. 도심 진입이나 출국 시에는 일행 수·주차 일수별 자차·리무진 버스·택시 총액을 비교하고, 호텔 체크인 전 서울역 코인로커에 바퀴 포함 캐리어가 회전 수납되는지 점검합니다.</p>
         <div class="step-threshold" lang="en"><strong>EN Rule:</strong> For 1–2 travelers, airport buses or AREX win; for 3–4 travelers on a 4–6 day trip, long-term parking often beats bus fares. Rotate 20–24&Prime; bags 90&deg; before upgrading to oversized lockers.</div>
         <div class="step-links">
+          <a class="tool-pill" href="korea-esim-exchange.html">방한 환전·eSIM 계산기 (KO/EN) &rarr;</a>
           <a class="tool-pill" href="incheon-transit-window.html">인천 환승 시계 &rarr;</a>
           <a class="tool-pill" href="airport-fares.html">공항 가는 길</a>
           <a class="tool-pill" href="seoul-bag-fit.html">서울역 짐 한 칸</a>
@@ -315,7 +323,7 @@
   <section class="hub-section" id="matrix" aria-labelledby="sec-matrix">
     <div class="sec-head">
       <span class="sec-eyebrow">Master Scenario &amp; Deep-Link Matrix</span>
-      <h2 id="sec-matrix">방한·국내 여행 도구 10종 마스터 기준선 &amp; 원클릭 조건 딥링크 표</h2>
+      <h2 id="sec-matrix">방한·국내 여행 도구 11종 마스터 기준선 &amp; 원클릭 조건 딥링크 표</h2>
       <p>각 도구의 우측 딥링크(<code>&amp;compare=1</code>)를 클릭하면 한국어·영어 병기 결과와 기본 예시 대비 증감 폭을 즉시 확인할 수 있습니다.</p>
     </div>
 
@@ -331,6 +339,20 @@
           </tr>
         </thead>
         <tbody>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="korea-esim-exchange.html">방한 환전·데이터 계산기</a>
+              <span class="tool-sub">Korea FX (Airport vs Myeongdong/WOWPASS) &amp; eSIM vs Roaming</span>
+            </td>
+            <td class="hub-trap-cell">인천공항 창구 고스프레드(~3.8%) 전액 환전 + 해외 ATM 기기수수료(회당 3,600원) + 자국 통신사 일일 로밍(1.4만 원/일) 3중 수수료 누수 차단</td>
+            <td class="hub-bench-cell">6일 여행·현금 60만 기준 공항+ATM+로밍 <span class="bench-num">₩114,000</span> vs 공항 소액(5만)+도심/트래블카드+eSIM <span class="bench-num">₩27,750 (₩86,250 절약)</span></td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="en/korea-esim-exchange.html?trip_days=7&amp;cash_budget_krw=800000&amp;airport_spread_pct=3.8&amp;city_spread_pct=0.7&amp;atm_withdrawals=2&amp;roaming_day_krw=14000&amp;esim_total_krw=24000&amp;compare=1"><span>EN · 7-Day Trip ₩800k FX + eSIM vs Roaming</span><code>compare=1</code></a>
+                <a class="dl-chip" href="korea-esim-exchange.html?trip_days=10&amp;cash_budget_krw=1500000&amp;airport_spread_pct=4.0&amp;city_spread_pct=0.6&amp;atm_withdrawals=3&amp;roaming_day_krw=15000&amp;esim_total_krw=32000&amp;compare=1"><span>10일 가족 방한 · 150만 환전+데이터 절감</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
           <tr>
             <td class="hub-tool-cell">
               <a class="tool-name" href="korea-transit-pass.html">서울 교통패스 저울</a>

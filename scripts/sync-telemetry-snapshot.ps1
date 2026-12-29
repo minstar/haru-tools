@@ -147,13 +147,17 @@ if (([int]$kpis["noscript_bot_crawls"]) -gt 0) {
 
 # Sync flagship high-CPC calculators leaderboard
 $priorityTools = @(
+  @("ai-plan-vs-api","ko"), @("ai-plan-vs-api","en"),
   @("llm-budget","ko"), @("llm-budget","en"),
   @("agent-search-cost","ko"), @("agent-search-cost","en"),
   @("prompt-cache-cost","ko"), @("prompt-cache-cost","en"),
+  @("pension-irp-tax","ko"), @("pension-irp-tax","en"),
+  @("loan-refinance-break","ko"), @("loan-refinance-break","en"),
   @("salary-net-pay","ko"), @("salary-net-pay","en"),
   @("severance-pay","ko"), @("severance-pay","en"),
   @("home-acquisition-tax","ko"), @("home-acquisition-tax","en"),
   @("unemployment-benefit","ko"), @("annual-leave-pay","ko"), @("capital-gains-check","ko"),
+  @("korea-esim-exchange","ko"), @("korea-esim-exchange","en"),
   @("korea-transit-pass","ko"), @("korea-transit-pass","en"),
   @("korea-tax-refund","ko"), @("korea-tax-refund","en"),
   @("isa-tax-compare","ko"), @("jeonse-vs-wolse","ko"), @("loan-prepay-break","ko"), @("savings-pair","ko")

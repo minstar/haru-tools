@@ -42,8 +42,8 @@
     {
       "@type": "ItemList",
       "@id": "https://minstar.github.io/haru-tools/hub-ai-finops.html#tool-list",
-      "name": "AI·클라우드 FinOps 원가 시뮬레이터 7종",
-      "numberOfItems": 7,
+      "name": "AI·클라우드 FinOps 원가 시뮬레이터 8종",
+      "numberOfItems": 8,
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "itemListElement": [
         {
@@ -94,6 +94,13 @@
           "name": "저장소 청구서 · R2 표준 저장 요금 분해",
           "description": "Cloudflare R2 일평균 피크 저장량과 Class A·B 요청 무료 한도 차감 및 100만 단위 올림 과금을 분해합니다.",
           "url": "https://minstar.github.io/haru-tools/r2-cost.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "구독 대 API 손익분기표 · AI 코딩·검색 에이전트 월 정액($20·$200) vs API 종량제(BYOK) 비교기",
+          "description": "Claude Max/Pro·ChatGPT Pro/Plus·Cursor 월 구독료($20~$200)와 프롬프트 캐시 적중률이 반영된 BYOK API 종량제 실원가를 비교해 일일 손익분기 작업 수를 산출합니다.",
+          "url": "https://minstar.github.io/haru-tools/ai-plan-vs-api.html"
         }
       ]
     },
@@ -180,7 +187,7 @@
   </div>
 
   <section class="hub-hero" aria-labelledby="hub-title">
-    <div class="hub-kicker"><span>AI · CLOUD FINOPS PLAYBOOK</span> 7개 원가 시뮬레이터 통합 가이드</div>
+    <div class="hub-kicker"><span>AI · CLOUD FINOPS PLAYBOOK</span> 8개 원가 시뮬레이터 통합 가이드</div>
     <h1 id="hub-title">AI·클라우드 FinOps 설계 플레이북: 토큰·프롬프트 캐싱·에이전트 검색·GPU·R2 원가 가이드</h1>
     <p class="hub-lead">프로덕션 LLM 서비스의 월간 청구서는 단일 1M 토큰 단가표만으로 결정되지 않습니다. <strong>입·출력 토큰 가중치에 따른 베이스 모델 선별</strong>에서 출발해, <strong>프롬프트 캐싱 TTL·배치 50% 할인 손익분기</strong>, <strong>멀티스텝 검색 에이전트의 O(N²) 컨텍스트 누적 및 검색 API 수수료</strong>, 그리고 <strong>RAG 청크 재색인·R2 요청 올림 과금·CI 평가·GPU 셋업 유휴 비용</strong>까지 4단계 순서로 검증해야 실제 유닛 이코노믹스(Unit Economics)가 잡힙니다.</p>
 
@@ -234,6 +241,7 @@
         <div class="step-threshold"><strong>판정 기준:</strong> 라우터 앞단에서 태스크별 평균 입력·출력 토큰 수를 고정해 놓고 후보 모델 7종의 월간 총액을 먼저 줄 세운 뒤, 상위 2개 모델을 2단계 캐싱 검증으로 넘깁니다.</div>
         <div class="step-links">
           <a class="tool-pill" href="llm-budget.html">일곱 모델 견적서 열기 &rarr;</a>
+          <a class="tool-pill" href="ai-plan-vs-api.html">구독($20/$200) vs API 비교 &rarr;</a>
           <a class="tool-pill" href="llm-budget.html?monthly_reqs=50000&amp;input_tokens=1500&amp;output_tokens=3000&amp;compare=1">코드·추론 비중 시뮬레이션</a>
         </div>
       </article>
@@ -287,13 +295,13 @@
   <section class="hub-section" id="matrix" aria-labelledby="sec-matrix">
     <div class="sec-head">
       <span class="sec-eyebrow">Master Scenario &amp; Deep-Link Matrix</span>
-      <h2 id="sec-matrix">AI·개발 원가 도구 7종 마스터 기준선 &amp; 원클릭 조건 딥링크 표</h2>
+      <h2 id="sec-matrix">AI·개발 원가 도구 8종 마스터 기준선 &amp; 원클릭 조건 딥링크 표</h2>
       <p>각 도구의 우측 딥링크(<code>&amp;compare=1</code> 포함)를 클릭하면 기본 예시 결과와 실무 시나리오의 증감 폭이 브라우저에서 즉시 나란히 계산됩니다.</p>
     </div>
 
     <div class="hub-table-wrap">
       <table class="hub-table">
-        <caption>AI·클라우드 FinOps 시뮬레이터 7종 요약 및 파라미터 프리필 시나리오 <span>모든 계산은 서버 전송 없이 브라우저 로컬에서 실행됩니다</span></caption>
+        <caption>AI·클라우드 FinOps 시뮬레이터 8종 요약 및 파라미터 프리필 시나리오 <span>모든 계산은 서버 전송 없이 브라우저 로컬에서 실행됩니다</span></caption>
         <thead>
           <tr>
             <th scope="col" class="hub-tool-cell">도구 · 핵심 역할</th>
@@ -303,6 +311,20 @@
           </tr>
         </thead>
         <tbody>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="ai-plan-vs-api.html">구독 대 API 손익분기표</a>
+              <span class="tool-sub">월 정액($20·$100·$200) vs BYOK API 종량제 비교</span>
+            </td>
+            <td class="hub-trap-cell">프롬프트 캐시(75~85% 적중)가 적용되는 코딩·검색 에이전트 사용량을 무캐시 단가로 착각해 과도한 $200 플랜을 유지하거나, 반대로 헤비 에이전트 루프를 종량제로 돌려 요금 폭탄을 맞는 함정 해결</td>
+            <td class="hub-bench-cell">22일·일 18건(65k 입력/4.5k 출력, Sonnet 4 $3/$15, 캐시 75%) 기준 API 실원가 <span class="bench-num">$50.79/월</span> ($200 정액 대비 -$149 절약 · 무캐시 시 $103.95)</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="ai-plan-vs-api.html?sub_price_usd=200&amp;active_days=22&amp;tasks_per_day=45&amp;in_tokens_task=120000&amp;out_tokens_task=8000&amp;in_rate=3&amp;out_rate=15&amp;cache_hit_pct=75&amp;compare=1"><span>헤비 에이전트 일 45건 · $200 Max 역전 구간</span><code>compare=1</code></a>
+                <a class="dl-chip" href="ai-plan-vs-api.html?sub_price_usd=20&amp;active_days=20&amp;tasks_per_day=12&amp;in_tokens_task=40000&amp;out_tokens_task=2500&amp;in_rate=2&amp;out_rate=8&amp;cache_hit_pct=65&amp;compare=1"><span>$20 Pro 구독 vs GPT-4.1 BYOK 손익분기</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
           <tr>
             <td class="hub-tool-cell">
               <a class="tool-name" href="llm-budget.html">일곱 모델 견적서</a>

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
          "title": "Haru Tools (하루도구) Deep-Link Handoff & Static JSON API",
-         "description": "서버 비용 없는 정적 URL 쿼리 기반 계산기·시뮬레이터(114 KO + 28 EN) 및 /api/v1/* JSON 규격입니다. AI 에이전트가 사용자의 조건에 맞는 실행 링크(&compare=1)를 조합할 때 참조합니다.",
+         "description": "서버 비용 없는 정적 URL 쿼리 기반 계산기·시뮬레이터(118 KO + 32 EN) 및 /api/v1/* JSON 규격입니다. AI 에이전트가 사용자의 조건에 맞는 실행 링크(&compare=1)를 조합할 때 참조합니다.",
          "version": "1.2.0"
        },
   "servers": [
@@ -15,7 +15,7 @@
          "/": {
               "get": {
                     "operationId": "searchHaruToolsDirectory",
-                    "summary": "하루도구 전체 계산기·시뮬레이터 디렉터리 검색 (114 KO / 28 EN)",
+                    "summary": "하루도구 전체 계산기·시뮬레이터 디렉터리 검색 (118 KO / 32 EN)",
                     "parameters": [
                               {
                                 "name": "q",
@@ -44,7 +44,7 @@
          "/api/v1/index.json": {
                        "get": {
                              "operationId": "getHaruToolsCatalogIndex",
-                             "summary": "Retrieve full machine-readable catalog of 114 Korean and 28 English calculators",
+                             "summary": "Retrieve full machine-readable catalog of 118 Korean and 32 English calculators",
                              "responses": {
                                       "200": {
                                             "description": "JSON catalog with parameter keys, sample deep-links, and baseline summaries"
@@ -10330,6 +10330,394 @@
                                             "schema": {
                                                    "type": "number",
                                                    "default": "35000"
+                                                 }
+                                          },
+                                          {
+                                            "name": "compare",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "1 입력 시 기본 예시와 변경 폭 자동 비교",
+                                            "schema": {
+                                                   "type": "integer",
+                                                   "enum": [
+                                                          0,
+                                                          1
+                                                        ]
+                                                 }
+                                          }
+                                        ],
+                                "responses": {
+                                         "200": {
+                                               "description": "전달된 조건으로 즉시 계산된 인터랙티브 웹 도구 화면"
+                                             }
+                                       }
+                              }
+                        },
+         "/pension-irp-tax.html": {
+                        "get": {
+                              "operationId": "open_pension_irp_tax",
+                              "summary": "연금·IRP 세액공제 명세서 · 연금저축 600만·IRP 900만·ISA 전환 16.5% 연말정산 환급",
+                              "description": "총급여 5,500만 원 이하 근로자가 연금저축 600만·IRP 300만 원(합산 900만 원)을 납입하면 연말정산에서 16.5%(148.5만 원)를 환급받으며, ISA 만기 전환(10%·최대 300만 추가) 시 최대 1,200만 원까지 공제됩니다. 중도해지 16.5% 추징과 55세 이후 저율 연금과세(3.3~5.5%)를 비교하세요. — 사용자 조건이 미리 채워진 인터랙티브 시뮬레이터 링크를 생성합니다.",
+                              "parameters": [
+                                        {
+                                          "name": "salary_bracket",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "근로·종합소득 세액공제율 구간 [선택: 0=총급여 5,500만 이하 · 종합소득 4,500만 이하 (16.5%), 1=총급여 5,500만 초과 · 종합소득 4,500만 초과 (13.2%)]",
+                                          "schema": {
+                                                 "type": "string",
+                                                 "default": "0"
+                                               }
+                                        },
+                                        {
+                                          "name": "pension_contrib",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "연간 연금저축 납입액 (원)",
+                                          "schema": {
+                                                 "type": "number",
+                                                 "default": "6000000"
+                                               }
+                                        },
+                                        {
+                                          "name": "irp_contrib",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "연간 개인형 IRP 추가 납입액 (원)",
+                                          "schema": {
+                                                 "type": "number",
+                                                 "default": "3000000"
+                                               }
+                                        },
+                                        {
+                                          "name": "isa_rollover",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "ISA 만기 계좌 연금 전환 입금액 (60일 이내 이체분) (원)",
+                                          "schema": {
+                                                 "type": "number",
+                                                 "default": "0"
+                                               }
+                                        },
+                                        {
+                                          "name": "pension_age_tax",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "연금수령 개시 연령대 세율 [선택: 5.5=55~69세 연금수령 (연금소득세 5.5%), 4.4=70~79세 연금수령 (연금소득세 4.4%), 3.3=80세 이상 · 종신연금 (연금소득세 3.3%)]",
+                                          "schema": {
+                                                 "type": "string",
+                                                 "default": "5.5"
+                                               }
+                                        },
+                                        {
+                                          "name": "expected_return",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "연 기대 운용수익률 (1년 시뮬레이션) (%)",
+                                          "schema": {
+                                                 "type": "number",
+                                                 "default": "5.0"
+                                               }
+                                        },
+                                        {
+                                          "name": "compare",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "1 입력 시 기본 예시와 변경 폭 자동 비교",
+                                          "schema": {
+                                                 "type": "integer",
+                                                 "enum": [
+                                                        0,
+                                                        1
+                                                      ]
+                                               }
+                                        }
+                                      ],
+                              "responses": {
+                                       "200": {
+                                             "description": "전달된 조건으로 즉시 계산된 인터랙티브 웹 도구 화면"
+                                           }
+                                     }
+                            }
+                      },
+         "/loan-refinance-break.html": {
+                           "get": {
+                                 "operationId": "open_loan_refinance_break",
+                                 "summary": "대환대출 손익분기표 · 주담대·전세대출 갈아타기 중도상환수수료·인지세 회수 개월",
+                                 "description": "3억 원 주담대(연 4.7%→3.85%) 갈아타기 시 면제 10%·잔여 540일 기준 중도상환수수료 86.5만 원과 인지세 7.5만 원(총 94만 원)이 들지만, 월 21.25만 원 이자 절감으로 4개월 13일이면 본전을 회수하고 24개월 동안 416만 원을 순절감합니다. — 사용자 조건이 미리 채워진 인터랙티브 시뮬레이터 링크를 생성합니다.",
+                                 "parameters": [
+                                          {
+                                            "name": "loan_balance",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "갈아탈 대출 잔액 (원)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "300000000"
+                                                  }
+                                          },
+                                          {
+                                            "name": "cur_rate",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "현재 대출 금리 (연 %)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "4.7"
+                                                  }
+                                          },
+                                          {
+                                            "name": "new_rate",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "갈아탈 신규 금리 (연 %)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "3.85"
+                                                  }
+                                          },
+                                          {
+                                            "name": "fee_rate",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "기존 대출 중도상환수수료율 (%)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "0.65"
+                                                  }
+                                          },
+                                          {
+                                            "name": "fee_days_left",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "중도상환수수료 부과 잔여일수 (3년=1,095일) (일)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "540"
+                                                  }
+                                          },
+                                          {
+                                            "name": "free_pct",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "연간 중도상환수수료 면제 비율 (%)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "10"
+                                                  }
+                                          },
+                                          {
+                                            "name": "hold_months",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "대환 후 유지 예정 개월수 (개월)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "24"
+                                                  }
+                                          },
+                                          {
+                                            "name": "compare",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "1 입력 시 기본 예시와 변경 폭 자동 비교",
+                                            "schema": {
+                                                    "type": "integer",
+                                                    "enum": [
+                                                          0,
+                                                          1
+                                                        ]
+                                                  }
+                                          }
+                                        ],
+                                 "responses": {
+                                          "200": {
+                                                "description": "전달된 조건으로 즉시 계산된 인터랙티브 웹 도구 화면"
+                                              }
+                                        }
+                               }
+                         },
+         "/ai-plan-vs-api.html": {
+                        "get": {
+                              "operationId": "open_ai_plan_vs_api",
+                              "summary": "구독 대 API 손익분기표 · AI 코딩·검색 에이전트 월 정액($20·$200) vs API 종량제",
+                              "description": "하루 18건(건당 6.5만 입력·4,500 출력) Sonnet 4 에이전트는 캐시 75% 적용 시 월 API 요금이 $51.83에 그쳐 $200 정액 구독보다 월 $148.17(약 20.7만 원) 저렴하며 하루 70건부터 역전됩니다. 손익분기를 계산하세요. — 사용자 조건이 미리 채워진 인터랙티브 시뮬레이터 링크를 생성합니다.",
+                              "parameters": [
+                                       {
+                                         "name": "sub_price_usd",
+                                         "in": "query",
+                                         "required": false,
+                                         "description": "비교할 월 정액 구독료 (USD)",
+                                         "schema": {
+                                                 "type": "number",
+                                                 "default": "200"
+                                               }
+                                       },
+                                       {
+                                         "name": "active_days",
+                                         "in": "query",
+                                         "required": false,
+                                         "description": "월 실제 에이전트 사용 일수 (일)",
+                                         "schema": {
+                                                 "type": "number",
+                                                 "default": "22"
+                                               }
+                                       },
+                                       {
+                                         "name": "tasks_per_day",
+                                         "in": "query",
+                                         "required": false,
+                                         "description": "하루 평균 에이전트 작업·세션 수 (건)",
+                                         "schema": {
+                                                 "type": "number",
+                                                 "default": "18"
+                                               }
+                                       },
+                                       {
+                                         "name": "in_tokens_task",
+                                         "in": "query",
+                                         "required": false,
+                                         "description": "작업 1건당 누적 입력 토큰 수 (멀티턴 포함) (토큰)",
+                                         "schema": {
+                                                 "type": "number",
+                                                 "default": "65000"
+                                               }
+                                       },
+                                       {
+                                         "name": "out_tokens_task",
+                                         "in": "query",
+                                         "required": false,
+                                         "description": "작업 1건당 누적 출력·추론 토큰 수 (토큰)",
+                                         "schema": {
+                                                 "type": "number",
+                                                 "default": "4500"
+                                               }
+                                       },
+                                       {
+                                         "name": "in_rate",
+                                         "in": "query",
+                                         "required": false,
+                                         "description": "API 기본 입력 단가 ($/1M)",
+                                         "schema": {
+                                                 "type": "number",
+                                                 "default": "3.0"
+                                               }
+                                       },
+                                       {
+                                         "name": "out_rate",
+                                         "in": "query",
+                                         "required": false,
+                                         "description": "API 출력 단가 ($/1M)",
+                                         "schema": {
+                                                 "type": "number",
+                                                 "default": "15.0"
+                                               }
+                                       },
+                                       {
+                                         "name": "cache_hit_pct",
+                                         "in": "query",
+                                         "required": false,
+                                         "description": "프롬프트 캐시 적중 비율 (적중분 90% 할인 반영) (%)",
+                                         "schema": {
+                                                 "type": "number",
+                                                 "default": "75"
+                                               }
+                                       },
+                                       {
+                                         "name": "compare",
+                                         "in": "query",
+                                         "required": false,
+                                         "description": "1 입력 시 기본 예시와 변경 폭 자동 비교",
+                                         "schema": {
+                                                 "type": "integer",
+                                                 "enum": [
+                                                       0,
+                                                       1
+                                                     ]
+                                               }
+                                       }
+                                     ],
+                              "responses": {
+                                       "200": {
+                                             "description": "전달된 조건으로 즉시 계산된 인터랙티브 웹 도구 화면"
+                                           }
+                                     }
+                            }
+                      },
+         "/korea-esim-exchange.html": {
+                          "get": {
+                                "operationId": "open_korea_esim_exchange",
+                                "summary": "방한 환전·데이터 계산기 · 공항 환전·ATM vs 트래블카드·명동 환전소 & eSIM·로밍 비교",
+                                "description": "6일 한국 여행(환전 60만 원·ATM 2회·1일 로밍 1.4만 원) 시 공항 환전+로밍 수수료는 114,000원이지만, 공항 5만 원 시드+명동·트래블카드(0.7%)+방한 eSIM(2.2만 원) 조합은 27,750원으로 86,250원($61.61)을 아낍니다. — 사용자 조건이 미리 채워진 인터랙티브 시뮬레이터 링크를 생성합니다.",
+                                "parameters": [
+                                          {
+                                            "name": "trip_days",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "한국 체류 일수 (일)",
+                                            "schema": {
+                                                   "type": "number",
+                                                   "default": "6"
+                                                 }
+                                          },
+                                          {
+                                            "name": "cash_budget_krw",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "현금·선불 충전 환전 예산 (원)",
+                                            "schema": {
+                                                   "type": "number",
+                                                   "default": "600000"
+                                                 }
+                                          },
+                                          {
+                                            "name": "airport_spread_pct",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "공항 은행 환전 수수료율·스프레드 (%)",
+                                            "schema": {
+                                                   "type": "number",
+                                                   "default": "3.8"
+                                                 }
+                                          },
+                                          {
+                                            "name": "city_spread_pct",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "도심 사설환전소·트래블카드 스프레드 (%)",
+                                            "schema": {
+                                                   "type": "number",
+                                                   "default": "0.7"
+                                                 }
+                                          },
+                                          {
+                                            "name": "atm_withdrawals",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "해외카드 한국 ATM 인출 횟수 (회당 기기수수료 3,600원 기준) (회)",
+                                            "schema": {
+                                                   "type": "number",
+                                                   "default": "2"
+                                                 }
+                                          },
+                                          {
+                                            "name": "roaming_day_krw",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "자국 통신사 해외로밍 1일 요금 (원)",
+                                            "schema": {
+                                                   "type": "number",
+                                                   "default": "14000"
+                                                 }
+                                          },
+                                          {
+                                            "name": "esim_total_krw",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "방한 무제한·대용량 eSIM 총 요금 (원)",
+                                            "schema": {
+                                                   "type": "number",
+                                                   "default": "22000"
                                                  }
                                           },
                                           {

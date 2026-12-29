@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko" style="--ink:#152c42;--accent:#1a558b;--shade:#e4effa;--paper:#fbfcfe"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대환대출 손익분기표 · 주담대·전세대출 갈아타기 중도상환수수료·인지세 회수 개월 계산기 · 하루도구</title><meta name="description" content="3억 원 주담대(연 4.7%→3.85%) 갈아타기 시 면제 10%·잔여 540일 기준 중도상환수수료 86.5만 원과 인지세 7.5만 원(총 94만 원)이 들지만, 월 21.25만 원 이자 절감으로 4개월 13일이면 본전을 회수하고 24개월 동안 416만 원을 순절감합니다."><meta name="theme-color" content="#fbfcfe"><meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://minstar.github.io/haru-tools/loan-refinance-break.html"><meta property="article:modified_time" content="2026-12-29"><link rel="alternate" type="application/json" title="Tool JSON Schema" href="https://minstar.github.io/haru-tools/api/v1/tools/loan-refinance-break.json"><link rel="alternate" type="application/atom+xml" title="Haru Tools Feed" href="https://minstar.github.io/haru-tools/feed.xml"><link rel="alternate" hreflang="ko" href="https://minstar.github.io/haru-tools/loan-refinance-break.html"><link rel="alternate" hreflang="en" href="https://minstar.github.io/haru-tools/en/loan-refinance-break.html"><link rel="alternate" hreflang="x-default" href="https://minstar.github.io/haru-tools/en/loan-refinance-break.html"><link rel="icon" type="image/svg+xml" href="mark.svg">
+<meta property="og:title" content="대환대출 손익분기표 · 주담대·전세대출 갈아타기 중도상환수수료·인지세 회수 개월 계산기 · 하루도구"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:description" content="3억 원 주담대(연 4.7%→3.85%) 갈아타기 시 면제 10%·잔여 540일 기준 중도상환수수료 86.5만 원과 인지세 7.5만 원(총 94만 원)이 들지만, 월 21.25만 원 이자 절감으로 4개월 13일이면 본전을 회수하고 24개월 동안 416만 원을 순절감합니다."><meta property="og:url" content="https://minstar.github.io/haru-tools/loan-refinance-break.html"><meta property="og:image" content="https://minstar.github.io/haru-tools/assets/art/loan-refinance-break.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"url":"https://minstar.github.io/haru-tools/loan-refinance-break.html","description":"3억 원 주담대(연 4.7%→3.85%) 갈아타기 시 면제 10%·잔여 540일 기준 중도상환수수료 86.5만 원과 인지세 7.5만 원(총 94만 원)이 들지만, 월 21.25만 원 이자 절감으로 4개월 13일이면 본전을 회수하고 24개월 동안 416만 원을 순절감합니다.","@type":"WebApplication","potentialAction":{"target":{"actionPlatform":["http://schema.org/DesktopWebPlatform","http://schema.org/MobileWebPlatform"],"urlTemplate":"loan_balance={loan_balance}\u0026cur_rate={cur_rate}\u0026new_rate={new_rate}\u0026fee_rate={fee_rate}\u0026fee_days_left={fee_days_left}\u0026free_pct={free_pct}\u0026hold_months={hold_months}","@type":"EntryPoint"},"@type":"AssessAction"},"dateModified":"2026-12-29","applicationCategory":"FinanceApplication","name":"대환대출 손익분기표 · 주담대·전세대출 갈아타기 중도상환수수료·인지세 회수 개월 계산기 · 하루도구","offers":{"price":"0","priceCurrency":"KRW","@type":"Offer"},"inLanguage":"ko-KR","operatingSystem":"Any","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"position":1,"name":"하루도구","item":"https://minstar.github.io/haru-tools/","@type":"ListItem"},{"position":2,"name":"금융·저축","item":"https://minstar.github.io/haru-tools/hub-finance-tax.html","@type":"ListItem"},{"position":3,"name":"대환대출 손익분기표","item":"https://minstar.github.io/haru-tools/loan-refinance-break.html","@type":"ListItem"}]},{"mainEntity":[{"acceptedAnswer":{"text":"연간 10% 면제 한도와 잔존일수(1,095일 비례)가 반영된 기존 대출 중도상환수수료에 금액 구간별 인지세(차주 50% 부담분)를 더해, 금리 인하로 줄어드는 월 이자가 몇 개월·며칠 만에 초기 비용을 넘어서는지 계산합니다. (기본 예시 계산: 초기 대환 비용 합계 (수수료+인지세): 940,479원 (중도상환수수료 865,479원 + 인지세 75,000원), 월 이자 절감액 (현재 → 신규): 월 212,500원 절감 (1,175,000원 → 962,500원 · −0.85%p))","@type":"Answer"},"name":"중도상환수수료와 인지세를 내고 대출을 갈아타면 몇 개월 만에 본전을 뽑을까요?","@type":"Question"},{"acceptedAnswer":{"text":"대출 갈아타기는 신규 대출 약정을 새로 체결하는 것이므로 5,000만 원 초과 시 인지세가 다시 발생합니다. 예를 들어 잔액이 1억 100만 원이면 차주 인지세가 75,000원이지만, 여유 자금 100만 원만 먼저 상환해 대환 원금을 1억 원 이하로 낮추면 인지세가 35,000원으로 절반 넘게 줄어듭니다.","@type":"Answer"},"name":"5천만·1억 원 경계에서 계단식으로 붙는 인지세","@type":"Question"}],"@type":"FAQPage"}]}</script>
+<link rel="stylesheet" href="tool.css"></head><body id="top" class="money">
+<a class="skip" href="#tool">도구로 바로 가기</a><header><div class="bar wrap"><a class="mark" href="#top"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M4 9V7l8-4 8 4v2M6 12v6m6-6v6m6-6v6M3 21h18"/></svg></i>대환대출 손익분기표</a><nav aria-label="이 페이지에서"><a href="#tool">손익분기 계산</a><a href="#guide">체크리스트</a><a href="#reference">인지세·수수료표</a><a href="#read">산식과 조건 읽기</a></nav><div class="utilities"><a class="lang-pill" href="en/loan-refinance-break.html" hreflang="en" title="English version">EN</a><button id="bigger" aria-pressed="false">큰 글씨</button><button id="share" aria-label="이 페이지 주소 복사"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H4v16h16V10M13 11l8-8m-6 0h6v6"/></svg><span>공유</span></button><button data-star="116" aria-label="이 페이지 저장" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>저장</span></button></div></div></header>
+<main><section class="hero"><div class="wrap heroInner"><div class="heroText"><div class="kicker">주담대·전세대출 갈아타기 중도상환수수료·인지세 회수 개월 계산기</div><h1>중도상환수수료와 인지세를 내고 대출을 갈아타면 몇 개월 만에 본전을 뽑을까요?</h1>
+ <p class="intro">연간 10% 면제 한도와 잔존일수(1,095일 비례)가 반영된 기존 대출 중도상환수수료에 금액 구간별 인지세(차주 50% 부담분)를 더해, 금리 인하로 줄어드는 월 이자가 몇 개월·며칠 만에 초기 비용을 넘어서는지 계산합니다.</p>
+ <div class="links"><a class="mainlink" href="#tool">대환 손익분기 계산하기 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="go" href="#reference">2026 인지세 구간·중도상환수수료 기준표 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+ <div class="brief"><span id="liveterm">유지 기간 대환 순이득 (이자절감 − 비용)</span><b id="livevalue">4,159,521원 순이득 (24개월 총 절감 5,100,000원)</b></div></div>
+ <figure class="art"><img src="assets/art/loan-refinance-break.svg" width="384" height="340" fetchpriority="high" alt="기존 고금리 대출의 중도상환수수료·인지세 초기 비용과 신규 저금리 대환대출의 월 이자 절감 손익분기 회수 개월을 비교하는 일러스트"></figure></div></section><noscript><p class="wrap">계산이나 연습을 하려면 자바스크립트를 켜 주세요. 아래 인지세법 대출 금액별 세액표와 중도상환수수료 일할 체감 산식은 그대로 읽을 수 있습니다.</p><img class="haru-ns-px" src="https://abacus.jasoncameron.dev/hit/haru-tools-minstar-v1/bot_noscript" alt="" width="1" height="1" style="display:none"></noscript>
+<section class="work wrap" id="tool"><div class="worktop"><div><span class="overline">금융·저축</span><h2>주담대·전세대출 갈아타기 비용 회수 기간 및 순절감액</h2></div><div id="demos" role="group" aria-label="예시 선택"><button aria-pressed="true">주담대 3억 (4.7%→3.85%)</button><button aria-pressed="false">전세대출 2억 (면제 0%)</button><button aria-pressed="false">고액 주담대 6억 (만료 120일 전)</button></div></div><div class="workgrid"><form id="inputs" autocomplete="off" action="#results"><div class="row"><h3>대출 잔액과 금리·수수료 조건</h3><button class="bare" id="reset" type="button">처음으로</button></div><p class="warning">동일 원금 기준 월 이자 차액(단리 벤치마크)으로 초기 갈아타기 비용(중도상환수수료 + 차주 인지세 50%)을 회수하는 표준 손익분기 산식입니다. 주담대 대환 시 기존 근저당 말소비용(약 3~6만 원)이나 국민주택채권 할인액이 추가될 수 있습니다.</p>
+ <div class="fields"><h3>갈아탈 대출 원금 및 금리 비교</h3>
+<label class="field wide">갈아탈 대출 잔액<span class="control"><input data-param="loan_balance" id="f0" type="number" value="300000000" min="1000000" max="3000000000" step="1000000" inputmode="numeric" required><small>원</small></span></label>
+<label class="field">현재 대출 금리<span class="control"><input data-param="cur_rate" id="f1" type="number" value="4.7" min="0.5" max="20" step="0.01" inputmode="decimal" required><small>연 %</small></span></label>
+<label class="field">갈아탈 신규 금리<span class="control"><input data-param="new_rate" id="f2" type="number" value="3.85" min="0.5" max="20" step="0.01" inputmode="decimal" required><small>연 %</small></span></label>
+<h3>중도상환수수료 및 유지 기간</h3>
+<label class="field">기존 대출 중도상환수수료율<span class="control"><input data-param="fee_rate" id="f3" type="number" value="0.65" min="0" max="3" step="0.01" inputmode="decimal" required><small>%</small></span></label>
+<label class="field">중도상환수수료 부과 잔여일수 (3년=1,095일)<span class="control"><input data-param="fee_days_left" id="f4" type="number" value="540" min="0" max="1095" step="10" inputmode="numeric" required><small>일</small></span></label>
+<label class="field">연간 중도상환수수료 면제 비율<span class="control"><input data-param="free_pct" id="f5" type="number" value="10" min="0" max="100" step="5" inputmode="decimal" required><small>%</small></span></label>
+<label class="field">대환 후 유지 예정 개월수<span class="control"><input data-param="hold_months" id="f6" type="number" value="24" min="1" max="360" step="1" inputmode="numeric" required><small>개월</small></span></label></div>
+ <button class="mainlink submit" type="submit">대환 손익분기 명세 보기 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></form><div class="right"><section id="results" aria-label="대환대출 손익분기 명세" tabindex="-1"><div class="row"><h3>대환대출 손익분기 명세</h3><span class="stamp" id="state">예시</span></div><dl id="rows" aria-live="polite"><div><dt>초기 대환 비용 합계 (수수료+인지세)</dt><dd>940,479원 (중도상환수수료 865,479원 + 인지세 75,000원)</dd></div><div><dt>월 이자 절감액 (현재 → 신규)</dt><dd>월 212,500원 절감 (1,175,000원 → 962,500원 · −0.85%p)</dd></div><div><dt>비용 회수 손익분기 기간</dt><dd>4개월 13일 (약 135일 · 24개월 내 회수 완료)</dd></div><div class="key"><dt>유지 기간 대환 순이득 (이자절감 − 비용)</dt><dd>4,159,521원 순이득 (24개월 총 절감 5,100,000원)</dd></div><div><dt>손익분기 신규 상한금리 (최소 인하폭)</dt><dd>연 4.54% 미만 (최소 0.16%p 이상 인하 필요)</dd></div><div><dt>인지세 구간 · 수수료 면제원금</dt><dd>1억 초과~10억 이하 (차주 50%분 75,000원) · 면제 30,000,000원</dd></div></dl>
+ <div id="graphic"></div><div id="extra"></div>
+ <div class="actions"><button id="snap" class="pill hot">결과 비교하기</button><button class="pill" id="copy">결과 복사</button><button class="pill" id="print">인쇄</button></div></section>
+ <aside id="comparison" hidden><div class="row"><h3 id="freezeTitle"></h3><button class="bare" id="unsnap">지우기</button></div><dl id="frozen"></dl><div id="compared"></div></aside>
+ <div class="muted">비교할 결과는 이 탭을 새로고침하면 사라집니다. 입력값은 서버로 전송하지 않습니다.</div></div></div></section>
+<section class="wrap essay" id="guide"><div><span class="overline">Refinancing notes</span><h2>수수료 면제일(3년)까지 기다릴지, 지금 바로 갈아탈지 결정하는 법</h2><p>실비용 기반 중도상환수수료 개편으로 은행권 주담대 수수료율이 0.6%~0.7%대로 낮아지면서, 금리 차이가 0.5%p 이상 벌어졌다면 3년 만료일을 기다리는 동안 더 내는 고금리 이자가 중도상환수수료보다 훨씬 커지는 경우가 많습니다. 다만 전세대출 갈아타기는 임대차계약 기간 절반 경과 전 또는 갱신 시점 등 보증기관(HF·HUG·SGI)별 신청 가능 기간 제한이 있으므로 타이밍을 먼저 확인해야 합니다.</p></div>
+ <div class="toCheck"><div class="row"><h3>대환대출 실행 전 점검</h3><span id="done" role="status">0 / 4</span></div><div class="track"><span id="meter"></span></div><div id="tasks"><label><input type="checkbox" autocomplete="off"><span>신규 우대금리 조건(급여이체·신용카드 실적·자동이체 등)을 매달 실제로 채울 수 있는지 확인</span></label><label><input type="checkbox" autocomplete="off"><span>전세대출 대환 시 보증기관(HF·HUG·SGI) 동일 여부 및 추가 보증료 정산·환급 확인</span></label><label><input type="checkbox" autocomplete="off"><span>주담대 갈아타기 시 장기주택저당차입금 이자상환액 연말정산 소득공제 승계 요건 점검</span></label><label><input type="checkbox" autocomplete="off"><span>스트레스 DSR 적용으로 대환 한도가 기존 잔액보다 줄어들지 않는지 사전 한도조회 완료</span></label></div><button id="startOver" class="bare">체크 지우기</button></div></section>
+<section class="wrap ref-box" id="reference"><h2>2026 대환대출 중도상환수수료 산식 및 인지세법 구간별 부담액 표</h2><p class="ref-lead">금융위원회 실비용 중도상환수수료 기준(약정 3년=1,095일 일할 체감)과 인지세법 제3조에 따른 대출 약정 금액별 차주·은행 50:50 분담 세액표입니다.</p>
+<div class="table-wrap"><table class="ref-table"><thead><tr><th scope="col">대출 약정 금액 구간</th><th scope="col">법정 총 인지세</th><th scope="col">차주 부담분 (50%)</th><th scope="col">금융기관 부담분 (50%)</th></tr></thead><tbody>
+<tr><td><strong>5,000만 원 이하</strong></td><td>비과세 (0원)</td><td><strong>0원</strong></td><td>0원</td></tr>
+<tr><td><strong>5,000만 원 초과 ~ 1억 원 이하</strong></td><td>70,000원</td><td><strong>35,000원</strong></td><td>35,000원</td></tr>
+<tr><td><strong>1억 원 초과 ~ 10억 원 이하</strong></td><td>150,000원</td><td><strong>75,000원</strong></td><td>75,000원</td></tr>
+<tr><td><strong>10억 원 초과</strong></td><td>350,000원</td><td><strong>175,000원</strong></td><td>175,000원</td></tr>
+</tbody></table></div>
+<div class="table-wrap" style="margin-top:14px"><table class="ref-table"><thead><tr><th scope="col">대환 점검 항목</th><th scope="col">적용 산식 · 실무 기준</th><th scope="col">2026 참고 범위 및 유의사항</th></tr></thead><tbody>
+<tr><td><strong>중도상환수수료 일할 산식</strong></td><td><code>대출잔액 × (1 − 면제비율) × 수수료율 × (잔여일수 ÷ 1,095)</code></td><td>실행 후 3년(1,095일) 경과 시 대부분 면제 · 윤년 포함 약정일수(1,096일) 미세 차이 가능</td></tr>
+<tr><td><strong>은행권 실비용 수수료율</strong></td><td>자금운용 차질 손실 + 대출 행정·모집 실비용만 부과</td><td>주담대 약 <strong>0.55%~0.75%</strong> · 전세/신용 약 <strong>0.1%~0.6%</strong> (기존 약정 시점별 상이)</td></tr>
+<tr><td><strong>연간 수수료 면제 한도</strong></td><td>매년 최초 대출금(또는 연초 잔액)의 일정 비율 수수료 면제</td><td>시중은행 주담대 통상 <strong>연 10%</strong> 면제 (대환 전액 상환 시에도 미사용 면제한도 우선 차감 확인)</td></tr>
+<tr><td><strong>등기·채권 부대비용</strong></td><td>신규 근저당 설정비(은행 부담) vs 기존 근저당 말소·국민주택채권 할인</td><td>기존 근저당 말소등기비(약 3~6만 원) 및 설정최고액 기준 채권 즉시매도 할인비용은 차주 부담 가능</td></tr>
+</tbody></table></div>
+<p class="ref-note">※ 온라인·원스톱 대환대출 인프라(주담대·전세대출·신용대출 갈아타기) 이용 가능 시간은 영업일 중 금융결제원 중계 시간대 기준이며, 디딤돌·버팀목 등 저금리 정책상품 및 중도금 집단대출은 갈아타기 제한 대상일 수 있습니다.</p>
+<details class="agent-spec"><summary>조건 딥링크 · AI 검색 연동 파라미터 규격</summary><p class="muted">URL 쿼리에 아래 파라미터를 붙여 열면 해당 조건이 즉시 입력·계산됩니다(<code>&amp;compare=1</code> 추가 시 기본 예시와 자동 비교).</p><p style="margin-top:8px"><code>loan_balance={loan_balance}&amp;cur_rate={cur_rate}&amp;new_rate={new_rate}&amp;fee_rate={fee_rate}&amp;fee_days_left={fee_days_left}&amp;free_pct={free_pct}&amp;hold_months={hold_months}</code></p><ul><li><code>loan_balance</code> — 갈아탈 대출 잔액 (원) · 기본값 <code>300000000</code></li><li><code>cur_rate</code> — 현재 대출 금리 (연 %) · 기본값 <code>4.7</code></li><li><code>new_rate</code> — 갈아탈 신규 금리 (연 %) · 기본값 <code>3.85</code></li><li><code>fee_rate</code> — 기존 대출 중도상환수수료율 (%) · 기본값 <code>0.65</code></li><li><code>fee_days_left</code> — 중도상환수수료 부과 잔여일수 (3년=1,095일) (일) · 기본값 <code>540</code></li><li><code>free_pct</code> — 연간 중도상환수수료 면제 비율 (%) · 기본값 <code>10</code></li><li><code>hold_months</code> — 대환 후 유지 예정 개월수 (개월) · 기본값 <code>24</code></li></ul></details></section>
+<section class="wrap ref-box scenario-matrix" id="scenarios"><h2>조건 구간별 빠른 계산표 (갈아탈 대출 잔액 기준)</h2><p class="ref-lead">나머지 조건은 기본 예시로 두고 '갈아탈 대출 잔액'만 바꿨을 때의 사전 계산 결과입니다. 행 우측 링크를 누르면 해당 조건이 입력된 비교 화면이 바로 열립니다.</p><div class="table-wrap"><table class="ref-table"><thead><tr><th>갈아탈 대출 잔액</th><th>유지 기간 대환 순이득 (이자절감 − 비용)</th><th>초기 대환 비용 합계 (수수료+인지세)</th><th>맞춤 시뮬레이션</th></tr></thead><tbody><tr><td><strong>120,000,000 원</strong></td><td>1,618,808원 순이득 (24개월 총 절감 2,040,000원)</td><td>421,192원 (중도상환수수료 346,192원 + 인지세 75,000원)</td><td><a class="tool-link" href="loan-refinance-break.html?loan_balance=120000000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>210,000,000 원</strong></td><td>2,889,164원 순이득 (24개월 총 절감 3,570,000원)</td><td>680,836원 (중도상환수수료 605,836원 + 인지세 75,000원)</td><td><a class="tool-link" href="loan-refinance-break.html?loan_balance=210000000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>300,000,000 원</strong></td><td>4,159,521원 순이득 (24개월 총 절감 5,100,000원)</td><td>940,479원 (중도상환수수료 865,479원 + 인지세 75,000원)</td><td><a class="tool-link" href="loan-refinance-break.html?loan_balance=300000000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>600,000,000 원</strong></td><td>8,394,041원 순이득 (24개월 총 절감 10,200,000원)</td><td>1,805,959원 (중도상환수수료 1,730,959원 + 인지세 75,000원)</td><td><a class="tool-link" href="loan-refinance-break.html?loan_balance=600000000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>1,200,000,000 원</strong></td><td>16,763,082원 순이득 (24개월 총 절감 20,400,000원)</td><td>3,636,918원 (중도상환수수료 3,461,918원 + 인지세 175,000원)</td><td><a class="tool-link" href="loan-refinance-break.html?loan_balance=1200000000&amp;compare=1#tool">이 조건 열기 →</a></td></tr></tbody></table></div></section><section class="wrap notes" id="read"><h2>대환 손익분기와 승계 조건 읽기</h2><p class="cite-capsule" data-agent-summary="true"><strong>핵심 계산 기준:</strong> 기존 대출 중도상환수수료(잔액×(1−연간면제율)×요율×잔여일수/1,095일)와 인지세법상 차주 50% 부담분(5천만 이하 0원, 1억 이하 3.5만, 10억 이하 7.5만, 10억 초과 17.5만 원)을 합산한 초기 대환비용을 월 이자 절감액으로 나누어 손익분기 회수 기간과 유지 기간 순절감액을 구합니다.</p><div class="explain"><article><span class="num">01</span><h3>5천만·1억 원 경계에서 계단식으로 붙는 인지세</h3><p>대출 갈아타기는 신규 대출 약정을 새로 체결하는 것이므로 5,000만 원 초과 시 인지세가 다시 발생합니다. 예를 들어 잔액이 1억 100만 원이면 차주 인지세가 75,000원이지만, 여유 자금 100만 원만 먼저 상환해 대환 원금을 1억 원 이하로 낮추면 인지세가 35,000원으로 절반 넘게 줄어듭니다.</p></article><article><span class="num">02</span><h3>주담대 소득공제 승계 요건 확인</h3><p>기존 주택담보대출에서 연말정산 ‘장기주택저당차입금 이자상환액 소득공제’를 받고 있었다면, 신규 금융기관이 기존 대출 잔액을 직접 상환(대환)하고 상환 기간이 15년(또는 10년) 이상 요건을 유지해야 소득공제 자격이 끊기지 않습니다.</p></article><article><span class="num">03</span><h3>고정(주기형·혼합형) vs 변동금리 재설계</h3><p>단순히 당장 표면 금리가 0.1~0.2%p 낮은 변동금리로 갈아탔다가 6개월 뒤 코픽스(COFIX) 상승으로 금리가 역전되면 초기 대환비용만 매몰될 수 있습니다. 금리 재산정 주기와 스트레스 DSR 한도 영향까지 함께 비교하세요.</p></article></div><div class="meta"><a href="https://www.fsc.go.kr" target="_blank" rel="noopener noreferrer">금융위원회 온라인·원스톱 대환대출 인프라 및 중도상환수수료 안내 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H4v16h16V10M13 11l8-8m-6 0h6v6"/></svg></a><span class="muted">작성 2026. 12. 29.</span><span class="verified-badge">기준 검증 · 2026. 12.</span></div></section>
+<section class="wrap more"><h2>추천하는 다른 페이지</h2><div class="chain"><a href="hub-finance-tax.html"><strong>예적금·대출·절세 플레이북</strong> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="loan-prepay-break.html"><strong>중도상환 저울 (상환 vs 예금)</strong> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="jeonse-vs-wolse.html">전월세 저울 (전세대출 vs 월세) <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="home-acquisition-tax.html">취득세 명세서 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="pension-irp-tax.html">연금·IRP 세액공제 명세서 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="./#topic-0">금융·저축 모두 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></a></div></section>
+</main>
+<footer><div class="wrap"><div><b>대환대출 손익분기표</b>　Minbyul Jeong</div><div class="chain"><a href="./">하루도구 전체 목록</a><a href="en/loan-refinance-break.html" hreflang="en">English Version</a><a href="about.html">제작 기준</a><a href="about.html#privacy">개인정보 처리 안내</a><a href="https://github.com/minstar/haru-tools/issues">오류 제보</a></div></div></footer>
+<div id="status" role="status" hidden></div>
+
+<script src="site-config.js"></script><script src="tool.js"></script>
+<script>function __calcRefi116(bal,curR,newR,feeR,daysLeft,freeP,holdM){
+ const prepayFee=Math.round(bal*(1-freeP/100)*(feeR/100)*(daysLeft/1095));
+ const stampTax=bal<=50000000?0:(bal<=100000000?35000:(bal<=1000000000?75000:175000));
+ const switchCost=prepayFee+stampTax;
+ const curMo=Math.round(bal*(curR/100)/12);
+ const newMo=Math.round(bal*(newR/100)/12);
+ const moSave=Math.round(bal*((curR-newR)/100)/12);
+ const daySave=bal*((curR-newR)/100)/365;
+ const grossSave=moSave*holdM;
+ const netSave=grossSave-switchCost;
+ const minDrop=(bal>0&&holdM>0)?(switchCost/(bal*(holdM/12))*100):0;
+ const maxNewRate=curR-minDrop;
+ const exemptAmt=Math.round(bal*(freeP/100));
+ let beMo=0,beRemD=0,beTotalD=0;
+ if(switchCost>0&&moSave>0&&daySave>0){
+  const steps=Math.ceil((switchCost/moSave)*30);
+  beMo=Math.floor(steps/30);
+  beRemD=steps%30;
+  beTotalD=Math.ceil(switchCost/daySave);
+ }
+ return {prepayFee:prepayFee,stampTax:stampTax,switchCost:switchCost,curMo:curMo,newMo:newMo,moSave:moSave,daySave:daySave,grossSave:grossSave,netSave:netSave,minDrop:minDrop,maxNewRate:maxNewRate,exemptAmt:exemptAmt,beMo:beMo,beRemD:beRemD,beTotalD:beTotalD,rateDiff:curR-newR};
+}
+mount(116,([bal,curR,newR,feeR,daysLeft,freeP,holdM],u)=>{
+ if(bal<=0||curR<=0||newR<=0||feeR<0||daysLeft<0||daysLeft>1095||freeP<0||freeP>100||holdM<1)return [['입력 확인','대출 잔액·금리·잔여일수(0~1,095일)·면제 비율(0~100%)과 유지 개월수를 확인해 주세요.']];
+ const r=__calcRefi116(bal,curR,newR,feeR,daysLeft,freeP,holdM);
+ const money=x=>(x<0?'−'+u.n(Math.abs(Math.round(x))):u.n(Math.round(x)))+'원';
+ let beTxt='';
+ if(r.rateDiff<=0)beTxt='회수 불가 (신규 금리가 현재 금리 이상)';
+ else if(r.switchCost===0)beTxt='즉시 이득 (0일 · 초기 대환비용 없음)';
+ else{
+  const mPart=r.beMo>0?(u.n(r.beMo)+'개월'+(r.beRemD>0?' '+r.beRemD+'일':'')):(r.beRemD+'일');
+  const fitNote=r.netSave>=0?(u.n(holdM)+'개월 내 회수 완료'):('유지기간 '+u.n(holdM)+'개월 초과 · 비용 미회수');
+  beTxt=mPart+' (약 '+u.n(r.beTotalD)+'일 · '+fitNote+')';
+ }
+ const moDiffTxt=r.moSave>0?('월 '+money(r.moSave)+' 절감 ('+money(r.curMo)+' → '+money(r.newMo)+' · −'+u.n(r.rateDiff,2)+'%p)'):(r.moSave<0?('월 '+money(Math.abs(r.moSave))+' 증가 ('+money(r.curMo)+' → '+money(r.newMo)+' · +'+u.n(Math.abs(r.rateDiff),2)+'%p)'):'월 이자 동일 (0원)');
+ const netTxt=r.netSave>0?(money(r.netSave)+' 순이득 ('+u.n(holdM)+'개월 총 절감 '+money(r.grossSave)+')'):(r.netSave<0?(money(Math.abs(r.netSave))+' 순손실 (초기비용 미회수)'):'손익분기 일치 (0원)');
+ const stampNote=bal<=50000000?'5천만 이하 비과세 (0원)':(bal<=100000000?'5천만 초과~1억 이하 (차주 50%분 35,000원)':(bal<=1000000000?'1억 초과~10억 이하 (차주 50%분 75,000원)':'10억 초과 (차주 50%분 175,000원)'));
+ return [
+  ['초기 대환 비용 합계 (수수료+인지세)',money(r.switchCost)+' (중도상환수수료 '+money(r.prepayFee)+' + 인지세 '+money(r.stampTax)+')'],
+  ['월 이자 절감액 (현재 → 신규)',moDiffTxt],
+  ['비용 회수 손익분기 기간',beTxt],
+  ['유지 기간 대환 순이득 (이자절감 − 비용)',netTxt],
+  ['손익분기 신규 상한금리 (최소 인하폭)','연 '+u.n(Math.max(0,r.maxNewRate),2)+'% 미만 (최소 '+u.n(r.minDrop,2)+'%p 이상 인하 필요)'],
+  ['인지세 구간 · 수수료 면제원금',stampNote+' · 면제 '+money(r.exemptAmt)]
+ ];
+});enhance({
+ id:116,
+ mode:'money',
+ focus:3,
+ params:['loan_balance','cur_rate','new_rate','fee_rate','fee_days_left','free_pct','hold_months'],
+ presets:[
+  ['전세대출 2억 (면제 0%)',{'0':200000000,'1':4.4,'2':3.6,'3':0.6,'4':450,'5':0,'6':18}],
+  ['고액 주담대 6억 (만료 120일 전)',{'0':600000000,'1':4.6,'2':3.9,'3':0.65,'4':120,'5':10,'6':36}]
+ ],
+ chart:(draw,v)=>{
+  const r=__calcRefi116(v(0),v(1),v(2),v(3),v(4),v(5),v(6));
+  draw([
+   ['유지기간 총 이자절감',Math.max(0,r.grossSave),'원',0],
+   ['대환 실질 순이득',Math.max(0,r.netSave),'원',0],
+   ['초기 대환비용 합계',r.switchCost,'원',0],
+   ['1년치 이자 절감액',Math.max(0,r.moSave*12),'원',0]
+  ],v(6)+'개월 유지 기준 이자 절감 대 초기 대환비용');
+ },
+ extras:(head,row,v,fields,u)=>{
+  const r=__calcRefi116(v(0),v(1),v(2),v(3),v(4),v(5),v(6));
+  const waitDays=v(4);
+  const waitExtraInt=r.daySave>0?Math.round(r.daySave*waitDays):0;
+  const nowVsWait=waitExtraInt-r.prepayFee;
+  head('3년 수수료 만료 대기 vs 즉시 대환 비교');
+  row('하루당 아끼는 대출 이자',r.daySave>0?('약 '+u.n(Math.round(r.daySave))+'원 / 일'):'금리 인하 없음 (0원)');
+  row('수수료 종료('+u.n(waitDays)+'일)까지 기다릴 때 추가 이자',waitDays>0&&r.daySave>0?(u.n(waitExtraInt)+'원 (수수료 '+u.n(r.prepayFee)+'원 면제 대가)'):'대기 기간 없음 (0원)');
+  row('즉시 갈아타기 vs 만료일 대기 판정',r.daySave<=0?'금리 인하 조건 먼저 확인':(waitDays===0?'수수료 잔여일 없음 · 즉시 대환 유리':(nowVsWait>0?'즉시 대환이 '+u.n(nowVsWait)+'원 더 유리':'만료일('+u.n(waitDays)+'일) 대기가 '+u.n(Math.abs(nowVsWait))+'원 유리')));
+ }
+});</script></body></html>

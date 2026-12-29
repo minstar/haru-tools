@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="연금저축 600만 원, IRP 900만 원, ISA 만기전환 300만 원 세액공제 한도 탑과 16.5% 연말정산 환급 및 55세 이후 저율 연금과세를 표현한 일러스트">
+  <!-- Studio backdrop -->
+  <rect x="22" y="24" width="340" height="292" rx="28" fill="#e2f4ed" opacity="0.82"/>
+  <circle cx="88" cy="82" r="44" fill="#c9e9dd" opacity="0.7"/>
+  <circle cx="300" cy="246" r="50" fill="#c9e9dd" opacity="0.58"/>
+
+  <!-- Left: 3-Tier Tax Credit Stack Ledger (6M + 3M IRP + 3M ISA = 12M) -->
+  <g stroke="#142d26" stroke-width="2.2" stroke-linejoin="round">
+    <rect x="38" y="54" width="152" height="232" rx="16" fill="#fafdfc"/>
+    <rect x="38" y="54" width="152" height="38" rx="16" fill="#142d26"/>
+    <rect x="38" y="76" width="152" height="16" fill="#142d26" stroke="none"/>
+  </g>
+  <circle cx="57" cy="73" r="4.5" fill="#a9f0ce"/>
+  <text x="72" y="77" fill="#fafdfc" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700">TAX CREDIT CAP</text>
+
+  <!-- Tier 3 (Top bonus): ISA Maturity Rollover +3M -->
+  <rect x="54" y="106" width="120" height="38" rx="9" fill="#fff5d6" stroke="#142d26" stroke-width="1.8" stroke-dasharray="4 2.5"/>
+  <circle cx="68" cy="125" r="5" fill="#f0b43c"/>
+  <text x="80" y="122" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">ISA +3.0M</text>
+  <text x="80" y="135" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">10% ROLLOVER</text>
+
+  <!-- Tier 2 (Middle): Individual IRP +3M (9M Combined) -->
+  <rect x="54" y="152" width="120" height="44" rx="9" fill="#cbeae0" stroke="#142d26" stroke-width="1.9"/>
+  <text x="66" y="171" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700">IRP +3.0M</text>
+  <text x="66" y="186" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">9.0M COMBINED</text>
+
+  <!-- Tier 1 (Base): Pension Savings 6M -->
+  <rect x="54" y="204" width="120" height="54" rx="10" fill="#14684f" stroke="#142d26" stroke-width="2"/>
+  <text x="66" y="226" fill="#a9f0ce" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700">PENSION 6.0M</text>
+  <line x1="66" y1="240" x2="154" y2="240" stroke="#fafdfc" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Flow Arrow from Contribution Stack to Refund & Age 55+ Shield -->
+  <path d="M196 164h22" stroke="#14684f" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M212 157l8 7-8 7" stroke="#14684f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Top Right Floating Pill: 16.5% / 13.2% Year-End Refund -->
+  <rect x="218" y="64" width="126" height="34" rx="17" fill="#f0b43c" stroke="#142d26" stroke-width="2.1"/>
+  <text x="281" y="85" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700">16.5% REFUND</text>
+
+  <!-- Right Card: 55+ Pension Low-Tax Shield vs Early Clawback -->
+  <rect x="218" y="110" width="130" height="176" rx="16" fill="#ffffff" stroke="#142d26" stroke-width="2.3"/>
+  <!-- Green 55+ Pension Payout Box -->
+  <rect x="230" y="124" width="106" height="74" rx="11" fill="#14684f" stroke="#142d26" stroke-width="1.8"/>
+  <path d="M250 144l10 4v9c0 7-4.5 11.5-10 14-5.5-2.5-10-7-10-14v-9z" fill="#a9f0ce" stroke="#142d26" stroke-width="1.6"/>
+  <path d="M246 156l3 3 6-6" stroke="#142d26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="300" y="151" text-anchor="middle" fill="#a9f0ce" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">AGE 55+</text>
+  <text x="300" y="168" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700">3.3–5.5%</text>
+  <text x="283" y="188" text-anchor="middle" fill="#d9f7e8" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="700">PENSION TAX</text>
+
+  <!-- Contrast: Early Exit 16.5% Clawback Warning Row -->
+  <rect x="230" y="210" width="106" height="36" rx="8" fill="#fbeae5" stroke="#142d26" stroke-width="1.6"/>
+  <circle cx="245" cy="228" r="6.5" fill="#e07a5f" stroke="#142d26" stroke-width="1.4"/>
+  <line x1="242.5" y1="225.5" x2="247.5" y2="230.5" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="247.5" y1="225.5" x2="242.5" y2="230.5" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"/>
+  <text x="292" y="226" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">EARLY EXIT</text>
+  <text x="292" y="238" text-anchor="middle" fill="#b8432a" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">-16.5% TAX</text>
+
+  <!-- Progress bar at bottom of right card -->
+  <rect x="230" y="258" width="106" height="12" rx="6" fill="#e2f4ed" stroke="#142d26" stroke-width="1.5"/>
+  <rect x="230" y="258" width="88" height="12" rx="6" fill="#14684f"/>
+
+  <!-- Refund Coins Stack -->
+  <g>
+    <ellipse cx="204" cy="278" rx="18" ry="6" fill="#f0b43c" stroke="#142d26" stroke-width="2"/>
+    <ellipse cx="204" cy="268" rx="18" ry="6" fill="#f6c963" stroke="#142d26" stroke-width="2"/>
+    <ellipse cx="204" cy="258" rx="18" ry="6" fill="#ffe094" stroke="#142d26" stroke-width="2"/>
+  </g>
+  <line x1="34" y1="294" x2="350" y2="294" stroke="#142d26" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

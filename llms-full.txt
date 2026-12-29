@@ -1,10 +1,10 @@
 # 하루도구 (Haru Tools) — 전체 도구 및 URL 파라미터 상세 명세 (llms-full.txt)
 
 기본 주소: https://minstar.github.io/haru-tools/ | 영문 허브: https://minstar.github.io/haru-tools/en/ | 기준 검증일: 2026-12-29
-구성: 한국어 도구 114종 + 영문 트윈 도구 28종 + 토픽 허브 4종
+구성: 한국어 도구 118종 + 영문 트윈 도구 32종 + 토픽 허브 4종
 딥링크 공통 옵션: 쿼리에 &compare=1 추가 시 기본 예시 결과와 전달된 조건의 차이를 즉시 비교 표시합니다.
 
-## 금융·저축 (16)
+## 금융·저축 (18)
 
 ### [1] 목돈 나란히 — 같은 목돈으로 예금과 적금 비교
 - KO URL: https://minstar.github.io/haru-tools/savings-pair.html
@@ -244,6 +244,35 @@
   - `harvest_pct` (number, 단위: %, 기본값: `100`): 연내 손절(손익통산) 확정 비중
   - `basic_deduction` (number, 단위: 원, 기본값: `2500000`): 연간 양도소득 기본공제액
   - `trade_fee_krw` (number, 단위: 원, 기본값: `35000`): 전량 손절·재매수 예상 수수료 합계
+
+### [115] 연금·IRP 세액공제 명세서 — 연금저축 600만·IRP 900만·ISA 전환 16.5% 연말정산 환급
+- KO URL: https://minstar.github.io/haru-tools/pension-irp-tax.html | EN URL: https://minstar.github.io/haru-tools/en/pension-irp-tax.html
+- Deep-Link Template: salary_bracket={salary_bracket}&pension_contrib={pension_contrib}&irp_contrib={irp_contrib}&isa_rollover={isa_rollover}&pension_age_tax={pension_age_tax}&expected_return={expected_return}
+- 해결 질문: 연금저축과 IRP에 넣은 돈, 연말정산에서 얼마를 돌려받고 해지하면 얼마나 떼일까요?
+- 설명: 총급여 5,500만 원 이하 근로자가 연금저축 600만·IRP 300만 원(합산 900만 원)을 납입하면 연말정산에서 16.5%(148.5만 원)를 환급받으며, ISA 만기 전환(10%·최대 300만 추가) 시 최대 1,200만 원까지 공제됩니다. 중도해지 16.5% 추징과 55세 이후 저율 연금과세(3.3~5.5%)를 비교하세요.
+- 기본 예시 계산 요약: 연말정산 예상 환급액 (소득+지방세): 1,485,000원 (공제율 16.5% · 납입 대비 16.5%) | 세액공제 인정 대상액 (최대 1,200만): 9,000,000원 (연금저축 6,000,000 + IRP 3,000,000원) | 한도 초과 비공제 원금 (비과세 인출분): 0원 (납입액 전액 세액공제 반영) | 55세+ 연금수령 예상 세액 (1년 운용): 519,750원 (5.5% · 과세대상 9,450,000원)
+- 입력 파라미터:
+  - `salary_bracket` (select, 기본값: `0`, 선택값: 0=총급여 5,500만 이하 · 종합소득 4,500만 이하 (16.5%), 1=총급여 5,500만 초과 · 종합소득 4,500만 초과 (13.2%)): 근로·종합소득 세액공제율 구간
+  - `pension_contrib` (number, 단위: 원, 기본값: `6000000`): 연간 연금저축 납입액
+  - `irp_contrib` (number, 단위: 원, 기본값: `3000000`): 연간 개인형 IRP 추가 납입액
+  - `isa_rollover` (number, 단위: 원, 기본값: `0`): ISA 만기 계좌 연금 전환 입금액 (60일 이내 이체분)
+  - `pension_age_tax` (select, 기본값: `5.5`, 선택값: 5.5=55~69세 연금수령 (연금소득세 5.5%), 4.4=70~79세 연금수령 (연금소득세 4.4%), 3.3=80세 이상 · 종신연금 (연금소득세 3.3%)): 연금수령 개시 연령대 세율
+  - `expected_return` (number, 단위: %, 기본값: `5.0`): 연 기대 운용수익률 (1년 시뮬레이션)
+
+### [116] 대환대출 손익분기표 — 주담대·전세대출 갈아타기 중도상환수수료·인지세 회수 개월
+- KO URL: https://minstar.github.io/haru-tools/loan-refinance-break.html | EN URL: https://minstar.github.io/haru-tools/en/loan-refinance-break.html
+- Deep-Link Template: loan_balance={loan_balance}&cur_rate={cur_rate}&new_rate={new_rate}&fee_rate={fee_rate}&fee_days_left={fee_days_left}&free_pct={free_pct}&hold_months={hold_months}
+- 해결 질문: 중도상환수수료와 인지세를 내고 대출을 갈아타면 몇 개월 만에 본전을 뽑을까요?
+- 설명: 3억 원 주담대(연 4.7%→3.85%) 갈아타기 시 면제 10%·잔여 540일 기준 중도상환수수료 86.5만 원과 인지세 7.5만 원(총 94만 원)이 들지만, 월 21.25만 원 이자 절감으로 4개월 13일이면 본전을 회수하고 24개월 동안 416만 원을 순절감합니다.
+- 기본 예시 계산 요약: 초기 대환 비용 합계 (수수료+인지세): 940,479원 (중도상환수수료 865,479원 + 인지세 75,000원) | 월 이자 절감액 (현재 → 신규): 월 212,500원 절감 (1,175,000원 → 962,500원 · −0.85%p) | 비용 회수 손익분기 기간: 4개월 13일 (약 135일 · 24개월 내 회수 완료) | 유지 기간 대환 순이득 (이자절감 − 비용): 4,159,521원 순이득 (24개월 총 절감 5,100,000원)
+- 입력 파라미터:
+  - `loan_balance` (number, 단위: 원, 기본값: `300000000`): 갈아탈 대출 잔액
+  - `cur_rate` (number, 단위: 연 %, 기본값: `4.7`): 현재 대출 금리
+  - `new_rate` (number, 단위: 연 %, 기본값: `3.85`): 갈아탈 신규 금리
+  - `fee_rate` (number, 단위: %, 기본값: `0.65`): 기존 대출 중도상환수수료율
+  - `fee_days_left` (number, 단위: 일, 기본값: `540`): 중도상환수수료 부과 잔여일수 (3년=1,095일)
+  - `free_pct` (number, 단위: %, 기본값: `10`): 연간 중도상환수수료 면제 비율
+  - `hold_months` (number, 단위: 개월, 기본값: `24`): 대환 후 유지 예정 개월수
 
 ## 생활비·주거 (14)
 
@@ -744,7 +773,7 @@
   - `stall_wait_min` (number, 단위: 분, 기본값: `15`): 점포 대기
   - `target_meal_min` (number, 단위: 분, 기본값: `35`): 식사에 남길 시간
 
-## 방한여행 (8)
+## 방한여행 (9)
 
 ### [45] 서울역 짐 한 칸 — 서울역 캐리어 보관함 비교
 - KO URL: https://minstar.github.io/haru-tools/seoul-bag-fit.html | EN URL: https://minstar.github.io/haru-tools/en/seoul-bag-fit.html
@@ -860,6 +889,21 @@
   - `r3` (number, 단위: 원 KRW, 기본값: `12000`): 영수증 3 결제액 · Receipt 3
   - `refund_mode` (select, 기본값: `0`, 선택값: 0=매장 즉시환급 · Instant Refund at Store, 1=공항 키오스크 사후환급 · Airport Kiosk Refund): 환급 방식 · Refund Method
   - `prior_spent` (number, 단위: 원 KRW, 기본값: `0`): 이번 입국 기간 기존 즉시환급 누적 구매액 · Prior instant-refund purchases
+
+### [118] 방한 환전·데이터 계산기 — 공항 환전·ATM vs 트래블카드·명동 환전소 & eSIM·로밍 비교
+- KO URL: https://minstar.github.io/haru-tools/korea-esim-exchange.html | EN URL: https://minstar.github.io/haru-tools/en/korea-esim-exchange.html
+- Deep-Link Template: trip_days={trip_days}&cash_budget_krw={cash_budget_krw}&airport_spread_pct={airport_spread_pct}&city_spread_pct={city_spread_pct}&atm_withdrawals={atm_withdrawals}&roaming_day_krw={roaming_day_krw}&esim_total_krw={esim_total_krw}
+- 해결 질문: 공항 환전과 해외로밍 대신 도심 환전·eSIM을 쓰면 얼마가 남을까요?
+- 설명: 6일 한국 여행(환전 60만 원·ATM 2회·1일 로밍 1.4만 원) 시 공항 환전+로밍 수수료는 114,000원이지만, 공항 5만 원 시드+명동·트래블카드(0.7%)+방한 eSIM(2.2만 원) 조합은 27,750원으로 86,250원($61.61)을 아낍니다.
+- 기본 예시 계산 요약: 환전+ATM+데이터 총 절약액: ₩86,250 절약 (약 $61.61 · 총 수수료 75.7% 절감) | 총 수수료·통신비 (공항+로밍 → 스마트): 114,000원 → 27,750원 (약 $81.43 → $19.82) | 공항 전액 환전 + 해외 ATM 수수료: 30,000원 (공항 환전 22,800원 + ATM 7,200원) | 스마트 환전 비용 (공항 5만 시드 + 도심·카드): 5,750원 (공항 시드 1,900원 + 도심·카드 3,850원)
+- 입력 파라미터:
+  - `trip_days` (number, 단위: 일, 기본값: `6`): 한국 체류 일수
+  - `cash_budget_krw` (number, 단위: 원, 기본값: `600000`): 현금·선불 충전 환전 예산
+  - `airport_spread_pct` (number, 단위: %, 기본값: `3.8`): 공항 은행 환전 수수료율·스프레드
+  - `city_spread_pct` (number, 단위: %, 기본값: `0.7`): 도심 사설환전소·트래블카드 스프레드
+  - `atm_withdrawals` (number, 단위: 회, 기본값: `2`): 해외카드 한국 ATM 인출 횟수 (회당 기기수수료 3,600원 기준)
+  - `roaming_day_krw` (number, 단위: 원, 기본값: `14000`): 자국 통신사 해외로밍 1일 요금
+  - `esim_total_krw` (number, 단위: 원, 기본값: `22000`): 방한 무제한·대용량 eSIM 총 요금
 
 ## 신앙·일상 (9)
 
@@ -1423,7 +1467,7 @@
   - `monthly_hours` (number, 단위: 시간, 기본값: `209`): 월 통상임금 산정 기준시간 (주 40시간=209)
   - `daily_hours` (number, 단위: 시간, 기본값: `8`): 1일 소정근로시간
 
-## AI·개발 (7)
+## AI·개발 (8)
 
 ### [88] 일곱 모델 견적서 — 모델 7종 월간 비용
 - KO URL: https://minstar.github.io/haru-tools/llm-budget.html | EN URL: https://minstar.github.io/haru-tools/en/llm-budget.html
@@ -1539,6 +1583,22 @@
   - `out_price` (number, 단위: USD/1M, 기본값: `10`): LLM 출력 단가
   - `cache_hit` (number, 단위: %, 기본값: `60`): 스텝 간 이전 컨텍스트 캐시 할인율
   - `search_fee` (number, 단위: USD, 기본값: `10`): 웹 검색 API 1,000건당 요금
+
+### [117] 구독 대 API 손익분기표 — AI 코딩·검색 에이전트 월 정액($20·$200) vs API 종량제
+- KO URL: https://minstar.github.io/haru-tools/ai-plan-vs-api.html | EN URL: https://minstar.github.io/haru-tools/en/ai-plan-vs-api.html
+- Deep-Link Template: sub_price_usd={sub_price_usd}&active_days={active_days}&tasks_per_day={tasks_per_day}&in_tokens_task={in_tokens_task}&out_tokens_task={out_tokens_task}&in_rate={in_rate}&out_rate={out_rate}&cache_hit_pct={cache_hit_pct}
+- 해결 질문: 월 $20·$200 AI 정액 구독과 캐시 적용 API, 하루 몇 건부터 구독이 이득일까요?
+- 설명: 하루 18건(건당 6.5만 입력·4,500 출력) Sonnet 4 에이전트는 캐시 75% 적용 시 월 API 요금이 $51.83에 그쳐 $200 정액 구독보다 월 $148.17(약 20.7만 원) 저렴하며 하루 70건부터 역전됩니다. 손익분기를 계산하세요.
+- 기본 예시 계산 요약: 월 정액 구독 vs API 종량제 판정: API 종량제가 월 $148.17 유리 (약 207,443원 절약) | 구독 본전 손익분기 작업량: 하루 70건 이상 (월 1,529건 · 미캐시 시 일 35건) | 월간 BYOK API 예상 청구액 (캐시 반영): $51.83 (약 72,557원 · 미적용 시 $103.95) | 에이전트 작업 1건당 API 원가: $0.1309 / 건 (실효 입력 $0.98/1M · 미캐시 $0.2625)
+- 입력 파라미터:
+  - `sub_price_usd` (number, 단위: USD, 기본값: `200`): 비교할 월 정액 구독료
+  - `active_days` (number, 단위: 일, 기본값: `22`): 월 실제 에이전트 사용 일수
+  - `tasks_per_day` (number, 단위: 건, 기본값: `18`): 하루 평균 에이전트 작업·세션 수
+  - `in_tokens_task` (number, 단위: 토큰, 기본값: `65000`): 작업 1건당 누적 입력 토큰 수 (멀티턴 포함)
+  - `out_tokens_task` (number, 단위: 토큰, 기본값: `4500`): 작업 1건당 누적 출력·추론 토큰 수
+  - `in_rate` (number, 단위: $/1M, 기본값: `3.0`): API 기본 입력 단가
+  - `out_rate` (number, 단위: $/1M, 기본값: `15.0`): API 출력 단가
+  - `cache_hit_pct` (number, 단위: %, 기본값: `75`): 프롬프트 캐시 적중 비율 (적중분 90% 할인 반영)
 
 ## 이동·교통 (4)
 

@@ -36,10 +36,18 @@ h1,h2,h3{line-height:1.33;letter-spacing:-.053em;text-wrap:balance}h1{font-size:
 .agent-spec code{font-family:var(--mono);font-size:.81rem;background:color-mix(in srgb,var(--ink) 7%,white);padding:2px 6px;border-radius:5px;word-break:break-all}
 .agent-spec ul{margin:8px 0 0;padding-left:18px;color:var(--muted);line-height:1.7}
 .ad-unit{margin:20px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;min-height:280px;contain:layout style}
+.ad-unit.compact{min-height:110px}
 .ad-label{display:block;font:600 .69rem var(--mono);letter-spacing:.08em;color:var(--muted);margin-bottom:8px;text-transform:uppercase}
+.sponsor-slot{margin:20px 0;padding:14px 18px;border:1px dashed var(--line);border-radius:14px;background:color-mix(in srgb,var(--paper) 75%,white);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;contain:layout style}
+.sponsor-slot .sp-meta{min-width:0;flex:1}
+.sponsor-slot .sp-tag{display:inline-block;font:700 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.sponsor-slot .sp-title{display:block;font-size:.93rem;font-weight:760;color:var(--ink);line-height:1.4}
+.sponsor-slot .sp-sub{display:block;font-size:.82rem;color:var(--muted);margin-top:2px;line-height:1.45}
+.sponsor-slot .sp-cta{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.82rem;font-weight:740;color:var(--accent);white-space:nowrap}
+.sponsor-slot .sp-cta:hover{border-color:var(--accent);background:var(--accent);color:#fff}
 .lang-pill{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);font-size:.8rem;font-weight:750;background:white;color:var(--ink)}
 .lang-pill:hover{border-color:var(--accent);color:var(--accent)}
 .verified-badge{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:680;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,white);padding:3px 10px;border-radius:999px}
 .cite-capsule{margin:12px 0 4px;padding:12px 15px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--shade) 55%,white);border-radius:0 10px 10px 0;font-size:.93rem;line-height:1.68;color:var(--ink)}
 .scenario-matrix .ref-table td:last-child{white-space:nowrap}
-@media print{.ad-unit,.agent-spec,.deeplink-note,.lang-pill{display:none!important}}
+@media print{.ad-unit,.sponsor-slot,.agent-spec,.deeplink-note,.lang-pill{display:none!important}}

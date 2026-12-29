@@ -86,10 +86,10 @@
            "id": "https://minstar.github.io/haru-tools/en/",
            "url": "https://minstar.github.io/haru-tools/en/",
            "external_url": "https://minstar.github.io/haru-tools/en/",
-           "title": "Haru Tools English Hub · 28 Interactive AI FinOps, Korea Travel & Living Calculators",
-           "summary": "28 instant, zero-server interactive calculators for AI & Cloud FinOps engineers (LLM token pricing, prompt caching ROI, agent costs, RAG embeddings, GPU hours, R2, evals), Korea inbound travelers, and expats working & living in Korea (net salary & 4 insurances, severance pay, home acquisition tax, Jeonse vs. Wolse, Seoul Bokbi, K-Pass, customs).",
-           "content_text": "28 instant, zero-server interactive calculators for AI & Cloud FinOps engineers (LLM token pricing, prompt caching ROI, agent costs, RAG embeddings, GPU hours, R2, evals), Korea inbound travelers, and expats working & living in Korea (net salary & 4 insurances, severance pay, home acquisition tax, Jeonse vs. Wolse, Seoul Bokbi, K-Pass, customs).",
-           "content_html": "\u003cp\u003e28 instant, zero-server interactive calculators for AI &amp; Cloud FinOps engineers (LLM token pricing, prompt caching ROI, agent costs, RAG embeddings, GPU hours, R2, evals), Korea inbound travelers, and expats working &amp; living in Korea (net salary &amp; 4 insurances, severance pay, home acquisition tax, Jeonse vs. Wolse, Seoul Bokbi, K-Pass, customs).\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/\"\u003eHaru Tools English Hub · 28 Interactive AI FinOps, Korea Travel &amp; Living Calculators\u003c/a\u003e\u003c/p\u003e",
+           "title": "Haru Tools English Hub · 32 Interactive AI FinOps, Korea Travel & Living Calculators",
+           "summary": "32 instant, zero-server interactive calculators for AI & Cloud FinOps engineers (LLM token pricing, prompt caching ROI, agent costs, RAG embeddings, GPU hours, R2, evals), Korea inbound travelers, and expats working & living in Korea (net salary & 4 insurances, severance pay, home acquisition tax, Jeonse vs. Wolse, Seoul Bokbi, K-Pass, customs).",
+           "content_text": "32 instant, zero-server interactive calculators for AI & Cloud FinOps engineers (LLM token pricing, prompt caching ROI, agent costs, RAG embeddings, GPU hours, R2, evals), Korea inbound travelers, and expats working & living in Korea (net salary & 4 insurances, severance pay, home acquisition tax, Jeonse vs. Wolse, Seoul Bokbi, K-Pass, customs).",
+           "content_html": "\u003cp\u003e32 instant, zero-server interactive calculators for AI &amp; Cloud FinOps engineers (LLM token pricing, prompt caching ROI, agent costs, RAG embeddings, GPU hours, R2, evals), Korea inbound travelers, and expats working &amp; living in Korea (net salary &amp; 4 insurances, severance pay, home acquisition tax, Jeonse vs. Wolse, Seoul Bokbi, K-Pass, customs).\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/\"\u003eHaru Tools English Hub · 32 Interactive AI FinOps, Korea Travel &amp; Living Calculators\u003c/a\u003e\u003c/p\u003e",
            "date_published": "2026-12-29T00:00:00Z",
            "date_modified": "2026-12-29T00:00:00Z",
            "language": "en",
@@ -97,6 +97,24 @@
                   "playbook",
                   "AI FinOps & Korea Travel",
                   "en"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/ai-plan-vs-api.html",
+           "url": "https://minstar.github.io/haru-tools/ai-plan-vs-api.html",
+           "external_url": "https://minstar.github.io/haru-tools/ai-plan-vs-api.html?sub_price_usd=200&active_days=22&tasks_per_day=18&in_tokens_task=65000&out_tokens_task=4500&in_rate=3.0&out_rate=15.0&cache_hit_pct=75&compare=1",
+           "title": "구독 대 API 손익분기표 · AI 코딩·검색 에이전트 월 정액($20·$200) vs API 종량제(BYOK) 비교기 · 하루도구",
+           "summary": "월 $20·$200 AI 정액 구독과 캐시 적용 API, 하루 몇 건부터 구독이 이득일까요? 하루 18건(건당 6.5만 입력·4,500 출력) Sonnet 4 에이전트는 캐시 75% 적용 시 월 API 요금이 $51.83에 그쳐 $200 정액 구독보다 월 $148.17(약 20.7만 원) 저렴하며 하루 70건부터 역전됩니다. 손익분기를 계산하세요. [Baseline: 월 정액 구독 vs API 종량제 판정: API 종량제가 월 $148.17 유리 (약 207,443원 절약) | 구독 본전 손익분기 작업량: 하루 70건 이상 (월 1,529건 · 미캐시 시 일 35건) | 월간 BYOK API 예상 청구액 (캐시 반영): $51.83 (약 72,557원 · 미적용 시 $103.95) | 에이전트 작업 1건당 API 원가: $0.1309 / 건 (실효 입력 $0.98/1M · 미캐시 $0.2625) | 프롬프트 캐시(0.1배 읽기) 월 절감액: $52.12 절감 (입력 단가 67.5% 인하 효과) | 월간 총 소비 토큰 (입력 + 출력): 27.52M 토큰 (입력 25.74M + 출력 1.78M · 월 396건)] (Query Params: sub_price_usd, active_days, tasks_per_day, in_tokens_task, out_tokens_task, in_rate, out_rate, cache_hit_pct)",
+           "content_text": "월 $20·$200 AI 정액 구독과 캐시 적용 API, 하루 몇 건부터 구독이 이득일까요? 하루 18건(건당 6.5만 입력·4,500 출력) Sonnet 4 에이전트는 캐시 75% 적용 시 월 API 요금이 $51.83에 그쳐 $200 정액 구독보다 월 $148.17(약 20.7만 원) 저렴하며 하루 70건부터 역전됩니다. 손익분기를 계산하세요. [Baseline: 월 정액 구독 vs API 종량제 판정: API 종량제가 월 $148.17 유리 (약 207,443원 절약) | 구독 본전 손익분기 작업량: 하루 70건 이상 (월 1,529건 · 미캐시 시 일 35건) | 월간 BYOK API 예상 청구액 (캐시 반영): $51.83 (약 72,557원 · 미적용 시 $103.95) | 에이전트 작업 1건당 API 원가: $0.1309 / 건 (실효 입력 $0.98/1M · 미캐시 $0.2625) | 프롬프트 캐시(0.1배 읽기) 월 절감액: $52.12 절감 (입력 단가 67.5% 인하 효과) | 월간 총 소비 토큰 (입력 + 출력): 27.52M 토큰 (입력 25.74M + 출력 1.78M · 월 396건)] (Query Params: sub_price_usd, active_days, tasks_per_day, in_tokens_task, out_tokens_task, in_rate, out_rate, cache_hit_pct)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e월 $20·$200 AI 정액 구독과 캐시 적용 API, 하루 몇 건부터 구독이 이득일까요?\u003c/strong\u003e 하루 18건(건당 6.5만 입력·4,500 출력) Sonnet 4 에이전트는 캐시 75% 적용 시 월 API 요금이 $51.83에 그쳐 $200 정액 구독보다 월 $148.17(약 20.7만 원) 저렴하며 하루 70건부터 역전됩니다. 손익분기를 계산하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e월 정액 구독 vs API 종량제 판정: API 종량제가 월 $148.17 유리 (약 207,443원 절약)\u003c/li\u003e\u003cli\u003e구독 본전 손익분기 작업량: 하루 70건 이상 (월 1,529건 · 미캐시 시 일 35건)\u003c/li\u003e\u003cli\u003e월간 BYOK API 예상 청구액 (캐시 반영): $51.83 (약 72,557원 · 미적용 시 $103.95)\u003c/li\u003e\u003cli\u003e에이전트 작업 1건당 API 원가: $0.1309 / 건 (실효 입력 $0.98/1M · 미캐시 $0.2625)\u003c/li\u003e\u003cli\u003e프롬프트 캐시(0.1배 읽기) 월 절감액: $52.12 절감 (입력 단가 67.5% 인하 효과)\u003c/li\u003e\u003cli\u003e월간 총 소비 토큰 (입력 + 출력): 27.52M 토큰 (입력 25.74M + 출력 1.78M · 월 396건)\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003esub_price_usd, active_days, tasks_per_day, in_tokens_task, out_tokens_task, in_rate, out_rate, cache_hit_pct\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/ai-plan-vs-api.html?sub_price_usd=200&amp;active_days=22&amp;tasks_per_day=18&amp;in_tokens_task=65000&amp;out_tokens_task=4500&amp;in_rate=3.0&amp;out_rate=15.0&amp;cache_hit_pct=75&amp;compare=1\"\u003e구독 대 API 손익분기표 · AI 코딩·검색 에이전트 월 정액($20·$200) vs API 종량제(BYOK) 비교기 · 하루도구 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/ai-plan-vs-api.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "AI·개발",
+                  "ko",
+                  "url-as-api"
                 ]
          },
          {
@@ -221,6 +239,42 @@
            "tags": [
                   "calculator",
                   "AI·개발",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/pension-irp-tax.html",
+           "url": "https://minstar.github.io/haru-tools/pension-irp-tax.html",
+           "external_url": "https://minstar.github.io/haru-tools/pension-irp-tax.html?salary_bracket=0&pension_contrib=6000000&irp_contrib=3000000&isa_rollover=0&pension_age_tax=5.5&expected_return=5.0&compare=1",
+           "title": "연금·IRP 세액공제 명세서 · 연금저축 600만·IRP 900만·ISA 만기전환 16.5% 환급 계산기 · 하루도구",
+           "summary": "연금저축과 IRP에 넣은 돈, 연말정산에서 얼마를 돌려받고 해지하면 얼마나 떼일까요? 총급여 5,500만 원 이하 근로자가 연금저축 600만·IRP 300만 원(합산 900만 원)을 납입하면 연말정산에서 16.5%(148.5만 원)를 환급받으며, ISA 만기 전환(10%·최대 300만 추가) 시 최대 1,200만 원까지 공제됩니다. 중도해지 16.5% 추징과 55세 이후 저율 연금과세(3.3~5.5%)를 비교하세요. [Baseline: 연말정산 예상 환급액 (소득+지방세): 1,485,000원 (공제율 16.5% · 납입 대비 16.5%) | 세액공제 인정 대상액 (최대 1,200만): 9,000,000원 (연금저축 6,000,000 + IRP 3,000,000원) | 한도 초과 비공제 원금 (비과세 인출분): 0원 (납입액 전액 세액공제 반영) | 55세+ 연금수령 예상 세액 (1년 운용): 519,750원 (5.5% · 과세대상 9,450,000원) | 중도해지 기타소득세 추징 (16.5%): 1,559,250원 (연금수령 대비 세금 1,039,500원 불리) | 환급+운용 1년 실질 순손익 비교: 연금수령 +1,415,250원 · 중도해지 +375,750원] (Query Params: salary_bracket, pension_contrib, irp_contrib, isa_rollover, pension_age_tax, expected_return)",
+           "content_text": "연금저축과 IRP에 넣은 돈, 연말정산에서 얼마를 돌려받고 해지하면 얼마나 떼일까요? 총급여 5,500만 원 이하 근로자가 연금저축 600만·IRP 300만 원(합산 900만 원)을 납입하면 연말정산에서 16.5%(148.5만 원)를 환급받으며, ISA 만기 전환(10%·최대 300만 추가) 시 최대 1,200만 원까지 공제됩니다. 중도해지 16.5% 추징과 55세 이후 저율 연금과세(3.3~5.5%)를 비교하세요. [Baseline: 연말정산 예상 환급액 (소득+지방세): 1,485,000원 (공제율 16.5% · 납입 대비 16.5%) | 세액공제 인정 대상액 (최대 1,200만): 9,000,000원 (연금저축 6,000,000 + IRP 3,000,000원) | 한도 초과 비공제 원금 (비과세 인출분): 0원 (납입액 전액 세액공제 반영) | 55세+ 연금수령 예상 세액 (1년 운용): 519,750원 (5.5% · 과세대상 9,450,000원) | 중도해지 기타소득세 추징 (16.5%): 1,559,250원 (연금수령 대비 세금 1,039,500원 불리) | 환급+운용 1년 실질 순손익 비교: 연금수령 +1,415,250원 · 중도해지 +375,750원] (Query Params: salary_bracket, pension_contrib, irp_contrib, isa_rollover, pension_age_tax, expected_return)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e연금저축과 IRP에 넣은 돈, 연말정산에서 얼마를 돌려받고 해지하면 얼마나 떼일까요?\u003c/strong\u003e 총급여 5,500만 원 이하 근로자가 연금저축 600만·IRP 300만 원(합산 900만 원)을 납입하면 연말정산에서 16.5%(148.5만 원)를 환급받으며, ISA 만기 전환(10%·최대 300만 추가) 시 최대 1,200만 원까지 공제됩니다. 중도해지 16.5% 추징과 55세 이후 저율 연금과세(3.3~5.5%)를 비교하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e연말정산 예상 환급액 (소득+지방세): 1,485,000원 (공제율 16.5% · 납입 대비 16.5%)\u003c/li\u003e\u003cli\u003e세액공제 인정 대상액 (최대 1,200만): 9,000,000원 (연금저축 6,000,000 + IRP 3,000,000원)\u003c/li\u003e\u003cli\u003e한도 초과 비공제 원금 (비과세 인출분): 0원 (납입액 전액 세액공제 반영)\u003c/li\u003e\u003cli\u003e55세+ 연금수령 예상 세액 (1년 운용): 519,750원 (5.5% · 과세대상 9,450,000원)\u003c/li\u003e\u003cli\u003e중도해지 기타소득세 추징 (16.5%): 1,559,250원 (연금수령 대비 세금 1,039,500원 불리)\u003c/li\u003e\u003cli\u003e환급+운용 1년 실질 순손익 비교: 연금수령 +1,415,250원 · 중도해지 +375,750원\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003esalary_bracket, pension_contrib, irp_contrib, isa_rollover, pension_age_tax, expected_return\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/pension-irp-tax.html?salary_bracket=0&amp;pension_contrib=6000000&amp;irp_contrib=3000000&amp;isa_rollover=0&amp;pension_age_tax=5.5&amp;expected_return=5.0&amp;compare=1\"\u003e연금·IRP 세액공제 명세서 · 연금저축 600만·IRP 900만·ISA 만기전환 16.5% 환급 계산기 · 하루도구 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/pension-irp-tax.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "금융·저축",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/loan-refinance-break.html",
+           "url": "https://minstar.github.io/haru-tools/loan-refinance-break.html",
+           "external_url": "https://minstar.github.io/haru-tools/loan-refinance-break.html?loan_balance=300000000&cur_rate=4.7&new_rate=3.85&fee_rate=0.65&fee_days_left=540&free_pct=10&hold_months=24&compare=1",
+           "title": "대환대출 손익분기표 · 주담대·전세대출 갈아타기 중도상환수수료·인지세 회수 개월 계산기 · 하루도구",
+           "summary": "중도상환수수료와 인지세를 내고 대출을 갈아타면 몇 개월 만에 본전을 뽑을까요? 3억 원 주담대(연 4.7%→3.85%) 갈아타기 시 면제 10%·잔여 540일 기준 중도상환수수료 86.5만 원과 인지세 7.5만 원(총 94만 원)이 들지만, 월 21.25만 원 이자 절감으로 4개월 13일이면 본전을 회수하고 24개월 동안 416만 원을 순절감합니다. [Baseline: 초기 대환 비용 합계 (수수료+인지세): 940,479원 (중도상환수수료 865,479원 + 인지세 75,000원) | 월 이자 절감액 (현재 → 신규): 월 212,500원 절감 (1,175,000원 → 962,500원 · −0.85%p) | 비용 회수 손익분기 기간: 4개월 13일 (약 135일 · 24개월 내 회수 완료) | 유지 기간 대환 순이득 (이자절감 − 비용): 4,159,521원 순이득 (24개월 총 절감 5,100,000원) | 손익분기 신규 상한금리 (최소 인하폭): 연 4.54% 미만 (최소 0.16%p 이상 인하 필요) | 인지세 구간 · 수수료 면제원금: 1억 초과~10억 이하 (차주 50%분 75,000원) · 면제 30,000,000원] (Query Params: loan_balance, cur_rate, new_rate, fee_rate, fee_days_left, free_pct, hold_months)",
+           "content_text": "중도상환수수료와 인지세를 내고 대출을 갈아타면 몇 개월 만에 본전을 뽑을까요? 3억 원 주담대(연 4.7%→3.85%) 갈아타기 시 면제 10%·잔여 540일 기준 중도상환수수료 86.5만 원과 인지세 7.5만 원(총 94만 원)이 들지만, 월 21.25만 원 이자 절감으로 4개월 13일이면 본전을 회수하고 24개월 동안 416만 원을 순절감합니다. [Baseline: 초기 대환 비용 합계 (수수료+인지세): 940,479원 (중도상환수수료 865,479원 + 인지세 75,000원) | 월 이자 절감액 (현재 → 신규): 월 212,500원 절감 (1,175,000원 → 962,500원 · −0.85%p) | 비용 회수 손익분기 기간: 4개월 13일 (약 135일 · 24개월 내 회수 완료) | 유지 기간 대환 순이득 (이자절감 − 비용): 4,159,521원 순이득 (24개월 총 절감 5,100,000원) | 손익분기 신규 상한금리 (최소 인하폭): 연 4.54% 미만 (최소 0.16%p 이상 인하 필요) | 인지세 구간 · 수수료 면제원금: 1억 초과~10억 이하 (차주 50%분 75,000원) · 면제 30,000,000원] (Query Params: loan_balance, cur_rate, new_rate, fee_rate, fee_days_left, free_pct, hold_months)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e중도상환수수료와 인지세를 내고 대출을 갈아타면 몇 개월 만에 본전을 뽑을까요?\u003c/strong\u003e 3억 원 주담대(연 4.7%→3.85%) 갈아타기 시 면제 10%·잔여 540일 기준 중도상환수수료 86.5만 원과 인지세 7.5만 원(총 94만 원)이 들지만, 월 21.25만 원 이자 절감으로 4개월 13일이면 본전을 회수하고 24개월 동안 416만 원을 순절감합니다.\u003c/p\u003e\u003cul\u003e\u003cli\u003e초기 대환 비용 합계 (수수료+인지세): 940,479원 (중도상환수수료 865,479원 + 인지세 75,000원)\u003c/li\u003e\u003cli\u003e월 이자 절감액 (현재 → 신규): 월 212,500원 절감 (1,175,000원 → 962,500원 · −0.85%p)\u003c/li\u003e\u003cli\u003e비용 회수 손익분기 기간: 4개월 13일 (약 135일 · 24개월 내 회수 완료)\u003c/li\u003e\u003cli\u003e유지 기간 대환 순이득 (이자절감 − 비용): 4,159,521원 순이득 (24개월 총 절감 5,100,000원)\u003c/li\u003e\u003cli\u003e손익분기 신규 상한금리 (최소 인하폭): 연 4.54% 미만 (최소 0.16%p 이상 인하 필요)\u003c/li\u003e\u003cli\u003e인지세 구간 · 수수료 면제원금: 1억 초과~10억 이하 (차주 50%분 75,000원) · 면제 30,000,000원\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003eloan_balance, cur_rate, new_rate, fee_rate, fee_days_left, free_pct, hold_months\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/loan-refinance-break.html?loan_balance=300000000&amp;cur_rate=4.7&amp;new_rate=3.85&amp;fee_rate=0.65&amp;fee_days_left=540&amp;free_pct=10&amp;hold_months=24&amp;compare=1\"\u003e대환대출 손익분기표 · 주담대·전세대출 갈아타기 중도상환수수료·인지세 회수 개월 계산기 · 하루도구 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/loan-refinance-break.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "금융·저축",
                   "ko",
                   "url-as-api"
                 ]
@@ -581,6 +635,24 @@
            "tags": [
                   "calculator",
                   "생활비·주거",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/korea-esim-exchange.html",
+           "url": "https://minstar.github.io/haru-tools/korea-esim-exchange.html",
+           "external_url": "https://minstar.github.io/haru-tools/korea-esim-exchange.html?trip_days=6&cash_budget_krw=600000&airport_spread_pct=3.8&city_spread_pct=0.7&atm_withdrawals=2&roaming_day_krw=14000&esim_total_krw=22000&compare=1",
+           "title": "방한 환전·데이터 계산기 · 공항 환전·ATM vs 트래블카드·명동 환전소 & eSIM·로밍 총비용 비교 · 하루도구",
+           "summary": "공항 환전과 해외로밍 대신 도심 환전·eSIM을 쓰면 얼마가 남을까요? 6일 한국 여행(환전 60만 원·ATM 2회·1일 로밍 1.4만 원) 시 공항 환전+로밍 수수료는 114,000원이지만, 공항 5만 원 시드+명동·트래블카드(0.7%)+방한 eSIM(2.2만 원) 조합은 27,750원으로 86,250원($61.61)을 아낍니다. [Baseline: 환전+ATM+데이터 총 절약액: ₩86,250 절약 (약 $61.61 · 총 수수료 75.7% 절감) | 총 수수료·통신비 (공항+로밍 → 스마트): 114,000원 → 27,750원 (약 $81.43 → $19.82) | 공항 전액 환전 + 해외 ATM 수수료: 30,000원 (공항 환전 22,800원 + ATM 7,200원) | 스마트 환전 비용 (공항 5만 시드 + 도심·카드): 5,750원 (공항 시드 1,900원 + 도심·카드 3,850원) | 환전·ATM 수수료 절약액: 24,250원 절약 (실효 수수료율 5% → 0.96%) | 데이터 통신비 절약액 (로밍 vs 방한 eSIM): 62,000원 절약 (자국 로밍 84,000원 vs eSIM 22,000원)] (Query Params: trip_days, cash_budget_krw, airport_spread_pct, city_spread_pct, atm_withdrawals, roaming_day_krw, esim_total_krw)",
+           "content_text": "공항 환전과 해외로밍 대신 도심 환전·eSIM을 쓰면 얼마가 남을까요? 6일 한국 여행(환전 60만 원·ATM 2회·1일 로밍 1.4만 원) 시 공항 환전+로밍 수수료는 114,000원이지만, 공항 5만 원 시드+명동·트래블카드(0.7%)+방한 eSIM(2.2만 원) 조합은 27,750원으로 86,250원($61.61)을 아낍니다. [Baseline: 환전+ATM+데이터 총 절약액: ₩86,250 절약 (약 $61.61 · 총 수수료 75.7% 절감) | 총 수수료·통신비 (공항+로밍 → 스마트): 114,000원 → 27,750원 (약 $81.43 → $19.82) | 공항 전액 환전 + 해외 ATM 수수료: 30,000원 (공항 환전 22,800원 + ATM 7,200원) | 스마트 환전 비용 (공항 5만 시드 + 도심·카드): 5,750원 (공항 시드 1,900원 + 도심·카드 3,850원) | 환전·ATM 수수료 절약액: 24,250원 절약 (실효 수수료율 5% → 0.96%) | 데이터 통신비 절약액 (로밍 vs 방한 eSIM): 62,000원 절약 (자국 로밍 84,000원 vs eSIM 22,000원)] (Query Params: trip_days, cash_budget_krw, airport_spread_pct, city_spread_pct, atm_withdrawals, roaming_day_krw, esim_total_krw)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e공항 환전과 해외로밍 대신 도심 환전·eSIM을 쓰면 얼마가 남을까요?\u003c/strong\u003e 6일 한국 여행(환전 60만 원·ATM 2회·1일 로밍 1.4만 원) 시 공항 환전+로밍 수수료는 114,000원이지만, 공항 5만 원 시드+명동·트래블카드(0.7%)+방한 eSIM(2.2만 원) 조합은 27,750원으로 86,250원($61.61)을 아낍니다.\u003c/p\u003e\u003cul\u003e\u003cli\u003e환전+ATM+데이터 총 절약액: ₩86,250 절약 (약 $61.61 · 총 수수료 75.7% 절감)\u003c/li\u003e\u003cli\u003e총 수수료·통신비 (공항+로밍 → 스마트): 114,000원 → 27,750원 (약 $81.43 → $19.82)\u003c/li\u003e\u003cli\u003e공항 전액 환전 + 해외 ATM 수수료: 30,000원 (공항 환전 22,800원 + ATM 7,200원)\u003c/li\u003e\u003cli\u003e스마트 환전 비용 (공항 5만 시드 + 도심·카드): 5,750원 (공항 시드 1,900원 + 도심·카드 3,850원)\u003c/li\u003e\u003cli\u003e환전·ATM 수수료 절약액: 24,250원 절약 (실효 수수료율 5% → 0.96%)\u003c/li\u003e\u003cli\u003e데이터 통신비 절약액 (로밍 vs 방한 eSIM): 62,000원 절약 (자국 로밍 84,000원 vs eSIM 22,000원)\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003etrip_days, cash_budget_krw, airport_spread_pct, city_spread_pct, atm_withdrawals, roaming_day_krw, esim_total_krw\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/korea-esim-exchange.html?trip_days=6&amp;cash_budget_krw=600000&amp;airport_spread_pct=3.8&amp;city_spread_pct=0.7&amp;atm_withdrawals=2&amp;roaming_day_krw=14000&amp;esim_total_krw=22000&amp;compare=1\"\u003e방한 환전·데이터 계산기 · 공항 환전·ATM vs 트래블카드·명동 환전소 &amp; eSIM·로밍 총비용 비교 · 하루도구 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/korea-esim-exchange.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "방한여행",
                   "ko",
                   "url-as-api"
                 ]
@@ -1229,6 +1301,78 @@
            "tags": [
                   "calculator",
                   "Living & Taxes in Korea",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/pension-irp-tax.html",
+           "url": "https://minstar.github.io/haru-tools/en/pension-irp-tax.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/pension-irp-tax.html?salary_bracket=0&pension_contrib=6000000&irp_contrib=3000000&isa_rollover=0&pension_age_tax=5.5&expected_return=5.0&compare=1",
+           "title": "Korea Pension Savings & IRP Tax Credit Calculator · 6M/9M Cap, 16.5% Refund & ISA Rollover | Haru Tools",
+           "summary": "How much will Korea’s year-end tax settlement refund on your Pension Savings and IRP—and what happens if you cash out early? Contributing 6M KRW to Pension Savings + 3M KRW to IRP returns up to 1,485,000 KRW (16.5% credit ≤55M salary) or 1,584,000 KRW with an ISA rollover. Compare 16.5% early clawback vs 3.3%–5.5% pension tax. [Baseline: Estimated Year-End Tax Refund: 1,485,000 KRW (16.5% credit · 16.5% of deposit) | Tax-Credit Eligible Base (Max 12M): 9,000,000 KRW (Pension 6,000,000 + IRP 3,000,000) | Excess Non-Credited Contribution: 0 KRW (100% of deposit credited) | Qualifying 55+ Pension Tax (1-Yr Sim): 519,750 KRW (5.5% on 9,450,000 KRW taxable) | Early Termination Clawback (16.5%): 1,559,250 KRW (1,039,500 KRW worse than 55+ payout) | 1-Yr Net Tax + Return Outcome: 55+ Payout +1,415,250 KRW · Early Exit +375,750 KRW] (Query Params: salary_bracket, pension_contrib, irp_contrib, isa_rollover, pension_age_tax, expected_return)",
+           "content_text": "How much will Korea’s year-end tax settlement refund on your Pension Savings and IRP—and what happens if you cash out early? Contributing 6M KRW to Pension Savings + 3M KRW to IRP returns up to 1,485,000 KRW (16.5% credit ≤55M salary) or 1,584,000 KRW with an ISA rollover. Compare 16.5% early clawback vs 3.3%–5.5% pension tax. [Baseline: Estimated Year-End Tax Refund: 1,485,000 KRW (16.5% credit · 16.5% of deposit) | Tax-Credit Eligible Base (Max 12M): 9,000,000 KRW (Pension 6,000,000 + IRP 3,000,000) | Excess Non-Credited Contribution: 0 KRW (100% of deposit credited) | Qualifying 55+ Pension Tax (1-Yr Sim): 519,750 KRW (5.5% on 9,450,000 KRW taxable) | Early Termination Clawback (16.5%): 1,559,250 KRW (1,039,500 KRW worse than 55+ payout) | 1-Yr Net Tax + Return Outcome: 55+ Payout +1,415,250 KRW · Early Exit +375,750 KRW] (Query Params: salary_bracket, pension_contrib, irp_contrib, isa_rollover, pension_age_tax, expected_return)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eHow much will Korea’s year-end tax settlement refund on your Pension Savings and IRP—and what happens if you cash out early?\u003c/strong\u003e Contributing 6M KRW to Pension Savings + 3M KRW to IRP returns up to 1,485,000 KRW (16.5% credit ≤55M salary) or 1,584,000 KRW with an ISA rollover. Compare 16.5% early clawback vs 3.3%–5.5% pension tax.\u003c/p\u003e\u003cul\u003e\u003cli\u003eEstimated Year-End Tax Refund: 1,485,000 KRW (16.5% credit · 16.5% of deposit)\u003c/li\u003e\u003cli\u003eTax-Credit Eligible Base (Max 12M): 9,000,000 KRW (Pension 6,000,000 + IRP 3,000,000)\u003c/li\u003e\u003cli\u003eExcess Non-Credited Contribution: 0 KRW (100% of deposit credited)\u003c/li\u003e\u003cli\u003eQualifying 55+ Pension Tax (1-Yr Sim): 519,750 KRW (5.5% on 9,450,000 KRW taxable)\u003c/li\u003e\u003cli\u003eEarly Termination Clawback (16.5%): 1,559,250 KRW (1,039,500 KRW worse than 55+ payout)\u003c/li\u003e\u003cli\u003e1-Yr Net Tax + Return Outcome: 55+ Payout +1,415,250 KRW · Early Exit +375,750 KRW\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003esalary_bracket, pension_contrib, irp_contrib, isa_rollover, pension_age_tax, expected_return\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/pension-irp-tax.html?salary_bracket=0&amp;pension_contrib=6000000&amp;irp_contrib=3000000&amp;isa_rollover=0&amp;pension_age_tax=5.5&amp;expected_return=5.0&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/pension-irp-tax.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "Living & Taxes in Korea",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/loan-refinance-break.html",
+           "url": "https://minstar.github.io/haru-tools/en/loan-refinance-break.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/loan-refinance-break.html?loan_balance=300000000&cur_rate=4.7&new_rate=3.85&fee_rate=0.65&fee_days_left=540&free_pct=10&hold_months=24&compare=1",
+           "title": "Korea Mortgage & Jeonse Loan Refinancing Break-Even Calculator · Prepayment Fee & Stamp Tax | Haru Tools",
+           "summary": "After paying Korea’s pro-rata prepayment penalty and revenue stamp tax, how many months until a lower loan rate pays off? Refinancing a 300M KRW Korean loan from 4.70% to 3.85% (10% exempt, 540 days left) costs 865k prepayment fee + 75k stamp tax (940k), breaking even in 4 mos 13 days and saving 4.16M net over 24 mos. [Baseline: Total One-Time Switching Cost: 940,479 KRW (Prepay fee 865,479 + Stamp tax 75,000) | Monthly Interest Reduction: 212,500 KRW/mo saved (1,175,000 → 962,500 · −0.85%p) | Break-Even Recovery Period: 4 mos 13 days (~135 days · recovered within 24 mos) | Net Refinancing Savings Over Holding Period: 4,159,521 KRW net gain (5,100,000 KRW gross over 24 mos) | Break-Even Max New Rate (Min Drop): Below 4.54%/yr (Needs ≥ 0.16%p rate cut) | Stamp Tax Bracket & Exempt Principal: 100M–1B KRW tier (75,000 KRW 50% share) · Exempt 30,000,000 KRW] (Query Params: loan_balance, cur_rate, new_rate, fee_rate, fee_days_left, free_pct, hold_months)",
+           "content_text": "After paying Korea’s pro-rata prepayment penalty and revenue stamp tax, how many months until a lower loan rate pays off? Refinancing a 300M KRW Korean loan from 4.70% to 3.85% (10% exempt, 540 days left) costs 865k prepayment fee + 75k stamp tax (940k), breaking even in 4 mos 13 days and saving 4.16M net over 24 mos. [Baseline: Total One-Time Switching Cost: 940,479 KRW (Prepay fee 865,479 + Stamp tax 75,000) | Monthly Interest Reduction: 212,500 KRW/mo saved (1,175,000 → 962,500 · −0.85%p) | Break-Even Recovery Period: 4 mos 13 days (~135 days · recovered within 24 mos) | Net Refinancing Savings Over Holding Period: 4,159,521 KRW net gain (5,100,000 KRW gross over 24 mos) | Break-Even Max New Rate (Min Drop): Below 4.54%/yr (Needs ≥ 0.16%p rate cut) | Stamp Tax Bracket & Exempt Principal: 100M–1B KRW tier (75,000 KRW 50% share) · Exempt 30,000,000 KRW] (Query Params: loan_balance, cur_rate, new_rate, fee_rate, fee_days_left, free_pct, hold_months)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eAfter paying Korea’s pro-rata prepayment penalty and revenue stamp tax, how many months until a lower loan rate pays off?\u003c/strong\u003e Refinancing a 300M KRW Korean loan from 4.70% to 3.85% (10% exempt, 540 days left) costs 865k prepayment fee + 75k stamp tax (940k), breaking even in 4 mos 13 days and saving 4.16M net over 24 mos.\u003c/p\u003e\u003cul\u003e\u003cli\u003eTotal One-Time Switching Cost: 940,479 KRW (Prepay fee 865,479 + Stamp tax 75,000)\u003c/li\u003e\u003cli\u003eMonthly Interest Reduction: 212,500 KRW/mo saved (1,175,000 → 962,500 · −0.85%p)\u003c/li\u003e\u003cli\u003eBreak-Even Recovery Period: 4 mos 13 days (~135 days · recovered within 24 mos)\u003c/li\u003e\u003cli\u003eNet Refinancing Savings Over Holding Period: 4,159,521 KRW net gain (5,100,000 KRW gross over 24 mos)\u003c/li\u003e\u003cli\u003eBreak-Even Max New Rate (Min Drop): Below 4.54%/yr (Needs ≥ 0.16%p rate cut)\u003c/li\u003e\u003cli\u003eStamp Tax Bracket &amp; Exempt Principal: 100M–1B KRW tier (75,000 KRW 50% share) · Exempt 30,000,000 KRW\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003eloan_balance, cur_rate, new_rate, fee_rate, fee_days_left, free_pct, hold_months\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/loan-refinance-break.html?loan_balance=300000000&amp;cur_rate=4.7&amp;new_rate=3.85&amp;fee_rate=0.65&amp;fee_days_left=540&amp;free_pct=10&amp;hold_months=24&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/loan-refinance-break.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "Living & Taxes in Korea",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/ai-plan-vs-api.html",
+           "url": "https://minstar.github.io/haru-tools/en/ai-plan-vs-api.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/ai-plan-vs-api.html?sub_price_usd=200&active_days=22&tasks_per_day=18&in_tokens_task=65000&out_tokens_task=4500&in_rate=3.0&out_rate=15.0&cache_hit_pct=75&compare=1",
+           "title": "AI Agent Subscription ($20/$200) vs. BYOK API Cost Calculator · Claude Max, ChatGPT Pro & Cursor Break-Even | Haru Tools",
+           "summary": "How many daily agent tasks make a $20 or $200 plan cheaper than BYOK API? At 18 tasks/day (65k input, 4.5k output) on Sonnet 4 with 75% prompt cache hits, BYOK API costs just $51.83/mo—saving $148.17 vs. a $200 plan until 70 tasks/day. [Baseline: Subscription vs. BYOK API Verdict: BYOK API saves $148.17/mo (74.1% cheaper than $200 plan) | Break-Even Daily Agent Volume: 70 tasks/day (1,529/mo · 35/day if uncached) | Monthly BYOK API Bill (with Cache): $51.83/mo ($103.95/mo uncached) | BYOK API Cost per Agent Task: $0.1309 / task (Eff. input $0.98/1M · $0.2625 uncached) | Monthly Prompt Cache Savings (0.1× Read): $52.12/mo saved (67.5% off input token spend) | Monthly Total Tokens Consumed: 27.52M tokens (25.74M in + 1.78M out across 396 tasks)] (Query Params: sub_price_usd, active_days, tasks_per_day, in_tokens_task, out_tokens_task, in_rate, out_rate, cache_hit_pct)",
+           "content_text": "How many daily agent tasks make a $20 or $200 plan cheaper than BYOK API? At 18 tasks/day (65k input, 4.5k output) on Sonnet 4 with 75% prompt cache hits, BYOK API costs just $51.83/mo—saving $148.17 vs. a $200 plan until 70 tasks/day. [Baseline: Subscription vs. BYOK API Verdict: BYOK API saves $148.17/mo (74.1% cheaper than $200 plan) | Break-Even Daily Agent Volume: 70 tasks/day (1,529/mo · 35/day if uncached) | Monthly BYOK API Bill (with Cache): $51.83/mo ($103.95/mo uncached) | BYOK API Cost per Agent Task: $0.1309 / task (Eff. input $0.98/1M · $0.2625 uncached) | Monthly Prompt Cache Savings (0.1× Read): $52.12/mo saved (67.5% off input token spend) | Monthly Total Tokens Consumed: 27.52M tokens (25.74M in + 1.78M out across 396 tasks)] (Query Params: sub_price_usd, active_days, tasks_per_day, in_tokens_task, out_tokens_task, in_rate, out_rate, cache_hit_pct)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eHow many daily agent tasks make a $20 or $200 plan cheaper than BYOK API?\u003c/strong\u003e At 18 tasks/day (65k input, 4.5k output) on Sonnet 4 with 75% prompt cache hits, BYOK API costs just $51.83/mo—saving $148.17 vs. a $200 plan until 70 tasks/day.\u003c/p\u003e\u003cul\u003e\u003cli\u003eSubscription vs. BYOK API Verdict: BYOK API saves $148.17/mo (74.1% cheaper than $200 plan)\u003c/li\u003e\u003cli\u003eBreak-Even Daily Agent Volume: 70 tasks/day (1,529/mo · 35/day if uncached)\u003c/li\u003e\u003cli\u003eMonthly BYOK API Bill (with Cache): $51.83/mo ($103.95/mo uncached)\u003c/li\u003e\u003cli\u003eBYOK API Cost per Agent Task: $0.1309 / task (Eff. input $0.98/1M · $0.2625 uncached)\u003c/li\u003e\u003cli\u003eMonthly Prompt Cache Savings (0.1× Read): $52.12/mo saved (67.5% off input token spend)\u003c/li\u003e\u003cli\u003eMonthly Total Tokens Consumed: 27.52M tokens (25.74M in + 1.78M out across 396 tasks)\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003esub_price_usd, active_days, tasks_per_day, in_tokens_task, out_tokens_task, in_rate, out_rate, cache_hit_pct\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/ai-plan-vs-api.html?sub_price_usd=200&amp;active_days=22&amp;tasks_per_day=18&amp;in_tokens_task=65000&amp;out_tokens_task=4500&amp;in_rate=3.0&amp;out_rate=15.0&amp;cache_hit_pct=75&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/ai-plan-vs-api.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "AI FinOps",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/korea-esim-exchange.html",
+           "url": "https://minstar.github.io/haru-tools/en/korea-esim-exchange.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/korea-esim-exchange.html?trip_days=6&cash_budget_krw=600000&airport_spread_pct=3.8&city_spread_pct=0.7&atm_withdrawals=2&roaming_day_krw=14000&esim_total_krw=22000&compare=1",
+           "title": "Korea Currency Exchange & eSIM vs. Roaming Cost Calculator · Airport FX, Myeongdong, WOWPASS & ATM Fees | Haru Tools",
+           "summary": "How much do you lose to airport exchange, Korean ATM fees, and carrier roaming? On a 6-day Korea trip (600k KRW cash, 2 ATMs, $10/day roaming), airport FX + roaming costs 114,000 KRW (~$81.43) vs. 27,750 KRW (~$19.82) with Myeongdong FX + eSIM—saving 86,250 KRW (~$61.61). [Baseline: Total Trip Fees Saved (FX + ATM + Data): 86,250 KRW saved (~$61.61 USD · 75.7% lower fees) | Total Friction Cost (Airport+Roaming → Smart): 114,000 KRW (~$81.43) → 27,750 KRW (~$19.82) | Airport FX + Global ATM Fee Cost: 30,000 KRW (~$21.43 · FX 22,800 + ATM 7,200 KRW) | Smart FX Cost (50k Seed + City Booth / Card): 5,750 KRW (~$4.11 · 50k seed 1,900 + city 3,850 KRW) | FX & ATM Fees Saved: 24,250 KRW saved (~$17.32 · eff. FX cost 5% → 0.96%) | Mobile Data Saved (Roaming vs. Korea eSIM): 62,000 KRW saved (~$44.29 · Roaming 84,000 vs. eSIM 22,000 KRW)] (Query Params: trip_days, cash_budget_krw, airport_spread_pct, city_spread_pct, atm_withdrawals, roaming_day_krw, esim_total_krw)",
+           "content_text": "How much do you lose to airport exchange, Korean ATM fees, and carrier roaming? On a 6-day Korea trip (600k KRW cash, 2 ATMs, $10/day roaming), airport FX + roaming costs 114,000 KRW (~$81.43) vs. 27,750 KRW (~$19.82) with Myeongdong FX + eSIM—saving 86,250 KRW (~$61.61). [Baseline: Total Trip Fees Saved (FX + ATM + Data): 86,250 KRW saved (~$61.61 USD · 75.7% lower fees) | Total Friction Cost (Airport+Roaming → Smart): 114,000 KRW (~$81.43) → 27,750 KRW (~$19.82) | Airport FX + Global ATM Fee Cost: 30,000 KRW (~$21.43 · FX 22,800 + ATM 7,200 KRW) | Smart FX Cost (50k Seed + City Booth / Card): 5,750 KRW (~$4.11 · 50k seed 1,900 + city 3,850 KRW) | FX & ATM Fees Saved: 24,250 KRW saved (~$17.32 · eff. FX cost 5% → 0.96%) | Mobile Data Saved (Roaming vs. Korea eSIM): 62,000 KRW saved (~$44.29 · Roaming 84,000 vs. eSIM 22,000 KRW)] (Query Params: trip_days, cash_budget_krw, airport_spread_pct, city_spread_pct, atm_withdrawals, roaming_day_krw, esim_total_krw)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eHow much do you lose to airport exchange, Korean ATM fees, and carrier roaming?\u003c/strong\u003e On a 6-day Korea trip (600k KRW cash, 2 ATMs, $10/day roaming), airport FX + roaming costs 114,000 KRW (~$81.43) vs. 27,750 KRW (~$19.82) with Myeongdong FX + eSIM—saving 86,250 KRW (~$61.61).\u003c/p\u003e\u003cul\u003e\u003cli\u003eTotal Trip Fees Saved (FX + ATM + Data): 86,250 KRW saved (~$61.61 USD · 75.7% lower fees)\u003c/li\u003e\u003cli\u003eTotal Friction Cost (Airport+Roaming → Smart): 114,000 KRW (~$81.43) → 27,750 KRW (~$19.82)\u003c/li\u003e\u003cli\u003eAirport FX + Global ATM Fee Cost: 30,000 KRW (~$21.43 · FX 22,800 + ATM 7,200 KRW)\u003c/li\u003e\u003cli\u003eSmart FX Cost (50k Seed + City Booth / Card): 5,750 KRW (~$4.11 · 50k seed 1,900 + city 3,850 KRW)\u003c/li\u003e\u003cli\u003eFX &amp; ATM Fees Saved: 24,250 KRW saved (~$17.32 · eff. FX cost 5% → 0.96%)\u003c/li\u003e\u003cli\u003eMobile Data Saved (Roaming vs. Korea eSIM): 62,000 KRW saved (~$44.29 · Roaming 84,000 vs. eSIM 22,000 KRW)\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003etrip_days, cash_budget_krw, airport_spread_pct, city_spread_pct, atm_withdrawals, roaming_day_krw, esim_total_krw\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/korea-esim-exchange.html?trip_days=6&amp;cash_budget_krw=600000&amp;airport_spread_pct=3.8&amp;city_spread_pct=0.7&amp;atm_withdrawals=2&amp;roaming_day_krw=14000&amp;esim_total_krw=22000&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/korea-esim-exchange.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "Korea Inbound Travel",
                   "en",
                   "url-as-api"
                 ]

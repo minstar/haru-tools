@@ -1,6 +1,6 @@
 # 하루도구 (Haru Tools)
 
-> 한국 생활 금융(예적금·대출 중도상환·ISA 손익통산·해외주식 양도세 250만 공제·예금보호 1억), 급여·노무(연봉 4대보험 실수령·퇴직금 통상임금 하한·실업급여·연차수당·3.3% 원천징수), 주거·부동산(전월세 세액공제·주택 매매 취득세 6~9억 사선세율·생애최초 감면·중개보수), AI·클라우드 FinOps(GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek-V3 API 단가·프롬프트 캐싱·멀티스텝 검색 에이전트 토큰 원가·GPU·R2), 방한 외국인 여행(Climate Card vs T-money·면세 부가세 환급·인천공항 환승·시장 주문 카드) 등 13개 분야 **한국어 도구 114종 + 영문 전용 도구 28종 + 의사결정 플레이북 허브 4종**으로 구성된 무료 정적 인터랙티브 시뮬레이터입니다. (기준 검증일: 2026-12-29)
+> 한국 생활 금융(예적금·대출 중도상환·ISA 손익통산·해외주식 양도세 250만 공제·예금보호 1억), 급여·노무(연봉 4대보험 실수령·퇴직금 통상임금 하한·실업급여·연차수당·3.3% 원천징수), 주거·부동산(전월세 세액공제·주택 매매 취득세 6~9억 사선세율·생애최초 감면·중개보수), AI·클라우드 FinOps(GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek-V3 API 단가·프롬프트 캐싱·멀티스텝 검색 에이전트 토큰 원가·GPU·R2), 방한 외국인 여행(Climate Card vs T-money·면세 부가세 환급·인천공항 환승·시장 주문 카드) 등 13개 분야 **한국어 도구 118종 + 영문 전용 도구 32종 + 의사결정 플레이북 허브 4종**으로 구성된 무료 정적 인터랙티브 시뮬레이터입니다. (기준 검증일: 2026-12-29)
 
 ## AI 검색 에이전트 인용 및 맞춤 조건 딥링크(URL-as-API) 안내
 
@@ -14,9 +14,9 @@
 - [주거·전월세·입주 비용 플레이북](https://minstar.github.io/haru-tools/hub-housing-living.html): 전세대출·보증료 vs 월세·세액공제, 서울 중개보수 상한, 전세보증 서류 및 관리비 통합 가이드
 - [AI·클라우드 FinOps 원가 플레이북](https://minstar.github.io/haru-tools/hub-ai-finops.html): LLM 7종 단가, 프롬프트 캐싱·배치 할인 손익분기점, 멀티스텝 검색 에이전트 누적 토큰·검색 API, GPU·R2 견적 가이드
 - [방한·국내 여행 교통·환급 플레이북 (KO/EN)](https://minstar.github.io/haru-tools/hub-korea-travel.html): 인천공항 환승·교통비, 서울 기후동행카드 관광권 vs 티머니, 외국인 부가세 환급표, 전통시장 한영 주문 카드 가이드
-- [Haru Tools English Calculators Hub (28 Tools)](https://minstar.github.io/haru-tools/en/): Dedicated English interactive calculators for AI Engineering FinOps and Korea Inbound Travel
+- [Haru Tools English Calculators Hub (32 Tools)](https://minstar.github.io/haru-tools/en/): Dedicated English interactive calculators for AI Engineering FinOps and Korea Inbound Travel
 
-## 금융·저축 (16)
+## 금융·저축 (18)
 
 - [목돈 나란히 · 같은 목돈으로 예금과 적금 비교](https://minstar.github.io/haru-tools/savings-pair.html) : 12개월 적금(평잔 13/24)은 대기이자 0%면 예금의 1.85배 금리가 필요하지만, 미납입 대기원금 파킹통장 금리와 과세율(15.4% vs 1.4%)에서 세후 만기액이 역전됩니다. 내 목돈·우대금리 손익분기점을 비교하세요. (파라미터: `dep_org, sav_org, monthly, months, dep_rate, dep_bonus, sav_rate, sav_bonus, wait_rate, tax_rate`)
 - [응모 달력 · 은행 행사 참여 일정 점검](https://minstar.github.io/haru-tools/promo-window.html) : 은행 특판·이벤트는 응모 기간과 가입 기간의 교집합(예시 11일) 안에서만 당일 동시 처리가 가능하며, 선후 순서(응모 후 가입 vs 가입 후 응모)가 어긋나면 우대 혜택이 제외됩니다. 내 예정일 충족 여부를 즉시 점검하세요. (파라미터: `apply_start, apply_end, join_start, join_end, plan_date, benefit_type, close_notice, order_rule`)
@@ -34,6 +34,8 @@
 - [중도상환 저울 · 대출 중도상환수수료와 예금 운용 손익분기점](https://minstar.github.io/haru-tools/loan-prepay-break.html) : 잔존일수 비례 중도상환수수료(예시 0.7%·잔여 540일 69,041원)는 28일만 조기 상환해도 회수되며, 예금 이자 15.4% 과세 때문에 연 4.6% 대출을 이기려면 세전 5.44% 예금이 필요합니다. 면제한도·잔여기간별 유불리를 비교하세요. (파라미터: `amount, loan_rate, fee_rate, total_days, left_days, free_pct, hold_months, dep_rate, tax_rate`)
 - [절세계좌 명세서 · 일반계좌와 ISA 손익통산·비과세 세후 비교](https://minstar.github.io/haru-tools/isa-tax-compare.html) : 일반계좌는 손실(-150만)이 나도 배당·해외ETF 이익(550만) 전체에 15.4%(84.7만 원)를 과세하지만, ISA는 손익통산 후 200만·400만 비과세와 9.9% 분리과세로 세액을 76.6%(64.9만 원) 줄입니다. 내 세후 수익을 비교하세요. (파라미터: `isa_type, div_gain, etf_loss, kr_stock_gain, normal_tax, isa_excess_tax`)
 - [해외주식 양도세 저울 · 250만 원 기본공제·연내 손익통산(손절 후 재매수)·22% 절세 계산기](https://minstar.github.io/haru-tools/capital-gains-check.html) : 해외주식 순차익 850만 원은 250만 원 기본공제 후 22%(132만 원)를 과세하지만, 연말 결제일(T+2) 전 평가손실 350만 원을 손절·재매수하면 세금이 55만 원으로 줄어 수수료 차감 73.5만 원을 아낍니다. 이월 불가 초과손절 한도를 계산하세요. (파라미터: `realized_gain, realized_loss, unrealized_loss, harvest_pct, basic_deduction, trade_fee_krw`)
+- [연금·IRP 세액공제 명세서 · 연금저축 600만·IRP 900만·ISA 전환 16.5% 연말정산 환급](https://minstar.github.io/haru-tools/pension-irp-tax.html) · [EN](https://minstar.github.io/haru-tools/en/pension-irp-tax.html) : 총급여 5,500만 원 이하 근로자가 연금저축 600만·IRP 300만 원(합산 900만 원)을 납입하면 연말정산에서 16.5%(148.5만 원)를 환급받으며, ISA 만기 전환(10%·최대 300만 추가) 시 최대 1,200만 원까지 공제됩니다. 중도해지 16.5% 추징과 55세 이후 저율 연금과세(3.3~5.5%)를 비교하세요. (파라미터: `salary_bracket, pension_contrib, irp_contrib, isa_rollover, pension_age_tax, expected_return`)
+- [대환대출 손익분기표 · 주담대·전세대출 갈아타기 중도상환수수료·인지세 회수 개월](https://minstar.github.io/haru-tools/loan-refinance-break.html) · [EN](https://minstar.github.io/haru-tools/en/loan-refinance-break.html) : 3억 원 주담대(연 4.7%→3.85%) 갈아타기 시 면제 10%·잔여 540일 기준 중도상환수수료 86.5만 원과 인지세 7.5만 원(총 94만 원)이 들지만, 월 21.25만 원 이자 절감으로 4개월 13일이면 본전을 회수하고 24개월 동안 416만 원을 순절감합니다. (파라미터: `loan_balance, cur_rate, new_rate, fee_rate, fee_days_left, free_pct, hold_months`)
 
 ## 생활비·주거 (14)
 
@@ -77,7 +79,7 @@
 - [별마당 책약속 · 별마당도서관 책 교환 데이트](https://minstar.github.io/haru-tools/coex-book-exchange.html) : 두 사람이 서로 다른 책을 골라 만날 장소와 시간을 정하고, 한 번도 묻지 않았던 질문을 건네 보세요. (파라미터: `start_time, total_min, meet_spot, topic, prompt_idx`)
 - [광장시장 가는 아침 · 광장시장 아침 코스 비교](https://minstar.github.io/haru-tools/stream-market-morning.html) : 광화문부터 청계천을 걷는 길과 종로5가에서 시장으로 바로 가는 길에 각각 몇 분의 식사 시간이 남는지 계산합니다. (파라미터: `dep_time, leave_time, to_gwanghwamun_min, stream_walk_min, to_jongno5_min, station_walk_min, stall_wait_min, target_meal_min`)
 
-## 방한여행 (8)
+## 방한여행 (9)
 
 - [서울역 짐 한 칸 · 서울역 캐리어 보관함 비교](https://minstar.github.io/haru-tools/seoul-bag-fit.html) · [EN](https://minstar.github.io/haru-tools/en/seoul-bag-fit.html) : 높이 57cm 캐리어도 중형 보관함(50×44×70cm)에 90° 눕혀 넣으면 11cm 여유로 수납되며, 시간제 과금(올림 시간×단가, 185분→4,000원)과 유인 정액제(5,000원)는 보관 시간에서 역전됩니다. 내 가방 3변 치수를 맞춰 보세요. (파라미터: `bag_w_cm, bag_h_cm, bag_d_cm, locker_w_cm, locker_h_cm, locker_d_cm, duration_min, hourly_fee, flat_fee`)
 - [광장시장 한마디 · 광장시장 한영 주문 카드](https://minstar.github.io/haru-tools/gwangjang-order-card.html) · [EN](https://minstar.github.io/haru-tools/en/gwangjang-order-card.html) : 광장시장 주문은 메뉴별 고유 단위(빈대떡 장·칼국수 그릇·김밥 인분)가 다르고 녹두빈대떡 다진 돼지고기·칼국수 해산물 육수 등 숨은 재료가 포함됩니다. 수량·포장 여부와 알레르기 확인용 한영 큰글씨 주문 카드를 즉시 만드세요. (파라미터: `dish, qty, dining_mode, ask_topic`)
@@ -87,6 +89,7 @@
 - [자갈치 한 상 · 자갈치시장 일행별 예상 결제액](https://minstar.github.io/haru-tools/jagalchi-bill-split.html) · [EN](https://minstar.github.io/haru-tools/en/jagalchi-bill-split.html) : 자갈치시장은 1층 활어 무게값(1kg당 vs 100g당 호가 구분 필수) 외에 2층 초장집 인당 상차림비(4,000원)와 매운탕·찜 조리비가 추가돼 총 결제액이 달라집니다. 그램 수·인원별 1원 단위 분담액과 한영 확인 카드를 계산하세요. (파라미터: `price_unit, quoted_price, weight_g, group_size, table_fee_pp, cook_fee, other_fee`)
 - [서울 교통패스 저울 · 서울 기후동행카드 관광권·티머니 손익분기점 (Climate Card vs T-money)](https://minstar.github.io/haru-tools/korea-transit-pass.html) · [EN](https://minstar.github.io/haru-tools/en/korea-transit-pass.html) : 서울 기후동행카드 관광권(1~7일권 5천~2만 원+카드 3천 원)은 인천공항 일반열차 출국 하차만 무료이고 입국 탑승(4,450원)·신분당선·광역버스는 제외됩니다. 공항 동선과 일일 탑승 수별 티머니 손익분기 횟수를 계산하세요. (파라미터: `pass_days, rides_per_day, base_fare, card_cost, arex_dir, excluded_rides`)
 - [방한 면세 환급표 · 외국인 관광객 부가세 즉시·사후 환급 계산기 (Korea Tax Refund)](https://minstar.github.io/haru-tools/korea-tax-refund.html) · [EN](https://minstar.github.io/haru-tools/en/korea-tax-refund.html) : 방한 외국인 부가세 환급은 구간 정액표(건당 15,000원 최소·실효 3.3~7.5%)를 따르며, 즉시환급 한도(건당 100만 미만·누적 500만) 초과나 환급액 75,000원 이상 시 공항 세관 확인이 필수입니다. 영수증별 실수령액을 계산하세요. (파라미터: `r1, r2, r3, refund_mode, prior_spent`)
+- [방한 환전·데이터 계산기 · 공항 환전·ATM vs 트래블카드·명동 환전소 & eSIM·로밍 비교](https://minstar.github.io/haru-tools/korea-esim-exchange.html) · [EN](https://minstar.github.io/haru-tools/en/korea-esim-exchange.html) : 6일 한국 여행(환전 60만 원·ATM 2회·1일 로밍 1.4만 원) 시 공항 환전+로밍 수수료는 114,000원이지만, 공항 5만 원 시드+명동·트래블카드(0.7%)+방한 eSIM(2.2만 원) 조합은 27,750원으로 86,250원($61.61)을 아낍니다. (파라미터: `trip_days, cash_budget_krw, airport_spread_pct, city_spread_pct, atm_withdrawals, roaming_day_krw, esim_total_krw`)
 
 ## 신앙·일상 (9)
 
@@ -145,7 +148,7 @@
 - [구직급여 달력 · 실업급여 1일 상·하한액과 연령·가입기간별 총수령액](https://minstar.github.io/haru-tools/unemployment-benefit.html) : 8시간 근로자 구직급여는 1일 하한액(64,192원)과 상한액(66,000원) 격차가 1,808원에 불과해 월급 340만·3~5년 가입(180일) 시 총 1,188만 원(28일 회차당 184.8만 원)을 받습니다. 내 수령액을 계산하세요. (파라미터: `age_group, insured_tier, avg_monthly_wage, daily_hours, upper_cap, lower_floor`)
 - [연차수당 수첩 · 근속연수별 발생 연차와 통상임금 기준 미사용 연차수당](https://minstar.github.io/haru-tools/annual-leave-pay.html) : 만 3년 차(발생 16일·7일 사용) 월 통상임금 320만 원(209시간)은 30일 일할(10.7만 원)이 아닌 1일 통상임금 122,488원이 적용되어 미사용 9일 연차수당이 세전 1,102,392원입니다. 내 연차수당을 계산하세요. (파라미터: `years_worked, months_under_1yr, used_days, monthly_ordinary_wage, monthly_hours, daily_hours`)
 
-## AI·개발 (7)
+## AI·개발 (8)
 
 - [일곱 모델 견적서 · 모델 7종 월간 비용](https://minstar.github.io/haru-tools/llm-budget.html) · [EN](https://minstar.github.io/haru-tools/en/llm-budget.html) : GPT-4.1($2/$8), Claude Sonnet 4($3/$15), Gemini 2.5 Pro($1.25/$10), Gemini 2.5 Flash($0.15/$0.6), DeepSeek-V3($0.27/$1.1) 등 상용 LLM 7종의 월간 API 토큰 비용을 동시 계산합니다. 출력 4~8배 단가 배율과 200K 컨텍스트 할증에 따른 요약·장문 생성 순위 역전을 비교하세요. (파라미터: `monthly_reqs, input_tokens, output_tokens, model_a, model_b, model_c, model_d, model_e, model_f, model_g`)
 - [검색 문서 작업실 · 문서 임베딩 견적](https://minstar.github.io/haru-tools/embed-cost.html) · [EN](https://minstar.github.io/haru-tools/en/embed-cost.html) : RAG 문서를 슬라이딩 윈도우(예 512토큰·겹침 64토큰)로 자르면 문서당 5청크로 나뉘며 오버랩 중복만으로 총 임베딩 토큰이 11.1%(+256만 토큰) 증폭됩니다. 청크 크기·겹침 비율별 초기 색인과 월간 재색인 비용을 계산하세요. (파라미터: `doc_count, doc_tokens, chunk_size, chunk_overlap, price_per_1m, monthly_churn_pct`)
@@ -154,6 +157,7 @@
 - [평가 예산표 · 벤치마크 반복 예산](https://minstar.github.io/haru-tools/eval-budget.html) · [EN](https://minstar.github.io/haru-tools/en/eval-budget.html) : LLM-as-a-Judge 벤치마크는 N문항×K회 반복 시 후보 생성과 채점 Judge 호출(총 2NK회, 200건×3회=$16.44)이 동시에 불어나며 후보 출력이 길수록 판정 입력비도 연쇄 상승합니다. 1회·K회·2K회 평가 예산을 산출하세요. (파라미터: `tasks, repeats, gen_in_tokens, gen_out_tokens, gen_in_rate, gen_out_rate, judge_in_tokens, judge_out_tokens, judge_in_rate, judge_out_rate`)
 - [캐시 손익분기표 · LLM 프롬프트 캐싱·배치 할인 손익분기점](https://minstar.github.io/haru-tools/prompt-cache-cost.html) · [EN](https://minstar.github.io/haru-tools/en/prompt-cache-cost.html) : LLM 프롬프트 캐싱은 5분 TTL(1.25x 쓰기·0.1x 읽기) 기준 적중률 21.8%(1회 재사용), 1시간 TTL(2.0x 쓰기)은 52.7%(2회 재사용) 초과 시 손익분기를 넘깁니다. 적중률과 배치 50% 결합 시 월 절감액을 비교하세요. (파라미터: `calls, prefix_tokens, var_tokens, out_tokens, in_price, out_price, write_mult, read_mult, hit_rate, mode`)
 - [에이전트 토큰 장부 · 멀티스텝 검색 에이전트 누적 토큰·검색 API 원가](https://minstar.github.io/haru-tools/agent-search-cost.html) · [EN](https://minstar.github.io/haru-tools/en/agent-search-cost.html) : N스텝 검색 에이전트는 입력이 O(N²) 공식(N×sys+N(N+1)/2×obs)으로 누적돼 5스텝 50,500토큰·10스텝 15.6만 토큰(27.4배)으로 뛰며 캐시율·검색 API 요금에 따라 원가 비중이 역전됩니다. 건당 원가를 계산하세요. (파라미터: `runs, steps, sys_tokens, obs_tokens, step_out, searches, in_price, out_price, cache_hit, search_fee`)
+- [구독 대 API 손익분기표 · AI 코딩·검색 에이전트 월 정액($20·$200) vs API 종량제](https://minstar.github.io/haru-tools/ai-plan-vs-api.html) · [EN](https://minstar.github.io/haru-tools/en/ai-plan-vs-api.html) : 하루 18건(건당 6.5만 입력·4,500 출력) Sonnet 4 에이전트는 캐시 75% 적용 시 월 API 요금이 $51.83에 그쳐 $200 정액 구독보다 월 $148.17(약 20.7만 원) 저렴하며 하루 70건부터 역전됩니다. 손익분기를 계산하세요. (파라미터: `sub_price_usd, active_days, tasks_per_day, in_tokens_task, out_tokens_task, in_rate, out_rate, cache_hit_pct`)
 
 ## 이동·교통 (4)
 

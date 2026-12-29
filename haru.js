@@ -120,18 +120,72 @@ if($('#cards')){
    window.gtag('js',new Date());window.gtag('config',cfg.gaMeasurementId,{anonymize_ip:true});
    if(agent)window.gtag('event','ai_agent_referral',{agent_source:agent,page:surface});
  }
- if(cfg.adsenseClient && /^ca-pub-\d{10,20}$/.test(cfg.adsenseClient)){
+ const isHub=rawName.startsWith('hub-');
+ const isSpecial=rawName==='stats'||rawName==='advertise'||rawName==='about';
+ let mountedDirAd=false;
+
+ if(cfg.adsenseClient && /^ca-pub-\d{10,20}$/.test(cfg.adsenseClient) && !isSpecial){
    if(!window.__haruAdScript){
      window.__haruAdScript=true;
      const ad=document.createElement('script');ad.async=true;ad.crossOrigin='anonymous';ad.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+cfg.adsenseClient;document.head.appendChild(ad);
    }
-   if(cfg.adsenseSlots?.directoryMid && $('#topics')){
-     const wrap=make('aside','','wrap ad-dir');wrap.setAttribute('aria-label','광고');
-     const cap=make('span','ADVERTISEMENT · 광고','ad-dir-label');
+   if(cfg.adsenseAutoAds!==false)mountedDirAd=true;
+   const slots=cfg.adsenseSlots||{};
+   const mountDirSlot=(slotId,target,where,extraCls='')=>{
+     if(!slotId||!target)return;
+     const wrap=make('aside','',('ad-dir '+extraCls).trim());wrap.setAttribute('aria-label',isEn?'Advertisement':'광고');
+     const cap=make('span',isEn?'ADVERTISEMENT':'ADVERTISEMENT · 광고','ad-dir-label');
      const ins=document.createElement('ins');ins.className='adsbygoogle';ins.style.display='block';
-     ins.dataset.adClient=cfg.adsenseClient;ins.dataset.adSlot=String(cfg.adsenseSlots.directoryMid);ins.dataset.adFormat='auto';ins.dataset.fullWidthResponsive='true';
-     wrap.append(cap,ins);$('footer')?.before(wrap);
+     ins.dataset.adClient=cfg.adsenseClient;ins.dataset.adSlot=String(slotId);ins.dataset.adFormat='auto';ins.dataset.fullWidthResponsive='true';
+     wrap.append(cap,ins);
+     if(where==='before')target.before(wrap); else target.after(wrap);
+     mountedDirAd=true;
      try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch{}
+   };
+   if(isHub){
+     mountDirSlot(slots.hubMid||slots.directoryMid,$('#matrix'),'before');
+     mountDirSlot(slots.hubPreFaq,$('#faq'),'before');
+   }else if($('#topics')){
+     mountDirSlot(slots.directoryMid,$('footer'),'before','wrap');
+   }
+ }
+
+ if(cfg.ethicalAdsPublisher && (isEn || rawName==='hub-ai-finops' || rawName==='hub-korea-travel') && !isSpecial){
+   if(!window.__haruEaScript){
+     window.__haruEaScript=true;
+     const ea=document.createElement('script');ea.async=true;ea.src='https://media.ethicalads.io/media/client/ethicalads.min.js';document.head.appendChild(ea);
+   }
+   const eaTarget=isHub?($('#faq')||$('footer')):$('footer');
+   if(eaTarget){
+     const eaWrap=make('aside','',isHub?'ad-dir compact':'wrap ad-dir compact');
+     const eaDiv=document.createElement('div');eaDiv.className='flat';eaDiv.dataset.eaPublisher=String(cfg.ethicalAdsPublisher);eaDiv.dataset.eaType='text';
+     eaWrap.append(eaDiv);eaTarget.before(eaWrap);mountedDirAd=true;
+   }
+ }
+
+ if(!mountedDirAd && cfg.sponsorFallback!==false && !isSpecial){
+   const spTarget=isHub?($('#faq')||$('.hub-foot-note')):$('footer');
+   if(spTarget){
+     const catKey=rawName==='hub-ai-finops'?'ai-finops':(rawName==='hub-finance-tax'?'finance-tax':(rawName==='hub-housing-living'?'housing-loan':(rawName==='hub-korea-travel'?'korea-travel':'directory')));
+     const box=make('aside','',isHub?'sponsor-dir':'wrap sponsor-dir');
+     box.setAttribute('aria-label',isEn?'Sponsorship information':'스폰서 제휴 안내');
+     const left=make('div','');
+     left.append(
+       make('span',isEn?'DIRECT CATEGORY SPONSORSHIP · MEDIA KIT':'카테고리 스폰서 배너 · 실시간 미디어킷','sp-tag'),
+       make('strong',isEn?'Reach high-intent users & AI-referred sessions across 150 interactive calculators':'150개 인터랙티브 계산기 & 4대 플레이북 허브의 고관여 의사결정 사용자에게 도달하세요'),
+       make('span',isEn?'Zero-cookie contextual sponsorship · Live verified traffic & AI agent telemetry':'쿠키 무사용 문맥 광고 · 실시간 검증된 에이전트·방문자 DB 지표를 투명하게 공개합니다')
+     );
+     const btn=make('a',isEn?'Advertise · Live Media Kit →':'광고·스폰서 미디어킷 →','sp-btn');
+     btn.href=(isEn?'../advertise.html?lang=en&cat=':'advertise.html?cat=')+catKey;
+     btn.onclick=()=>{
+       const ns=(cfg.counterNamespace||'').trim();
+       if(ns && location.protocol!=='file:' && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname)){
+         const safeNs=ns.replace(/[^a-zA-Z0-9_-]/g,'');
+         try{fetch('https://abacus.jasoncameron.dev/hit/'+safeNs+'/sponsor_click_total',{method:'GET',keepalive:true,mode:'cors'}).catch(()=>{});}catch{}
+       }
+     };
+     box.append(left,btn);
+     spTarget.before(box);
    }
  }
 })();

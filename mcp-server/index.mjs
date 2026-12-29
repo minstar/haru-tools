@@ -244,6 +244,16 @@ const TOPIC_ALIASES = {
 };
 
 const SLUG_ENGLISH_HINTS = {
+  'pension-irp-tax': 'korea pension savings irp year end tax credit 6m 9m 12m isa rollover 16.5% 13.2% refund clawback',
+  'loan-refinance-break': 'korea mortgage jeonse loan refinancing break even prepayment penalty 1095 days stamp tax injise',
+  'ai-plan-vs-api': 'ai flat subscription $20 $100 $200 claude max chatgpt pro cursor vs byok api prompt cache break even',
+  'korea-esim-exchange': 'south korea currency exchange incheon airport spread vs myeongdong wowpass wise global atm fee esim roaming',
+  'salary-net-pay': 'korea net salary take home pay 4 social insurances national pension nhis expat 19% flat tax 200k meal shield',
+  'severance-pay': 'korea statutory severance pay twejikgeum 3 month average wage ordinary wage floor retirement tax irp',
+  'unemployment-benefit': 'korea unemployment benefit job seeker allowance 66000 cap 64192 floor employment insurance days',
+  'annual-leave-pay': 'korea unused annual leave pay calculator ordinary hourly wage 209 hours statutory vacation days',
+  'home-acquisition-tax': 'korea home acquisition tax chwideukse 1% 3% 600m 900m sliding rate first time buyer 2m exemption bokbi',
+  'capital-gains-check': 'korea overseas us stock capital gains tax 22% 2.5m krw deduction year end tax loss harvesting',
   'savings-pair': 'lump sum deposit vs monthly installment savings interest tax comparison',
   'deposit-coverage': '100 million krw korean deposit insurance protection limit kdic credit union',
   'loan-prepay-break': 'loan early repayment prepayment fee vs term deposit break even days',
@@ -411,7 +421,7 @@ function parseSelectOptions(paramDef) {
   }
   if (paramDef.options) {
     return String(paramDef.options)
-      .split(',')
+      .split(/,\s*(?=[^,=]+=)/)
       .map((chunk) => {
         const eq = chunk.indexOf('=');
         if (eq === -1) return null;

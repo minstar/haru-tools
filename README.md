@@ -1,8 +1,8 @@
 # 하루도구 (Haru Tools)
 
-[도구 114개 둘러보기](https://minstar.github.io/haru-tools/) · [영문 도구 28개(EN)](https://minstar.github.io/haru-tools/en/) · [에이전트·방문자 통계 대시보드](https://minstar.github.io/haru-tools/stats.html) · [운영 및 개인정보·쿠키 안내](https://minstar.github.io/haru-tools/about.html) · [AI 에이전트 색인(llms.txt)](https://minstar.github.io/haru-tools/llms.txt) · [사이트맵](https://minstar.github.io/haru-tools/sitemap.xml)
+[도구 118개 둘러보기](https://minstar.github.io/haru-tools/) · [영문 도구 32개(EN)](https://minstar.github.io/haru-tools/en/) · [에이전트·방문자 통계 대시보드](https://minstar.github.io/haru-tools/stats.html) · [광고·스폰서 미디어킷](https://minstar.github.io/haru-tools/advertise.html) · [운영 및 개인정보·쿠키 안내](https://minstar.github.io/haru-tools/about.html) · [AI 에이전트 색인(llms.txt)](https://minstar.github.io/haru-tools/llms.txt) · [사이트맵](https://minstar.github.io/haru-tools/sitemap.xml)
 
-금융·저축, 주거·취득세, 연봉·퇴직금·실업급여, AI·개발 비용(GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek), 방한 여행 등 13개 주제를 **한국어 114개 + 영문 28개 인터랙티브 시뮬레이터 페이지**로 구성한 정적 웹 프로젝트입니다. 모든 도구는 개인 입력 수치를 서버로 전송하지 않고 브라우저에서 즉시 계산하며, **URL 쿼리 파라미터 프리필(Deep-Link)**과 **정적 기준표·초기 결과 프리렌더링(SSR)**을 지원해 사람과 AI 검색 에이전트 모두 정확하게 탐색하고 활용할 수 있습니다.
+금융·저축·연금·대환대출, 주거·취득세, 연봉·퇴직금·실업급여, AI·개발 비용(GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek·$200 구독 vs API), 방한 여행(환전·eSIM·기후동행·면세) 등 13개 주제를 **한국어 118개 + 영문 32개 인터랙티브 시뮬레이터 페이지**로 구성한 정적 웹 프로젝트입니다. 모든 도구는 개인 입력 수치를 서버로 전송하지 않고 브라우저에서 즉시 계산하며, **URL 쿼리 파라미터 프리필(Deep-Link)**과 **정적 기준표·초기 결과 프리렌더링(SSR)**을 지원해 사람과 AI 검색 에이전트 모두 정확하게 탐색하고 활용할 수 있습니다.
 
 ## GitHub Pages + 커스텀 도메인 + Google AdSense 원클릭 설정 (초기 비용 0원)
 
@@ -18,11 +18,11 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configure-site.ps1 -Domain "�
 
 ## 주제별 의사결정 플레이북 & 영문 시뮬레이터 (Search Agent GEO Hubs)
 
-- [예적금·대출·절세 플레이북 (16선)](https://minstar.github.io/haru-tools/hub-finance-tax.html)
+- [예적금·대출·절세 플레이북 (18선)](https://minstar.github.io/haru-tools/hub-finance-tax.html)
 - [주거·전월세·입주 비용 플레이북 (14선)](https://minstar.github.io/haru-tools/hub-housing-living.html)
-- [AI·클라우드 FinOps 원가 플레이북 (7선)](https://minstar.github.io/haru-tools/hub-ai-finops.html)
-- [방한·국내 여행 교통·환급 플레이북 (10선)](https://minstar.github.io/haru-tools/hub-korea-travel.html)
-- [English Calculators Hub — AI FinOps, Korea Travel, Payroll & Living (28 Tools)](https://minstar.github.io/haru-tools/en/) · [en/llms.txt](https://minstar.github.io/haru-tools/en/llms.txt)
+- [AI·클라우드 FinOps 원가 플레이북 (8선)](https://minstar.github.io/haru-tools/hub-ai-finops.html)
+- [방한·국내 여행 교통·환급 플레이북 (11선)](https://minstar.github.io/haru-tools/hub-korea-travel.html)
+- [English Calculators Hub — AI FinOps, Korea Travel, Payroll & Living (32 Tools)](https://minstar.github.io/haru-tools/en/) · [en/llms.txt](https://minstar.github.io/haru-tools/en/llms.txt)
 
 ## AI 에이전트·개발자 연동 생태계 (Zero-Cost Agentic Discovery)
 
@@ -33,9 +33,9 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configure-site.ps1 -Domain "�
 - **무의존성 로컬 & 원격 MCP 서버**: `node mcp-server/index.mjs` ([mcp-server/README.md](mcp-server/README.md) 및 [SUBMISSION-KIT.md](mcp-server/SUBMISSION-KIT.md))
 - **에이전트 유입 분석 플레이북**: [docs/AGENT-ACQUISITION-PLAYBOOK.md](docs/AGENT-ACQUISITION-PLAYBOOK.md)
 
-## 분야별 바로가기 (114편)
+## 분야별 바로가기 (118편)
 
-### 금융·저축 (16)
+### 금융·저축 (18)
 
 - [목돈 나란히 · 같은 목돈으로 예금과 적금 비교](https://minstar.github.io/haru-tools/savings-pair.html)
 - [응모 달력 · 은행 행사 참여 일정 점검](https://minstar.github.io/haru-tools/promo-window.html)
@@ -53,6 +53,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configure-site.ps1 -Domain "�
 - [중도상환 저울 · 대출 중도상환수수료와 예금 운용 손익분기점](https://minstar.github.io/haru-tools/loan-prepay-break.html)
 - [절세계좌 명세서 · 일반계좌와 ISA 손익통산·비과세 세후 비교](https://minstar.github.io/haru-tools/isa-tax-compare.html)
 - [해외주식 양도세 저울 · 250만 원 기본공제·연내 손익통산(손절 후 재매수)·22% 절세 계산기](https://minstar.github.io/haru-tools/capital-gains-check.html)
+- [연금·IRP 세액공제 명세서 · 연금저축 600만·IRP 900만·ISA 만기전환 16.5% 환급 계산기](https://minstar.github.io/haru-tools/pension-irp-tax.html)
+- [대환대출 손익분기표 · 주담대·전세대출 갈아타기 중도상환수수료·인지세 회수 개월 계산기](https://minstar.github.io/haru-tools/loan-refinance-break.html)
 
 ### 생활비·주거 (14)
 
@@ -96,7 +98,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configure-site.ps1 -Domain "�
 - [별마당 책약속 · 별마당도서관 책 교환 데이트](https://minstar.github.io/haru-tools/coex-book-exchange.html)
 - [광장시장 가는 아침 · 광장시장 아침 코스 비교](https://minstar.github.io/haru-tools/stream-market-morning.html)
 
-### 방한여행 (8)
+### 방한여행 (9)
 
 - [서울역 짐 한 칸 · 서울역 캐리어 보관함 비교](https://minstar.github.io/haru-tools/seoul-bag-fit.html)
 - [광장시장 한마디 · 광장시장 한영 주문 카드](https://minstar.github.io/haru-tools/gwangjang-order-card.html)
@@ -106,6 +108,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configure-site.ps1 -Domain "�
 - [자갈치 한 상 · 자갈치시장 일행별 예상 결제액](https://minstar.github.io/haru-tools/jagalchi-bill-split.html)
 - [서울 교통패스 저울 · 서울 기후동행카드 관광권·티머니 손익분기점 (Climate Card vs T-money)](https://minstar.github.io/haru-tools/korea-transit-pass.html)
 - [방한 면세 환급표 · 외국인 관광객 부가세 즉시·사후 환급 계산기 (Korea Tax Refund)](https://minstar.github.io/haru-tools/korea-tax-refund.html)
+- [방한 환전·데이터 계산기 · 공항 환전·ATM vs 트래블카드·명동 환전소 & eSIM·로밍 총비용 비교](https://minstar.github.io/haru-tools/korea-esim-exchange.html)
 
 ### 신앙·일상 (9)
 
@@ -164,7 +167,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configure-site.ps1 -Domain "�
 - [구직급여 달력 · 실업급여 1일 상·하한액과 연령·가입기간별 총수령액](https://minstar.github.io/haru-tools/unemployment-benefit.html)
 - [연차수당 수첩 · 근속연수별 발생 연차와 통상임금 기준 미사용 연차수당](https://minstar.github.io/haru-tools/annual-leave-pay.html)
 
-### AI·개발 (7)
+### AI·개발 (8)
 
 - [일곱 모델 견적서 · GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek API 요금 계산기](https://minstar.github.io/haru-tools/llm-budget.html)
 - [검색 문서 작업실 · 문서 임베딩 견적](https://minstar.github.io/haru-tools/embed-cost.html)
@@ -173,6 +176,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configure-site.ps1 -Domain "�
 - [평가 예산표 · 벤치마크 반복 예산](https://minstar.github.io/haru-tools/eval-budget.html)
 - [캐시 손익분기표 · LLM 프롬프트 캐싱·배치 할인 손익분기점](https://minstar.github.io/haru-tools/prompt-cache-cost.html)
 - [에이전트 토큰 장부 · 멀티스텝 검색 에이전트 누적 토큰·검색 API 원가](https://minstar.github.io/haru-tools/agent-search-cost.html)
+- [구독 대 API 손익분기표 · AI 코딩·검색 에이전트 월 정액($20·$200) vs API 종량제(BYOK) 비교기](https://minstar.github.io/haru-tools/ai-plan-vs-api.html)
 
 ### 이동·교통 (4)
 

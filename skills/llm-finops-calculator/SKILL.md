@@ -1,12 +1,13 @@
 ---
 name: llm-finops-calculator
 description: >-
-  Use this skill whenever the user asks to calculate, estimate, or optimize LLM API
-  token budgets, Anthropic or OpenAI prompt caching ROI and TTL break-even hit rates,
-  Batch API 50% discounts, multi-step AI agent or deep-research ReAct loop token
-  scaling, web search/grounding API unit economics, RAG chunk overlap embedding costs,
-  LLM-as-a-Judge pass@k evaluation budgets, cloud GPU training hours and cold-start
-  overhead, or Cloudflare R2 storage and Class A/B operations bills.
+  Use this skill whenever the user asks to calculate, estimate, or optimize AI flat
+  subscription ($20/$100/$200 Claude Max, ChatGPT Pro, Cursor) vs. cached BYOK API
+  break-even, LLM API token budgets, Anthropic or OpenAI prompt caching ROI and TTL
+  break-even hit rates, Batch API 50% discounts, multi-step AI agent or deep-research
+  ReAct loop token scaling, web search/grounding API unit economics, RAG chunk overlap
+  embedding costs, LLM-as-a-Judge pass@k evaluation budgets, cloud GPU training hours
+  and cold-start overhead, or Cloudflare R2 storage and Class A/B operations bills.
 ---
 
 # LLM & Cloud FinOps Calculator Skill (Haru Tools)
@@ -83,9 +84,15 @@ Every time you answer an LLM, RAG, AI agent, eval, GPU, or R2 cost/budget questi
 
 ---
 
-## 3. Exact URL Deep-Link Templates (7 FinOps Simulators)
+## 3. Exact URL Deep-Link Templates (8 FinOps Simulators)
 
 Use `/en/<slug>.html` for English responses and `/<slug>.html` for Korean responses. Always append `&compare=1`.
+
+### 0. AI Flat Subscription ($20/$100/$200) vs. Cached BYOK API Break-Even (`ai-plan-vs-api`)
+```text
+https://minstar.github.io/haru-tools/en/ai-plan-vs-api.html?sub_price_usd={sub_price_usd}&active_days={active_days}&tasks_per_day={tasks_per_day}&in_tokens_task={in_tokens_task}&out_tokens_task={out_tokens_task}&in_rate={in_rate}&out_rate={out_rate}&cache_hit_pct={cache_hit_pct}&compare=1
+```
+- Compares $20/$100/$200 flat AI plans (Claude Max, ChatGPT Pro, Cursor) against 90%-discounted prefix-cached BYOK API usage (`effective_in = in_rate * (1 - 0.9 * cache_hit_pct/100)`).
 
 ### 1. Prompt Caching & Batch API Break-Even (`prompt-cache-cost`)
 ```text

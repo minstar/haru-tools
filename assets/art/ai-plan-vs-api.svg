@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="AI 월 정액 구독($20·$200)과 프롬프트 캐시 적용 BYOK API 종량제 손익분기점 비교 일러스트">
+  <!-- Backdrop -->
+  <rect x="18" y="22" width="348" height="296" rx="26" fill="#eeeaff" opacity="0.82"/>
+  <circle cx="84" cy="78" r="44" fill="#dcd3ff" opacity="0.72"/>
+  <circle cx="308" cy="256" r="48" fill="#e1d9ff" opacity="0.65"/>
+
+  <!-- Top-Left: Flat Subscription Pass Badge ($20 / $200) -->
+  <rect x="32" y="42" width="144" height="68" rx="14" fill="#171533" stroke="#171533" stroke-width="2"/>
+  <rect x="44" y="54" width="46" height="20" rx="6" fill="#5335b2"/>
+  <text x="67" y="68" text-anchor="middle" fill="#faf9ff" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="800">FLAT</text>
+  <text x="162" y="70" text-anchor="end" fill="#b8f3d8" font-family="ui-monospace,Consolas,monospace" font-size="14" font-weight="800">$200/m</text>
+  <line x1="44" y1="86" x2="122" y2="86" stroke="#a69be0" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="156" cy="86" r="5" fill="#f2a93b"/>
+
+  <!-- Main Break-Even Chart Card (Bottom-Left) -->
+  <rect x="32" y="124" width="214" height="174" rx="16" fill="#faf9ff" stroke="#171533" stroke-width="2"/>
+  <!-- Axes -->
+  <line x1="52" y1="270" x2="228" y2="270" stroke="#171533" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="52" y1="146" x2="52" y2="270" stroke="#171533" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Shaded BYOK Savings Zone below $200 Flat Line -->
+  <polygon points="52,270 52,192 178,192" fill="#d9f5e8" opacity="0.72"/>
+
+  <!-- Steep Uncached API Cost Line (Dashed Grey-Violet) -->
+  <path d="M52 270L154 148" stroke="#8c7ec9" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <text x="148" y="144" text-anchor="end" fill="#6b5ca8" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">RAW API</text>
+
+  <!-- Flat Subscription Ceiling Line ($200) -->
+  <line x1="52" y1="192" x2="226" y2="192" stroke="#171533" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <rect x="58" y="175" width="44" height="15" rx="4" fill="#171533"/>
+  <text x="80" y="186" text-anchor="middle" fill="#faf9ff" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="800">PLAN</text>
+
+  <!-- Cached BYOK API Cost Line (0.1x Cache Read) -->
+  <path d="M52 270L224 166" stroke="#5335b2" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Break-Even Intersection Marker at (178, 192) -->
+  <line x1="178" y1="192" x2="178" y2="270" stroke="#d9822b" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <circle cx="178" cy="192" r="7" fill="#f2a93b" stroke="#171533" stroke-width="2.2"/>
+  <rect x="150" y="204" width="66" height="20" rx="6" fill="#fff4db" stroke="#d9822b" stroke-width="1.6"/>
+  <text x="183" y="218" text-anchor="middle" fill="#171533" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="800">B/E 70/d</text>
+
+  <!-- X-axis ticks -->
+  <text x="54" y="285" fill="#171533" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">18/d</text>
+  <text x="224" y="285" text-anchor="end" fill="#5335b2" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="800">TASKS</text>
+
+  <!-- Right: BYOK API + 0.1x Cache Ledger Card -->
+  <rect x="258" y="48" width="96" height="250" rx="15" fill="#faf9ff" stroke="#171533" stroke-width="2"/>
+  <rect x="258" y="48" width="96" height="38" rx="15" fill="#5335b2" stroke="#171533" stroke-width="2"/>
+  <rect x="259" y="70" width="94" height="15" fill="#5335b2"/>
+  <line x1="258" y1="86" x2="354" y2="86" stroke="#171533" stroke-width="2"/>
+  <text x="306" y="72" text-anchor="middle" fill="#faf9ff" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="800">BYOK API</text>
+
+  <!-- Cache Hit Discount Block (0.1x Read) -->
+  <rect x="270" y="100" width="72" height="58" rx="9" fill="#eeeaff" stroke="#5335b2" stroke-width="1.6"/>
+  <text x="278" y="116" fill="#171533" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="800">CACHE 75%</text>
+  <rect x="278" y="124" width="56" height="9" rx="4.5" fill="#d5ccff"/>
+  <rect x="278" y="124" width="19" height="9" rx="4.5" fill="#1f9d78"/>
+  <text x="278" y="148" fill="#1f9d78" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="800">0.1x READ</text>
+
+  <!-- Output Reasoning Block -->
+  <rect x="270" y="170" width="72" height="50" rx="9" fill="#fff5e0" stroke="#171533" stroke-width="1.6"/>
+  <text x="278" y="186" fill="#171533" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="800">OUT 4.5K</text>
+  <rect x="278" y="196" width="56" height="9" rx="4.5" fill="#f7dfb0"/>
+  <rect x="278" y="196" width="32" height="9" rx="4.5" fill="#f2a93b"/>
+
+  <!-- Monthly API Bill Pill -->
+  <line x1="270" y1="234" x2="342" y2="234" stroke="#171533" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <text x="306" y="252" text-anchor="middle" fill="#171533" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700">API BILL</text>
+  <rect x="270" y="260" width="72" height="24" rx="7" fill="#1f9d78" stroke="#171533" stroke-width="1.6"/>
+  <text x="306" y="276" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="800">$51.83</text>
+</svg>

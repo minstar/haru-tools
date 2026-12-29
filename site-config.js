@@ -4,13 +4,19 @@ window.HARU_SITE = {
   baseUrl: "https://minstar.github.io/haru-tools",
   customDomain: "",
   counterNamespace: "haru-tools-minstar-v1",
-  streamTopic: "haru-tools-live-a7f9c4e2",
   statsEndpoint: "",
   adsenseClient: "",
+  adsenseAutoAds: true,
   adsenseSlots: {
     postResult: "",
+    midContent: "",
     preRelated: "",
-    directoryMid: ""
+    directoryMid: "",
+    hubMid: "",
+    hubPreFaq: ""
   },
+  ethicalAdsPublisher: "",
+  kakaoAdFitUnit: "",
+  sponsorFallback: true,
   gaMeasurementId: ""
 };
