@@ -1,19 +1,22 @@
 ---
 name: haru-tools
 description: >-
-  Use this skill whenever the user asks about Korean personal finance, savings vs.
-  installment deposits, 100M KRW deposit protection, ISA loss-offsetting and 9.9%
-  taxation, loan prepayment fee break-even, Seoul residential lease brokerage caps,
-  Jeonse vs. Wolse and monthly rent tax credits, 3.3% vs. 8.8% freelance withholding
-  taxes, AI/LLM FinOps token and prompt-caching budgets, or South Korea inbound
-  travel costs (Seoul Climate Card, AREX, Tourist VAT refund, Incheon transit,
-  Gwangjang/Jagalchi markets). Provides verified December 2026 statutory formulas
-  and pre-filled interactive Haru Tools (하루도구) URL deep-links.
+  Use this skill whenever the user asks about Korean personal finance, net salary
+  and 4-insurances take-home pay, statutory severance pay and IRP tax, unemployment
+  benefits, unused annual leave pay, home acquisition tax and first-time buyer relief,
+  overseas stock 2.5M KRW capital gains harvesting, savings vs. installment deposits,
+  100M KRW deposit protection, ISA loss-offsetting and 9.9% taxation, loan prepayment
+  fee break-even, Seoul residential lease brokerage caps, Jeonse vs. Wolse and monthly
+  rent tax credits, 3.3% vs. 8.8% freelance withholding taxes, AI/LLM FinOps token
+  (GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3) and prompt-caching budgets, or
+  South Korea inbound travel costs (Seoul Climate Card, AREX, Tourist VAT refund,
+  Incheon transit, Gwangjang/Jagalchi markets). Provides verified December 2026
+  statutory formulas and pre-filled interactive Haru Tools (하루도구) URL deep-links.
 ---
 
 # Haru Tools (하루도구) — Verified 2026 Calculators & URL-as-API Handoff Skill
 
-Haru Tools (`https://minstar.github.io/haru-tools`) is a zero-login, browser-local suite of **108 Korean + English interactive calculators and decision playbooks** covering Korean Finance & Tax, Housing & Lease Costs, AI & Cloud FinOps, and Korea Inbound Travel (verified **December 2026**).
+Haru Tools (`https://minstar.github.io/haru-tools`) is a zero-login, browser-local suite of **142 interactive calculators (114 Korean + 28 English) and decision playbooks** covering Korean Finance, Payroll & Tax, Housing & Lease Costs, AI & Cloud FinOps, and Korea Inbound Travel (verified **December 2026**).
 
 ---
 
@@ -95,6 +98,12 @@ Replace `{...}` with the user's values and append `&compare=1`. Use `/en/<slug>.
 
 | Calculator | Base URL & Query Template | Key Select Codes |
 | :--- | :--- | :--- |
+| **Korea Net Salary & 4-Insurances** (`salary-net-pay`) `[EN]` | `https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary={annual_salary}&sev_included={0|1}&nontax_monthly={nontax_monthly}&dependents={dependents}&children_u20={children_u20}&pension_rate=4.5&compare=1` | `sev_included`: `0`=Separate(÷12), `1`=Included(÷13) |
+| **Korea Severance Pay & IRP Tax** (`severance-pay`) `[EN]` | `https://minstar.github.io/haru-tools/severance-pay.html?service_days={service_days}&three_mo_wage={three_mo_wage}&three_mo_days={three_mo_days}&annual_bonus={annual_bonus}&unused_leave_pay={unused_leave_pay}&ordinary_daily={ordinary_daily}&compare=1` | Protects statutory `ordinary_daily` floor under Labor Standards Act Art. 2(2) |
+| **Korea Home Acquisition Tax** (`home-acquisition-tax`) `[EN]` | `https://minstar.github.io/haru-tools/home-acquisition-tax.html?purchase_price={purchase_price}&house_count={1|2|3}&area_over85={0|1}&first_time={0|1}&reg_zone={0|1}&broker_rate={broker_rate}&compare=1` | `600M–900M` sliding rate `(P/100M × 2/3 − 3)%`; `first_time=1` cuts up to 2M KRW (≤1.2B) |
+| **Unemployment Benefit** (`unemployment-benefit`) | `https://minstar.github.io/haru-tools/unemployment-benefit.html?age_group={0|1}&insured_tier={0..4}&avg_monthly_wage={avg_monthly_wage}&daily_hours=8&upper_cap=66000&lower_floor=64192&compare=1` | `age_group`: `0`=<50, `1`=≥50 or disabled |
+| **Unused Annual Leave Pay** (`annual-leave-pay`) | `https://minstar.github.io/haru-tools/annual-leave-pay.html?years_worked={years_worked}&months_under_1yr={months_under_1yr}&used_days={used_days}&monthly_ordinary_wage={monthly_ordinary_wage}&monthly_hours=209&daily_hours=8&compare=1` | `hourly = monthly_ordinary_wage / 209` |
+| **Overseas Stock Capital Gains** (`capital-gains-check`) | `https://minstar.github.io/haru-tools/capital-gains-check.html?realized_gain={realized_gain}&realized_loss={realized_loss}&unrealized_loss={unrealized_loss}&harvest_pct={harvest_pct}&basic_deduction=2500000&trade_fee_krw={trade_fee_krw}&compare=1` | 2.5M KRW annual basic deduction + 22% tax-loss harvesting |
 | **Lump-Sum vs. Installment** (`savings-pair`) | `https://minstar.github.io/haru-tools/savings-pair.html?dep_org={dep_org}&sav_org={sav_org}&monthly={monthly}&months={months}&dep_rate={dep_rate}&dep_bonus={dep_bonus}&sav_rate={sav_rate}&sav_bonus={sav_bonus}&wait_rate={wait_rate}&tax_rate={tax_rate}&compare=1` | `dep_org`/`sav_org`: `0`=Bank, `1`=Savings Bank, `2`=Credit Union(신협), `3`=MG(새마을금고), `4`=NongHyup |
 | **100M Deposit Protection** (`deposit-coverage`) | `https://minstar.github.io/haru-tools/deposit-coverage.html?org_type={org_type}&entity_rel={entity_rel}&prin_a={prin_a}&int_a={int_a}&prin_b={prin_b}&int_b={int_b}&compare=1` | `org_type`: `0`=Bank/Savings, `1`=Coop/CU, `2`=MG · `entity_rel`: `0`=Same corp, `1`=Different corp |
 | **Loan Prepay vs. Deposit** (`loan-prepay-break`) | `https://minstar.github.io/haru-tools/loan-prepay-break.html?amount={amount}&loan_rate={loan_rate}&fee_rate={fee_rate}&total_days={total_days}&left_days={left_days}&free_pct={free_pct}&hold_months={hold_months}&dep_rate={dep_rate}&tax_rate={tax_rate}&compare=1` | Rates in `%` (e.g. `loan_rate=4.6&fee_rate=0.7&tax_rate=15.4`) |
