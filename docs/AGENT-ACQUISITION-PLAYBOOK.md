@@ -1,7 +1,7 @@
 # 하루도구(Haru Tools) AI 에이전트 트래픽 획득 및 인용 극대화 기술 플레이북
 
-- **문서 버전**: `v1.0.0` (기준 검증일: `2026-12-29`)
-- **대상 아키텍처**: `$0` 정적 인프라 (`GitHub Pages + Fastly CDN + Custom Domain`) · `108개 한국어 도구 + 15개 영문(/en/) 도구 + 4대 의사결정 플레이북 허브 + /api/v1/ 정적 JSON API`
+- **문서 버전**: `v1.2.0` (기준 검증일: `2026-12-29`)
+- **대상 아키텍처**: `$0` 정적 인프라 (`GitHub Pages + Fastly CDN + Custom Domain + Zero-Cloudflare Abacus/GitHub Live Telemetry`) · `114개 한국어 도구 + 28개 영문(/en/) 도구 + 4대 의사결정 플레이북 허브 + /api/v1/ 정적 JSON API`
 - **수익화 및 전환 목표**: 다양한 클래스의 AI 에이전트가 하루도구를 **발견(Discover) → 검색·추출(Retrieve) → 신뢰·인용(Cite) → 파라미터가 프리필된 비교 딥링크(`?param=...&compare=1`)로 인간 사용자를 핸드오프(Handoff)**하여 유효 AdSense 노출(Viewable Impression)과 재방문 북마크·역링크 루프를 창출하도록 설계
 
 ---
