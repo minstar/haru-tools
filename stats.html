@@ -194,7 +194,7 @@
         <div class="gh-item"><small>최근 원격 푸시</small><b id="ghPush">-</b></div>
         <div class="gh-item"><small>GitHub Pages 배포</small><b id="ghPages">확인 중...</b></div>
         <div class="gh-item"><small>IndexNow &amp; GEO CI</small><b id="ghCi">확인 중...</b></div>
-        <div class="gh-item"><small>카탈로그 규모</small><b>114 KO + 28 EN (150p)</b></div>
+        <div class="gh-item"><small>14일 Git 클론 / 조회</small><b id="ghTraffic">확인 중...</b></div>
       </div>
       <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.85rem;color:var(--sub);line-height:1.7">
         <strong style="color:var(--fg)">Zero-Cloudflare 3중 실시간 통계 아키텍처 (비용 0원 · 별도 계정 불필요):</strong>
@@ -413,6 +413,11 @@ async function buildZeroCfGlobalDataset(days){
   ]);
 
   const snap=snapRes||{};
+  if(snap.githubTraffic){
+    const gt=snap.githubTraffic;
+    const el=$('#ghTraffic');
+    if(el)el.textContent='Clone '+fmt(gt.clones14d)+' ('+fmt(gt.uniqueCloners14d)+'곳) · View '+fmt(gt.views14d);
+  }
   const seen=new Set(Array.isArray(snap.seenEventIds)?snap.seenEventIds:[]);
   const kpis=Object.assign({
     external_human_visits:0,total_human_pageviews:0,ai_referred_human_visits:0,

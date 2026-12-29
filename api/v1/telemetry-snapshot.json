@@ -4,6 +4,12 @@
   "updatedAt": "2026-12-29T06:15:00Z",
   "counterNamespace": "haru-tools-minstar-v1",
   "streamTopic": "haru-tools-live-a7f9c4e2",
+  "githubTraffic": {
+    "views14d": 40,
+    "uniqueVisitors14d": 3,
+    "clones14d": 46,
+    "uniqueCloners14d": 29
+  },
   "seenEventIds": [],
   "kpis": {
     "external_human_visits": 0,

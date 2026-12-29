@@ -181,6 +181,7 @@ if ($newCount -gt 0 -or $abacusChanged) {
     updatedAt        = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
     counterNamespace = $ns
     streamTopic      = $topic
+    githubTraffic    = $(if ($snap.githubTraffic) { $snap.githubTraffic } else { [ordered]@{ views14d = 0; uniqueVisitors14d = 0; clones14d = 0; uniqueCloners14d = 0 } })
     seenEventIds     = @($seenList.ToArray())
     kpis             = $kpis
     dailyHuman       = $dailyHuman

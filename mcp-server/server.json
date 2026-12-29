@@ -1,0 +1,58 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.minstar/haru-tools",
+  "title": "Haru Tools Calculators & 2026 Benchmarks",
+  "description": "Search 114 KO + 28 EN calculators, 2026 FinOps/Korea benchmarks, and pre-filled URL deep-links.",
+  "version": "1.0.0",
+  "websiteUrl": "https://minstar.github.io/haru-tools/",
+  "repository": {
+    "url": "https://github.com/minstar/haru-tools",
+    "source": "github",
+    "id": "1514685315",
+    "subfolder": "mcp-server"
+  },
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "entrypoint": "mcp-server/index.mjs",
+      "runtime": "node >=18.0.0",
+      "zeroDependencies": true,
+      "transport": "stdio",
+      "stdioConfig": {
+        "command": "node",
+        "args": [
+          "mcp-server/index.mjs"
+        ],
+        "env": {
+          "HARU_BASE_URL": "https://minstar.github.io/haru-tools"
+        }
+      },
+      "catalog": {
+        "koreanCalculators": 114,
+        "englishCalculators": 28,
+        "totalCalculators": 142,
+        "agentSkills": 3,
+        "verifiedAt": "2026-12-29"
+      },
+      "tools": [
+        "search_calculators",
+        "build_prefilled_deeplink",
+        "get_verified_benchmarks"
+      ],
+      "resources": [
+        "haru://benchmarks/2026",
+        "haru://catalog/summary",
+        "haru://llms/en",
+        "haru://llms/ko"
+      ],
+      "discovery": {
+        "liveSite": "https://minstar.github.io/haru-tools/",
+        "englishHub": "https://minstar.github.io/haru-tools/en/",
+        "llmsTxt": "https://minstar.github.io/haru-tools/llms.txt",
+        "llmsFullTxt": "https://minstar.github.io/haru-tools/llms-full.txt",
+        "englishLlmsTxt": "https://minstar.github.io/haru-tools/en/llms.txt",
+        "toolsSchema": "https://minstar.github.io/haru-tools/tools.json",
+        "openApi": "https://minstar.github.io/haru-tools/openapi.json"
+      }
+    }
+  }
+}

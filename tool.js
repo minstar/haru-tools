@@ -117,6 +117,7 @@ const BOT_UA_PATTERNS=[
   ['perplexity','PerplexityBot',/PerplexityBot|Perplexity-User/i],
   ['anthropic','ClaudeBot',/Claude-SearchBot|Claude-User|ClaudeBot|anthropic-ai/i],
   ['google','Google-Extended',/Google-Extended|GoogleOther|Google-InspectionTool/i],
+  ['google','Google-Lighthouse',/Chrome-Lighthouse|PageSpeed|Google-PageRenderer/i],
   ['google','Mediapartners-AdSense',/Mediapartners-Google|AdsBot-Google/i],
   ['google','Googlebot',/Googlebot/i],
   ['microsoft','Bingbot',/bingbot|adidxbot|BingPreview/i],
