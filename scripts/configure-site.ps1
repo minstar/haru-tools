@@ -14,6 +14,8 @@ param(
   [AllowEmptyString()][string]$DirectoryMidSlot = "",
   [AllowEmptyString()][string]$GaMeasurementId = "",
   [AllowEmptyString()][string]$StatsEndpoint = "",
+  [AllowEmptyString()][string]$CounterNamespace = "",
+  [AllowEmptyString()][string]$StreamTopic = "",
   [AllowEmptyString()][string]$BingVerifyCode = "",
   [AllowEmptyString()][string]$IndexNowKey = ""
 )
@@ -72,6 +74,10 @@ if ($PSBoundParameters.ContainsKey('PreRelatedSlot')) { $cfg.adsenseSlots.preRel
 if ($PSBoundParameters.ContainsKey('DirectoryMidSlot')) { $cfg.adsenseSlots.directoryMid = $DirectoryMidSlot.Trim() }
 if ($PSBoundParameters.ContainsKey('GaMeasurementId')) { $cfg.gaMeasurementId = $GaMeasurementId.Trim() }
 if ($PSBoundParameters.ContainsKey('StatsEndpoint')) { $cfg.statsEndpoint = $StatsEndpoint.Trim().TrimEnd('/') }
+if ($PSBoundParameters.ContainsKey('CounterNamespace')) { $cfg.counterNamespace = $CounterNamespace.Trim() }
+if ($PSBoundParameters.ContainsKey('StreamTopic')) { $cfg.streamTopic = $StreamTopic.Trim() }
+if (-not $cfg.PSObject.Properties['counterNamespace']) { $cfg | Add-Member -NotePropertyName 'counterNamespace' -NotePropertyValue 'haru-tools-minstar-v1' }
+if (-not $cfg.PSObject.Properties['streamTopic']) { $cfg | Add-Member -NotePropertyName 'streamTopic' -NotePropertyValue 'haru-tools-live-a7f9c4e2' }
 $cfg.updatedAt = (Get-Date).ToString("yyyy-MM-dd")
 
 [System.IO.File]::WriteAllText($cfgPath, ($cfg | ConvertTo-Json -Depth 6), $utf8NoBom)
@@ -82,6 +88,8 @@ window.HARU_SITE = {
   siteName: "하루도구",
   baseUrl: "$($cfg.baseUrl)",
   customDomain: "$($cfg.customDomain)",
+  counterNamespace: "$($cfg.counterNamespace)",
+  streamTopic: "$($cfg.streamTopic)",
   statsEndpoint: "$($cfg.statsEndpoint)",
   adsenseClient: "$($cfg.adsenseClient)",
   adsenseSlots: {

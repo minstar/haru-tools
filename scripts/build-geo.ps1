@@ -574,13 +574,21 @@ JSON.stringify({rows: outRows, focus: outFocus, driverIdx: chosenIdx, tiers: tie
   $ldJson = @{ "@context" = "https://schema.org"; "@graph" = $graph } | ConvertTo-Json -Depth 10 -Compress
   $html = ([regex]'(?s)<script type="application/ld\+json">.*?</script>').Replace($html, [System.Text.RegularExpressions.MatchEvaluator]{ "<script type=`"application/ld+json`">$ldJson</script>" }, 1)
 
-  # Idempotent <noscript> 1x1 fallback telemetry pixel when statsEndpoint is configured
+  # Idempotent <noscript> 1x1 fallback telemetry pixel (custom statsEndpoint OR zero-Cloudflare Abacus counter)
   $html = [regex]::Replace($html, '<img class="haru-ns-px"[^>]*>', '')
   $statsEpTrim = if ($cfg.statsEndpoint) { ([string]$cfg.statsEndpoint).Trim().TrimEnd('/') } else { "" }
-  if ($statsEpTrim -ne "" -and $html -match '</noscript>') {
+  $counterNsTrim = if ($cfg.counterNamespace) { ([string]$cfg.counterNamespace).Trim() } else { "" }
+  if ($html -match '</noscript>') {
     $pxPath = if ($isEn) { "/en/$slug.html" } else { "/$slug.html" }
-    $pxTag = "<img class=`"haru-ns-px`" src=`"$statsEpTrim/api/stats/pixel.gif?p=$([uri]::EscapeDataString($pxPath))`" alt=`"`" width=`"1`" height=`"1`" style=`"display:none`">"
-    $html = [regex]::Replace($html, '</noscript>', { param($m) $pxTag + '</noscript>' }, 1)
+    $pxSrc = if ($statsEpTrim -ne "") {
+      "$statsEpTrim/api/stats/pixel.gif?p=$([uri]::EscapeDataString($pxPath))"
+    } elseif ($counterNsTrim -ne "") {
+      "https://abacus.jasoncameron.dev/hit/$counterNsTrim/bot_noscript"
+    } else { "" }
+    if ($pxSrc -ne "") {
+      $pxTag = "<img class=`"haru-ns-px`" src=`"$pxSrc`" alt=`"`" width=`"1`" height=`"1`" style=`"display:none`">"
+      $html = [regex]::Replace($html, '</noscript>', { param($m) $pxTag + '</noscript>' }, 1)
+    }
   }
 
   [System.IO.File]::WriteAllText($f.FullName, $html, $utf8NoBom)
@@ -657,6 +665,26 @@ if ($idxHtml -match '(?s)<section class="wrap hub-strip".*?</section>') {
 
 # Collect Hub files
 $hubFiles = Get-ChildItem -Path $root -Filter "hub-*.html" | Sort-Object Name
+
+# Inject idempotent <noscript> fallback pixel into directory, about, and hub HTML files too
+$statsEpDir = if ($cfg.statsEndpoint) { ([string]$cfg.statsEndpoint).Trim().TrimEnd('/') } else { "" }
+$counterNsDir = if ($cfg.counterNamespace) { ([string]$cfg.counterNamespace).Trim() } else { "" }
+$dirTargets = @((Get-Item $idxPath)) + @($hubFiles)
+if (Test-Path (Join-Path $enDir "index.html")) { $dirTargets += (Get-Item (Join-Path $enDir "index.html")) }
+if (Test-Path (Join-Path $root "about.html")) { $dirTargets += (Get-Item (Join-Path $root "about.html")) }
+foreach ($df in $dirTargets) {
+  $dh = [System.IO.File]::ReadAllText($df.FullName, [System.Text.Encoding]::UTF8)
+  $dh = [regex]::Replace($dh, '<img class="haru-ns-px"[^>]*>', '')
+  if ($dh -match '</noscript>') {
+    $relP = if ($df.FullName -match '\\en\\index\.html$') { "/en/" } elseif ($df.Name -eq "index.html") { "/" } else { "/$($df.Name)" }
+    $dPxSrc = if ($statsEpDir -ne "") { "$statsEpDir/api/stats/pixel.gif?p=$([uri]::EscapeDataString($relP))" } elseif ($counterNsDir -ne "") { "https://abacus.jasoncameron.dev/hit/$counterNsDir/bot_noscript" } else { "" }
+    if ($dPxSrc -ne "") {
+      $dPxTag = "<img class=`"haru-ns-px`" src=`"$dPxSrc`" alt=`"`" width=`"1`" height=`"1`" style=`"display:none`">"
+      $dh = [regex]::Replace($dh, '</noscript>', { param($m) $dPxTag + '</noscript>' }, 1)
+    }
+  }
+  [System.IO.File]::WriteAllText($df.FullName, $dh, $utf8NoBom)
+}
 
 # Generate sitemap.xml (Root + Hubs + 108 KO + /en/ + 15 EN + about.html)
 $sortedKo = $koCatalog | Sort-Object id

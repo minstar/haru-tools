@@ -110,6 +110,26 @@ const COMMUNITIES=[
   ['brunch',/brunch\.co\.kr/i],
   ['devto',/dev\.to/i]
 ];
+const BOT_UA_PATTERNS=[
+  ['openai','OAI-SearchBot',/OAI-SearchBot/i],
+  ['openai','ChatGPT-User',/ChatGPT-User/i],
+  ['openai','GPTBot',/GPTBot/i],
+  ['perplexity','PerplexityBot',/PerplexityBot|Perplexity-User/i],
+  ['anthropic','ClaudeBot',/Claude-SearchBot|Claude-User|ClaudeBot|anthropic-ai/i],
+  ['google','Google-Extended',/Google-Extended|GoogleOther|Google-InspectionTool/i],
+  ['google','Mediapartners-AdSense',/Mediapartners-Google|AdsBot-Google/i],
+  ['google','Googlebot',/Googlebot/i],
+  ['microsoft','Bingbot',/bingbot|adidxbot|BingPreview/i],
+  ['naver','Naver-Yeti',/Yeti|NaverBot/i],
+  ['apple','Applebot',/Applebot/i],
+  ['ai_search','AI-Crawler',/ExaBot|Tavily|Firecrawl|Jina|CCBot|YouBot|Phind|DuckAssistBot|Archive\.org|ia_archiver/i],
+  ['social','Preview-Bot',/Slackbot|Twitterbot|facebookexternalhit|Discordbot|kakaotalk-scrap|LinkedInBot|TelegramBot/i]
+];
+function detectBotUa(ua){
+  if(!ua)return null;
+  for(const [family,name,rx] of BOT_UA_PATTERNS){if(rx.test(ua))return {family,name};}
+  return null;
+}
 function detectAgentSource(){
   const sp=new URLSearchParams(location.search);
   const src=(sp.get('utm_source')||sp.get('ref')||sp.get('source')||document.referrer||'').trim();
@@ -122,39 +142,58 @@ function classifyTrafficContext(){
   const nonUtmKeys=[...sp.keys()].filter(k=>!/^(utm_|ref$|source$|fbclid$|gclid$)/i.test(k));
   const rawRef=(sp.get('utm_source')||sp.get('ref')||sp.get('source')||document.referrer||'').trim();
   const ua=navigator.userAgent||'';
-  const isWebdriver=Boolean(navigator.webdriver)||/HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|Operator|Claude-User/i.test(ua);
+  const botUa=detectBotUa(ua);
+  if(botUa)return {channel:'wrs_crawler',source:botUa.name,botFamily:botUa.family,isBotUa:true,nonUtmKeys,isWebdriver:true};
+  const isWebdriver=Boolean(navigator.webdriver)||/HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|Operator/i.test(ua);
   const agent=detectAgentSource();
-  if(isWebdriver)return {channel:'browser_agent',source:agent||'headless_browser',nonUtmKeys,isWebdriver:true};
-  if(agent)return {channel:'web_ai_agent',source:agent,nonUtmKeys,isWebdriver:false};
+  if(isWebdriver)return {channel:'browser_agent',source:agent||'headless_browser',botFamily:'headless',isBotUa:false,nonUtmKeys,isWebdriver:true};
+  if(agent)return {channel:'web_ai_agent',source:agent,botFamily:'',isBotUa:false,nonUtmKeys,isWebdriver:false};
   if(document.referrer){
     try{
       const rh=new URL(document.referrer).hostname;
-      if(rh===location.hostname)return {channel:'internal_nav',source:'haru_internal',nonUtmKeys,isWebdriver:false};
+      if(rh===location.hostname)return {channel:'internal_nav',source:'haru_internal',botFamily:'',isBotUa:false,nonUtmKeys,isWebdriver:false};
     }catch{}
   }
-  for(const [n,rx] of SEARCH_ENGINES){if(rx.test(rawRef))return {channel:'search_engine',source:n,nonUtmKeys,isWebdriver:false};}
-  for(const [n,rx] of COMMUNITIES){if(rx.test(rawRef))return {channel:'community',source:n,nonUtmKeys,isWebdriver:false};}
-  if(!rawRef && nonUtmKeys.length>=2)return {channel:'dark_agent_deeplink',source:'dark_app_or_cli',nonUtmKeys,isWebdriver:false};
-  if(rawRef)return {channel:'referral',source:rawRef.replace(/^https?:\/\//,'').split('/')[0].slice(0,40),nonUtmKeys,isWebdriver:false};
-  return {channel:'direct',source:'direct',nonUtmKeys,isWebdriver:false};
+  for(const [n,rx] of SEARCH_ENGINES){if(rx.test(rawRef))return {channel:'search_engine',source:n,botFamily:'',isBotUa:false,nonUtmKeys,isWebdriver:false};}
+  for(const [n,rx] of COMMUNITIES){if(rx.test(rawRef))return {channel:'community',source:n,botFamily:'',isBotUa:false,nonUtmKeys,isWebdriver:false};}
+  if(!rawRef && nonUtmKeys.length>=2)return {channel:'dark_agent_deeplink',source:'dark_app_or_cli',botFamily:'',isBotUa:false,nonUtmKeys,isWebdriver:false};
+  if(rawRef)return {channel:'referral',source:rawRef.replace(/^https?:\/\//,'').split('/')[0].slice(0,40),botFamily:'',isBotUa:false,nonUtmKeys,isWebdriver:false};
+  return {channel:'direct',source:'direct',botFamily:'',isBotUa:false,nonUtmKeys,isWebdriver:false};
+}
+function hitAbacus(ns,keys){
+  if(!ns||!keys.length)return;
+  const safeNs=ns.replace(/[^a-zA-Z0-9_-]/g,'');
+  for(const k of keys){
+    const safeKey=String(k).replace(/[^a-zA-Z0-9_-]/g,'_').slice(0,60);
+    if(!safeKey)continue;
+    try{fetch('https://abacus.jasoncameron.dev/hit/'+safeNs+'/'+safeKey,{method:'GET',keepalive:true,mode:'cors'}).catch(()=>{});}catch{}
+  }
 }
 function emitHaruBeacon(eventType,extra={}){
   const cfg=window.HARU_SITE||{};
   const ctx=classifyTrafficContext();
   const sp=new URLSearchParams(location.search);
   const slug=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'')||'index';
+  const surface=IS_EN?'en_tool':'ko_tool';
+  const lang=IS_EN?'en':'ko';
+  const channel=extra.channel||ctx.channel;
+  const sourceName=extra.source_name||ctx.source;
+  const hasCompare=sp.get('compare')==='1'?1:0;
+  const paramCount=extra.param_count!==undefined?extra.param_count:ctx.nonUtmKeys.length;
+  const paramKeys=(extra.param_keys||ctx.nonUtmKeys.slice(0,6).join(',')).slice(0,120);
   const payload={
     ts:new Date().toISOString(),
-    event_type:eventType,
+    event_type:ctx.isBotUa?'bot_crawl':eventType,
     slug:slug,
-    surface:IS_EN?'en_tool':'ko_tool',
-    lang:IS_EN?'en':'ko',
-    channel:extra.channel||ctx.channel,
-    source_name:extra.source_name||ctx.source,
+    surface:surface,
+    lang:lang,
+    channel:channel,
+    source_name:sourceName,
+    bot_family:ctx.botFamily||'',
     tool_id:extra.tool_id||0,
-    has_compare:sp.get('compare')==='1'?1:0,
-    param_count:extra.param_count!==undefined?extra.param_count:ctx.nonUtmKeys.length,
-    param_keys:(extra.param_keys||ctx.nonUtmKeys.slice(0,6).join(',')).slice(0,120),
+    has_compare:hasCompare,
+    param_count:paramCount,
+    param_keys:paramKeys,
     is_webdriver:ctx.isWebdriver?1:0
   };
   try{
@@ -163,6 +202,7 @@ function emitHaruBeacon(eventType,extra={}){
     if(prev.length>60)prev.length=60;
     localStorage.setItem('haru.telemetry_log',JSON.stringify(prev));
   }catch{}
+  const isLocalHost=location.protocol==='file:'||/^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
   let endpoint=(cfg.statsEndpoint||'').trim();
   if(!endpoint){try{endpoint=(localStorage.getItem('haru.stats_endpoint')||'').trim();}catch{}}
   if(endpoint && /^https?:\/\//i.test(endpoint)){
@@ -176,6 +216,41 @@ function emitHaruBeacon(eventType,extra={}){
           fetch(url,{method:'POST',body,headers:{'Content-Type':'text/plain;charset=UTF-8'},keepalive:true,mode:'cors'}).catch(()=>{});
         }
       }catch{}
+    },0);
+  }
+  if(!isLocalHost){
+    const ns=(cfg.counterNamespace||'').trim();
+    const topic=(cfg.streamTopic||'').trim();
+    setTimeout(()=>{
+      if(ns){
+        const keys=[];
+        if(ctx.isBotUa){
+          if(eventType==='pageview')keys.push('bot_total','bot_'+sourceName);
+        }else if(eventType==='pageview'){
+          if(ctx.isWebdriver){keys.push('headless_total','bot_total');}
+          else{
+            keys.push('pv_total');
+            if(channel!=='internal_nav')keys.push('ext_total');
+            if(lang==='en')keys.push('en_total');
+            if(['web_ai_agent','dark_agent_deeplink','webmcp_inbrowser'].includes(channel))keys.push('ai_total');
+            if(channel==='dark_agent_deeplink')keys.push('dark_total');
+          }
+        }else if(eventType==='deeplink_hydrated'){keys.push('deep_total');}
+        else if(eventType==='copy_markdown'||eventType==='copy_deeplink'){keys.push('copy_total');}
+        else if(eventType==='webmcp_execute'){keys.push('webmcp_total');}
+        hitAbacus(ns,keys);
+      }
+      if(topic){
+        const compact=JSON.stringify({
+          v:1,ts:payload.ts,t:payload.event_type,s:slug,surf:surface,l:lang,
+          ch:channel,src:sourceName,bf:ctx.botFamily||'',pc:paramCount,pk:paramKeys,cmp:hasCompare,wd:payload.is_webdriver
+        });
+        try{
+          fetch('https://ntfy.sh/'+encodeURIComponent(topic),{
+            method:'POST',body:compact,headers:{'Content-Type':'text/plain;charset=UTF-8'},keepalive:true,mode:'cors'
+          }).catch(()=>{});
+        }catch{}
+      }
     },0);
   }
 }

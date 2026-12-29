@@ -1,0 +1,33 @@
+name: Zero-Cloudflare Telemetry Rollup Snapshot
+
+on:
+  schedule:
+    # Persist live ntfy.sh 12h buffer + Abacus permanent counters into api/v1/telemetry-snapshot.json every 6 hours
+    - cron: '25 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rollup-telemetry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sync live ntfy stream & Abacus counters into telemetry-snapshot.json
+        shell: pwsh
+        run: ./scripts/sync-telemetry-snapshot.ps1
+
+      - name: Commit updated telemetry snapshot if changed
+        run: |
+          if [ -n "$(git status --porcelain api/v1/telemetry-snapshot.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add api/v1/telemetry-snapshot.json
+            git commit -m "chore(telemetry): archive live agent & visitor snapshot [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "No telemetry changes to commit."
+          fi

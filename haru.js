@@ -48,13 +48,16 @@ if($('#cards')){
  const AI_AGENTS=[['chatgpt',/chatgpt\.com|openai\.com/i],['perplexity',/perplexity\.ai/i],['claude',/claude\.ai|anthropic\.com/i],['gemini',/gemini\.google\.com/i],['copilot',/copilot\.microsoft\.com|bing\.com\/chat/i],['grok',/grok\.com|x\.ai/i],['deepseek',/deepseek\.com/i],['genspark',/genspark\.ai/i],['felo',/felo\.ai/i],['wrtn',/wrtn\.ai/i],['liner',/getliner\.com|liner\.com/i],['phind',/phind\.com/i],['you',/you\.com/i],['kagi',/kagi\.com/i]];
  const SEARCH_ENGINES=[['google',/google\./i],['bing',/bing\.com/i],['naver',/naver\.com/i],['brave',/search\.brave\.com/i],['duckduckgo',/duckduckgo\.com/i]];
  const COMMUNITIES=[['github',/github\.com/i],['reddit',/reddit\.com/i],['hackernews',/news\.ycombinator\.com/i],['velog',/velog\.io/i],['tistory',/tistory\.com/i],['brunch',/brunch\.co\.kr/i]];
+ const BOT_UA=[['openai','OAI-SearchBot',/OAI-SearchBot/i],['openai','ChatGPT-User',/ChatGPT-User/i],['openai','GPTBot',/GPTBot/i],['perplexity','PerplexityBot',/PerplexityBot|Perplexity-User/i],['anthropic','ClaudeBot',/Claude-SearchBot|Claude-User|ClaudeBot|anthropic-ai/i],['google','Google-Extended',/Google-Extended|GoogleOther|Google-InspectionTool/i],['google','Mediapartners-AdSense',/Mediapartners-Google|AdsBot-Google/i],['google','Googlebot',/Googlebot/i],['microsoft','Bingbot',/bingbot|adidxbot|BingPreview/i],['naver','Naver-Yeti',/Yeti|NaverBot/i],['apple','Applebot',/Applebot/i],['ai_search','AI-Crawler',/ExaBot|Tavily|Firecrawl|Jina|CCBot|YouBot|Phind|DuckAssistBot|Archive\.org|ia_archiver/i]];
  const sp=new URLSearchParams(location.search);
  const src=(sp.get('utm_source')||sp.get('ref')||sp.get('source')||document.referrer||'').trim();
  const ua=navigator.userAgent||'';
- const isWebdriver=Boolean(navigator.webdriver)||/HeadlessChrome|Playwright|Puppeteer|Selenium|Operator|Claude-User/i.test(ua);
+ let botMatch=null;for(const [bf,bn,rx] of BOT_UA){if(rx.test(ua)){botMatch={family:bf,name:bn};break;}}
+ const isWebdriver=Boolean(botMatch)||Boolean(navigator.webdriver)||/HeadlessChrome|Playwright|Puppeteer|Selenium|Operator/i.test(ua);
  let agent='',channel='direct',sourceName='direct';
  for(const [n,rx] of AI_AGENTS){if(rx.test(src)){agent=n;channel='web_ai_agent';sourceName=n;break;}}
- if(isWebdriver){channel='browser_agent';sourceName=agent||'headless_browser';}
+ if(botMatch){channel='wrs_crawler';sourceName=botMatch.name;}
+ else if(isWebdriver){channel='browser_agent';sourceName=agent||'headless_browser';}
  else if(!agent){
    let sameHost=false;
    if(document.referrer){try{sameHost=(new URL(document.referrer).hostname===location.hostname);}catch{}}
@@ -68,21 +71,50 @@ if($('#cards')){
  const rawName=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'')||'index';
  const surface=rawName.startsWith('hub-')?'hub':(isEn?'en_directory':(rawName==='about'?'about':'ko_directory'));
  if(rawName!=='stats'){
+   const slugVal=isEn&&rawName==='index'?'en/index':rawName;
+   const pKeys=[...sp.keys()].slice(0,6).join(',');
    const payload={
-     ts:new Date().toISOString(),event_type:'pageview',slug:isEn&&rawName==='index'?'en/index':rawName,
-     surface,lang:isEn?'en':'ko',channel,source_name:sourceName,tool_id:0,
-     has_compare:0,param_count:[...sp.keys()].length,param_keys:[...sp.keys()].slice(0,6).join(','),is_webdriver:isWebdriver?1:0
+     ts:new Date().toISOString(),event_type:botMatch?'bot_crawl':'pageview',slug:slugVal,
+     surface,lang:isEn?'en':'ko',channel,source_name:sourceName,bot_family:botMatch?botMatch.family:'',tool_id:0,
+     has_compare:0,param_count:[...sp.keys()].length,param_keys:pKeys,is_webdriver:isWebdriver?1:0
    };
    try{
      const prev=JSON.parse(localStorage.getItem('haru.telemetry_log')||'[]');
      prev.unshift(payload);if(prev.length>60)prev.length=60;
      localStorage.setItem('haru.telemetry_log',JSON.stringify(prev));
    }catch{}
+   const isLocal=location.protocol==='file:'||/^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
    let endpoint=(cfg.statsEndpoint||'').trim();
    if(!endpoint){try{endpoint=(localStorage.getItem('haru.stats_endpoint')||'').trim();}catch{}}
    if(endpoint && /^https?:\/\//i.test(endpoint)){
      const url=endpoint.replace(/\/$/,'')+'/api/stats/collect',body=JSON.stringify(payload);
      setTimeout(()=>{try{if(navigator.sendBeacon)navigator.sendBeacon(url,new Blob([body],{type:'text/plain;charset=UTF-8'}));else fetch(url,{method:'POST',body,headers:{'Content-Type':'text/plain;charset=UTF-8'},keepalive:true,mode:'cors'}).catch(()=>{});}catch{}},0);
+   }
+   if(!isLocal){
+     const ns=(cfg.counterNamespace||'').trim();
+     const topic=(cfg.streamTopic||'').trim();
+     setTimeout(()=>{
+       if(ns){
+         const safeNs=ns.replace(/[^a-zA-Z0-9_-]/g,'');
+         const keys=[];
+         if(botMatch){keys.push('bot_total','bot_'+sourceName);}
+         else if(isWebdriver){keys.push('headless_total','bot_total');}
+         else{
+           keys.push('pv_total');
+           if(channel!=='internal_nav')keys.push('ext_total');
+           if(isEn)keys.push('en_total');
+           if(['web_ai_agent','dark_agent_deeplink'].includes(channel))keys.push('ai_total');
+         }
+         for(const k of keys){
+           const sk=String(k).replace(/[^a-zA-Z0-9_-]/g,'_').slice(0,60);
+           try{fetch('https://abacus.jasoncameron.dev/hit/'+safeNs+'/'+sk,{method:'GET',keepalive:true,mode:'cors'}).catch(()=>{});}catch{}
+         }
+       }
+       if(topic){
+         const compact=JSON.stringify({v:1,ts:payload.ts,t:payload.event_type,s:slugVal,surf:surface,l:isEn?'en':'ko',ch:channel,src:sourceName,bf:botMatch?botMatch.family:'',pc:payload.param_count,pk:pKeys,cmp:0,wd:payload.is_webdriver});
+         try{fetch('https://ntfy.sh/'+encodeURIComponent(topic),{method:'POST',body:compact,headers:{'Content-Type':'text/plain;charset=UTF-8'},keepalive:true,mode:'cors'}).catch(()=>{});}catch{}
+       }
+     },0);
    }
  }
  if(cfg.gaMeasurementId && !window.__haruGaLoaded){

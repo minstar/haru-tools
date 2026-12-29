@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "mode": "zero_cloudflare_rollup",
+  "updatedAt": "2026-12-29T06:15:00Z",
+  "counterNamespace": "haru-tools-minstar-v1",
+  "streamTopic": "haru-tools-live-a7f9c4e2",
+  "seenEventIds": [],
+  "kpis": {
+    "external_human_visits": 0,
+    "total_human_pageviews": 0,
+    "ai_referred_human_visits": 0,
+    "dark_agent_visits": 0,
+    "headless_browser_visits": 0,
+    "deeplink_hydrations": 0,
+    "viral_copies": 0,
+    "webmcp_calls": 0,
+    "en_pageviews": 0,
+    "total_bot_crawls": 0,
+    "noscript_bot_crawls": 0
+  },
+  "dailyHuman": {},
+  "dailyBots": {},
+  "byAgent": {},
+  "byBot": {},
+  "bySurface": {},
+  "topTools": {},
+  "topParams": {},
+  "recentEvents": [],
+  "recentBots": []
+}
