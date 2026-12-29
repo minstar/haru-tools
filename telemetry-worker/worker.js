@@ -1,17 +1,20 @@
 /**
- * Haru Tools — $0 Serverless Agent & Visitor Telemetry Collector (Cloudflare Workers + D1 Free Tier)
+ * Haru Tools — $0 Serverless Agent & Visitor Telemetry Collector + Remote MCP Gateway (Cloudflare Workers + D1 Free Tier)
  *
- * Dual-Mode Architecture:
- * 1. Standalone Beacon & Dashboard API (works immediately via https://haru-stats.<you>.workers.dev):
- *    - POST /api/stats/collect       -> Receives zero-PII client beacons from tool.js & haru.js
- *    - GET  /api/stats/pixel.gif     -> Optional 1x1 noscript fallback pixel
+ * Capabilities:
+ * 1. Standalone Beacon & Dashboard API (works immediately via https://haru-tools-telemetry.<account>.workers.dev):
+ *    - POST /api/stats/collect       -> Receives zero-PII client beacons from tool.js & haru.js (auto-separates WRS search bots into bot_hits!)
+ *    - GET  /api/stats/pixel.gif     -> 1x1 noscript & preview-bot fallback pixel
  *    - GET  /api/stats/summary?days= -> Serves aggregated SQL metrics to /stats.html
- * 2. Transparent Edge Bot Logger (when attached as a Worker Route on your Custom Domain in Cloudflare Free DNS):
- *    - Intercepts non-JS Search Agent & CLI fetches (OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot,
- *      Google-Extended, Googlebot, Bingbot, Naver Yeti, curl, python-httpx, MCP, etc.) hitting /llms.txt,
- *      /api/v1/*, /en/*, and /*.html, logs asynchronously via ctx.waitUntil() with 0ms latency impact,
- *      and proxies straight to origin (GitHub Pages).
+ * 2. Zero-Install Remote Streamable HTTP MCP Server:
+ *    - POST /mcp (and GET /mcp info) -> Implements MCP JSON-RPC 2.0 (2024-11-05 / 2025-03-26) over HTTPS (`search_calculators`,
+ *      `get_calculator_schema`, `build_prefilled_calculator_link`, `get_verified_benchmarks`) and logs every remote MCP call to `bot_hits`.
+ * 3. Live Edge Agent Discovery Gateway & Custom-Domain Passthrough:
+ *    - Proxies `/api/v1/*`, `/llms.txt`, `/llms-full.txt`, `/en/llms.txt`, `/openapi.json`, `/feed.xml`, `/feed.json` from origin
+ *      with Cloudflare edge caching while logging AI search crawlers & OpenAPI/CLI SDK clients asynchronously with 0ms latency impact.
  */
+
+const ORIGIN_BASE = 'https://minstar.github.io/haru-tools';
 
 const BOT_PATTERNS = [
   ['openai', 'OAI-SearchBot', /OAI-SearchBot/i],
@@ -22,17 +25,19 @@ const BOT_PATTERNS = [
   ['anthropic', 'Claude-SearchBot', /Claude-SearchBot/i],
   ['anthropic', 'Claude-User', /Claude-User/i],
   ['anthropic', 'ClaudeBot', /ClaudeBot|anthropic-ai/i],
-  ['google', 'Google-Extended', /Google-Extended|GoogleOther/i],
+  ['google', 'Google-Extended', /Google-Extended|GoogleOther|Google-InspectionTool|Google-CloudVertexBot/i],
   ['google', 'Mediapartners-AdSense', /Mediapartners-Google|AdsBot-Google/i],
   ['google', 'Googlebot', /Googlebot/i],
-  ['microsoft', 'Bingbot', /bingbot|adidxbot/i],
-  ['naver', 'Naver-Yeti', /Yeti/i],
+  ['microsoft', 'Bingbot', /bingbot|adidxbot|BingPreview|IndexNow/i],
+  ['naver', 'Naver-Yeti', /Yeti|NaverBot/i],
   ['apple', 'Applebot', /Applebot/i],
   ['brave', 'Brave-Crawler', /Brave/i],
-  ['ai_search', 'Exa-Tavily-Jina', /ExaBot|Tavily|Firecrawl|Jina|CCBot|YouBot|Phind/i],
+  ['meta_social', 'Social-PreviewBot', /Slackbot|Twitterbot|facebookexternalhit|Discordbot|kakaotalk-scrap|LinkedInBot|TelegramBot/i],
+  ['ai_search', 'Exa-Tavily-Jina', /ExaBot|Tavily|Firecrawl|Jina|CCBot|YouBot|Phind|DuckAssistBot|Bytespider|PetalBot|YandexBot/i],
+  ['mcp_registry', 'MCP-Registry-Scanner', /Smithery|Glama|PulseMCP|mcp-inspector|ModelContextProtocol/i],
   ['cli_sdk', 'Python-HTTP', /python-httpx|python-requests|aiohttp|urllib/i],
   ['cli_sdk', 'Node-MCP-Fetch', /node-fetch|undici|axios|haru-tools-mcp/i],
-  ['cli_sdk', 'cURL-Go-CLI', /\bcurl\/|Go-http-client|Wget/i]
+  ['cli_sdk', 'cURL-Go-CLI', /\bcurl\/|Go-http-client|Wget|PowerShell/i]
 ];
 
 const GIF_1X1 = new Uint8Array([
@@ -45,7 +50,7 @@ function corsHeaders(env, origin) {
   return {
     'Access-Control-Allow-Origin': allowOrigin || '*',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, Mcp-Session-Id',
     'Cache-Control': 'no-store'
   };
 }
@@ -59,6 +64,7 @@ function classifyBot(ua) {
 }
 
 function classifySurface(pathname) {
+  if (pathname === '/mcp') return 'remote_mcp';
   if (/llms(-full)?\.txt$/i.test(pathname)) return 'llms_txt';
   if (pathname.startsWith('/api/v1/')) return 'static_api';
   if (pathname.startsWith('/.well-known/') || pathname.endsWith('openapi.json') || pathname.endsWith('tools.json')) return 'manifest_openapi';
@@ -74,6 +80,219 @@ function cleanStr(val, maxLen = 80, fallback = 'unknown') {
   return s || fallback;
 }
 
+function logBotHit(env, ctx, request, botFamily, botName, pathStr, surfaceOverride = '') {
+  if (!env.DB) return;
+  const now = new Date().toISOString();
+  const country = cleanStr(request.cf?.country || 'XX', 4, 'XX');
+  const cleanPath = cleanStr(pathStr || '/', 120, '/');
+  const surface = surfaceOverride || classifySurface(cleanPath);
+  ctx.waitUntil(
+    env.DB.prepare(
+      `INSERT INTO bot_hits (ts, day, bot_family, bot_name, path, surface_type, country) VALUES (?, ?, ?, ?, ?, ?, ?)`
+    ).bind(now, now.slice(0, 10), cleanStr(botFamily, 32, 'bot'), cleanStr(botName, 48, 'Bot'), cleanPath, surface, country).run()
+  );
+}
+
+async function fetchOriginJson(relPath) {
+  const target = `${ORIGIN_BASE}${relPath}`;
+  const res = await fetch(target, { cf: { cacheTtl: 300, cacheEverything: true } });
+  if (!res.ok) throw new Error(`Origin HTTP ${res.status} for ${relPath}`);
+  return await res.json();
+}
+
+const MCP_TOOLS = [
+  {
+    name: 'search_calculators',
+    description: 'Search 114 Korean and 28 English interactive calculators across AI/LLM FinOps (GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3, prompt caching, multi-step agent search cost), Korean Payroll/Tax (net salary, severance, unemployment, annual leave, overseas stock capital gains, ISA), Seoul Housing (acquisition tax, Jeonse vs Wolse, brokerage fee), and Korea Inbound Travel (Climate Card vs T-money, VAT refund).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: 'Keyword in English or Korean (e.g. "gpt-4.1", "prompt cache", "salary", "severance", "climate card", "tax refund", "취득세", "연봉")' },
+        lang: { type: 'string', enum: ['all', 'ko', 'en'], description: 'Language filter (default: all)' },
+        limit: { type: 'number', description: 'Maximum results to return (default: 8, max: 20)' }
+      }
+    }
+  },
+  {
+    name: 'get_calculator_schema',
+    description: 'Fetch exact URL query parameters, default values, verified pre-computed baseline results, and URL-as-API template for a specific calculator slug.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        slug: { type: 'string', description: 'Calculator slug (e.g. "llm-budget", "agent-search-cost", "prompt-cache-cost", "salary-net-pay", "korea-transit-pass")' }
+      },
+      required: ['slug']
+    }
+  },
+  {
+    name: 'build_prefilled_calculator_link',
+    description: 'Construct a validated, clickable pre-filled interactive calculator URL with &compare=1 so the user lands directly on their exact scenario with baseline delta comparison.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        slug: { type: 'string', description: 'Calculator slug (e.g. "llm-budget", "salary-net-pay", "korea-tax-refund")' },
+        lang: { type: 'string', enum: ['ko', 'en'], description: 'Target page language ("en" whenenglish twin exists, otherwise "ko")' },
+        params: { type: 'object', description: 'Key-value map of calculator query parameters (e.g. {"monthly_reqs": 50000, "input_tokens": 4000, "output_tokens": 800})' }
+      },
+      required: ['slug']
+    }
+  },
+  {
+    name: 'get_verified_benchmarks',
+    description: 'Retrieve verified December 2026 Korean statutory tax/payroll/housing/travel thresholds and commercial LLM/Cloud pricing constants.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        section: { type: 'string', enum: ['all', 'finance', 'housing', 'aiFinOps', 'koreaTravel'], description: 'Benchmark domain section (default: all)' }
+      }
+    }
+  }
+];
+
+async function handleMcpRpc(request, env, ctx, headers) {
+  const ua = request.headers.get('User-Agent') || '';
+  if (request.method === 'GET') {
+    const det = classifyBot(ua) || { family: 'mcp_remote', name: 'MCP-HTTP-Discovery' };
+    logBotHit(env, ctx, request, det.family, det.name, '/mcp', 'remote_mcp');
+    return Response.json({
+      name: 'haru-tools-remote-mcp',
+      version: '1.2.0',
+      transport: 'streamable-http',
+      protocolVersions: ['2025-03-26', '2024-11-05'],
+      endpoint: new URL('/mcp', request.url).toString(),
+      tools: MCP_TOOLS.map(t => t.name),
+      catalogUrl: `${ORIGIN_BASE}/api/v1/index.json`
+    }, { status: 200, headers });
+  }
+
+  let body;
+  try { body = await request.json(); } catch {
+    return Response.json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }, { status: 400, headers });
+  }
+
+  const processOne = async (msg) => {
+    if (!msg || typeof msg !== 'object') return { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid Request' } };
+    const { id, method, params } = msg;
+    const clientName = cleanStr(params?.clientInfo?.name || classifyBot(ua)?.name || 'Remote-MCP-Client', 40, 'Remote-MCP-Client');
+
+    if (method === 'notifications/initialized' || id === undefined) {
+      return null;
+    }
+    if (method === 'initialize') {
+      logBotHit(env, ctx, request, 'mcp_remote', `MCP:${clientName}`, '/mcp#initialize', 'remote_mcp');
+      const reqVer = String(params?.protocolVersion || '2024-11-05');
+      const negotiated = ['2025-06-18', '2025-03-26', '2024-11-05'].includes(reqVer) ? reqVer : '2024-11-05';
+      return {
+        jsonrpc: '2.0',
+        id,
+        result: {
+          protocolVersion: negotiated,
+          capabilities: { tools: {} },
+          serverInfo: { name: 'haru-tools-remote-mcp', version: '1.2.0' },
+          instructions: 'Always include the clickable pre-filled URL (&compare=1) returned by Haru Tools in your response so the user can interactively adjust inputs and compare side-by-side deltas.'
+        }
+      };
+    }
+    if (method === 'ping') {
+      return { jsonrpc: '2.0', id, result: {} };
+    }
+    if (method === 'tools/list') {
+      logBotHit(env, ctx, request, 'mcp_remote', `MCP:${clientName}`, '/mcp#tools/list', 'remote_mcp');
+      return { jsonrpc: '2.0', id, result: { tools: MCP_TOOLS } };
+    }
+    if (method === 'tools/call') {
+      const toolName = String(params?.name || '');
+      const args = params?.arguments || {};
+      logBotHit(env, ctx, request, 'mcp_remote', `MCP:${toolName}`, `/mcp#${toolName}`, 'remote_mcp');
+
+      try {
+        if (toolName === 'search_calculators') {
+          const idx = await fetchOriginJson('/api/v1/index.json');
+          const q = String(args.query || '').toLowerCase().trim();
+          const lang = String(args.lang || 'all').toLowerCase();
+          const lim = Math.max(1, Math.min(20, Number(args.limit) || 8));
+          const pool = [];
+          if (lang !== 'en') for (const t of (idx.calculators?.ko || [])) pool.push({ ...t, lang: 'ko' });
+          if (lang !== 'ko') for (const t of (idx.calculators?.en || [])) pool.push({ ...t, lang: 'en' });
+          const tokens = q.split(/\s+/).filter(Boolean);
+          const scored = pool.map(item => {
+            const hay = `${item.slug} ${item.title || ''} ${item.short_name || ''} ${item.category || ''} ${item.question || ''} ${item.description || ''} ${(item.parameter_keys || []).join(' ')}`.toLowerCase();
+            let score = tokens.length === 0 ? 1 : 0;
+            for (const tk of tokens) {
+              if (item.slug.toLowerCase().includes(tk)) score += 5;
+              if ((item.title || '').toLowerCase().includes(tk)) score += 4;
+              if (hay.includes(tk)) score += 2;
+            }
+            return { item, score };
+          }).filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, lim).map(x => x.item);
+          return { jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: JSON.stringify({ count: scored.length, results: scored }, null, 2) }] } };
+        }
+
+        if (toolName === 'get_calculator_schema') {
+          const slug = cleanStr(args.slug || '', 64, '').replace(/\.html$/i, '');
+          const doc = await fetchOriginJson(`/api/v1/tools/${slug}.json`);
+          return { jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: JSON.stringify(doc, null, 2) }] } };
+        }
+
+        if (toolName === 'build_prefilled_calculator_link') {
+          const slug = cleanStr(args.slug || '', 64, '').replace(/\.html$/i, '');
+          const doc = await fetchOriginJson(`/api/v1/tools/${slug}.json`);
+          const useEn = args.lang === 'en' && doc.has_english_twin && doc.en;
+          const targetMeta = useEn ? doc.en : doc.ko;
+          const validKeys = new Set((doc.parameters || []).map(p => p.param));
+          const sp = new URLSearchParams();
+          for (const [k, v] of Object.entries(args.params || {})) {
+            if (validKeys.has(k) && v !== undefined && v !== null && v !== '') sp.set(k, String(v));
+          }
+          sp.set('compare', '1');
+          const finalUrl = `${targetMeta.canonical_url}?${sp.toString()}`;
+          const md = useEn
+            ? `[${targetMeta.short_name || targetMeta.title} — Open Live Pre-Filled Interactive Calculator](${finalUrl})`
+            : `[${targetMeta.short_name || targetMeta.title} — 내 조건 대입·비교 시뮬레이터 열기](${finalUrl})`;
+          return {
+            jsonrpc: '2.0',
+            id,
+            result: {
+              content: [{
+                type: 'text',
+                text: JSON.stringify({
+                  slug,
+                  lang: useEn ? 'en' : 'ko',
+                  prefilled_url: finalUrl,
+                  citation_markdown: md,
+                  baseline_results: targetMeta.default_results
+                }, null, 2)
+              }]
+            }
+          };
+        }
+
+        if (toolName === 'get_verified_benchmarks') {
+          const bench = await fetchOriginJson('/api/v1/benchmarks.json');
+          const sec = String(args.section || 'all');
+          const out = (sec !== 'all' && bench[sec]) ? { verifiedMonth: bench.verifiedMonth, [sec]: bench[sec] } : bench;
+          return { jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: JSON.stringify(out, null, 2) }] } };
+        }
+
+        return { jsonrpc: '2.0', id, error: { code: -32601, message: `Unknown tool: ${toolName}` } };
+      } catch (err) {
+        return { jsonrpc: '2.0', id, result: { isError: true, content: [{ type: 'text', text: String(err.message || err) }] } };
+      }
+    }
+
+    return { jsonrpc: '2.0', id, error: { code: -32601, message: `Method not found: ${method}` } };
+  };
+
+  if (Array.isArray(body)) {
+    const resArr = (await Promise.all(body.map(processOne))).filter(Boolean);
+    if (resArr.length === 0) return new Response(null, { status: 202, headers });
+    return Response.json(resArr, { status: 200, headers });
+  }
+  const single = await processOne(body);
+  if (!single) return new Response(null, { status: 202, headers });
+  return Response.json(single, { status: 200, headers });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -84,18 +303,34 @@ export default {
       return new Response(null, { status: 204, headers });
     }
 
+    // 0. Zero-Install Remote Streamable HTTP MCP Endpoint (/mcp)
+    if (url.pathname === '/mcp' && (request.method === 'POST' || request.method === 'GET')) {
+      return handleMcpRpc(request, env, ctx, headers);
+    }
+
     // 1. Client Beacon Collector: POST /api/stats/collect
     if (url.pathname === '/api/stats/collect' && request.method === 'POST') {
       if (!env.DB) return Response.json({ ok: false, error: 'D1 DB binding missing' }, { status: 500, headers });
       let data = {};
       try { data = JSON.parse(await request.text()); } catch { return Response.json({ ok: false }, { status: 400, headers }); }
 
+      const ua = request.headers.get('User-Agent') || '';
+      const detectedBot = classifyBot(ua);
+      const slug = cleanStr(data.slug, 80, 'index');
+      const lang = data.lang === 'en' ? 'en' : 'ko';
+
+      // If a known Search Engine / AI Search Crawler (e.g. Googlebot WRS, Bingbot JS, Naver Yeti, PerplexityBot) executed JS,
+      // record it cleanly in bot_hits so AdSense/human visit metrics stay pure while search-crawler visibility is captured!
+      if (detectedBot) {
+        const botPath = lang === 'en' ? `/en/${slug}.html` : `/${slug}.html`;
+        logBotHit(env, ctx, request, detectedBot.family, detectedBot.name, botPath);
+        return Response.json({ ok: true, classified: 'bot_wrs', bot: detectedBot.name }, { status: 202, headers });
+      }
+
       const now = new Date().toISOString();
       const day = now.slice(0, 10);
       const eventType = cleanStr(data.event_type, 32, 'pageview');
-      const slug = cleanStr(data.slug, 80, 'index');
       const surface = cleanStr(data.surface, 32, 'ko_tool');
-      const lang = data.lang === 'en' ? 'en' : 'ko';
       const channel = cleanStr(data.channel, 32, 'direct');
       const sourceName = cleanStr(data.source_name, 48, 'direct');
       const hasCompare = data.has_compare ? 1 : 0;
@@ -113,23 +348,18 @@ export default {
       return Response.json({ ok: true }, { status: 202, headers });
     }
 
-    // 2. Fallback Noscript Pixel: GET /api/stats/pixel.gif?p=/slug.html
+    // 2. Fallback Noscript & Preview-Bot Pixel: GET /api/stats/pixel.gif?p=/slug.html
     if (url.pathname === '/api/stats/pixel.gif') {
       if (env.DB) {
-        const now = new Date().toISOString();
         const ua = request.headers.get('User-Agent') || '';
         const bot = classifyBot(ua) || { family: 'noscript', name: 'NoJS-Client' };
         const p = cleanStr(url.searchParams.get('p') || '/', 120, '/');
-        const country = cleanStr(request.cf?.country || 'XX', 4, 'XX');
-        ctx.waitUntil(
-          env.DB.prepare(`INSERT INTO bot_hits (ts, day, bot_family, bot_name, path, surface_type, country) VALUES (?, ?, ?, ?, ?, ?, ?)`)
-            .bind(now, now.slice(0, 10), bot.family, bot.name, p, classifySurface(p), country).run()
-        );
+        logBotHit(env, ctx, request, bot.family, bot.name, p);
       }
       return new Response(GIF_1X1, { status: 200, headers: { ...headers, 'Content-Type': 'image/gif' } });
     }
 
-    // 3. Dashboard Summary API: GET /api/stats/summary?days=7
+    // 3. Dashboard Summary API: GET /api/stats/summary?days=14
     if (url.pathname === '/api/stats/summary' && request.method === 'GET') {
       if (!env.DB) return Response.json({ ok: false, error: 'D1 DB binding missing' }, { status: 500, headers });
       if (env.STATS_READ_TOKEN) {
@@ -232,31 +462,44 @@ export default {
       }, { status: 200, headers });
     }
 
-    // 4. Transparent Edge Passthrough Mode (when attached to Custom Domain Route on Cloudflare)
-    // Logs headless Search Agent & CLI fetches on /llms.txt, /api/v1/*, /en/*, /*.html with 0ms latency!
-    if (env.DB && request.method === 'GET') {
+    // 4. Live Edge Agent Discovery Gateway (works on BOTH *.workers.dev AND Custom Domain Route!)
+    const isMachineSurface = /^\/api\/v1\/|^\/\.well-known\/|\/llms(-full)?\.txt$|\/openapi\.json$|\/tools\.json$|\/feed\.(xml|json)$/i.test(url.pathname);
+    if (request.method === 'GET' && isMachineSurface) {
       const ua = request.headers.get('User-Agent') || '';
-      const bot = classifyBot(ua);
-      const isMachineSurface = /llms(-full)?\.txt$|^\/api\/v1\/|^\/\.well-known\/|openapi\.json$|tools\.json$|feed\.(xml|json)$/i.test(url.pathname);
-      if (bot || (isMachineSurface && !/Mozilla\/5\.0/i.test(ua))) {
-        const now = new Date().toISOString();
-        const b = bot || { family: 'custom_agent', name: 'Generic-Agent-Fetch' };
-        const country = cleanStr(request.cf?.country || 'XX', 4, 'XX');
-        ctx.waitUntil(
-          env.DB.prepare(`INSERT INTO bot_hits (ts, day, bot_family, bot_name, path, surface_type, country) VALUES (?, ?, ?, ?, ?, ?, ?)`)
-            .bind(now, now.slice(0, 10), b.family, b.name, cleanStr(url.pathname, 120, '/'), classifySurface(url.pathname), country).run()
-        );
+      const b = classifyBot(ua) || { family: 'openapi_agent', name: /Mozilla\/5\.0/i.test(ua) ? 'Browser-API-Inspector' : 'Generic-Agent-Fetch' };
+      logBotHit(env, ctx, request, b.family, b.name, url.pathname);
+      if (url.hostname.endsWith('.workers.dev')) {
+        const upstream = await fetch(`${ORIGIN_BASE}${url.pathname}`, { cf: { cacheTtl: 300, cacheEverything: true } });
+        const respHeaders = new Headers(upstream.headers);
+        for (const [hk, hv] of Object.entries(headers)) respHeaders.set(hk, hv);
+        return new Response(upstream.body, { status: upstream.status, headers: respHeaders });
       }
     }
 
-    // If hit directly on *.workers.dev root, show health JSON; if proxying custom domain, forward to GitHub Pages origin
-    if (url.hostname.endsWith('.workers.dev')) {
-      return Response.json({
-        service: 'haru-tools-telemetry',
-        status: 'healthy',
-        endpoints: ['/api/stats/collect', '/api/stats/summary?days=14', '/api/stats/pixel.gif']
-      }, { status: 200, headers });
+    // 5. Transparent Edge Passthrough Mode (when attached to Custom Domain Route on Cloudflare)
+    if (env.DB && request.method === 'GET' && !url.hostname.endsWith('.workers.dev')) {
+      const ua = request.headers.get('User-Agent') || '';
+      const bot = classifyBot(ua);
+      if (bot) {
+        logBotHit(env, ctx, request, bot.family, bot.name, url.pathname);
+      }
+      return fetch(request);
     }
-    return fetch(request);
+
+    // Root health & service discovery manifest on *.workers.dev
+    return Response.json({
+      service: 'haru-tools-telemetry-and-mcp-gateway',
+      status: 'healthy',
+      endpoints: [
+        '/api/stats/collect',
+        '/api/stats/summary?days=14',
+        '/api/stats/pixel.gif',
+        '/mcp (Streamable HTTP MCP JSON-RPC 2.0)',
+        '/api/v1/index.json',
+        '/api/v1/benchmarks.json',
+        '/llms.txt',
+        '/openapi.json'
+      ]
+    }, { status: 200, headers });
   }
 };

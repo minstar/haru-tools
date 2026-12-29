@@ -271,14 +271,14 @@
                            {
                              "slug": "llm-budget",
                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/llm-budget.json",
-                             "title_ko": "일곱 모델 견적서 · 모델 7종 월간 비용",
+                             "title_ko": "일곱 모델 견적서 · GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek API 요금 계산기",
                              "canonical_url": "https://minstar.github.io/haru-tools/llm-budget.html",
                              "deeplink_template": "https://minstar.github.io/haru-tools/llm-budget.html?monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}&compare=1",
-                             "sample_deeplink": "https://minstar.github.io/haru-tools/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=%EB%AA%A8%EB%8D%B8%20A%2C%201%2C%206&model_b=%EB%AA%A8%EB%8D%B8%20B%2C%202%2C%204&model_c=%EB%AA%A8%EB%8D%B8%20C%2C%200.8%2C%208&model_d=%EB%AA%A8%EB%8D%B8%20D%2C%202.5%2C%205&model_e=%EB%AA%A8%EB%8D%B8%20E%2C%200.5%2C%2010&model_f=%EB%AA%A8%EB%8D%B8%20F%2C%203%2C%203&model_g=%EB%AA%A8%EB%8D%B8%20G%2C%204%2C%202&compare=1",
-                             "title_en": "7-Model LLM API Cost Calculator · Monthly Token Budget Comparison",
+                             "sample_deeplink": "https://minstar.github.io/haru-tools/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=GPT-4.1%2C%202.0%2C%208.0&model_b=GPT-4.1%20mini%2C%200.4%2C%201.6&model_c=Claude%20Sonnet%204%2C%203.0%2C%2015.0&model_d=Claude%20Haiku%203.5%2C%200.8%2C%204.0&model_e=Gemini%202.5%20Pro%2C%201.25%2C%2010.0&model_f=Gemini%202.5%20Flash%2C%200.15%2C%200.6&model_g=DeepSeek-V3%2C%200.27%2C%201.1&compare=1",
+                             "title_en": "LLM API Pricing Calculator · GPT-4.1 vs Claude Sonnet 4 vs Gemini 2.5 vs DeepSeek",
                              "en_canonical_url": "https://minstar.github.io/haru-tools/en/llm-budget.html",
                              "en_deeplink_template": "https://minstar.github.io/haru-tools/en/llm-budget.html?monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}&compare=1",
-                             "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=Model%20A%2C%201%2C%206&model_b=Model%20B%2C%202%2C%204&model_c=Model%20C%2C%200.8%2C%208&model_d=Model%20D%2C%202.5%2C%205&model_e=Model%20E%2C%200.5%2C%2010&model_f=Model%20F%2C%203%2C%203&model_g=Model%20G%2C%204%2C%202&compare=1"
+                             "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=GPT-4.1%2C%202.0%2C%208.0&model_b=GPT-4.1%20mini%2C%200.4%2C%201.6&model_c=Claude%20Sonnet%204%2C%203.0%2C%2015.0&model_d=Claude%20Haiku%203.5%2C%200.8%2C%204.0&model_e=Gemini%202.5%20Pro%2C%201.25%2C%2010.0&model_f=Gemini%202.5%20Flash%2C%200.15%2C%200.6&model_g=DeepSeek-V3%2C%200.27%2C%201.1&compare=1"
                            },
                            {
                              "slug": "embed-cost",

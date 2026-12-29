@@ -1,0 +1,143 @@
+{
+  "id": 109,
+  "slug": "salary-net-pay",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "일·학습",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": true,
+  "ko": {
+        "title": "연봉 실수령 명세서 · 4대보험·간이세액·비과세 식대 월 실수령액 계산기",
+        "short_name": "연봉 실수령 명세서",
+        "question": "계약 연봉에서 4대보험과 간이세액을 떼면 매달 통장에 얼마가 찍힐까요?",
+        "description": "연봉 5,000만 원(1인·비과세 식대 20만 원)은 4대보험 37.3만·소득세 20.9만 원 공제 후 월 실수령이 3,584,477원(공제율 13.97%)이며, 비과세 식대만으로 연 57.8만 원을 아낍니다. 연봉별 월 실수령액을 계산하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/salary-net-pay.html",
+        "url_template": "https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary={annual_salary}&sev_included={sev_included}&nontax_monthly={nontax_monthly}&dependents={dependents}&children_u20={children_u20}&pension_rate={pension_rate}&compare=1",
+        "query_template": "annual_salary={annual_salary}&sev_included={sev_included}&nontax_monthly={nontax_monthly}&dependents={dependents}&children_u20={children_u20}&pension_rate={pension_rate}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=4.5&compare=1",
+        "default_results": [
+                    "월 예상 실수령액: 3,584,477원 (실효 공제율 13.97%)",
+                    "월 세전 급여 · 공제 합계: 세전 4,166,667원 · 공제 582,190원 (과세 3,966,667원)",
+                    "4대보험 근로자 부담 합계: 373,010원 (연금 178,500 · 건보 140,610 · 요양 18,200 · 고용 35,700원)",
+                    "근로소득세 · 지방소득세 합계: 209,180원 (소득세 190,170원 + 지방세 19,010원)",
+                    "연간 예상 실수령 총액 (12개월): 43,013,724원",
+                    "비과세 급여 월 공제 절감 효과: 월 48,180원 실수령 증가 (연 578,160원 절감)"
+                  ],
+        "citation_markdown": "[연봉 실수령 명세서 · 4대보험·간이세액·비과세 식대 월 실수령액 계산기 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=4.5&compare=1)"
+      },
+  "en": {
+        "title": "Korea Net Salary & 4-Insurance Take-Home Pay Calculator · 2026 Tax | Haru Tools",
+        "short_name": "Korea Net Salary & 4-Insurance Take-Home Pay Calculator",
+        "question": "Out of your gross Korean salary, how much actually hits your bank account after the 4 insurances and tax?",
+        "description": "On a 50M KRW Korean salary (200k non-tax meal), 4 insurances (373k) and tax (209k) leave 3,584,477 KRW/mo net (86.0% take-home). Check your 2026 Korean paycheck.",
+        "canonical_url": "https://minstar.github.io/haru-tools/en/salary-net-pay.html",
+        "url_template": "https://minstar.github.io/haru-tools/en/salary-net-pay.html?annual_salary={annual_salary}&sev_included={sev_included}&nontax_monthly={nontax_monthly}&dependents={dependents}&children_u20={children_u20}&pension_rate={pension_rate}&compare=1",
+        "query_template": "annual_salary={annual_salary}&sev_included={sev_included}&nontax_monthly={nontax_monthly}&dependents={dependents}&children_u20={children_u20}&pension_rate={pension_rate}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=4.5&compare=1",
+        "default_results": [
+                    "Estimated Monthly Net Pay: 3,584,477 KRW (13.97% total deduction)",
+                    "Monthly Gross · Total Deductions: Gross 4,166,667 KRW · Deducted 582,190 KRW (Taxable 3,966,667 KRW)",
+                    "4 Major Insurances (Employee Share): 373,010 KRW (Pension 178,500 · NHIS 140,610 · LTC 18,200 · EI 35,700)",
+                    "Income Tax + 10% Local Income Tax: 209,180 KRW (Income 190,170 KRW + Local 19,010 KRW)",
+                    "Annual Net Take-Home (12 Months): 43,013,724 KRW",
+                    "Non-Taxable Allowance Monthly Savings: +48,180 KRW/mo take-home (+578,160 KRW/yr saved)"
+                  ],
+        "citation_markdown": "[Korea Net Salary & 4-Insurance Take-Home Pay Calculator · 2026 Tax | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=4.5&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "annual_salary",
+              "type": "number",
+              "default": "50000000",
+              "unit": "원",
+              "label": "계약 연봉 (세전 총액)",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Gross annual contract salary",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 1,
+              "param": "sev_included",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "퇴직금 포함 구분",
+              "options": "0=퇴직금 별도 (12개월 분할), 1=퇴직금 포함 계약 (13개월 분할)",
+              "label_en": "Severance clause in contract",
+              "options_en": "0=Severance separate (÷ 12 months), 1=Severance included in total (÷ 13 months)"
+            },
+            {
+              "index": 2,
+              "param": "nontax_monthly",
+              "type": "number",
+              "default": "200000",
+              "unit": "원",
+              "label": "월 비과세 급여·식대 합계 (식대 월 20만 원·자가운전보조금 등)",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Monthly non-taxable pay (e.g., 200,000 KRW meal allowance 식대)",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 3,
+              "param": "dependents",
+              "type": "number",
+              "default": "1",
+              "unit": "명",
+              "label": "본인 포함 공제 대상 가족 수",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Eligible dependents (incl. yourself)",
+              "unit_en": "persons"
+            },
+            {
+              "index": 4,
+              "param": "children_u20",
+              "type": "number",
+              "default": "0",
+              "unit": "명",
+              "label": "8세~20세 이하 자녀 수",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Children aged 8 to 20",
+              "unit_en": "children"
+            },
+            {
+              "index": 5,
+              "param": "pension_rate",
+              "type": "number",
+              "default": "4.5",
+              "unit": "%",
+              "label": "국민연금 근로자 부담률 (연금개혁 궤적 조정 가능)",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "National Pension employee rate (adjustable for pension reform trajectory)",
+              "unit_en": "%"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

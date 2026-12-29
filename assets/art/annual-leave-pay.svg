@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="근속연수별 발생 연차 수첩에서 사용한 휴가를 빼고 남은 미사용 연차를 209시간 통상임금으로 정산하는 일러스트">
+  <!-- Studio backdrop -->
+  <rect x="24" y="26" width="336" height="286" rx="28" fill="#eceeff" opacity="0.82"/>
+  <circle cx="294" cy="84" r="44" fill="#d7dbfd" opacity="0.7"/>
+  <circle cx="88" cy="244" r="46" fill="#d7dbfd" opacity="0.55"/>
+
+  <!-- Left: Spiral Annual Leave Notebook -->
+  <rect x="46" y="58" width="166" height="210" rx="14" fill="#ffffff" stroke="#1e2246" stroke-width="2.3"/>
+  <!-- Spiral binding rings on left edge -->
+  <g fill="#fafaff" stroke="#1e2246" stroke-width="2">
+    <rect x="38" y="80" width="16" height="8" rx="4"/>
+    <rect x="38" y="114" width="16" height="8" rx="4"/>
+    <rect x="38" y="148" width="16" height="8" rx="4"/>
+    <rect x="38" y="182" width="16" height="8" rx="4"/>
+    <rect x="38" y="216" width="16" height="8" rx="4"/>
+  </g>
+  <!-- Bookmark ribbon -->
+  <path d="M174 58h22v40l-11-8-11 8z" fill="#3b439c" stroke="#1e2246" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="114" y="86" text-anchor="middle" fill="#1e2246" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700">15D → MAX 25D</text>
+
+  <!-- 4x4 Leave Day Grid: 7 used (muted check), 9 unused (gold highlight!) -->
+  <g stroke="#1e2246" stroke-width="1.6">
+    <!-- Row 1: used -->
+    <rect x="66" y="104" width="26" height="24" rx="5" fill="#eceeff"/>
+    <rect x="100" y="104" width="26" height="24" rx="5" fill="#eceeff"/>
+    <rect x="134" y="104" width="26" height="24" rx="5" fill="#eceeff"/>
+    <rect x="168" y="104" width="26" height="24" rx="5" fill="#eceeff"/>
+    <!-- Row 2: 3 used + 1 unused -->
+    <rect x="66" y="136" width="26" height="24" rx="5" fill="#eceeff"/>
+    <rect x="100" y="136" width="26" height="24" rx="5" fill="#eceeff"/>
+    <rect x="134" y="136" width="26" height="24" rx="5" fill="#eceeff"/>
+    <rect x="168" y="136" width="26" height="24" rx="5" fill="#ffd97d"/>
+    <!-- Row 3: 4 unused -->
+    <rect x="66" y="168" width="26" height="24" rx="5" fill="#ffd97d"/>
+    <rect x="100" y="168" width="26" height="24" rx="5" fill="#ffd97d"/>
+    <rect x="134" y="168" width="26" height="24" rx="5" fill="#ffd97d"/>
+    <rect x="168" y="168" width="26" height="24" rx="5" fill="#ffd97d"/>
+    <!-- Row 4: 4 unused -->
+    <rect x="66" y="200" width="26" height="24" rx="5" fill="#ffd97d"/>
+    <rect x="100" y="200" width="26" height="24" rx="5" fill="#ffd97d"/>
+    <rect x="134" y="200" width="26" height="24" rx="5" fill="#ffd97d"/>
+    <rect x="168" y="200" width="26" height="24" rx="5" fill="#ffd97d"/>
+  </g>
+  <text x="130" y="248" text-anchor="middle" fill="#3b439c" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700">UNUSED 9 DAYS</text>
+
+  <!-- Right: 209h Ordinary Wage Conversion Card -->
+  <rect x="228" y="100" width="116" height="168" rx="16" fill="#fafaff" stroke="#1e2246" stroke-width="2.3"/>
+  <rect x="242" y="116" width="88" height="32" rx="8" fill="#3b439c"/>
+  <text x="286" y="136" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700">÷209H × 8H</text>
+
+  <rect x="242" y="160" width="88" height="44" rx="9" fill="#eceeff" stroke="#1e2246" stroke-width="1.7"/>
+  <line x1="254" y1="176" x2="318" y2="176" stroke="#1e2246" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="254" y1="190" x2="302" y2="190" stroke="#3b439c" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Stacked coins inside payout tray -->
+  <g>
+    <ellipse cx="286" cy="244" rx="26" ry="7" fill="#f0b43c" stroke="#1e2246" stroke-width="2"/>
+    <ellipse cx="286" cy="234" rx="26" ry="7" fill="#f7cb6b" stroke="#1e2246" stroke-width="2"/>
+    <ellipse cx="286" cy="224" rx="26" ry="7" fill="#ffe39e" stroke="#1e2246" stroke-width="2"/>
+  </g>
+
+  <line x1="36" y1="288" x2="348" y2="288" stroke="#1e2246" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

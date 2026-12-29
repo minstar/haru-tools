@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://minstar.github.io/haru-tools/hub-housing-living.html">
-<meta property="og:description" content="전세대출 vs 월세 세액공제 손익분기, 서울 복비 상한, 전세보증 서류 역산, 청년 이사비·관리비·통근비까지 13개 주거 시뮬레이터 통합 가이드.">
+<meta property="og:description" content="전세대출 vs 월세 세액공제 손익분기, 주택 매매 취득세(6~9억 사선세율·생애최초 감면), 서울 복비 상한, 전세보증 서류 역산, 관리비·통근비까지 14개 주거 시뮬레이터 통합 가이드.">
 <meta property="og:image" content="https://minstar.github.io/haru-tools/cover.webp">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
 <link rel="stylesheet" href="haru.css">
@@ -42,8 +42,8 @@
     {
       "@type": "ItemList",
       "@id": "https://minstar.github.io/haru-tools/hub-housing-living.html#tool-list",
-      "name": "주거·전월세·생활 고정비 시뮬레이터 13종",
-      "numberOfItems": 13,
+      "name": "주거·전월세·생활 고정비 시뮬레이터 14종",
+      "numberOfItems": 14,
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "itemListElement": [
         {
@@ -136,6 +136,13 @@
           "name": "주유 샛길 · 주유소 우회 거리와 절약액",
           "description": "저렴한 주유소로 우회할 때 왕복 추가 연료비·통행료를 뺀 순절약액과 손익분기 주유량을 계산합니다.",
           "url": "https://minstar.github.io/haru-tools/fuel-detour.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "취득세 명세서 · 주택 매매 취득세(6~9억 사선세율)·생애최초 200만 감면·복비 합산기",
+          "description": "주택 매매가별 1~3% 사선 취득세율, 지방교육세·85㎡ 초과 농특세, 생애최초 200만 원 감면, 다주택 중과(8·12%) 및 매매 중개보수를 합산해 잔금일 필요 현금을 계산합니다.",
+          "url": "https://minstar.github.io/haru-tools/home-acquisition-tax.html"
         }
       ]
     },
@@ -207,7 +214,7 @@
     </nav>
   </div>
 </header>
-<noscript>계산기 실행에는 자바스크립트가 필요합니다. 본문 주거·입주 의사결정 순서도와 13개 도구 기준표 및 조건 딥링크는 그대로 열람할 수 있습니다.</noscript>
+<noscript>계산기 실행에는 자바스크립트가 필요합니다. 본문 주거·입주 의사결정 순서도와 14개 도구 기준표 및 조건 딥링크는 그대로 열람할 수 있습니다.</noscript>
 
 <main id="main" class="hub-main">
   <div class="hub-top">
@@ -220,7 +227,7 @@
   </div>
 
   <section class="hub-hero" aria-labelledby="hub-title">
-    <div class="hub-kicker"><span>HOUSING · RENT · LIVING COST PLAYBOOK</span> 생활비·주거 시뮬레이터 13종 통합 가이드</div>
+    <div class="hub-kicker"><span>HOUSING · RENT · LIVING COST PLAYBOOK</span> 생활비·주거 시뮬레이터 14종 통합 가이드</div>
     <h1 id="hub-title">주거·전월세·입주 비용 플레이북: 전세대출 vs 월세·중개보수·전세보증·관리비 통합 가이드</h1>
     <p class="hub-lead">집을 구하거나 계약을 갱신할 때 표면 보증금과 월세만 비교하면 2년 총 주거비가 수백만 원 어긋납니다. <strong>① 전세대출+보증료+자기자본 기회비용 vs 월세+연말정산 세액공제(15%·17%) 실부담 판정</strong> &rarr; <strong>② 계약 전 서울 중개보수 법정 상한(0.3~0.5%) 및 전세반환보증 서류 기한 역산</strong> &rarr; <strong>③ 입주 이사비 증빙·㎡당 관리비·통근 교통비·냉난방·통신 고정비 절감</strong>의 3단계 순서로 점검하세요.</p>
 
@@ -249,7 +256,7 @@
 
     <nav class="hub-jumps" aria-label="플레이북 섹션 이동">
       <a class="jump-link accent" href="#playbook">1. 3단계 계약·입주 의사결정 순서도</a>
-      <a class="jump-link" href="#matrix">2. 생활비·주거 도구 13종 &amp; 조건 딥링크 표</a>
+      <a class="jump-link" href="#matrix">2. 생활비·주거 도구 14종 &amp; 조건 딥링크 표</a>
       <a class="jump-link" href="#thresholds">3. 전월세 계약·고정비 점검 수칙</a>
       <a class="jump-link" href="#faq">4. 복합 주거·생활비 FAQ</a>
     </nav>
@@ -287,6 +294,7 @@
         <p>월세 계약도 <code>보증금 + 월세 × 100</code>(합산 5천만 원 미만은 ×70)으로 환산해 법정 상한요율과 구간 한도액(5천만~1억 미만 30만 원 상한 등)을 적용받습니다. 또한 전세·반전세 계약은 전체 계약 기간의 절반이 지나기 전에 전세보증금 반환보증을 신청해야 하므로 등기·전입·확정일자·완납 영수증 준비 일정을 미리 역산해야 합니다.</p>
         <div class="step-threshold"><strong>판정 기준:</strong> 중개보수 견적서는 <strong>부가세(10% 또는 간이과세) 제외 원금 기준</strong>으로 조례 상한과 대조하고, 반환보증 서류는 마감일 최소 <strong>7일 전 보완 여유일</strong>을 확보하세요.</div>
         <div class="step-links">
+          <a class="tool-pill" href="home-acquisition-tax.html">취득세 명세서(매매 세금+복비) &rarr;</a>
           <a class="tool-pill" href="seoul-home-fee.html">서울 복비 수첩 &rarr;</a>
           <a class="tool-pill" href="guarantee-paperwork.html">보증 준비 달력 &rarr;</a>
         </div>
@@ -314,13 +322,13 @@
   <section class="hub-section" id="matrix" aria-labelledby="sec-matrix">
     <div class="sec-head">
       <span class="sec-eyebrow">Master Scenario &amp; Deep-Link Matrix</span>
-      <h2 id="sec-matrix">생활비·주거 시뮬레이터 13종 마스터 기준선 &amp; 원클릭 조건 딥링크 표</h2>
+      <h2 id="sec-matrix">생활비·주거 시뮬레이터 14종 마스터 기준선 &amp; 원클릭 조건 딥링크 표</h2>
       <p>우측 시나리오 딥링크(<code>&amp;compare=1</code>)를 클릭하면 각 계산기의 기본 기준안과 실제 계약·생활 조건의 차이가 즉시 비교됩니다.</p>
     </div>
 
     <div class="hub-table-wrap">
       <table class="hub-table">
-        <caption>주거·전월세·생활 고정비 시뮬레이터 13종 전체 목록 및 사전 계산 벤치마크 <span>브라우저 로컬 즉시 계산 · 서버 전송 없음</span></caption>
+        <caption>주거·전월세·생활 고정비 시뮬레이터 14종 전체 목록 및 사전 계산 벤치마크 <span>브라우저 로컬 즉시 계산 · 서버 전송 없음</span></caption>
         <thead>
           <tr>
             <th scope="col" class="hub-tool-cell">도구 · 핵심 역할</th>
@@ -369,6 +377,20 @@
               <div class="dl-stack">
                 <a class="dl-chip" href="rent-cashbook.html?stay_months=24&amp;dep_a=20000000&amp;rent_a=750000&amp;maint_a=90000&amp;onetime_a=550000&amp;dep_b=50000000&amp;rent_b=580000&amp;maint_b=130000&amp;onetime_b=750000&amp;compare=1"><span>2년 거주 · 원룸 2천/75만 vs 오피스텔 5천/58만</span><code>compare=1</code></a>
                 <a class="dl-chip" href="rent-cashbook.html?stay_months=12&amp;dep_a=10000000&amp;rent_a=680000&amp;maint_a=80000&amp;onetime_a=450000&amp;dep_b=30000000&amp;rent_b=550000&amp;maint_b=110000&amp;onetime_b=800000&amp;compare=1"><span>1년 단기 거주 · 초기 이사·복비 부담 비교</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="home-acquisition-tax.html">취득세 명세서</a>
+              <span class="tool-sub">주택 매매 취득세(6~9억 사선세율)·생애최초 200만 감면·복비</span>
+            </td>
+            <td class="hub-trap-cell">6억~9억 사선세율과 지방교육세·85㎡ 초과 농특세, 생애최초 200만 원 감면을 놓쳐 등기·잔금일 부대 현금이 수백만 원 부족해지는 사고 차단</td>
+            <td class="hub-bench-cell">7.5억 1주택(85㎡ 이하) 매수 시 취득세+교육세 <span class="bench-num">1,650만 원</span> + 복비 300만 = 잔금일 부대현금 <span class="bench-num">1,950만 원</span> (생애최초 시 −220만 감면)</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="home-acquisition-tax.html?purchase_price=750000000&amp;house_count=1&amp;area_over85=0&amp;first_time=1&amp;reg_zone=0&amp;broker_rate=0.4&amp;compare=1"><span>7.5억 생애최초 1주택 · 220만 원 세금 감면</span><code>compare=1</code></a>
+                <a class="dl-chip" href="home-acquisition-tax.html?purchase_price=1050000000&amp;house_count=1&amp;area_over85=1&amp;first_time=0&amp;reg_zone=0&amp;broker_rate=0.5&amp;compare=1"><span>10.5억 85㎡ 초과 매수 · 3.5% 실효세율 점검</span><code>compare=1</code></a>
               </div>
             </td>
           </tr>

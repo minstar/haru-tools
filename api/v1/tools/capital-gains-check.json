@@ -1,0 +1,114 @@
+{
+  "id": 114,
+  "slug": "capital-gains-check",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "금융·저축",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
+  "has_english_twin": false,
+  "ko": {
+        "title": "해외주식 양도세 저울 · 250만 원 기본공제·연내 손익통산(손절 후 재매수)·22% 절세 계산기",
+        "short_name": "해외주식 양도세 저울",
+        "question": "연말에 물린 해외주식을 손절했다가 바로 재매수하면 양도세를 얼마나 아낄까요?",
+        "description": "해외주식 순차익 850만 원은 250만 원 기본공제 후 22%(132만 원)를 과세하지만, 연말 결제일(T+2) 전 평가손실 350만 원을 손절·재매수하면 세금이 55만 원으로 줄어 수수료 차감 73.5만 원을 아낍니다. 이월 불가 초과손절 한도를 계산하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/capital-gains-check.html",
+        "url_template": "https://minstar.github.io/haru-tools/capital-gains-check.html?realized_gain={realized_gain}&realized_loss={realized_loss}&unrealized_loss={unrealized_loss}&harvest_pct={harvest_pct}&basic_deduction={basic_deduction}&trade_fee_krw={trade_fee_krw}&compare=1",
+        "query_template": "realized_gain={realized_gain}&realized_loss={realized_loss}&unrealized_loss={unrealized_loss}&harvest_pct={harvest_pct}&basic_deduction={basic_deduction}&trade_fee_krw={trade_fee_krw}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/capital-gains-check.html?realized_gain=9500000&realized_loss=1000000&unrealized_loss=3500000&harvest_pct=100&basic_deduction=2500000&trade_fee_krw=35000&compare=1",
+        "default_results": [
+                    "추가 손절 전 과세표준 · 양도세(22%): 과표 6,000,000원 · 세금 1,320,000원",
+                    "연내 추가 확정할 평가손실: 3,500,000원 (보유 손실의 100%)",
+                    "손익통산 후 과세표준 · 양도세(22%): 과표 2,500,000원 · 세금 550,000원",
+                    "양도소득세 절감액 (소득세+지방세): 770,000원 감소 (58.3% 절세)",
+                    "수수료 차감 실질 순절세 이득: 735,000원 이득 (수수료 35,000원 차감)",
+                    "초과 손절 · 이월 불가 점검: 전액 유효 상계 (추가 통산 여력 2,500,000원)"
+                  ],
+        "citation_markdown": "[해외주식 양도세 저울 · 250만 원 기본공제·연내 손익통산(손절 후 재매수)·22% 절세 계산기 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/capital-gains-check.html?realized_gain=9500000&realized_loss=1000000&unrealized_loss=3500000&harvest_pct=100&basic_deduction=2500000&trade_fee_krw=35000&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "realized_gain",
+              "type": "number",
+              "default": "9500000",
+              "unit": "원",
+              "label": "올해 확정 매도 차익 합계",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 1,
+              "param": "realized_loss",
+              "type": "number",
+              "default": "1000000",
+              "unit": "원",
+              "label": "올해 확정 매도 손실 합계",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 2,
+              "param": "unrealized_loss",
+              "type": "number",
+              "default": "3500000",
+              "unit": "원",
+              "label": "보유 중 평가손실 종목 손실액",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 3,
+              "param": "harvest_pct",
+              "type": "number",
+              "default": "100",
+              "unit": "%",
+              "label": "연내 손절(손익통산) 확정 비중",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 4,
+              "param": "basic_deduction",
+              "type": "number",
+              "default": "2500000",
+              "unit": "원",
+              "label": "연간 양도소득 기본공제액",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 5,
+              "param": "trade_fee_krw",
+              "type": "number",
+              "default": "35000",
+              "unit": "원",
+              "label": "전량 손절·재매수 예상 수수료 합계",
+              "min": null,
+              "max": null,
+              "step": null
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

@@ -10,10 +10,10 @@
 
 ## AI & Cloud FinOps Calculators (7)
 
-### [7-Model LLM API Cost Calculator · Monthly Token Budget Comparison](https://minstar.github.io/haru-tools/en/llm-budget.html)
+### [LLM API Pricing Calculator · GPT-4.1 vs Claude Sonnet 4 vs Gemini 2.5 vs DeepSeek](https://minstar.github.io/haru-tools/en/llm-budget.html)
 - Deep-Link Template: `monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}`
-- Solves: Because LLM output costs 3×–20× input rates, cheapest rankings ($120–$216/mo baseline) flip between RAG input and long generation. Compare 7 custom models.
-- Baseline Output: Lowest monthly estimate: Model A $120 | 2nd & 3rd place: Model C $134.4 · Model B $144 | 4th & 5th place: Model E $144 · Model D $180
+- Solves: Compare monthly API token costs across GPT-4.1 ($2/$8), Claude Sonnet 4 ($3/$15), Gemini 2.5 Pro ($1.25/$10), Gemini 2.5 Flash ($0.15/$0.6), and DeepSeek-V3 ($0.27/$1.1). Spot 4×–8× output pricing inversions and &gt;200K context tier jumps.
+- Baseline Output: Lowest monthly estimate: Gemini 2.5 Flash $14.4 | 2nd & 3rd place: DeepSeek-V3 $26.16 · GPT-4.1 mini $38.4 | 4th & 5th place: Claude Haiku 3.5 $86.4 · Gemini 2.5 Pro $180
 - Query Parameters: `monthly_reqs, input_tokens, output_tokens, model_a, model_b, model_c, model_d, model_e, model_f, model_g`
 
 ### [RAG Document Embedding & Chunk Overlap Cost Calculator](https://minstar.github.io/haru-tools/en/embed-cost.html)
@@ -132,7 +132,7 @@
 - Baseline Output: Refund per Receipt: #1: 85,000 → 5,000 KRW / #2: 240,000 → 13,500 KRW / #3: 12,000 → 0 KRW (under 15,000 min) | Total Tax Refund: 18,500 KRW (Effective rate 5.49%) | vs. Nominal VAT (10/110): 12,136 KRW agency fee & bracket rounding out of 30,636 KRW VAT (incl. 1 receipt < 15k)
 - Query Parameters: `r1, r2, r3, refund_mode, prior_spent`
 
-## Living, Renting & Shopping in Korea Calculators (5)
+## Living, Renting & Shopping in Korea Calculators (8)
 
 ### [Seoul Real Estate Brokerage Fee (Bokbi) Cap Calculator · Jeonse & Wolse Rates | Haru Tools](https://minstar.github.io/haru-tools/en/seoul-home-fee.html)
 - Deep-Link Template: `deposit={deposit}&monthly_rent={monthly_rent}&quoted_fee={quoted_fee}`
@@ -163,3 +163,21 @@
 - Solves: On 300M KRW Jeonse (100M cash, 4.1% loan, 0.15% fee), true cost is 946k/mo (834k break-even Wolse), shifting with 15%–17% rent tax credits. Compare yours.
 - Baseline Output: Jeonse Monthly Cash Outflow: 720,833 KRW (Loan 200,000,000 KRW · Guar. 37,500 KRW/mo) | Wolse Monthly Cash Outflow: 950,000 KRW (No tax credit applied) | Cash-Flow Comparison Only: Jeonse spends 229,167 KRW/mo less cash
 - Query Parameters: `jeonse_dep, my_cash, loan_rate, guar_rate, wolse_dep, wolse_rent, opp_rate, tax_credit`
+
+### [Korea Net Salary & 4-Insurance Take-Home Pay Calculator · 2026 Tax | Haru Tools](https://minstar.github.io/haru-tools/en/salary-net-pay.html)
+- Deep-Link Template: `annual_salary={annual_salary}&sev_included={sev_included}&nontax_monthly={nontax_monthly}&dependents={dependents}&children_u20={children_u20}&pension_rate={pension_rate}`
+- Solves: On a 50M KRW Korean salary (200k non-tax meal), 4 insurances (373k) and tax (209k) leave 3,584,477 KRW/mo net (86.0% take-home). Check your 2026 Korean paycheck.
+- Baseline Output: Estimated Monthly Net Pay: 3,584,477 KRW (13.97% total deduction) | Monthly Gross · Total Deductions: Gross 4,166,667 KRW · Deducted 582,190 KRW (Taxable 3,966,667 KRW) | 4 Major Insurances (Employee Share): 373,010 KRW (Pension 178,500 · NHIS 140,610 · LTC 18,200 · EI 35,700)
+- Query Parameters: `annual_salary, sev_included, nontax_monthly, dependents, children_u20, pension_rate`
+
+### [Korea Severance Pay & 3-Month Average Wage Calculator · Tax & IRP | Haru Tools](https://minstar.github.io/haru-tools/en/severance-pay.html)
+- Deep-Link Template: `service_days={service_days}&three_mo_wage={three_mo_wage}&three_mo_days={three_mo_days}&annual_bonus={annual_bonus}&unused_leave_pay={unused_leave_pay}&ordinary_daily={ordinary_daily}`
+- Solves: On 10.5M KRW 3-month pay + 5.2M bonuses (3 yrs), Korea’s 134k/day ordinary-wage floor beats 131.1k average wage, lifting severance to 12.06M KRW (186k tax).
+- Baseline Output: 3-Month Included Wage Pool: 11,800,000 KRW (Base 10,500,000 + 3/12 Bonus & Leave 1,300,000) | Calculated Daily Average Wage: 131,111 KRW (over 90 calendar days) | Applied Daily Wage (Ordinary Floor Check): 134,000 KRW (Ordinary-wage floor triggered · +2,889 KRW/day)
+- Query Parameters: `service_days, three_mo_wage, three_mo_days, annual_bonus, unused_leave_pay, ordinary_daily`
+
+### [Korea Home Acquisition Tax & First-Time Buyer Exemption Calculator · 1%–3% Sliding Rate & Bokbi | Haru Tools](https://minstar.github.io/haru-tools/en/home-acquisition-tax.html)
+- Deep-Link Template: `purchase_price={purchase_price}&house_count={house_count}&area_over85={area_over85}&first_time={first_time}&reg_zone={reg_zone}&broker_rate={broker_rate}`
+- Solves: Buying a 750M KRW home in Korea costs 16.5M tax (2.0% sliding rate + edu tax) plus 3M Bokbi (19.5M total), shifting with 2M first-time relief and 8%–12% tiers.
+- Baseline Output: Applied Acquisition Tax Rate: 2% (600M–900M sliding rate) | Base Acquisition Tax (Net of Relief): 15,000,000 KRW (No first-time cut) | Local Education & Rural Special Tax: Edu 1,500,000 KRW · Rural 0 KRW
+- Query Parameters: `purchase_price, house_count, area_over85, first_time, reg_zone, broker_rate`

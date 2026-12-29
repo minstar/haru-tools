@@ -49,8 +49,8 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "일곱 모델 견적서 · 모델 7종 월간 비용",
-          "description": "동일한 월간 요청량과 입력·출력 토큰 비율에서 7가지 LLM 모델 단가를 동시 비교합니다.",
+          "name": "일곱 모델 견적서 · GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek API 요금 계산기",
+          "description": "동일한 월간 요청량과 입력·출력 토큰 비율에서 GPT-4.1, GPT-4.1 mini, Claude Sonnet 4, Claude Haiku 3.5, Gemini 2.5 Pro, Gemini 2.5 Flash, DeepSeek-V3 등 상용 LLM 7종 단가를 동시 비교합니다.",
           "url": "https://minstar.github.io/haru-tools/llm-budget.html"
         },
         {
@@ -306,10 +306,10 @@
           <tr>
             <td class="hub-tool-cell">
               <a class="tool-name" href="llm-budget.html">일곱 모델 견적서</a>
-              <span class="tool-sub">모델 7종 월간 입·출력 비용 동시 비교</span>
+              <span class="tool-sub">GPT-4.1 · Claude Sonnet 4 · Gemini 2.5 · DeepSeek 7종 비교</span>
             </td>
-            <td class="hub-trap-cell">입력 단가만 보고 모델을 골랐다가 출력 단가(입력의 3~6배) 비중이 높은 생성 작업에서 예산이 역전되는 착시 방지</td>
-            <td class="hub-bench-cell">월 2만 건(입력 2.4k·출력 600) 기준 최저 <span class="bench-num">$120</span> ~ 최고 <span class="bench-num">$216</span> (월 격차 $96)</td>
+            <td class="hub-trap-cell">입력 단가만 보고 모델을 골랐다가 출력 단가(입력의 4~8배) 비중이 높은 코드·추론 생성에서 GPT-4.1·Gemini 2.5 Pro·Claude Sonnet 4 순위가 역전되는 착시 방지</td>
+            <td class="hub-bench-cell">월 2만 건(입력 2.4k·출력 600) 기준 <span class="bench-num">Gemini 2.5 Flash $14.4</span> · DeepSeek-V3 $26.16 · GPT-4.1 mini $38.4 ~ <span class="bench-num">Claude Sonnet 4 $324</span> (월 격차 $309.6)</td>
             <td class="hub-dl-cell">
               <div class="dl-stack">
                 <a class="dl-chip" href="llm-budget.html?monthly_reqs=100000&amp;input_tokens=12000&amp;output_tokens=400&amp;compare=1"><span>긴 문서 요약 · 월 10만 건 (12k/400)</span><code>compare=1</code></a>

@@ -77,15 +77,14 @@ jobs:
           FULL_PUSH: ${{ github.event.inputs.full_push }}
         run: |
           python3 - <<'PY'
-          import json, os, pathlib, subprocess, urllib.request, urllib.error, xml.etree.ElementTree as ET
+          import json, os, pathlib, subprocess, urllib.parse, urllib.request, urllib.error, xml.etree.ElementTree as ET
 
           cfg = json.loads(pathlib.Path("site.config.json").read_text(encoding="utf-8"))
-          custom_domain = (cfg.get("customDomain") or "").strip()
           key = (cfg.get("indexNowKey") or "a7f9c4e28b1d46e09c3a5f72e81b04d6").strip()
           base_url = cfg.get("baseUrl", "").rstrip("/")
-
-          if not custom_domain:
-              print("[SKIP] Custom domain is not configured yet in site.config.json. Run scripts/configure-site.ps1 -Domain <yourdomain.com> to enable live IndexNow submission.")
+          parsed_host = urllib.parse.urlparse(base_url).hostname or ""
+          if not parsed_host:
+              print("[SKIP] Invalid baseUrl in site.config.json")
               raise SystemExit(0)
 
           sm = ET.fromstring(pathlib.Path("sitemap.xml").read_text(encoding="utf-8"))
@@ -98,7 +97,7 @@ jobs:
               try:
                   diff_out = subprocess.check_output(["git", "diff", "--name-only", "HEAD~1", "HEAD"], text=True)
                   changed = [line.strip() for line in diff_out.splitlines() if line.strip()]
-                  if not any(c in ("site.config.json", "CNAME", "tool.js", "tool.css") for c in changed):
+                  if not any(c in ("site.config.json", "CNAME", "tool.js", "tool.css", "sitemap.xml") for c in changed):
                       mapped = set()
                       for c in changed:
                           if c == "index.html":
@@ -113,22 +112,26 @@ jobs:
               except Exception:
                   target_urls = all_urls
 
+          # IndexNow Spec Option 2: keyLocation inside directory prefix authorizes all URLs sharing that prefix!
           payload = json.dumps({
-              "host": custom_domain,
+              "host": parsed_host,
               "key": key,
               "keyLocation": f"{base_url}/{key}.txt",
               "urlList": target_urls
           }).encode("utf-8")
 
-          req = urllib.request.Request(
-              "https://api.indexnow.org/indexnow",
-              data=payload,
-              headers={"Content-Type": "application/json; charset=utf-8"},
-              method="POST"
-          )
-          try:
-              with urllib.request.urlopen(req, timeout=20) as resp:
-                  print(f"[OK] IndexNow submitted {len(target_urls)} URL(s) -> HTTP {resp.status}")
-          except urllib.error.HTTPError as e:
-              print(f"[WARN] IndexNow HTTP {e.code}: {e.read().decode('utf-8', 'ignore')}")
+          for endpoint in ("https://api.indexnow.org/indexnow", "https://www.bing.com/indexnow", "https://searchadvisor.naver.com/indexnow"):
+              req = urllib.request.Request(
+                  endpoint,
+                  data=payload,
+                  headers={"Content-Type": "application/json; charset=utf-8", "User-Agent": "HaruTools-IndexNow/1.0"},
+                  method="POST"
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      print(f"[OK] {endpoint} accepted {len(target_urls)} URL(s) -> HTTP {resp.status}")
+              except urllib.error.HTTPError as e:
+                  print(f"[WARN] {endpoint} HTTP {e.code}: {e.read().decode('utf-8', 'ignore')[:200]}")
+              except Exception as ex:
+                  print(f"[WARN] {endpoint} error: {ex}")
           PY

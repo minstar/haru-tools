@@ -73,7 +73,7 @@
 </style>
 </head><body>
 <a class="skip" href="#main">본문으로 이동</a>
-<header id="top"><div class="bar wrap"><a class="logo" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="11" fill="#1749cd"/><path d="M8 14h20M13 9h10" stroke="white" stroke-width="2.8" stroke-linecap="round"/><circle cx="18" cy="23" r="5.7" fill="#ffc945"/></svg>하루도구<span class="brandEn">Agent &amp; Traffic Telemetry</span></a><nav class="tools" aria-label="주요 메뉴"><a href="./">한국어 도구 (108)</a><a href="en/">EN Tools (25)</a><a href="about.html" class="hide">소개</a></nav></div></header>
+<header id="top"><div class="bar wrap"><a class="logo" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="11" fill="#1749cd"/><path d="M8 14h20M13 9h10" stroke="white" stroke-width="2.8" stroke-linecap="round"/><circle cx="18" cy="23" r="5.7" fill="#ffc945"/></svg>하루도구<span class="brandEn">Agent &amp; Traffic Telemetry</span></a><nav class="tools" aria-label="주요 메뉴"><a href="./">한국어 도구 (114)</a><a href="en/">EN Tools (28)</a><a href="about.html" class="hide">소개</a></nav></div></header>
 
 <main id="main" class="wrap dash">
   <div class="dash-top">
@@ -198,7 +198,7 @@
         <ol style="margin:6px 0 0;padding-left:18px">
           <li><code>cd C:\Users\wjdal\haru-tools\telemetry-worker</code> 이동 후 <code>powershell -ExecutionPolicy Bypass -File .\deploy-worker.ps1</code> 실행 (Cloudflare 무료 계정, 카드 불필요)</li>
           <li>자동 연결된 <code>site.config.json</code> / <code>site-config.js</code>를 푸시하거나 상단 <strong>워커 연결 설정</strong>에 URL을 입력하면 전 세계 방문자·에이전트 통계가 이 화면에 실시간 표시됩니다.</li>
-          <li>Google Analytics 4도 병행하려면 <code>.\scripts\configure-site.ps1 -GaMeasurementId "G-XXXXXXXXXX"</code> 한 줄로 140개 전 페이지에 동시 활성화됩니다.</li>
+          <li>Google Analytics 4도 병행하려면 <code>.\scripts\configure-site.ps1 -GaMeasurementId "G-XXXXXXXXXX"</code> 한 줄로 150개 전 페이지에 동시 활성화됩니다.</li>
         </ol>
       </div>
     </section>
@@ -464,18 +464,37 @@ function renderDashboard(data){
   }
 
   const rb=$('#recentBody');rb.replaceChildren();
-  for(const e of (data.recentEvents||[]).slice(0,15)){
+  const mergedStream=[
+    ...(data.recentEvents||[]).map(e=>({
+      ts:e.ts||'',
+      event_type:e.event_type||'pageview',
+      page:(e.lang==='en'?'en/':'')+(e.slug||'index'),
+      channel:e.channel||'direct',
+      source_name:e.source_name||'direct',
+      detail:(e.param_count||0)+'개'+(e.has_compare?' · compare=1':'')+(e.country&&e.country!=='XX'?' · '+e.country:'')
+    })),
+    ...(data.recentBots||[]).map(b=>({
+      ts:b.ts||'',
+      event_type:'bot_crawl',
+      page:(b.path||'/').replace(/^\//,'')||'index',
+      channel:b.surface_type||'crawler',
+      source_name:b.bot_name||'Bot',
+      detail:(b.bot_family||'bot')+(b.country&&b.country!=='XX'?' · '+b.country:'')
+    }))
+  ].sort((a,b)=>(b.ts||'').localeCompare(a.ts||''));
+
+  for(const e of mergedStream.slice(0,18)){
     const tr=document.createElement('tr');
     const timeStr=(e.ts||'').slice(11,19)||'-';
-    const bCls=e.channel==='dark_agent_deeplink'?' dark':(e.channel==='browser_agent'?' bot':'');
+    const bCls=e.event_type==='bot_crawl'?' bot':(e.channel==='dark_agent_deeplink'?' dark':(e.channel==='browser_agent'?' bot':(e.channel==='web_ai_agent'?' ok':'')));
     tr.innerHTML='<td>'+timeStr+'</td><td><code>'+e.event_type+'</code></td>'+
-      '<td>'+(e.lang==='en'?'en/':'')+e.slug+'</td>'+
+      '<td>'+e.page+'</td>'+
       '<td><span class="badge'+bCls+'">'+e.channel+'</span></td>'+
       '<td><strong>'+e.source_name+'</strong></td>'+
-      '<td>'+(e.param_count||0)+'개'+(e.has_compare?' · compare=1':'')+'</td>';
+      '<td>'+e.detail+'</td>';
     rb.append(tr);
   }
-  if(!(data.recentEvents||[]).length){
+  if(!mergedStream.length){
     rb.innerHTML='<tr><td colspan="6" class="small">아직 기록된 이벤트가 없습니다. 위 테스트 링크를 눌러 시뮬레이션해 보세요.</td></tr>';
   }
 }

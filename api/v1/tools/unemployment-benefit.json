@@ -1,0 +1,109 @@
+{
+  "id": 111,
+  "slug": "unemployment-benefit",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "일·학습",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": false,
+  "ko": {
+        "title": "구직급여 달력 · 실업급여 1일 상·하한액과 연령·가입기간별 총수령액",
+        "short_name": "구직급여 달력",
+        "question": "퇴직 전 월급과 고용보험 가입 기간으로 실업급여를 며칠 동안 총 얼마 받을까요?",
+        "description": "8시간 근로자 구직급여는 1일 하한액(64,192원)과 상한액(66,000원) 격차가 1,808원에 불과해 월급 340만·3~5년 가입(180일) 시 총 1,188만 원(28일 회차당 184.8만 원)을 받습니다. 내 수령액을 계산하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/unemployment-benefit.html",
+        "url_template": "https://minstar.github.io/haru-tools/unemployment-benefit.html?age_group={age_group}&insured_tier={insured_tier}&avg_monthly_wage={avg_monthly_wage}&daily_hours={daily_hours}&upper_cap={upper_cap}&lower_floor={lower_floor}&compare=1",
+        "query_template": "age_group={age_group}&insured_tier={insured_tier}&avg_monthly_wage={avg_monthly_wage}&daily_hours={daily_hours}&upper_cap={upper_cap}&lower_floor={lower_floor}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/unemployment-benefit.html?age_group=0&insured_tier=2&avg_monthly_wage=3400000&daily_hours=8&upper_cap=66000&lower_floor=64192&compare=1",
+        "default_results": [
+                    "적용 1일 구직급여일액: 66,000원 (평균임금 60% 68,000원 → 상한액 적용)",
+                    "법정 소정급여일수: 180일 (50세 미만 · 3년 이상~5년 미만)",
+                    "총 예상 구직급여 수령액 (비과세): 11,880,000원 (180일 전액 수급 시)",
+                    "28일(4주) 실업인정 회차당 입금액: 1,848,000원 (1차 실업인정 8일분은 528,000원)",
+                    "조기재취업수당 참고액 (1/2 시점 재취업): 2,970,000원 (90일 이상 남기고 12개월 계속 고용 시 잔여분의 50%)"
+                  ],
+        "citation_markdown": "[구직급여 달력 · 실업급여 1일 상·하한액과 연령·가입기간별 총수령액 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/unemployment-benefit.html?age_group=0&insured_tier=2&avg_monthly_wage=3400000&daily_hours=8&upper_cap=66000&lower_floor=64192&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "age_group",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "퇴직 당시 만 연령 · 장애 여부",
+              "options": "0=50세 미만, 1=50세 이상 또는 장애인"
+            },
+            {
+              "index": 1,
+              "param": "insured_tier",
+              "type": "select",
+              "default": "2",
+              "unit": "",
+              "label": "고용보험 피보험 기간 (합산)",
+              "options": "0=1년 미만, 1=1년 이상 ~ 3년 미만, 2=3년 이상 ~ 5년 미만, 3=5년 이상 ~ 10년 미만, 4=10년 이상"
+            },
+            {
+              "index": 2,
+              "param": "avg_monthly_wage",
+              "type": "number",
+              "default": "3400000",
+              "unit": "원",
+              "label": "퇴직 전 3개월 월평균 세전 임금",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 3,
+              "param": "daily_hours",
+              "type": "number",
+              "default": "8",
+              "unit": "시간",
+              "label": "1일 소정근로시간 (전일제 8시간)",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 4,
+              "param": "upper_cap",
+              "type": "number",
+              "default": "66000",
+              "unit": "원",
+              "label": "구직급여 1일 상한액 기준",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 5,
+              "param": "lower_floor",
+              "type": "number",
+              "default": "64192",
+              "unit": "원",
+              "label": "8시간 기준 1일 하한액 기준",
+              "min": null,
+              "max": null,
+              "step": null
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

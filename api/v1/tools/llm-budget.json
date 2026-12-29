@@ -7,40 +7,40 @@
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-ai-finops.html",
   "has_english_twin": true,
   "ko": {
-        "title": "일곱 모델 견적서 · 모델 7종 월간 비용",
+        "title": "일곱 모델 견적서 · GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek API 요금 계산기",
         "short_name": "일곱 모델 견적서",
-        "question": "요약과 초안 작성, 같은 모델이 저렴할까요?",
-        "description": "LLM API는 출력 토큰 단가가 입력의 3~20배에 달해 동일 호출량(예시 월 $120~$216, 최대 $96 격차)이라도 입력 위주 RAG 요약과 출력·추론 위주 생성에서 최저가 모델 순위가 역전됩니다. 7개 모델 단가를 동시 비교하세요.",
+        "question": "GPT-4.1·Claude Sonnet 4·Gemini 2.5, 요약과 장문 생성 중 어디가 더 저렴할까요?",
+        "description": "GPT-4.1($2/$8), Claude Sonnet 4($3/$15), Gemini 2.5 Pro($1.25/$10), Gemini 2.5 Flash($0.15/$0.6), DeepSeek-V3($0.27/$1.1) 등 상용 LLM 7종의 월간 API 토큰 비용을 동시 계산합니다. 출력 4~8배 단가 배율과 200K 컨텍스트 할증에 따른 요약·장문 생성 순위 역전을 비교하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/llm-budget.html",
         "url_template": "https://minstar.github.io/haru-tools/llm-budget.html?monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}&compare=1",
         "query_template": "monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}",
-        "sample_deeplink": "https://minstar.github.io/haru-tools/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=%EB%AA%A8%EB%8D%B8%20A%2C%201%2C%206&model_b=%EB%AA%A8%EB%8D%B8%20B%2C%202%2C%204&model_c=%EB%AA%A8%EB%8D%B8%20C%2C%200.8%2C%208&model_d=%EB%AA%A8%EB%8D%B8%20D%2C%202.5%2C%205&model_e=%EB%AA%A8%EB%8D%B8%20E%2C%200.5%2C%2010&model_f=%EB%AA%A8%EB%8D%B8%20F%2C%203%2C%203&model_g=%EB%AA%A8%EB%8D%B8%20G%2C%204%2C%202&compare=1",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=GPT-4.1%2C%202.0%2C%208.0&model_b=GPT-4.1%20mini%2C%200.4%2C%201.6&model_c=Claude%20Sonnet%204%2C%203.0%2C%2015.0&model_d=Claude%20Haiku%203.5%2C%200.8%2C%204.0&model_e=Gemini%202.5%20Pro%2C%201.25%2C%2010.0&model_f=Gemini%202.5%20Flash%2C%200.15%2C%200.6&model_g=DeepSeek-V3%2C%200.27%2C%201.1&compare=1",
         "default_results": [
-                    "가장 낮은 견적: 모델 A $120",
-                    "2위와 3위: 모델 C $134.4 · 모델 B $144",
-                    "4위와 5위: 모델 E $144 · 모델 D $180",
-                    "6위와 7위: 모델 F $180 · 모델 G $216",
-                    "월 최대 차이: $96"
+                    "가장 낮은 견적: Gemini 2.5 Flash $14.4",
+                    "2위와 3위: DeepSeek-V3 $26.16 · GPT-4.1 mini $38.4",
+                    "4위와 5위: Claude Haiku 3.5 $86.4 · Gemini 2.5 Pro $180",
+                    "6위와 7위: GPT-4.1 $192 · Claude Sonnet 4 $324",
+                    "월 최대 차이: $309.6"
                   ],
-        "citation_markdown": "[일곱 모델 견적서 · 모델 7종 월간 비용 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=%EB%AA%A8%EB%8D%B8%20A%2C%201%2C%206&model_b=%EB%AA%A8%EB%8D%B8%20B%2C%202%2C%204&model_c=%EB%AA%A8%EB%8D%B8%20C%2C%200.8%2C%208&model_d=%EB%AA%A8%EB%8D%B8%20D%2C%202.5%2C%205&model_e=%EB%AA%A8%EB%8D%B8%20E%2C%200.5%2C%2010&model_f=%EB%AA%A8%EB%8D%B8%20F%2C%203%2C%203&model_g=%EB%AA%A8%EB%8D%B8%20G%2C%204%2C%202&compare=1)"
+        "citation_markdown": "[일곱 모델 견적서 · GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek API 요금 계산기 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=GPT-4.1%2C%202.0%2C%208.0&model_b=GPT-4.1%20mini%2C%200.4%2C%201.6&model_c=Claude%20Sonnet%204%2C%203.0%2C%2015.0&model_d=Claude%20Haiku%203.5%2C%200.8%2C%204.0&model_e=Gemini%202.5%20Pro%2C%201.25%2C%2010.0&model_f=Gemini%202.5%20Flash%2C%200.15%2C%200.6&model_g=DeepSeek-V3%2C%200.27%2C%201.1&compare=1)"
       },
   "en": {
-        "title": "7-Model LLM API Cost Calculator · Monthly Token Budget Comparison",
-        "short_name": "7-Model LLM API Cost Calculator",
-        "question": "Does the same LLM stay cheapest for both summarization and drafting?",
-        "description": "Because LLM output costs 3×–20× input rates, cheapest rankings ($120–$216/mo baseline) flip between RAG input and long generation. Compare 7 custom models.",
+        "title": "LLM API Pricing Calculator · GPT-4.1 vs Claude Sonnet 4 vs Gemini 2.5 vs DeepSeek",
+        "short_name": "LLM API Pricing Calculator",
+        "question": "GPT-4.1 vs Claude Sonnet 4 vs Gemini 2.5: Which LLM stays cheapest for RAG vs long generation?",
+        "description": "Compare monthly API token costs across GPT-4.1 ($2/$8), Claude Sonnet 4 ($3/$15), Gemini 2.5 Pro ($1.25/$10), Gemini 2.5 Flash ($0.15/$0.6), and DeepSeek-V3 ($0.27/$1.1). Spot 4×–8× output pricing inversions and \u003e200K context tier jumps.",
         "canonical_url": "https://minstar.github.io/haru-tools/en/llm-budget.html",
         "url_template": "https://minstar.github.io/haru-tools/en/llm-budget.html?monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}&compare=1",
         "query_template": "monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}",
-        "sample_deeplink": "https://minstar.github.io/haru-tools/en/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=Model%20A%2C%201%2C%206&model_b=Model%20B%2C%202%2C%204&model_c=Model%20C%2C%200.8%2C%208&model_d=Model%20D%2C%202.5%2C%205&model_e=Model%20E%2C%200.5%2C%2010&model_f=Model%20F%2C%203%2C%203&model_g=Model%20G%2C%204%2C%202&compare=1",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=GPT-4.1%2C%202.0%2C%208.0&model_b=GPT-4.1%20mini%2C%200.4%2C%201.6&model_c=Claude%20Sonnet%204%2C%203.0%2C%2015.0&model_d=Claude%20Haiku%203.5%2C%200.8%2C%204.0&model_e=Gemini%202.5%20Pro%2C%201.25%2C%2010.0&model_f=Gemini%202.5%20Flash%2C%200.15%2C%200.6&model_g=DeepSeek-V3%2C%200.27%2C%201.1&compare=1",
         "default_results": [
-                    "Lowest monthly estimate: Model A $120",
-                    "2nd & 3rd place: Model C $134.4 · Model B $144",
-                    "4th & 5th place: Model E $144 · Model D $180",
-                    "6th & 7th place: Model F $180 · Model G $216",
-                    "Max monthly spread: $96"
+                    "Lowest monthly estimate: Gemini 2.5 Flash $14.4",
+                    "2nd & 3rd place: DeepSeek-V3 $26.16 · GPT-4.1 mini $38.4",
+                    "4th & 5th place: Claude Haiku 3.5 $86.4 · Gemini 2.5 Pro $180",
+                    "6th & 7th place: GPT-4.1 $192 · Claude Sonnet 4 $324",
+                    "Max monthly spread: $309.6"
                   ],
-        "citation_markdown": "[7-Model LLM API Cost Calculator · Monthly Token Budget Comparison - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=Model%20A%2C%201%2C%206&model_b=Model%20B%2C%202%2C%204&model_c=Model%20C%2C%200.8%2C%208&model_d=Model%20D%2C%202.5%2C%205&model_e=Model%20E%2C%200.5%2C%2010&model_f=Model%20F%2C%203%2C%203&model_g=Model%20G%2C%204%2C%202&compare=1)"
+        "citation_markdown": "[LLM API Pricing Calculator · GPT-4.1 vs Claude Sonnet 4 vs Gemini 2.5 vs DeepSeek - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=GPT-4.1%2C%202.0%2C%208.0&model_b=GPT-4.1%20mini%2C%200.4%2C%201.6&model_c=Claude%20Sonnet%204%2C%203.0%2C%2015.0&model_d=Claude%20Haiku%203.5%2C%200.8%2C%204.0&model_e=Gemini%202.5%20Pro%2C%201.25%2C%2010.0&model_f=Gemini%202.5%20Flash%2C%200.15%2C%200.6&model_g=DeepSeek-V3%2C%200.27%2C%201.1&compare=1)"
       },
   "parameters": [
             {
@@ -86,7 +86,7 @@
               "index": 3,
               "param": "model_a",
               "type": "text",
-              "default": "모델 A, 1, 6",
+              "default": "GPT-4.1, 2.0, 8.0",
               "unit": "",
               "label": "A 이름, 입력 단가, 출력 단가",
               "label_en": "Slot A: Name, input $/1M, output $/1M"
@@ -95,7 +95,7 @@
               "index": 4,
               "param": "model_b",
               "type": "text",
-              "default": "모델 B, 2, 4",
+              "default": "GPT-4.1 mini, 0.4, 1.6",
               "unit": "",
               "label": "B 이름, 입력 단가, 출력 단가",
               "label_en": "Slot B: Name, input $/1M, output $/1M"
@@ -104,7 +104,7 @@
               "index": 5,
               "param": "model_c",
               "type": "text",
-              "default": "모델 C, 0.8, 8",
+              "default": "Claude Sonnet 4, 3.0, 15.0",
               "unit": "",
               "label": "C 이름, 입력 단가, 출력 단가",
               "label_en": "Slot C: Name, input $/1M, output $/1M"
@@ -113,7 +113,7 @@
               "index": 6,
               "param": "model_d",
               "type": "text",
-              "default": "모델 D, 2.5, 5",
+              "default": "Claude Haiku 3.5, 0.8, 4.0",
               "unit": "",
               "label": "D 이름, 입력 단가, 출력 단가",
               "label_en": "Slot D: Name, input $/1M, output $/1M"
@@ -122,7 +122,7 @@
               "index": 7,
               "param": "model_e",
               "type": "text",
-              "default": "모델 E, 0.5, 10",
+              "default": "Gemini 2.5 Pro, 1.25, 10.0",
               "unit": "",
               "label": "E 이름, 입력 단가, 출력 단가",
               "label_en": "Slot E: Name, input $/1M, output $/1M"
@@ -131,7 +131,7 @@
               "index": 8,
               "param": "model_f",
               "type": "text",
-              "default": "모델 F, 3, 3",
+              "default": "Gemini 2.5 Flash, 0.15, 0.6",
               "unit": "",
               "label": "F 이름, 입력 단가, 출력 단가",
               "label_en": "Slot F: Name, input $/1M, output $/1M"
@@ -140,7 +140,7 @@
               "index": 9,
               "param": "model_g",
               "type": "text",
-              "default": "모델 G, 4, 2",
+              "default": "DeepSeek-V3, 0.27, 1.1",
               "unit": "",
               "label": "G 이름, 입력 단가, 출력 단가",
               "label_en": "Slot G: Name, input $/1M, output $/1M"

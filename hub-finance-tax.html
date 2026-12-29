@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://minstar.github.io/haru-tools/hub-finance-tax.html">
-<meta property="og:description" content="대출 중도상환 수수료 손익분기, 예금 vs 적금 대기이자, ISA 손익통산·9.9% 분리과세, 예금자보호 1억 원 한도를 15개 계산기로 순서대로 확인하세요.">
+<meta property="og:description" content="대출 중도상환 수수료 손익분기, 예금 vs 적금 대기이자, ISA 손익통산·해외주식 250만 기본공제 절세, 예금자보호 1억 원 한도를 16개 계산기로 순서대로 확인하세요.">
 <meta property="og:image" content="https://minstar.github.io/haru-tools/cover.webp">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
 <link rel="stylesheet" href="haru.css">
@@ -42,8 +42,8 @@
     {
       "@type": "ItemList",
       "@id": "https://minstar.github.io/haru-tools/hub-finance-tax.html#tool-list",
-      "name": "금융·저축·절세 시뮬레이터 15종",
-      "numberOfItems": 15,
+      "name": "금융·저축·절세 시뮬레이터 16종",
+      "numberOfItems": 16,
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "itemListElement": [
         {
@@ -150,6 +150,13 @@
           "name": "금고 들르기 · 새마을금고 방문 전 통화 메모",
           "description": "상호금융 창구 마감 전 도착 가능 시각과 법인 별도 여부·판매 한도 확인 질문을 정리합니다.",
           "url": "https://minstar.github.io/haru-tools/branch-call-sheet.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "해외주식 양도세 저울 · 250만 원 기본공제·연내 손익통산(손절 후 재매수)·22% 절세 계산기",
+          "description": "해외주식 연간 250만 원 기본공제와 22% 양도소득세 기준으로 연말 결제일(T+2) 전 평가손실 종목 손절·재매수 시 실질 순절세 이득과 초과 손절 한도를 계산합니다.",
+          "url": "https://minstar.github.io/haru-tools/capital-gains-check.html"
         }
       ]
     },
@@ -221,7 +228,7 @@
     </nav>
   </div>
 </header>
-<noscript>계산기 실행에는 자바스크립트가 필요합니다. 본문 금융·절세 의사결정 순서도와 15개 도구 기준표 및 조건 딥링크는 그대로 이용할 수 있습니다.</noscript>
+<noscript>계산기 실행에는 자바스크립트가 필요합니다. 본문 금융·절세 의사결정 순서도와 16개 도구 기준표 및 조건 딥링크는 그대로 이용할 수 있습니다.</noscript>
 
 <main id="main" class="hub-main">
   <div class="hub-top">
@@ -234,7 +241,7 @@
   </div>
 
   <section class="hub-hero" aria-labelledby="hub-title">
-    <div class="hub-kicker"><span>FINANCE · SAVINGS · TAX PLAYBOOK</span> 금융·저축 시뮬레이터 15종 통합 가이드</div>
+    <div class="hub-kicker"><span>FINANCE · SAVINGS · TAX PLAYBOOK</span> 금융·저축 시뮬레이터 16종 통합 가이드</div>
     <h1 id="hub-title">예적금·대출·절세 설계 플레이북: 목돈 예치·중도상환·ISA 손익통산·예금보호 1억 가이드</h1>
     <p class="hub-lead">상여금·만기 자금·비상금 같은 목돈을 굴릴 때 표면 금리 숫자만 보고 가입하면 세금(15.4%)과 대기 자금 기회비용, 우대 조건 누락으로 세후 수령액이 역전됩니다. <strong>① 대출 중도상환 손익분기 및 생활비 공백 점검</strong> &rarr; <strong>② 예금 일시예치 vs 적금+파킹통장 대기이자 비교</strong> &rarr; <strong>③ 일반과세·상호금융 저율과세·ISA 손익통산 세후 비교</strong> &rarr; <strong>④ 예금자보호 1억 원 한도와 재예치·중도해지 점검</strong>의 4단계 순서로 결정하세요.</p>
 
@@ -263,7 +270,7 @@
 
     <nav class="hub-jumps" aria-label="플레이북 섹션 이동">
       <a class="jump-link accent" href="#playbook">1. 4단계 자금 배분 의사결정 순서도</a>
-      <a class="jump-link" href="#matrix">2. 금융·저축 도구 15종 &amp; 조건 딥링크 표</a>
+      <a class="jump-link" href="#matrix">2. 금융·저축 도구 16종 &amp; 조건 딥링크 표</a>
       <a class="jump-link" href="#thresholds">3. 세율·예금보호·우대조건 핵심 수칙</a>
       <a class="jump-link" href="#faq">4. 복합 금융·절세 FAQ</a>
     </nav>
@@ -288,6 +295,8 @@
         <div class="step-links">
           <a class="tool-pill" href="loan-prepay-break.html">중도상환 저울 &rarr;</a>
           <a class="tool-pill" href="income-gap.html">생활비 달력(만기 전 부족 월 점검) &rarr;</a>
+          <a class="tool-pill" href="salary-net-pay.html">연봉 실수령 명세서</a>
+          <a class="tool-pill" href="severance-pay.html">퇴직금 정산서</a>
         </div>
       </article>
 
@@ -319,6 +328,7 @@
         <div class="step-threshold"><strong>판정 기준:</strong> 배당·ETF 수익 550만 원과 손실 150만 원이 동시에 난 경우, 일반계좌는 수익 전체에 15.4%(84.7만 원)가 과세되지만 <strong>일반형 ISA는 손익통산(400만) 후 200만 비과세 + 9.9%(19.8만 원)만 과세되어 64.9만 원을 절세</strong>합니다.</div>
         <div class="step-links">
           <a class="tool-pill" href="isa-tax-compare.html">절세계좌 명세서 &rarr;</a>
+          <a class="tool-pill" href="capital-gains-check.html">해외주식 양도세 저울 &rarr;</a>
           <a class="tool-pill" href="interest-withholding.html">이자 명세서</a>
           <a class="tool-pill" href="coop-visit-cost.html">신협 가는 길</a>
         </div>
@@ -345,13 +355,13 @@
   <section class="hub-section" id="matrix" aria-labelledby="sec-matrix">
     <div class="sec-head">
       <span class="sec-eyebrow">Master Scenario &amp; Deep-Link Matrix</span>
-      <h2 id="sec-matrix">금융·저축 시뮬레이터 15종 마스터 기준선 &amp; 원클릭 조건 딥링크 표</h2>
+      <h2 id="sec-matrix">금융·저축 시뮬레이터 16종 마스터 기준선 &amp; 원클릭 조건 딥링크 표</h2>
       <p>우측 시나리오 딥링크(<code>&amp;compare=1</code>)를 열면 각 계산기의 기본 기준안과 맞춤 조건 변경 결과가 즉시 비교표로 펼쳐집니다.</p>
     </div>
 
     <div class="hub-table-wrap">
       <table class="hub-table">
-        <caption>금융·저축·절세 시뮬레이터 15종 전체 목록 및 사전 계산 벤치마크 <span>브라우저 로컬 즉시 계산 · 개인정보 무저장</span></caption>
+        <caption>금융·저축·절세 시뮬레이터 16종 전체 목록 및 사전 계산 벤치마크 <span>브라우저 로컬 즉시 계산 · 개인정보 무저장</span></caption>
         <thead>
           <tr>
             <th scope="col" class="hub-tool-cell">도구 · 핵심 역할</th>
@@ -400,6 +410,20 @@
               <div class="dl-stack">
                 <a class="dl-chip" href="isa-tax-compare.html?isa_type=0&amp;div_gain=8000000&amp;etf_loss=2500000&amp;kr_stock_gain=1500000&amp;normal_tax=15.4&amp;isa_excess_tax=9.9&amp;compare=1"><span>일반형(200만 비과세) · 배당 800만/손실 250만</span><code>compare=1</code></a>
                 <a class="dl-chip" href="isa-tax-compare.html?isa_type=1&amp;div_gain=6000000&amp;etf_loss=2000000&amp;kr_stock_gain=500000&amp;normal_tax=15.4&amp;isa_excess_tax=9.9&amp;compare=1"><span>서민형(400만 비과세) · 통산 후 전액 비과세</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="capital-gains-check.html">해외주식 양도세 저울</a>
+              <span class="tool-sub">250만 기본공제 · 연말 손익통산(손절 후 재매수) 22% 절세</span>
+            </td>
+            <td class="hub-trap-cell">해외주식 미실현 손실은 이월되지 않는데도 연말 결제일(T+2) 전 손익통산을 놓치거나 기본공제 250만 원 아래까지 불필요하게 초과 손절하는 수수료 낭비 방지</td>
+            <td class="hub-bench-cell">순차익 850만 원(양도세 132만 원)에서 평가손실 350만 원 확정 시 세금 55만 원으로 축소 &rarr; 수수료 차감 <span class="bench-num">+735,000원 실질 순절세</span></td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="capital-gains-check.html?realized_gain=12000000&amp;realized_loss=1500000&amp;unrealized_loss=6000000&amp;harvest_pct=100&amp;basic_deduction=2500000&amp;trade_fee_krw=45000&amp;compare=1"><span>차익 1,050만 · 평가손실 600만 전액 손익통산</span><code>compare=1</code></a>
+                <a class="dl-chip" href="capital-gains-check.html?realized_gain=6500000&amp;realized_loss=500000&amp;unrealized_loss=5000000&amp;harvest_pct=70&amp;basic_deduction=2500000&amp;trade_fee_krw=30000&amp;compare=1"><span>기본공제 250만 맞춤 70% 부분 손절 시뮬레이션</span><code>compare=1</code></a>
               </div>
             </td>
           </tr>

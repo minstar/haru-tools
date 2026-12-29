@@ -1,0 +1,113 @@
+{
+  "id": 112,
+  "slug": "annual-leave-pay",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "일·학습",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": false,
+  "ko": {
+        "title": "연차수당 수첩 · 근속연수별 발생 연차와 통상임금 기준 미사용 연차수당",
+        "short_name": "연차수당 수첩",
+        "question": "올해 다 못 쓴 연차휴가, 내 통상임금으로 정산하면 연차수당이 얼마일까요?",
+        "description": "만 3년 차(발생 16일·7일 사용) 월 통상임금 320만 원(209시간)은 30일 일할(10.7만 원)이 아닌 1일 통상임금 122,488원이 적용되어 미사용 9일 연차수당이 세전 1,102,392원입니다. 내 연차수당을 계산하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/annual-leave-pay.html",
+        "url_template": "https://minstar.github.io/haru-tools/annual-leave-pay.html?years_worked={years_worked}&months_under_1yr={months_under_1yr}&used_days={used_days}&monthly_ordinary_wage={monthly_ordinary_wage}&monthly_hours={monthly_hours}&daily_hours={daily_hours}&compare=1",
+        "query_template": "years_worked={years_worked}&months_under_1yr={months_under_1yr}&used_days={used_days}&monthly_ordinary_wage={monthly_ordinary_wage}&monthly_hours={monthly_hours}&daily_hours={daily_hours}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/annual-leave-pay.html?years_worked=3&months_under_1yr=11&used_days=7&monthly_ordinary_wage=3200000&monthly_hours=209&daily_hours=8&compare=1",
+        "default_results": [
+                    "올해 법정 발생 연차 일수: 16일 (만 3년 근속 · 기본 15일 + 가산 1일)",
+                    "정산 대상 미사용 연차 일수: 9일 (발생 16일 − 사용 7일)",
+                    "통상 시급 · 1일 통상임금: 시급 15,311원 · 1일 122,488원 (209시간 · 8시간 기준)",
+                    "세전 미사용 연차수당 합계: 1,102,392원 (미사용 9일 정산)",
+                    "퇴직 시 평균임금(3/12) 산입 반영액: 275,598원 (퇴직 전년도 확정 연차수당의 3/12)"
+                  ],
+        "citation_markdown": "[연차수당 수첩 · 근속연수별 발생 연차와 통상임금 기준 미사용 연차수당 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/annual-leave-pay.html?years_worked=3&months_under_1yr=11&used_days=7&monthly_ordinary_wage=3200000&monthly_hours=209&daily_hours=8&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "years_worked",
+              "type": "number",
+              "default": "3",
+              "unit": "년",
+              "label": "만 근속 연수 (1년 미만 신입은 0 입력)",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 1,
+              "param": "months_under_1yr",
+              "type": "number",
+              "default": "11",
+              "unit": "개월",
+              "label": "1년 미만일 때 개근한 개월 수 (0년일 때만 반영)",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 2,
+              "param": "used_days",
+              "type": "number",
+              "default": "7",
+              "unit": "일",
+              "label": "올해 이미 사용한 연차 일수 (반차 0.5일 단위 입력 가능)",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 3,
+              "param": "monthly_ordinary_wage",
+              "type": "number",
+              "default": "3200000",
+              "unit": "원",
+              "label": "월 통상임금 합계 (기본급 + 고정 식대·직책·정기상여 월 환산분)",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 4,
+              "param": "monthly_hours",
+              "type": "number",
+              "default": "209",
+              "unit": "시간",
+              "label": "월 통상임금 산정 기준시간 (주 40시간=209)",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 5,
+              "param": "daily_hours",
+              "type": "number",
+              "default": "8",
+              "unit": "시간",
+              "label": "1일 소정근로시간",
+              "min": null,
+              "max": null,
+              "step": null
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

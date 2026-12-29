@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="주택 매매 6~9억 사선 취득세율 그래프와 생애최초 200만 원 감면 방패, 등기·중개보수 명세서를 표현한 일러스트">
+  <!-- Warm architectural paper backdrop -->
+  <circle cx="192" cy="170" r="136" fill="#fdf1db" opacity="0.88"/>
+  <rect x="38" y="38" width="308" height="262" rx="24" fill="#fffdf9" stroke="#2b2118" stroke-width="2" stroke-dasharray="5 5" opacity="0.5"/>
+  <path d="M64 94h256M64 150h256M64 206h256" stroke="#8f5118" stroke-width="1" opacity="0.16"/>
+
+  <!-- Left: Home & Deed Pedestal -->
+  <g stroke="#2b2118" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M52 146l56-44 56 44v88H52v-88Z" fill="#fffdf9"/>
+    <path d="M44 150l64-50 64 50" stroke="#8f5118" stroke-width="3.4" stroke-linecap="round"/>
+    <rect x="74" y="156" width="24" height="24" rx="4" fill="#fdf1db"/>
+    <path d="M86 156v24M74 168h24" stroke="#8f5118" stroke-width="1.6"/>
+    <rect x="112" y="176" width="30" height="58" rx="4" fill="#e9c893"/>
+  </g>
+  <circle cx="135" cy="206" r="3" fill="#2b2118"/>
+
+  <!-- First-Time Buyer Exemption Shield Badge (-200만 감면) -->
+  <g transform="translate(132, 82)">
+    <path d="M26 4l22 8v17c0 15-9 25-22 30C13 54 4 44 4 29V12l22-8Z" fill="#1f6e54" stroke="#2b2118" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M17 31l6 6 13-14" stroke="#fffdf9" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Right: Acquisition Tax Statement & 1% -> 1~3% Sliding -> 3% Rate Card -->
+  <g stroke="#2b2118" stroke-width="2.2" stroke-linejoin="round">
+    <rect x="188" y="56" width="152" height="196" rx="16" fill="#fffdf9"/>
+    <rect x="188" y="56" width="152" height="36" rx="16" fill="#8f5118"/>
+    <rect x="188" y="76" width="152" height="16" fill="#8f5118" stroke="none"/>
+    <line x1="188" y1="92" x2="340" y2="92"/>
+  </g>
+  <line x1="208" y1="74" x2="294" y2="74" stroke="#fffdf9" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="318" cy="74" r="6" fill="#e9c893"/>
+
+  <!-- Linear Sliding Rate Chart Box (1% flat -> 6~9억 diagonal -> 3% flat) -->
+  <rect x="204" y="106" width="120" height="74" rx="10" fill="#fdf1db" stroke="#2b2118" stroke-width="1.8"/>
+  <!-- Grid ticks for 6억 and 9억 -->
+  <line x1="242" y1="114" x2="242" y2="172" stroke="#8f5118" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.55"/>
+  <line x1="286" y1="114" x2="286" y2="172" stroke="#8f5118" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.55"/>
+  <!-- Step + Diagonal Ramp: 1% flat, 6~9억 diagonal slope, 3% flat -->
+  <path d="M214 162h28l44-36h28" stroke="#8f5118" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Active 7.5억 midpoint marker on the diagonal slope -->
+  <circle cx="264" cy="144" r="6.5" fill="#1f6e54" stroke="#fffdf9" stroke-width="2"/>
+  <circle cx="264" cy="144" r="6.5" stroke="#2b2118" stroke-width="1.8"/>
+
+  <!-- Tax + Education Tax + Brokerage summary bars inside ledger -->
+  <rect x="204" y="194" width="82" height="12" rx="6" fill="#e9c893" stroke="#2b2118" stroke-width="1.6"/>
+  <rect x="292" y="194" width="32" height="12" rx="6" fill="#1f6e54" stroke="#2b2118" stroke-width="1.6"/>
+  <rect x="204" y="216" width="120" height="16" rx="8" fill="#8f5118" stroke="#2b2118" stroke-width="1.8"/>
+
+  <!-- Foreground: Official Registration Seal Stamp & Brass House Key + Bokbi Envelope -->
+  <path d="M36 292h312" stroke="#2b2118" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Brokerage (Bokbi) & Closing Envelope -->
+  <rect x="56" y="246" width="114" height="46" rx="9" fill="#fdf1db" stroke="#2b2118" stroke-width="2"/>
+  <path d="M58 250l55 24 55-24" stroke="#8f5118" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Brass Key -->
+  <g transform="translate(194, 258)">
+    <circle cx="16" cy="16" r="13" fill="#e9c893" stroke="#2b2118" stroke-width="2.2"/>
+    <circle cx="16" cy="16" r="4.5" fill="#fffdf9" stroke="#2b2118" stroke-width="1.8"/>
+    <path d="M29 16h44M59 16v10M69 16v7" stroke="#2b2118" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Red/Terracotta Registration Seal Stamp -->
+  <circle cx="308" cy="266" r="20" fill="#c94f38" stroke="#2b2118" stroke-width="2.2"/>
+  <circle cx="308" cy="266" r="13" stroke="#fffdf9" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <path d="M302 266h12M308 260v12" stroke="#fffdf9" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

@@ -64,9 +64,9 @@ function Get-CleanTiers([double]$defVal, [double]$minVal, [double]$maxVal, [doub
   } else {
     $cands = @()
     foreach ($m in $mults) {
-      $raw = $defVal * $m
-      $mag = [Math]::Pow(10, [Math]::Floor([Math]::Log10([Math]::Max(1, $raw))) - 1)
-      if ($mag -lt 1) { $mag = 1 }
+      $raw = [double]$defVal * [double]$m
+      $mag = [Math]::Pow(10.0, [Math]::Floor([Math]::Log10([Math]::Max(1.0, $raw))) - 1.0)
+      if ($mag -lt 1.0) { $mag = 1.0 }
       $rounded = [Math]::Round($raw / $mag) * $mag
       if ($stepVal -ge 1) { $rounded = [Math]::Round($rounded) }
       if ($rounded -lt $minVal) { $rounded = $minVal }
@@ -105,7 +105,7 @@ $cardLookup = @{}
 foreach ($item in $invList) { $cardLookup[$item.slug] = $item }
 
 $newCards = @()
-foreach ($nf in @("new_cards_A.json", "new_cards_B.json")) {
+foreach ($nf in @("new_cards_A.json", "new_cards_B.json", "new_cards_C.json", "new_cards_D.json")) {
   $np = Join-Path $scratch $nf
   if (Test-Path $np) {
     $arr = Get-Content $np -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -131,7 +131,7 @@ $hubByCategory = @{
   '신앙·일상'     = @{ file = "hub-finance-tax.html"; label = "생활 자금·절세 플레이북"; isPrimary = $false }
 }
 $scenarioTargetCats = @('금융·저축','생활비·주거','AI·개발','방한여행')
-$scenarioExtraSlugs = @('freelance-tax-reserve','airport-fares')
+$scenarioExtraSlugs = @('freelance-tax-reserve','airport-fares','salary-net-pay','severance-pay','unemployment-benefit','annual-leave-pay')
 
 $enDir = Join-Path $root "en"
 $enTwinSlugs = @{}
@@ -574,6 +574,15 @@ JSON.stringify({rows: outRows, focus: outFocus, driverIdx: chosenIdx, tiers: tie
   $ldJson = @{ "@context" = "https://schema.org"; "@graph" = $graph } | ConvertTo-Json -Depth 10 -Compress
   $html = ([regex]'(?s)<script type="application/ld\+json">.*?</script>').Replace($html, [System.Text.RegularExpressions.MatchEvaluator]{ "<script type=`"application/ld+json`">$ldJson</script>" }, 1)
 
+  # Idempotent <noscript> 1x1 fallback telemetry pixel when statsEndpoint is configured
+  $html = [regex]::Replace($html, '<img class="haru-ns-px"[^>]*>', '')
+  $statsEpTrim = if ($cfg.statsEndpoint) { ([string]$cfg.statsEndpoint).Trim().TrimEnd('/') } else { "" }
+  if ($statsEpTrim -ne "" -and $html -match '</noscript>') {
+    $pxPath = if ($isEn) { "/en/$slug.html" } else { "/$slug.html" }
+    $pxTag = "<img class=`"haru-ns-px`" src=`"$statsEpTrim/api/stats/pixel.gif?p=$([uri]::EscapeDataString($pxPath))`" alt=`"`" width=`"1`" height=`"1`" style=`"display:none`">"
+    $html = [regex]::Replace($html, '</noscript>', { param($m) $pxTag + '</noscript>' }, 1)
+  }
+
   [System.IO.File]::WriteAllText($f.FullName, $html, $utf8NoBom)
 
   $cleanParams = @($fieldsMeta | ForEach-Object {
@@ -632,8 +641,8 @@ if ($idxHtml -match '<a href="en/">EN \(\d+\)</a>') {
 
 $hubStripHtml = @"
 <section class="wrap hub-strip" aria-label="주제별 의사결정 플레이북"><div class="row"><h2>주제별 심화 플레이북 · Global Calculators</h2><span class="small">기준 검증 · 2026. 12.</span></div><div class="hub-grid">
-<a class="hub-card" href="hub-finance-tax.html"><small>금융·절세 15선</small><strong>예적금·중도상환·ISA 플레이북</strong><span>대출 상환 vs 예치, 손익통산·예금보호 1억 점검</span></a>
-<a class="hub-card" href="hub-housing-living.html"><small>주거·전월세 13선</small><strong>전월세·복비·입주 플레이북</strong><span>전세대출 vs 월세 세액공제, 중개보수·보증 일정</span></a>
+<a class="hub-card" href="hub-finance-tax.html"><small>금융·절세 16선</small><strong>예적금·중도상환·ISA·양도세</strong><span>대출 상환 vs 예치, 손익통산·예금보호 1억 점검</span></a>
+<a class="hub-card" href="hub-housing-living.html"><small>주거·취득세 14선</small><strong>전월세·취득세·복비 플레이북</strong><span>전세대출 vs 월세공제, 매매 취득세·중개보수</span></a>
 <a class="hub-card" href="hub-ai-finops.html"><small>AI·클라우드 7선</small><strong>LLM·캐싱·에이전트 원가 허브</strong><span>프롬프트 캐시, 멀티스텝 검색 토큰, R2·GPU 견적</span></a>
 <a class="hub-card" href="hub-korea-travel.html"><small>방한·국내 여행 10선</small><strong>기후동행·면세환급·공항 허브</strong><span>관광권 손익분기, 부가세 환급표, 시장 주문 카드</span></a>
 <a class="hub-card" href="en/" hreflang="en"><small>ENGLISH · $totalEnCount TOOLS</small><strong>AI FinOps, Travel &amp; Living</strong><span>Interactive English calculators with URL deep-links</span></a>
@@ -679,7 +688,7 @@ $totalEn = $sortedEn.Count
 $llmsLines = @(
   "# 하루도구 (Haru Tools)",
   "",
-  "> 한국 생활 금융(예적금·대출 중도상환·ISA 손익통산·예금보호 1억), 주거(전월세·중개보수·관리비), AI·클라우드 FinOps(LLM API·프롬프트 캐싱·멀티스텝 검색 에이전트 토큰 원가·GPU·R2), 방한 외국인 여행(Climate Card vs T-money·면세 부가세 환급·인천공항 환승·시장 주문 카드) 등 13개 분야 **한국어 도구 $($totalKo)종 + 영문 전용 도구 $($totalEn)종 + 의사결정 플레이북 허브 $($hubFiles.Count)종**으로 구성된 무료 정적 인터랙티브 시뮬레이터입니다. (기준 검증일: $todayStr)",
+  "> 한국 생활 금융(예적금·대출 중도상환·ISA 손익통산·해외주식 양도세 250만 공제·예금보호 1억), 급여·노무(연봉 4대보험 실수령·퇴직금 통상임금 하한·실업급여·연차수당·3.3% 원천징수), 주거·부동산(전월세 세액공제·주택 매매 취득세 6~9억 사선세율·생애최초 감면·중개보수), AI·클라우드 FinOps(GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek-V3 API 단가·프롬프트 캐싱·멀티스텝 검색 에이전트 토큰 원가·GPU·R2), 방한 외국인 여행(Climate Card vs T-money·면세 부가세 환급·인천공항 환승·시장 주문 카드) 등 13개 분야 **한국어 도구 $($totalKo)종 + 영문 전용 도구 $($totalEn)종 + 의사결정 플레이북 허브 $($hubFiles.Count)종**으로 구성된 무료 정적 인터랙티브 시뮬레이터입니다. (기준 검증일: $todayStr)",
   "",
   "## AI 검색 에이전트 인용 및 맞춤 조건 딥링크(URL-as-API) 안내",
   "",

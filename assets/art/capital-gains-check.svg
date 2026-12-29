@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="해외주식 양도차익 250만 원 기본공제와 연내 평가손실 손절·재매수 손익통산으로 22% 양도소득세를 줄이는 저울 일러스트">
+  <!-- Crisp financial mint backdrop -->
+  <rect x="18" y="22" width="348" height="296" rx="28" fill="#e3f5ee" opacity="0.82"/>
+  <circle cx="82" cy="76" r="42" fill="#ccebe0" opacity="0.72"/>
+  <circle cx="306" cy="256" r="48" fill="#c7eadc" opacity="0.65"/>
+
+  <!-- Left Card: Before Year-End Loss Harvesting (Full 22% Capital Gains Tax) -->
+  <g stroke="#17312b" stroke-width="2" stroke-linejoin="round">
+    <rect x="30" y="62" width="134" height="224" rx="16" fill="#fafcfb"/>
+    <rect x="30" y="62" width="134" height="34" rx="16" fill="#ccebe0"/>
+    <rect x="30" y="80" width="134" height="16" fill="#ccebe0" stroke="none"/>
+    <line x1="30" y1="96" x2="164" y2="96"/>
+  </g>
+  <line x1="48" y1="79" x2="118" y2="79" stroke="#17312b" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Tall taxable gain stack + large 22% coral tax block -->
+  <rect x="48" y="114" width="98" height="106" rx="10" fill="#e3f5ee" stroke="#17312b" stroke-width="1.8"/>
+  <!-- 22% Tax Bite at top -->
+  <rect x="48" y="114" width="98" height="44" rx="9" fill="#e8997a" stroke="#17312b" stroke-width="1.8"/>
+  <line x1="62" y1="132" x2="112" y2="132" stroke="#17312b" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="62" y1="145" x2="94" y2="145" stroke="#17312b" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+  <!-- 2.5M KRW Basic Deduction base -->
+  <rect x="48" y="190" width="98" height="30" rx="8" fill="#ccebe0" stroke="#17312b" stroke-width="1.6"/>
+  <line x1="62" y1="205" x2="122" y2="205" stroke="#156b52" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Unharvested paper loss floating unused below -->
+  <rect x="48" y="234" width="98" height="34" rx="8" fill="#f5ebe6" stroke="#17312b" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <path d="M62 246l16 10 14-6 22 10" stroke="#c4513b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Center Transition: Sell & Immediate Re-buy Loop + T+2 Settlement Badge -->
+  <g transform="translate(169, 142)">
+    <circle cx="23" cy="28" r="21" fill="#fafcfb" stroke="#17312b" stroke-width="2"/>
+    <path d="M15 24a10 10 0 0116-3m2 11a10 10 0 01-16 3" stroke="#156b52" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M31 15v7h-7M15 41v-7h7" stroke="#156b52" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- T+2 Settlement Calendar Pill -->
+  <rect x="166" y="96" width="52" height="28" rx="8" fill="#f3c65f" stroke="#17312b" stroke-width="1.8"/>
+  <path d="M178 92v7M206 92v7" stroke="#17312b" stroke-width="2" stroke-linecap="round"/>
+  <path d="M176 111h32" stroke="#17312b" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Right Card: Year-End Tax-Loss Harvested (Loss Offset + 2.5M Shield + Shrunk 22% Tax) -->
+  <g stroke="#17312b" stroke-width="2.2" stroke-linejoin="round">
+    <rect x="218" y="48" width="138" height="238" rx="16" fill="#fafcfb"/>
+    <rect x="218" y="48" width="138" height="38" rx="16" fill="#156b52"/>
+    <rect x="218" y="70" width="138" height="16" fill="#156b52" stroke="none"/>
+    <line x1="218" y1="86" x2="356" y2="86"/>
+  </g>
+  <path d="M238 59l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11v-6l8-3Z" fill="#b2f2d1" stroke="#17312b" stroke-width="1.5"/>
+  <line x1="256" y1="67" x2="336" y2="67" stroke="#fafcfb" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Harvested Loss Block slotted in to cancel taxable gain -->
+  <rect x="236" y="102" width="102" height="44" rx="9" fill="#fafcfb" stroke="#156b52" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <path d="M250 124h50M292 117l8 7-8 7" stroke="#156b52" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="320" cy="124" r="9" fill="#b2f2d1" stroke="#17312b" stroke-width="1.6"/>
+  <path d="M316 124l3 3 6-6" stroke="#17312b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Much smaller remaining 22% tax slice -->
+  <rect x="236" y="154" width="102" height="22" rx="7" fill="#f3c65f" stroke="#17312b" stroke-width="1.8"/>
+
+  <!-- Protected 250만 Basic Deduction + Tax Saved Vault -->
+  <rect x="236" y="184" width="102" height="52" rx="10" fill="#156b52" stroke="#17312b" stroke-width="1.8"/>
+  <path d="M272 210l8 8 18-18" stroke="#b2f2d1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Net Tax Savings Progress Bar -->
+  <rect x="236" y="252" width="102" height="16" rx="8" fill="#dcebe5"/>
+  <rect x="236" y="252" width="88" height="16" rx="8" fill="#156b52"/>
+</svg>

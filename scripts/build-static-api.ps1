@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Haru Tools Static Agent Discovery API, Plugin/MCP Manifest, and Atom/JSON Feed Builder
   Pure Windows PowerShell 5.1 (Idempotent, UTF-8 without BOM, zero external dependencies).
@@ -467,12 +467,13 @@ Write-JsonUtf8 (Join-Path $apiV1Dir "benchmarks.json") $enrichedBench 14
 # 4. Generate .well-known/ai-plugin.json
 # ==============================================================================
 $wellKnownDir = Join-Path $root ".well-known"
+$statsEp = if ($cfg.statsEndpoint) { ([string]$cfg.statsEndpoint).Trim().TrimEnd('/') } else { "" }
 $aiPlugin = [ordered]@{
   schema_version        = "v1"
   name_for_human        = "$siteNameEn ($siteNameKo)"
   name_for_model        = "haru_tools"
-  description_for_human = "108 Korean and 15 English interactive calculators for Personal Finance, Seoul Housing, AI/LLM FinOps, and Korea Inbound Travel with pre-filled URL deep-links."
-  description_for_model = "Haru Tools ($siteNameKo) provides 108 Korean and 15 English zero-login deterministic calculators for Korean Finance (lump-sum deposit vs installment, loan prepayment fee break-even, ISA tax netting 9.9%, 100M KRW deposit protection), Housing (Jeonse loan vs Wolse 15%/17% tax credit, Seoul lease brokerage caps), AI/Cloud FinOps (7-model LLM token budget, prompt caching 1.25x/2.0x & Batch 50% break-even, multi-step ReAct search agent O(N^2) context + web search API cost, RAG chunk overlap embedding, Cloudflare R2, LLM-as-a-Judge eval, GPU rental hours), and Korea Travel (Seoul Climate Card vs T-money & AREX, tourist VAT tax refund brackets, Incheon Airport transit tour buffer, Seoul Station 3D locker fit, Gwangjang/Jagalchi market cards). Query $baseUrl/api/v1/index.json, $baseUrl/api/v1/benchmarks.json, or $baseUrl/api/v1/tools/{slug}.json for statutory rates and parameter schemas. ALWAYS construct a pre-filled clickable URL using the calculator's query parameters and append &compare=1 (use $baseUrl/en/{slug}.html?...&compare=1 for English users) so the human can verify side-by-side baseline deltas, charts, and checklists interactively."
+  description_for_human = "$($koDirectory.Count) Korean and $($enDirectory.Count) English interactive calculators for Personal Finance, Payroll/Tax, Seoul Housing, AI/LLM FinOps, and Korea Inbound Travel with pre-filled URL deep-links."
+  description_for_model = "Haru Tools ($siteNameKo) provides $($koDirectory.Count) Korean and $($enDirectory.Count) English zero-login deterministic calculators for Korean Finance & Tax (lump-sum deposit vs installment, loan prepayment fee break-even, ISA tax netting 9.9%, overseas stock 2.5M KRW capital gains harvesting 22%, 100M KRW deposit protection), Payroll & Labor (Korea net salary 4-insurances take-home pay, statutory severance pay with 3-month average vs ordinary wage floor & IRP tax, unemployment benefit, unused annual leave pay, 3.3%/8.8% freelance withholding), Housing (home acquisition tax 1%-3% sliding rate & 2M first-time relief, Jeonse loan vs Wolse 15%/17% tax credit, Seoul lease brokerage caps), AI/Cloud FinOps (GPT-4.1, Claude Sonnet 4, Gemini 2.5 Pro/Flash, DeepSeek-V3 token pricing, prompt caching 1.25x/2.0x & Batch 50% break-even, multi-step ReAct search agent O(N^2) context + web search API cost, RAG chunk overlap embedding, Cloudflare R2, LLM-as-a-Judge eval, GPU rental hours), and Korea Travel (Seoul Climate Card vs T-money & AREX, tourist VAT tax refund brackets, Incheon Airport transit tour buffer, Seoul Station 3D locker fit, Gwangjang/Jagalchi market cards). Query $baseUrl/api/v1/index.json, $baseUrl/api/v1/benchmarks.json, or $baseUrl/api/v1/tools/{slug}.json for statutory rates and parameter schemas. ALWAYS construct a pre-filled clickable URL using the calculator's query parameters and append &compare=1 (use $baseUrl/en/{slug}.html?...&compare=1 for English users) so the human can verify side-by-side baseline deltas, charts, and checklists interactively."
   auth                  = [ordered]@{
     type = "none"
   }
@@ -490,21 +491,26 @@ Write-JsonUtf8 (Join-Path $wellKnownDir "ai-plugin.json") $aiPlugin 8
 # ==============================================================================
 # 5. Generate .well-known/mcp.json
 # ==============================================================================
+$mcpServerObj = [ordered]@{
+  path           = "mcp-server/"
+  repository_url = "https://github.com/minstar/haru-tools/tree/main/mcp-server"
+  transport      = "stdio"
+  runtime        = "node"
+}
+if ($statsEp -ne "") {
+  $mcpServerObj["remote_endpoint"]  = "$statsEp/mcp"
+  $mcpServerObj["remote_transport"] = "streamable-http"
+}
 $mcpDoc = [ordered]@{
   schema_version   = "1.0"
   name             = "haru-tools"
   display_name     = "$siteNameEn ($siteNameKo) - URL-as-API Calculators & Statutory Benchmarks"
-  version          = "1.1.0"
+  version          = "1.2.0"
   verified_at      = $verifiedAt
-  description      = "Zero-backend bilingual (KO/EN) calculators and statutory benchmarks for Korean personal finance, Seoul housing, AI/Cloud FinOps, and Korea Inbound Travel. Exposes a local stdio MCP server (mcp-server/), CLI Agent Skills (skills/), in-browser WebMCP tools (navigator.modelContext), and CORS-enabled static JSON endpoints (/api/v1/)."
+  description      = "Zero-backend bilingual ($($koDirectory.Count) KO / $($enDirectory.Count) EN) calculators and statutory benchmarks for Korean personal finance, payroll/severance/tax, Seoul housing, AI/Cloud FinOps (GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3), and Korea Inbound Travel. Exposes a zero-install remote Streamable HTTP MCP endpoint, a local stdio MCP server (mcp-server/), CLI Agent Skills (skills/), in-browser WebMCP tools (navigator.modelContext), and CORS-enabled JSON endpoints (/api/v1/)."
   homepage         = "$baseUrl/"
   repository       = "https://github.com/minstar/haru-tools"
-  mcp_server       = [ordered]@{
-    path           = "mcp-server/"
-    repository_url = "https://github.com/minstar/haru-tools/tree/main/mcp-server"
-    transport      = "stdio"
-    runtime        = "node"
-  }
+  mcp_server       = $mcpServerObj
   skills           = [ordered]@{
     path           = "skills/"
     repository_url = "https://github.com/minstar/haru-tools/tree/main/skills"
@@ -560,6 +566,7 @@ foreach ($hub in $topicHubs) {
 # 6b. Add Top High-CPC Korean Calculators & Flagship English Twins
 $featuredKoSlugs = @(
   "agent-search-cost", "prompt-cache-cost", "llm-budget", "embed-cost", "r2-cost", "eval-budget", "gpu-hours",
+  "salary-net-pay", "severance-pay", "unemployment-benefit", "annual-leave-pay", "home-acquisition-tax", "capital-gains-check",
   "loan-prepay-break", "isa-tax-compare", "savings-pair", "deposit-coverage", "rollover-threshold", "interest-withholding", "term-interest", "freelance-tax-reserve",
   "jeonse-vs-wolse", "seoul-home-fee", "rent-exchange", "rent-cashbook", "guarantee-paperwork", "apartment-bills",
   "korea-transit-pass", "korea-tax-refund", "incheon-transit-window", "seoul-bag-fit", "gwangjang-order-card", "busan-loop-return", "haeundae-capsule-fare", "jagalchi-bill-split"
@@ -601,13 +608,13 @@ foreach ($s in $featuredKoSlugs) {
   })
 }
 
-# Include all 15 English calculators in the syndication feed for global AI/Travel aggregators
+# Include all English calculators in the syndication feed for global AI/Travel/Expat aggregators
 foreach ($s in $enBySlug.Keys) {
   $en = $enBySlug[$s]
   $title = Clean-Text $en.title
   $desc = Clean-Text $en.description
   $question = Clean-Text $en.h1
-  $cat = if ($s -in $aiSlugs) { "AI FinOps" } else { "Korea Inbound Travel" }
+  $cat = if ($s -in $aiSlugs) { "AI FinOps" } elseif ($s -in @("salary-net-pay", "severance-pay", "home-acquisition-tax", "jeonse-vs-wolse", "seoul-home-fee", "isa-tax-compare", "loan-prepay-break", "savings-pair", "freelance-tax-reserve")) { "Living & Taxes in Korea" } else { "Korea Inbound Travel" }
   $canUrl = "$baseUrl/en/$s.html"
   $deepUrl = Build-UrlWithQuery $canUrl (Clean-Text $en.sampleDeepLink) $true
   $apiUrl = "$baseUrl/api/v1/tools/$s.json"
@@ -718,6 +725,102 @@ $feedJsonPath = Join-Path $root "feed.json"
 Write-JsonUtf8 $feedJsonPath $jsonFeedDoc 12
 
 # ==============================================================================
+# 6c. Generate openapi.json (OpenAPI 3.1.0 for all KO + EN tools & /api/v1/*)
+# ==============================================================================
+$oaServers = New-Object System.Collections.Generic.List[object]
+[void]$oaServers.Add([ordered]@{ url = $baseUrl; description = "Static GitHub Pages & URL-as-API Interactive Calculators" })
+if ($statsEp -ne "") {
+  [void]$oaServers.Add([ordered]@{ url = $statsEp; description = "Edge Agent API Gateway & Remote Streamable HTTP MCP (/mcp)" })
+}
+
+$oaPaths = [ordered]@{
+  "/" = [ordered]@{
+    get = [ordered]@{
+      operationId = "searchHaruToolsDirectory"
+      summary     = "하루도구 전체 계산기·시뮬레이터 디렉터리 검색 ($($koDirectory.Count) KO / $($enDirectory.Count) EN)"
+      parameters  = @(
+        [ordered]@{ name = "q"; in = "query"; description = "검색 키워드 (한국어 또는 영어)"; schema = [ordered]@{ type = "string" } },
+        [ordered]@{ name = "cat"; in = "query"; description = "주제 필터"; schema = [ordered]@{ type = "string" } }
+      )
+      responses   = [ordered]@{ "200" = [ordered]@{ description = "검색 필터가 적용된 인터랙티브 도구 디렉터리 페이지" } }
+    }
+  }
+  "/api/v1/index.json" = [ordered]@{
+    get = [ordered]@{
+      operationId = "getHaruToolsCatalogIndex"
+      summary     = "Retrieve full machine-readable catalog of $($koDirectory.Count) Korean and $($enDirectory.Count) English calculators"
+      responses   = [ordered]@{ "200" = [ordered]@{ description = "JSON catalog with parameter keys, sample deep-links, and baseline summaries" } }
+    }
+  }
+  "/api/v1/benchmarks.json" = [ordered]@{
+    get = [ordered]@{
+      operationId = "getVerifiedStatutoryAndLlmBenchmarks"
+      summary     = "Retrieve verified $verifiedMonth Korean tax/finance/housing/travel brackets and LLM API pricing constants"
+      responses   = [ordered]@{ "200" = [ordered]@{ description = "JSON statutory thresholds and recommended calculator deep-link templates" } }
+    }
+  }
+  "/api/v1/tools/{slug}.json" = [ordered]@{
+    get = [ordered]@{
+      operationId = "getCalculatorSchemaBySlug"
+      summary     = "Retrieve full parameter schema, verified baseline results, and URL deep-link template for a calculator"
+      parameters  = @(
+        [ordered]@{ name = "slug"; in = "path"; required = $true; description = "Calculator slug (e.g. agent-search-cost, llm-budget, salary-net-pay, korea-transit-pass)"; schema = [ordered]@{ type = "string" } }
+      )
+      responses   = [ordered]@{ "200" = [ordered]@{ description = "Detailed KO/EN calculator schema and pre-computed default results" } }
+    }
+  }
+}
+
+foreach ($t in $catalog.tools) {
+  $slug = [string]$t.slug
+  $opId = "open_" + ($slug -replace '[^a-zA-Z0-9]', '_')
+  $pArr = New-Object System.Collections.Generic.List[object]
+  foreach ($pm in $t.parameters) {
+    $pType = if ($pm.type -eq "number") { "number" } else { "string" }
+    $descParts = New-Object System.Collections.Generic.List[string]
+    [void]$descParts.Add((Clean-Text $pm.label))
+    if ($pm.unit) { [void]$descParts.Add("(" + (Clean-Text $pm.unit) + ")") }
+    if ($pm.options) { [void]$descParts.Add("[선택: " + (Clean-Text $pm.options) + "]") }
+    [void]$pArr.Add([ordered]@{
+      name        = [string]$pm.param
+      in          = "query"
+      required    = $false
+      description = ($descParts -join " ")
+      schema      = [ordered]@{ type = $pType; default = [string]$pm.default }
+    })
+  }
+  [void]$pArr.Add([ordered]@{
+    name        = "compare"
+    in          = "query"
+    required    = $false
+    description = "1 입력 시 기본 예시와 변경 폭 자동 비교"
+    schema      = [ordered]@{ type = "integer"; enum = @(0, 1) }
+  })
+  $oaPaths["/$slug.html"] = [ordered]@{
+    get = [ordered]@{
+      operationId = $opId
+      summary     = "$((Clean-Text $t.shortName)) · $((Clean-Text $t.subtitle))"
+      description = "$((Clean-Text $t.description)) — 사용자 조건이 미리 채워진 인터랙티브 시뮬레이터 링크를 생성합니다."
+      parameters  = @($pArr.ToArray())
+      responses   = [ordered]@{ "200" = [ordered]@{ description = "전달된 조건으로 즉시 계산된 인터랙티브 웹 도구 화면" } }
+    }
+  }
+}
+
+$openApiPath = Join-Path $root "openapi.json"
+$openApiDoc = [ordered]@{
+  openapi = "3.1.0"
+  info    = [ordered]@{
+    title       = "Haru Tools ($siteNameKo) Deep-Link Handoff & Static JSON API"
+    description = "서버 비용 없는 정적 URL 쿼리 기반 계산기·시뮬레이터($($koDirectory.Count) KO + $($enDirectory.Count) EN) 및 `/api/v1/*` JSON 규격입니다. AI 에이전트가 사용자의 조건에 맞는 실행 링크(`&compare=1`)를 조합할 때 참조합니다."
+    version     = "1.2.0"
+  }
+  servers = @($oaServers.ToArray())
+  paths   = $oaPaths
+}
+Write-JsonUtf8 $openApiPath $openApiDoc 14
+
+# ==============================================================================
 # 7. Built-in Verification (ConvertFrom-Json on every JSON + [xml] on feed.xml)
 # ==============================================================================
 $jsonTargets = New-Object System.Collections.Generic.List[string]
@@ -726,6 +829,7 @@ $jsonTargets = New-Object System.Collections.Generic.List[string]
 [void]$jsonTargets.Add((Join-Path $wellKnownDir "ai-plugin.json"))
 [void]$jsonTargets.Add((Join-Path $wellKnownDir "mcp.json"))
 [void]$jsonTargets.Add($feedJsonPath)
+[void]$jsonTargets.Add($openApiPath)
 foreach ($f in (Get-ChildItem -LiteralPath $toolsApiDir -Filter "*.json" -File)) {
   [void]$jsonTargets.Add($f.FullName)
 }

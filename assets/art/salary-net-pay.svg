@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="계약 연봉 급여명세서에서 비과세 식대를 보호하고 4대보험·간이세액을 공제한 월 실수령액이 통장에 입금되는 일러스트">
+  <!-- Studio backdrop -->
+  <rect x="26" y="28" width="332" height="282" rx="28" fill="#e2f3ed" opacity="0.78"/>
+  <circle cx="92" cy="84" r="44" fill="#cbe9de" opacity="0.7"/>
+  <circle cx="296" cy="242" r="48" fill="#cbe9de" opacity="0.55"/>
+
+  <!-- Left: Gross Paystub Sheet -->
+  <g transform="rotate(-2 118 168)">
+    <rect x="46" y="54" width="144" height="218" rx="14" fill="#fafdfc" stroke="#142b27" stroke-width="2.3"/>
+    <rect x="46" y="54" width="144" height="36" rx="14" fill="#142b27"/>
+    <rect x="46" y="76" width="144" height="14" fill="#142b27"/>
+    <circle cx="64" cy="72" r="4.5" fill="#b2f2d1"/>
+    <text x="80" y="76" fill="#fafdfc" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="700">PAYSLIP · 12M</text>
+
+    <!-- Gross bar -->
+    <rect x="62" y="104" width="112" height="14" rx="5" fill="#15654e"/>
+    <!-- Non-taxable shield slice -->
+    <rect x="62" y="126" width="76" height="22" rx="6" fill="#fff6db" stroke="#142b27" stroke-width="1.7"/>
+    <circle cx="74" cy="137" r="5" fill="#f0b43c"/>
+    <text x="107" y="141" text-anchor="middle" fill="#142b27" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700">NON-TAX</text>
+
+    <!-- 4 Major Insurances & Tax deduction rows -->
+    <line x1="62" y1="162" x2="174" y2="162" stroke="#142b27" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.45"/>
+    <rect x="62" y="172" width="44" height="9" rx="4.5" fill="#cbe9de"/>
+    <rect x="134" y="172" width="40" height="9" rx="4.5" fill="#e07a5f" opacity="0.85"/>
+    <text x="62" y="196" fill="#142b27" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">4-INS</text>
+    <rect x="122" y="188" width="52" height="9" rx="4.5" fill="#15654e" opacity="0.55"/>
+    <text x="62" y="213" fill="#142b27" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">TAX+10%</text>
+    <rect x="132" y="205" width="42" height="9" rx="4.5" fill="#f0b43c"/>
+
+    <!-- Bottom net box on stub -->
+    <rect x="62" y="228" width="112" height="28" rx="8" fill="#e2f3ed" stroke="#15654e" stroke-width="1.8"/>
+    <line x1="74" y1="242" x2="158" y2="242" stroke="#15654e" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Connecting flow arrow -->
+  <path d="M194 156c16-10 30-10 44 0" stroke="#15654e" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <path d="M233 150l7 6-8 5" stroke="#15654e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right: Net Take-Home Bank Account Card -->
+  <rect x="212" y="102" width="134" height="168" rx="16" fill="#ffffff" stroke="#142b27" stroke-width="2.4"/>
+  <rect x="224" y="116" width="110" height="44" rx="10" fill="#15654e" stroke="#142b27" stroke-width="1.8"/>
+  <text x="279" y="135" text-anchor="middle" fill="#b2f2d1" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700">NET TAKE-HOME</text>
+  <text x="279" y="151" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700">86.0%</text>
+
+  <!-- Stacked proportion bar -->
+  <rect x="226" y="176" width="106" height="14" rx="7" fill="#e2f3ed" stroke="#142b27" stroke-width="1.6"/>
+  <rect x="226" y="176" width="84" height="14" rx="7" fill="#15654e"/>
+  <path d="M226 206h74M226 220h96M226 234h60" stroke="#142b27" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Pension cap pill badge -->
+  <rect x="234" y="76" width="92" height="26" rx="13" fill="#f0b43c" stroke="#142b27" stroke-width="2"/>
+  <text x="280" y="93" text-anchor="middle" fill="#142b27" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700">4.5% · CAP</text>
+
+  <!-- Coins stack -->
+  <g>
+    <ellipse cx="204" cy="276" rx="19" ry="6.5" fill="#f0b43c" stroke="#142b27" stroke-width="2"/>
+    <ellipse cx="204" cy="266" rx="19" ry="6.5" fill="#f6c963" stroke="#142b27" stroke-width="2"/>
+    <ellipse cx="204" cy="256" rx="19" ry="6.5" fill="#ffe094" stroke="#142b27" stroke-width="2"/>
+  </g>
+  <line x1="38" y1="290" x2="346" y2="290" stroke="#142b27" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

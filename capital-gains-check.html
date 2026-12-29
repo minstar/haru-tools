@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko" style="--ink:#17312b;--accent:#156b52;--shade:#e3f5ee;--paper:#fafcfb"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>해외주식 양도세 저울 · 250만 원 기본공제·연내 손익통산(손절 후 재매수)·22% 절세 계산기</title><meta name="description" content="해외주식 순차익 850만 원은 250만 원 기본공제 후 22%(132만 원)를 과세하지만, 연말 결제일(T+2) 전 평가손실 350만 원을 손절·재매수하면 세금이 55만 원으로 줄어 수수료 차감 73.5만 원을 아낍니다. 이월 불가 초과손절 한도를 계산하세요."><meta name="theme-color" content="#fafcfb"><meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://minstar.github.io/haru-tools/capital-gains-check.html"><meta property="article:modified_time" content="2026-12-29"><link rel="alternate" type="application/json" title="Tool JSON Schema" href="https://minstar.github.io/haru-tools/api/v1/tools/capital-gains-check.json"><link rel="alternate" type="application/atom+xml" title="Haru Tools Feed" href="https://minstar.github.io/haru-tools/feed.xml"><link rel="icon" type="image/svg+xml" href="mark.svg">
+<meta property="og:title" content="해외주식 양도세 저울 · 250만 원 기본공제·연내 손익통산(손절 후 재매수)·22% 절세 계산기"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:description" content="해외주식 순차익 850만 원은 250만 원 기본공제 후 22%(132만 원)를 과세하지만, 연말 결제일(T+2) 전 평가손실 350만 원을 손절·재매수하면 세금이 55만 원으로 줄어 수수료 차감 73.5만 원을 아낍니다. 이월 불가 초과손절 한도를 계산하세요."><meta property="og:url" content="https://minstar.github.io/haru-tools/capital-gains-check.html"><meta property="og:image" content="https://minstar.github.io/haru-tools/assets/art/capital-gains-check.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"url":"https://minstar.github.io/haru-tools/capital-gains-check.html","description":"해외주식 순차익 850만 원은 250만 원 기본공제 후 22%(132만 원)를 과세하지만, 연말 결제일(T+2) 전 평가손실 350만 원을 손절·재매수하면 세금이 55만 원으로 줄어 수수료 차감 73.5만 원을 아낍니다. 이월 불가 초과손절 한도를 계산하세요.","@type":"WebApplication","potentialAction":{"target":{"actionPlatform":["http://schema.org/DesktopWebPlatform","http://schema.org/MobileWebPlatform"],"urlTemplate":"realized_gain={realized_gain}\u0026realized_loss={realized_loss}\u0026unrealized_loss={unrealized_loss}\u0026harvest_pct={harvest_pct}\u0026basic_deduction={basic_deduction}\u0026trade_fee_krw={trade_fee_krw}","@type":"EntryPoint"},"@type":"AssessAction"},"dateModified":"2026-12-29","applicationCategory":"FinanceApplication","name":"해외주식 양도세 저울 · 250만 원 기본공제·연내 손익통산(손절 후 재매수)·22% 절세 계산기","offers":{"price":"0","priceCurrency":"KRW","@type":"Offer"},"inLanguage":"ko-KR","operatingSystem":"Any","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"position":1,"name":"하루도구","item":"https://minstar.github.io/haru-tools/","@type":"ListItem"},{"position":2,"name":"금융·저축","item":"https://minstar.github.io/haru-tools/hub-finance-tax.html","@type":"ListItem"},{"position":3,"name":"해외주식 양도세 저울","item":"https://minstar.github.io/haru-tools/capital-gains-check.html","@type":"ListItem"}]},{"mainEntity":[{"acceptedAnswer":{"text":"올해 이미 확정한 해외주식 양도차익에서 250만 원 기본공제를 뺀 22%(지방소득세 포함) 예상 세액을 구하고, 연말 결제일 전에 평가손실 종목을 매도·재매수해 손익통산할 때의 수수료 차감 순절세액과 최적 손절 한도를 계산합니다. (기본 예시 계산: 추가 손절 전 과세표준 · 양도세(22%): 과표 6,000,000원 · 세금 1,320,000원, 연내 추가 확정할 평가손실: 3,500,000원 (보유 손실의 100%))","@type":"Answer"},"name":"연말에 물린 해외주식을 손절했다가 바로 재매수하면 양도세를 얼마나 아낄까요?","@type":"Question"},{"acceptedAnswer":{"text":"해외주식 양도차손은 같은 해(1월 1일~12월 31일 결제 완료분) 양도차익과만 상계되며 다음 해로 이월공제되지 않습니다. 순양도차익이 기본공제 250만 원 아래로 내려가도록 초과 손절하면 올해 절세액은 0원인데 취득단가만 낮아져 향후 매도 시 양도세가 늘어날 수 있습니다.","@type":"Answer"},"name":"양도차손 이월 불가와 초과 손절 주의점","@type":"Question"}],"@type":"FAQPage"}]}</script>
+<link rel="stylesheet" href="tool.css"></head><body id="top" class="money">
+<a class="skip" href="#tool">도구로 바로 가기</a><header><div class="bar wrap"><a class="mark" href="#top"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M4 9V7l8-4 8 4v2M6 12v6m6-6v6m6-6v6M3 21h18"/></svg></i>해외주식 양도세 저울</a><nav aria-label="이 페이지에서"><a href="#tool">절세 계산</a><a href="#guide">체크리스트</a><a href="#reference">과세·통산 기준표</a><a href="#read">손익통산 읽기</a></nav><div class="utilities"><button id="bigger" aria-pressed="false">큰 글씨</button><button id="share" aria-label="이 페이지 주소 복사"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H4v16h16V10M13 11l8-8m-6 0h6v6"/></svg><span>공유</span></button><button data-star="114" aria-label="이 페이지 저장" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>저장</span></button></div></div></header>
+<main><section class="hero"><div class="wrap heroInner"><div class="heroText"><div class="kicker">250만 원 기본공제·연내 손익통산(손절 후 재매수)·22% 절세 계산기</div><h1>연말에 물린 해외주식을 손절했다가 바로 재매수하면 양도세를 얼마나 아낄까요?</h1>
+ <p class="intro">올해 이미 확정한 해외주식 양도차익에서 250만 원 기본공제를 뺀 22%(지방소득세 포함) 예상 세액을 구하고, 연말 결제일 전에 평가손실 종목을 매도·재매수해 손익통산할 때의 수수료 차감 순절세액과 최적 손절 한도를 계산합니다.</p>
+ <div class="links"><a class="mainlink" href="#tool">손익통산 절세액 계산하기 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="go" href="#reference">해외주식 양도세·결제일 기준표 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+ <div class="brief"><span id="liveterm">수수료 차감 실질 순절세 이득</span><b id="livevalue">735,000원 이득 (수수료 35,000원 차감)</b></div></div>
+ <figure class="art"><img src="assets/art/capital-gains-check.svg" width="384" height="340" fetchpriority="high" alt="해외주식 양도차익 250만 원 기본공제와 연내 평가손실 손절·재매수 손익통산으로 22% 양도소득세를 줄이는 저울 일러스트"></figure></div></section><noscript><p class="wrap">계산이나 연습을 하려면 자바스크립트를 켜 주세요. 아래 해외주식 양도소득세 22% 과세 구조와 연말 결제일·인적공제 기준표는 그대로 읽을 수 있습니다.</p></noscript>
+<section class="work wrap" id="tool"><div class="worktop"><div><span class="overline">금융·저축</span><h2>해외주식 연내 손익통산 및 22% 양도세 절세 시뮬레이션</h2></div><div id="demos" role="group" aria-label="예시 선택"><button aria-pressed="true">기본 예시</button><button aria-pressed="false">세금 0원 맞춤 손절 (70%)</button><button aria-pressed="false">초과 손절 주의 (이월 불가)</button></div></div><div class="workgrid"><form id="inputs" autocomplete="off" action="#results"><div class="row"><h3>확정 손익과 보유 평가손실</h3><button class="bare" id="reset" type="button">처음으로</button></div><p class="warning">양도소득세 귀속 연도는 주문 체결일이 아니라 <strong>결제 완료일(미국 주식 T+1·국가별 T+2 영업일 확인)</strong> 기준입니다. 한국 세법은 미국식 워시세일(Wash Sale 30일 재매수 제한) 규정이 없어 손절 직후 재매수해도 당해 손실로 인정됩니다.</p>
+ <div class="fields"><h3>올해 확정 손익과 평가손실</h3>
+<label class="field ">올해 확정 매도 차익 합계<span class="control"><input data-param="realized_gain" id="f0" type="number" value="9500000" min="0" max="50000000000" step="1" inputmode="numeric" required><small>원</small></span></label>
+<label class="field ">올해 확정 매도 손실 합계<span class="control"><input data-param="realized_loss" id="f1" type="number" value="1000000" min="0" max="50000000000" step="1" inputmode="numeric" required><small>원</small></span></label>
+<label class="field ">보유 중 평가손실 종목 손실액<span class="control"><input data-param="unrealized_loss" id="f2" type="number" value="3500000" min="0" max="50000000000" step="1" inputmode="numeric" required><small>원</small></span></label>
+<label class="field ">연내 손절(손익통산) 확정 비중<span class="control"><input data-param="harvest_pct" id="f3" type="number" value="100" min="0" max="100" step="1" inputmode="decimal" required><small>%</small></span></label>
+<h3>기본공제와 재매수 비용</h3>
+<label class="field ">연간 양도소득 기본공제액<span class="control"><input data-param="basic_deduction" id="f4" type="number" value="2500000" min="0" max="50000000" step="1" inputmode="numeric" required><small>원</small></span></label>
+<label class="field ">전량 손절·재매수 예상 수수료 합계<span class="control"><input data-param="trade_fee_krw" id="f5" type="number" value="35000" min="0" max="100000000" step="1" inputmode="numeric" required><small>원</small></span></label></div>
+ <button class="mainlink submit" type="submit">양도세 절세액 계산하기 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></form><div class="right"><section id="results" aria-label="해외주식 양도세 계산 명세" tabindex="-1"><div class="row"><h3>양도세 손익통산 명세</h3><span class="stamp" id="state">예시</span></div><dl id="rows" aria-live="polite"><div><dt>추가 손절 전 과세표준 · 양도세(22%)</dt><dd>과표 6,000,000원 · 세금 1,320,000원</dd></div><div><dt>연내 추가 확정할 평가손실</dt><dd>3,500,000원 (보유 손실의 100%)</dd></div><div><dt>손익통산 후 과세표준 · 양도세(22%)</dt><dd>과표 2,500,000원 · 세금 550,000원</dd></div><div><dt>양도소득세 절감액 (소득세+지방세)</dt><dd>770,000원 감소 (58.3% 절세)</dd></div><div class="key"><dt>수수료 차감 실질 순절세 이득</dt><dd>735,000원 이득 (수수료 35,000원 차감)</dd></div><div><dt>초과 손절 · 이월 불가 점검</dt><dd>전액 유효 상계 (추가 통산 여력 2,500,000원)</dd></div></dl>
+ <div id="graphic"></div><div id="extra"></div>
+ <div class="actions"><button id="snap" class="pill hot">결과 비교하기</button><button class="pill" id="copy">결과 복사</button><button class="pill" id="print">인쇄</button></div></section>
+ <aside id="comparison" hidden><div class="row"><h3 id="freezeTitle"></h3><button class="bare" id="unsnap">지우기</button></div><dl id="frozen"></dl><div id="compared"></div></aside>
+ <div class="muted">비교할 결과는 이 탭을 새로고침하면 사라집니다. 입력값은 서버로 전송하지 않습니다.</div></div></div></section>
+<section class="wrap essay" id="guide"><div><span class="overline">Tax-loss harvesting</span><h2>순이익 250만 원 밑으로 내려가는 손절은 오히려 손해입니다</h2><p>올해 확정 순차익이 500만 원이라면 기본공제 250만 원을 초과한 250만 원어치만 손실을 실현해도 올해 양도세는 0원이 됩니다. 보유 평가손실 450만 원을 전부 팔고 재매수하면 초과 손절분 200만 원은 올해 세금을 단 1원도 줄여 주지 못하고 다음 해로 이월되지도 않은 채, 내 보유 주식의 취득단가만 낮춰 훗날 주가 반등 시 양도세를 키우게 됩니다.</p></div>
+ <div class="toCheck"><div class="row"><h3>연말 매도 전 점검</h3><span id="done" role="status">0 / 3</span></div><div class="track"><span id="meter"></span></div><div id="tasks"><label><input type="checkbox" autocomplete="off"><span>12월 말 현지 휴장일과 결제 주기(미국 T+1 · 유럽/아시아 T+2 등)를 반영해 연내 결제 마감일 확인</span></label><label><input type="checkbox" autocomplete="off"><span>여러 증권사를 쓰면 모든 계좌의 해외주식 확정 손익을 합산해 다음 해 5월 확정신고</span></label><label><input type="checkbox" autocomplete="off"><span>배우자·부모님 연말정산 부양가족 공제 대상이라면 연간 양도소득금액 100만 원 초과 여부 확인</span></label></div><button id="startOver" class="bare">체크 지우기</button></div></section>
+<section class="wrap ref-box" id="reference"><h2>해외주식 양도소득세 22% 과세 및 연말 손익통산 핵심 기준표</h2><p class="ref-lead">소득세법상 국외주식 양도소득세율, 기본공제, 손익통산 범위, 결제일 귀속 기준 및 연말정산 부양가족 유의사항 요약표입니다.</p>
+<div class="table-wrap"><table class="ref-table"><thead><tr><th scope="col">구분 항목</th><th scope="col">적용 기준 및 세율</th><th scope="col">손익통산 · 이월 규칙</th><th scope="col">실무 절세 체크 포인트</th></tr></thead><tbody>
+<tr><td><strong>양도소득세율 (단일 22%)</strong></td><td>양도소득세 <strong>20%</strong> + 지방소득세 <strong>2%</strong> (분리과세)</td><td>종합소득세(근로·사업소득)에 합산되지 않음</td><td>다음 해 <strong>5월 1일 ~ 5월 31일</strong> 홈택스 또는 증권사 대행 신고·납부</td></tr>
+<tr><td><strong>연간 기본공제 (250만 원)</strong></td><td>1인당 연간 순양도차익에서 <strong>2,500,000원</strong> 공제</td><td>해외주식 + 과세 대상 국내주식(대주주·장외거래 등) 합산 1회</td><td>국내 상장 해외주식형 ETF 매매차익은 배당소득(15.4%)이라 양도세와 통산 불가</td></tr>
+<tr><td><strong>연내 손절 후 재매수</strong></td><td>한국 세법상 Wash Sale(재매수 유예기간) 제한 없음</td><td>당해 결제 완료된 양도차익·양도차손 전 증권사 통산</td><td>선입선출법·이동평균법 등 <strong>증권사별 취득단가 계산 방식</strong>을 매도 전 반드시 확인</td></tr>
+<tr><td><strong>양도차손 이월공제 여부</strong></td><td><strong>차년도 이월공제 불가</strong> (당해 연도 소멸)</td><td>순이익이 250만 원 미만으로 내려가는 초과 손절분 절세 0원</td><td>과세표준(순차익 − 250만 원) 한도까지만 분할 손절·재매수하는 것이 유리</td></tr>
+<tr><td><strong>귀속 연도 결제일 주의</strong></td><td>체결일이 아닌 <strong>대금 결제일(T+1 / T+2 영업일)</strong> 기준</td><td>12월 31일까지 결제가 완료되어야 올해 손익에 합산</td><td>미국 정규장 T+1 결제 전환 후에도 시장별(T+2 국가)·연말 휴장일 시차로 최소 2~3영업일 여유 권장</td></tr>
+<tr><td><strong>연말정산 인적공제 · 증여</strong></td><td>양도소득금액(순차익, 기본공제 전) <strong>100만 원 초과 시 부양가족 탈락</strong></td><td>배우자 증여(10년 6억 공제) 활용 시 수증 후 <strong>1년 이상 보유 후 매도</strong> 요건</td><td>부양가족 인적공제(150만 원 소득공제+신용카드·보험료 등) 실익과 양도차익 규모를 함께 비교</td></tr>
+</tbody></table></div>
+<p class="ref-note">※ 외화 매수·매도 금액은 실제 환전일이 아니라 <strong>매수 결제일과 매도 결제일 각각의 기준환율(재정환율)</strong>로 원화 환산하여 양도차익을 계산하므로, 주가가 그대로여도 환차익만으로 양도세가 발생할 수 있습니다.</p>
+<details class="agent-spec"><summary>조건 딥링크 · AI 검색 연동 파라미터 규격</summary><p class="muted">URL 쿼리에 아래 파라미터를 붙여 열면 해당 조건이 즉시 입력·계산됩니다(<code>&amp;compare=1</code> 추가 시 기본 예시와 자동 비교).</p><p style="margin-top:8px"><code>realized_gain={realized_gain}&amp;realized_loss={realized_loss}&amp;unrealized_loss={unrealized_loss}&amp;harvest_pct={harvest_pct}&amp;basic_deduction={basic_deduction}&amp;trade_fee_krw={trade_fee_krw}</code></p><ul><li><code>realized_gain</code> — 올해 확정 매도 차익 합계 (원) · 기본값 <code>9500000</code></li><li><code>realized_loss</code> — 올해 확정 매도 손실 합계 (원) · 기본값 <code>1000000</code></li><li><code>unrealized_loss</code> — 보유 중 평가손실 종목 손실액 (원) · 기본값 <code>3500000</code></li><li><code>harvest_pct</code> — 연내 손절(손익통산) 확정 비중 (%) · 기본값 <code>100</code></li><li><code>basic_deduction</code> — 연간 양도소득 기본공제액 (원) · 기본값 <code>2500000</code></li><li><code>trade_fee_krw</code> — 전량 손절·재매수 예상 수수료 합계 (원) · 기본값 <code>35000</code></li></ul></details></section>
+<section class="wrap ref-box scenario-matrix" id="scenarios"><h2>조건 구간별 빠른 계산표 (올해 확정 매도 차익 합계 기준)</h2><p class="ref-lead">나머지 조건은 기본 예시로 두고 '올해 확정 매도 차익 합계'만 바꿨을 때의 사전 계산 결과입니다. 행 우측 링크를 누르면 해당 조건이 입력된 비교 화면이 바로 열립니다.</p><div class="table-wrap"><table class="ref-table"><thead><tr><th>올해 확정 매도 차익 합계</th><th>수수료 차감 실질 순절세 이득</th><th>추가 손절 전 과세표준 · 양도세(22%)</th><th>맞춤 시뮬레이션</th></tr></thead><tbody><tr><td><strong>3,800,000 원</strong></td><td>31,000원 이득 (수수료 35,000원 차감)</td><td>과표 300,000원 · 세금 66,000원</td><td><a class="tool-link" href="capital-gains-check.html?realized_gain=3800000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>6,600,000 원</strong></td><td>647,000원 이득 (수수료 35,000원 차감)</td><td>과표 3,100,000원 · 세금 682,000원</td><td><a class="tool-link" href="capital-gains-check.html?realized_gain=6600000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>9,500,000 원</strong></td><td>735,000원 이득 (수수료 35,000원 차감)</td><td>과표 6,000,000원 · 세금 1,320,000원</td><td><a class="tool-link" href="capital-gains-check.html?realized_gain=9500000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>19,000,000 원</strong></td><td>735,000원 이득 (수수료 35,000원 차감)</td><td>과표 15,500,000원 · 세금 3,410,000원</td><td><a class="tool-link" href="capital-gains-check.html?realized_gain=19000000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>38,000,000 원</strong></td><td>735,000원 이득 (수수료 35,000원 차감)</td><td>과표 34,500,000원 · 세금 7,590,000원</td><td><a class="tool-link" href="capital-gains-check.html?realized_gain=38000000&amp;compare=1#tool">이 조건 열기 →</a></td></tr></tbody></table></div></section><section class="wrap notes" id="read"><h2>손익통산과 양도세 규칙 읽기</h2><p class="cite-capsule" data-agent-summary="true"><strong>핵심 계산 기준:</strong> 당해 연도 결제 완료된 해외주식 양도차익에서 양도차손과 기본공제(연 250만 원)를 차감한 과세표준에 22%(소득세 20%+지방소득세 2%)를 적용하며, 보유 평가손실 종목 매도·재매수 시 절감 세액에서 왕복 수수료를 뺀 순절세액과 이월 불가 초과손절분을 산출합니다.</p><div class="explain"><article><span class="num">01</span><h3>양도차손 이월 불가와 초과 손절 주의점</h3><p>해외주식 양도차손은 같은 해(1월 1일~12월 31일 결제 완료분) 양도차익과만 상계되며 다음 해로 이월공제되지 않습니다. 순양도차익이 기본공제 250만 원 아래로 내려가도록 초과 손절하면 올해 절세액은 0원인데 취득단가만 낮아져 향후 매도 시 양도세가 늘어날 수 있습니다.</p></article><article><span class="num">02</span><h3>선입선출법 vs 이동평균법 증권사 차이</h3><p>같은 종목을 여러 차례 분할 매수했다면 국내 증권사가 적용하는 취득단가 산정 방식(이동평균법 또는 선입선출법)에 따라 일부 수량 매도 시 확정되는 손실액이 달라집니다. 매도 전 증권사 앱의 ‘해외주식 양도세 가계산’ 화면에서 평가손익을 대조하세요.</p></article><article><span class="num">03</span><h3>연말정산 부양가족 100만 원 기준선</h3><p>양도소득세 자체는 250만 원까지 비과세지만, 연말정산 인적공제 판정 기준은 기본공제 차감 전 연간 순양도소득금액 <strong>100만 원 이하</strong>입니다. 배우자나 자녀 명의 계좌에서 100만 원을 초과해 수익을 확정하면 연말정산 기본공제 대상에서 제외됩니다.</p></article></div><div class="meta"><a href="https://www.nts.go.kr" target="_blank" rel="noopener noreferrer">국세청 국외주식 양도소득세 신고·납부 공식 안내 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H4v16h16V10M13 11l8-8m-6 0h6v6"/></svg></a><span class="muted">작성 2026. 12. 29.</span><span class="verified-badge">기준 검증 · 2026. 12.</span></div></section>
+<section class="wrap more"><h2>추천하는 다른 페이지</h2><div class="chain"><a href="hub-finance-tax.html"><strong>예적금·대출·절세 플레이북</strong> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="isa-tax-compare.html">절세계좌 명세서 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="interest-withholding.html">이자 명세서 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="loan-prepay-break.html">중도상환 저울 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="./#topic-0">금융·저축 모두 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></a></div></section>
+</main>
+<footer><div class="wrap"><div><b>해외주식 양도세 저울</b>　Minbyul Jeong</div><div class="chain"><a href="./">하루도구 전체 목록</a><a href="about.html">제작 기준</a><a href="about.html#privacy">개인정보 처리 안내</a><a href="https://github.com/minstar/haru-tools/issues">오류 제보</a></div></div></footer>
+<div id="status" role="status" hidden></div>
+
+<script src="site-config.js"></script><script src="tool.js"></script>
+<script>mount(114,([rGain,rLoss,uLoss,hPct,deduct,feeFull],u)=>{
+ if(rGain<0||rLoss<0||uLoss<0||hPct<0||hPct>100||deduct<0||feeFull<0)return [['입력 확인','손익 금액은 0원 이상, 손절 확정 비중은 0~100% 사이로 입력해 주세요.']];
+ const money=x=>(x<0?'−'+u.n(Math.round(Math.abs(x))):u.n(Math.round(x)))+'원';
+ const netBefore=rGain-rLoss;
+ const baseBefore=Math.max(0,netBefore-deduct);
+ const taxBefore=Math.round(baseBefore*0.22);
+ const harvestAmt=Math.round(uLoss*(hPct/100));
+ const netAfter=netBefore-harvestAmt;
+ const baseAfter=Math.max(0,netAfter-deduct);
+ const taxAfter=Math.round(baseAfter*0.22);
+ const taxSaved=taxBefore-taxAfter;
+ const appliedFee=harvestAmt>0?Math.round(feeFull*(hPct/100)):0;
+ const netBenefit=taxSaved-appliedFee;
+ const savedPct=taxBefore>0?u.n(taxSaved/taxBefore*100,1):'0';
+ const wastedLoss=Math.max(0,harvestAmt-baseBefore);
+ const remainRoom=Math.max(0,baseBefore-harvestAmt);
+ const auditTxt=baseBefore<=0?'현재 양도세 0원 (추가 손절 불필요)':(wastedLoss>0?'초과 손절 '+money(wastedLoss)+' 발생 (절세 0원·이월 불가)':'전액 유효 상계 (추가 통산 여력 '+money(remainRoom)+')');
+ const benefitTxt=netBenefit>=0?(money(netBenefit)+' 이득 (수수료 '+money(appliedFee)+' 차감)'):(money(Math.abs(netBenefit))+' 수수료 초과 손해');
+ return [
+  ['추가 손절 전 과세표준 · 양도세(22%)','과표 '+money(baseBefore)+' · 세금 '+money(taxBefore)],
+  ['연내 추가 확정할 평가손실',money(harvestAmt)+' (보유 손실의 '+u.n(hPct,1)+'%)'],
+  ['손익통산 후 과세표준 · 양도세(22%)','과표 '+money(baseAfter)+' · 세금 '+money(taxAfter)],
+  ['양도소득세 절감액 (소득세+지방세)',money(taxSaved)+' 감소 ('+savedPct+'% 절세)'],
+  ['수수료 차감 실질 순절세 이득',benefitTxt],
+  ['초과 손절 · 이월 불가 점검',auditTxt]
+ ];
+});enhance({
+ id:114,
+ mode:'money',
+ focus:4,
+ params:['realized_gain','realized_loss','unrealized_loss','harvest_pct','basic_deduction','trade_fee_krw'],
+ presets:[
+  ['세금 0원 맞춤 손절 (70%)',{'0':6000000,'1':0,'2':5000000,'3':70,'5':30000}],
+  ['초과 손절 주의 (이월 불가)',{'0':5500000,'1':500000,'2':4500000,'3':100,'5':40000}]
+ ],
+ chart:(draw,v)=>{
+  const netBefore=v(0)-v(1),deduct=v(4),harvest=Math.round(v(2)*(v(3)/100));
+  const taxBefore=Math.round(Math.max(0,netBefore-deduct)*0.22);
+  const taxAfter=Math.round(Math.max(0,netBefore-harvest-deduct)*0.22);
+  const fee=harvest>0?Math.round(v(5)*(v(3)/100)):0;
+  const netSave=Math.max(0,taxBefore-taxAfter-fee);
+  draw([
+   ['손절 전 양도세',taxBefore,'원',0],
+   ['통산 후 양도세',taxAfter,'원',0],
+   ['수수료 차감 순절세',netSave,'원',0]
+  ],'연내 손익통산 전·후 납부 양도세 및 순절세액');
+ },
+ extras:(head,row,v,fields,u)=>{
+  const netBefore=v(0)-v(1),uLoss=v(2),hPct=v(3),deduct=v(4);
+  const baseBefore=Math.max(0,netBefore-deduct);
+  const harvest=Math.round(uLoss*(hPct/100));
+  const netAfter=netBefore-harvest;
+  const optLoss=Math.min(uLoss,baseBefore);
+  const optPct=uLoss>0?Math.min(100,Math.round(optLoss/uLoss*1000)/10):0;
+  const taxAfter=Math.round(Math.max(0,netAfter-deduct)*0.22);
+  head('최적 손절 한도 및 연말정산 부양가족 점검');
+  row('초과 손절 없는 권장 최대 손절액',uLoss>0?(u.n(optLoss)+'원 (보유 손실의 '+u.n(optPct,1)+'% 한도)'):'보유 평가손실 없음');
+  row('5월 신고 납부 내역 (통산 후)','소득세(20%) '+u.n(Math.round(taxAfter*20/22))+'원 + 지방소득세(2%) '+u.n(taxAfter-Math.round(taxAfter*20/22))+'원');
+  row('연말정산 부양가족 인적공제 요건',netAfter>1000000?'순양도차익 '+u.n(netAfter)+'원 > 100만 원 (부양가족 기본공제 제외 대상)':'순양도차익 100만 원 이하 (타 소득 없을 시 부양가족 유지 가능)');
+ }
+});</script></body></html>
