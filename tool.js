@@ -221,38 +221,32 @@ function emitHaruBeacon(eventType,extra={}){
   }
   if(!isLocalHost){
     const ns=(cfg.counterNamespace||'').trim();
-    const topic=(cfg.streamTopic||'').trim();
-    setTimeout(()=>{
-      if(ns){
+    if(ns){
+      const dayKey=payload.ts.slice(0,10);
+      setTimeout(()=>{
         const keys=[];
         if(ctx.isBotUa){
-          if(eventType==='pageview')keys.push('bot_total','bot_'+sourceName);
+          if(eventType==='pageview')keys.push('bot_total','bot_'+sourceName,'surf_'+surface,'d_bot_'+dayKey);
         }else if(eventType==='pageview'){
-          if(ctx.isWebdriver){keys.push('headless_total','bot_total');}
-          else{
-            keys.push('pv_total');
-            if(channel!=='internal_nav')keys.push('ext_total');
+          if(ctx.isWebdriver){
+            keys.push('headless_total','bot_total','surf_'+surface,'d_bot_'+dayKey);
+          }else{
+            keys.push('pv_total','surf_'+surface,'d_pv_'+dayKey,'t_'+lang+'_'+slug);
+            if(channel!=='internal_nav')keys.push('ext_total','src_'+sourceName);
             if(lang==='en')keys.push('en_total');
-            if(['web_ai_agent','dark_agent_deeplink','webmcp_inbrowser'].includes(channel))keys.push('ai_total');
+            if(['web_ai_agent','dark_agent_deeplink','webmcp_inbrowser'].includes(channel))keys.push('ai_total','d_ai_'+dayKey);
             if(channel==='dark_agent_deeplink')keys.push('dark_total');
           }
-        }else if(eventType==='deeplink_hydrated'){keys.push('deep_total');}
-        else if(eventType==='copy_markdown'||eventType==='copy_deeplink'){keys.push('copy_total');}
-        else if(eventType==='webmcp_execute'){keys.push('webmcp_total');}
+        }else if(eventType==='deeplink_hydrated'){
+          keys.push('deep_total','td_'+lang+'_'+slug);
+        }else if(eventType==='copy_markdown'||eventType==='copy_deeplink'){
+          keys.push('copy_total','tc_'+lang+'_'+slug);
+        }else if(eventType==='webmcp_execute'){
+          keys.push('webmcp_total');
+        }
         hitAbacus(ns,keys);
-      }
-      if(topic){
-        const compact=JSON.stringify({
-          v:1,ts:payload.ts,t:payload.event_type,s:slug,surf:surface,l:lang,
-          ch:channel,src:sourceName,bf:ctx.botFamily||'',pc:paramCount,pk:paramKeys,cmp:hasCompare,wd:payload.is_webdriver
-        });
-        try{
-          fetch('https://ntfy.sh/'+encodeURIComponent(topic),{
-            method:'POST',body:compact,headers:{'Content-Type':'text/plain;charset=UTF-8'},keepalive:true,mode:'cors'
-          }).catch(()=>{});
-        }catch{}
-      }
-    },0);
+      },0);
+    }
   }
 }
 function trackEvent(eventName,params={}){

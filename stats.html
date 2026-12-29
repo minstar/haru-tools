@@ -393,10 +393,11 @@ async function getAbacusCount(ns,key){
 }
 
 async function buildZeroCfGlobalDataset(days){
-  const ns=getCounterNs(), topic=getStreamTopic();
-  const [snapRes, ntfyRes, abVals] = await Promise.all([
+  const ns=getCounterNs();
+  const todayKey=new Date().toISOString().slice(0,10);
+  // Batch 1: Fetch GitHub rollup snapshot + 19 live Abacus KPI/Bot/Today keys (strictly < 30 req/10s rate limit!)
+  const [snapRes, abCore] = await Promise.all([
     fetch('api/v1/telemetry-snapshot.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-    topic?fetch('https://ntfy.sh/'+encodeURIComponent(topic)+'/json?poll=1&since=all',{cache:'no-store'}).then(r=>r.ok?r.text():'').catch(()=>''):Promise.resolve(''),
     ns?Promise.all([
       getAbacusCount(ns,'pv_total'),
       getAbacusCount(ns,'ext_total'),
@@ -408,8 +409,22 @@ async function buildZeroCfGlobalDataset(days){
       getAbacusCount(ns,'deep_total'),
       getAbacusCount(ns,'copy_total'),
       getAbacusCount(ns,'webmcp_total'),
-      getAbacusCount(ns,'en_total')
-    ]):Promise.resolve([0,0,0,0,0,0,0,0,0,0,0])
+      getAbacusCount(ns,'en_total'),
+      getAbacusCount(ns,'d_pv_'+todayKey),
+      getAbacusCount(ns,'d_ai_'+todayKey),
+      getAbacusCount(ns,'d_bot_'+todayKey),
+      getAbacusCount(ns,'bot_Bingbot'),
+      getAbacusCount(ns,'bot_Googlebot'),
+      getAbacusCount(ns,'bot_Naver-Yeti'),
+      getAbacusCount(ns,'bot_OAI-SearchBot'),
+      getAbacusCount(ns,'bot_PerplexityBot'),
+      getAbacusCount(ns,'src_chatgpt'),
+      getAbacusCount(ns,'src_perplexity'),
+      getAbacusCount(ns,'src_google'),
+      getAbacusCount(ns,'src_bing'),
+      getAbacusCount(ns,'src_naver'),
+      getAbacusCount(ns,'src_github')
+    ]):Promise.resolve(new Array(25).fill(0))
   ]);
 
   const snap=snapRes||{};
@@ -418,7 +433,6 @@ async function buildZeroCfGlobalDataset(days){
     const el=$('#ghTraffic');
     if(el)el.textContent='Clone '+fmt(gt.clones14d)+' ('+fmt(gt.uniqueCloners14d)+'곳) · View '+fmt(gt.views14d);
   }
-  const seen=new Set(Array.isArray(snap.seenEventIds)?snap.seenEventIds:[]);
   const kpis=Object.assign({
     external_human_visits:0,total_human_pageviews:0,ai_referred_human_visits:0,
     dark_agent_visits:0,headless_browser_visits:0,deeplink_hydrations:0,
@@ -442,69 +456,13 @@ async function buildZeroCfGlobalDataset(days){
   const recentEvents=Array.isArray(snap.recentEvents)?snap.recentEvents.slice():[];
   const recentBots=Array.isArray(snap.recentBots)?snap.recentBots.slice():[];
 
-  const rawLines=(ntfyRes||'').split(/\r?\n/).filter(Boolean);
-  for(const line of rawLines){
-    let envMsg=null;try{envMsg=JSON.parse(line);}catch{continue;}
-    if(!envMsg||envMsg.event!=='message'||!envMsg.id)continue;
-    if(!liveBuffer.some(x=>x.id===envMsg.id))liveBuffer.push(envMsg);
-  }
-  for(const envMsg of liveBuffer){
-    if(seen.has(envMsg.id))continue;
-    seen.add(envMsg.id);
-    let ev=null;try{ev=JSON.parse(envMsg.message);}catch{continue;}
-    if(!ev||ev.v!==1)continue;
-    const ts=ev.ts||new Date((envMsg.time||Date.now()/1000)*1000).toISOString();
-    const day=ts.slice(0,10), etype=ev.t||'pageview', slug=ev.s||'index', surf=ev.surf||'ko_tool';
-    const lang=ev.l==='en'?'en':'ko', ch=ev.ch||'direct', src=ev.src||'direct', bf=ev.bf||'crawler';
-    const pc=Number(ev.pc)||0, pk=ev.pk||'', cmp=ev.cmp?1:0, wd=ev.wd?1:0;
+  const [
+    abPv,abExt,abAi,abDark,abHead,abBot,abNoJs,abDeep,abCopy,abWmcp,abEn,
+    dPvToday,dAiToday,dBotToday,
+    bBing,bGoogle,bYeti,bOai,bPplx,
+    sChatgpt,sPplx,sGoogle,sBing,sNaver,sGithub
+  ]=abCore;
 
-    if(etype==='bot_crawl'){
-      kpis.total_bot_crawls++;
-      botDayMap[day]=(Number(botDayMap[day])||0)+1;
-      byBotMap[src+'|'+bf]=(Number(byBotMap[src+'|'+bf])||0)+1;
-      bySurfMap[surf]=(Number(bySurfMap[surf])||0)+1;
-      recentBots.unshift({ts,bot_name:src,bot_family:bf,path:(lang==='en'&&!slug.startsWith('en/')?'/en/':'/')+slug+'.html',surface_type:surf});
-    }else{
-      const tk=slug+'|'+lang;
-      if(!toolMap[tk])toolMap[tk]={slug,lang,views:0,ai_views:0,deeplinks:0,copies:0};
-      if(etype==='pageview'){
-        if(wd===1){
-          kpis.headless_browser_visits++;
-          kpis.total_bot_crawls++;
-          botDayMap[day]=(Number(botDayMap[day])||0)+1;
-          byBotMap[src+'|headless']=(Number(byBotMap[src+'|headless'])||0)+1;
-          bySurfMap[surf]=(Number(bySurfMap[surf])||0)+1;
-        }else{
-          kpis.total_human_pageviews++;
-          if(ch!=='internal_nav')kpis.external_human_visits++;
-          if(lang==='en')kpis.en_pageviews++;
-          if(dayMap[day])dayMap[day].human_views++;
-          toolMap[tk].views++;
-          if(['web_ai_agent','dark_agent_deeplink','webmcp_inbrowser'].includes(ch)){
-            kpis.ai_referred_human_visits++;
-            if(dayMap[day])dayMap[day].ai_referrals++;
-            toolMap[tk].ai_views++;
-          }
-          if(ch==='dark_agent_deeplink')kpis.dark_agent_visits++;
-          if(ch!=='internal_nav')byAgentMap[src+'|'+ch]=(Number(byAgentMap[src+'|'+ch])||0)+1;
-        }
-      }else if(etype==='deeplink_hydrated'){
-        kpis.deeplink_hydrations++;
-        if(dayMap[day])dayMap[day].deeplinks++;
-        toolMap[tk].deeplinks++;
-        if(pk)paramMap[pk]=(Number(paramMap[pk])||0)+1;
-      }else if(etype==='copy_markdown'||etype==='copy_deeplink'){
-        kpis.viral_copies++;
-        toolMap[tk].copies++;
-      }else if(etype==='webmcp_execute'){
-        kpis.webmcp_calls++;
-      }
-      recentEvents.unshift({ts,event_type:etype,slug,lang,channel:ch,source_name:src,param_count:pc,has_compare:cmp});
-    }
-  }
-
-  // Reconcile with permanent Abacus counters (including non-JS <noscript> crawler hits!)
-  const [abPv,abExt,abAi,abDark,abHead,abBot,abNoJs,abDeep,abCopy,abWmcp,abEn]=abVals;
   kpis.total_human_pageviews=Math.max(kpis.total_human_pageviews,abPv);
   kpis.external_human_visits=Math.max(kpis.external_human_visits,abExt);
   kpis.ai_referred_human_visits=Math.max(kpis.ai_referred_human_visits,abAi);
@@ -515,22 +473,63 @@ async function buildZeroCfGlobalDataset(days){
   kpis.viral_copies=Math.max(kpis.viral_copies,abCopy);
   kpis.webmcp_calls=Math.max(kpis.webmcp_calls,abWmcp);
   kpis.en_pageviews=Math.max(kpis.en_pageviews,abEn);
-  kpis.total_bot_crawls=Math.max(kpis.total_bot_crawls, abBot + kpis.noscript_bot_crawls);
+  kpis.total_bot_crawls=Math.max(kpis.total_bot_crawls, Math.max(abBot, kpis.headless_browser_visits) + kpis.noscript_bot_crawls);
 
-  if(kpis.noscript_bot_crawls>0){
-    byBotMap['NoJS-Crawler-Pixel|noscript']=Math.max(Number(byBotMap['NoJS-Crawler-Pixel|noscript'])||0, kpis.noscript_bot_crawls);
-    bySurfMap['noscript_pixel']=Math.max(Number(bySurfMap['noscript_pixel'])||0, kpis.noscript_bot_crawls);
-    const todayKey=new Date().toISOString().slice(0,10);
-    const sumBotDays=Object.values(botDayMap).reduce((a,b)=>a+(Number(b)||0),0);
-    if(kpis.total_bot_crawls>sumBotDays){
-      botDayMap[todayKey]=(Number(botDayMap[todayKey])||0)+(kpis.total_bot_crawls-sumBotDays);
+  if(dayMap[todayKey]){
+    dayMap[todayKey].human_views=Math.max(dayMap[todayKey].human_views, dPvToday);
+    dayMap[todayKey].ai_referrals=Math.max(dayMap[todayKey].ai_referrals, dAiToday);
+  }
+  botDayMap[todayKey]=Math.max(Number(botDayMap[todayKey])||0, dBotToday);
+
+  const liveBots=[
+    ['Bingbot','microsoft',bBing],
+    ['Googlebot','google',bGoogle],
+    ['Naver-Yeti','naver',bYeti],
+    ['OAI-SearchBot','openai',bOai],
+    ['PerplexityBot','perplexity',bPplx],
+    ['Headless-Agent-Browser','headless',kpis.headless_browser_visits],
+    ['NoJS-Crawler-Pixel','noscript',kpis.noscript_bot_crawls]
+  ];
+  for(const [bn,bf,cnt] of liveBots){
+    if(cnt>0){
+      byBotMap[bn+'|'+bf]=Math.max(Number(byBotMap[bn+'|'+bf])||0, cnt);
+      if(!recentBots.some(r=>r.bot_name===bn)){
+        recentBots.push({ts:snap.updatedAt||new Date().toISOString(),bot_name:bn,bot_family:bf,path:'/haru-tools/*',surface_type:bf==='noscript'?'noscript_pixel':'live_counter'});
+      }
     }
   }
-  const todayKey=new Date().toISOString().slice(0,10);
+  if(kpis.headless_browser_visits>0)bySurfMap['headless_wrs']=Math.max(Number(bySurfMap['headless_wrs'])||0,kpis.headless_browser_visits);
+  if(kpis.noscript_bot_crawls>0)bySurfMap['noscript_pixel']=Math.max(Number(bySurfMap['noscript_pixel'])||0,kpis.noscript_bot_crawls);
+
+  const liveSrcs=[
+    ['chatgpt','web_ai_agent',sChatgpt],
+    ['perplexity','web_ai_agent',sPplx],
+    ['dark_app_or_cli','dark_agent_deeplink',kpis.dark_agent_visits],
+    ['google','search_engine',sGoogle],
+    ['bing','search_engine',sBing],
+    ['naver','search_engine',sNaver],
+    ['github','community',sGithub]
+  ];
+  for(const [sn,ch,cnt] of liveSrcs){
+    if(cnt>0)byAgentMap[sn+'|'+ch]=Math.max(Number(byAgentMap[sn+'|'+ch])||0, cnt);
+  }
+
+  const sumBotDays=Object.values(botDayMap).reduce((a,b)=>a+(Number(b)||0),0);
+  if(kpis.total_bot_crawls>sumBotDays){
+    botDayMap[todayKey]=(Number(botDayMap[todayKey])||0)+(kpis.total_bot_crawls-sumBotDays);
+  }
   const sumHumanDays=Object.values(dayMap).reduce((a,d)=>a+(Number(d.human_views)||0),0);
   if(kpis.total_human_pageviews>sumHumanDays && dayMap[todayKey]){
     dayMap[todayKey].human_views += (kpis.total_human_pageviews - sumHumanDays);
   }
+
+  // Merge local browser inspector events into the live event table so local clicks show instant detail too
+  try{
+    const localLogs=JSON.parse(localStorage.getItem('haru.telemetry_log')||'[]');
+    for(const le of localLogs.slice(0,10)){
+      if(!recentEvents.some(re=>re.ts===le.ts && re.slug===le.slug))recentEvents.push(le);
+    }
+  }catch{}
 
   return {
     mode:'live',
@@ -595,9 +594,9 @@ function renderDashboard(data){
   const pill=$('#modePill'), mTxt=$('#modeText');
   pill.className='status-pill'+(data.mode==='live'?' live':(data.mode==='demo'?' demo':''));
   mTxt.textContent=data.mode==='live'
-    ?(data.backend==='zero-cf'?'실시간 글로벌 통계 활성 (Zero-Cloudflare · GitHub + Abacus + Live SSE)':'실시간 커스텀 API 연결됨')
+    ?(data.backend==='zero-cf'?'실시간 글로벌 통계 활성 (Zero-Cloudflare · GitHub Snapshot + Abacus Live)':'실시간 커스텀 API 연결됨')
     :(data.mode==='demo'?'리서치 데모 데이터 미리보기 중':'현재 브라우저 로컬 인스펙터 모드');
-  $('#streamSourceLabel').textContent=data.mode==='live'?'전 세계 방문자·에이전트 실시간 스트림 (SSE)':(data.mode==='demo'?'데모 시뮬레이션 스트림':'현재 브라우저 검증 로그');
+  $('#streamSourceLabel').textContent=data.mode==='live'?'전 세계 크롤러·방문자 실시간 집계 (30초 자동갱신)':(data.mode==='demo'?'데모 시뮬레이션 스트림':'현재 브라우저 검증 로그');
 
   const trend=$('#trendChart');trend.replaceChildren();
   const botByDay={};for(const b of (data.dailyBots||[]))botByDay[b.day]=Number(b.bot_crawls)||0;
@@ -695,22 +694,7 @@ async function refreshData(){
 }
 
 function connectLiveSse(){
-  const topic=getStreamTopic();
-  if(!topic||typeof EventSource==='undefined'||sseConn)return;
-  try{
-    sseConn=new EventSource('https://ntfy.sh/'+encodeURIComponent(topic)+'/sse');
-    sseConn.onmessage=ev=>{
-      try{
-        const msg=JSON.parse(ev.data);
-        if(msg&&msg.id&&msg.message){
-          if(!liveBuffer.some(x=>x.id===msg.id)){
-            liveBuffer.push(msg);
-            if(viewMode==='global'&&!getCustomEndpoint())refreshData();
-          }
-        }
-      }catch{}
-    };
-  }catch{}
+  setInterval(()=>{if(viewMode==='global')refreshData();},30000);
 }
 
 async function loadGitHubPulse(){

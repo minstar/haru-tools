@@ -92,29 +92,25 @@ if($('#cards')){
    }
    if(!isLocal){
      const ns=(cfg.counterNamespace||'').trim();
-     const topic=(cfg.streamTopic||'').trim();
-     setTimeout(()=>{
-       if(ns){
+     if(ns){
+       const dayKey=payload.ts.slice(0,10);
+       setTimeout(()=>{
          const safeNs=ns.replace(/[^a-zA-Z0-9_-]/g,'');
          const keys=[];
-         if(botMatch){keys.push('bot_total','bot_'+sourceName);}
-         else if(isWebdriver){keys.push('headless_total','bot_total');}
+         if(botMatch){keys.push('bot_total','bot_'+sourceName,'surf_'+surface,'d_bot_'+dayKey);}
+         else if(isWebdriver){keys.push('headless_total','bot_total','surf_'+surface,'d_bot_'+dayKey);}
          else{
-           keys.push('pv_total');
-           if(channel!=='internal_nav')keys.push('ext_total');
+           keys.push('pv_total','surf_'+surface,'d_pv_'+dayKey);
+           if(channel!=='internal_nav')keys.push('ext_total','src_'+sourceName);
            if(isEn)keys.push('en_total');
-           if(['web_ai_agent','dark_agent_deeplink'].includes(channel))keys.push('ai_total');
+           if(['web_ai_agent','dark_agent_deeplink'].includes(channel))keys.push('ai_total','d_ai_'+dayKey);
          }
          for(const k of keys){
            const sk=String(k).replace(/[^a-zA-Z0-9_-]/g,'_').slice(0,60);
            try{fetch('https://abacus.jasoncameron.dev/hit/'+safeNs+'/'+sk,{method:'GET',keepalive:true,mode:'cors'}).catch(()=>{});}catch{}
          }
-       }
-       if(topic){
-         const compact=JSON.stringify({v:1,ts:payload.ts,t:payload.event_type,s:slugVal,surf:surface,l:isEn?'en':'ko',ch:channel,src:sourceName,bf:botMatch?botMatch.family:'',pc:payload.param_count,pk:pKeys,cmp:0,wd:payload.is_webdriver});
-         try{fetch('https://ntfy.sh/'+encodeURIComponent(topic),{method:'POST',body:compact,headers:{'Content-Type':'text/plain;charset=UTF-8'},keepalive:true,mode:'cors'}).catch(()=>{});}catch{}
-       }
-     },0);
+       },0);
+     }
    }
  }
  if(cfg.gaMeasurementId && !window.__haruGaLoaded){

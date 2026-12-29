@@ -1,36 +1,93 @@
 {
-  "schema_version": "1.0",
-  "mode": "zero_cloudflare_rollup",
-  "updatedAt": "2026-12-29T06:15:00Z",
-  "counterNamespace": "haru-tools-minstar-v1",
-  "streamTopic": "haru-tools-live-a7f9c4e2",
-  "githubTraffic": {
-    "views14d": 40,
-    "uniqueVisitors14d": 3,
-    "clones14d": 46,
-    "uniqueCloners14d": 29
-  },
-  "seenEventIds": [],
-  "kpis": {
-    "external_human_visits": 0,
-    "total_human_pageviews": 0,
-    "ai_referred_human_visits": 0,
-    "dark_agent_visits": 0,
-    "headless_browser_visits": 0,
-    "deeplink_hydrations": 0,
-    "viral_copies": 0,
-    "webmcp_calls": 0,
-    "en_pageviews": 0,
-    "total_bot_crawls": 0,
-    "noscript_bot_crawls": 0
-  },
-  "dailyHuman": {},
-  "dailyBots": {},
-  "byAgent": {},
-  "byBot": {},
-  "bySurface": {},
-  "topTools": {},
-  "topParams": {},
-  "recentEvents": [],
-  "recentBots": []
+    "schema_version":  "1.1",
+    "mode":  "zero_cloudflare_abacus_rollup",
+    "updatedAt":  "2026-12-29T08:45:10Z",
+    "counterNamespace":  "haru-tools-minstar-v1",
+    "githubTraffic":  {
+                          "views14d":  40,
+                          "uniqueVisitors14d":  3,
+                          "clones14d":  46,
+                          "uniqueCloners14d":  29
+                      },
+    "kpis":  {
+                 "total_human_pageviews":  0,
+                 "ai_referred_human_visits":  0,
+                 "en_pageviews":  0,
+                 "external_human_visits":  0,
+                 "webmcp_calls":  0,
+                 "deeplink_hydrations":  0,
+                 "viral_copies":  0,
+                 "headless_browser_visits":  2,
+                 "dark_agent_visits":  0,
+                 "total_bot_crawls":  2,
+                 "noscript_bot_crawls":  0
+             },
+    "dailyHuman":  {
+                       "2026-12-24":  {
+                                          "day":  "2026-12-24",
+                                          "human_views":  0,
+                                          "ai_referrals":  0,
+                                          "deeplinks":  0
+                                      },
+                       "2026-12-27":  {
+                                          "day":  "2026-12-27",
+                                          "human_views":  0,
+                                          "ai_referrals":  0,
+                                          "deeplinks":  0
+                                      },
+                       "2026-12-25":  {
+                                          "day":  "2026-12-25",
+                                          "human_views":  0,
+                                          "ai_referrals":  0,
+                                          "deeplinks":  0
+                                      },
+                       "2026-12-23":  {
+                                          "day":  "2026-12-23",
+                                          "human_views":  0,
+                                          "ai_referrals":  0,
+                                          "deeplinks":  0
+                                      },
+                       "2026-12-28":  {
+                                          "day":  "2026-12-28",
+                                          "human_views":  0,
+                                          "ai_referrals":  0,
+                                          "deeplinks":  0
+                                      },
+                       "2026-12-29":  {
+                                          "day":  "2026-12-29",
+                                          "human_views":  0,
+                                          "ai_referrals":  0,
+                                          "deeplinks":  0
+                                      },
+                       "2026-12-26":  {
+                                          "day":  "2026-12-26",
+                                          "human_views":  0,
+                                          "ai_referrals":  0,
+                                          "deeplinks":  0
+                                      }
+                   },
+    "dailyBots":  {
+                      "2026-12-29":  2
+                  },
+    "byAgent":  {
+
+                },
+    "byBot":  {
+                  "Headless-Agent-Browser|headless":  2
+              },
+    "bySurface":  {
+
+                  },
+    "topTools":  {
+
+                 },
+    "topParams":  {
+
+                  },
+    "recentEvents":  [
+
+                     ],
+    "recentBots":  [
+
+                   ]
 }

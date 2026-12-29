@@ -1,7 +1,8 @@
 <#
 .SYNOPSIS
-  Zero-Cloudflare Global Telemetry Rollup Archiver (GitHub Actions / Local Sync)
-  Merges live events from ntfy.sh JSON buffer + Abacus permanent counters into api/v1/telemetry-snapshot.json
+  Zero-Cloudflare Global Telemetry Rollup Archiver (Pure Abacus + GitHub Actions Snapshot)
+  Reads permanent Abacus KPI, daily, bot, source, surface, and top-calculator counters with gentle rate pacing
+  and persists a fast single-JSON historical snapshot to api/v1/telemetry-snapshot.json.
 #>
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -13,8 +14,24 @@ $snapPath = Join-Path $root "api\v1\telemetry-snapshot.json"
 $snap = [System.IO.File]::ReadAllText($snapPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
 
 $ns = ([string]$cfg.counterNamespace).Trim()
-$topic = ([string]$cfg.streamTopic).Trim()
-if (-not $topic) { Write-Host "[SKIP] streamTopic empty"; exit 0 }
+if (-not $ns) { Write-Host "[SKIP] counterNamespace empty"; exit 0 }
+
+$script:reqCount = 0
+function Get-Abacus([string]$Key) {
+  $safeKey = ($Key -replace '[^a-zA-Z0-9_-]', '_')
+  if ($safeKey.Length -gt 60) { $safeKey = $safeKey.Substring(0, 60) }
+  $script:reqCount++
+  # Abacus rate limit is 30 req / 10s per IP; pace every 20 requests cleanly when running full batch sync
+  if ($script:reqCount % 20 -eq 0) {
+    [System.Threading.Thread]::Sleep(4500)
+  }
+  try {
+    $r = Invoke-RestMethod -Uri "https://abacus.jasoncameron.dev/get/$ns/$safeKey" -TimeoutSec 8
+    return [int]($r.value)
+  } catch {
+    return 0
+  }
+}
 
 function ConvertTo-Hashtable($obj) {
   $h = @{}
@@ -23,179 +40,181 @@ function ConvertTo-Hashtable($obj) {
   return $h
 }
 
-$seenSet = New-Object 'System.Collections.Generic.HashSet[string]'
-$seenList = New-Object 'System.Collections.Generic.List[string]'
-foreach ($id in @($snap.seenEventIds)) {
-  if ($id) { [void]$seenSet.Add([string]$id); [void]$seenList.Add([string]$id) }
-}
-
+$kpis = ConvertTo-Hashtable $snap.kpis
 $dailyHuman = ConvertTo-Hashtable $snap.dailyHuman
 $dailyBots  = ConvertTo-Hashtable $snap.dailyBots
 $byAgent    = ConvertTo-Hashtable $snap.byAgent
 $byBot      = ConvertTo-Hashtable $snap.byBot
 $bySurface  = ConvertTo-Hashtable $snap.bySurface
 $topTools   = ConvertTo-Hashtable $snap.topTools
-$topParams  = ConvertTo-Hashtable $snap.topParams
-$recentEvents = New-Object 'System.Collections.Generic.List[object]'
-foreach ($e in @($snap.recentEvents)) { [void]$recentEvents.Add($e) }
-$recentBots = New-Object 'System.Collections.Generic.List[object]'
-foreach ($b in @($snap.recentBots)) { [void]$recentBots.Add($b) }
 
-$kpis = ConvertTo-Hashtable $snap.kpis
-$newCount = 0
+$kpiMap = @{
+  pv_total       = "total_human_pageviews"
+  ext_total      = "external_human_visits"
+  ai_total       = "ai_referred_human_visits"
+  dark_total     = "dark_agent_visits"
+  headless_total = "headless_browser_visits"
+  bot_total      = "total_bot_crawls"
+  bot_noscript   = "noscript_bot_crawls"
+  deep_total     = "deeplink_hydrations"
+  copy_total     = "viral_copies"
+  webmcp_total   = "webmcp_calls"
+  en_total       = "en_pageviews"
+}
+foreach ($ak in $kpiMap.Keys) {
+  $v = Get-Abacus $ak
+  $field = $kpiMap[$ak]
+  if ($v -gt ([int]$kpis[$field])) { $kpis[$field] = $v }
+}
+if (([int]$kpis["headless_browser_visits"]) + ([int]$kpis["noscript_bot_crawls"]) -gt ([int]$kpis["total_bot_crawls"])) {
+  $kpis["total_bot_crawls"] = ([int]$kpis["headless_browser_visits"]) + ([int]$kpis["noscript_bot_crawls"])
+}
 
-try {
-  $rawLines = (Invoke-WebRequest -Uri "https://ntfy.sh/$topic/json?poll=1&since=all" -UseBasicParsing -TimeoutSec 20).Content -split "`r?`n"
-  foreach ($line in $rawLines) {
-    if (-not $line.Trim()) { continue }
-    $envMsg = $null
-    try { $envMsg = $line | ConvertFrom-Json } catch { continue }
-    if (-not $envMsg -or $envMsg.event -ne "message" -or -not $envMsg.id) { continue }
-    $msgId = [string]$envMsg.id
-    if ($seenSet.Contains($msgId)) { continue }
-    $ev = $null
-    try { $ev = ([string]$envMsg.message) | ConvertFrom-Json } catch { continue }
-    if (-not $ev -or $ev.v -ne 1) { continue }
+# Sync last 7 days daily counters
+for ($i = 6; $i -ge 0; $i--) {
+  $d = (Get-Date).ToUniversalTime().AddDays(-$i).ToString("yyyy-MM-dd")
+  $dpv  = Get-Abacus "d_pv_$d"
+  $dai  = Get-Abacus "d_ai_$d"
+  $dbot = Get-Abacus "d_bot_$d"
+  $prevD = if ($dailyHuman.ContainsKey($d)) { $dailyHuman[$d] } else { $null }
+  $dailyHuman[$d] = [ordered]@{
+    day          = $d
+    human_views  = [Math]::Max($dpv, $(if ($prevD) { [int]$prevD.human_views } else { 0 }))
+    ai_referrals = [Math]::Max($dai, $(if ($prevD) { [int]$prevD.ai_referrals } else { 0 }))
+    deeplinks    = $(if ($prevD) { [int]$prevD.deeplinks } else { 0 })
+  }
+  if ($dbot -gt ([int]$dailyBots[$d])) { $dailyBots[$d] = $dbot }
+}
 
-    [void]$seenSet.Add($msgId)
-    [void]$seenList.Add($msgId)
-    $newCount++
+# Sync bot breakdown
+$botDefs = @(
+  @("Bingbot", "microsoft", "bot_Bingbot"),
+  @("OAI-SearchBot", "openai", "bot_OAI-SearchBot"),
+  @("ChatGPT-User", "openai", "bot_ChatGPT-User"),
+  @("GPTBot", "openai", "bot_GPTBot"),
+  @("PerplexityBot", "perplexity", "bot_PerplexityBot"),
+  @("ClaudeBot", "anthropic", "bot_ClaudeBot"),
+  @("Googlebot", "google", "bot_Googlebot"),
+  @("Google-Extended", "google", "bot_Google-Extended"),
+  @("Google-Lighthouse", "google", "bot_Google-Lighthouse"),
+  @("Naver-Yeti", "naver", "bot_Naver-Yeti"),
+  @("Applebot", "apple", "bot_Applebot"),
+  @("AI-Crawler", "ai_search", "bot_AI-Crawler"),
+  @("Headless-Agent-Browser", "headless", "headless_total"),
+  @("NoJS-Crawler-Pixel", "noscript", "bot_noscript")
+)
+foreach ($bd in $botDefs) {
+  $cnt = if ($bd[2] -eq "headless_total") { [int]$kpis["headless_browser_visits"] } elseif ($bd[2] -eq "bot_noscript") { [int]$kpis["noscript_bot_crawls"] } else { Get-Abacus $bd[2] }
+  if ($cnt -gt 0) {
+    $bk = "$($bd[0])|$($bd[1])"
+    if ($cnt -gt ([int]$byBot[$bk])) { $byBot[$bk] = $cnt }
+  }
+}
 
-    $ts = if ($ev.ts) { [string]$ev.ts } else { ([DateTimeOffset]::FromUnixTimeSeconds([long]$envMsg.time)).UtcDateTime.ToString("o") }
-    $day = $ts.Substring(0, 10)
-    $etype = [string]$ev.t
-    $slug = if ($ev.s) { [string]$ev.s } else { "index" }
-    $surf = if ($ev.surf) { [string]$ev.surf } else { "ko_tool" }
-    $lang = if ($ev.l -eq "en") { "en" } else { "ko" }
-    $ch   = if ($ev.ch) { [string]$ev.ch } else { "direct" }
-    $src  = if ($ev.src) { [string]$ev.src } else { "direct" }
-    $bf   = if ($ev.bf) { [string]$ev.bf } else { "crawler" }
-    $pc   = [int]($ev.pc)
-    $pk   = if ($ev.pk) { [string]$ev.pk } else { "" }
-    $cmp  = [int]($ev.cmp)
-    $wd   = [int]($ev.wd)
+# Sync external agent & referrer sources
+$srcDefs = @(
+  @("chatgpt", "web_ai_agent"),
+  @("perplexity", "web_ai_agent"),
+  @("claude", "web_ai_agent"),
+  @("gemini", "web_ai_agent"),
+  @("copilot", "web_ai_agent"),
+  @("wrtn", "web_ai_agent"),
+  @("liner", "web_ai_agent"),
+  @("dark_app_or_cli", "dark_agent_deeplink"),
+  @("google", "search_engine"),
+  @("bing", "search_engine"),
+  @("naver", "search_engine"),
+  @("github", "community"),
+  @("reddit", "community"),
+  @("direct", "direct")
+)
+foreach ($sd in $srcDefs) {
+  $cnt = Get-Abacus "src_$($sd[0])"
+  if ($cnt -gt 0) {
+    $sk = "$($sd[0])|$($sd[1])"
+    if ($cnt -gt ([int]$byAgent[$sk])) { $byAgent[$sk] = $cnt }
+  }
+}
 
-    if ($etype -eq "bot_crawl") {
-      $kpis["total_bot_crawls"] = ([int]$kpis["total_bot_crawls"]) + 1
-      $dailyBots[$day] = ([int]$dailyBots[$day]) + 1
-      $bk = "$src|$bf"
-      $byBot[$bk] = ([int]$byBot[$bk]) + 1
-      $bySurface[$surf] = ([int]$bySurface[$surf]) + 1
-      $recentBots.Insert(0, [ordered]@{ ts = $ts; bot_name = $src; bot_family = $bf; path = $(if ($lang -eq "en" -and -not $slug.StartsWith("en/")) { "/en/$slug.html" } else { "/$slug.html" }); surface_type = $surf })
-    } else {
-      if (-not $dailyHuman.ContainsKey($day)) {
-        $dailyHuman[$day] = [ordered]@{ day = $day; human_views = 0; ai_referrals = 0; deeplinks = 0 }
-      } else {
-        $curD = $dailyHuman[$day]
-        $dailyHuman[$day] = [ordered]@{ day = $day; human_views = [int]$curD.human_views; ai_referrals = [int]$curD.ai_referrals; deeplinks = [int]$curD.deeplinks }
-      }
-      $tk = "$slug|$lang"
-      if (-not $topTools.ContainsKey($tk)) {
-        $topTools[$tk] = [ordered]@{ slug = $slug; lang = $lang; views = 0; ai_views = 0; deeplinks = 0; copies = 0 }
-      } else {
-        $curT = $topTools[$tk]
-        $topTools[$tk] = [ordered]@{ slug = $slug; lang = $lang; views = [int]$curT.views; ai_views = [int]$curT.ai_views; deeplinks = [int]$curT.deeplinks; copies = [int]$curT.copies }
-      }
+# Sync surfaces
+foreach ($sf in @("ko_tool","en_tool","hub","ko_directory","en_directory")) {
+  $cnt = Get-Abacus "surf_$sf"
+  if ($cnt -gt 0 -and $cnt -gt ([int]$bySurface[$sf])) { $bySurface[$sf] = $cnt }
+}
+if (([int]$kpis["noscript_bot_crawls"]) -gt 0) {
+  $bySurface["noscript_pixel"] = [Math]::Max(([int]$bySurface["noscript_pixel"]), ([int]$kpis["noscript_bot_crawls"]))
+}
 
-      if ($etype -eq "pageview") {
-        if ($wd -eq 1) {
-          $kpis["headless_browser_visits"] = ([int]$kpis["headless_browser_visits"]) + 1
-          $kpis["total_bot_crawls"] = ([int]$kpis["total_bot_crawls"]) + 1
-          $dailyBots[$day] = ([int]$dailyBots[$day]) + 1
-          $byBot["$src|headless"] = ([int]$byBot["$src|headless"]) + 1
-          $bySurface[$surf] = ([int]$bySurface[$surf]) + 1
-        } else {
-          $kpis["total_human_pageviews"] = ([int]$kpis["total_human_pageviews"]) + 1
-          if ($ch -ne "internal_nav") { $kpis["external_human_visits"] = ([int]$kpis["external_human_visits"]) + 1 }
-          if ($lang -eq "en") { $kpis["en_pageviews"] = ([int]$kpis["en_pageviews"]) + 1 }
-          $dailyHuman[$day].human_views++
-          $topTools[$tk].views++
-          if ($ch -in @("web_ai_agent","dark_agent_deeplink","webmcp_inbrowser")) {
-            $kpis["ai_referred_human_visits"] = ([int]$kpis["ai_referred_human_visits"]) + 1
-            $dailyHuman[$day].ai_referrals++
-            $topTools[$tk].ai_views++
-          }
-          if ($ch -eq "dark_agent_deeplink") { $kpis["dark_agent_visits"] = ([int]$kpis["dark_agent_visits"]) + 1 }
-          if ($ch -ne "internal_nav") {
-            $ak = "$src|$ch"
-            $byAgent[$ak] = ([int]$byAgent[$ak]) + 1
-          }
-        }
-      } elseif ($etype -eq "deeplink_hydrated") {
-        $kpis["deeplink_hydrations"] = ([int]$kpis["deeplink_hydrations"]) + 1
-        $dailyHuman[$day].deeplinks++
-        $topTools[$tk].deeplinks++
-        if ($pk) { $topParams[$pk] = ([int]$topParams[$pk]) + 1 }
-      } elseif ($etype -in @("copy_markdown","copy_deeplink")) {
-        $kpis["viral_copies"] = ([int]$kpis["viral_copies"]) + 1
-        $topTools[$tk].copies++
-      } elseif ($etype -eq "webmcp_execute") {
-        $kpis["webmcp_calls"] = ([int]$kpis["webmcp_calls"]) + 1
-      }
-      $recentEvents.Insert(0, [ordered]@{ ts = $ts; event_type = $etype; slug = $slug; lang = $lang; channel = $ch; source_name = $src; param_count = $pc; has_compare = $cmp })
+# Sync flagship high-CPC calculators leaderboard
+$priorityTools = @(
+  @("llm-budget","ko"), @("llm-budget","en"),
+  @("agent-search-cost","ko"), @("agent-search-cost","en"),
+  @("prompt-cache-cost","ko"), @("prompt-cache-cost","en"),
+  @("salary-net-pay","ko"), @("salary-net-pay","en"),
+  @("severance-pay","ko"), @("severance-pay","en"),
+  @("home-acquisition-tax","ko"), @("home-acquisition-tax","en"),
+  @("unemployment-benefit","ko"), @("annual-leave-pay","ko"), @("capital-gains-check","ko"),
+  @("korea-transit-pass","ko"), @("korea-transit-pass","en"),
+  @("korea-tax-refund","ko"), @("korea-tax-refund","en"),
+  @("isa-tax-compare","ko"), @("jeonse-vs-wolse","ko"), @("loan-prepay-break","ko"), @("savings-pair","ko")
+)
+foreach ($pt in $priorityTools) {
+  $sl = $pt[0]; $lg = $pt[1]
+  $vw = Get-Abacus "t_${lg}_${sl}"
+  $dl = Get-Abacus "td_${lg}_${sl}"
+  $cp = Get-Abacus "tc_${lg}_${sl}"
+  if ($vw -gt 0 -or $dl -gt 0 -or $cp -gt 0) {
+    $tk = "$sl|$lg"
+    $prevT = if ($topTools.ContainsKey($tk)) { $topTools[$tk] } else { $null }
+    $topTools[$tk] = [ordered]@{
+      slug      = $sl
+      lang      = $lg
+      views     = [Math]::Max($vw, $(if ($prevT) { [int]$prevT.views } else { 0 }))
+      ai_views  = $(if ($prevT) { [int]$prevT.ai_views } else { 0 })
+      deeplinks = [Math]::Max($dl, $(if ($prevT) { [int]$prevT.deeplinks } else { 0 }))
+      copies    = [Math]::Max($cp, $(if ($prevT) { [int]$prevT.copies } else { 0 }))
     }
   }
-} catch {
-  Write-Host "[WARN] ntfy poll error: $($_.Exception.Message)"
 }
 
-# Reconcile lifetime Abacus counters (including <noscript> non-JS bot hits!)
-$abacusChanged = $false
-if ($ns) {
-  $map = @{
-    pv_total       = "total_human_pageviews"
-    ext_total      = "external_human_visits"
-    ai_total       = "ai_referred_human_visits"
-    dark_total     = "dark_agent_visits"
-    headless_total = "headless_browser_visits"
-    bot_total      = "total_bot_crawls"
-    bot_noscript   = "noscript_bot_crawls"
-    deep_total     = "deeplink_hydrations"
-    copy_total     = "viral_copies"
-    webmcp_total   = "webmcp_calls"
-    en_total       = "en_pageviews"
-  }
-  foreach ($ak in $map.Keys) {
-    try {
-      $r = Invoke-RestMethod -Uri "https://abacus.jasoncameron.dev/get/$ns/$ak" -TimeoutSec 8
-      $val = [int]($r.value)
-      $targetField = $map[$ak]
-      if ($val -gt ([int]$kpis[$targetField])) {
-        $kpis[$targetField] = $val
-        $abacusChanged = $true
-      }
-    } catch {}
-  }
+$todayKey = (Get-Date).ToUniversalTime().ToString("yyyy-MM-dd")
+$sumBotDays = 0
+foreach ($bv in $dailyBots.Values) { $sumBotDays += [int]$bv }
+if (([int]$kpis["total_bot_crawls"]) -gt $sumBotDays) {
+  $dailyBots[$todayKey] = ([int]$dailyBots[$todayKey]) + (([int]$kpis["total_bot_crawls"]) - $sumBotDays)
 }
 
-if ($seenList.Count -gt 2000) {
-  $seenList = $seenList.GetRange($seenList.Count - 2000, 2000)
+$ghTraffic = if ($snap.githubTraffic) { $snap.githubTraffic } else { [ordered]@{ views14d = 0; uniqueVisitors14d = 0; clones14d = 0; uniqueCloners14d = 0 } }
+if ($env:GH_TRAFFIC_TOKEN) {
+  try {
+    $ghH = @{ Authorization = "Bearer $($env:GH_TRAFFIC_TOKEN)"; Accept = "application/vnd.github+json" }
+    $vwRes = Invoke-RestMethod -Uri "https://api.github.com/repos/minstar/haru-tools/traffic/views" -Headers $ghH -TimeoutSec 10
+    $clRes = Invoke-RestMethod -Uri "https://api.github.com/repos/minstar/haru-tools/traffic/clones" -Headers $ghH -TimeoutSec 10
+    $ghTraffic = [ordered]@{
+      views14d          = [int]$vwRes.count
+      uniqueVisitors14d = [int]$vwRes.uniques
+      clones14d         = [int]$clRes.count
+      uniqueCloners14d  = [int]$clRes.uniques
+    }
+  } catch {}
 }
-while ($recentEvents.Count -gt 40) { $recentEvents.RemoveAt($recentEvents.Count - 1) }
-while ($recentBots.Count -gt 40) { $recentBots.RemoveAt($recentBots.Count - 1) }
 
-if ($newCount -gt 0 -or $abacusChanged) {
-  $outDoc = [ordered]@{
-    schema_version   = "1.0"
-    mode             = "zero_cloudflare_rollup"
-    updatedAt        = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
-    counterNamespace = $ns
-    streamTopic      = $topic
-    githubTraffic    = $(if ($snap.githubTraffic) { $snap.githubTraffic } else { [ordered]@{ views14d = 0; uniqueVisitors14d = 0; clones14d = 0; uniqueCloners14d = 0 } })
-    seenEventIds     = @($seenList.ToArray())
-    kpis             = $kpis
-    dailyHuman       = $dailyHuman
-    dailyBots        = $dailyBots
-    byAgent          = $byAgent
-    byBot            = $byBot
-    bySurface        = $bySurface
-    topTools         = $topTools
-    topParams        = $topParams
-    recentEvents     = @($recentEvents.ToArray())
-    recentBots       = @($recentBots.ToArray())
-  }
-  [System.IO.File]::WriteAllText($snapPath, (($outDoc | ConvertTo-Json -Depth 10) + "`n"), $utf8NoBom)
-  Write-Host "[OK] Merged $newCount new stream events (Abacus updated=$abacusChanged) into api/v1/telemetry-snapshot.json"
-} else {
-  Write-Host "[NOOP] No new telemetry events since last snapshot."
+$outDoc = [ordered]@{
+  schema_version   = "1.1"
+  mode             = "zero_cloudflare_abacus_rollup"
+  updatedAt        = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+  counterNamespace = $ns
+  githubTraffic    = $ghTraffic
+  kpis             = $kpis
+  dailyHuman       = $dailyHuman
+  dailyBots        = $dailyBots
+  byAgent          = $byAgent
+  byBot            = $byBot
+  bySurface        = $bySurface
+  topTools         = $topTools
+  topParams        = $(if ($snap.topParams) { $snap.topParams } else { @{} })
+  recentEvents     = @($(if ($snap.recentEvents) { $snap.recentEvents } else { @() }))
+  recentBots       = @($(if ($snap.recentBots) { $snap.recentBots } else { @() }))
 }
+[System.IO.File]::WriteAllText($snapPath, (($outDoc | ConvertTo-Json -Depth 10) + "`n"), $utf8NoBom)
+Write-Host "[OK] Synced Zero-Cloudflare Abacus counters into api/v1/telemetry-snapshot.json (bot_total=$($kpis['total_bot_crawls']), pv_total=$($kpis['total_human_pageviews']))"

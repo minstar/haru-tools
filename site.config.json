@@ -7,7 +7,6 @@
     "bingVerifyCode":  "",
     "verifiedMonth":  "2026-12",
     "counterNamespace":  "haru-tools-minstar-v1",
-    "streamTopic":  "haru-tools-live-a7f9c4e2",
     "statsEndpoint":  "",
     "adsenseClient":  "",
     "adsensePublisherId":  "",
@@ -17,5 +16,6 @@
                          "directoryMid":  ""
                      },
     "gaMeasurementId":  "",
-    "updatedAt":  "2026-12-29"
+    "updatedAt":  "2026-12-29",
+    "streamTopic":  "haru-tools-live-a7f9c4e2"
 }
