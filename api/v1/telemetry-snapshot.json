@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
   "mode": "zero_cloudflare_abacus_rollup",
-  "updatedAt": "2026-12-29T15:14:18Z",
+  "updatedAt": "2026-12-29T23:47:03Z",
   "counterNamespace": "haru-tools-minstar-v1",
   "githubTraffic": {
     "views14d": 40,
@@ -10,17 +10,17 @@
     "uniqueCloners14d": 29
   },
   "kpis": {
-    "webmcp_calls": 0,
-    "total_bot_crawls": 2,
-    "headless_browser_visits": 2,
+    "dark_agent_visits": 0,
+    "total_human_pageviews": 12,
     "noscript_bot_crawls": 0,
     "viral_copies": 0,
+    "deeplink_hydrations": 0,
     "external_human_visits": 10,
-    "total_human_pageviews": 12,
     "en_pageviews": 0,
-    "dark_agent_visits": 0,
+    "headless_browser_visits": 2,
+    "total_bot_crawls": 2,
     "ai_referred_human_visits": 0,
-    "deeplink_hydrations": 0
+    "webmcp_calls": 0
   },
   "dailyHuman": {
     "2026-12-29": {
@@ -29,20 +29,8 @@
       "ai_referrals": 0,
       "deeplinks": 0
     },
-    "2026-12-26": {
-      "day": "2026-12-26",
-      "human_views": 0,
-      "ai_referrals": 0,
-      "deeplinks": 0
-    },
-    "2026-12-28": {
-      "day": "2026-12-28",
-      "human_views": 0,
-      "ai_referrals": 0,
-      "deeplinks": 0
-    },
-    "2026-12-24": {
-      "day": "2026-12-24",
+    "2026-12-23": {
+      "day": "2026-12-23",
       "human_views": 0,
       "ai_referrals": 0,
       "deeplinks": 0
@@ -53,8 +41,20 @@
       "ai_referrals": 0,
       "deeplinks": 0
     },
-    "2026-12-23": {
-      "day": "2026-12-23",
+    "2026-12-24": {
+      "day": "2026-12-24",
+      "human_views": 0,
+      "ai_referrals": 0,
+      "deeplinks": 0
+    },
+    "2026-12-28": {
+      "day": "2026-12-28",
+      "human_views": 0,
+      "ai_referrals": 0,
+      "deeplinks": 0
+    },
+    "2026-12-26": {
+      "day": "2026-12-26",
       "human_views": 0,
       "ai_referrals": 0,
       "deeplinks": 0
