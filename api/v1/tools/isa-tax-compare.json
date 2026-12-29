@@ -1,0 +1,112 @@
+{
+  "id": 104,
+  "slug": "isa-tax-compare",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "금융·저축",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
+  "has_english_twin": false,
+  "ko": {
+        "title": "절세계좌 명세서 · 일반계좌와 ISA 손익통산·비과세 세후 비교",
+        "short_name": "절세계좌 명세서",
+        "question": "배당 수익과 손실이 섞였을 때 ISA는 세금을 얼마나 줄여 줄까요?",
+        "description": "일반계좌는 손실(-150만)이 나도 배당·해외ETF 이익(550만) 전체에 15.4%(84.7만 원)를 과세하지만, ISA는 손익통산 후 200만·400만 비과세와 9.9% 분리과세로 세액을 76.6%(64.9만 원) 줄입니다. 내 세후 수익을 비교하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/isa-tax-compare.html",
+        "url_template": "https://minstar.github.io/haru-tools/isa-tax-compare.html?isa_type={isa_type}&div_gain={div_gain}&etf_loss={etf_loss}&kr_stock_gain={kr_stock_gain}&normal_tax={normal_tax}&isa_excess_tax={isa_excess_tax}&compare=1",
+        "query_template": "isa_type={isa_type}&div_gain={div_gain}&etf_loss={etf_loss}&kr_stock_gain={kr_stock_gain}&normal_tax={normal_tax}&isa_excess_tax={isa_excess_tax}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/isa-tax-compare.html?isa_type=0&div_gain=5500000&etf_loss=1500000&kr_stock_gain=1000000&normal_tax=15.4&isa_excess_tax=9.9&compare=1",
+        "default_results": [
+                    "세전 계좌 전체 순손익: 5,000,000원 (국내주식 차익 1,000,000원 포함)",
+                    "일반계좌 예상 세금 (손익통산 불가): 847,000원",
+                    "ISA 손익통산 후 과세표준: 4,000,000원 → 비과세 공제 후 2,000,000원",
+                    "ISA 예상 분리과세 세액: 198,000원",
+                    "ISA 절세 금액 (일반 − ISA): 649,000원 절세 (76.6% 감소)",
+                    "세후 실질 순수익 (일반 → ISA): 4,153,000원 → 4,802,000원"
+                  ],
+        "citation_markdown": "[절세계좌 명세서 · 일반계좌와 ISA 손익통산·비과세 세후 비교 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/isa-tax-compare.html?isa_type=0&div_gain=5500000&etf_loss=1500000&kr_stock_gain=1000000&normal_tax=15.4&isa_excess_tax=9.9&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "isa_type",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "ISA 유형",
+              "options": "0=일반형 (비과세 200만 원), 1=서민·농어민형 (비과세 400만 원)"
+            },
+            {
+              "index": 1,
+              "param": "div_gain",
+              "type": "number",
+              "default": "5500000",
+              "unit": "원",
+              "label": "과세 대상 배당·이자·해외ETF 수익 합계",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 2,
+              "param": "etf_loss",
+              "type": "number",
+              "default": "1500000",
+              "unit": "원",
+              "label": "계좌 내 과세형 ETF·펀드 평가/매매 손실 합계",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 3,
+              "param": "kr_stock_gain",
+              "type": "number",
+              "default": "1000000",
+              "unit": "원",
+              "label": "국내 상장주식 매매차익 (소액주주 비과세 항목)",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 4,
+              "param": "normal_tax",
+              "type": "number",
+              "default": "15.4",
+              "unit": "%",
+              "label": "일반계좌 배당·이자 원천징수 세율",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 5,
+              "param": "isa_excess_tax",
+              "type": "number",
+              "default": "9.9",
+              "unit": "%",
+              "label": "ISA 비과세 초과분 분리과세 세율",
+              "min": null,
+              "max": null,
+              "step": null
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

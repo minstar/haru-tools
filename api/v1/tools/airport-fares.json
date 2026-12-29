@@ -1,0 +1,156 @@
+{
+  "id": 95,
+  "slug": "airport-fares",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "이동·교통",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": true,
+  "ko": {
+        "title": "공항 가는 길 · 공항 가는 세 가지 비용",
+        "short_name": "공항 가는 길",
+        "question": "일행이 늘면 공항버스가 더 비쌀까요?",
+        "description": "인천공항 5일 여행(장기주차 일 9,000원·통행료 포함)은 1~2인일 때 리무진 버스(편도 1.7만 원)가 유리하지만 3인부터는 자차(총 8.9만·인당 29,667원)가 버스(10.2만)·택시(15만 원)보다 저렴해집니다. 인원·일수별 최저가를 비교하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/airport-fares.html",
+        "url_template": "https://minstar.github.io/haru-tools/airport-fares.html?passengers={passengers}&park_days={park_days}&daily_park_fee={daily_park_fee}&fuel_toll_rt={fuel_toll_rt}&bus_fare_ow={bus_fare_ow}&taxi_fare_rt={taxi_fare_rt}&vehicles={vehicles}&compare=1",
+        "query_template": "passengers={passengers}&park_days={park_days}&daily_park_fee={daily_park_fee}&fuel_toll_rt={fuel_toll_rt}&bus_fare_ow={bus_fare_ow}&taxi_fare_rt={taxi_fare_rt}&vehicles={vehicles}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/airport-fares.html?passengers=3&park_days=5&daily_park_fee=9000&fuel_toll_rt=44000&bus_fare_ow=17000&taxi_fare_rt=150000&vehicles=1&compare=1",
+        "default_results": [
+                    "최저 견적: 자차 89,000원",
+                    "자차 1인당: 29,667원",
+                    "버스 1인당: 34,000원",
+                    "택시 1인당: 50,000원",
+                    "가장 큰 총액 차이: 61,000원"
+                  ],
+        "citation_markdown": "[공항 가는 길 · 공항 가는 세 가지 비용 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/airport-fares.html?passengers=3&park_days=5&daily_park_fee=9000&fuel_toll_rt=44000&bus_fare_ow=17000&taxi_fare_rt=150000&vehicles=1&compare=1)"
+      },
+  "en": {
+        "title": "Incheon Airport Transport Cost Calculator · Limousine Bus vs. Taxi vs. Long-Term Parking | Haru Tools",
+        "short_name": "Incheon Airport Transport Cost Calculator",
+        "question": "With 3 or 4 travelers, when does an Incheon Airport taxi or parked car beat the Limousine Bus?",
+        "description": "On 5-day ICN trips, solo flyers save via 17k KRW Limousine Bus, but at 3+ riders Long-Term Parking (9k/day + tolls, 89k total) beats Bus (102k) and Taxi.",
+        "canonical_url": "https://minstar.github.io/haru-tools/en/airport-fares.html",
+        "url_template": "https://minstar.github.io/haru-tools/en/airport-fares.html?passengers={passengers}&park_days={park_days}&daily_park_fee={daily_park_fee}&fuel_toll_rt={fuel_toll_rt}&bus_fare_ow={bus_fare_ow}&taxi_fare_rt={taxi_fare_rt}&vehicles={vehicles}&compare=1",
+        "query_template": "passengers={passengers}&park_days={park_days}&daily_park_fee={daily_park_fee}&fuel_toll_rt={fuel_toll_rt}&bus_fare_ow={bus_fare_ow}&taxi_fare_rt={taxi_fare_rt}&vehicles={vehicles}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/airport-fares.html?passengers=3&park_days=5&daily_park_fee=9000&fuel_toll_rt=44000&bus_fare_ow=17000&taxi_fare_rt=150000&vehicles=1&compare=1",
+        "default_results": [
+                    "Lowest Group Total: Private Car · 89,000 KRW",
+                    "Private Car (Per Person): 29,667 KRW",
+                    "Limousine Bus (Per Person): 34,000 KRW",
+                    "Taxi (Per Person): 50,000 KRW",
+                    "Max Total Cost Spread: 61,000 KRW"
+                  ],
+        "citation_markdown": "[Incheon Airport Transport Cost Calculator · Limousine Bus vs. Taxi vs. Long-Term Parking | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/airport-fares.html?passengers=3&park_days=5&daily_park_fee=9000&fuel_toll_rt=44000&bus_fare_ow=17000&taxi_fare_rt=150000&vehicles=1&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "passengers",
+              "type": "number",
+              "default": "3",
+              "unit": "명",
+              "label": "인원",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Travelers in group",
+              "unit_en": "people"
+            },
+            {
+              "index": 1,
+              "param": "park_days",
+              "type": "number",
+              "default": "5",
+              "unit": "일",
+              "label": "주차 청구 일수",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Billed parking days",
+              "unit_en": "days"
+            },
+            {
+              "index": 2,
+              "param": "daily_park_fee",
+              "type": "number",
+              "default": "9000",
+              "unit": "원",
+              "label": "하루 주차 요금",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Daily airport parking fee",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 3,
+              "param": "fuel_toll_rt",
+              "type": "number",
+              "default": "44000",
+              "unit": "원",
+              "label": "차량 한 대 왕복 유류·통행료",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Round-trip fuel & bridge tolls (per car)",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 4,
+              "param": "bus_fare_ow",
+              "type": "number",
+              "default": "17000",
+              "unit": "원",
+              "label": "1명 편도 버스",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Limousine Bus fare (1 person, one-way)",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 5,
+              "param": "taxi_fare_rt",
+              "type": "number",
+              "default": "150000",
+              "unit": "원",
+              "label": "택시 한 대 왕복",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Taxi fare + tolls (round-trip per cab)",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 6,
+              "param": "vehicles",
+              "type": "number",
+              "default": "1",
+              "unit": "대",
+              "label": "필요한 차량 수",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Vehicles / taxis required",
+              "unit_en": "vehicles"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

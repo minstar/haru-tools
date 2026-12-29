@@ -1,0 +1,103 @@
+{
+  "id": 6,
+  "slug": "installment-months",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "금융·저축",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
+  "has_english_twin": false,
+  "ko": {
+        "title": "적금 한 칸 · 적금 한 회차의 이자와 만기액",
+        "short_name": "적금 한 칸",
+        "question": "첫 달에 넣은 돈은 이자가 몇 배일까요?",
+        "description": "12개월 정액적금은 첫 회차(12개월 부리)와 마지막 회차(1개월) 이자가 12배 차이 나 총 이자 적수가 78개월(예금의 54.17%)에 그치며 기간이 길수록 예금 환산율이 낮아집니다. 회차별 이자와 세후 만기액을 확인하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/installment-months.html",
+        "url_template": "https://minstar.github.io/haru-tools/installment-months.html?monthly={monthly}&months={months}&annual_rate={annual_rate}&tax_rate={tax_rate}&target_round={target_round}&compare=1",
+        "query_template": "monthly={monthly}&months={months}&annual_rate={annual_rate}&tax_rate={tax_rate}&target_round={target_round}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/installment-months.html?monthly=300000&months=12&annual_rate=4&tax_rate=15.4&target_round=6&compare=1",
+        "default_results": [
+                    "세후 만기 추정액: 3,665,988원",
+                    "누적 납입 원금: 3,600,000원",
+                    "세전 이자 합계: 78,000원",
+                    "6회차 이자 발생 기간: 7개월",
+                    "6회차의 세전 이자: 7,000원",
+                    "첫 회와 마지막 회 이자: 12,000원 · 1,000원"
+                  ],
+        "citation_markdown": "[적금 한 칸 · 적금 한 회차의 이자와 만기액 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/installment-months.html?monthly=300000&months=12&annual_rate=4&tax_rate=15.4&target_round=6&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "monthly",
+              "type": "number",
+              "default": "300000",
+              "unit": "원",
+              "label": "매월 초 납입액",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 1,
+              "param": "months",
+              "type": "number",
+              "default": "12",
+              "unit": "개월",
+              "label": "전체 납입 기간",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 2,
+              "param": "annual_rate",
+              "type": "number",
+              "default": "4",
+              "unit": "연 %",
+              "label": "연 단리 금리",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 3,
+              "param": "tax_rate",
+              "type": "number",
+              "default": "15.4",
+              "unit": "%",
+              "label": "이자에 적용할 가정 세율",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 4,
+              "param": "target_round",
+              "type": "number",
+              "default": "6",
+              "unit": "회차",
+              "label": "살펴볼 납입 회차",
+              "min": null,
+              "max": null,
+              "step": null
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

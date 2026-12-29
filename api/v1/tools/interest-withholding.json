@@ -1,0 +1,91 @@
+{
+  "id": 11,
+  "slug": "interest-withholding",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "금융·저축",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
+  "has_english_twin": false,
+  "ko": {
+        "title": "이자 명세서 · 예금 이자에서 빠지는 두 세금",
+        "short_name": "이자 명세서",
+        "question": "통장에 찍힌 이자와 계산이 맞을까요?",
+        "description": "예금 원천징수 15.4%는 소득세 14%와 지방소득세(소득세의 10%)를 각각 원단위 절사해 빼므로(상호금융 세금우대는 농특세 1.4%), 소액·월지급 이자일수록 단순 계산과 실입금액이 달라집니다. 통장 명세서 차액을 검산하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/interest-withholding.html",
+        "url_template": "https://minstar.github.io/haru-tools/interest-withholding.html?gross_interest={gross_interest}&income_tax_rate={income_tax_rate}&local_tax_ratio={local_tax_ratio}&actual_net_interest={actual_net_interest}&compare=1",
+        "query_template": "gross_interest={gross_interest}&income_tax_rate={income_tax_rate}&local_tax_ratio={local_tax_ratio}&actual_net_interest={actual_net_interest}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/interest-withholding.html?gross_interest=200000&income_tax_rate=14&local_tax_ratio=10&actual_net_interest=169200&compare=1",
+        "default_results": [
+                    "세후 이자 추정: 169,200원",
+                    "이자소득세: 28,000원",
+                    "지방소득세: 2,800원",
+                    "세전 이자 대비 세율: 15.4%",
+                    "실제 입금액 − 추정액: 0원"
+                  ],
+        "citation_markdown": "[이자 명세서 · 예금 이자에서 빠지는 두 세금 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/interest-withholding.html?gross_interest=200000&income_tax_rate=14&local_tax_ratio=10&actual_net_interest=169200&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "gross_interest",
+              "type": "number",
+              "default": "200000",
+              "unit": "원",
+              "label": "세전 이자",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 1,
+              "param": "income_tax_rate",
+              "type": "number",
+              "default": "14",
+              "unit": "%",
+              "label": "이자에 대한 소득세율",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 2,
+              "param": "local_tax_ratio",
+              "type": "number",
+              "default": "10",
+              "unit": "%",
+              "label": "소득세액에 대한 지방세율",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 3,
+              "param": "actual_net_interest",
+              "type": "number",
+              "default": "169200",
+              "unit": "원",
+              "label": "명세서의 실제 입금 이자",
+              "min": null,
+              "max": null,
+              "step": null
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

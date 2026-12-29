@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "name": "haru-tools",
+  "display_name": "Haru Tools (하루도구) - URL-as-API Calculators & Statutory Benchmarks",
+  "version": "1.1.0",
+  "verified_at": "2026-12-29",
+  "description": "Zero-backend bilingual (KO/EN) calculators and statutory benchmarks for Korean personal finance, Seoul housing, AI/Cloud FinOps, and Korea Inbound Travel. Exposes a local stdio MCP server (mcp-server/), CLI Agent Skills (skills/), in-browser WebMCP tools (navigator.modelContext), and CORS-enabled static JSON endpoints (/api/v1/).",
+  "homepage": "https://minstar.github.io/haru-tools/",
+  "repository": "https://github.com/minstar/haru-tools",
+  "mcp_server": {
+            "path": "mcp-server/",
+            "repository_url": "https://github.com/minstar/haru-tools/tree/main/mcp-server",
+            "transport": "stdio",
+            "runtime": "node"
+          },
+  "skills": {
+          "path": "skills/",
+          "repository_url": "https://github.com/minstar/haru-tools/tree/main/skills",
+          "targets": [
+                  "Claude Code",
+                  "Codex",
+                  "Cursor",
+                  "Windsurf",
+                  "Cline",
+                  "Antigravity"
+                ]
+        },
+  "webmcp": {
+          "enabled": true,
+          "browser_api": "navigator.modelContext",
+          "tool_pattern": "calculate_{slug}"
+        },
+  "discovery": {
+           "api_index": "https://minstar.github.io/haru-tools/api/v1/index.json",
+           "benchmarks": "https://minstar.github.io/haru-tools/api/v1/benchmarks.json",
+           "tool_template": "https://minstar.github.io/haru-tools/api/v1/tools/{slug}.json",
+           "llms_txt": "https://minstar.github.io/haru-tools/llms.txt",
+           "llms_full_txt": "https://minstar.github.io/haru-tools/llms-full.txt",
+           "en_llms_txt": "https://minstar.github.io/haru-tools/en/llms.txt",
+           "openapi_json": "https://minstar.github.io/haru-tools/openapi.json",
+           "ai_plugin_json": "https://minstar.github.io/haru-tools/.well-known/ai-plugin.json",
+           "atom_feed": "https://minstar.github.io/haru-tools/feed.xml",
+           "json_feed": "https://minstar.github.io/haru-tools/feed.json"
+         },
+  "handoff_protocol": {
+               "compare_flag": "compare=1",
+               "ko_template": "https://minstar.github.io/haru-tools/{slug}.html?{params}&compare=1",
+               "en_template": "https://minstar.github.io/haru-tools/en/{slug}.html?{params}&compare=1"
+             }
+}

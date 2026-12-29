@@ -1,0 +1,122 @@
+{
+  "id": 71,
+  "slug": "workshop-budget",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "가족·문화",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": false,
+  "ko": {
+        "title": "가족 공방 장부 · 가족 공방 참가비 계산",
+        "short_name": "가족 공방 장부",
+        "question": "부모가 옆에서 돕기만 해도 참가비가 들까요?",
+        "description": "공방 안내문에서 체험비와 재료비가 각각 사람 수 기준인지 작품 수 기준인지 확인한 뒤 총액을 비교하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/workshop-budget.html",
+        "url_template": "https://minstar.github.io/haru-tools/workshop-budget.html?participants={participants}&observers={observers}&fee_per_participant={fee_per_participant}&fee_per_observer={fee_per_observer}&material_basis={material_basis}&material_unit_fee={material_unit_fee}&piece_count={piece_count}&compare=1",
+        "query_template": "participants={participants}&observers={observers}&fee_per_participant={fee_per_participant}&fee_per_observer={fee_per_observer}&material_basis={material_basis}&material_unit_fee={material_unit_fee}&piece_count={piece_count}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/workshop-budget.html?participants=2&observers=1&fee_per_participant=12000&fee_per_observer=0&material_basis=0&material_unit_fee=5000&piece_count=3&compare=1",
+        "default_results": [
+                    "예상 합계: 39,000원",
+                    "체험: 2명 · 24,000원",
+                    "참관: 1명 · 0원",
+                    "재료: 5,000원 × 3 = 15,000원",
+                    "신청 전: 한 사람이 여러 작품을 만들거나 함께 만들어도 되는지 확인하세요."
+                  ],
+        "citation_markdown": "[가족 공방 장부 · 가족 공방 참가비 계산 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/workshop-budget.html?participants=2&observers=1&fee_per_participant=12000&fee_per_observer=0&material_basis=0&material_unit_fee=5000&piece_count=3&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "participants",
+              "type": "number",
+              "default": "2",
+              "unit": "명",
+              "label": "체험 참가자",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 1,
+              "param": "observers",
+              "type": "number",
+              "default": "1",
+              "unit": "명",
+              "label": "참관만 하는 보호자",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 2,
+              "param": "fee_per_participant",
+              "type": "number",
+              "default": "12000",
+              "unit": "원",
+              "label": "참가자 한 명당 체험비",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 3,
+              "param": "fee_per_observer",
+              "type": "number",
+              "default": "0",
+              "unit": "원",
+              "label": "보호자 한 명당 참관비",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 4,
+              "param": "material_basis",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "재료비 표시",
+              "options": "0=작품당 별도, 1=참가자마다 별도, 2=팀 전체에 한 번, 3=체험비에 포함, 4=기재되지 않음"
+            },
+            {
+              "index": 5,
+              "param": "material_unit_fee",
+              "type": "number",
+              "default": "5000",
+              "unit": "원",
+              "label": "재료비 단가",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 6,
+              "param": "piece_count",
+              "type": "number",
+              "default": "3",
+              "unit": "개",
+              "label": "만들 작품",
+              "min": null,
+              "max": null,
+              "step": null
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

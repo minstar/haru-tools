@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주거·전월세·입주 비용 플레이북 · 전세대출 vs 월세·중개보수·전세보증·관리비 통합 가이드 · 하루도구</title>
+<meta name="description" content="전세대출 이자·반환보증료·기회비용과 반전세·월세 세액공제(15%·17%) 월 실부담 비교부터 서울 중개보수 상한(0.3~0.5%), 전세반환보증 서류 일정, 청년 이사비 증빙, 전용면적당 관리비·서울 통근비 최적화까지 3단계로 점검하는 주거·생활비 플레이북입니다.">
+<link rel="canonical" href="https://minstar.github.io/haru-tools/hub-housing-living.html">
+<meta name="theme-color" content="#8c510d">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="article:modified_time" content="2026-12-29">
+<meta property="og:title" content="주거·전월세·입주 비용 플레이북 · 전세대출 vs 월세·중개보수·전세보증·관리비 통합 가이드">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://minstar.github.io/haru-tools/hub-housing-living.html">
+<meta property="og:description" content="전세대출 vs 월세 세액공제 손익분기, 서울 복비 상한, 전세보증 서류 역산, 청년 이사비·관리비·통근비까지 13개 주거 시뮬레이터 통합 가이드.">
+<meta property="og:image" content="https://minstar.github.io/haru-tools/cover.webp">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="haru.css">
+<link rel="stylesheet" href="hub.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://minstar.github.io/haru-tools/hub-housing-living.html#webpage",
+      "url": "https://minstar.github.io/haru-tools/hub-housing-living.html",
+      "name": "주거·전월세·입주 비용 플레이북 · 전세대출 vs 월세·중개보수·전세보증·관리비 통합 가이드",
+      "description": "전세대출 이자·전세보증료 vs 반전세·월세 세액공제 월 실부담 판정, 서울 주택 임대차 중개보수 상한 및 전세반환보증 서류 역산, 청년 이사비 증빙과 전용면적당 관리비·통근비·생활 고정비 최적화를 단계별로 안내하는 주거 플레이북입니다.",
+      "inLanguage": "ko-KR",
+      "dateModified": "2026-12-29",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "하루도구 · Haru Tools",
+        "url": "https://minstar.github.io/haru-tools/"
+      },
+      "mainEntity": {
+        "@id": "https://minstar.github.io/haru-tools/hub-housing-living.html#tool-list"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://minstar.github.io/haru-tools/hub-housing-living.html#tool-list",
+      "name": "주거·전월세·생활 고정비 시뮬레이터 13종",
+      "numberOfItems": 13,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "전월세 저울 · 전세대출 이자·보증료와 월세·세액공제 월 실부담 비교",
+          "description": "동일 자기자본 기준으로 전세대출 이자·보증료·예금 기회비용과 월세·연말정산 월세 세액공제(15%·17%)를 합산해 손익분기 월세를 계산합니다.",
+          "url": "https://minstar.github.io/haru-tools/jeonse-vs-wolse.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "월세 바꿔보기 · 보증금과 월세의 교환 비율",
+          "description": "보증금을 높이고 월세를 낮추는 두 계약 조건 사이의 연 환산 전환율과 기준 금리 차이를 구합니다.",
+          "url": "https://minstar.github.io/haru-tools/rent-exchange.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "월세살이 장부 · 두 집의 입주 자금과 거주비",
+          "description": "돌려받을 보증금과 소멸성 지출(월세·관리비·중개보수·이사비)을 분리해 입주 첫날 필요 자금과 총 거주 비용을 비교합니다.",
+          "url": "https://minstar.github.io/haru-tools/rent-cashbook.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "서울 복비 수첩 · 서울 주택 임대차 중개보수 상한",
+          "description": "서울 주택 전월세 환산보증금을 기준으로 법정 상한요율(0.3~0.6%)과 구간 한도액, 중개사 제시액의 차이를 검증합니다.",
+          "url": "https://minstar.github.io/haru-tools/seoul-home-fee.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "보증 준비 달력 · 전세반환보증 서류 준비 일정",
+          "description": "전세보증금 반환보증 신청 마감일로부터 서류 발급 요청일과 보완 여유일을 역산합니다.",
+          "url": "https://minstar.github.io/haru-tools/guarantee-paperwork.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "이사 영수증함 · 서울 청년 이사비 증빙 정리표",
+          "description": "중개보수와 이사비 지출액 중 적격 증빙이 확보된 금액과 지원 한도(예: 40만 원) 대비 누락분을 점검합니다.",
+          "url": "https://minstar.github.io/haru-tools/moving-receipts.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "관리비 두 장 · 아파트 관리비를 같은 면적으로 비교",
+          "description": "서로 다른 전용면적의 공용관리비와 개별 사용료를 ㎡당 단가 및 동일 면적 환산액으로 비교합니다.",
+          "url": "https://minstar.github.io/haru-tools/apartment-bills.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "서울 출근표 · 서울 환승 통근비와 출근일 비교",
+          "description": "서울 대중교통 통합환승 거리비례 요금으로 출근 일수별 한 달 왕복 교통비를 계산합니다.",
+          "url": "https://minstar.github.io/haru-tools/seoul-transfer-cost.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "에너지 잔액표 · 난방비 바우처 잔액과 고지서",
+          "description": "에너지바우처 잔액과 남은 청구 회차를 대조해 소멸 잔액이나 추가 자기부담금을 추정합니다.",
+          "url": "https://minstar.github.io/haru-tools/energy-bill-plan.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "냉방 전력노트 · 에어컨 두 대의 여름 전력 사용량",
+          "description": "평균 소비전력이 다른 에어컨 두 대의 월간 kWh 사용량과 여름 전기요금 차이를 계산합니다.",
+          "url": "https://minstar.github.io/haru-tools/cooling-load.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "할인 다음 달 · 통신 요금제 할인 종료 후 지출",
+          "description": "최근 3개월 데이터 사용량과 프로모션 할인 종료 전후 12개월 총 통신비를 비교합니다.",
+          "url": "https://minstar.github.io/haru-tools/mobile-plan-bill.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "먹을 만큼 · 묶음 상품의 실사용 단가",
+          "description": "대용량 묶음 구매 시 폐기 예상 비율을 반영한 실사용 100g당 단가를 소포장과 비교합니다.",
+          "url": "https://minstar.github.io/haru-tools/pack-cost.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "주유 샛길 · 주유소 우회 거리와 절약액",
+          "description": "저렴한 주유소로 우회할 때 왕복 추가 연료비·통행료를 뺀 순절약액과 손익분기 주유량을 계산합니다.",
+          "url": "https://minstar.github.io/haru-tools/fuel-detour.html"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "하루도구",
+          "item": "https://minstar.github.io/haru-tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "생활비·주거",
+          "item": "https://minstar.github.io/haru-tools/#topic-1"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "주거·전월세·입주 비용 플레이북",
+          "item": "https://minstar.github.io/haru-tools/hub-housing-living.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "전세대출을 받아 전세로 들어가는 것과 반전세·월세로 살면서 연말정산 월세 세액공제를 받는 것 중 어느 쪽이 유리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "단순히 ‘대출 월 이자 vs 월세’만 비교하면 착시가 생깁니다. 전세는 대출 이자 외에 전세보증금 반환보증료(연 0.13~0.20% 수준)와 묶여 있는 자기자본의 세후 예금 기회비용이 함께 발생하고, 반전세·월세는 남은 자기자본에서 예금 이자가 들어오는 동시에 무주택 근로자 요건(총급여 8,000만 원 이하 15%, 5,500만 원 이하 17%, 연 월세 한도 1,000만 원) 충족 시 두 달치 가까운 월세를 연말정산으로 돌려받습니다. 따라서 자기자본을 동일선상에 놓고 기회비용과 세액공제를 모두 반영한 ‘손익분기 월세’를 기준으로 판정해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "서울 주택 전월세 계약 시 중개보수(복비) 상한은 어떻게 계산하며, 30만 원 한도 구간은 어디인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "임대차 거래금액은 ‘보증금 + (월세 × 100)’으로 환산하되, 이 합산액이 5,000만 원 미만일 때만 ‘보증금 + (월세 × 70)’을 적용합니다. 서울 주택 임대차 조례 기준 환산 거래금액이 5,000만 원 이상~1억 원 미만 구간은 상한요율 0.4%를 곱하더라도 법정 한도액인 30만 원(부가세 별도)을 초과할 수 없으며, 1억 원 이상~6억 원 미만 구간은 한도액 없이 상한요율 0.3%가 적용됩니다. 계약서 서명 전에 부가세(일반과세자 10% vs 간이과세자 여부)를 제외한 본 보수가 법정 상한 이내인지 반드시 대조하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "집을 고를 때 월세 외에 관리비·통근 교통비·이사 증빙에서 함께 챙겨야 할 숨은 주거비는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "월세가 7만~10만 원 저렴해도 세대 수가 적은 오피스텔·소형 단지는 ㎡당 공용관리비가 아파트보다 훨씬 높고, 외곽 지역으로 옮겨 편도 통근 거리가 10km를 넘으면 거리비례 추가운임(5km당 100원)이 붙어 월 왕복 교통비가 7만 원을 넘기 쉽습니다. 또한 입주 과정에서 중개보수와 용달·포장이사비를 현금으로 지급하고 현금영수증·카드전표를 챙기지 않으면 서울 청년 이사비 지원(최대 40만 원 한도) 신청 시 증빙 인정액에서 빠지므로 이삿날 당일 적격 증빙을 확보해야 합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="hub-home">
+<a class="skip" href="#main">본문으로 이동</a>
+<header id="top">
+  <div class="bar wrap">
+    <a class="logo" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="11" fill="#1749cd"/><path d="M8 14h20M13 9h10" stroke="white" stroke-width="2.8" stroke-linecap="round"/><circle cx="18" cy="23" r="5.7" fill="#ffc945"/></svg>하루도구<span class="brandEn">Haru tools</span></a>
+    <nav class="tools" aria-label="주요 메뉴">
+      <button id="bigger" aria-pressed="false">큰 글씨</button>
+      <a href="./#topic-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10H3zM9 20v-7h6v7"/></svg> 생활비·주거 도구</a>
+      <a href="about.html" class="hide">소개</a>
+    </nav>
+  </div>
+</header>
+<noscript>계산기 실행에는 자바스크립트가 필요합니다. 본문 주거·입주 의사결정 순서도와 13개 도구 기준표 및 조건 딥링크는 그대로 열람할 수 있습니다.</noscript>
+
+<main id="main" class="hub-main">
+  <div class="hub-top">
+    <nav class="crumb" aria-label="현재 위치">
+      <a href="./">하루도구</a> &rsaquo; <a href="./#topic-1">생활비·주거</a> &rsaquo; <span>주거·전월세·입주 비용 플레이북</span>
+    </nav>
+    <div class="hub-badges">
+      <span class="fresh-badge"><i aria-hidden="true"></i>기준 검증 · 2026. 12.</span>
+    </div>
+  </div>
+
+  <section class="hub-hero" aria-labelledby="hub-title">
+    <div class="hub-kicker"><span>HOUSING · RENT · LIVING COST PLAYBOOK</span> 생활비·주거 시뮬레이터 13종 통합 가이드</div>
+    <h1 id="hub-title">주거·전월세·입주 비용 플레이북: 전세대출 vs 월세·중개보수·전세보증·관리비 통합 가이드</h1>
+    <p class="hub-lead">집을 구하거나 계약을 갱신할 때 표면 보증금과 월세만 비교하면 2년 총 주거비가 수백만 원 어긋납니다. <strong>① 전세대출+보증료+자기자본 기회비용 vs 월세+연말정산 세액공제(15%·17%) 실부담 판정</strong> &rarr; <strong>② 계약 전 서울 중개보수 법정 상한(0.3~0.5%) 및 전세반환보증 서류 기한 역산</strong> &rarr; <strong>③ 입주 이사비 증빙·㎡당 관리비·통근 교통비·냉난방·통신 고정비 절감</strong>의 3단계 순서로 점검하세요.</p>
+
+    <div class="hub-metrics" aria-label="핵심 주거·전월세 임계 수치">
+      <div class="metric-card">
+        <span>연말정산 월세 세액공제율</span>
+        <strong>17% / 15% (연 1,000만 한도)</strong>
+        <small>총급여 5,500만 이하 17% · 8,000만 이하 15% (무주택 세대 요건)</small>
+      </div>
+      <div class="metric-card">
+        <span>서울 임대차 중개보수 핵심 구간</span>
+        <strong>0.4%(30만 한도) · 0.3%</strong>
+        <small>환산 5천만~1억 미만 30만 상한 · 1억~6억 미만 0.3%(부가세 별도)</small>
+      </div>
+      <div class="metric-card">
+        <span>보증금↔월세 전환 판단선</span>
+        <strong>전환율 vs 대출·예금 금리</strong>
+        <small>보증금 2천만 증액·월세 9만 감액 = 연 환산 5.4% 수익 효과</small>
+      </div>
+      <div class="metric-card">
+        <span>청년 이사비 증빙 · 서울 통근</span>
+        <strong>지원 상한 40만 · 10km 기본</strong>
+        <small>복비+이사 적격영수증 합산 · 수도권 환승 10km 초과 시 5km당 +100원</small>
+      </div>
+    </div>
+
+    <nav class="hub-jumps" aria-label="플레이북 섹션 이동">
+      <a class="jump-link accent" href="#playbook">1. 3단계 계약·입주 의사결정 순서도</a>
+      <a class="jump-link" href="#matrix">2. 생활비·주거 도구 13종 &amp; 조건 딥링크 표</a>
+      <a class="jump-link" href="#thresholds">3. 전월세 계약·고정비 점검 수칙</a>
+      <a class="jump-link" href="#faq">4. 복합 주거·생활비 FAQ</a>
+    </nav>
+  </section>
+
+  <section class="hub-section" id="playbook" aria-labelledby="sec-playbook">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Step-by-Step Decision Flow</span>
+      <h2 id="sec-playbook">매물 탐색부터 입주 후 첫 고지서까지, 어떤 순서로 검증할까요? (3단계 순서도)</h2>
+      <p>계약 구조(전세 vs 반전세 vs 월세)를 먼저 확정한 뒤, 날인 직전 법정 수수료와 보증 일정을 잠그고, 입주와 동시에 고정비 누수를 막는 순서가 가장 안전합니다.</p>
+    </div>
+
+    <div class="playbook-grid steps-3">
+      <article class="step-card">
+        <div class="step-top">
+          <span class="step-num">STEP 01 · 매물·계약 구조</span>
+          <span class="step-rule">전세대출 vs 월세공제 · 전환율</span>
+        </div>
+        <h3>1단계: 전세대출+보증료 vs 반전세·월세+세액공제 월 실부담 판정</h3>
+        <p>보유 자기자본(예: 1억 원)을 고정해 놓고 비교하세요. 전세는 대출 이자에 HUG·HF·SGI 보증료와 묶인 보증금의 예금 기회비용이 더해집니다. 반면 반전세·월세는 남은 현금의 예금 이자와 연말정산 월세 세액공제(15%·17%)가 월 실부담을 크게 낮춥니다. 같은 집에서 보증금을 올리고 월세를 깎는 제안은 연 환산 전환율로 판정하세요.</p>
+        <div class="step-threshold"><strong>판정 기준:</strong> 임대인이 제시한 보증금 증액 전환율이 내 <strong>전세대출 금리보다 높으면 보증금을 높이는 쪽이 유리</strong>하고, 예금 세후 금리보다 낮으면 월세를 내고 목돈을 운용하는 편이 유리합니다.</div>
+        <div class="step-links">
+          <a class="tool-pill" href="jeonse-vs-wolse.html">전월세 저울 &rarr;</a>
+          <a class="tool-pill" href="rent-exchange.html">월세 바꿔보기</a>
+          <a class="tool-pill" href="rent-cashbook.html">월세살이 장부</a>
+        </div>
+      </article>
+
+      <article class="step-card">
+        <div class="step-top">
+          <span class="step-num">STEP 02 · 계약서 날인 &amp; 보증</span>
+          <span class="step-rule">서울 복비 상한 · 반환보증 역산</span>
+        </div>
+        <h3>2단계: 계약 전 서울 중개보수 상한(0.3~0.5%) 및 전세반환보증 일정 점검</h3>
+        <p>월세 계약도 <code>보증금 + 월세 × 100</code>(합산 5천만 원 미만은 ×70)으로 환산해 법정 상한요율과 구간 한도액(5천만~1억 미만 30만 원 상한 등)을 적용받습니다. 또한 전세·반전세 계약은 전체 계약 기간의 절반이 지나기 전에 전세보증금 반환보증을 신청해야 하므로 등기·전입·확정일자·완납 영수증 준비 일정을 미리 역산해야 합니다.</p>
+        <div class="step-threshold"><strong>판정 기준:</strong> 중개보수 견적서는 <strong>부가세(10% 또는 간이과세) 제외 원금 기준</strong>으로 조례 상한과 대조하고, 반환보증 서류는 마감일 최소 <strong>7일 전 보완 여유일</strong>을 확보하세요.</div>
+        <div class="step-links">
+          <a class="tool-pill" href="seoul-home-fee.html">서울 복비 수첩 &rarr;</a>
+          <a class="tool-pill" href="guarantee-paperwork.html">보증 준비 달력 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="step-card">
+        <div class="step-top">
+          <span class="step-num">STEP 03 · 입주 증빙 &amp; 월 고정비</span>
+          <span class="step-rule">이사 영수증 · 관리비 · 통근비</span>
+        </div>
+        <h3>3단계: 청년 이사비 증빙 확보 및 전용면적당 관리비·통근·고정비 최적화</h3>
+        <p>이삿날 현금 거래로 영수증을 놓치면 청년 이사비 지원금(40만 원 한도)에서 그만큼 공백이 생깁니다. 입주 전후에는 후보 단지의 전용면적(㎡)당 공용·개별 관리비, 거리비례 환승 통근비(기후동행카드·K-패스 비교 기준액), 냉난방 전력·바우처, 통신 할인 종료 시점, 생필품 실사용 단가와 주유 우회 거리까지 함께 조율해 월 고정비를 낮추세요.</p>
+        <div class="step-threshold"><strong>판정 기준:</strong> 편도 17km 주 5일(월 20일) 서울 환승 왕복 통근비는 약 <strong>월 70,000원</strong>이므로 기후동행카드(6.2만~6.5만 원) 또는 K-패스 환급 전환 기준점을 즉시 넘깁니다.</div>
+        <div class="step-links">
+          <a class="tool-pill" href="moving-receipts.html">이사 영수증함</a>
+          <a class="tool-pill" href="apartment-bills.html">관리비 두 장</a>
+          <a class="tool-pill" href="seoul-transfer-cost.html">서울 출근표</a>
+          <a class="tool-pill" href="cooling-load.html">냉방 전력노트</a>
+          <a class="tool-pill" href="mobile-plan-bill.html">할인 다음 달</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="hub-section" id="matrix" aria-labelledby="sec-matrix">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Master Scenario &amp; Deep-Link Matrix</span>
+      <h2 id="sec-matrix">생활비·주거 시뮬레이터 13종 마스터 기준선 &amp; 원클릭 조건 딥링크 표</h2>
+      <p>우측 시나리오 딥링크(<code>&amp;compare=1</code>)를 클릭하면 각 계산기의 기본 기준안과 실제 계약·생활 조건의 차이가 즉시 비교됩니다.</p>
+    </div>
+
+    <div class="hub-table-wrap">
+      <table class="hub-table">
+        <caption>주거·전월세·생활 고정비 시뮬레이터 13종 전체 목록 및 사전 계산 벤치마크 <span>브라우저 로컬 즉시 계산 · 서버 전송 없음</span></caption>
+        <thead>
+          <tr>
+            <th scope="col" class="hub-tool-cell">도구 · 핵심 역할</th>
+            <th scope="col" class="hub-trap-cell">해결하는 계약·생활비 함정</th>
+            <th scope="col" class="hub-bench-cell">사전 검증된 기준선 (Rule-of-Thumb)</th>
+            <th scope="col" class="hub-dl-cell">맞춤 조건 딥링크 (클릭 시 기본안과 즉시 비교)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="jeonse-vs-wolse.html">전월세 저울</a>
+              <span class="tool-sub">전세대출+보증료 vs 월세+세액공제 비교</span>
+            </td>
+            <td class="hub-trap-cell">전세보증료·자기자본 예금 기회비용과 연말정산 월세 세액공제(15%·17%)를 빼고 단순 이자만 월세와 비교하는 오류 교정</td>
+            <td class="hub-bench-cell">자본 1억·전세 3억(대출 4.1%·보증 0.15%) vs 5천/95만(무공제) 시 실질 월비용 <span class="bench-num">94.6만 vs 106.3만</span> (손익분기 월세 83.4만)</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="jeonse-vs-wolse.html?jeonse_dep=300000000&amp;my_cash=100000000&amp;loan_rate=4.0&amp;guar_rate=0.15&amp;wolse_dep=50000000&amp;wolse_rent=900000&amp;opp_rate=3.2&amp;tax_credit=17&amp;compare=1"><span>전세 3억 vs 5천/90만 · 17% 세액공제 적용</span><code>compare=1</code></a>
+                <a class="dl-chip" href="jeonse-vs-wolse.html?jeonse_dep=450000000&amp;my_cash=150000000&amp;loan_rate=4.3&amp;guar_rate=0.18&amp;wolse_dep=150000000&amp;wolse_rent=1150000&amp;opp_rate=3.3&amp;tax_credit=0&amp;compare=1"><span>전세 4.5억 vs 반전세 1.5억/115만 (무공제)</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="rent-exchange.html">월세 바꿔보기</a>
+              <span class="tool-sub">보증금 증액↔월세 감액 연 환산 전환율</span>
+            </td>
+            <td class="hub-trap-cell">집주인이 “보증금 2,000만 원 더 내면 월세 9만 원 빼줄게”라고 할 때 대출·예금 금리 대비 유리한 거래인지 즉시 환산</td>
+            <td class="hub-bench-cell">보증금 +2,000만 &rarr; 월세 −9만 원은 <span class="bench-num">연 환산 5.4%</span> (기준금리 4.0% 대비 +1.4%p 유리 · 2년 216만 절감)</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="rent-exchange.html?low_deposit=20000000&amp;high_rent=850000&amp;high_deposit=50000000&amp;low_rent=700000&amp;compare_rate=4.2&amp;stay_months=24&amp;compare=1"><span>보증금 +3천만 / 월세 −15만 (연 6.0%)</span><code>compare=1</code></a>
+                <a class="dl-chip" href="rent-exchange.html?low_deposit=50000000&amp;high_rent=1100000&amp;high_deposit=100000000&amp;low_rent=920000&amp;compare_rate=4.5&amp;stay_months=24&amp;compare=1"><span>보증금 +5천만 / 월세 −18만 vs 금리 4.5%</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="rent-cashbook.html">월세살이 장부</a>
+              <span class="tool-sub">두 매물의 입주 첫날 자금과 2년 소멸 지출 분리</span>
+            </td>
+            <td class="hub-trap-cell">퇴거 시 돌려받는 보증금과 영구 소멸되는 월세·관리비·이사·복비를 섞어 계산해 실제 거주 비용을 오판하는 문제 해결</td>
+            <td class="hub-bench-cell">24개월 기준 A(1천/65+7만) vs B(3천/52+10만) 시 소멸 총지출 <span class="bench-num">B가 210만 원 절감</span> (첫달 목돈은 +2,020만 필요)</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="rent-cashbook.html?stay_months=24&amp;dep_a=20000000&amp;rent_a=750000&amp;maint_a=90000&amp;onetime_a=550000&amp;dep_b=50000000&amp;rent_b=580000&amp;maint_b=130000&amp;onetime_b=750000&amp;compare=1"><span>2년 거주 · 원룸 2천/75만 vs 오피스텔 5천/58만</span><code>compare=1</code></a>
+                <a class="dl-chip" href="rent-cashbook.html?stay_months=12&amp;dep_a=10000000&amp;rent_a=680000&amp;maint_a=80000&amp;onetime_a=450000&amp;dep_b=30000000&amp;rent_b=550000&amp;maint_b=110000&amp;onetime_b=800000&amp;compare=1"><span>1년 단기 거주 · 초기 이사·복비 부담 비교</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="seoul-home-fee.html">서울 복비 수첩</a>
+              <span class="tool-sub">서울 주택 임대차 환산보증금 및 중개보수 상한</span>
+            </td>
+            <td class="hub-trap-cell">5,000만~1억 미만 구간의 ‘30만 원 법정 한도액’이나 5,000만 미만 구간의 ‘×70 환산식’을 몰라 과다 복비를 지불하는 사고 차단</td>
+            <td class="hub-bench-cell">보증금 1,000만·월세 65만 &rarr; 환산 7,500만(0.4% = 30만) · <span class="bench-num">부가세 제외 상한 300,000원</span></td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="seoul-home-fee.html?deposit=30000000&amp;monthly_rent=650000&amp;quoted_fee=350000&amp;compare=1"><span>3천/65만(환산 9,500만) · 30만 한도 초과 점검</span><code>compare=1</code></a>
+                <a class="dl-chip" href="seoul-home-fee.html?deposit=350000000&amp;monthly_rent=0&amp;quoted_fee=1050000&amp;compare=1"><span>서울 전세 3.5억 · 0.3% 상한(105만 원) 대조</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="guarantee-paperwork.html">보증 준비 달력</a>
+              <span class="tool-sub">전세반환보증 신청 기한 대비 서류 준비 역산</span>
+            </td>
+            <td class="hub-trap-cell">계약 기간 1/2 경과 마감 직전에 서류를 떼기 시작했다가 보증금 완납 영수증·전입세대 확인서 보완 기한을 놓치는 위험 방지</td>
+            <td class="hub-bench-cell">접수 마감 4/20·준비 5일·보완 여유 7일 기준 <span class="bench-num">늦어도 4/08 서류 요청</span> (목표 접수 4/13)</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="guarantee-paperwork.html?apply_type=0&amp;house_type=1&amp;deadline_date=2027-05-15&amp;request_date=2027-05-03&amp;prep_days=6&amp;buffer_days=7&amp;deposit_changed=0&amp;compare=1"><span>주거용 오피스텔 신규 · 마감 12일 전 점검</span><code>compare=1</code></a>
+                <a class="dl-chip" href="guarantee-paperwork.html?apply_type=1&amp;house_type=0&amp;deadline_date=2027-06-30&amp;request_date=2027-06-10&amp;prep_days=5&amp;buffer_days=7&amp;deposit_changed=1&amp;compare=1"><span>보증금 증액 갱신 계약 · 서류 역산 일정</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="moving-receipts.html">이사 영수증함</a>
+              <span class="tool-sub">청년 이사비 지원금(중개보수+이사비) 증빙 점검</span>
+            </td>
+            <td class="hub-trap-cell">계좌이체 내역만 있고 현금영수증·세금계산서·카드전표가 없는 용달 이사비가 지원 인정액에서 빠져 한도를 못 채우는 누수 확인</td>
+            <td class="hub-bench-cell">총지출 54만 원 중 증빙 확보 40만 원(미확보 14만) 시 <span class="bench-num">지원 한도 400,000원 충족</span> 여부 즉시 판정</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="moving-receipts.html?paid_broker_fee=300000&amp;verified_broker_fee=300000&amp;paid_moving_fee=350000&amp;verified_moving_fee=100000&amp;grant_cap=400000&amp;dup_grant=0&amp;apply_phase=1&amp;compare=1"><span>복비 30만+이사 10만 증빙 · 40만 한도 달성</span><code>compare=1</code></a>
+                <a class="dl-chip" href="moving-receipts.html?paid_broker_fee=200000&amp;verified_broker_fee=200000&amp;paid_moving_fee=280000&amp;verified_moving_fee=0&amp;grant_cap=400000&amp;dup_grant=0&amp;apply_phase=1&amp;compare=1"><span>현금 이사비 무증빙 시 20만 원 누락 경보</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="apartment-bills.html">관리비 두 장</a>
+              <span class="tool-sub">전용면적(㎡)당 공용관리비·개별사용료 표준화</span>
+            </td>
+            <td class="hub-trap-cell">평형이 다른 두 집의 관리비 총액만 보고 작은 집이 무조건 저렴하다고 착각하는 오류를 ㎡당 단가로 바로잡음</td>
+            <td class="hub-bench-cell">84㎡(20.6만) vs 59㎡(16.7만) 비교 시 ㎡당 단가는 <span class="bench-num">2,452원 vs 2,831원/㎡</span> (84㎡ 환산 시 B가 +31,763원 비쌈)</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="apartment-bills.html?area_a=84&amp;common_a=125000&amp;usage_a=115000&amp;area_b=59&amp;common_b=98000&amp;usage_b=96000&amp;match_basis=0&amp;compare=1"><span>84㎡ vs 59㎡ 아파트 ㎡당 관리비 대조</span><code>compare=1</code></a>
+                <a class="dl-chip" href="apartment-bills.html?area_a=59&amp;common_a=92000&amp;usage_a=88000&amp;area_b=42&amp;common_b=105000&amp;usage_b=79000&amp;match_basis=0&amp;compare=1"><span>59㎡ 아파트 vs 42㎡ 오피스텔 공용비 격차</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="seoul-transfer-cost.html">서울 출근표</a>
+              <span class="tool-sub">수도권 통합환승 거리비례 월 왕복 통근비</span>
+            </td>
+            <td class="hub-trap-cell">기본요금만 생각했다가 편도 10km 초과 거리비례 추가요금(5km당 100원)과 출근 일수 차이로 달라지는 월 패스 손익분기 확인</td>
+            <td class="hub-bench-cell">편도 17km(기본 1,550+거리 200=1,750원) 기준 월 20일 출근 <span class="bench-num">70,000원</span> vs 12일 하이브리드 <span class="bench-num">42,000원</span></td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="seoul-transfer-cost.html?card_type=0&amp;max_base_fare=1550&amp;oneway_km=22&amp;commute_days_a=22&amp;commute_days_b=14&amp;riders=1&amp;compare=1"><span>편도 22km · 주5일(22일) vs 재택혼합(14일)</span><code>compare=1</code></a>
+                <a class="dl-chip" href="seoul-transfer-cost.html?card_type=0&amp;max_base_fare=1550&amp;oneway_km=12&amp;commute_days_a=20&amp;commute_days_b=20&amp;riders=2&amp;compare=1"><span>맞벌이 2인 12km 통근 월 합산 교통비</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="energy-bill-plan.html">에너지 잔액표</a>
+              <span class="tool-sub">냉·난방 에너지바우처 잔액과 남은 청구서 배분</span>
+            </td>
+            <td class="hub-trap-cell">사용 기한 내 남은 고지서 청구 횟수와 바우처 잔액을 맞춰 보지 않아 잔액이 소멸하거나 막달 본인부담이 급증하는 상황 예방</td>
+            <td class="hub-bench-cell">잔액 10.5만 원·회당 고지 4.4만 원×3회 시 <span class="bench-num">10.5만 전액 차감 · 별도 부담 27,000원</span></td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="energy-bill-plan.html?voucher_mode=0&amp;energy_source=0&amp;voucher_balance=180000&amp;bill_per_cycle=75000&amp;remaining_cycles=3&amp;compare=1"><span>겨울 도시가스 잔액 18만 · 3개월 고지 배분</span><code>compare=1</code></a>
+                <a class="dl-chip" href="energy-bill-plan.html?voucher_mode=2&amp;energy_source=1&amp;voucher_balance=65000&amp;bill_per_cycle=42000&amp;remaining_cycles=2&amp;compare=1"><span>여름 전기 바우처 6.5만 · 2개월 차감 점검</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="cooling-load.html">냉방 전력노트</a>
+              <span class="tool-sub">에어컨 소비전력(W)별 월 kWh 및 전기료 차이</span>
+            </td>
+            <td class="hub-trap-cell">옵션 에어컨의 정속형·구형 소비전력 차이를 확인하지 않아 여름철 누진 구간 전기요금이 급증하는 리스크 시뮬레이션</td>
+            <td class="hub-bench-cell">1,150W vs 890W(일 6시간·25일, kWh당 200원) 시 월 <span class="bench-num">39 kWh 절감 (34,500원 &rarr; 26,700원)</span></td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="cooling-load.html?watts_a=1400&amp;watts_b=750&amp;hours_per_day=8&amp;days_per_month=28&amp;rate_per_kwh=280&amp;capacity_match=0&amp;compare=1"><span>구형 1.4kW vs 인버터 0.75kW (열대야 8시간)</span><code>compare=1</code></a>
+                <a class="dl-chip" href="cooling-load.html?watts_a=1100&amp;watts_b=850&amp;hours_per_day=10&amp;days_per_month=30&amp;rate_per_kwh=220&amp;capacity_match=0&amp;compare=1"><span>재택근무 일 10시간×30일 냉방 전력 비교</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="mobile-plan-bill.html">할인 다음 달</a>
+              <span class="tool-sub">통신 프로모션 할인 종료 후 12개월 요금 검증</span>
+            </td>
+            <td class="hub-trap-cell">알뜰폰·약정 할인 기간(7개월 등) 종료 뒤 정상 요금으로 자동 전환될 때 실제 데이터 사용량 대비 과지출 폭 산출</td>
+            <td class="hub-bench-cell">15,900원(7개월) 후 32,900원 인상 시 12개월 합계 <span class="bench-num">275,800원 (인상 차액 +85,000원)</span></td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="mobile-plan-bill.html?usage_m1=18.5&amp;usage_m2=21.0&amp;usage_m3=19.2&amp;base_data_gb=20&amp;promo_fee=17900&amp;promo_months_left=4&amp;regular_fee=38900&amp;compare_months=12&amp;qos_mode=0&amp;compare=1"><span>20GB 요금제 · 할인 종료 4개월 전 인상액</span><code>compare=1</code></a>
+                <a class="dl-chip" href="mobile-plan-bill.html?usage_m1=8.2&amp;usage_m2=9.5&amp;usage_m3=7.8&amp;base_data_gb=11&amp;promo_fee=14900&amp;promo_months_left=0&amp;regular_fee=33000&amp;compare_months=12&amp;qos_mode=0&amp;compare=1"><span>할인 종료 직후 3.3만 원 vs 번호이동 비교</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="pack-cost.html">먹을 만큼</a>
+              <span class="tool-sub">폐기율을 반영한 대용량 묶음 vs 소포장 100g 단가</span>
+            </td>
+            <td class="hub-trap-cell">1~2인 가구가 마트 대용량 묶음을 샀다가 유통기한 경과로 15~25%를 버려 결과적으로 소포장보다 비싸지는 함정 계산</td>
+            <td class="hub-bench-cell">소포장(600g·6,900원·폐기 0%) vs 대용량(1.2kg·12,500원·폐기 15%) 시 실사용 100g당 <span class="bench-num">1,150원 vs 1,225원</span>으로 소포장 우위</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="pack-cost.html?price_a=5800&amp;unit_g_a=250&amp;qty_a=2&amp;waste_pct_a=0&amp;price_b=13900&amp;unit_g_b=500&amp;qty_b=3&amp;waste_pct_b=25&amp;monthly_use_g=1000&amp;compare=1"><span>신선식품 · 대용량 25% 폐기 시 단가 역전</span><code>compare=1</code></a>
+                <a class="dl-chip" href="pack-cost.html?price_a=8900&amp;unit_g_a=400&amp;qty_a=2&amp;waste_pct_a=5&amp;price_b=16500&amp;unit_g_b=400&amp;qty_b=4&amp;waste_pct_b=5&amp;monthly_use_g=1600&amp;compare=1"><span>장기보관 생필품 · 폐기 5% 동일 시 절감폭</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="fuel-detour.html">주유 샛길</a>
+              <span class="tool-sub">저가 주유소 우회 거리 연료비 차감 손익분기 주유량</span>
+            </td>
+            <td class="hub-trap-cell">리터당 30~40원 싼 주유소를 찾아 왕복 수 km를 돌아갈 때 우회 주행 연료비가 할인액을 잡아먹는 최소 주유량 계산</td>
+            <td class="hub-bench-cell">리터당 40원 할인·왕복 6km 우회(연비 11km/L) 시 <span class="bench-num">23.05L 이상 주유해야 이득</span> (35L 주유 시 순절약 478원)</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="fuel-detour.html?base_price=1720&amp;detour_price=1660&amp;liters=45&amp;extra_km=8&amp;fuel_eff_kml=12&amp;extra_toll=0&amp;compare=1"><span>60원/L 할인 · 왕복 8km 우회 45L 가득 주유</span><code>compare=1</code></a>
+                <a class="dl-chip" href="fuel-detour.html?base_price=1700&amp;detour_price=1670&amp;liters=25&amp;extra_km=7&amp;fuel_eff_kml=10&amp;extra_toll=0&amp;compare=1"><span>30원/L 할인 · 25L 소량 주유 우회 손실 확인</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="hub-section" id="thresholds" aria-labelledby="sec-thresholds">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Contract &amp; Move-in Rules</span>
+      <h2 id="sec-thresholds">전월세 계약·입주 시 반드시 대조해야 할 법정·세무 기준선</h2>
+    </div>
+    <div class="hub-grid-2">
+      <div class="rule-box">
+        <h3>임대차 계약·보증·세액공제 체크리스트</h3>
+        <ul class="rule-list">
+          <li><strong>월세 세액공제 자격과 한도:</strong> 과세기간 종료일 기준 무주택 세대주(또는 요건 충족 세대원)로서 총급여 8,000만 원 이하(종합소득 7,000만 원 이하)는 연 월세 1,000만 원 한도로 <strong>15%</strong>, 총급여 5,500만 원 이하(종합소득 4,500만 원 이하)는 <strong>17%</strong>를 세액공제받습니다(<a href="jeonse-vs-wolse.html">전월세 저울</a>).</li>
+          <li><strong>서울 주택 임대차 중개보수 조례 요율:</strong> 환산보증금 5천만 미만 0.5%(한도 20만), 5천만~1억 미만 0.4%(한도 30만), 1억~6억 미만 0.3%(한도 없음), 6억~12억 미만 0.4%, 12억~15억 미만 0.5%, 15억 이상 0.6%입니다. 주거용 오피스텔(전용 85㎡ 이하·입식 부엌·수세식 화장실 등)은 임대차 0.4% 상한이 별도 적용됩니다(<a href="seoul-home-fee.html">서울 복비 수첩</a>).</li>
+          <li><strong>전세반환보증 신청 기한:</strong> 신규·갱신 모두 전체 계약 기간의 2분의 1이 경과하기 전까지 신청해야 하므로 잔금일 직후 확정일자·전입신고를 마치고 <a href="guarantee-paperwork.html">보증 준비 달력</a>으로 일정을 고정하세요.</li>
+        </ul>
+      </div>
+      <div class="rule-box">
+        <h3>입주 고정비(관리비·교통·이사비) 절감 체크리스트</h3>
+        <ul class="rule-list">
+          <li><strong>전용면적 기준 관리비 대조:</strong> 아파트와 오피스텔은 공급면적 대비 전용률 차이가 크므로 반드시 실사용 전용면적(㎡)을 넣어 공용관리비와 난방·수도 개별 사용료를 분리 비교하세요(<a href="apartment-bills.html">관리비 두 장</a>).</li>
+          <li><strong>통근비와 집값의 트레이드오프:</strong> 외곽으로 이주해 월세를 10만 원 낮춰도 편도 통근이 길어져 교통비·출퇴근 시간이 늘면 순절감액이 줄어듭니다. <a href="seoul-transfer-cost.html">서울 출근표</a>로 월 왕복 교통비를 뽑아 기후동행카드(따릉이 포함 6.5만 원)·K-패스 환급률과 나란히 비교하세요.</li>
+          <li><strong>이사 당일 적격 증빙 수취:</strong> 청년 이사비 지원 사업은 계좌이체 캡처만으로는 인정되지 않는 항목이 많으므로 중개보수 현금영수증과 이사 업체 카드전표·현금영수증을 <a href="moving-receipts.html">이사 영수증함</a>에 즉시 기록하세요.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section" id="faq" aria-labelledby="sec-faq">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Compositional Housing FAQ</span>
+      <h2 id="sec-faq">자주 묻는 복합 전월세·입주·생활비 질문</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>전세대출을 받아 전세로 들어가는 것과 반전세·월세로 살면서 연말정산 월세 세액공제를 받는 것 중 어느 쪽이 유리한가요?</summary>
+        <div class="faq-body">단순히 ‘대출 월 이자 vs 월세’만 비교하면 착시가 생깁니다. 전세는 대출 이자 외에 전세보증금 반환보증료(연 0.13~0.20% 수준)와 묶여 있는 자기자본의 세후 예금 기회비용이 함께 발생하고, 반전세·월세는 남은 자기자본에서 예금 이자가 들어오는 동시에 무주택 근로자 요건 충족 시 <strong>월세의 15%~17%(연 월세 한도 1,000만 원)</strong>를 연말정산으로 돌려받습니다. <a href="jeonse-vs-wolse.html">전월세 저울</a>에 보유 자기자본과 세액공제율을 함께 입력해 ‘손익분기 월세’를 기준으로 판정하세요.</div>
+      </details>
+      <details class="faq-item" open>
+        <summary>서울 주택 전월세 계약 시 중개보수(복비) 상한은 어떻게 계산하며, 30만 원 한도 구간은 어디인가요?</summary>
+        <div class="faq-body">임대차 거래금액은 <code>보증금 + (월세 × 100)</code>으로 환산하되, 이 합산액이 5,000만 원 미만일 때만 <code>보증금 + (월세 × 70)</code>을 적용합니다. 서울 주택 임대차 조례 기준 환산 거래금액이 <strong>5,000만 원 이상~1억 원 미만 구간은 상한요율 0.4%를 곱하더라도 법정 한도액인 30만 원(부가세 별도)</strong>을 초과할 수 없으며, 1억 원 이상~6억 원 미만 구간은 한도액 없이 상한요율 0.3%가 적용됩니다. 계약서 서명 전 <a href="seoul-home-fee.html">서울 복비 수첩</a>에서 제시받은 금액을 즉시 대조해 보세요.</div>
+      </details>
+      <details class="faq-item" open>
+        <summary>집을 고를 때 월세 외에 관리비·통근 교통비·이사 증빙에서 함께 챙겨야 할 숨은 주거비는 무엇인가요?</summary>
+        <div class="faq-body">월세가 7만~10만 원 저렴해도 세대 수가 적은 건물은 <a href="apartment-bills.html">㎡당 공용관리비</a>가 높고, 편도 통근 거리가 10km를 넘으면 거리비례 추가운임이 붙어 <a href="seoul-transfer-cost.html">월 왕복 교통비</a>가 7만 원을 넘기 쉽습니다. 또한 입주 과정에서 중개보수와 용달·포장이사비를 현금 지급하고 적격 영수증을 챙기지 않으면 <a href="moving-receipts.html">청년 이사비 지원(최대 40만 원 한도)</a> 신청 시 증빙 인정액에서 빠지므로 이삿날 당일 현금영수증·카드전표를 반드시 확보해야 합니다.</div>
+      </details>
+    </div>
+  </section>
+
+  <aside class="hub-foot-note" aria-label="검증 기준 및 면책 안내">
+    <p><strong>기준 검증 및 면책 안내 (2026. 12. 29. 갱신):</strong> 본 플레이북은 서울특별시 주택 중개보수 조례, 소득세법·조세특례제한법상 월세 세액공제 규정, 주택도시보증공사(HUG) 전세보증금 반환보증 안내 및 수도권 대중교통 통합환승 요금제를 바탕으로 구성된 참고용 시뮬레이션입니다. 실제 계약·세무 신고·지원사업 신청 전에는 국토교통부·서울시 주거포털·국세청 공식 공고를 반드시 확인하세요.</p>
+    <div class="hub-foot-links">
+      <a href="./#topic-1">생활비·주거 도구 13개 카드 보기</a>
+      <a href="llms.txt">AI 에이전트 딥링크 규격 (llms.txt)</a>
+      <a href="about.html">하루도구 제작 기준</a>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div class="wrap author">
+    <span><strong>하루도구</strong> Minbyul Jeong</span>
+    <nav aria-label="하단 메뉴">
+      <a href="about.html">제작 기준</a>
+      <a href="about.html#privacy">개인정보·쿠키 안내</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/minstar/haru-tools/issues" rel="noopener noreferrer">오류 제보</a>
+      <a href="sitemap.xml">사이트맵</a>
+    </nav>
+  </div>
+</footer>
+<div role="status" id="status" hidden></div>
+<script src="site-config.js"></script>
+<script src="haru.js"></script>
+</body>
+</html>

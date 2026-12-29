@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI·클라우드 FinOps 설계 플레이북 · 토큰·프롬프트 캐싱·에이전트 검색·GPU·R2 원가 가이드 · 하루도구</title>
+<meta name="description" content="LLM 베이스 모델 7종 단가 선별부터 프롬프트 캐싱 TTL·배치 50% 할인 손익분기점, 멀티스텝 검색 에이전트 누적 컨텍스트 원가, RAG 임베딩·R2 스토리지·벤치마크 평가·GPU 대여 시간까지 4단계로 점검하는 AI·클라우드 FinOps 의사결정 플레이북입니다.">
+<link rel="canonical" href="https://minstar.github.io/haru-tools/hub-ai-finops.html">
+<meta name="theme-color" content="#4b32a8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="article:modified_time" content="2026-12-29">
+<meta property="og:title" content="AI·클라우드 FinOps 설계 플레이북 · 토큰·프롬프트 캐싱·에이전트 검색·GPU·R2 원가 가이드">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://minstar.github.io/haru-tools/hub-ai-finops.html">
+<meta property="og:description" content="토큰 단가, 프롬프트 캐싱·배치 할인 손익분기, 멀티스텝 에이전트 O(N²) 컨텍스트 비용, RAG 임베딩·R2·GPU 예산을 순서대로 검증하는 AI FinOps 허브 가이드.">
+<meta property="og:image" content="https://minstar.github.io/haru-tools/cover.webp">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="haru.css">
+<link rel="stylesheet" href="hub.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://minstar.github.io/haru-tools/hub-ai-finops.html#webpage",
+      "url": "https://minstar.github.io/haru-tools/hub-ai-finops.html",
+      "name": "AI·클라우드 FinOps 설계 플레이북 · 토큰·프롬프트 캐싱·에이전트 검색·GPU·R2 원가 가이드",
+      "description": "LLM API 모델 단가 비교, 프롬프트 캐싱·배치 50% 할인 손익분기점, 멀티스텝 검색 에이전트 누적 토큰 및 검색 API 원가, RAG 임베딩·Cloudflare R2·벤치마크 평가·GPU 대여 예산을 단계별로 설계하는 AI FinOps 플레이북입니다.",
+      "inLanguage": "ko-KR",
+      "dateModified": "2026-12-29",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "하루도구 · Haru Tools",
+        "url": "https://minstar.github.io/haru-tools/"
+      },
+      "mainEntity": {
+        "@id": "https://minstar.github.io/haru-tools/hub-ai-finops.html#tool-list"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://minstar.github.io/haru-tools/hub-ai-finops.html#tool-list",
+      "name": "AI·클라우드 FinOps 원가 시뮬레이터 7종",
+      "numberOfItems": 7,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "일곱 모델 견적서 · 모델 7종 월간 비용",
+          "description": "동일한 월간 요청량과 입력·출력 토큰 비율에서 7가지 LLM 모델 단가를 동시 비교합니다.",
+          "url": "https://minstar.github.io/haru-tools/llm-budget.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "캐시 손익분기표 · LLM 프롬프트 캐싱·배치 할인 손익분기점",
+          "description": "공통 시스템 프롬프트의 캐시 쓰기 할증(1.25x·2.0x), 읽기 할인(0.1x·0.5x), 적중률과 배치 API 50% 할인의 월 절감액 및 최소 재사용 횟수를 산출합니다.",
+          "url": "https://minstar.github.io/haru-tools/prompt-cache-cost.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "에이전트 토큰 장부 · 멀티스텝 검색 에이전트 누적 토큰·검색 API 원가",
+          "description": "N스텝 추론·도구 호출 루프에서 누적되는 컨텍스트 입력 토큰과 멀티턴 캐시 할인, 웹 검색 API 호출료를 합산해 작업 1건당 실질 원가를 계산합니다.",
+          "url": "https://minstar.github.io/haru-tools/agent-search-cost.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "검색 문서 작업실 · 문서 임베딩 견적",
+          "description": "RAG 문서 청크 분할 시 오버랩(겹침) 토큰 증가분과 초기 색인·월간 재색인 비용을 분리 계산합니다.",
+          "url": "https://minstar.github.io/haru-tools/embed-cost.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "평가 예산표 · 벤치마크 반복 예산",
+          "description": "태스크별 답변 생성 모델과 판정(LLM-as-a-Judge) 모델의 단가를 분리해 N회 반복 평가 예산을 산출합니다.",
+          "url": "https://minstar.github.io/haru-tools/eval-budget.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "GPU 대여 시계 · GPU 대여 가능 시간",
+          "description": "멀티 GPU 동시 가동 시 컨테이너 준비·대기 과금 시간을 제외한 작업당 순수 학습 가능 시간과 GPU·시간 상한을 계산합니다.",
+          "url": "https://minstar.github.io/haru-tools/gpu-hours.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "저장소 청구서 · R2 표준 저장 요금 분해",
+          "description": "Cloudflare R2 일평균 피크 저장량과 Class A·B 요청 무료 한도 차감 및 100만 단위 올림 과금을 분해합니다.",
+          "url": "https://minstar.github.io/haru-tools/r2-cost.html"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "하루도구",
+          "item": "https://minstar.github.io/haru-tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI·개발",
+          "item": "https://minstar.github.io/haru-tools/#topic-10"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI·클라우드 FinOps 설계 플레이북",
+          "item": "https://minstar.github.io/haru-tools/hub-ai-finops.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "프롬프트 캐싱과 비동기 배치 API(50% 할인)는 어떤 순서와 적중률 기준에서 결합해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "고정 시스템 프롬프트·도구 스키마가 1,024~4,096 토큰 이상이고 호출 간격이 5분 이내라면 기본 캐싱(쓰기 1.25배·읽기 0.1배 기준 적중률 21.8% 이상, 생성 후 1회 재사용부터 순이익)만으로 프리픽스 입력비를 최대 80% 가까이 줄일 수 있습니다. 반면 1시간 연장 TTL(쓰기 2.0배·읽기 0.1배)은 최소 2회 재사용(적중률 약 52.7% 이상)이 보장될 때만 유리하며, 야간 분류·평가처럼 실시간 응답이 불필요한 작업은 고단가 출력 토큰까지 절반으로 깎는 배치 API(50% 할인)를 결합할 때 총원가가 가장 크게 감소합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "멀티스텝 검색 에이전트(ReAct·Deep Research)가 단일 챗봇 호출보다 작업당 원가가 급증하는 이유는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "에이전트가 N번 추론·도구 호출을 반복하면 매 스텝의 검색 결과 관찰값(Observation)이 다음 스텝 입력 컨텍스트에 계속 누적되어 총 입력 토큰이 O(N²) 형태로 불어나기 때문입니다. 예를 들어 고정 시스템 3,500 토큰에 스텝당 검색 결과 2,200 토큰을 5번 누적하면 작업 1건에 50,500 입력 토큰(반복 재전송분 39,500 토큰)이 소모되고 여기에 웹 검색 API 호출료($10/1,000건 기준 3회 $0.03)가 고정비로 더해져 전체 원가의 약 25%를 차지합니다. 따라서 멀티턴 프리픽스 캐싱과 스텝 상한(Max Steps)·검색 결과 요약 트렁케이션을 함께 걸어야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "RAG 파이프라인 운영 시 임베딩·R2 오브젝트 스토리지·CI 평가에서 놓치기 쉬운 숨은 과금 지점은 어디인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "첫째, 문서 임베딩은 청크 오버랩(예: 512 토큰 청크에 64 토큰 겹침 시 약 11% 토큰 증가)과 월간 변경 문서 재색인(Churn) 비율이 장기 비용을 좌우합니다. 둘째, 이그레스 무료인 Cloudflare R2에서도 수백만 개의 작은 청크 JSON을 개별 PUT(Class A, $4.50/1M)으로 올리면 저장 용량 요금($0.015/GB·월)보다 요청 단가와 100만 건 단위 올림 과금이 수십 배 커지므로 번들링이 필수입니다. 셋째, CI마다 실행하는 LLM-as-a-Judge 벤치마크는 생성 모델과 판정 모델의 반복 횟수(pass@k) 곱으로 호출이 늘어나므로 판정 모델을 경량 티어로 분리하고 배치 모드로 실행해야 예산을 통제할 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="hub-ai">
+<a class="skip" href="#main">본문으로 이동</a>
+<header id="top">
+  <div class="bar wrap">
+    <a class="logo" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="11" fill="#1749cd"/><path d="M8 14h20M13 9h10" stroke="white" stroke-width="2.8" stroke-linecap="round"/><circle cx="18" cy="23" r="5.7" fill="#ffc945"/></svg>하루도구<span class="brandEn">Haru tools</span></a>
+    <nav class="tools" aria-label="주요 메뉴">
+      <button id="bigger" aria-pressed="false">큰 글씨</button>
+      <a href="./#topic-10"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5h12v14H6zM10 9h4v6h-4zM9 2v3m6-3v3m-6 14v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/></svg> AI·개발 도구</a>
+      <a href="en/index.html">English</a>
+      <a href="about.html" class="hide">소개</a>
+    </nav>
+  </div>
+</header>
+<noscript>계산기 실행에는 자바스크립트가 필요합니다. 본문 FinOps 설계 순서도, 사전 계산 기준표 및 맞춤 딥링크 목록은 그대로 읽고 이동할 수 있습니다.</noscript>
+
+<main id="main" class="hub-main">
+  <div class="hub-top">
+    <nav class="crumb" aria-label="현재 위치">
+      <a href="./">하루도구</a> &rsaquo; <a href="./#topic-10">AI·개발</a> &rsaquo; <span>AI·클라우드 FinOps 설계 플레이북</span>
+    </nav>
+    <div class="hub-badges">
+      <span class="fresh-badge"><i aria-hidden="true"></i>기준 검증 · 2026. 12.</span>
+      <a class="en-pill" href="en/index.html" lang="en">EN · AI &amp; FinOps Calculators &rarr;</a>
+    </div>
+  </div>
+
+  <section class="hub-hero" aria-labelledby="hub-title">
+    <div class="hub-kicker"><span>AI · CLOUD FINOPS PLAYBOOK</span> 7개 원가 시뮬레이터 통합 가이드</div>
+    <h1 id="hub-title">AI·클라우드 FinOps 설계 플레이북: 토큰·프롬프트 캐싱·에이전트 검색·GPU·R2 원가 가이드</h1>
+    <p class="hub-lead">프로덕션 LLM 서비스의 월간 청구서는 단일 1M 토큰 단가표만으로 결정되지 않습니다. <strong>입·출력 토큰 가중치에 따른 베이스 모델 선별</strong>에서 출발해, <strong>프롬프트 캐싱 TTL·배치 50% 할인 손익분기</strong>, <strong>멀티스텝 검색 에이전트의 O(N²) 컨텍스트 누적 및 검색 API 수수료</strong>, 그리고 <strong>RAG 청크 재색인·R2 요청 올림 과금·CI 평가·GPU 셋업 유휴 비용</strong>까지 4단계 순서로 검증해야 실제 유닛 이코노믹스(Unit Economics)가 잡힙니다.</p>
+
+    <div class="hub-metrics" aria-label="핵심 FinOps 임계 지표">
+      <div class="metric-card">
+        <span>프롬프트 캐시 손익분기 (5분 / 1시간 TTL)</span>
+        <strong>적중률 21.8% / 52.7%</strong>
+        <small>쓰기 1.25x(1회 재사용) vs 2.0x(2회 재사용), 읽기 0.1x 기준</small>
+      </div>
+      <div class="metric-card">
+        <span>5스텝 검색 에이전트 누적 입력</span>
+        <strong>50,500 토큰 / 건</strong>
+        <small>반복 재입력 39,500 토큰 + 검색 API 원가 비중 약 25%</small>
+      </div>
+      <div class="metric-card">
+        <span>RAG 청크 오버랩 토큰 증분</span>
+        <strong>+11.1% 추가 과금</strong>
+        <small>512 토큰 청크·64 토큰 겹침 시 초기 및 월간 재색인 누적</small>
+      </div>
+      <div class="metric-card">
+        <span>R2 오브젝트 스토리지 요청 단가</span>
+        <strong>Class A $4.50 / 1M</strong>
+        <small>이그레스 $0원 · 단, 소형 파일 대량 PUT 시 올림 과금 주의</small>
+      </div>
+    </div>
+
+    <nav class="hub-jumps" aria-label="플레이북 섹션 이동">
+      <a class="jump-link accent" href="#playbook">1. 4단계 FinOps 의사결정 순서도</a>
+      <a class="jump-link" href="#matrix">2. 7대 도구 시나리오 &amp; 조건 딥링크 표</a>
+      <a class="jump-link" href="#thresholds">3. 아키텍처별 원가 누수 체크리스트</a>
+      <a class="jump-link" href="#faq">4. 복합 설계 FAQ</a>
+      <a class="jump-link" href="en/index.html" lang="en">English Calculators (en/index.html)</a>
+    </nav>
+  </section>
+
+  <section class="hub-section" id="playbook" aria-labelledby="sec-playbook">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Step-by-Step Decision Flow</span>
+      <h2 id="sec-playbook">어떤 순서로 AI 인프라 예산을 검증해야 할까요? (4단계 순서도)</h2>
+      <p>아키텍처 변경 효과가 가장 큰 상위 레버(모델 티어 → 캐시·배치 → 멀티스텝 에이전트 루프 → 데이터·평가·GPU 인프라) 순서대로 임계값을 대조하세요.</p>
+    </div>
+
+    <div class="playbook-grid">
+      <article class="step-card">
+        <div class="step-top">
+          <span class="step-num">STEP 01 · 베이스라인</span>
+          <span class="step-rule">입·출력 비율별 모델 티어 분리</span>
+        </div>
+        <h3>1단계: 워크로드 입·출력 비율로 베이스 모델 7종 단가 선별</h3>
+        <p>출력 토큰 단가는 입력 단가보다 보통 3~5배 비쌉니다. 긴 문서를 읽고 짧게 분류·요약하는 파이프라인(입력 12k : 출력 400)은 입력 단가가 낮은 모델이 압도적으로 유리하지만, 추론(Reasoning)·코드 생성(입력 1.5k : 출력 3k)은 출력 단가가 전체 월 청구액의 80% 이상을 지배합니다.</p>
+        <div class="step-threshold"><strong>판정 기준:</strong> 라우터 앞단에서 태스크별 평균 입력·출력 토큰 수를 고정해 놓고 후보 모델 7종의 월간 총액을 먼저 줄 세운 뒤, 상위 2개 모델을 2단계 캐싱 검증으로 넘깁니다.</div>
+        <div class="step-links">
+          <a class="tool-pill" href="llm-budget.html">일곱 모델 견적서 열기 &rarr;</a>
+          <a class="tool-pill" href="llm-budget.html?monthly_reqs=50000&amp;input_tokens=1500&amp;output_tokens=3000&amp;compare=1">코드·추론 비중 시뮬레이션</a>
+        </div>
+      </article>
+
+      <article class="step-card">
+        <div class="step-top">
+          <span class="step-num">STEP 02 · 캐싱 &amp; 비동기화</span>
+          <span class="step-rule">TTL 적중률 · Batch 50% 결합</span>
+        </div>
+        <h3>2단계: 프롬프트 캐싱 TTL 손익분기점과 배치 API 50% 할인 판정</h3>
+        <p>시스템 지침·Few-shot 예시·도구 정의 스키마를 프롬프트 맨 앞에 바이트 단위로 고정하세요. 쓰기 할증이 있는 명시적 캐시는 호출 간격(5분 vs 1시간 TTL) 안에 재사용 횟수가 손익분기점을 넘어야 절감되며, 쓰기 할증이 없는 자동 프리픽스 캐시(1.0x)는 첫 적중부터 즉시 이득입니다.</p>
+        <div class="step-threshold"><strong>판정 기준:</strong> 5분 TTL(1.25x/0.1x)은 <strong>적중률 21.8% 이상(최소 1회 재사용)</strong>, 1시간 TTL(2.0x/0.1x)은 <strong>적중률 52.7% 이상(최소 2회 재사용)</strong>일 때만 켜고, 24시간 내 비동기 처리가 가능하면 출력 단가까지 반값인 <strong>Batch API(0.5x)</strong>로 전환합니다.</div>
+        <div class="step-links">
+          <a class="tool-pill" href="prompt-cache-cost.html">캐시 손익분기표 열기 &rarr;</a>
+          <a class="tool-pill" href="prompt-cache-cost.html?calls=50000&amp;prefix_tokens=20000&amp;var_tokens=600&amp;out_tokens=800&amp;in_price=3&amp;out_price=15&amp;write_mult=2&amp;read_mult=0.1&amp;hit_rate=90&amp;mode=1&amp;compare=1">1시간 TTL + 배치 50% 비교</a>
+        </div>
+      </article>
+
+      <article class="step-card">
+        <div class="step-top">
+          <span class="step-num">STEP 03 · 에이전트 루프 통제</span>
+          <span class="step-rule">O(N²) 누적 컨텍스트 + 검색료</span>
+        </div>
+        <h3>3단계: 멀티스텝 검색 에이전트 누적 컨텍스트 및 검색 API 원가 통제</h3>
+        <p>툴 호출과 웹 검색을 N번 반복하는 에이전트는 1스텝에서 읽은 웹 스니펫(예: 2,200 토큰)을 2~N스텝마다 계속 재전송합니다. 스텝 수가 5회에서 10회로 두 배 늘면 누적 입력 토큰은 약 3.3배로 뛰며, 유료 검색·Grounding API 호출료가 건당 고정 원가로 쌓입니다.</p>
+        <div class="step-threshold"><strong>판정 기준:</strong> 작업 1건당 목표 원가(예: $0.12 이하) 안에서 <strong>최대 스텝 수(Max Steps)</strong>와 스텝당 관찰 토큰 트렁케이션 상한을 정하고, 멀티턴 캐시 할인율(60~85%) 유무에 따른 예산 폭증을 점검합니다.</div>
+        <div class="step-links">
+          <a class="tool-pill" href="agent-search-cost.html">에이전트 토큰 장부 열기 &rarr;</a>
+          <a class="tool-pill" href="agent-search-cost.html?runs=10000&amp;steps=10&amp;sys_tokens=4000&amp;obs_tokens=3000&amp;step_out=600&amp;searches=6&amp;in_price=3&amp;out_price=15&amp;cache_hit=0&amp;search_fee=10&amp;compare=1">10스텝 딥리서치 원가 점검</a>
+        </div>
+      </article>
+
+      <article class="step-card">
+        <div class="step-top">
+          <span class="step-num">STEP 04 · 데이터·평가·GPU</span>
+          <span class="step-rule">RAG · R2 · Judge · GPU 대여</span>
+        </div>
+        <h3>4단계: RAG 임베딩·R2 스토리지·반복 벤치마크·GPU 대여 vs API 대조</h3>
+        <p>운영 단계에서는 코퍼스 변경분(Churn) 재색인 임베딩 비용, 이그레스 무료 스토리지(Cloudflare R2)의 Class A/B 요청 묶음 반올림, PR마다 도는 LLM-as-a-Judge 평가 반복 예산, 그리고 자체 파인튜닝·서빙용 멀티 GPU 클러스터의 컨테이너 셋업 유휴 과금을 함께 합산해야 합니다.</p>
+        <div class="step-threshold"><strong>판정 기준:</strong> 소형 청크 파일은 묶어서 업로드해 R2 Class A 요청을 100만 건 무료 한도 근처로 억제하고, GPU 대여는 <strong>셋업·체크포인트 대기 시간</strong>을 뺀 순수 학습 가능 분(Minutes)으로 예산 적합성을 검증합니다.</div>
+        <div class="step-links">
+          <a class="tool-pill" href="embed-cost.html">검색 문서 작업실</a>
+          <a class="tool-pill" href="r2-cost.html">R2 저장소 청구서</a>
+          <a class="tool-pill" href="eval-budget.html">평가 예산표</a>
+          <a class="tool-pill" href="gpu-hours.html">GPU 대여 시계</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="hub-section" id="matrix" aria-labelledby="sec-matrix">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Master Scenario &amp; Deep-Link Matrix</span>
+      <h2 id="sec-matrix">AI·개발 원가 도구 7종 마스터 기준선 &amp; 원클릭 조건 딥링크 표</h2>
+      <p>각 도구의 우측 딥링크(<code>&amp;compare=1</code> 포함)를 클릭하면 기본 예시 결과와 실무 시나리오의 증감 폭이 브라우저에서 즉시 나란히 계산됩니다.</p>
+    </div>
+
+    <div class="hub-table-wrap">
+      <table class="hub-table">
+        <caption>AI·클라우드 FinOps 시뮬레이터 7종 요약 및 파라미터 프리필 시나리오 <span>모든 계산은 서버 전송 없이 브라우저 로컬에서 실행됩니다</span></caption>
+        <thead>
+          <tr>
+            <th scope="col" class="hub-tool-cell">도구 · 핵심 역할</th>
+            <th scope="col" class="hub-trap-cell">해결하는 과금 함정 · 임계점</th>
+            <th scope="col" class="hub-bench-cell">사전 검증된 기준선 (Rule-of-Thumb)</th>
+            <th scope="col" class="hub-dl-cell">맞춤 조건 딥링크 (클릭 시 기본안과 즉시 비교)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="llm-budget.html">일곱 모델 견적서</a>
+              <span class="tool-sub">모델 7종 월간 입·출력 비용 동시 비교</span>
+            </td>
+            <td class="hub-trap-cell">입력 단가만 보고 모델을 골랐다가 출력 단가(입력의 3~6배) 비중이 높은 생성 작업에서 예산이 역전되는 착시 방지</td>
+            <td class="hub-bench-cell">월 2만 건(입력 2.4k·출력 600) 기준 최저 <span class="bench-num">$120</span> ~ 최고 <span class="bench-num">$216</span> (월 격차 $96)</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="llm-budget.html?monthly_reqs=100000&amp;input_tokens=12000&amp;output_tokens=400&amp;compare=1"><span>긴 문서 요약 · 월 10만 건 (12k/400)</span><code>compare=1</code></a>
+                <a class="dl-chip" href="llm-budget.html?monthly_reqs=50000&amp;input_tokens=1500&amp;output_tokens=3000&amp;compare=1"><span>코드·추론 생성 · 월 5만 건 (1.5k/3k)</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="prompt-cache-cost.html">캐시 손익분기표</a>
+              <span class="tool-sub">프롬프트 캐싱 쓰기·읽기 배율 &amp; 배치 50%</span>
+            </td>
+            <td class="hub-trap-cell">동적 날짜·유저 변수를 시스템 프롬프트 상단에 넣어 캐시 적중률이 깨지거나, 저빈도 호출에 1시간 TTL(2.0x 할증)을 켜서 오히려 손해 보는 구간 판별</td>
+            <td class="hub-bench-cell">5만 건·프리픽스 12k($3/$15, 85% 적중) 시 <span class="bench-num">$2,265 &rarr; $955.5</span> (57.8% 절감) · 최소 재사용 1회(5분 TTL) / 2회(1시간 TTL)</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="prompt-cache-cost.html?calls=100000&amp;prefix_tokens=16000&amp;var_tokens=800&amp;out_tokens=500&amp;in_price=3&amp;out_price=15&amp;write_mult=1.25&amp;read_mult=0.1&amp;hit_rate=85&amp;mode=0&amp;compare=1"><span>실시간 5분 TTL · 10만 건 (16k 프리픽스)</span><code>compare=1</code></a>
+                <a class="dl-chip" href="prompt-cache-cost.html?calls=50000&amp;prefix_tokens=20000&amp;var_tokens=600&amp;out_tokens=800&amp;in_price=3&amp;out_price=15&amp;write_mult=2&amp;read_mult=0.1&amp;hit_rate=90&amp;mode=1&amp;compare=1"><span>1시간 TTL(2.0x) + 배치 50% 결합</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="agent-search-cost.html">에이전트 토큰 장부</a>
+              <span class="tool-sub">멀티스텝 검색 에이전트 누적 토큰·검색료</span>
+            </td>
+            <td class="hub-trap-cell">ReAct 루프 스텝마다 이전 검색 결과 관찰값이 삼각수 N(N−1)/2로 재입력되는 O(N²) 토큰 폭발과 웹 검색 API 고정 단가 누락 해결</td>
+            <td class="hub-bench-cell">5스텝·검색 3회 기준 건당 <span class="bench-num">50,500 입력 토큰</span> · 캐시 60% 적용 건당 <span class="bench-num">$0.1195</span> (월 1만 건 $1,195 · 검색비 25.1%)</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="agent-search-cost.html?runs=25000&amp;steps=6&amp;sys_tokens=4000&amp;obs_tokens=2500&amp;step_out=500&amp;searches=4&amp;in_price=2.5&amp;out_price=10&amp;cache_hit=75&amp;search_fee=10&amp;compare=1"><span>프로덕션 6스텝 · 월 2.5만 건 (캐시 75%)</span><code>compare=1</code></a>
+                <a class="dl-chip" href="agent-search-cost.html?runs=10000&amp;steps=10&amp;sys_tokens=4000&amp;obs_tokens=3000&amp;step_out=600&amp;searches=6&amp;in_price=3&amp;out_price=15&amp;cache_hit=0&amp;search_fee=10&amp;compare=1"><span>10스텝 딥리서치 · 무캐시 원가 상한</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="embed-cost.html">검색 문서 작업실</a>
+              <span class="tool-sub">RAG 청크 오버랩 및 월간 재색인 견적</span>
+            </td>
+            <td class="hub-trap-cell">원문 토큰 합계만으로 임베딩 비용을 잡았다가 슬라이딩 윈도우 청크 겹침(Overlap)과 매달 갱신되는 문서 재색인(Churn) 물량이 누적되는 오차 보정</td>
+            <td class="hub-bench-cell">문서 1만 개(2,300토큰, 512/64 청크, $0.10/1M) 시 총 <span class="bench-num">25.56M 토큰</span> (겹침 +2.56M) · 첫 색인 <span class="bench-num">$2.556</span></td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="embed-cost.html?doc_count=100000&amp;doc_tokens=2500&amp;chunk_size=512&amp;chunk_overlap=64&amp;price_per_1m=0.13&amp;monthly_churn_pct=15&amp;compare=1"><span>코퍼스 10만 건 초기 색인 (Churn 15%)</span><code>compare=1</code></a>
+                <a class="dl-chip" href="embed-cost.html?doc_count=50000&amp;doc_tokens=3000&amp;chunk_size=256&amp;chunk_overlap=64&amp;price_per_1m=0.13&amp;monthly_churn_pct=40&amp;compare=1"><span>세밀 청크(256/64) · 월 40% 동적 갱신</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="eval-budget.html">평가 예산표</a>
+              <span class="tool-sub">답변 생성 + Judge 판정 반복 벤치마크 예산</span>
+            </td>
+            <td class="hub-trap-cell">프롬프트 변경마다 N회 반복(pass@k·분산 측정) 평가를 돌릴 때 답변 생성 모델과 루브릭이 긴 판정(Judge) 모델 호출이 배수로 불어나는 CI 비용 통제</td>
+            <td class="hub-bench-cell">200문항 × 3회(총 1,200호출) 기준 <span class="bench-num">$16.44</span> (생성 $11.76 + 판정 $4.68 · 1회 런 $5.48)</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="eval-budget.html?tasks=500&amp;repeats=3&amp;gen_in_tokens=5000&amp;gen_out_tokens=1200&amp;gen_in_rate=2.5&amp;gen_out_rate=10&amp;judge_in_tokens=7000&amp;judge_out_tokens=250&amp;judge_in_rate=0.5&amp;judge_out_rate=2&amp;compare=1"><span>CI 500문항 × 3회 · 경량 Judge 분리</span><code>compare=1</code></a>
+                <a class="dl-chip" href="eval-budget.html?tasks=1000&amp;repeats=5&amp;gen_in_tokens=6000&amp;gen_out_tokens=2000&amp;gen_in_rate=3&amp;gen_out_rate=15&amp;judge_in_tokens=9000&amp;judge_out_tokens=400&amp;judge_in_rate=3&amp;judge_out_rate=15&amp;compare=1"><span>1,000문항 × 5회 · 프론티어 Judge 상한</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="gpu-hours.html">GPU 대여 시계</a>
+              <span class="tool-sub">멀티 GPU 초당 과금 및 셋업 제외 학습 시간</span>
+            </td>
+            <td class="hub-trap-cell">GPU 여러 장을 병렬 점유할 때 이미지 풀링·가중치 로드·체크포인트 업로드 동안에도 전체 GPU 수만큼 초당 요금이 과금되어 실제 학습 시간이 깎이는 현상</td>
+            <td class="hub-bench-cell">예산 $150·4장 동시($0.0009/초)·셋업 18분×3회 시 작업당 학습 <span class="bench-num">213분</span> (대기 소모 $11.664 · 상한 42.7 GPU·h)</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="gpu-hours.html?budget_usd=300&amp;gpu_count=4&amp;price_per_sec=0.0007&amp;setup_min=15&amp;job_runs=5&amp;compare=1"><span>4× GPU 파인튜닝 5회 실험 ($300 예산)</span><code>compare=1</code></a>
+                <a class="dl-chip" href="gpu-hours.html?budget_usd=600&amp;gpu_count=8&amp;price_per_sec=0.0011&amp;setup_min=25&amp;job_runs=6&amp;compare=1"><span>8× 고성능 노드 6회 런 ($600 예산)</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="r2-cost.html">저장소 청구서</a>
+              <span class="tool-sub">Cloudflare R2 일평균 피크·Class A/B 올림 분해</span>
+            </td>
+            <td class="hub-trap-cell">월중 용량 급증 시 일별 최대치 평균 산정 방식과 무료 제공량(10GB, A 100만, B 1,000만) 초과분의 100만 회 묶음 올림 청구 구조 검증</td>
+            <td class="hub-bench-cell">평균 140GB(과금 130GB)·A 130만·B 1,200만 회 기준 월 <span class="bench-num">$7.17</span> (이그레스 전송료 $0)</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="r2-cost.html?peak_gb_first=300&amp;first_days=10&amp;peak_gb_rest=600&amp;ops_class_a=2500000&amp;ops_class_b=30000000&amp;compare=1"><span>RAG 코퍼스 500GB · 읽기 3,000만 회</span><code>compare=1</code></a>
+                <a class="dl-chip" href="r2-cost.html?peak_gb_first=80&amp;first_days=15&amp;peak_gb_rest=80&amp;ops_class_a=15000000&amp;ops_class_b=5000000&amp;compare=1"><span>소형 파일 1,500만 PUT 요청 폭증 점검</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="hub-section" id="thresholds" aria-labelledby="sec-thresholds">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Architecture Guardrails</span>
+      <h2 id="sec-thresholds">배포 전 반드시 잠가야 할 AI FinOps 원가 누수 가드레일</h2>
+    </div>
+    <div class="hub-grid-2">
+      <div class="rule-box">
+        <h3>프롬프트·에이전트 레이어 체크리스트</h3>
+        <ul class="rule-list">
+          <li><strong>동적 변수 후치 배치:</strong> 현재 시각(Timestamp), 유저 ID, RAG 검색 청크를 시스템 프롬프트 맨 앞에 넣으면 프리픽스 해시가 매번 달라져 <a href="prompt-cache-cost.html">캐시 적중률</a>이 0%로 추락합니다.</li>
+          <li><strong>에이전트 히스토리 압축:</strong> <a href="agent-search-cost.html">멀티스텝 검색 에이전트</a>에서 원문 HTML 대신 핵심 단락만 남기고(예: 스텝당 2,200 &rarr; 800 토큰), 무한 루프 방지용 하드 스텝 캡(5~8회)을 강제하세요.</li>
+          <li><strong>실시간 vs 배치 큐 분리:</strong> 사용자 대면 채팅만 실시간 API로 두고, 야간 요약·로그 태깅·<a href="eval-budget.html">회귀 벤치마크 평가</a>는 Batch API 50% 할인 큐로 분리합니다.</li>
+        </ul>
+      </div>
+      <div class="rule-box">
+        <h3>RAG 스토리지·GPU 연산 레이어 체크리스트</h3>
+        <ul class="rule-list">
+          <li><strong>증분 해시 색인(Content-Hash Dedup):</strong> 전체 문서를 매달 통째로 재임베딩하지 말고 SHA-256 변경 청크만 추출해 <a href="embed-cost.html">월간 재색인(Churn) 비율</a>을 5~10% 이내로 낮추세요.</li>
+          <li><strong>R2 소형 오브젝트 번들링:</strong> 청크 메타데이터를 1개씩 PUT하면 <a href="r2-cost.html">R2 Class A($4.50/1M)</a> 요금이 저장 용량 요금을 압도하므로 Parquet·JSONL 단위로 묶어 저장합니다.</li>
+          <li><strong>멀티 GPU 컨테이너 프리워밍:</strong> 4~8장 노드에서는 부팅·데이터 다운로드 20분도 수배로 과금됩니다. <a href="gpu-hours.html">GPU 대여 시계</a>로 스팟/온디맨드 셋업 손실 비중을 10% 미만으로 관리하세요.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section" id="faq" aria-labelledby="sec-faq">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Compositional FinOps FAQ</span>
+      <h2 id="sec-faq">자주 묻는 복합 AI 원가 설계 질문</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>프롬프트 캐싱과 비동기 배치 API(50% 할인)는 어떤 순서와 적중률 기준에서 결합해야 하나요?</summary>
+        <div class="faq-body">고정 시스템 프롬프트·도구 스키마가 1,024~4,096 토큰 이상이고 호출 간격이 5분 이내라면 기본 캐싱(쓰기 1.25배·읽기 0.1배 기준 <strong>적중률 21.8% 이상, 생성 후 1회 재사용부터 순이익</strong>)만으로 프리픽스 입력비를 최대 80% 가까이 줄일 수 있습니다. 반면 1시간 연장 TTL(쓰기 2.0배·읽기 0.1배)은 최소 2회 재사용(적중률 약 52.7% 이상)이 보장될 때만 유리하며, 야간 분류·평가처럼 실시간 응답이 불필요한 작업은 고단가 출력 토큰까지 절반으로 깎는 배치 API(50% 할인)를 <a href="prompt-cache-cost.html">캐시 손익분기표</a>에서 함께 켰을 때 총원가가 가장 크게 감소합니다.</div>
+      </details>
+      <details class="faq-item" open>
+        <summary>멀티스텝 검색 에이전트(ReAct·Deep Research)가 단일 챗봇 호출보다 작업당 원가가 급증하는 이유는 무엇인가요?</summary>
+        <div class="faq-body">에이전트가 N번 추론·도구 호출을 반복하면 매 스텝의 검색 결과 관찰값(Observation)이 다음 스텝 입력 컨텍스트에 계속 누적되어 총 입력 토큰이 O(N²) 형태로 불어나기 때문입니다. 예를 들어 고정 시스템 3,500 토큰에 스텝당 검색 결과 2,200 토큰을 5번 누적하면 작업 1건에 <strong>50,500 입력 토큰(반복 재전송분 39,500 토큰)</strong>이 소모되고 여기에 웹 검색 API 호출료($10/1,000건 기준 3회 $0.03)가 고정비로 더해져 전체 원가의 약 25%를 차지합니다. <a href="agent-search-cost.html">에이전트 토큰 장부</a>에서 스텝 상한과 멀티턴 캐시 할인율을 동시에 조정해 작업당 목표 단가를 맞추세요.</div>
+      </details>
+      <details class="faq-item" open>
+        <summary>RAG 파이프라인 운영 시 임베딩·R2 오브젝트 스토리지·CI 평가에서 놓치기 쉬운 숨은 과금 지점은 어디인가요?</summary>
+        <div class="faq-body">첫째, <a href="embed-cost.html">문서 임베딩</a>은 청크 오버랩(예: 512 토큰 청크에 64 토큰 겹침 시 약 11% 토큰 증가)과 월간 변경 문서 재색인(Churn) 비율이 장기 비용을 좌우합니다. 둘째, 이그레스 무료인 <a href="r2-cost.html">Cloudflare R2</a>에서도 수백만 개의 작은 청크 JSON을 개별 PUT(Class A, $4.50/1M)으로 올리면 저장 용량 요금($0.015/GB·월)보다 요청 단가와 100만 건 단위 올림 과금이 수십 배 커지므로 번들링이 필수입니다. 셋째, CI마다 실행하는 <a href="eval-budget.html">LLM-as-a-Judge 벤치마크</a>는 생성 모델과 판정 모델의 반복 횟수(pass@k) 곱으로 호출이 늘어나므로 판정 모델을 경량 티어로 분리해 예산을 통제해야 합니다.</div>
+      </details>
+    </div>
+  </section>
+
+  <aside class="hub-foot-note" aria-label="검증 기준 및 연동 안내">
+    <p><strong>기준 검증 및 면책 안내 (2026. 12. 29. 갱신):</strong> 본 플레이북의 사전 계산 수치는 각 시뮬레이터의 표준 공식 및 2026년 12월 기준 주요 클라우드·LLM API 공개 과금 구조(1M 토큰당 USD, 캐시 쓰기·읽기 배율, R2 표준 요율)를 바탕으로 산출한 참고용 시뮬레이션입니다. 모델 세대별 세부 단가, 최소 캐시 토큰 요건, 무료 티어 한도는 각 제공사 공식 가격표를 최종 확인하세요.</p>
+    <div class="hub-foot-links">
+      <a href="./#topic-10">AI·개발 도구 카드 모아보기</a>
+      <a href="en/index.html" lang="en">English AI &amp; FinOps Calculators</a>
+      <a href="llms.txt">AI 에이전트 딥링크 규격 (llms.txt)</a>
+      <a href="about.html">하루도구 제작 기준</a>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div class="wrap author">
+    <span><strong>하루도구</strong> Minbyul Jeong</span>
+    <nav aria-label="하단 메뉴">
+      <a href="about.html">제작 기준</a>
+      <a href="about.html#privacy">개인정보·쿠키 안내</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/minstar/haru-tools/issues" rel="noopener noreferrer">오류 제보</a>
+      <a href="sitemap.xml">사이트맵</a>
+    </nav>
+  </div>
+</footer>
+<div role="status" id="status" hidden></div>
+<script src="site-config.js"></script>
+<script src="haru.js"></script>
+</body>
+</html>

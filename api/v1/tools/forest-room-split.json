@@ -1,0 +1,132 @@
+{
+  "id": 33,
+  "slug": "forest-room-split",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "겨울·가족여행",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": false,
+  "ko": {
+        "title": "숲속 세 가족 · 세 가족 휴양림 방 배정",
+        "short_name": "숲속 세 가족",
+        "question": "세 가족이 흩어지지 않으려면 방이 몇 개죠?",
+        "description": "세 가족이 흩어지지 않도록 두 종류의 방을 조합해 한밤 숙박비가 가장 낮은 배정을 찾습니다.",
+        "canonical_url": "https://minstar.github.io/haru-tools/forest-room-split.html",
+        "url_template": "https://minstar.github.io/haru-tools/forest-room-split.html?fam_a={fam_a}&fam_b={fam_b}&fam_c={fam_c}&small_cap={small_cap}&small_rate={small_rate}&large_cap={large_cap}&large_rate={large_rate}&share_rule={share_rule}&compare=1",
+        "query_template": "fam_a={fam_a}&fam_b={fam_b}&fam_c={fam_c}&small_cap={small_cap}&small_rate={small_rate}&large_cap={large_cap}&large_rate={large_rate}&share_rule={share_rule}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/forest-room-split.html?fam_a=3&fam_b=4&fam_c=2&small_cap=4&small_rate=60000&large_cap=6&large_rate=90000&share_rule=0&compare=1",
+        "default_results": [
+                    "최저 1박 합계: 150,000원 · 2실",
+                    "객실 1: A·C 5명 / 큰 방",
+                    "객실 2: B 4명 / 작은 방",
+                    "전체 인원: 9명"
+                  ],
+        "citation_markdown": "[숲속 세 가족 · 세 가족 휴양림 방 배정 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/forest-room-split.html?fam_a=3&fam_b=4&fam_c=2&small_cap=4&small_rate=60000&large_cap=6&large_rate=90000&share_rule=0&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "fam_a",
+              "type": "number",
+              "default": "3",
+              "unit": "명",
+              "label": "가족 A",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 1,
+              "param": "fam_b",
+              "type": "number",
+              "default": "4",
+              "unit": "명",
+              "label": "가족 B",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 2,
+              "param": "fam_c",
+              "type": "number",
+              "default": "2",
+              "unit": "명",
+              "label": "가족 C",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 3,
+              "param": "small_cap",
+              "type": "number",
+              "default": "4",
+              "unit": "명",
+              "label": "작은 방 정원",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 4,
+              "param": "small_rate",
+              "type": "number",
+              "default": "60000",
+              "unit": "원",
+              "label": "작은 방 1박",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 5,
+              "param": "large_cap",
+              "type": "number",
+              "default": "6",
+              "unit": "명",
+              "label": "큰 방 정원",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 6,
+              "param": "large_rate",
+              "type": "number",
+              "default": "90000",
+              "unit": "원",
+              "label": "큰 방 1박",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 7,
+              "param": "share_rule",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "합숙 범위",
+              "options": "0=가족끼리 한 방 가능, 1=한 가족당 한 방"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

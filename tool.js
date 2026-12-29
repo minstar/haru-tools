@@ -1,0 +1,482 @@
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const IS_EN=(document.documentElement.lang||'ko').toLowerCase().startsWith('en');
+const I18N=IS_EN?{
+  fontNormal:'Normal text',fontLarge:'Large text',
+  starOn:'Remove saved tool',starOff:'Save tool',saved:'Saved',save:'Save',
+  toastStarDel:'Removed from browser saved list.',toastStarAdd:'Saved to this browser.',toastStarMem:'Remembered for this tab only.',
+  resetAria:'Reset to default example',checkInput:'Check inputs',
+  invalidMsg:'Some fields are empty or out of range. Submit the form to highlight the field.',
+  calcCustom:'Custom inputs',calcDefault:'Default example',calcError:'Check values',
+  calcErrorMsg:'Please check the number or date ranges and try again.',
+  copied:'Copied results to clipboard.',copyManual:'Please copy the highlighted results.',
+  copiedBaseUrl:'Copied tool URL.',promptUrl:'Tool URL',
+  shareLinkBtn:'Copy Deep-Link',shareLinkTitle:'Copy a URL pre-filled with your exact current inputs',
+  copiedDeepLink:'Copied deep-link with your current inputs.',
+  copyMdBtn:'Copy Markdown',copyMdTitle:'Copy a Markdown table with a re-calculable source deep-link for blogs, GitHub, or Notion',
+  copiedMd:'Copied Markdown table with source link.',
+  mdColItem:'Metric',mdColVal:'Result',mdFooterPrefix:'Calculated with Haru Tools — Live interactive scenario: ',
+  deepLinkState:'Pre-filled via link',presetSuffix:' · Preset',myCond:'My inputs',initPreset:'Default',
+  checkState:'Check inputs',checkDetail:'Review input values',
+  noDiff:'Modified metrics will appear here when values change.',
+  frozenSuffix:' · Saved baseline',replaceSnap:'Update baseline',compareBtn:'Compare results',
+  toastSnap:'Baseline pinned in this tab. Change any input to compare.',
+  doneWord:'done',
+  deeplinkBanner:'Calculated immediately from your link parameters. Change any input on the left to test other scenarios.',
+  adLabel:'ADVERTISEMENT'
+}:{
+  fontNormal:'보통 글씨',fontLarge:'큰 글씨',
+  starOn:'저장 취소',starOff:'도구 저장',saved:'저장됨',save:'도구 저장',
+  toastStarDel:'저장을 취소했습니다.',toastStarAdd:'이 브라우저에 도구를 저장했습니다.',toastStarMem:'이 화면에서만 기억합니다.',
+  resetAria:'처음 예시로 되돌리기',checkInput:'입력값을 확인하세요',
+  invalidMsg:'비어 있거나 범위를 벗어난 항목이 있어요. 입력란 아래 버튼을 눌러 위치를 확인하세요.',
+  calcCustom:'입력한 조건으로 계산',calcDefault:'예시 조건으로 계산',calcError:'조건 확인',
+  calcErrorMsg:'날짜와 숫자 범위를 확인하고 다시 입력해 주세요.',
+  copied:'결과를 복사했습니다.',copyManual:'선택한 결과를 직접 복사해 주세요.',
+  copiedBaseUrl:'기본 도구 주소를 복사했습니다.',promptUrl:'도구 주소',
+  shareLinkBtn:'조건 링크 복사',shareLinkTitle:'현재 입력된 숫자·선택값이 그대로 열리는 전용 링크를 복사합니다',
+  copiedDeepLink:'현재 입력 조건이 담긴 링크를 복사했습니다.',
+  copyMdBtn:'표 복사(MD)',copyMdTitle:'블로그·노션·GitHub에 바로 붙여넣을 수 있는 마크다운 결과표와 조건 재계산 링크를 복사합니다',
+  copiedMd:'마크다운 표와 조건 링크를 복사했습니다.',
+  mdColItem:'항목',mdColVal:'계산 결과',mdFooterPrefix:'계산 출처 및 조건 바꿔 다시 계산하기: ',
+  deepLinkState:'링크 맞춤 조건',presetSuffix:' · 예시',myCond:'내 조건',initPreset:'처음 예시',
+  checkState:'입력 점검',checkDetail:'조건을 확인해 주세요',
+  noDiff:'같은 이름의 항목에서 달라진 값이 여기에 표시됩니다.',
+  frozenSuffix:' · 보관한 결과',replaceSnap:'현재 값으로 교체',compareBtn:'결과 비교하기',
+  toastSnap:'이 탭에 결과를 잠시 보관했어요. 조건을 바꿔 비교하세요.',
+  doneWord:'완료',
+  deeplinkBanner:'전달된 맞춤 조건으로 바로 계산했습니다. 왼쪽 입력값을 바꿔 다른 시나리오와 비교해 보세요.',
+  adLabel:'ADVERTISEMENT · 광고'
+};
+
+const dayMs=86400000;
+const u={
+  n:(num,prec=0)=>Number(num).toLocaleString(IS_EN?'en-US':'ko-KR',{maximumFractionDigits:prec}),
+  time:x=>{x=Math.round(x);const d=Math.floor(x/1440),m=x-d*1440;const hhmm=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');if(IS_EN)return (d===0?'':d===-1?'Prev day ':d===1?'Next day ':(d>0?'+'+d+'d ':d+'d '))+hhmm;return (d===0?'':d===-1?'전날 ':d===1?'다음 날 ':Math.abs(d)+'일 '+(d<0?'전 ':'후 '))+hhmm},
+  today:new Date(Date.now()+32400000).toISOString().slice(0,10),
+  days:(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/dayMs),
+  add:(a,n)=>new Date(Date.parse(a)+n*dayMs).toISOString().slice(0,10),
+  wday:d=>new Date(d).getUTCDay()
+};
+const make=(type,txt,cls='')=>{let el=document.createElement(type);if(cls)el.className=cls;if(txt!==''&&txt!==null&&txt!==undefined)el.textContent=txt;return el};
+const download=(data,file,mime)=>{const a=document.createElement('a');a.download=file;a.href=URL.createObjectURL(new Blob([data],{type:mime}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+let storageOK=true;
+function get(k,d=''){try{return localStorage.getItem('haru.'+k)??d}catch{storageOK=false;return d}}
+function save(k,v){try{localStorage.setItem('haru.'+k,v)}catch{storageOK=false}}
+let alertTime;
+function say(text){const el=$('#status');if(!el)return;el.textContent=text;el.hidden=false;clearTimeout(alertTime);alertTime=setTimeout(()=>{el.hidden=true},3200)}
+function large(active){const b=$('#bigger');if(!b)return;document.documentElement.classList.toggle('large',active);b.setAttribute('aria-pressed',String(active));b.textContent=active?I18N.fontNormal:I18N.fontLarge}
+if($('#bigger')){large(get('large')==='1');$('#bigger').onclick=()=>{let active=!document.documentElement.classList.contains('large');large(active);save('large',active?'1':'0')};}
+let stars=new Set(get('saved').split(',').filter(Boolean));
+function starState(){for(const btn of $$('[data-star]')){const on=stars.has(btn.dataset.star);btn.setAttribute('aria-pressed',String(on));btn.setAttribute('title',on?I18N.starOn:I18N.starOff);let label=btn.querySelector('span');if(label)label.textContent=on?I18N.saved:I18N.save}if($('#nstar'))$('#nstar').textContent=stars.size}
+for(const b of $$('[data-star]'))b.onclick=()=>{const id=b.dataset.star,del=stars.has(id);del?stars.delete(id):stars.add(id);save('saved',[...stars].join(','));starState();say(storageOK?(del?I18N.toastStarDel:I18N.toastStarAdd):I18N.toastStarMem);};
+starState();
+window.addEventListener('pageshow',()=>{stars=new Set(get('saved').split(',').filter(Boolean));starState();});
+window.addEventListener('storage',()=>{stars=new Set(get('saved').split(',').filter(Boolean));starState();});
+
+/* AI Search Agent Referrer & Analytics / AdSense Bootstrap */
+const AI_AGENTS=[
+  ['chatgpt',/chatgpt\.com|openai\.com/i],
+  ['perplexity',/perplexity\.ai/i],
+  ['claude',/claude\.ai|anthropic\.com/i],
+  ['gemini',/gemini\.google\.com|bard\.google\.com/i],
+  ['copilot',/copilot\.microsoft\.com|bing\.com\/chat/i],
+  ['genspark',/genspark\.ai/i],
+  ['felo',/felo\.ai/i],
+  ['wrtn',/wrtn\.ai/i],
+  ['liner',/getliner\.com|liner\.com/i],
+  ['phind',/phind\.com/i],
+  ['you',/you\.com/i],
+  ['kagi',/kagi\.com/i]
+];
+function detectAgentSource(){
+  const sp=new URLSearchParams(location.search);
+  const src=(sp.get('utm_source')||sp.get('ref')||sp.get('source')||document.referrer||'').trim();
+  if(!src)return '';
+  for(const [name,rx] of AI_AGENTS){if(rx.test(src))return name;}
+  return '';
+}
+function trackEvent(eventName,params={}){
+  if(typeof window.gtag==='function'){try{window.gtag('event',eventName,params)}catch{}}
+}
+function initMonetizationAndAnalytics(toolId){
+  const cfg=window.HARU_SITE||{};
+  const agentSource=detectAgentSource();
+  const sp=new URLSearchParams(location.search);
+  const nonUtmKeys=[...sp.keys()].filter(k=>!/^(utm_|ref$|source$|fbclid$|gclid$)/i.test(k));
+  const hasParams=nonUtmKeys.length>0;
+  const isDarkAgent=!agentSource && !document.referrer && nonUtmKeys.length>=2;
+  if(cfg.gaMeasurementId && !window.__haruGaLoaded){
+    window.__haruGaLoaded=true;
+    const s=document.createElement('script');
+    s.async=true;
+    s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(cfg.gaMeasurementId);
+    document.head.appendChild(s);
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){window.dataLayer.push(arguments)};
+    window.gtag('js',new Date());
+    window.gtag('config',cfg.gaMeasurementId,{anonymize_ip:true});
+  }
+  if(agentSource){
+    trackEvent('ai_agent_referral',{agent_source:agentSource,traffic_channel:'web_ai_agent',tool_id:toolId,lang:IS_EN?'en':'ko',deeplink:hasParams,has_compare:sp.get('compare')==='1'});
+  }else if(isDarkAgent){
+    trackEvent('ai_agent_referral',{agent_source:'dark_app_or_cli_agent',traffic_channel:'dark_agent_deeplink',tool_id:toolId,lang:IS_EN?'en':'ko',deeplink:true,param_count:nonUtmKeys.length,has_compare:sp.get('compare')==='1'});
+  }
+  if(cfg.adsenseClient && /^ca-pub-\d{10,20}$/.test(cfg.adsenseClient)){
+    if(!window.__haruAdScript){
+      window.__haruAdScript=true;
+      const adScript=document.createElement('script');
+      adScript.async=true;
+      adScript.crossOrigin='anonymous';
+      adScript.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+cfg.adsenseClient;
+      document.head.appendChild(adScript);
+    }
+    const slots=cfg.adsenseSlots||{};
+    const mountSlot=(slotId,target,where)=>{
+      if(!slotId||!target)return;
+      const wrap=make('aside','','ad-unit');
+      wrap.setAttribute('aria-label',IS_EN?'Advertisement':'광고');
+      const cap=make('span',I18N.adLabel,'ad-label');
+      const ins=document.createElement('ins');
+      ins.className='adsbygoogle';
+      ins.style.display='block';
+      ins.dataset.adClient=cfg.adsenseClient;
+      ins.dataset.adSlot=String(slotId);
+      ins.dataset.adFormat='auto';
+      ins.dataset.fullWidthResponsive='true';
+      wrap.append(cap,ins);
+      if(where==='after')target.after(wrap);
+      else if(where==='before')target.before(wrap);
+      try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch{}
+    };
+    mountSlot(slots.postResult,$('#results')?.parentElement?.querySelector('.muted')||$('#results'),'after');
+    mountSlot(slots.preRelated,$('.more'),'before');
+  }
+}
+
+let __haruRuntime=null;
+function mount(id,calc){
+ const box=$('#inputs'),rows=$('#rows'),fields=$$('#inputs input,#inputs select'),state=$('#state');
+ const reset=()=>{HTMLFormElement.prototype.reset.call(box);fields.forEach(f=>{if(f.dataset.date)f.value=u.add(u.today,Number(f.dataset.date))});display(false)};
+ function display(changed=true){
+  if($('button#reset'))$('button#reset').setAttribute('aria-label',I18N.resetAria);
+  const invalid=fields.some(f=>!f.validity.valid);
+  if(invalid){state.textContent=I18N.checkInput;rows.replaceChildren(make('p',I18N.invalidMsg));return}
+  const vals=fields.map(f=>f.type==='time'?+f.value.slice(0,2)*60+Number(f.value.slice(3)):['number','select-one'].includes(f.type)?Number(f.value):f.value);
+  try{
+   let results=calc(vals,u);
+   if(!results.length||results.some(x=>/NaN|undefined|Infinity/.test(String(x[1]))))throw Error('invalid');
+   state.textContent=changed?I18N.calcCustom:I18N.calcDefault;
+   if([51,54,57].includes(id)&&!IS_EN)state.textContent=u.today+' · 오늘의 질문';
+   rows.replaceChildren(...results.map(([a,b])=>{let item=make('div',''),dd=make('dd',String(b));if(id===60&&a==='읽기 예문'){dd.style.fontSize=vals[0]+'px';dd.style.maxWidth=vals[1]+'px'}item.append(make('dt',a),dd);return item}));
+  }catch{state.textContent=I18N.calcError;rows.replaceChildren(make('p',I18N.calcErrorMsg))}
+ }
+ box.oninput=()=>display();box.onsubmit=e=>{e.preventDefault();display();$('#results').focus({preventScroll:true});$('#results').scrollIntoView({block:'center',behavior:'auto'})};
+ if($('#reset'))$('#reset').onclick=reset;if($('#print'))$('#print').onclick=()=>print();
+ if($('#copy'))$('#copy').onclick=async()=>{const t=$('h1').textContent+'\n'+[...rows.children].map(el=>el.innerText.replace(/\n+/g,'  ')).join('\n');try{await navigator.clipboard.writeText(t);say(I18N.copied)}catch{const r=document.createRange();r.selectNodeContents(rows);window.getSelection().removeAllRanges();window.getSelection().addRange(r);say(I18N.copyManual)}};
+ if($('#share'))$('#share').onclick=async()=>{let url=document.querySelector('link[rel=canonical]')?.href||location.href.split('?')[0];try{await navigator.clipboard.writeText(url);say(I18N.copiedBaseUrl)}catch{prompt(I18N.promptUrl,url)}};
+ if(id===82&&$('#ics'))$('#ics').onclick=()=>{
+   if(!box.reportValidity())return;let dates=fields.map(f=>f.value);if(dates.slice(0,3).some((v,i)=>v>dates[i+1]))return say('시험 일정 순서를 확인해 주세요.');
+   const short=d=>d.replaceAll('-',''),stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+   const host=(window.HARU_SITE?.customDomain)||'minstar.github.io';
+   download(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Haru//Exam//KO','CALSCALE:GREGORIAN',...dates.flatMap((d,k)=>['BEGIN:VEVENT','UID:haru-'+short(d)+'-'+k+'@'+host,'DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+short(d),'DTEND;VALUE=DATE:'+short(u.add(d,1)),'SUMMARY:자격시험 · '+['접수 시작','접수 종료','응시일','결과 발표','입사 지원 마감'][k],'END:VEVENT']),'END:VCALENDAR',''].join('\r\n'),'exam-dates.ics','text/calendar;charset=utf-8')
+ };
+ __haruRuntime={id,calc,display,reset};
+ reset()
+}
+
+function buildDeepLinkUrl(fields){
+ const base=(document.querySelector('link[rel=canonical]')?.href||location.href.split('?')[0]).split('?')[0];
+ const sp=new URLSearchParams();
+ fields.forEach((f,i)=>{
+   const key=f.dataset.param||('f'+i);
+   if(f.value!==''&&f.value!==null&&f.value!==undefined)sp.set(key,f.value);
+ });
+ const qs=sp.toString();
+ return qs?(base+'?'+qs):base;
+}
+
+function buildMarkdownReport(fields,resultPairs){
+ const title=(document.title||$('h1')?.textContent||'Haru Tools').trim();
+ const url=buildDeepLinkUrl(fields);
+ const esc=s=>String(s).replace(/\|/g,'\\|').replace(/\r?\n/g,' ');
+ const lines=['### '+title,'','| '+I18N.mdColItem+' | '+I18N.mdColVal+' |','| --- | --- |'];
+ for(const [k,val] of resultPairs){lines.push('| '+esc(k)+' | **'+esc(val)+'** |');}
+ lines.push('','> '+I18N.mdFooterPrefix+'['+esc(title)+']('+url+')');
+ return lines.join('\n');
+}
+
+function applyFieldQueryValue(field,rawVal){
+ if(rawVal===null||rawVal===undefined||rawVal==='')return false;
+ const val=String(rawVal).trim();
+ if(field.tagName==='SELECT'){
+   const exact=Array.from(field.options).find(o=>o.value===val);
+   if(exact){field.value=exact.value;return true;}
+   const norm=s=>s.toLowerCase().replace(/\s+/g,'');
+   const target=norm(val);
+   const byText=Array.from(field.options).find(o=>norm(o.textContent)===target)||Array.from(field.options).find(o=>norm(o.textContent).includes(target));
+   if(byText){field.value=byText.value;return true;}
+   return false;
+ }
+ if(field.type==='date'&&/^today([+-]\d+)?$/i.test(val)){
+   field.value=u.add(u.today,Number(val.slice(5)||0));
+   return true;
+ }
+ field.value=val;
+ if(!field.validity.valid)return false;
+ return true;
+}
+
+/* Progressive WebMCP Registration (navigator.modelContext) for Browser-Native AI Agents */
+function registerWebMcpTool(id,fields,form,getContent){
+ const mc=navigator.modelContext;
+ if(!mc)return;
+ const slug=(location.pathname.split('/').pop()||'tool').replace(/\.html$/,'').replace(/[^a-zA-Z0-9_]/g,'_');
+ const props={},req=[];
+ fields.forEach((f,i)=>{
+   const key=f.dataset.param||('f'+i);
+   const label=(f.closest('label')?.childNodes[0]?.textContent||key).trim();
+   const unit=f.parentElement?.querySelector('small')?.textContent?.trim()||'';
+   if(f.tagName==='SELECT'){
+     const opts=Array.from(f.options).map(o=>o.value+'='+o.textContent.trim()).join('; ');
+     props[key]={type:'string',description:label+' ('+opts+')'};
+   }else if(f.type==='number'){
+     props[key]={type:'number',description:label+(unit?' ['+unit+']':'')};
+   }else{
+     props[key]={type:'string',description:label+(unit?' ['+unit+']':'')};
+   }
+ });
+ const toolDef={
+   name:'calculate_'+slug,
+   description:(document.querySelector('meta[name="description"]')?.content||document.title)+' Updates the live calculator on screen and returns computed rows.',
+   inputSchema:{type:'object',properties:props,required:req},
+   execute:async(args={})=>{
+     fields.forEach((f,i)=>{
+       const key=f.dataset.param||('f'+i);
+       if(args[key]!==undefined)applyFieldQueryValue(f,args[key]);
+     });
+     form.dispatchEvent(new Event('input',{bubbles:true}));
+     const pairs=getContent();
+     return {
+       toolId:id,
+       deepLink:buildDeepLinkUrl(fields),
+       results:Object.fromEntries(pairs)
+     };
+   }
+ };
+ try{
+   if(typeof mc.registerTool==='function')mc.registerTool(toolDef);
+   else if(typeof mc.provideContext==='function')mc.provideContext({tools:[toolDef]});
+ }catch{}
+}
+
+function enhance(config) {
+ const {id,presets=[],mode,focus=0,params=[]}=config;
+ const form=$('#inputs'),fields=$$('#inputs input,#inputs select'),lines=$('#rows'),state=$('#state');
+ const demoButtons=$$('#demos button'),watch=$('#livevalue'),lookup=$('#liveterm'),snap=$('#snap'),daily=[51,54,57].includes(id);
+ let sample=0, before=null, fromDeepLink=false;
+
+ fields.forEach((f,i)=>{
+   if(params[i])f.dataset.param=params[i];
+   else if(!f.dataset.param)f.dataset.param='f'+i;
+ });
+
+ const content=()=>Array.from(lines.querySelectorAll('div')).filter(el=>el.querySelector('dt')&&el.querySelector('dd')).map(el=>[el.querySelector('dt').textContent,el.querySelector('dd').textContent]);
+
+ /* Add Deep-Link Copy & Markdown Table Copy (Viral Backlink Loop) inside #results .actions */
+ const actionsBox=$('#results .actions');
+ if(actionsBox && !$('#shareLink')){
+   const dlBtn=make('button',I18N.shareLinkBtn,'pill');
+   dlBtn.id='shareLink';dlBtn.type='button';dlBtn.title=I18N.shareLinkTitle;
+   dlBtn.onclick=async()=>{
+     const url=buildDeepLinkUrl(fields);
+     try{await navigator.clipboard.writeText(url);say(I18N.copiedDeepLink);trackEvent('copy_deeplink',{tool_id:id,lang:IS_EN?'en':'ko'});}
+     catch{prompt(I18N.promptUrl,url)}
+   };
+   actionsBox.append(dlBtn);
+ }
+ if(actionsBox && !$('#copyMd')){
+   const mdBtn=make('button',I18N.copyMdBtn,'pill');
+   mdBtn.id='copyMd';mdBtn.type='button';mdBtn.title=I18N.copyMdTitle;
+   mdBtn.onclick=async()=>{
+     const md=buildMarkdownReport(fields,content());
+     try{await navigator.clipboard.writeText(md);say(I18N.copiedMd);trackEvent('copy_markdown',{tool_id:id,lang:IS_EN?'en':'ko'});}
+     catch{prompt('Markdown',md)}
+   };
+   actionsBox.append(mdBtn);
+ }
+
+ const v=i=>Number(fields[i]?.value??0);
+ const draw=(items,title)=>{
+   let max=Math.max(...items.map(t=>t[1])); if(!(max>0)||!items.every(t=>Number.isFinite(t[1])&&t[1]>=0))return;
+   const g=$('#graphic');g.append(make('h3',title));
+   for(const [label,num,unit=IS_EN?'':'원',p=0] of items){
+     const line=make('div','','axis'),track=make('div','','track'),bar=make('span','');
+     bar.style.width=Math.min(100,num/max*100)+'%';track.append(bar);line.append(make('span',label),track,make('b',u.n(num,p)+unit));g.append(line)
+   }
+ };
+ function chart(){
+   const g=$('#graphic');if(!g)return;g.replaceChildren();
+   if(typeof config.chart==='function'){config.chart(draw,v,fields,u);return;}
+   if(id===1){
+    const k=v(3),m=v(2),p=k*m,rate=(1-v(9)/100)/1200;
+    draw([['예금',p*k*(v(4)+v(5))*rate],['적금',m*k*((k+1)*(v(6)+v(7))+(k-1)*v(8))/2*rate]],'우대 적용 시 세후 이자 · 대기 이자 포함')
+   }else if(id===3) draw([6,12,24].map((m,i)=>[m+'개월',v(4)===2?v(0)*((1+v(i+1)/1200)**m-1):v(0)*m*v(i+1)/1200]),'기간별 세전 이자');
+   else if(id===14)draw([['A',(v(1)+v(2))/v(0),'원/㎡',1],['B',(v(4)+v(5))/v(3),'원/㎡',1]],'두 항목의 면적당 비용');
+   else if(id===15)draw([['A',v(2)+v(3)],['B',v(6)+v(7)]],'월세와 관리비 합계');
+   else if(id===20)draw([['A',v(0)*v(2)*v(3)/1000,' kWh',2],['B',v(1)*v(2)*v(3)/1000,' kWh',2]],'한 달 전력 사용량');
+   else if(id===26)draw([[fields[0].value||'첫 곳',v(1)*2,'분'],[fields[4].value||'둘째 곳',v(5)*2,'분']],'왕복 걷기');
+   else if(id===36)draw([['교통',v(1)+v(2)],['식사',v(3)],['카페',v(4)],['입장료',2*v(6)],['예비비',v(5)]],'두 사람이 쓸 항목별 예산');
+   else if(id===39)draw(['A','B','C'].map((a,i)=>[a,v(2*i),'대']),'표시된 자전거 수');
+   else if(id===76)draw([['내 옷',v(0),'cm',1],['새 옷',v(1),'cm',1]],'총장');
+   else if(id===79)draw([['A',v(0),'g',1],['B',v(4),'g',1]],'무게');
+   else if(id===83)draw([['A',v(2),'분'],['B',v(4),'분']],'이동 시간');
+   else if(id===88){
+     const items=fields.slice(3).map(f=>{const [name,a,b]=f.value.split(',').map(x=>x.trim());return [name,(Number(a)*v(1)+Number(b)*v(2))*v(0)/1e6,' USD',4]});
+     draw(items.sort((a,b)=>a[1]-b[1]),IS_EN?'Estimated monthly cost by model':'입력 단가별 월 예상 비용')
+   }else if(id===92)draw([[IS_EN?'Generation':'생성',v(0)*v(1)*(v(2)*v(4)+v(3)*v(5))/1e6,' USD',4],[IS_EN?'Judge':'판정',v(0)*v(1)*(v(6)*v(8)+v(7)*v(9))/1e6,' USD',4]],IS_EN?'Cost across repeated runs':'반복 횟수를 반영한 비용');
+   else if(id===97)draw([['A팀',v(0),'승'],['B팀',v(3),'승']],'현재 승수');
+ }
+ function extras(ok,r){
+   const box=$('#extra');if(!box)return;box.replaceChildren();if(!ok)return;
+   const head=txt=>box.append(make('h3',txt)),row=(k,t)=>{const el=make('div','','extraRow');el.append(make('span',k),make('strong',t));box.append(el)};
+   if(typeof config.extras==='function'){config.extras(head,row,v,fields,u,r);return;}
+   const money=x=>u.n(x)+(IS_EN?' KRW':'원'),diff=x=>x===0?(IS_EN?'Exact match':'딱 맞아요'):money(Math.abs(x))+(x>0?(IS_EN?' left':' 남음'):(IS_EN?' short':' 부족'));
+   const t=n=>+fields[n].value.slice(0,2)*60+Number(fields[n].value.slice(3));
+   if(id===1){head('우대 조건을 못 채우면');row('예금 이자 감소',money(v(2)*v(3)**2*v(5)*(1-v(9)/100)/1200));row('적금 이자 감소',money(v(2)*v(3)*(v(3)+1)*v(7)*(1-v(9)/100)/2400))}
+   if(id===3){head('만기까지 묶는 돈');row('세 상품 공통 원금',money(v(0)));row('이자 받는 방식',fields[4].options[v(4)].textContent)}
+   if(id===12){head('같은 법인인지 구분하기');row('계좌별 합계',money(v(2)+v(3))+' / '+money(v(4)+v(5)));row('확인할 곳',v(1)===2?'계좌 개설 기관 두 곳':'각 통장의 개설 법인명')}
+   if(id===14){head(v(6)?'비교 전 기준을 먼저 맞추세요':'같은 면적당 공용비와 개별 비용');row('A · 공용 / 개별',u.n(v(1)/v(0),1)+' / '+u.n(v(2)/v(0),1)+'원/㎡');row('B · 공용 / 개별',u.n(v(4)/v(3),1)+' / '+u.n(v(5)/v(3),1)+'원/㎡')}
+   if(id===20){head('하루 한 시간씩 줄이면');row('한 달 A / B',u.n(Math.min(1,v(2))*v(3)*v(0)/1000,2)+' / '+u.n(Math.min(1,v(2))*v(3)*v(1)/1000,2)+' kWh 절약')}
+   if(id===26){head('전화로 확인할 내용');row('계단이나 턱',v(8)===0||v(8)===1?'차에서 내려 탕까지 계단이 없나요?':'출입구에서 탕까지 몇 분쯤 걸리나요?');if(v(8)===0||v(8)===2)row('가족탕','갈 날짜에 미리 예약할 수 있나요?')}
+   if(id===33){head('가족별로 따로 잔다면');let small=0,big=0,amount=0;for(let i=0;i<3;i++){let fit=v(i)<=v(3)&& (v(4)<=v(6)||v(i)>v(5));amount+=fit?v(4):v(6);if(fit)small++;else big++}row('세 객실 합계',money(amount));row('실제 재고 미확인','작은 방 '+small+'실 · 큰 방 '+big+'실')}
+   if(id===36){const left=v(0)-v(1)-v(2)-v(3)-v(4)-v(5)-2*v(6);head('예비비를 빼고 비교하면');row('지금 계획',diff(left));row('카페 생략',diff(left+v(4)));row('무료 전시로 변경',diff(left+2*v(6)))}
+   if(id===39){head('수량만으로 비교');row('여유분까지 충족한 후보',[0,2,4].filter(i=>v(i)>=v(6)+2).length+' / 3곳')}
+   if(id===47){head(IS_EN?'Timeline (Korea Standard Time)':'한국 시간 · Korea time');row('Registration desk',u.time(t(1)+v(7)));row('Tour starts',u.time(t(4)+v(5)*1440));row('Back at airport',u.time(t(4)+v(5)*1440+v(6)));row('Next departure',u.time(t(2)+v(3)*1440))}
+   if(id===68){head('관람 중간에 쉬는 예시');const half=Math.floor((v(2)-v(3))/2);row('첫 구간 마침',u.time(t(1)+half));row('이동과 휴식 후 재개',u.time(t(1)+half+v(3)))}
+   if([76,77,81].includes(id)){head('옷을 펴 놓고 잰 길이');for(let i=0;i<(id===76?2:6);i+=2)row((id===76?['총장']:id===77?['어깨너비','가슴 단면','소매 길이']:['안쪽 기장','앞밑위','허리 단면'])[i/2],v(i)+' → '+v(i+1)+'cm')}
+   if(id===88){head(IS_EN?'Monthly Token Volume':'한 달 사용량');row(IS_EN?'Input':'입력',u.n(v(0)*v(1))+(IS_EN?' tokens':' 토큰'));row(IS_EN?'Output':'출력',u.n(v(0)*v(2))+(IS_EN?' tokens':' 토큰'))}
+   if(id===92){head(IS_EN?'Call Plan':'호출 계획');row(IS_EN?'Gen / Judge':'생성 / 판정',u.n(v(0)*v(1))+(IS_EN?' calls each':'회씩'));row(IS_EN?'Total Input':'전체 입력',u.n(v(0)*v(1)*(v(2)+v(6)))+(IS_EN?' tokens':' 토큰'));row(IS_EN?'Total Output':'전체 출력',u.n(v(0)*v(1)*(v(3)+v(7)))+(IS_EN?' tokens':' 토큰'))}
+   if(id===95){head('일행 전체 왕복 비용');row('자차',money((v(1)*v(2)+v(3))*v(6)));row('버스',money(v(4)*v(0)*2));row('택시',money(v(5)*v(6)))}
+   if(id===99){head(v(3)===1?'통제된 구간은 제외하세요':'아직 확인이 필요한 항목');const items=['탐방로 통제','예약 조건','교통편'].filter((t,i)=>v(i+3)===2);row('미확인 '+items.length+'건',items.join(' · ')||'출발 전 공지 다시 확인')}
+ }
+
+ function render(){
+  const result=content(),ok=!!result.length&&!/확인할 항목|입력 확인|조건 확인|다시 입력|입력 오류|사용 방식 확인|시간표 다시 보기|날짜 확인|일자 확인|일정 확인|길이 확인|열차 시각 확인|시간 조정|Check input|Invalid|Review/i.test(result[0][0]);
+  extras(ok,result);
+  if(snap)snap.disabled=!ok;
+  for(const btn of [$('#copy'),$('#showcard'),$('#shareLink'),$('#copyMd')])if(btn)btn.disabled=!ok;
+  demoButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(sample===i)));
+  if(ok){
+   const n=result[focus]?focus:0;
+   Array.from(lines.children).forEach(c=>c.classList.remove('key'));
+   if(lines.children[n])lines.children[n].classList.add('key');
+   if(lookup)lookup.textContent=result[n][0];
+   if(watch)watch.textContent=result[n][1];
+   const briefBox=lookup?.closest('.brief');
+   if(briefBox)briefBox.hidden=false;
+   if(!daily||IS_EN)state.textContent=fromDeepLink?I18N.deepLinkState:sample<0?I18N.myCond:sample===0?I18N.initPreset:(presets[sample-1]?.[0]||'')+I18N.presetSuffix;
+   chart();
+  }else{if(lookup)lookup.textContent=I18N.checkState;if(watch)watch.textContent=I18N.checkDetail;if($('#graphic'))$('#graphic').replaceChildren()}
+  if(before&&snap){
+    const current=$('#compared');current.replaceChildren();
+    for(const [a,b] of result){let prev=before.find(t=>t[0]===a);if(prev&&prev[1]!==b)current.append(make('p',a+'   '+prev[1]+'  →  '+b))}
+    if(!current.children.length)current.append(make('p',I18N.noDiff));
+  }
+ }
+ function snapshotCurrent(labelText){
+  if(!snap)return;
+  before=content();const list=$('#frozen');if(!list)return;list.replaceChildren();
+  before.forEach(([a,b])=>{const p=make('div','');p.append(make('dt',a),make('dd',b));list.append(p)});
+  if($('#comparison'))$('#comparison').hidden=false;
+  if($('#freezeTitle'))$('#freezeTitle').textContent=(labelText||state.textContent)+I18N.frozenSuffix;
+  snap.textContent=I18N.replaceSnap;
+ }
+ function choose(i){
+   fromDeepLink=false;
+   $('#reset').click();sample=i;
+   if(i>0 && presets[i-1])for(const [k,val] of Object.entries(presets[i-1][1])){
+    if(fields[k])fields[k].value=typeof val==='string'&&/^today([+-]\d+)?$/.test(val)?u.add(u.today,Number(val.slice(5)||0)):val;
+   }
+   form.oninput();render()
+ }
+ demoButtons.forEach((b,i)=>b.onclick=()=>choose(i));
+ form.addEventListener('input',()=>{fromDeepLink=false;sample=-1;render()});
+ if($('#reset'))$('#reset').addEventListener('click',()=>{fromDeepLink=false;sample=0;const banner=$('#deeplinkBanner');if(banner)banner.hidden=true;render()});
+ form.addEventListener('submit',render);
+ render();
+
+ /* Hydrate URL Query Parameters (Agent Deep-Link Handoff) */
+ if(location.search.length>1){
+   const sp=new URLSearchParams(location.search);
+   const presetIdx=Number(sp.get('preset'));
+   let hydratedCount=0;
+   if(sp.get('compare')==='1'){snapshotCurrent(I18N.initPreset);}
+   if(Number.isInteger(presetIdx)&&presetIdx>=1&&presetIdx<=presets.length){
+     choose(presetIdx);
+     hydratedCount++;
+   }
+   fields.forEach((f,i)=>{
+     const semKey=f.dataset.param;
+     const raw=sp.get(semKey)??sp.get('f'+i)??sp.get('p'+i)??(f.id?sp.get(f.id):null);
+     if(raw!==null){
+       const prevVal=f.value;
+       if(applyFieldQueryValue(f,raw))hydratedCount++;
+       else f.value=prevVal;
+     }
+   });
+   if(hydratedCount>0){
+     sample=-1;
+     fromDeepLink=true;
+     form.oninput();
+     render();
+     let banner=$('#deeplinkBanner');
+     if(!banner && $('#results')){
+       banner=make('p',I18N.deeplinkBanner,'deeplink-note');
+       banner.id='deeplinkBanner';
+       $('#results').prepend(banner);
+     }
+     const hydratedKeys=fields.map((f,i)=>f.dataset.param||('f'+i)).filter((k,i)=>sp.has(k)||sp.has('f'+i)||sp.has('p'+i));
+     const channel=detectAgentSource()?'web_ai_agent':(!document.referrer&&hydratedCount>=2?'dark_agent_deeplink':'shared_deeplink');
+     trackEvent('deeplink_hydrated',{tool_id:id,lang:IS_EN?'en':'ko',param_count:hydratedCount,has_compare:sp.get('compare')==='1',traffic_channel:channel,param_keys:hydratedKeys.slice(0,6).join(',')});
+   }
+ }
+
+ if(snap)snap.onclick=()=>{
+  snapshotCurrent();render();say(I18N.toastSnap)
+ };
+ if($('#unsnap'))$('#unsnap').onclick=()=>{before=null;$('#frozen').replaceChildren();$('#compared').replaceChildren();$('#comparison').hidden=true;snap.textContent=I18N.compareBtn;snap.focus()};
+ const checks=$$('#tasks input');
+ function tally(){if(!$('#done')||!$('#meter')||!checks.length)return;const n=checks.filter(c=>c.checked).length;$('#done').textContent=n===checks.length?checks.length+' / '+checks.length+'  '+I18N.doneWord:n+' / '+checks.length;$('#meter').style.width=100*n/checks.length+'%'}
+ if(checks.length){checks.forEach(x=>x.onchange=tally);if($('#startOver'))$('#startOver').onclick=()=>{checks.forEach(x=>x.checked=false);tally()};tally();}
+ if($('#showcard')){
+   const dlg=$('#displaycard');
+   $('#showcard').onclick=()=>{
+    const display=$('#cardInfo');display.replaceChildren();
+    const r=content();let order=id===46?[0,1,2,3,4]:id===50?[4,5,0]:id===45?[4,0]:r.map((x,i)=>i);
+    for (const i of order){if(!r[i])continue;const [a,b]=r[i];display.append(make('dt',a),make('dd',b))}
+    dlg.showModal()
+   };if($('#exitcard'))$('#exitcard').onclick=()=>dlg.close()
+ }
+ if($('#timer')){
+   const time=$('#clock'),go=$('#go'),stop=$('#stop');let handle,finish,remaining=0;
+   function show(sec){time.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+   function rewind(){clearInterval(handle);handle=0;remaining=(id===57?Math.max(1,Math.min(30,v(1)||1)):id===54?5:1)*60;show(remaining);go.textContent=IS_EN?'Start':'시작'}
+   function tick(){remaining=Math.max(0,Math.ceil((finish-Date.now())/1000));show(remaining);if(!remaining){clearInterval(handle);handle=0;go.textContent=IS_EN?'Restart':'다시 시작';say(IS_EN?'Time is up.':'정한 시간이 지났습니다.')}}
+   go.onclick=()=>{if(handle){tick();clearInterval(handle);handle=0;go.textContent=remaining?(IS_EN?'Resume':'계속'):(IS_EN?'Restart':'다시 시작')}else{if(!remaining)rewind();finish=Date.now()+remaining*1000;handle=setInterval(tick,250);go.textContent=IS_EN?'Pause':'잠시 멈춤'}};
+   stop.onclick=rewind;form.addEventListener('reset',()=>queueMicrotask(rewind));if(id===57&&fields[1])fields[1].addEventListener('input',rewind);rewind()
+ }
+ if($('#nextPractice'))$('#nextPractice').onclick=()=>{const f=fields[0];f.selectedIndex=(f.selectedIndex+1)%f.options.length;f.dispatchEvent(new Event('input',{bubbles:true}));f.focus()};
+ if($('#sheet')){
+   const options=$$('#inputs .field select');options.forEach(select=>{
+      if(select.options.length>4)return;
+      const box=make('div','','keypad'),row=select.closest('.field');row.after(box);box.setAttribute('role','group');box.setAttribute('aria-label',row.firstChild.textContent);row.classList.add('enhanced');
+      for(const option of select.options){let b=make('button',option.textContent);b.type='button';b.onclick=()=>{select.value=option.value;select.dispatchEvent(new Event('input',{bubbles:true}))};box.append(b)}
+      const sync=()=>Array.from(box.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===select.selectedIndex)));sync();
+      select.addEventListener('change',sync);select.addEventListener('input',sync);form.addEventListener('reset',()=>queueMicrotask(sync));
+   });
+ }
+ window.addEventListener('pageshow',()=>{tally();if(id===57&&$('#clock')&&!$('#clock').textContent&&$('#stop'))$('#stop').click()});
+ registerWebMcpTool(id,fields,form,content);
+ initMonetizationAndAnalytics(id);
+}

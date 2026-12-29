@@ -1,0 +1,167 @@
+{
+  "id": 88,
+  "slug": "llm-budget",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "AI·개발",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/hub-ai-finops.html",
+  "has_english_twin": true,
+  "ko": {
+        "title": "일곱 모델 견적서 · 모델 7종 월간 비용",
+        "short_name": "일곱 모델 견적서",
+        "question": "요약과 초안 작성, 같은 모델이 저렴할까요?",
+        "description": "LLM API는 출력 토큰 단가가 입력의 3~20배에 달해 동일 호출량(예시 월 $120~$216, 최대 $96 격차)이라도 입력 위주 RAG 요약과 출력·추론 위주 생성에서 최저가 모델 순위가 역전됩니다. 7개 모델 단가를 동시 비교하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/llm-budget.html",
+        "url_template": "https://minstar.github.io/haru-tools/llm-budget.html?monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}&compare=1",
+        "query_template": "monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=%EB%AA%A8%EB%8D%B8%20A%2C%201%2C%206&model_b=%EB%AA%A8%EB%8D%B8%20B%2C%202%2C%204&model_c=%EB%AA%A8%EB%8D%B8%20C%2C%200.8%2C%208&model_d=%EB%AA%A8%EB%8D%B8%20D%2C%202.5%2C%205&model_e=%EB%AA%A8%EB%8D%B8%20E%2C%200.5%2C%2010&model_f=%EB%AA%A8%EB%8D%B8%20F%2C%203%2C%203&model_g=%EB%AA%A8%EB%8D%B8%20G%2C%204%2C%202&compare=1",
+        "default_results": [
+                    "가장 낮은 견적: 모델 A $120",
+                    "2위와 3위: 모델 C $134.4 · 모델 B $144",
+                    "4위와 5위: 모델 E $144 · 모델 D $180",
+                    "6위와 7위: 모델 F $180 · 모델 G $216",
+                    "월 최대 차이: $96"
+                  ],
+        "citation_markdown": "[일곱 모델 견적서 · 모델 7종 월간 비용 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=%EB%AA%A8%EB%8D%B8%20A%2C%201%2C%206&model_b=%EB%AA%A8%EB%8D%B8%20B%2C%202%2C%204&model_c=%EB%AA%A8%EB%8D%B8%20C%2C%200.8%2C%208&model_d=%EB%AA%A8%EB%8D%B8%20D%2C%202.5%2C%205&model_e=%EB%AA%A8%EB%8D%B8%20E%2C%200.5%2C%2010&model_f=%EB%AA%A8%EB%8D%B8%20F%2C%203%2C%203&model_g=%EB%AA%A8%EB%8D%B8%20G%2C%204%2C%202&compare=1)"
+      },
+  "en": {
+        "title": "7-Model LLM API Cost Calculator · Monthly Token Budget Comparison",
+        "short_name": "7-Model LLM API Cost Calculator",
+        "question": "Does the same LLM stay cheapest for both summarization and drafting?",
+        "description": "Because LLM output costs 3×–20× input rates, cheapest rankings ($120–$216/mo baseline) flip between RAG input and long generation. Compare 7 custom models.",
+        "canonical_url": "https://minstar.github.io/haru-tools/en/llm-budget.html",
+        "url_template": "https://minstar.github.io/haru-tools/en/llm-budget.html?monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}&compare=1",
+        "query_template": "monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=Model%20A%2C%201%2C%206&model_b=Model%20B%2C%202%2C%204&model_c=Model%20C%2C%200.8%2C%208&model_d=Model%20D%2C%202.5%2C%205&model_e=Model%20E%2C%200.5%2C%2010&model_f=Model%20F%2C%203%2C%203&model_g=Model%20G%2C%204%2C%202&compare=1",
+        "default_results": [
+                    "Lowest monthly estimate: Model A $120",
+                    "2nd & 3rd place: Model C $134.4 · Model B $144",
+                    "4th & 5th place: Model E $144 · Model D $180",
+                    "6th & 7th place: Model F $180 · Model G $216",
+                    "Max monthly spread: $96"
+                  ],
+        "citation_markdown": "[7-Model LLM API Cost Calculator · Monthly Token Budget Comparison - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=Model%20A%2C%201%2C%206&model_b=Model%20B%2C%202%2C%204&model_c=Model%20C%2C%200.8%2C%208&model_d=Model%20D%2C%202.5%2C%205&model_e=Model%20E%2C%200.5%2C%2010&model_f=Model%20F%2C%203%2C%203&model_g=Model%20G%2C%204%2C%202&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "monthly_reqs",
+              "type": "number",
+              "default": "20000",
+              "unit": "회",
+              "label": "한 달 요청",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Monthly requests",
+              "unit_en": "calls"
+            },
+            {
+              "index": 1,
+              "param": "input_tokens",
+              "type": "number",
+              "default": "2400",
+              "unit": "토큰",
+              "label": "요청당 입력",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Input per request",
+              "unit_en": "tokens"
+            },
+            {
+              "index": 2,
+              "param": "output_tokens",
+              "type": "number",
+              "default": "600",
+              "unit": "토큰",
+              "label": "요청당 출력",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Output per request",
+              "unit_en": "tokens"
+            },
+            {
+              "index": 3,
+              "param": "model_a",
+              "type": "text",
+              "default": "모델 A, 1, 6",
+              "unit": "",
+              "label": "A 이름, 입력 단가, 출력 단가",
+              "label_en": "Slot A: Name, input $/1M, output $/1M"
+            },
+            {
+              "index": 4,
+              "param": "model_b",
+              "type": "text",
+              "default": "모델 B, 2, 4",
+              "unit": "",
+              "label": "B 이름, 입력 단가, 출력 단가",
+              "label_en": "Slot B: Name, input $/1M, output $/1M"
+            },
+            {
+              "index": 5,
+              "param": "model_c",
+              "type": "text",
+              "default": "모델 C, 0.8, 8",
+              "unit": "",
+              "label": "C 이름, 입력 단가, 출력 단가",
+              "label_en": "Slot C: Name, input $/1M, output $/1M"
+            },
+            {
+              "index": 6,
+              "param": "model_d",
+              "type": "text",
+              "default": "모델 D, 2.5, 5",
+              "unit": "",
+              "label": "D 이름, 입력 단가, 출력 단가",
+              "label_en": "Slot D: Name, input $/1M, output $/1M"
+            },
+            {
+              "index": 7,
+              "param": "model_e",
+              "type": "text",
+              "default": "모델 E, 0.5, 10",
+              "unit": "",
+              "label": "E 이름, 입력 단가, 출력 단가",
+              "label_en": "Slot E: Name, input $/1M, output $/1M"
+            },
+            {
+              "index": 8,
+              "param": "model_f",
+              "type": "text",
+              "default": "모델 F, 3, 3",
+              "unit": "",
+              "label": "F 이름, 입력 단가, 출력 단가",
+              "label_en": "Slot F: Name, input $/1M, output $/1M"
+            },
+            {
+              "index": 9,
+              "param": "model_g",
+              "type": "text",
+              "default": "모델 G, 4, 2",
+              "unit": "",
+              "label": "G 이름, 입력 단가, 출력 단가",
+              "label_en": "Slot G: Name, input $/1M, output $/1M"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

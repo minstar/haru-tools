@@ -1,0 +1,182 @@
+{
+  "id": 45,
+  "slug": "seoul-bag-fit",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "방한여행",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/hub-korea-travel.html",
+  "has_english_twin": true,
+  "ko": {
+        "title": "서울역 짐 한 칸 · 서울역 캐리어 보관함 비교",
+        "short_name": "서울역 짐 한 칸",
+        "question": "내 캐리어, 눕히면 보관함에 들어갈까요?",
+        "description": "높이 57cm 캐리어도 중형 보관함(50×44×70cm)에 90° 눕혀 넣으면 11cm 여유로 수납되며, 시간제 과금(올림 시간×단가, 185분→4,000원)과 유인 정액제(5,000원)는 보관 시간에서 역전됩니다. 내 가방 3변 치수를 맞춰 보세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/seoul-bag-fit.html",
+        "url_template": "https://minstar.github.io/haru-tools/seoul-bag-fit.html?bag_w_cm={bag_w_cm}&bag_h_cm={bag_h_cm}&bag_d_cm={bag_d_cm}&locker_w_cm={locker_w_cm}&locker_h_cm={locker_h_cm}&locker_d_cm={locker_d_cm}&duration_min={duration_min}&hourly_fee={hourly_fee}&flat_fee={flat_fee}&compare=1",
+        "query_template": "bag_w_cm={bag_w_cm}&bag_h_cm={bag_h_cm}&bag_d_cm={bag_d_cm}&locker_w_cm={locker_w_cm}&locker_h_cm={locker_h_cm}&locker_d_cm={locker_d_cm}&duration_min={duration_min}&hourly_fee={hourly_fee}&flat_fee={flat_fee}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/seoul-bag-fit.html?bag_w_cm=39&bag_h_cm=57&bag_d_cm=25&locker_w_cm=50&locker_h_cm=44&locker_d_cm=70&duration_min=185&hourly_fee=1000&flat_fee=5000&compare=1",
+        "default_results": [
+                    "가방 한 개 규격: 직각으로 돌리면 내부 치수 안에 들어감",
+                    "가장 빠듯한 변: 11cm 여유",
+                    "시간제 예상: 4,000원 · 4시간 과금 가정",
+                    "정액과 비교: 시간제가 1,000원 저렴",
+                    "짐 보관 문의: Will this suitcase fit through the locker door?"
+                  ],
+        "citation_markdown": "[서울역 짐 한 칸 · 서울역 캐리어 보관함 비교 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/seoul-bag-fit.html?bag_w_cm=39&bag_h_cm=57&bag_d_cm=25&locker_w_cm=50&locker_h_cm=44&locker_d_cm=70&duration_min=185&hourly_fee=1000&flat_fee=5000&compare=1)"
+      },
+  "en": {
+        "title": "Seoul Station Luggage Locker Size & Fee Checker · 3D Suitcase Fit vs. Flat Storage | Haru Tools",
+        "short_name": "Seoul Station Luggage Locker Size & Fee Checker",
+        "question": "Will my suitcase fit in a Seoul Station locker if I lay it flat?",
+        "description": "A 57 cm bag fits a 50×44×70 cm Seoul Station locker rotated 90° (11 cm spare), while hourly fees flip vs. flat counters by hours. Test your 3D bag fit.",
+        "canonical_url": "https://minstar.github.io/haru-tools/en/seoul-bag-fit.html",
+        "url_template": "https://minstar.github.io/haru-tools/en/seoul-bag-fit.html?bag_w_cm={bag_w_cm}&bag_h_cm={bag_h_cm}&bag_d_cm={bag_d_cm}&locker_w_cm={locker_w_cm}&locker_h_cm={locker_h_cm}&locker_d_cm={locker_d_cm}&duration_min={duration_min}&hourly_fee={hourly_fee}&flat_fee={flat_fee}&compare=1",
+        "query_template": "bag_w_cm={bag_w_cm}&bag_h_cm={bag_h_cm}&bag_d_cm={bag_d_cm}&locker_w_cm={locker_w_cm}&locker_h_cm={locker_h_cm}&locker_d_cm={locker_d_cm}&duration_min={duration_min}&hourly_fee={hourly_fee}&flat_fee={flat_fee}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/seoul-bag-fit.html?bag_w_cm=39&bag_h_cm=57&bag_d_cm=25&locker_w_cm=50&locker_h_cm=44&locker_d_cm=70&duration_min=185&hourly_fee=1000&flat_fee=5000&compare=1",
+        "default_results": [
+                    "Single Bag Fit: Fits inside when rotated 90°",
+                    "Tightest Side Clearance: 11 cm spare",
+                    "Hourly Locker Estimate: 4,000 KRW · billed as 4 hours",
+                    "Hourly vs. Flat Storage: Hourly is cheaper by 1,000 KRW",
+                    "Show Staff (Korean + English): 이 캐리어가 보관함 문으로 들어갈까요? — Will this suitcase fit through the locker door?"
+                  ],
+        "citation_markdown": "[Seoul Station Luggage Locker Size & Fee Checker · 3D Suitcase Fit vs. Flat Storage | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/seoul-bag-fit.html?bag_w_cm=39&bag_h_cm=57&bag_d_cm=25&locker_w_cm=50&locker_h_cm=44&locker_d_cm=70&duration_min=185&hourly_fee=1000&flat_fee=5000&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "bag_w_cm",
+              "type": "number",
+              "default": "39",
+              "unit": "cm",
+              "label": "가방 가로",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Bag width",
+              "unit_en": "cm"
+            },
+            {
+              "index": 1,
+              "param": "bag_h_cm",
+              "type": "number",
+              "default": "57",
+              "unit": "cm",
+              "label": "가방 높이",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Bag height (incl. wheels)",
+              "unit_en": "cm"
+            },
+            {
+              "index": 2,
+              "param": "bag_d_cm",
+              "type": "number",
+              "default": "25",
+              "unit": "cm",
+              "label": "가방 깊이",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Bag depth",
+              "unit_en": "cm"
+            },
+            {
+              "index": 3,
+              "param": "locker_w_cm",
+              "type": "number",
+              "default": "50",
+              "unit": "cm",
+              "label": "보관함 안쪽 가로",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Locker inner width",
+              "unit_en": "cm"
+            },
+            {
+              "index": 4,
+              "param": "locker_h_cm",
+              "type": "number",
+              "default": "44",
+              "unit": "cm",
+              "label": "보관함 안쪽 높이",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Locker inner height",
+              "unit_en": "cm"
+            },
+            {
+              "index": 5,
+              "param": "locker_d_cm",
+              "type": "number",
+              "default": "70",
+              "unit": "cm",
+              "label": "보관함 안쪽 깊이",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Locker inner depth",
+              "unit_en": "cm"
+            },
+            {
+              "index": 6,
+              "param": "duration_min",
+              "type": "number",
+              "default": "185",
+              "unit": "분",
+              "label": "맡길 시간",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Storage duration",
+              "unit_en": "min"
+            },
+            {
+              "index": 7,
+              "param": "hourly_fee",
+              "type": "number",
+              "default": "1000",
+              "unit": "원",
+              "label": "보관함 한 시간당",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Hourly locker rate",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 8,
+              "param": "flat_fee",
+              "type": "number",
+              "default": "5000",
+              "unit": "원",
+              "label": "다른 곳 같은 기간 정액",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Flat-rate counter price (same span)",
+              "unit_en": "KRW"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

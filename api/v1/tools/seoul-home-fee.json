@@ -1,0 +1,106 @@
+{
+  "id": 16,
+  "slug": "seoul-home-fee",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "생활비·주거",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/hub-housing-living.html",
+  "has_english_twin": true,
+  "ko": {
+        "title": "서울 복비 수첩 · 서울 주택 임대차 중개보수 상한",
+        "short_name": "서울 복비 수첩",
+        "question": "중개보수 견적에서 어디까지 비교할까요?",
+        "description": "서울 전·월세 중개보수는 보증금+월세×100(5천만 원 미만은 ×70) 환산액에 0.3~0.6% 상한요율을 곱하되, 5천만 미만 20만·1억 미만 30만 원 한도액(부가세 별도)이 우선 적용됩니다. 중개사 견적 초과분을 검산하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/seoul-home-fee.html",
+        "url_template": "https://minstar.github.io/haru-tools/seoul-home-fee.html?deposit={deposit}&monthly_rent={monthly_rent}&quoted_fee={quoted_fee}&compare=1",
+        "query_template": "deposit={deposit}&monthly_rent={monthly_rent}&quoted_fee={quoted_fee}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/seoul-home-fee.html?deposit=10000000&monthly_rent=650000&quoted_fee=300000&compare=1",
+        "default_results": [
+                    "부가세 제외 보수 상한: 300,000원",
+                    "거래금액: 75,000,000원",
+                    "환산 방식: 보증금 + 월세 × 100",
+                    "상한요율: 0.4%",
+                    "별도 한도액: 300,000원",
+                    "제시액 − 상한: 0원"
+                  ],
+        "citation_markdown": "[서울 복비 수첩 · 서울 주택 임대차 중개보수 상한 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/seoul-home-fee.html?deposit=10000000&monthly_rent=650000&quoted_fee=300000&compare=1)"
+      },
+  "en": {
+        "title": "Seoul Real Estate Brokerage Fee (Bokbi) Cap Calculator · Jeonse & Wolse Rates | Haru Tools",
+        "short_name": "Seoul Real Estate Brokerage Fee (Bokbi) Cap Calculator",
+        "question": "Is your Seoul realtor’s brokerage fee quote within the legal cap?",
+        "description": "Seoul lease caps convert rent at ×100 (×70 under 50M KRW) with 0.3%–0.6% tiers and 200k/300k KRW limits. Check your realtor’s Bokbi quote against the cap.",
+        "canonical_url": "https://minstar.github.io/haru-tools/en/seoul-home-fee.html",
+        "url_template": "https://minstar.github.io/haru-tools/en/seoul-home-fee.html?deposit={deposit}&monthly_rent={monthly_rent}&quoted_fee={quoted_fee}&compare=1",
+        "query_template": "deposit={deposit}&monthly_rent={monthly_rent}&quoted_fee={quoted_fee}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/seoul-home-fee.html?deposit=10000000&monthly_rent=650000&quoted_fee=300000&compare=1",
+        "default_results": [
+                    "Max Statutory Fee (Excl. VAT): 300,000 KRW",
+                    "Converted Transaction Value: 75,000,000 KRW",
+                    "Conversion Formula: Deposit + Monthly Rent × 100",
+                    "Statutory Rate Cap: 0.4%",
+                    "Tier Hard Cap: 300,000 KRW",
+                    "Quoted Fee − Statutory Cap: 0 KRW"
+                  ],
+        "citation_markdown": "[Seoul Real Estate Brokerage Fee (Bokbi) Cap Calculator · Jeonse & Wolse Rates | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/seoul-home-fee.html?deposit=10000000&monthly_rent=650000&quoted_fee=300000&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "deposit",
+              "type": "number",
+              "default": "10000000",
+              "unit": "원",
+              "label": "임차보증금",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Security deposit (Bojeunggeum)",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 1,
+              "param": "monthly_rent",
+              "type": "number",
+              "default": "650000",
+              "unit": "원",
+              "label": "월세 · 전세는 0원",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Monthly rent (0 for pure Jeonse)",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 2,
+              "param": "quoted_fee",
+              "type": "number",
+              "default": "300000",
+              "unit": "원",
+              "label": "제시받은 보수 · 부가세 제외",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Agent’s quoted fee (excl. VAT)",
+              "unit_en": "KRW"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

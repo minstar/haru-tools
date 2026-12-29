@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="전세대출 이자·보증료와 월세 실부담을 비교하는 황동 저울 일러스트">
+  <!-- Soft architectural backdrop -->
+  <circle cx="196" cy="166" r="132" fill="#fdf1db" opacity="0.85"/>
+  <rect x="52" y="44" width="280" height="244" rx="22" fill="#fffdf9" stroke="#2b2118" stroke-width="2" stroke-dasharray="5 5" opacity="0.55"/>
+  <path d="M76 92h232M76 144h232M76 196h232" stroke="#995c16" stroke-width="1" opacity="0.18"/>
+
+  <!-- Base desk & scale pedestal -->
+  <path d="M44 294h296" stroke="#2b2118" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M142 294h100l-12-18h-76l-12 18Z" fill="#e9c893" stroke="#2b2118" stroke-width="2.2" stroke-linejoin="round"/>
+  <rect x="185" y="96" width="14" height="180" rx="6" fill="#fffdf9" stroke="#2b2118" stroke-width="2.2"/>
+  <circle cx="192" cy="90" r="13" fill="#995c16" stroke="#2b2118" stroke-width="2.2"/>
+  <circle cx="192" cy="90" r="4.5" fill="#fffdf9"/>
+
+  <!-- Tilted balance beam -->
+  <g transform="rotate(-4 192 90)">
+    <path d="M78 90h228" stroke="#2b2118" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="84" cy="90" r="6" fill="#e9c893" stroke="#2b2118" stroke-width="2"/>
+    <circle cx="300" cy="90" r="6" fill="#e9c893" stroke="#2b2118" stroke-width="2"/>
+  </g>
+
+  <!-- Left Pan: Jeonse (House + Loan/Guarantee Ledger + Key) -->
+  <path d="M85 98L56 184M85 98l29 86" stroke="#2b2118" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M42 184h86c-4 15-19 24-43 24s-39-9-43-24Z" fill="#e9c893" stroke="#2b2118" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- House block on left pan -->
+  <path d="M56 150l29-23 29 23v34H56v-34Z" fill="#fffdf9" stroke="#2b2118" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M50 153l35-28 35 28" stroke="#995c16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="77" y="160" width="16" height="24" rx="3" fill="#fdf1db" stroke="#2b2118" stroke-width="1.8"/>
+  <!-- Guarantee shield badge -->
+  <path d="M104 126l14 5v11c0 9-6 15-14 18-8-3-14-9-14-18v-11l14-5Z" fill="#995c16" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M99 142l3.5 3.5L110 138" stroke="#fffdf9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right Pan: Wolse (Monthly Calendar + Coin Stack + Tax Credit Tag) -->
+  <path d="M299 83l-29 85M299 83l29 85" stroke="#2b2118" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M256 168h86c-4 15-19 24-43 24s-39-9-43-24Z" fill="#e9c893" stroke="#2b2118" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Monthly calendar card -->
+  <rect x="266" y="114" width="54" height="54" rx="7" fill="#fffdf9" stroke="#2b2118" stroke-width="2.2"/>
+  <path d="M266 128h54" stroke="#2b2118" stroke-width="2"/>
+  <rect x="267" y="115" width="52" height="12" rx="5" fill="#995c16"/>
+  <path d="M280 109v10M306 109v10" stroke="#2b2118" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Calendar grid dots -->
+  <g fill="#995c16">
+    <rect x="275" y="136" width="7" height="6" rx="1.5"/>
+    <rect x="289" y="136" width="7" height="6" rx="1.5"/>
+    <rect x="303" y="136" width="7" height="6" rx="1.5"/>
+    <rect x="275" y="149" width="7" height="6" rx="1.5"/>
+    <rect x="289" y="149" width="7" height="6" rx="1.5" fill="#2b2118"/>
+    <rect x="303" y="149" width="7" height="6" rx="1.5"/>
+  </g>
+  <!-- Coin stack & tax credit tag -->
+  <ellipse cx="324" cy="162" rx="13" ry="5" fill="#f3c677" stroke="#2b2118" stroke-width="1.8"/>
+  <ellipse cx="324" cy="154" rx="13" ry="5" fill="#f3c677" stroke="#2b2118" stroke-width="1.8"/>
+  <ellipse cx="324" cy="146" rx="13" ry="5" fill="#fdf1db" stroke="#2b2118" stroke-width="1.8"/>
+
+  <!-- Opportunity cost passbook & key at desk foreground -->
+  <rect x="64" y="242" width="78" height="40" rx="7" fill="#fffdf9" stroke="#2b2118" stroke-width="2"/>
+  <path d="M76 255h38M76 267h24" stroke="#995c16" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="126" cy="262" r="7" fill="#fdf1db" stroke="#2b2118" stroke-width="1.8"/>
+
+  <rect x="244" y="246" width="76" height="36" rx="18" fill="#fdf1db" stroke="#2b2118" stroke-width="2"/>
+  <circle cx="264" cy="264" r="8" fill="#995c16"/>
+  <path d="M279 260h26M279 268h17" stroke="#2b2118" stroke-width="2" stroke-linecap="round"/>
+</svg>

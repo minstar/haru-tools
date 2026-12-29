@@ -1,0 +1,122 @@
+{
+  "id": 48,
+  "slug": "busan-loop-return",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "방한여행",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/hub-korea-travel.html",
+  "has_english_twin": true,
+  "ko": {
+        "title": "부산 한 곳 산책 · 부산 시티투어 한 곳 들르기",
+        "short_name": "부산 한 곳 산책",
+        "question": "부산역으로 돌아오기 전 어디서 내릴까요?",
+        "description": "부산시티투어버스(레드·그린·오렌지 순환 130분, 배차 50~80분)는 하차 체류가 조금만 길어져도 다음 순환차를 놓쳐 부산역 KTX 복귀가 늦어집니다. 해운대·태종대·감천 정류장별 재탑승 시각과 최대 체류 가능 시간을 계산하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/busan-loop-return.html",
+        "url_template": "https://minstar.github.io/haru-tools/busan-loop-return.html?stop_id={stop_id}&depart_time={depart_time}&stay_min={stay_min}&return_goal={return_goal}&buffer_min={buffer_min}&compare=1",
+        "query_template": "stop_id={stop_id}&depart_time={depart_time}&stay_min={stay_min}&return_goal={return_goal}&buffer_min={buffer_min}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/busan-loop-return.html?stop_id=0&depart_time=10%3A00&stay_min=65&return_goal=18%3A00&buffer_min=25&compare=1",
+        "default_results": [
+                    "순환노선: 레드 · Red",
+                    "부산역 출발과 하차: 10:35 출발 · 11:40 도착",
+                    "희망 체류 후 다시 탈 시각: 13:30",
+                    "부산역 복귀: 14:35 · 180분 여유",
+                    "복귀 목표 안의 최대 체류: 260분 · 정류장 대기 포함",
+                    "다른 노선으로 갈 때: 그린행은 용호만 또는 평화공원에서 확인"
+                  ],
+        "citation_markdown": "[부산 한 곳 산책 · 부산 시티투어 한 곳 들르기 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/busan-loop-return.html?stop_id=0&depart_time=10%3A00&stay_min=65&return_goal=18%3A00&buffer_min=25&compare=1)"
+      },
+  "en": {
+        "title": "Busan City Tour Bus Hop-Off Planner · Red, Green & Orange Loop KTX Return Calculator | Haru Tools",
+        "short_name": "Busan City Tour Bus Hop-Off Planner",
+        "question": "Where can I hop off the Busan City Tour Bus and still make it back to Busan Station?",
+        "description": "Busan City Tour loops run 130 min on 50–80 min headways (closed Mon/Tue), so one missed bus risks your KTX. Check your max coastal stay and return pickup.",
+        "canonical_url": "https://minstar.github.io/haru-tools/en/busan-loop-return.html",
+        "url_template": "https://minstar.github.io/haru-tools/en/busan-loop-return.html?stop_id={stop_id}&depart_time={depart_time}&stay_min={stay_min}&return_goal={return_goal}&buffer_min={buffer_min}&compare=1",
+        "query_template": "stop_id={stop_id}&depart_time={depart_time}&stay_min={stay_min}&return_goal={return_goal}&buffer_min={buffer_min}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/busan-loop-return.html?stop_id=0&depart_time=10%3A00&stay_min=65&return_goal=18%3A00&buffer_min=25&compare=1",
+        "default_results": [
+                    "Tour Loop Line: Red Line",
+                    "Busan Station Outbound & Drop-Off: Departs 10:35 · Arrives 11:40",
+                    "Next Return Bus Pickup: 13:30",
+                    "Back at Busan Station: 14:35 · 180 min buffer",
+                    "Max Stay Within Target: 260 min · incl. stop wait time",
+                    "Switching Loop Lines: Transfer to Green Line at Yonghoman or Peace Park"
+                  ],
+        "citation_markdown": "[Busan City Tour Bus Hop-Off Planner · Red, Green & Orange Loop KTX Return Calculator | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/busan-loop-return.html?stop_id=0&depart_time=10%3A00&stay_min=65&return_goal=18%3A00&buffer_min=25&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "stop_id",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "목적지 · Stop",
+              "options": "0=해운대 · Haeundae, 1=광안리 · Gwangalli, 2=태종대 · Taejongdae, 3=흰여울문화마을 · Huinnyeoul, 4=감천문화마을 입구 · Gamcheon, 5=다대포 · Dadaepo",
+              "label_en": "Hop-off destination",
+              "options_en": "0=Haeundae Beach (Red Line), 1=Gwangalli Beach (Red Line), 2=Taejongdae Park (Green Line), 3=Huinnyeoul Culture Village (Green Line), 4=Gamcheon Culture Village Entrance (Orange Line), 5=Dadaepo Beach (Orange Line)"
+            },
+            {
+              "index": 1,
+              "param": "depart_time",
+              "type": "time",
+              "default": "10:00",
+              "unit": "",
+              "label": "부산역에서 탑승 가능한 시각",
+              "label_en": "Ready to board at Busan Station"
+            },
+            {
+              "index": 2,
+              "param": "stay_min",
+              "type": "number",
+              "default": "65",
+              "unit": "분",
+              "label": "내려서 다시 탈 때까지",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Desired stay at stop (incl. walk)",
+              "unit_en": "min"
+            },
+            {
+              "index": 3,
+              "param": "return_goal",
+              "type": "time",
+              "default": "18:00",
+              "unit": "",
+              "label": "부산역 복귀 목표",
+              "label_en": "Target return to Busan Station"
+            },
+            {
+              "index": 4,
+              "param": "buffer_min",
+              "type": "number",
+              "default": "25",
+              "unit": "분",
+              "label": "복귀 시각에 남길 여유",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Safety margin before return target",
+              "unit_en": "min"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

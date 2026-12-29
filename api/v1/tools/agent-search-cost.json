@@ -1,0 +1,197 @@
+{
+  "id": 102,
+  "slug": "agent-search-cost",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "AI·개발",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/hub-ai-finops.html",
+  "has_english_twin": true,
+  "ko": {
+        "title": "에이전트 토큰 장부 · 멀티스텝 검색 에이전트 누적 토큰·검색 API 원가",
+        "short_name": "에이전트 토큰 장부",
+        "question": "검색을 다섯 번 반복하는 에이전트, 한 작업 원가는 얼마일까요?",
+        "description": "N스텝 검색 에이전트는 입력이 O(N²) 공식(N×sys+N(N+1)/2×obs)으로 누적돼 5스텝 50,500토큰·10스텝 15.6만 토큰(27.4배)으로 뛰며 캐시율·검색 API 요금에 따라 원가 비중이 역전됩니다. 건당 원가를 계산하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/agent-search-cost.html",
+        "url_template": "https://minstar.github.io/haru-tools/agent-search-cost.html?runs={runs}&steps={steps}&sys_tokens={sys_tokens}&obs_tokens={obs_tokens}&step_out={step_out}&searches={searches}&in_price={in_price}&out_price={out_price}&cache_hit={cache_hit}&search_fee={search_fee}&compare=1",
+        "query_template": "runs={runs}&steps={steps}&sys_tokens={sys_tokens}&obs_tokens={obs_tokens}&step_out={step_out}&searches={searches}&in_price={in_price}&out_price={out_price}&cache_hit={cache_hit}&search_fee={search_fee}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/agent-search-cost.html?runs=10000&steps=5&sys_tokens=3500&obs_tokens=2200&step_out=450&searches=3&in_price=2.5&out_price=10&cache_hit=60&search_fee=10&compare=1",
+        "default_results": [
+                    "작업 1건당 누적 입력 · 출력: 50,500 입력 (반복 39,500) · 2,250 출력",
+                    "작업 1건당 총원가 (캐시+검색): $0.1195 (약 167원)",
+                    "월간 에이전트 총예산 (캐시 적용): $1,195 (미적용 시 $1,787.5)",
+                    "월간 LLM 토큰 vs 웹 검색 API: $895 + 검색 $300",
+                    "원가 비중 (LLM 토큰 : 검색 API): 74.9% : 25.1%",
+                    "멀티턴 캐시로 아낀 월 금액: $592.5 절감"
+                  ],
+        "citation_markdown": "[에이전트 토큰 장부 · 멀티스텝 검색 에이전트 누적 토큰·검색 API 원가 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/agent-search-cost.html?runs=10000&steps=5&sys_tokens=3500&obs_tokens=2200&step_out=450&searches=3&in_price=2.5&out_price=10&cache_hit=60&search_fee=10&compare=1)"
+      },
+  "en": {
+        "title": "Multi-Step AI Agent & Web Search Cost Calculator · ReAct Loop Token Ledger",
+        "short_name": "Multi-Step AI Agent & Web Search Cost Calculator",
+        "question": "When an agent searches five times in a loop, what does one task really cost?",
+        "description": "Multi-step agents grow input as O(N²) (50.5k tokens at 5 steps; 156k at 10, 27.4×) while $10/1K search fees shift unit cost. Model your true per-run budget.",
+        "canonical_url": "https://minstar.github.io/haru-tools/en/agent-search-cost.html",
+        "url_template": "https://minstar.github.io/haru-tools/en/agent-search-cost.html?runs={runs}&steps={steps}&sys_tokens={sys_tokens}&obs_tokens={obs_tokens}&step_out={step_out}&searches={searches}&in_price={in_price}&out_price={out_price}&cache_hit={cache_hit}&search_fee={search_fee}&compare=1",
+        "query_template": "runs={runs}&steps={steps}&sys_tokens={sys_tokens}&obs_tokens={obs_tokens}&step_out={step_out}&searches={searches}&in_price={in_price}&out_price={out_price}&cache_hit={cache_hit}&search_fee={search_fee}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/agent-search-cost.html?runs=10000&steps=5&sys_tokens=3500&obs_tokens=2200&step_out=450&searches=3&in_price=2.5&out_price=10&cache_hit=60&search_fee=10&compare=1",
+        "default_results": [
+                    "Cumulative tokens per run: 50,500 input (39,500 repeated) · 2,250 output",
+                    "Total unit cost per run (cached + search): $0.1195 ($119.5 / 1K runs)",
+                    "Monthly agent budget (with caching): $1,195 ($1,787.5 uncached)",
+                    "Monthly LLM tokens vs. Search API: $895 LLM + $300 Search",
+                    "Cost split (LLM tokens : Search API): 74.9% : 25.1%",
+                    "Monthly savings from multi-turn cache: $592.5 saved"
+                  ],
+        "citation_markdown": "[Multi-Step AI Agent & Web Search Cost Calculator · ReAct Loop Token Ledger - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/agent-search-cost.html?runs=10000&steps=5&sys_tokens=3500&obs_tokens=2200&step_out=450&searches=3&in_price=2.5&out_price=10&cache_hit=60&search_fee=10&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "runs",
+              "type": "number",
+              "default": "10000",
+              "unit": "건",
+              "label": "월간 에이전트 작업 실행 수",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Monthly agent task runs",
+              "unit_en": "runs"
+            },
+            {
+              "index": 1,
+              "param": "steps",
+              "type": "number",
+              "default": "5",
+              "unit": "회",
+              "label": "작업당 평균 추론·툴 호출 스텝 수",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Avg reasoning / tool steps per run",
+              "unit_en": "steps"
+            },
+            {
+              "index": 2,
+              "param": "sys_tokens",
+              "type": "number",
+              "default": "3500",
+              "unit": "토큰",
+              "label": "시스템 프롬프트·도구 스키마 고정 길이",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Static system prompt & tool schemas",
+              "unit_en": "tokens"
+            },
+            {
+              "index": 3,
+              "param": "obs_tokens",
+              "type": "number",
+              "default": "2200",
+              "unit": "토큰",
+              "label": "스텝당 웹 검색·도구 응답 추가 길이",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "New tool / search observation per step",
+              "unit_en": "tokens"
+            },
+            {
+              "index": 4,
+              "param": "step_out",
+              "type": "number",
+              "default": "450",
+              "unit": "토큰",
+              "label": "스텝당 추론·최종 답변 출력 길이",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Reasoning & answer output per step",
+              "unit_en": "tokens"
+            },
+            {
+              "index": 5,
+              "param": "searches",
+              "type": "number",
+              "default": "3",
+              "unit": "회",
+              "label": "작업당 실제 웹 검색 API 호출 수",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Web search API calls per run",
+              "unit_en": "calls"
+            },
+            {
+              "index": 6,
+              "param": "in_price",
+              "type": "number",
+              "default": "2.5",
+              "unit": "USD/1M",
+              "label": "LLM 입력 단가",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "LLM input rate",
+              "unit_en": "USD/1M"
+            },
+            {
+              "index": 7,
+              "param": "out_price",
+              "type": "number",
+              "default": "10",
+              "unit": "USD/1M",
+              "label": "LLM 출력 단가",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "LLM output rate",
+              "unit_en": "USD/1M"
+            },
+            {
+              "index": 8,
+              "param": "cache_hit",
+              "type": "number",
+              "default": "60",
+              "unit": "%",
+              "label": "스텝 간 이전 컨텍스트 캐시 할인율",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Blended cross-step cache discount",
+              "unit_en": "%"
+            },
+            {
+              "index": 9,
+              "param": "search_fee",
+              "type": "number",
+              "default": "10",
+              "unit": "USD",
+              "label": "웹 검색 API 1,000건당 요금",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Web search API fee per 1,000 calls",
+              "unit_en": "USD"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

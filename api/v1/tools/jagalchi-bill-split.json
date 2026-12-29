@@ -1,0 +1,156 @@
+{
+  "id": 50,
+  "slug": "jagalchi-bill-split",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "방한여행",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/hub-korea-travel.html",
+  "has_english_twin": true,
+  "ko": {
+        "title": "자갈치 한 상 · 자갈치시장 일행별 예상 결제액",
+        "short_name": "자갈치 한 상",
+        "question": "회 한 접시에 상차림까지, 각자 얼마죠?",
+        "description": "자갈치시장은 1층 활어 무게값(1kg당 vs 100g당 호가 구분 필수) 외에 2층 초장집 인당 상차림비(4,000원)와 매운탕·찜 조리비가 추가돼 총 결제액이 달라집니다. 그램 수·인원별 1원 단위 분담액과 한영 확인 카드를 계산하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/jagalchi-bill-split.html",
+        "url_template": "https://minstar.github.io/haru-tools/jagalchi-bill-split.html?price_unit={price_unit}&quoted_price={quoted_price}&weight_g={weight_g}&group_size={group_size}&table_fee_pp={table_fee_pp}&cook_fee={cook_fee}&other_fee={other_fee}&compare=1",
+        "query_template": "price_unit={price_unit}&quoted_price={quoted_price}&weight_g={weight_g}&group_size={group_size}&table_fee_pp={table_fee_pp}&cook_fee={cook_fee}&other_fee={other_fee}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/jagalchi-bill-split.html?price_unit=0&quoted_price=40000&weight_g=1250&group_size=3&table_fee_pp=4000&cook_fee=10000&other_fee=0&compare=1",
+        "default_results": [
+                    "일행 총액: 72,000원",
+                    "생선값: 50,000원 · 1,250g",
+                    "상차림과 기타: 12,000원 + 10,000원",
+                    "원 단위 분담: 각자 24,000원",
+                    "결제 전 질문: 상차림과 조리비까지 모두 72,000원인가요?",
+                    "Confirm the total: Is it KRW 72,000 in total, including table and cooking fees?"
+                  ],
+        "citation_markdown": "[자갈치 한 상 · 자갈치시장 일행별 예상 결제액 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/jagalchi-bill-split.html?price_unit=0&quoted_price=40000&weight_g=1250&group_size=3&table_fee_pp=4000&cook_fee=10000&other_fee=0&compare=1)"
+      },
+  "en": {
+        "title": "Busan Jagalchi Market Seafood Bill Calculator · Per-100g/1kg Price, Table Fee & Vendor Card | Haru Tools",
+        "short_name": "Busan Jagalchi Market Seafood Bill Calculator",
+        "question": "Fresh sashimi downstairs plus table fees upstairs—what does each person owe?",
+        "description": "Jagalchi Market adds 2F table fees (4k–5k KRW/guest) and 10k–15k cooking onto 1F per-kg or 100g fish quotes. Split per-person KRW and show a Hangul card.",
+        "canonical_url": "https://minstar.github.io/haru-tools/en/jagalchi-bill-split.html",
+        "url_template": "https://minstar.github.io/haru-tools/en/jagalchi-bill-split.html?price_unit={price_unit}&quoted_price={quoted_price}&weight_g={weight_g}&group_size={group_size}&table_fee_pp={table_fee_pp}&cook_fee={cook_fee}&other_fee={other_fee}&compare=1",
+        "query_template": "price_unit={price_unit}&quoted_price={quoted_price}&weight_g={weight_g}&group_size={group_size}&table_fee_pp={table_fee_pp}&cook_fee={cook_fee}&other_fee={other_fee}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/jagalchi-bill-split.html?price_unit=0&quoted_price=40000&weight_g=1250&group_size=3&table_fee_pp=4000&cook_fee=10000&other_fee=0&compare=1",
+        "default_results": [
+                    "Total Group Bill: 72,000 KRW",
+                    "1F Seafood Subtotal: 50,000 KRW · 1,250 g",
+                    "2F Table & Cooking Extras: 12,000 KRW table + 10,000 KRW cooking/drinks",
+                    "Exact Split per Guest: 24,000 KRW each",
+                    "Show Vendor (Korean): 상차림과 조리비까지 모두 72,000원인가요? (Sangcharim-gwa joribi-kkaji modu 72,000-won-ingayo?)",
+                    "English Confirmation: Is it KRW 72,000 in total, including table and cooking fees?"
+                  ],
+        "citation_markdown": "[Busan Jagalchi Market Seafood Bill Calculator · Per-100g/1kg Price, Table Fee & Vendor Card | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/jagalchi-bill-split.html?price_unit=0&quoted_price=40000&weight_g=1250&group_size=3&table_fee_pp=4000&cook_fee=10000&other_fee=0&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "price_unit",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "점포가 제시한 단가 기준",
+              "options": "0=1kg당, 1=100g당, 2=한 묶음 전체",
+              "label_en": "Vendor’s quoted price unit",
+              "options_en": "0=Per 1 kg (1,000 g), 1=Per 100 g, 2=Flat basket / whole set"
+            },
+            {
+              "index": 1,
+              "param": "quoted_price",
+              "type": "number",
+              "default": "40000",
+              "unit": "원",
+              "label": "제시한 가격",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Quoted seafood price",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 2,
+              "param": "weight_g",
+              "type": "number",
+              "default": "1250",
+              "unit": "g",
+              "label": "전체 무게",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Total scale weight",
+              "unit_en": "g"
+            },
+            {
+              "index": 3,
+              "param": "group_size",
+              "type": "number",
+              "default": "3",
+              "unit": "명",
+              "label": "일행 수",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Group size",
+              "unit_en": "guests"
+            },
+            {
+              "index": 4,
+              "param": "table_fee_pp",
+              "type": "number",
+              "default": "4000",
+              "unit": "원",
+              "label": "한 사람 상차림비",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Table setting fee per guest",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 5,
+              "param": "cook_fee",
+              "type": "number",
+              "default": "10000",
+              "unit": "원",
+              "label": "일행 전체 조리비",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Group cooking / stew fee",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 6,
+              "param": "other_fee",
+              "type": "number",
+              "default": "0",
+              "unit": "원",
+              "label": "그 밖의 일행 총비용",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Drinks & other shared extras",
+              "unit_en": "KRW"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

@@ -1,0 +1,148 @@
+{
+  "id": 28,
+  "slug": "festival-overlap",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "겨울·가족여행",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": false,
+  "ko": {
+        "title": "방학 달력 두 칸 · 방학과 축제가 겹치는 날",
+        "short_name": "방학 달력 두 칸",
+        "question": "방학 중 하루에 두 축제를 볼 수 있을까요?",
+        "description": "두 축제의 시작일과 운영 일수를 적으면 방학 중 겹치는 날과 같은 날 둘러볼 때 필요한 시간을 계산합니다.",
+        "canonical_url": "https://minstar.github.io/haru-tools/festival-overlap.html",
+        "url_template": "https://minstar.github.io/haru-tools/festival-overlap.html?break_start={break_start}&break_days={break_days}&fest_a_start={fest_a_start}&fest_a_days={fest_a_days}&fest_b_start={fest_b_start}&fest_b_days={fest_b_days}&visit_a_min={visit_a_min}&transfer_min={transfer_min}&visit_b_min={visit_b_min}&day_budget_min={day_budget_min}&compare=1",
+        "query_template": "break_start={break_start}&break_days={break_days}&fest_a_start={fest_a_start}&fest_a_days={fest_a_days}&fest_b_start={fest_b_start}&fest_b_days={fest_b_days}&visit_a_min={visit_a_min}&transfer_min={transfer_min}&visit_b_min={visit_b_min}&day_budget_min={day_budget_min}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/festival-overlap.html?break_start=today%2B0&break_days=14&fest_a_start=today%2B0&fest_a_days=5&fest_b_start=today%2B0&fest_b_days=3&visit_a_min=90&transfer_min=45&visit_b_min=80&day_budget_min=240&compare=1",
+        "default_results": [
+                    "공통 날짜: 2026-12-29 ~ 2026-12-31 · 3일",
+                    "A와 방학: 2026-12-29 ~ 2027-01-02 · 5일",
+                    "B와 방학: 2026-12-29 ~ 2026-12-31 · 3일",
+                    "두 축제와 이동: 215분",
+                    "같은 날 방문: 25분 여유 · 개장 시각 확인"
+                  ],
+        "citation_markdown": "[방학 달력 두 칸 · 방학과 축제가 겹치는 날 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/festival-overlap.html?break_start=today%2B0&break_days=14&fest_a_start=today%2B0&fest_a_days=5&fest_b_start=today%2B0&fest_b_days=3&visit_a_min=90&transfer_min=45&visit_b_min=80&day_budget_min=240&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "break_start",
+              "type": "date",
+              "default": "today+0",
+              "unit": "",
+              "label": "방학 첫날"
+            },
+            {
+              "index": 1,
+              "param": "break_days",
+              "type": "number",
+              "default": "14",
+              "unit": "일",
+              "label": "방학 길이",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 2,
+              "param": "fest_a_start",
+              "type": "date",
+              "default": "today+0",
+              "unit": "",
+              "label": "축제 A 시작일"
+            },
+            {
+              "index": 3,
+              "param": "fest_a_days",
+              "type": "number",
+              "default": "5",
+              "unit": "일",
+              "label": "축제 A 운영 기간",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 4,
+              "param": "fest_b_start",
+              "type": "date",
+              "default": "today+0",
+              "unit": "",
+              "label": "축제 B 시작일"
+            },
+            {
+              "index": 5,
+              "param": "fest_b_days",
+              "type": "number",
+              "default": "3",
+              "unit": "일",
+              "label": "축제 B 운영 기간",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 6,
+              "param": "visit_a_min",
+              "type": "number",
+              "default": "90",
+              "unit": "분",
+              "label": "A 관람",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 7,
+              "param": "transfer_min",
+              "type": "number",
+              "default": "45",
+              "unit": "분",
+              "label": "축제 간 이동",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 8,
+              "param": "visit_b_min",
+              "type": "number",
+              "default": "80",
+              "unit": "분",
+              "label": "B 관람",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 9,
+              "param": "day_budget_min",
+              "type": "number",
+              "default": "240",
+              "unit": "분",
+              "label": "하루에 쓸 시간",
+              "min": null,
+              "max": null,
+              "step": null
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

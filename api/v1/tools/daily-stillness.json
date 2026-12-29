@@ -1,0 +1,74 @@
+{
+  "id": 57,
+  "slug": "daily-stillness",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "신앙·일상",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": false,
+  "ko": {
+        "title": "고요한 마루 · 하루 한 번 불교 성찰",
+        "short_name": "고요한 마루",
+        "question": "지금 잠시 멈추면 무엇이 보일까요?",
+        "description": "잠시 멈춰 오늘의 생각을 살펴보고 일상에서 한 번 해 볼 일을 고릅니다.",
+        "canonical_url": "https://minstar.github.io/haru-tools/daily-stillness.html",
+        "url_template": "https://minstar.github.io/haru-tools/daily-stillness.html?start_time={start_time}&pause_min={pause_min}&review_trigger={review_trigger}&compare=1",
+        "query_template": "start_time={start_time}&pause_min={pause_min}&review_trigger={review_trigger}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/daily-stillness.html?start_time=08%3A00&pause_min=3&review_trigger=2&compare=1",
+        "default_results": [
+                    "오늘의 성찰: 다른 사람과 비교했을 때 어떤 마음이 생겼나요?",
+                    "침묵 마침: 08:03",
+                    "실천: 오늘 스스로 끝낸 작은 일 하나를 인정합니다.",
+                    "돌아볼 순간: 하루를 마칠 때 · 2026-12-29"
+                  ],
+        "citation_markdown": "[고요한 마루 · 하루 한 번 불교 성찰 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/daily-stillness.html?start_time=08%3A00&pause_min=3&review_trigger=2&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "start_time",
+              "type": "time",
+              "default": "08:00",
+              "unit": "",
+              "label": "시작 시각"
+            },
+            {
+              "index": 1,
+              "param": "pause_min",
+              "type": "number",
+              "default": "3",
+              "unit": "분",
+              "label": "고요히 머물 시간",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 2,
+              "param": "review_trigger",
+              "type": "select",
+              "default": "2",
+              "unit": "",
+              "label": "돌아볼 때",
+              "options": "0=다음 대화 전, 1=다음 식사 전, 2=하루를 마칠 때"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

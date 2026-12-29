@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="프롬프트 캐시 재사용과 손익분기 구조 일러스트">
+  <!-- Soft editorial backdrop shapes -->
+  <rect x="20" y="24" width="344" height="292" rx="26" fill="#eeefff" opacity="0.72"/>
+  <circle cx="310" cy="76" r="44" fill="#dcd9ff" opacity="0.65"/>
+  <circle cx="76" cy="268" r="36" fill="#e1e4ff" opacity="0.7"/>
+
+  <!-- Left: Fixed System Prefix Block -->
+  <g stroke="#112039" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="34" y="54" width="112" height="154" rx="14" fill="#fafaff"/>
+    <rect x="34" y="54" width="112" height="34" rx="14" fill="#4f42b1"/>
+    <rect x="34" y="74" width="112" height="14" fill="#4f42b1" stroke="none"/>
+    <line x1="34" y1="88" x2="146" y2="88"/>
+  </g>
+  <!-- Lock icon on header -->
+  <rect x="48" y="67" width="12" height="10" rx="2" fill="#fafaff"/>
+  <path d="M50.5 67v-3a3.5 3.5 0 0 1 7 0v3" stroke="#fafaff" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Header bar lines -->
+  <line x1="68" y1="70" x2="128" y2="70" stroke="#fafaff" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="68" y1="76" x2="108" y2="76" stroke="#dcd9ff" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Document prefix lines inside card -->
+  <g stroke="#4f42b1" stroke-width="2.4" stroke-linecap="round" opacity="0.85">
+    <line x1="50" y1="106" x2="130" y2="106"/>
+    <line x1="50" y1="118" x2="122" y2="118"/>
+    <line x1="50" y1="130" x2="128" y2="130"/>
+    <line x1="50" y1="142" x2="112" y2="142"/>
+  </g>
+  <!-- Variable prompt tail at bottom of doc -->
+  <rect x="46" y="158" width="88" height="36" rx="8" fill="#eeefff" stroke="#112039" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <line x1="56" y1="171" x2="116" y2="171" stroke="#112039" stroke-width="2" stroke-linecap="round"/>
+  <line x1="56" y1="182" x2="96" y2="182" stroke="#112039" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Center: Cache Vault / Memory Node -->
+  <path d="M146 126h28" stroke="#4f42b1" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M168 120l7 6-7 6" stroke="#4f42b1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="176" y="92" width="68" height="68" rx="16" fill="#112039"/>
+  <rect x="186" y="102" width="48" height="48" rx="10" fill="#4f42b1"/>
+  <!-- Chip pins -->
+  <g stroke="#112039" stroke-width="2.4" stroke-linecap="round">
+    <line x1="196" y1="84" x2="196" y2="92"/>
+    <line x1="210" y1="84" x2="210" y2="92"/>
+    <line x1="224" y1="84" x2="224" y2="92"/>
+    <line x1="196" y1="160" x2="196" y2="168"/>
+    <line x1="210" y1="160" x2="210" y2="168"/>
+    <line x1="224" y1="160" x2="224" y2="168"/>
+  </g>
+  <!-- Lightning / fast cache hit symbol inside chip -->
+  <path d="M213 110l-11 16h10l-3 14 13-17h-10l1-13z" fill="#b2f2d1" stroke="#112039" stroke-width="1.4" stroke-linejoin="round"/>
+
+  <!-- Right: 4 Fast Cache Hit Lanes (0.1x read pips) -->
+  <g stroke="#4f42b1" stroke-width="2" stroke-linecap="round">
+    <path d="M244 110c16 0 18-38 36-38"/>
+    <path d="M244 121c16 0 18-13 36-13"/>
+    <path d="M244 132c16 0 18 14 36 14"/>
+    <path d="M244 143c16 0 18 41 36 41"/>
+  </g>
+
+  <!-- 4 Reuse Pills on Right -->
+  <g stroke="#112039" stroke-width="1.8">
+    <rect x="280" y="57" width="70" height="28" rx="9" fill="#fafaff"/>
+    <rect x="280" y="94" width="70" height="28" rx="9" fill="#fafaff"/>
+    <rect x="280" y="132" width="70" height="28" rx="9" fill="#fafaff"/>
+    <rect x="280" y="170" width="70" height="28" rx="9" fill="#fafaff"/>
+  </g>
+  <!-- Small 0.1x green cost bars inside pills -->
+  <rect x="290" y="66" width="14" height="10" rx="4" fill="#6fd8a8" stroke="#112039" stroke-width="1.3"/>
+  <line x1="312" y1="71" x2="338" y2="71" stroke="#112039" stroke-width="2.2" stroke-linecap="round"/>
+
+  <rect x="290" y="103" width="14" height="10" rx="4" fill="#6fd8a8" stroke="#112039" stroke-width="1.3"/>
+  <line x1="312" y1="108" x2="338" y2="108" stroke="#112039" stroke-width="2.2" stroke-linecap="round"/>
+
+  <rect x="290" y="141" width="14" height="10" rx="4" fill="#6fd8a8" stroke="#112039" stroke-width="1.3"/>
+  <line x1="312" y1="146" x2="338" y2="146" stroke="#112039" stroke-width="2.2" stroke-linecap="round"/>
+
+  <rect x="290" y="179" width="14" height="10" rx="4" fill="#6fd8a8" stroke="#112039" stroke-width="1.3"/>
+  <line x1="312" y1="184" x2="338" y2="184" stroke="#112039" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Bottom Card: Break-even Cost Crossing Graph -->
+  <rect x="34" y="222" width="316" height="78" rx="14" fill="#fafaff" stroke="#112039" stroke-width="2"/>
+  <!-- Grid baseline -->
+  <line x1="54" y1="282" x2="330" y2="282" stroke="#112039" stroke-width="1.5" opacity="0.3"/>
+  <line x1="54" y1="258" x2="330" y2="258" stroke="#4f42b1" stroke-width="1" stroke-dasharray="3 4" opacity="0.35"/>
+  <!-- Uncached steep cost line (dashed ink) -->
+  <path d="M58 278L318 234" stroke="#112039" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round" opacity="0.55"/>
+  <!-- Cached flat slope cost line (starts slightly higher at 1.25x, crosses early, stays flat!) -->
+  <path d="M58 267L126 263L318 253" stroke="#4f42b1" stroke-width="3" stroke-linecap="round"/>
+  <!-- Shaded savings wedge -->
+  <path d="M126 266L318 234L318 253Z" fill="#6fd8a8" opacity="0.38"/>
+  <!-- Break-even intersection dot -->
+  <circle cx="126" cy="265" r="6.5" fill="#b2f2d1" stroke="#112039" stroke-width="2.2"/>
+  <!-- Badge on right of graph -->
+  <rect x="256" y="263" width="66" height="20" rx="10" fill="#112039"/>
+  <circle cx="268" cy="273" r="4" fill="#b2f2d1"/>
+  <line x1="278" y1="273" x2="310" y2="273" stroke="#fafaff" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

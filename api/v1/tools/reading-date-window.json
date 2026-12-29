@@ -1,0 +1,114 @@
+{
+  "id": 37,
+  "slug": "reading-date-window",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "데이트·주말",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": false,
+  "ko": {
+        "title": "광장에서 한 장 · 야외도서관 만남 시간",
+        "short_name": "광장에서 한 장",
+        "question": "둘이 돗자리에 앉아 읽을 시간은 얼마나 될까요?",
+        "description": "서울광장, 광화문광장, 청계천 중 한 곳의 운영 시간과 두 사람의 빈 시간이 얼마나 겹치는지 찾습니다.",
+        "canonical_url": "https://minstar.github.io/haru-tools/reading-date-window.html",
+        "url_template": "https://minstar.github.io/haru-tools/reading-date-window.html?venue={venue}&open_time={open_time}&close_time={close_time}&arr_a={arr_a}&dep_a={dep_a}&arr_b={arr_b}&dep_b={dep_b}&setup_min={setup_min}&compare=1",
+        "query_template": "venue={venue}&open_time={open_time}&close_time={close_time}&arr_a={arr_a}&dep_a={dep_a}&arr_b={arr_b}&dep_b={dep_b}&setup_min={setup_min}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/reading-date-window.html?venue=0&open_time=11%3A00&close_time=18%3A00&arr_a=12%3A30&dep_a=15%3A00&arr_b=13%3A30&dep_b=16%3A30&setup_min=15&compare=1",
+        "default_results": [
+                    "함께 읽을 시간: 75분",
+                    "공통 시간대: 13:30 ~ 15:00",
+                    "제약 조건: A의 귀가 시각이 기준이에요",
+                    "만날 때 보낼 말: 서울광장에서 13:30에 만나자."
+                  ],
+        "citation_markdown": "[광장에서 한 장 · 야외도서관 만남 시간 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/reading-date-window.html?venue=0&open_time=11%3A00&close_time=18%3A00&arr_a=12%3A30&dep_a=15%3A00&arr_b=13%3A30&dep_b=16%3A30&setup_min=15&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "venue",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "약속 장소",
+              "options": "0=서울광장, 1=광화문광장, 2=청계천"
+            },
+            {
+              "index": 1,
+              "param": "open_time",
+              "type": "time",
+              "default": "11:00",
+              "unit": "",
+              "label": "당일 운영 시작"
+            },
+            {
+              "index": 2,
+              "param": "close_time",
+              "type": "time",
+              "default": "18:00",
+              "unit": "",
+              "label": "당일 운영 종료"
+            },
+            {
+              "index": 3,
+              "param": "arr_a",
+              "type": "time",
+              "default": "12:30",
+              "unit": "",
+              "label": "A 도착 가능"
+            },
+            {
+              "index": 4,
+              "param": "dep_a",
+              "type": "time",
+              "default": "15:00",
+              "unit": "",
+              "label": "A 떠날 시각"
+            },
+            {
+              "index": 5,
+              "param": "arr_b",
+              "type": "time",
+              "default": "13:30",
+              "unit": "",
+              "label": "B 도착 가능"
+            },
+            {
+              "index": 6,
+              "param": "dep_b",
+              "type": "time",
+              "default": "16:30",
+              "unit": "",
+              "label": "B 떠날 시각"
+            },
+            {
+              "index": 7,
+              "param": "setup_min",
+              "type": "number",
+              "default": "15",
+              "unit": "분",
+              "label": "자리 찾기와 정리",
+              "min": null,
+              "max": null,
+              "step": null
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

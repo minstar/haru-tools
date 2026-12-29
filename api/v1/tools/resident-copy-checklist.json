@@ -1,0 +1,83 @@
+{
+  "id": 63,
+  "slug": "resident-copy-checklist",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "시니어·디지털",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": false,
+  "ko": {
+        "title": "서류 준비 노트 · 주민등록 등본·초본 준비표",
+        "short_name": "서류 준비 노트",
+        "question": "등본일까요, 초본일까요?",
+        "description": "제출처가 요구한 서류의 이름과 발급 방법을 대조합니다. 실제 신청은 정부24나 관할 창구에서 진행하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/resident-copy-checklist.html",
+        "url_template": "https://minstar.github.io/haru-tools/resident-copy-checklist.html?doc_scope={doc_scope}&applicant_role={applicant_role}&channel={channel}&submit_format={submit_format}&compare=1",
+        "query_template": "doc_scope={doc_scope}&applicant_role={applicant_role}&channel={channel}&submit_format={submit_format}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/resident-copy-checklist.html?doc_scope=0&applicant_role=0&channel=0&submit_format=0&compare=1",
+        "default_results": [
+                    "서류명 확인: 주민등록표 등본인지 확인하세요.",
+                    "신청 경로: 정부24에서 주민등록표 등본 또는 초본 발급을 검색하세요.",
+                    "준비사항: 정부24에서 사용 가능한 본인 인증 수단을 확인하세요.",
+                    "제출 조건: 출력 가능 여부와 필요한 부수를 확인하세요.",
+                    "표시 범위: 주민등록번호 뒷자리 등 필요한 표시 범위만 확인하세요."
+                  ],
+        "citation_markdown": "[서류 준비 노트 · 주민등록 등본·초본 준비표 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/resident-copy-checklist.html?doc_scope=0&applicant_role=0&channel=0&submit_format=0&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "doc_scope",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "요청받은 내용",
+              "options": "0=세대 구성원 정보, 1=특정 개인의 주민등록 사항, 2=서류 이름이 불분명함"
+            },
+            {
+              "index": 1,
+              "param": "applicant_role",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "신청할 사람",
+              "options": "0=본인, 1=대리인"
+            },
+            {
+              "index": 2,
+              "param": "channel",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "희망 경로",
+              "options": "0=인터넷, 1=방문"
+            },
+            {
+              "index": 3,
+              "param": "submit_format",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "제출 형식",
+              "options": "0=종이, 1=전자문서, 2=아직 모름"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

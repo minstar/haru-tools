@@ -1,0 +1,455 @@
+{
+  "api_version": "1.0.0",
+  "baseUrl": "https://minstar.github.io/haru-tools",
+  "verifiedMonth": "2026-12",
+  "verifiedDate": "2026-12-29",
+  "source_data": "data/benchmarks.json",
+  "usage_note": "Verified statutory thresholds and Cloud/LLM pricing constants. Pair any benchmark citation with the matching deeplink_template (&compare=1) so the end user can simulate their exact figures interactively.",
+  "finance": {
+          "depositProtectionLimitKrw": 100000000,
+          "depositProtectionEffectiveDate": "2025-09-01",
+          "standardInterestTaxPct": 15.4,
+          "mutualFinanceSpecialTaxPct": 1.4,
+          "isaTaxFreeGeneralKrw": 2000000,
+          "isaTaxFreeLowIncomeKrw": 4000000,
+          "isaExcessSeparateTaxPct": 9.9,
+          "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
+          "deeplink_templates": {
+                        "deposit-coverage": "https://minstar.github.io/haru-tools/deposit-coverage.html?org_type={org_type}&entity_rel={entity_rel}&prin_a={prin_a}&int_a={int_a}&prin_b={prin_b}&int_b={int_b}&compare=1",
+                        "savings-pair": "https://minstar.github.io/haru-tools/savings-pair.html?dep_org={dep_org}&sav_org={sav_org}&monthly={monthly}&months={months}&dep_rate={dep_rate}&dep_bonus={dep_bonus}&sav_rate={sav_rate}&sav_bonus={sav_bonus}&wait_rate={wait_rate}&tax_rate={tax_rate}&compare=1",
+                        "isa-tax-compare": "https://minstar.github.io/haru-tools/isa-tax-compare.html?isa_type={isa_type}&div_gain={div_gain}&etf_loss={etf_loss}&kr_stock_gain={kr_stock_gain}&normal_tax={normal_tax}&isa_excess_tax={isa_excess_tax}&compare=1",
+                        "loan-prepay-break": "https://minstar.github.io/haru-tools/loan-prepay-break.html?amount={amount}&loan_rate={loan_rate}&fee_rate={fee_rate}&total_days={total_days}&left_days={left_days}&free_pct={free_pct}&hold_months={hold_months}&dep_rate={dep_rate}&tax_rate={tax_rate}&compare=1",
+                        "interest-withholding": "https://minstar.github.io/haru-tools/interest-withholding.html?gross_interest={gross_interest}&income_tax_rate={income_tax_rate}&local_tax_ratio={local_tax_ratio}&actual_net_interest={actual_net_interest}&compare=1",
+                        "rollover-threshold": "https://minstar.github.io/haru-tools/rollover-threshold.html?principal={principal}&total_days={total_days}&first_days={first_days}&gap_days={gap_days}&single_rate={single_rate}&first_rate={first_rate}&second_rate={second_rate}&tax_rate={tax_rate}&compare=1",
+                        "freelance-tax-reserve": "https://minstar.github.io/haru-tools/freelance-tax-reserve.html?income_type={income_type}&gross_pay={gross_pay}&expense_rate={expense_rate}&marginal_rate={marginal_rate}&compare=1"
+                      },
+          "recommended_calculators": [
+                          {
+                            "slug": "deposit-coverage",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/deposit-coverage.json",
+                            "title_ko": "예금보호 수첩 · 두 계좌의 예금보호 한도 점검",
+                            "canonical_url": "https://minstar.github.io/haru-tools/deposit-coverage.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/deposit-coverage.html?org_type={org_type}&entity_rel={entity_rel}&prin_a={prin_a}&int_a={int_a}&prin_b={prin_b}&int_b={int_b}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/deposit-coverage.html?org_type=0&entity_rel=0&prin_a=60000000&int_a=800000&prin_b=45000000&int_b=700000&compare=1"
+                          },
+                          {
+                            "slug": "savings-pair",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/savings-pair.json",
+                            "title_ko": "목돈 나란히 · 같은 목돈으로 예금과 적금 비교",
+                            "canonical_url": "https://minstar.github.io/haru-tools/savings-pair.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/savings-pair.html?dep_org={dep_org}&sav_org={sav_org}&monthly={monthly}&months={months}&dep_rate={dep_rate}&dep_bonus={dep_bonus}&sav_rate={sav_rate}&sav_bonus={sav_bonus}&wait_rate={wait_rate}&tax_rate={tax_rate}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/savings-pair.html?dep_org=0&sav_org=2&monthly=500000&months=12&dep_rate=3&dep_bonus=0.2&sav_rate=4&sav_bonus=0.5&wait_rate=1&tax_rate=15.4&compare=1"
+                          },
+                          {
+                            "slug": "isa-tax-compare",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/isa-tax-compare.json",
+                            "title_ko": "절세계좌 명세서 · 일반계좌와 ISA 손익통산·비과세 세후 비교",
+                            "canonical_url": "https://minstar.github.io/haru-tools/isa-tax-compare.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/isa-tax-compare.html?isa_type={isa_type}&div_gain={div_gain}&etf_loss={etf_loss}&kr_stock_gain={kr_stock_gain}&normal_tax={normal_tax}&isa_excess_tax={isa_excess_tax}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/isa-tax-compare.html?isa_type=0&div_gain=5500000&etf_loss=1500000&kr_stock_gain=1000000&normal_tax=15.4&isa_excess_tax=9.9&compare=1"
+                          },
+                          {
+                            "slug": "loan-prepay-break",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/loan-prepay-break.json",
+                            "title_ko": "중도상환 저울 · 대출 중도상환수수료와 예금 운용 손익분기점",
+                            "canonical_url": "https://minstar.github.io/haru-tools/loan-prepay-break.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/loan-prepay-break.html?amount={amount}&loan_rate={loan_rate}&fee_rate={fee_rate}&total_days={total_days}&left_days={left_days}&free_pct={free_pct}&hold_months={hold_months}&dep_rate={dep_rate}&tax_rate={tax_rate}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/loan-prepay-break.html?amount=20000000&loan_rate=4.6&fee_rate=0.7&total_days=1095&left_days=540&free_pct=0&hold_months=12&dep_rate=3.3&tax_rate=15.4&compare=1"
+                          },
+                          {
+                            "slug": "interest-withholding",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/interest-withholding.json",
+                            "title_ko": "이자 명세서 · 예금 이자에서 빠지는 두 세금",
+                            "canonical_url": "https://minstar.github.io/haru-tools/interest-withholding.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/interest-withholding.html?gross_interest={gross_interest}&income_tax_rate={income_tax_rate}&local_tax_ratio={local_tax_ratio}&actual_net_interest={actual_net_interest}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/interest-withholding.html?gross_interest=200000&income_tax_rate=14&local_tax_ratio=10&actual_net_interest=169200&compare=1"
+                          },
+                          {
+                            "slug": "rollover-threshold",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/rollover-threshold.json",
+                            "title_ko": "다시 맡길 때 · 단기 예금 재예치 금리 분기점",
+                            "canonical_url": "https://minstar.github.io/haru-tools/rollover-threshold.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/rollover-threshold.html?principal={principal}&total_days={total_days}&first_days={first_days}&gap_days={gap_days}&single_rate={single_rate}&first_rate={first_rate}&second_rate={second_rate}&tax_rate={tax_rate}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/rollover-threshold.html?principal=10000000&total_days=365&first_days=180&gap_days=2&single_rate=3.2&first_rate=3.5&second_rate=3&tax_rate=15.4&compare=1"
+                          },
+                          {
+                            "slug": "freelance-tax-reserve",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/freelance-tax-reserve.json",
+                            "title_ko": "원천징수 보관함 · 3.3% 사업소득과 8.8% 기타소득 실수령·세금 예비비",
+                            "canonical_url": "https://minstar.github.io/haru-tools/freelance-tax-reserve.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/freelance-tax-reserve.html?income_type={income_type}&gross_pay={gross_pay}&expense_rate={expense_rate}&marginal_rate={marginal_rate}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/freelance-tax-reserve.html?income_type=0&gross_pay=6000000&expense_rate=60&marginal_rate=16.5&compare=1"
+                          }
+                        ]
+        },
+  "housing": {
+          "seoulLeaseBrokerageCaps": [
+                          {
+                            "underKrw": 50000000,
+                            "ratePct": 0.5,
+                            "capKrw": 200000
+                          },
+                          {
+                            "underKrw": 100000000,
+                            "ratePct": 0.4,
+                            "capKrw": 300000
+                          },
+                          {
+                            "underKrw": 600000000,
+                            "ratePct": 0.3,
+                            "capKrw": null
+                          },
+                          {
+                            "underKrw": 1200000000,
+                            "ratePct": 0.4,
+                            "capKrw": null
+                          },
+                          {
+                            "underKrw": 1500000000,
+                            "ratePct": 0.5,
+                            "capKrw": null
+                          }
+                        ],
+          "monthlyRentTaxCredit": {
+                         "under55mPct": 17,
+                         "under80mPct": 15,
+                         "annualLimitKrw": 10000000
+                       },
+          "topic_hub_url": "https://minstar.github.io/haru-tools/hub-housing-living.html",
+          "deeplink_templates": {
+                        "seoul-home-fee": "https://minstar.github.io/haru-tools/seoul-home-fee.html?deposit={deposit}&monthly_rent={monthly_rent}&quoted_fee={quoted_fee}&compare=1",
+                        "seoul-home-fee_en": "https://minstar.github.io/haru-tools/en/seoul-home-fee.html?deposit={deposit}&monthly_rent={monthly_rent}&quoted_fee={quoted_fee}&compare=1",
+                        "jeonse-vs-wolse": "https://minstar.github.io/haru-tools/jeonse-vs-wolse.html?jeonse_dep={jeonse_dep}&my_cash={my_cash}&loan_rate={loan_rate}&guar_rate={guar_rate}&wolse_dep={wolse_dep}&wolse_rent={wolse_rent}&opp_rate={opp_rate}&tax_credit={tax_credit}&compare=1",
+                        "jeonse-vs-wolse_en": "https://minstar.github.io/haru-tools/en/jeonse-vs-wolse.html?jeonse_dep={jeonse_dep}&my_cash={my_cash}&loan_rate={loan_rate}&guar_rate={guar_rate}&wolse_dep={wolse_dep}&wolse_rent={wolse_rent}&opp_rate={opp_rate}&tax_credit={tax_credit}&compare=1",
+                        "rent-exchange": "https://minstar.github.io/haru-tools/rent-exchange.html?low_deposit={low_deposit}&high_rent={high_rent}&high_deposit={high_deposit}&low_rent={low_rent}&compare_rate={compare_rate}&stay_months={stay_months}&compare=1",
+                        "rent-exchange_en": "https://minstar.github.io/haru-tools/en/rent-exchange.html?low_deposit={low_deposit}&high_rent={high_rent}&high_deposit={high_deposit}&low_rent={low_rent}&compare_rate={compare_rate}&stay_months={stay_months}&compare=1",
+                        "guarantee-paperwork": "https://minstar.github.io/haru-tools/guarantee-paperwork.html?apply_type={apply_type}&house_type={house_type}&deadline_date={deadline_date}&request_date={request_date}&prep_days={prep_days}&buffer_days={buffer_days}&deposit_changed={deposit_changed}&compare=1",
+                        "rent-cashbook": "https://minstar.github.io/haru-tools/rent-cashbook.html?stay_months={stay_months}&dep_a={dep_a}&rent_a={rent_a}&maint_a={maint_a}&onetime_a={onetime_a}&dep_b={dep_b}&rent_b={rent_b}&maint_b={maint_b}&onetime_b={onetime_b}&compare=1",
+                        "apartment-bills": "https://minstar.github.io/haru-tools/apartment-bills.html?area_a={area_a}&common_a={common_a}&usage_a={usage_a}&area_b={area_b}&common_b={common_b}&usage_b={usage_b}&match_basis={match_basis}&compare=1"
+                      },
+          "recommended_calculators": [
+                          {
+                            "slug": "seoul-home-fee",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/seoul-home-fee.json",
+                            "title_ko": "서울 복비 수첩 · 서울 주택 임대차 중개보수 상한",
+                            "canonical_url": "https://minstar.github.io/haru-tools/seoul-home-fee.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/seoul-home-fee.html?deposit={deposit}&monthly_rent={monthly_rent}&quoted_fee={quoted_fee}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/seoul-home-fee.html?deposit=10000000&monthly_rent=650000&quoted_fee=300000&compare=1",
+                            "title_en": "Seoul Real Estate Brokerage Fee (Bokbi) Cap Calculator · Jeonse & Wolse Rates | Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/seoul-home-fee.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/seoul-home-fee.html?deposit={deposit}&monthly_rent={monthly_rent}&quoted_fee={quoted_fee}&compare=1",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/seoul-home-fee.html?deposit=10000000&monthly_rent=650000&quoted_fee=300000&compare=1"
+                          },
+                          {
+                            "slug": "jeonse-vs-wolse",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/jeonse-vs-wolse.json",
+                            "title_ko": "전월세 저울 · 전세대출 이자·보증료와 월세·세액공제 월 실부담 비교",
+                            "canonical_url": "https://minstar.github.io/haru-tools/jeonse-vs-wolse.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/jeonse-vs-wolse.html?jeonse_dep={jeonse_dep}&my_cash={my_cash}&loan_rate={loan_rate}&guar_rate={guar_rate}&wolse_dep={wolse_dep}&wolse_rent={wolse_rent}&opp_rate={opp_rate}&tax_credit={tax_credit}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/jeonse-vs-wolse.html?jeonse_dep=300000000&my_cash=100000000&loan_rate=4.1&guar_rate=0.15&wolse_dep=50000000&wolse_rent=950000&opp_rate=3.2&tax_credit=0&compare=1",
+                            "title_en": "Korea Jeonse Loan vs. Wolse Rent Calculator · Guarantee Fee & Tax Credit | Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/jeonse-vs-wolse.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/jeonse-vs-wolse.html?jeonse_dep={jeonse_dep}&my_cash={my_cash}&loan_rate={loan_rate}&guar_rate={guar_rate}&wolse_dep={wolse_dep}&wolse_rent={wolse_rent}&opp_rate={opp_rate}&tax_credit={tax_credit}&compare=1",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/jeonse-vs-wolse.html?jeonse_dep=300000000&my_cash=100000000&loan_rate=4.1&guar_rate=0.15&wolse_dep=50000000&wolse_rent=950000&opp_rate=3.2&tax_credit=0&compare=1"
+                          },
+                          {
+                            "slug": "rent-exchange",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/rent-exchange.json",
+                            "title_ko": "월세 바꿔보기 · 보증금과 월세의 교환 비율",
+                            "canonical_url": "https://minstar.github.io/haru-tools/rent-exchange.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/rent-exchange.html?low_deposit={low_deposit}&high_rent={high_rent}&high_deposit={high_deposit}&low_rent={low_rent}&compare_rate={compare_rate}&stay_months={stay_months}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/rent-exchange.html?low_deposit=10000000&high_rent=750000&high_deposit=30000000&low_rent=660000&compare_rate=4&stay_months=24&compare=1",
+                            "title_en": "Korea Jeonse-to-Wolse Deposit Conversion Rate Calculator · Fair Rent Split | Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/rent-exchange.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/rent-exchange.html?low_deposit={low_deposit}&high_rent={high_rent}&high_deposit={high_deposit}&low_rent={low_rent}&compare_rate={compare_rate}&stay_months={stay_months}&compare=1",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/rent-exchange.html?low_deposit=10000000&high_rent=750000&high_deposit=30000000&low_rent=660000&compare_rate=4&stay_months=24&compare=1"
+                          },
+                          {
+                            "slug": "guarantee-paperwork",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/guarantee-paperwork.json",
+                            "title_ko": "보증 준비 달력 · 전세반환보증 서류 준비 일정",
+                            "canonical_url": "https://minstar.github.io/haru-tools/guarantee-paperwork.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/guarantee-paperwork.html?apply_type={apply_type}&house_type={house_type}&deadline_date={deadline_date}&request_date={request_date}&prep_days={prep_days}&buffer_days={buffer_days}&deposit_changed={deposit_changed}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/guarantee-paperwork.html?apply_type=0&house_type=0&deadline_date=2027-04-20&request_date=2027-04-05&prep_days=5&buffer_days=7&deposit_changed=0&compare=1"
+                          },
+                          {
+                            "slug": "rent-cashbook",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/rent-cashbook.json",
+                            "title_ko": "월세살이 장부 · 두 집의 입주 자금과 거주비",
+                            "canonical_url": "https://minstar.github.io/haru-tools/rent-cashbook.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/rent-cashbook.html?stay_months={stay_months}&dep_a={dep_a}&rent_a={rent_a}&maint_a={maint_a}&onetime_a={onetime_a}&dep_b={dep_b}&rent_b={rent_b}&maint_b={maint_b}&onetime_b={onetime_b}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/rent-cashbook.html?stay_months=24&dep_a=10000000&rent_a=650000&maint_a=70000&onetime_a=500000&dep_b=30000000&rent_b=520000&maint_b=100000&onetime_b=800000&compare=1"
+                          },
+                          {
+                            "slug": "apartment-bills",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/apartment-bills.json",
+                            "title_ko": "관리비 두 장 · 아파트 관리비를 같은 면적으로 비교",
+                            "canonical_url": "https://minstar.github.io/haru-tools/apartment-bills.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/apartment-bills.html?area_a={area_a}&common_a={common_a}&usage_a={usage_a}&area_b={area_b}&common_b={common_b}&usage_b={usage_b}&match_basis={match_basis}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/apartment-bills.html?area_a=84&common_a=108000&usage_a=98000&area_b=59&common_b=83000&usage_b=84000&match_basis=0&compare=1"
+                          }
+                        ]
+        },
+  "aiFinOps": {
+           "promptCaching": {
+                      "anthropic5m": {
+                                "writeMultiplier": 1.25,
+                                "readMultiplier": 0.1
+                              },
+                      "anthropic1h": {
+                                "writeMultiplier": 2.0,
+                                "readMultiplier": 0.1
+                              },
+                      "openaiAuto": {
+                               "writeMultiplier": 1.0,
+                               "readMultiplier": 0.5
+                             },
+                      "batchDiscountMultiplier": 0.5
+                    },
+           "cloudflareR2": {
+                     "storageUsdPerGbMonth": 0.015,
+                     "freeStorageGb": 10,
+                     "classAUsdPerMillion": 4.5,
+                     "classBUsdPerMillion": 0.36,
+                     "egressUsdPerGb": 0
+                   },
+           "topic_hub_url": "https://minstar.github.io/haru-tools/hub-ai-finops.html",
+           "en_hub_url": "https://minstar.github.io/haru-tools/en/",
+           "deeplink_templates": {
+                        "prompt-cache-cost": "https://minstar.github.io/haru-tools/prompt-cache-cost.html?calls={calls}&prefix_tokens={prefix_tokens}&var_tokens={var_tokens}&out_tokens={out_tokens}&in_price={in_price}&out_price={out_price}&write_mult={write_mult}&read_mult={read_mult}&hit_rate={hit_rate}&mode={mode}&compare=1",
+                        "prompt-cache-cost_en": "https://minstar.github.io/haru-tools/en/prompt-cache-cost.html?calls={calls}&prefix_tokens={prefix_tokens}&var_tokens={var_tokens}&out_tokens={out_tokens}&in_price={in_price}&out_price={out_price}&write_mult={write_mult}&read_mult={read_mult}&hit_rate={hit_rate}&mode={mode}&compare=1",
+                        "agent-search-cost": "https://minstar.github.io/haru-tools/agent-search-cost.html?runs={runs}&steps={steps}&sys_tokens={sys_tokens}&obs_tokens={obs_tokens}&step_out={step_out}&searches={searches}&in_price={in_price}&out_price={out_price}&cache_hit={cache_hit}&search_fee={search_fee}&compare=1",
+                        "agent-search-cost_en": "https://minstar.github.io/haru-tools/en/agent-search-cost.html?runs={runs}&steps={steps}&sys_tokens={sys_tokens}&obs_tokens={obs_tokens}&step_out={step_out}&searches={searches}&in_price={in_price}&out_price={out_price}&cache_hit={cache_hit}&search_fee={search_fee}&compare=1",
+                        "r2-cost": "https://minstar.github.io/haru-tools/r2-cost.html?peak_gb_first={peak_gb_first}&first_days={first_days}&peak_gb_rest={peak_gb_rest}&ops_class_a={ops_class_a}&ops_class_b={ops_class_b}&rate_gb_month={rate_gb_month}&rate_class_a={rate_class_a}&rate_class_b={rate_class_b}&compare=1",
+                        "r2-cost_en": "https://minstar.github.io/haru-tools/en/r2-cost.html?peak_gb_first={peak_gb_first}&first_days={first_days}&peak_gb_rest={peak_gb_rest}&ops_class_a={ops_class_a}&ops_class_b={ops_class_b}&rate_gb_month={rate_gb_month}&rate_class_a={rate_class_a}&rate_class_b={rate_class_b}&compare=1",
+                        "llm-budget": "https://minstar.github.io/haru-tools/llm-budget.html?monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}&compare=1",
+                        "llm-budget_en": "https://minstar.github.io/haru-tools/en/llm-budget.html?monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}&compare=1",
+                        "embed-cost": "https://minstar.github.io/haru-tools/embed-cost.html?doc_count={doc_count}&doc_tokens={doc_tokens}&chunk_size={chunk_size}&chunk_overlap={chunk_overlap}&price_per_1m={price_per_1m}&monthly_churn_pct={monthly_churn_pct}&compare=1",
+                        "embed-cost_en": "https://minstar.github.io/haru-tools/en/embed-cost.html?doc_count={doc_count}&doc_tokens={doc_tokens}&chunk_size={chunk_size}&chunk_overlap={chunk_overlap}&price_per_1m={price_per_1m}&monthly_churn_pct={monthly_churn_pct}&compare=1",
+                        "eval-budget": "https://minstar.github.io/haru-tools/eval-budget.html?tasks={tasks}&repeats={repeats}&gen_in_tokens={gen_in_tokens}&gen_out_tokens={gen_out_tokens}&gen_in_rate={gen_in_rate}&gen_out_rate={gen_out_rate}&judge_in_tokens={judge_in_tokens}&judge_out_tokens={judge_out_tokens}&judge_in_rate={judge_in_rate}&judge_out_rate={judge_out_rate}&compare=1",
+                        "eval-budget_en": "https://minstar.github.io/haru-tools/en/eval-budget.html?tasks={tasks}&repeats={repeats}&gen_in_tokens={gen_in_tokens}&gen_out_tokens={gen_out_tokens}&gen_in_rate={gen_in_rate}&gen_out_rate={gen_out_rate}&judge_in_tokens={judge_in_tokens}&judge_out_tokens={judge_out_tokens}&judge_in_rate={judge_in_rate}&judge_out_rate={judge_out_rate}&compare=1",
+                        "gpu-hours": "https://minstar.github.io/haru-tools/gpu-hours.html?budget_usd={budget_usd}&gpu_count={gpu_count}&price_per_sec={price_per_sec}&setup_min={setup_min}&job_runs={job_runs}&compare=1",
+                        "gpu-hours_en": "https://minstar.github.io/haru-tools/en/gpu-hours.html?budget_usd={budget_usd}&gpu_count={gpu_count}&price_per_sec={price_per_sec}&setup_min={setup_min}&job_runs={job_runs}&compare=1"
+                      },
+           "recommended_calculators": [
+                           {
+                             "slug": "prompt-cache-cost",
+                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/prompt-cache-cost.json",
+                             "title_ko": "캐시 손익분기표 · LLM 프롬프트 캐싱·배치 할인 손익분기점",
+                             "canonical_url": "https://minstar.github.io/haru-tools/prompt-cache-cost.html",
+                             "deeplink_template": "https://minstar.github.io/haru-tools/prompt-cache-cost.html?calls={calls}&prefix_tokens={prefix_tokens}&var_tokens={var_tokens}&out_tokens={out_tokens}&in_price={in_price}&out_price={out_price}&write_mult={write_mult}&read_mult={read_mult}&hit_rate={hit_rate}&mode={mode}&compare=1",
+                             "sample_deeplink": "https://minstar.github.io/haru-tools/prompt-cache-cost.html?calls=50000&prefix_tokens=12000&var_tokens=600&out_tokens=500&in_price=3&out_price=15&write_mult=1.25&read_mult=0.1&hit_rate=85&mode=0&compare=1",
+                             "title_en": "LLM Prompt Caching & Batch API Break-Even Calculator · Prefix Cache ROI",
+                             "en_canonical_url": "https://minstar.github.io/haru-tools/en/prompt-cache-cost.html",
+                             "en_deeplink_template": "https://minstar.github.io/haru-tools/en/prompt-cache-cost.html?calls={calls}&prefix_tokens={prefix_tokens}&var_tokens={var_tokens}&out_tokens={out_tokens}&in_price={in_price}&out_price={out_price}&write_mult={write_mult}&read_mult={read_mult}&hit_rate={hit_rate}&mode={mode}&compare=1",
+                             "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/prompt-cache-cost.html?calls=50000&prefix_tokens=12000&var_tokens=600&out_tokens=500&in_price=3&out_price=15&write_mult=1.25&read_mult=0.1&hit_rate=85&mode=0&compare=1"
+                           },
+                           {
+                             "slug": "agent-search-cost",
+                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/agent-search-cost.json",
+                             "title_ko": "에이전트 토큰 장부 · 멀티스텝 검색 에이전트 누적 토큰·검색 API 원가",
+                             "canonical_url": "https://minstar.github.io/haru-tools/agent-search-cost.html",
+                             "deeplink_template": "https://minstar.github.io/haru-tools/agent-search-cost.html?runs={runs}&steps={steps}&sys_tokens={sys_tokens}&obs_tokens={obs_tokens}&step_out={step_out}&searches={searches}&in_price={in_price}&out_price={out_price}&cache_hit={cache_hit}&search_fee={search_fee}&compare=1",
+                             "sample_deeplink": "https://minstar.github.io/haru-tools/agent-search-cost.html?runs=10000&steps=5&sys_tokens=3500&obs_tokens=2200&step_out=450&searches=3&in_price=2.5&out_price=10&cache_hit=60&search_fee=10&compare=1",
+                             "title_en": "Multi-Step AI Agent & Web Search Cost Calculator · ReAct Loop Token Ledger",
+                             "en_canonical_url": "https://minstar.github.io/haru-tools/en/agent-search-cost.html",
+                             "en_deeplink_template": "https://minstar.github.io/haru-tools/en/agent-search-cost.html?runs={runs}&steps={steps}&sys_tokens={sys_tokens}&obs_tokens={obs_tokens}&step_out={step_out}&searches={searches}&in_price={in_price}&out_price={out_price}&cache_hit={cache_hit}&search_fee={search_fee}&compare=1",
+                             "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/agent-search-cost.html?runs=10000&steps=5&sys_tokens=3500&obs_tokens=2200&step_out=450&searches=3&in_price=2.5&out_price=10&cache_hit=60&search_fee=10&compare=1"
+                           },
+                           {
+                             "slug": "r2-cost",
+                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/r2-cost.json",
+                             "title_ko": "저장소 청구서 · R2 표준 저장 요금 분해",
+                             "canonical_url": "https://minstar.github.io/haru-tools/r2-cost.html",
+                             "deeplink_template": "https://minstar.github.io/haru-tools/r2-cost.html?peak_gb_first={peak_gb_first}&first_days={first_days}&peak_gb_rest={peak_gb_rest}&ops_class_a={ops_class_a}&ops_class_b={ops_class_b}&rate_gb_month={rate_gb_month}&rate_class_a={rate_class_a}&rate_class_b={rate_class_b}&compare=1",
+                             "sample_deeplink": "https://minstar.github.io/haru-tools/r2-cost.html?peak_gb_first=80&first_days=10&peak_gb_rest=170&ops_class_a=1300000&ops_class_b=12000000&rate_gb_month=0.015&rate_class_a=4.5&rate_class_b=0.36&compare=1",
+                             "title_en": "Cloudflare R2 Storage & Class A/B Operations Cost Calculator",
+                             "en_canonical_url": "https://minstar.github.io/haru-tools/en/r2-cost.html",
+                             "en_deeplink_template": "https://minstar.github.io/haru-tools/en/r2-cost.html?peak_gb_first={peak_gb_first}&first_days={first_days}&peak_gb_rest={peak_gb_rest}&ops_class_a={ops_class_a}&ops_class_b={ops_class_b}&rate_gb_month={rate_gb_month}&rate_class_a={rate_class_a}&rate_class_b={rate_class_b}&compare=1",
+                             "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/r2-cost.html?peak_gb_first=80&first_days=10&peak_gb_rest=170&ops_class_a=1300000&ops_class_b=12000000&rate_gb_month=0.015&rate_class_a=4.5&rate_class_b=0.36&compare=1"
+                           },
+                           {
+                             "slug": "llm-budget",
+                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/llm-budget.json",
+                             "title_ko": "일곱 모델 견적서 · 모델 7종 월간 비용",
+                             "canonical_url": "https://minstar.github.io/haru-tools/llm-budget.html",
+                             "deeplink_template": "https://minstar.github.io/haru-tools/llm-budget.html?monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}&compare=1",
+                             "sample_deeplink": "https://minstar.github.io/haru-tools/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=%EB%AA%A8%EB%8D%B8%20A%2C%201%2C%206&model_b=%EB%AA%A8%EB%8D%B8%20B%2C%202%2C%204&model_c=%EB%AA%A8%EB%8D%B8%20C%2C%200.8%2C%208&model_d=%EB%AA%A8%EB%8D%B8%20D%2C%202.5%2C%205&model_e=%EB%AA%A8%EB%8D%B8%20E%2C%200.5%2C%2010&model_f=%EB%AA%A8%EB%8D%B8%20F%2C%203%2C%203&model_g=%EB%AA%A8%EB%8D%B8%20G%2C%204%2C%202&compare=1",
+                             "title_en": "7-Model LLM API Cost Calculator · Monthly Token Budget Comparison",
+                             "en_canonical_url": "https://minstar.github.io/haru-tools/en/llm-budget.html",
+                             "en_deeplink_template": "https://minstar.github.io/haru-tools/en/llm-budget.html?monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}&compare=1",
+                             "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=Model%20A%2C%201%2C%206&model_b=Model%20B%2C%202%2C%204&model_c=Model%20C%2C%200.8%2C%208&model_d=Model%20D%2C%202.5%2C%205&model_e=Model%20E%2C%200.5%2C%2010&model_f=Model%20F%2C%203%2C%203&model_g=Model%20G%2C%204%2C%202&compare=1"
+                           },
+                           {
+                             "slug": "embed-cost",
+                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/embed-cost.json",
+                             "title_ko": "검색 문서 작업실 · 문서 임베딩 견적",
+                             "canonical_url": "https://minstar.github.io/haru-tools/embed-cost.html",
+                             "deeplink_template": "https://minstar.github.io/haru-tools/embed-cost.html?doc_count={doc_count}&doc_tokens={doc_tokens}&chunk_size={chunk_size}&chunk_overlap={chunk_overlap}&price_per_1m={price_per_1m}&monthly_churn_pct={monthly_churn_pct}&compare=1",
+                             "sample_deeplink": "https://minstar.github.io/haru-tools/embed-cost.html?doc_count=10000&doc_tokens=2300&chunk_size=512&chunk_overlap=64&price_per_1m=0.1&monthly_churn_pct=10&compare=1",
+                             "title_en": "RAG Document Embedding & Chunk Overlap Cost Calculator",
+                             "en_canonical_url": "https://minstar.github.io/haru-tools/en/embed-cost.html",
+                             "en_deeplink_template": "https://minstar.github.io/haru-tools/en/embed-cost.html?doc_count={doc_count}&doc_tokens={doc_tokens}&chunk_size={chunk_size}&chunk_overlap={chunk_overlap}&price_per_1m={price_per_1m}&monthly_churn_pct={monthly_churn_pct}&compare=1",
+                             "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/embed-cost.html?doc_count=10000&doc_tokens=2300&chunk_size=512&chunk_overlap=64&price_per_1m=0.1&monthly_churn_pct=10&compare=1"
+                           },
+                           {
+                             "slug": "eval-budget",
+                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/eval-budget.json",
+                             "title_ko": "평가 예산표 · 벤치마크 반복 예산",
+                             "canonical_url": "https://minstar.github.io/haru-tools/eval-budget.html",
+                             "deeplink_template": "https://minstar.github.io/haru-tools/eval-budget.html?tasks={tasks}&repeats={repeats}&gen_in_tokens={gen_in_tokens}&gen_out_tokens={gen_out_tokens}&gen_in_rate={gen_in_rate}&gen_out_rate={gen_out_rate}&judge_in_tokens={judge_in_tokens}&judge_out_tokens={judge_out_tokens}&judge_in_rate={judge_in_rate}&judge_out_rate={judge_out_rate}&compare=1",
+                             "sample_deeplink": "https://minstar.github.io/haru-tools/eval-budget.html?tasks=200&repeats=3&gen_in_tokens=5000&gen_out_tokens=1200&gen_in_rate=2&gen_out_rate=8&judge_in_tokens=7000&judge_out_tokens=200&judge_in_rate=1&judge_out_rate=4&compare=1",
+                             "title_en": "LLM-as-a-Judge Evaluation & Benchmark Cost Calculator",
+                             "en_canonical_url": "https://minstar.github.io/haru-tools/en/eval-budget.html",
+                             "en_deeplink_template": "https://minstar.github.io/haru-tools/en/eval-budget.html?tasks={tasks}&repeats={repeats}&gen_in_tokens={gen_in_tokens}&gen_out_tokens={gen_out_tokens}&gen_in_rate={gen_in_rate}&gen_out_rate={gen_out_rate}&judge_in_tokens={judge_in_tokens}&judge_out_tokens={judge_out_tokens}&judge_in_rate={judge_in_rate}&judge_out_rate={judge_out_rate}&compare=1",
+                             "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/eval-budget.html?tasks=200&repeats=3&gen_in_tokens=5000&gen_out_tokens=1200&gen_in_rate=2&gen_out_rate=8&judge_in_tokens=7000&judge_out_tokens=200&judge_in_rate=1&judge_out_rate=4&compare=1"
+                           },
+                           {
+                             "slug": "gpu-hours",
+                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/gpu-hours.json",
+                             "title_ko": "GPU 대여 시계 · GPU 대여 가능 시간",
+                             "canonical_url": "https://minstar.github.io/haru-tools/gpu-hours.html",
+                             "deeplink_template": "https://minstar.github.io/haru-tools/gpu-hours.html?budget_usd={budget_usd}&gpu_count={gpu_count}&price_per_sec={price_per_sec}&setup_min={setup_min}&job_runs={job_runs}&compare=1",
+                             "sample_deeplink": "https://minstar.github.io/haru-tools/gpu-hours.html?budget_usd=150&gpu_count=4&price_per_sec=0.0009&setup_min=18&job_runs=3&compare=1",
+                             "title_en": "Cloud GPU Training Hours & Cold-Start Overhead Calculator",
+                             "en_canonical_url": "https://minstar.github.io/haru-tools/en/gpu-hours.html",
+                             "en_deeplink_template": "https://minstar.github.io/haru-tools/en/gpu-hours.html?budget_usd={budget_usd}&gpu_count={gpu_count}&price_per_sec={price_per_sec}&setup_min={setup_min}&job_runs={job_runs}&compare=1",
+                             "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/gpu-hours.html?budget_usd=150&gpu_count=4&price_per_sec=0.0009&setup_min=18&job_runs=3&compare=1"
+                           }
+                         ]
+         },
+  "koreaTravel": {
+            "climateCardTouristPassKrw": {
+                             "1d": 5000,
+                             "2d": 8000,
+                             "3d": 10000,
+                             "5d": 15000,
+                             "7d": 20000,
+                             "physicalCardKrw": 3000
+                           },
+            "taxRefund": {
+                     "minReceiptKrw": 15000,
+                     "instantSingleLimitKrw": 1000000,
+                     "instantTripLimitKrw": 5000000,
+                     "customsInspectionRefundThresholdKrw": 75000
+                   },
+            "topic_hub_url": "https://minstar.github.io/haru-tools/hub-korea-travel.html",
+            "en_hub_url": "https://minstar.github.io/haru-tools/en/",
+            "deeplink_templates": {
+                          "korea-transit-pass": "https://minstar.github.io/haru-tools/korea-transit-pass.html?pass_days={pass_days}&rides_per_day={rides_per_day}&base_fare={base_fare}&card_cost={card_cost}&arex_dir={arex_dir}&excluded_rides={excluded_rides}&compare=1",
+                          "korea-transit-pass_en": "https://minstar.github.io/haru-tools/en/korea-transit-pass.html?pass_days={pass_days}&rides_per_day={rides_per_day}&base_fare={base_fare}&card_cost={card_cost}&arex_dir={arex_dir}&excluded_rides={excluded_rides}&compare=1",
+                          "korea-tax-refund": "https://minstar.github.io/haru-tools/korea-tax-refund.html?r1={r1}&r2={r2}&r3={r3}&refund_mode={refund_mode}&prior_spent={prior_spent}&compare=1",
+                          "korea-tax-refund_en": "https://minstar.github.io/haru-tools/en/korea-tax-refund.html?r1={r1}&r2={r2}&r3={r3}&refund_mode={refund_mode}&prior_spent={prior_spent}&compare=1",
+                          "incheon-transit-window": "https://minstar.github.io/haru-tools/incheon-transit-window.html?terminal={terminal}&arr_time={arr_time}&dep_time={dep_time}&dep_day={dep_day}&tour_start={tour_start}&tour_day={tour_day}&tour_dur_min={tour_dur_min}&clear_min={clear_min}&reboard_min={reboard_min}&compare=1",
+                          "incheon-transit-window_en": "https://minstar.github.io/haru-tools/en/incheon-transit-window.html?terminal={terminal}&arr_time={arr_time}&dep_time={dep_time}&dep_day={dep_day}&tour_start={tour_start}&tour_day={tour_day}&tour_dur_min={tour_dur_min}&clear_min={clear_min}&reboard_min={reboard_min}&compare=1",
+                          "seoul-bag-fit": "https://minstar.github.io/haru-tools/seoul-bag-fit.html?bag_w_cm={bag_w_cm}&bag_h_cm={bag_h_cm}&bag_d_cm={bag_d_cm}&locker_w_cm={locker_w_cm}&locker_h_cm={locker_h_cm}&locker_d_cm={locker_d_cm}&duration_min={duration_min}&hourly_fee={hourly_fee}&flat_fee={flat_fee}&compare=1",
+                          "seoul-bag-fit_en": "https://minstar.github.io/haru-tools/en/seoul-bag-fit.html?bag_w_cm={bag_w_cm}&bag_h_cm={bag_h_cm}&bag_d_cm={bag_d_cm}&locker_w_cm={locker_w_cm}&locker_h_cm={locker_h_cm}&locker_d_cm={locker_d_cm}&duration_min={duration_min}&hourly_fee={hourly_fee}&flat_fee={flat_fee}&compare=1",
+                          "gwangjang-order-card": "https://minstar.github.io/haru-tools/gwangjang-order-card.html?dish={dish}&qty={qty}&dining_mode={dining_mode}&ask_topic={ask_topic}&compare=1",
+                          "gwangjang-order-card_en": "https://minstar.github.io/haru-tools/en/gwangjang-order-card.html?dish={dish}&qty={qty}&dining_mode={dining_mode}&ask_topic={ask_topic}&compare=1",
+                          "busan-loop-return": "https://minstar.github.io/haru-tools/busan-loop-return.html?stop_id={stop_id}&depart_time={depart_time}&stay_min={stay_min}&return_goal={return_goal}&buffer_min={buffer_min}&compare=1",
+                          "busan-loop-return_en": "https://minstar.github.io/haru-tools/en/busan-loop-return.html?stop_id={stop_id}&depart_time={depart_time}&stay_min={stay_min}&return_goal={return_goal}&buffer_min={buffer_min}&compare=1",
+                          "haeundae-capsule-fare": "https://minstar.github.io/haru-tools/haeundae-capsule-fare.html?capsule_dir={capsule_dir}&group_size={group_size}&return_ride={return_ride}&train_fare={train_fare}&capsule_fare={capsule_fare}&package_fare={package_fare}&compare=1",
+                          "haeundae-capsule-fare_en": "https://minstar.github.io/haru-tools/en/haeundae-capsule-fare.html?capsule_dir={capsule_dir}&group_size={group_size}&return_ride={return_ride}&train_fare={train_fare}&capsule_fare={capsule_fare}&package_fare={package_fare}&compare=1",
+                          "jagalchi-bill-split": "https://minstar.github.io/haru-tools/jagalchi-bill-split.html?price_unit={price_unit}&quoted_price={quoted_price}&weight_g={weight_g}&group_size={group_size}&table_fee_pp={table_fee_pp}&cook_fee={cook_fee}&other_fee={other_fee}&compare=1",
+                          "jagalchi-bill-split_en": "https://minstar.github.io/haru-tools/en/jagalchi-bill-split.html?price_unit={price_unit}&quoted_price={quoted_price}&weight_g={weight_g}&group_size={group_size}&table_fee_pp={table_fee_pp}&cook_fee={cook_fee}&other_fee={other_fee}&compare=1"
+                        },
+            "recommended_calculators": [
+                            {
+                              "slug": "korea-transit-pass",
+                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/korea-transit-pass.json",
+                              "title_ko": "서울 교통패스 저울 · 서울 기후동행카드 관광권·티머니 손익분기점 (Climate Card vs T-money)",
+                              "canonical_url": "https://minstar.github.io/haru-tools/korea-transit-pass.html",
+                              "deeplink_template": "https://minstar.github.io/haru-tools/korea-transit-pass.html?pass_days={pass_days}&rides_per_day={rides_per_day}&base_fare={base_fare}&card_cost={card_cost}&arex_dir={arex_dir}&excluded_rides={excluded_rides}&compare=1",
+                              "sample_deeplink": "https://minstar.github.io/haru-tools/korea-transit-pass.html?pass_days=3&rides_per_day=4&base_fare=1500&card_cost=3000&arex_dir=2&excluded_rides=1&compare=1",
+                              "title_en": "Seoul Climate Card vs. T-money Calculator · Tourist Pass Break-Even & AREX Guide | Haru Tools",
+                              "en_canonical_url": "https://minstar.github.io/haru-tools/en/korea-transit-pass.html",
+                              "en_deeplink_template": "https://minstar.github.io/haru-tools/en/korea-transit-pass.html?pass_days={pass_days}&rides_per_day={rides_per_day}&base_fare={base_fare}&card_cost={card_cost}&arex_dir={arex_dir}&excluded_rides={excluded_rides}&compare=1",
+                              "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/korea-transit-pass.html?pass_days=3&rides_per_day=4&base_fare=1500&card_cost=3000&arex_dir=2&excluded_rides=1&compare=1"
+                            },
+                            {
+                              "slug": "korea-tax-refund",
+                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/korea-tax-refund.json",
+                              "title_ko": "방한 면세 환급표 · 외국인 관광객 부가세 즉시·사후 환급 계산기 (Korea Tax Refund)",
+                              "canonical_url": "https://minstar.github.io/haru-tools/korea-tax-refund.html",
+                              "deeplink_template": "https://minstar.github.io/haru-tools/korea-tax-refund.html?r1={r1}&r2={r2}&r3={r3}&refund_mode={refund_mode}&prior_spent={prior_spent}&compare=1",
+                              "sample_deeplink": "https://minstar.github.io/haru-tools/korea-tax-refund.html?r1=85000&r2=240000&r3=12000&refund_mode=0&prior_spent=0&compare=1",
+                              "title_en": "Korea Tourist VAT Tax Refund Calculator · Instant Limit & 2026 Bracket Table | Haru Tools",
+                              "en_canonical_url": "https://minstar.github.io/haru-tools/en/korea-tax-refund.html",
+                              "en_deeplink_template": "https://minstar.github.io/haru-tools/en/korea-tax-refund.html?r1={r1}&r2={r2}&r3={r3}&refund_mode={refund_mode}&prior_spent={prior_spent}&compare=1",
+                              "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/korea-tax-refund.html?r1=85000&r2=240000&r3=12000&refund_mode=0&prior_spent=0&compare=1"
+                            },
+                            {
+                              "slug": "incheon-transit-window",
+                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/incheon-transit-window.json",
+                              "title_ko": "인천 환승 시계 · 인천공항 환승 투어 시간표",
+                              "canonical_url": "https://minstar.github.io/haru-tools/incheon-transit-window.html",
+                              "deeplink_template": "https://minstar.github.io/haru-tools/incheon-transit-window.html?terminal={terminal}&arr_time={arr_time}&dep_time={dep_time}&dep_day={dep_day}&tour_start={tour_start}&tour_day={tour_day}&tour_dur_min={tour_dur_min}&clear_min={clear_min}&reboard_min={reboard_min}&compare=1",
+                              "sample_deeplink": "https://minstar.github.io/haru-tools/incheon-transit-window.html?terminal=0&arr_time=07%3A15&dep_time=18%3A40&dep_day=0&tour_start=10%3A00&tour_day=0&tour_dur_min=240&clear_min=85&reboard_min=180&compare=1",
+                              "title_en": "Incheon Airport Free Transit Tour Planner · Layover Buffer & Desk Cutoff | Haru Tools",
+                              "en_canonical_url": "https://minstar.github.io/haru-tools/en/incheon-transit-window.html",
+                              "en_deeplink_template": "https://minstar.github.io/haru-tools/en/incheon-transit-window.html?terminal={terminal}&arr_time={arr_time}&dep_time={dep_time}&dep_day={dep_day}&tour_start={tour_start}&tour_day={tour_day}&tour_dur_min={tour_dur_min}&clear_min={clear_min}&reboard_min={reboard_min}&compare=1",
+                              "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/incheon-transit-window.html?terminal=0&arr_time=07%3A15&dep_time=18%3A40&dep_day=0&tour_start=10%3A00&tour_day=0&tour_dur_min=240&clear_min=85&reboard_min=180&compare=1"
+                            },
+                            {
+                              "slug": "seoul-bag-fit",
+                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/seoul-bag-fit.json",
+                              "title_ko": "서울역 짐 한 칸 · 서울역 캐리어 보관함 비교",
+                              "canonical_url": "https://minstar.github.io/haru-tools/seoul-bag-fit.html",
+                              "deeplink_template": "https://minstar.github.io/haru-tools/seoul-bag-fit.html?bag_w_cm={bag_w_cm}&bag_h_cm={bag_h_cm}&bag_d_cm={bag_d_cm}&locker_w_cm={locker_w_cm}&locker_h_cm={locker_h_cm}&locker_d_cm={locker_d_cm}&duration_min={duration_min}&hourly_fee={hourly_fee}&flat_fee={flat_fee}&compare=1",
+                              "sample_deeplink": "https://minstar.github.io/haru-tools/seoul-bag-fit.html?bag_w_cm=39&bag_h_cm=57&bag_d_cm=25&locker_w_cm=50&locker_h_cm=44&locker_d_cm=70&duration_min=185&hourly_fee=1000&flat_fee=5000&compare=1",
+                              "title_en": "Seoul Station Luggage Locker Size & Fee Checker · 3D Suitcase Fit vs. Flat Storage | Haru Tools",
+                              "en_canonical_url": "https://minstar.github.io/haru-tools/en/seoul-bag-fit.html",
+                              "en_deeplink_template": "https://minstar.github.io/haru-tools/en/seoul-bag-fit.html?bag_w_cm={bag_w_cm}&bag_h_cm={bag_h_cm}&bag_d_cm={bag_d_cm}&locker_w_cm={locker_w_cm}&locker_h_cm={locker_h_cm}&locker_d_cm={locker_d_cm}&duration_min={duration_min}&hourly_fee={hourly_fee}&flat_fee={flat_fee}&compare=1",
+                              "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/seoul-bag-fit.html?bag_w_cm=39&bag_h_cm=57&bag_d_cm=25&locker_w_cm=50&locker_h_cm=44&locker_d_cm=70&duration_min=185&hourly_fee=1000&flat_fee=5000&compare=1"
+                            },
+                            {
+                              "slug": "gwangjang-order-card",
+                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/gwangjang-order-card.json",
+                              "title_ko": "광장시장 한마디 · 광장시장 한영 주문 카드",
+                              "canonical_url": "https://minstar.github.io/haru-tools/gwangjang-order-card.html",
+                              "deeplink_template": "https://minstar.github.io/haru-tools/gwangjang-order-card.html?dish={dish}&qty={qty}&dining_mode={dining_mode}&ask_topic={ask_topic}&compare=1",
+                              "sample_deeplink": "https://minstar.github.io/haru-tools/gwangjang-order-card.html?dish=0&qty=2&dining_mode=0&ask_topic=0&compare=1",
+                              "title_en": "Gwangjang Market Korean Order Card · Bilingual Street Food & Ingredient Phrases | Haru Tools",
+                              "en_canonical_url": "https://minstar.github.io/haru-tools/en/gwangjang-order-card.html",
+                              "en_deeplink_template": "https://minstar.github.io/haru-tools/en/gwangjang-order-card.html?dish={dish}&qty={qty}&dining_mode={dining_mode}&ask_topic={ask_topic}&compare=1",
+                              "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/gwangjang-order-card.html?dish=0&qty=2&dining_mode=0&ask_topic=0&compare=1"
+                            },
+                            {
+                              "slug": "busan-loop-return",
+                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/busan-loop-return.json",
+                              "title_ko": "부산 한 곳 산책 · 부산 시티투어 한 곳 들르기",
+                              "canonical_url": "https://minstar.github.io/haru-tools/busan-loop-return.html",
+                              "deeplink_template": "https://minstar.github.io/haru-tools/busan-loop-return.html?stop_id={stop_id}&depart_time={depart_time}&stay_min={stay_min}&return_goal={return_goal}&buffer_min={buffer_min}&compare=1",
+                              "sample_deeplink": "https://minstar.github.io/haru-tools/busan-loop-return.html?stop_id=0&depart_time=10%3A00&stay_min=65&return_goal=18%3A00&buffer_min=25&compare=1",
+                              "title_en": "Busan City Tour Bus Hop-Off Planner · Red, Green & Orange Loop KTX Return Calculator | Haru Tools",
+                              "en_canonical_url": "https://minstar.github.io/haru-tools/en/busan-loop-return.html",
+                              "en_deeplink_template": "https://minstar.github.io/haru-tools/en/busan-loop-return.html?stop_id={stop_id}&depart_time={depart_time}&stay_min={stay_min}&return_goal={return_goal}&buffer_min={buffer_min}&compare=1",
+                              "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/busan-loop-return.html?stop_id=0&depart_time=10%3A00&stay_min=65&return_goal=18%3A00&buffer_min=25&compare=1"
+                            },
+                            {
+                              "slug": "haeundae-capsule-fare",
+                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/haeundae-capsule-fare.json",
+                              "title_ko": "해운대 왕복표 · 해운대 캡슐과 열차 조합",
+                              "canonical_url": "https://minstar.github.io/haru-tools/haeundae-capsule-fare.html",
+                              "deeplink_template": "https://minstar.github.io/haru-tools/haeundae-capsule-fare.html?capsule_dir={capsule_dir}&group_size={group_size}&return_ride={return_ride}&train_fare={train_fare}&capsule_fare={capsule_fare}&package_fare={package_fare}&compare=1",
+                              "sample_deeplink": "https://minstar.github.io/haru-tools/haeundae-capsule-fare.html?capsule_dir=0&group_size=0&return_ride=0&train_fare=0&capsule_fare=0&package_fare=0&compare=1",
+                              "title_en": "Haeundae Blueline Park Sky Capsule & Beach Train Fare Calculator · Separate vs. Package | Haru Tools",
+                              "en_canonical_url": "https://minstar.github.io/haru-tools/en/haeundae-capsule-fare.html",
+                              "en_deeplink_template": "https://minstar.github.io/haru-tools/en/haeundae-capsule-fare.html?capsule_dir={capsule_dir}&group_size={group_size}&return_ride={return_ride}&train_fare={train_fare}&capsule_fare={capsule_fare}&package_fare={package_fare}&compare=1",
+                              "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/haeundae-capsule-fare.html?capsule_dir=0&group_size=0&return_ride=0&train_fare=0&capsule_fare=0&package_fare=0&compare=1"
+                            },
+                            {
+                              "slug": "jagalchi-bill-split",
+                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/jagalchi-bill-split.json",
+                              "title_ko": "자갈치 한 상 · 자갈치시장 일행별 예상 결제액",
+                              "canonical_url": "https://minstar.github.io/haru-tools/jagalchi-bill-split.html",
+                              "deeplink_template": "https://minstar.github.io/haru-tools/jagalchi-bill-split.html?price_unit={price_unit}&quoted_price={quoted_price}&weight_g={weight_g}&group_size={group_size}&table_fee_pp={table_fee_pp}&cook_fee={cook_fee}&other_fee={other_fee}&compare=1",
+                              "sample_deeplink": "https://minstar.github.io/haru-tools/jagalchi-bill-split.html?price_unit=0&quoted_price=40000&weight_g=1250&group_size=3&table_fee_pp=4000&cook_fee=10000&other_fee=0&compare=1",
+                              "title_en": "Busan Jagalchi Market Seafood Bill Calculator · Per-100g/1kg Price, Table Fee & Vendor Card | Haru Tools",
+                              "en_canonical_url": "https://minstar.github.io/haru-tools/en/jagalchi-bill-split.html",
+                              "en_deeplink_template": "https://minstar.github.io/haru-tools/en/jagalchi-bill-split.html?price_unit={price_unit}&quoted_price={quoted_price}&weight_g={weight_g}&group_size={group_size}&table_fee_pp={table_fee_pp}&cook_fee={cook_fee}&other_fee={other_fee}&compare=1",
+                              "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/jagalchi-bill-split.html?price_unit=0&quoted_price=40000&weight_g=1250&group_size=3&table_fee_pp=4000&cook_fee=10000&other_fee=0&compare=1"
+                            }
+                          ]
+          }
+}

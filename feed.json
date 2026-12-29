@@ -1,0 +1,1075 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "하루도구 (Haru Tools) - Interactive Calculators & Decision Playbooks",
+  "home_page_url": "https://minstar.github.io/haru-tools/",
+  "feed_url": "https://minstar.github.io/haru-tools/feed.json",
+  "description": "Zero-login browser-local simulators and verified 2026-12 statutory/pricing benchmarks for Korean Finance, Housing, AI/Cloud FinOps, and Korea Inbound Travel with pre-filled URL deep-links.",
+  "icon": "https://minstar.github.io/haru-tools/mark.svg",
+  "favicon": "https://minstar.github.io/haru-tools/mark.svg",
+  "language": "ko",
+  "authors": [
+          {
+            "name": "Minbyul Jeong (Haru Tools)",
+            "url": "https://minstar.github.io/haru-tools/about.html"
+          }
+        ],
+  "items": [
+         {
+           "id": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
+           "url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
+           "external_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
+           "title": "예적금·대출·절세 설계 플레이북 · 목돈 예치·중도상환·ISA 손익통산·예금보호 1억 가이드 · 하루도구",
+           "summary": "여유 자금의 대출 중도상환 vs 정기예금 손익분기부터 목돈 예금 vs 적금+파킹통장 대기이자 비교, 일반과세 15.4%·상호금융 1.4%·ISA 손익통산 9.9% 절세, 2025.09 시행 예금자보호 1억 원 한도까지 4단계로 검증하는 금융·저축 플레이북입니다.",
+           "content_text": "여유 자금의 대출 중도상환 vs 정기예금 손익분기부터 목돈 예금 vs 적금+파킹통장 대기이자 비교, 일반과세 15.4%·상호금융 1.4%·ISA 손익통산 9.9% 절세, 2025.09 시행 예금자보호 1억 원 한도까지 4단계로 검증하는 금융·저축 플레이북입니다.",
+           "content_html": "\u003cp\u003e여유 자금의 대출 중도상환 vs 정기예금 손익분기부터 목돈 예금 vs 적금+파킹통장 대기이자 비교, 일반과세 15.4%·상호금융 1.4%·ISA 손익통산 9.9% 절세, 2025.09 시행 예금자보호 1억 원 한도까지 4단계로 검증하는 금융·저축 플레이북입니다.\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/hub-finance-tax.html\"\u003e예적금·대출·절세 설계 플레이북 · 목돈 예치·중도상환·ISA 손익통산·예금보호 1억 가이드 · 하루도구\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "playbook",
+                  "금융·저축",
+                  "ko"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/hub-housing-living.html",
+           "url": "https://minstar.github.io/haru-tools/hub-housing-living.html",
+           "external_url": "https://minstar.github.io/haru-tools/hub-housing-living.html",
+           "title": "주거·전월세·입주 비용 플레이북 · 전세대출 vs 월세·중개보수·전세보증·관리비 통합 가이드 · 하루도구",
+           "summary": "전세대출 이자·반환보증료·기회비용과 반전세·월세 세액공제(15%·17%) 월 실부담 비교부터 서울 중개보수 상한(0.3~0.5%), 전세반환보증 서류 일정, 청년 이사비 증빙, 전용면적당 관리비·서울 통근비 최적화까지 3단계로 점검하는 주거·생활비 플레이북입니다.",
+           "content_text": "전세대출 이자·반환보증료·기회비용과 반전세·월세 세액공제(15%·17%) 월 실부담 비교부터 서울 중개보수 상한(0.3~0.5%), 전세반환보증 서류 일정, 청년 이사비 증빙, 전용면적당 관리비·서울 통근비 최적화까지 3단계로 점검하는 주거·생활비 플레이북입니다.",
+           "content_html": "\u003cp\u003e전세대출 이자·반환보증료·기회비용과 반전세·월세 세액공제(15%·17%) 월 실부담 비교부터 서울 중개보수 상한(0.3~0.5%), 전세반환보증 서류 일정, 청년 이사비 증빙, 전용면적당 관리비·서울 통근비 최적화까지 3단계로 점검하는 주거·생활비 플레이북입니다.\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/hub-housing-living.html\"\u003e주거·전월세·입주 비용 플레이북 · 전세대출 vs 월세·중개보수·전세보증·관리비 통합 가이드 · 하루도구\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "playbook",
+                  "생활비·주거",
+                  "ko"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/hub-ai-finops.html",
+           "url": "https://minstar.github.io/haru-tools/hub-ai-finops.html",
+           "external_url": "https://minstar.github.io/haru-tools/hub-ai-finops.html",
+           "title": "AI·클라우드 FinOps 설계 플레이북 · 토큰·프롬프트 캐싱·에이전트 검색·GPU·R2 원가 가이드 · 하루도구",
+           "summary": "LLM 베이스 모델 7종 단가 선별부터 프롬프트 캐싱 TTL·배치 50% 할인 손익분기점, 멀티스텝 검색 에이전트 누적 컨텍스트 원가, RAG 임베딩·R2 스토리지·벤치마크 평가·GPU 대여 시간까지 4단계로 점검하는 AI·클라우드 FinOps 의사결정 플레이북입니다.",
+           "content_text": "LLM 베이스 모델 7종 단가 선별부터 프롬프트 캐싱 TTL·배치 50% 할인 손익분기점, 멀티스텝 검색 에이전트 누적 컨텍스트 원가, RAG 임베딩·R2 스토리지·벤치마크 평가·GPU 대여 시간까지 4단계로 점검하는 AI·클라우드 FinOps 의사결정 플레이북입니다.",
+           "content_html": "\u003cp\u003eLLM 베이스 모델 7종 단가 선별부터 프롬프트 캐싱 TTL·배치 50% 할인 손익분기점, 멀티스텝 검색 에이전트 누적 컨텍스트 원가, RAG 임베딩·R2 스토리지·벤치마크 평가·GPU 대여 시간까지 4단계로 점검하는 AI·클라우드 FinOps 의사결정 플레이북입니다.\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/hub-ai-finops.html\"\u003eAI·클라우드 FinOps 설계 플레이북 · 토큰·프롬프트 캐싱·에이전트 검색·GPU·R2 원가 가이드 · 하루도구\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "playbook",
+                  "AI·개발",
+                  "ko"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/hub-korea-travel.html",
+           "url": "https://minstar.github.io/haru-tools/hub-korea-travel.html",
+           "external_url": "https://minstar.github.io/haru-tools/hub-korea-travel.html",
+           "title": "방한·국내 여행 교통·환급 플레이북 · Korea Inbound Travel Guide: Airport, Climate Card, Tax Refund & Market Cards · 하루도구",
+           "summary": "인천공항 환승 투어·공항 이동 비교부터 서울 기후동행카드 관광권 vs 티머니 손익분기(공항철도 하차 무료 규정), KTX·부산 해운대 스카이캡슐·자갈치 상차림 정산, 외국인 부가세 면세 환급(15,000원 기준·세관 확인)까지 한영 병기로 안내하는 방한·국내 여행 플레이북입니다.",
+           "content_text": "인천공항 환승 투어·공항 이동 비교부터 서울 기후동행카드 관광권 vs 티머니 손익분기(공항철도 하차 무료 규정), KTX·부산 해운대 스카이캡슐·자갈치 상차림 정산, 외국인 부가세 면세 환급(15,000원 기준·세관 확인)까지 한영 병기로 안내하는 방한·국내 여행 플레이북입니다.",
+           "content_html": "\u003cp\u003e인천공항 환승 투어·공항 이동 비교부터 서울 기후동행카드 관광권 vs 티머니 손익분기(공항철도 하차 무료 규정), KTX·부산 해운대 스카이캡슐·자갈치 상차림 정산, 외국인 부가세 면세 환급(15,000원 기준·세관 확인)까지 한영 병기로 안내하는 방한·국내 여행 플레이북입니다.\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/hub-korea-travel.html\"\u003e방한·국내 여행 교통·환급 플레이북 · Korea Inbound Travel Guide: Airport, Climate Card, Tax Refund &amp; Market Cards · 하루도구\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko-en",
+           "tags": [
+                  "playbook",
+                  "방한여행",
+                  "ko-en"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/",
+           "url": "https://minstar.github.io/haru-tools/en/",
+           "external_url": "https://minstar.github.io/haru-tools/en/",
+           "title": "Haru Tools English Hub · 25 Interactive AI FinOps, Korea Travel & Living Calculators",
+           "summary": "25 instant, zero-server interactive calculators for AI & Cloud FinOps engineers (LLM token pricing, prompt caching ROI, agent costs, RAG embeddings, GPU hours, R2, evals), Korea inbound travelers, and expats living in Korea (Jeonse vs. Wolse, Seoul Bokbi fee caps, K-Pass, customs).",
+           "content_text": "25 instant, zero-server interactive calculators for AI & Cloud FinOps engineers (LLM token pricing, prompt caching ROI, agent costs, RAG embeddings, GPU hours, R2, evals), Korea inbound travelers, and expats living in Korea (Jeonse vs. Wolse, Seoul Bokbi fee caps, K-Pass, customs).",
+           "content_html": "\u003cp\u003e25 instant, zero-server interactive calculators for AI &amp; Cloud FinOps engineers (LLM token pricing, prompt caching ROI, agent costs, RAG embeddings, GPU hours, R2, evals), Korea inbound travelers, and expats living in Korea (Jeonse vs. Wolse, Seoul Bokbi fee caps, K-Pass, customs).\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/\"\u003eHaru Tools English Hub · 25 Interactive AI FinOps, Korea Travel &amp; Living Calculators\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "playbook",
+                  "AI FinOps & Korea Travel",
+                  "en"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/agent-search-cost.html",
+           "url": "https://minstar.github.io/haru-tools/agent-search-cost.html",
+           "external_url": "https://minstar.github.io/haru-tools/agent-search-cost.html?runs=10000&steps=5&sys_tokens=3500&obs_tokens=2200&step_out=450&searches=3&in_price=2.5&out_price=10&cache_hit=60&search_fee=10&compare=1",
+           "title": "에이전트 토큰 장부 · 멀티스텝 검색 에이전트 누적 토큰·검색 API 원가",
+           "summary": "검색을 다섯 번 반복하는 에이전트, 한 작업 원가는 얼마일까요? N스텝 검색 에이전트는 입력이 O(N²) 공식(N×sys+N(N+1)/2×obs)으로 누적돼 5스텝 50,500토큰·10스텝 15.6만 토큰(27.4배)으로 뛰며 캐시율·검색 API 요금에 따라 원가 비중이 역전됩니다. 건당 원가를 계산하세요. [Baseline: 작업 1건당 누적 입력 · 출력: 50,500 입력 (반복 39,500) · 2,250 출력 | 작업 1건당 총원가 (캐시+검색): $0.1195 (약 167원) | 월간 에이전트 총예산 (캐시 적용): $1,195 (미적용 시 $1,787.5) | 월간 LLM 토큰 vs 웹 검색 API: $895 + 검색 $300 | 원가 비중 (LLM 토큰 : 검색 API): 74.9% : 25.1% | 멀티턴 캐시로 아낀 월 금액: $592.5 절감] (Query Params: runs, steps, sys_tokens, obs_tokens, step_out, searches, in_price, out_price, cache_hit, search_fee)",
+           "content_text": "검색을 다섯 번 반복하는 에이전트, 한 작업 원가는 얼마일까요? N스텝 검색 에이전트는 입력이 O(N²) 공식(N×sys+N(N+1)/2×obs)으로 누적돼 5스텝 50,500토큰·10스텝 15.6만 토큰(27.4배)으로 뛰며 캐시율·검색 API 요금에 따라 원가 비중이 역전됩니다. 건당 원가를 계산하세요. [Baseline: 작업 1건당 누적 입력 · 출력: 50,500 입력 (반복 39,500) · 2,250 출력 | 작업 1건당 총원가 (캐시+검색): $0.1195 (약 167원) | 월간 에이전트 총예산 (캐시 적용): $1,195 (미적용 시 $1,787.5) | 월간 LLM 토큰 vs 웹 검색 API: $895 + 검색 $300 | 원가 비중 (LLM 토큰 : 검색 API): 74.9% : 25.1% | 멀티턴 캐시로 아낀 월 금액: $592.5 절감] (Query Params: runs, steps, sys_tokens, obs_tokens, step_out, searches, in_price, out_price, cache_hit, search_fee)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e검색을 다섯 번 반복하는 에이전트, 한 작업 원가는 얼마일까요?\u003c/strong\u003e N스텝 검색 에이전트는 입력이 O(N²) 공식(N×sys+N(N+1)/2×obs)으로 누적돼 5스텝 50,500토큰·10스텝 15.6만 토큰(27.4배)으로 뛰며 캐시율·검색 API 요금에 따라 원가 비중이 역전됩니다. 건당 원가를 계산하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e작업 1건당 누적 입력 · 출력: 50,500 입력 (반복 39,500) · 2,250 출력\u003c/li\u003e\u003cli\u003e작업 1건당 총원가 (캐시+검색): $0.1195 (약 167원)\u003c/li\u003e\u003cli\u003e월간 에이전트 총예산 (캐시 적용): $1,195 (미적용 시 $1,787.5)\u003c/li\u003e\u003cli\u003e월간 LLM 토큰 vs 웹 검색 API: $895 + 검색 $300\u003c/li\u003e\u003cli\u003e원가 비중 (LLM 토큰 : 검색 API): 74.9% : 25.1%\u003c/li\u003e\u003cli\u003e멀티턴 캐시로 아낀 월 금액: $592.5 절감\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003eruns, steps, sys_tokens, obs_tokens, step_out, searches, in_price, out_price, cache_hit, search_fee\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/agent-search-cost.html?runs=10000&amp;steps=5&amp;sys_tokens=3500&amp;obs_tokens=2200&amp;step_out=450&amp;searches=3&amp;in_price=2.5&amp;out_price=10&amp;cache_hit=60&amp;search_fee=10&amp;compare=1\"\u003e에이전트 토큰 장부 · 멀티스텝 검색 에이전트 누적 토큰·검색 API 원가 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/agent-search-cost.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "AI·개발",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/prompt-cache-cost.html",
+           "url": "https://minstar.github.io/haru-tools/prompt-cache-cost.html",
+           "external_url": "https://minstar.github.io/haru-tools/prompt-cache-cost.html?calls=50000&prefix_tokens=12000&var_tokens=600&out_tokens=500&in_price=3&out_price=15&write_mult=1.25&read_mult=0.1&hit_rate=85&mode=0&compare=1",
+           "title": "캐시 손익분기표 · LLM 프롬프트 캐싱·배치 할인 손익분기점",
+           "summary": "긴 시스템 프롬프트, 몇 번 재사용해야 캐시가 이득일까요? LLM 프롬프트 캐싱은 5분 TTL(1.25x 쓰기·0.1x 읽기) 기준 적중률 21.8%(1회 재사용), 1시간 TTL(2.0x 쓰기)은 52.7%(2회 재사용) 초과 시 손익분기를 넘깁니다. 적중률과 배치 50% 결합 시 월 절감액을 비교하세요. [Baseline: 캐시 미적용 월 비용 (실시간 기준): $2,265 | 프롬프트 캐싱 적용 월 비용: $955.5 (실시간) | 월 예상 절감액 · 절감률: $1,309.5 절감 (57.8%) | 1회 캐시 생성 후 손익분기: 생성 후 최소 1회 재사용 (총 2회 호출) | 호출 1건당 평균 단가: $0.0453 → $0.0191 | 월간 총 입력 · 출력 규모: 630M 입력 · 25M 출력] (Query Params: calls, prefix_tokens, var_tokens, out_tokens, in_price, out_price, write_mult, read_mult, hit_rate, mode)",
+           "content_text": "긴 시스템 프롬프트, 몇 번 재사용해야 캐시가 이득일까요? LLM 프롬프트 캐싱은 5분 TTL(1.25x 쓰기·0.1x 읽기) 기준 적중률 21.8%(1회 재사용), 1시간 TTL(2.0x 쓰기)은 52.7%(2회 재사용) 초과 시 손익분기를 넘깁니다. 적중률과 배치 50% 결합 시 월 절감액을 비교하세요. [Baseline: 캐시 미적용 월 비용 (실시간 기준): $2,265 | 프롬프트 캐싱 적용 월 비용: $955.5 (실시간) | 월 예상 절감액 · 절감률: $1,309.5 절감 (57.8%) | 1회 캐시 생성 후 손익분기: 생성 후 최소 1회 재사용 (총 2회 호출) | 호출 1건당 평균 단가: $0.0453 → $0.0191 | 월간 총 입력 · 출력 규모: 630M 입력 · 25M 출력] (Query Params: calls, prefix_tokens, var_tokens, out_tokens, in_price, out_price, write_mult, read_mult, hit_rate, mode)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e긴 시스템 프롬프트, 몇 번 재사용해야 캐시가 이득일까요?\u003c/strong\u003e LLM 프롬프트 캐싱은 5분 TTL(1.25x 쓰기·0.1x 읽기) 기준 적중률 21.8%(1회 재사용), 1시간 TTL(2.0x 쓰기)은 52.7%(2회 재사용) 초과 시 손익분기를 넘깁니다. 적중률과 배치 50% 결합 시 월 절감액을 비교하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e캐시 미적용 월 비용 (실시간 기준): $2,265\u003c/li\u003e\u003cli\u003e프롬프트 캐싱 적용 월 비용: $955.5 (실시간)\u003c/li\u003e\u003cli\u003e월 예상 절감액 · 절감률: $1,309.5 절감 (57.8%)\u003c/li\u003e\u003cli\u003e1회 캐시 생성 후 손익분기: 생성 후 최소 1회 재사용 (총 2회 호출)\u003c/li\u003e\u003cli\u003e호출 1건당 평균 단가: $0.0453 → $0.0191\u003c/li\u003e\u003cli\u003e월간 총 입력 · 출력 규모: 630M 입력 · 25M 출력\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003ecalls, prefix_tokens, var_tokens, out_tokens, in_price, out_price, write_mult, read_mult, hit_rate, mode\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/prompt-cache-cost.html?calls=50000&amp;prefix_tokens=12000&amp;var_tokens=600&amp;out_tokens=500&amp;in_price=3&amp;out_price=15&amp;write_mult=1.25&amp;read_mult=0.1&amp;hit_rate=85&amp;mode=0&amp;compare=1\"\u003e캐시 손익분기표 · LLM 프롬프트 캐싱·배치 할인 손익분기점 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/prompt-cache-cost.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "AI·개발",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/llm-budget.html",
+           "url": "https://minstar.github.io/haru-tools/llm-budget.html",
+           "external_url": "https://minstar.github.io/haru-tools/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=%EB%AA%A8%EB%8D%B8%20A%2C%201%2C%206&model_b=%EB%AA%A8%EB%8D%B8%20B%2C%202%2C%204&model_c=%EB%AA%A8%EB%8D%B8%20C%2C%200.8%2C%208&model_d=%EB%AA%A8%EB%8D%B8%20D%2C%202.5%2C%205&model_e=%EB%AA%A8%EB%8D%B8%20E%2C%200.5%2C%2010&model_f=%EB%AA%A8%EB%8D%B8%20F%2C%203%2C%203&model_g=%EB%AA%A8%EB%8D%B8%20G%2C%204%2C%202&compare=1",
+           "title": "일곱 모델 견적서 · 모델 7종 월간 비용",
+           "summary": "요약과 초안 작성, 같은 모델이 저렴할까요? LLM API는 출력 토큰 단가가 입력의 3~20배에 달해 동일 호출량(예시 월 $120~$216, 최대 $96 격차)이라도 입력 위주 RAG 요약과 출력·추론 위주 생성에서 최저가 모델 순위가 역전됩니다. 7개 모델 단가를 동시 비교하세요. [Baseline: 가장 낮은 견적: 모델 A $120 | 2위와 3위: 모델 C $134.4 · 모델 B $144 | 4위와 5위: 모델 E $144 · 모델 D $180 | 6위와 7위: 모델 F $180 · 모델 G $216 | 월 최대 차이: $96] (Query Params: monthly_reqs, input_tokens, output_tokens, model_a, model_b, model_c, model_d, model_e, model_f, model_g)",
+           "content_text": "요약과 초안 작성, 같은 모델이 저렴할까요? LLM API는 출력 토큰 단가가 입력의 3~20배에 달해 동일 호출량(예시 월 $120~$216, 최대 $96 격차)이라도 입력 위주 RAG 요약과 출력·추론 위주 생성에서 최저가 모델 순위가 역전됩니다. 7개 모델 단가를 동시 비교하세요. [Baseline: 가장 낮은 견적: 모델 A $120 | 2위와 3위: 모델 C $134.4 · 모델 B $144 | 4위와 5위: 모델 E $144 · 모델 D $180 | 6위와 7위: 모델 F $180 · 모델 G $216 | 월 최대 차이: $96] (Query Params: monthly_reqs, input_tokens, output_tokens, model_a, model_b, model_c, model_d, model_e, model_f, model_g)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e요약과 초안 작성, 같은 모델이 저렴할까요?\u003c/strong\u003e LLM API는 출력 토큰 단가가 입력의 3~20배에 달해 동일 호출량(예시 월 $120~$216, 최대 $96 격차)이라도 입력 위주 RAG 요약과 출력·추론 위주 생성에서 최저가 모델 순위가 역전됩니다. 7개 모델 단가를 동시 비교하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e가장 낮은 견적: 모델 A $120\u003c/li\u003e\u003cli\u003e2위와 3위: 모델 C $134.4 · 모델 B $144\u003c/li\u003e\u003cli\u003e4위와 5위: 모델 E $144 · 모델 D $180\u003c/li\u003e\u003cli\u003e6위와 7위: 모델 F $180 · 모델 G $216\u003c/li\u003e\u003cli\u003e월 최대 차이: $96\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003emonthly_reqs, input_tokens, output_tokens, model_a, model_b, model_c, model_d, model_e, model_f, model_g\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/llm-budget.html?monthly_reqs=20000&amp;input_tokens=2400&amp;output_tokens=600&amp;model_a=%EB%AA%A8%EB%8D%B8%20A%2C%201%2C%206&amp;model_b=%EB%AA%A8%EB%8D%B8%20B%2C%202%2C%204&amp;model_c=%EB%AA%A8%EB%8D%B8%20C%2C%200.8%2C%208&amp;model_d=%EB%AA%A8%EB%8D%B8%20D%2C%202.5%2C%205&amp;model_e=%EB%AA%A8%EB%8D%B8%20E%2C%200.5%2C%2010&amp;model_f=%EB%AA%A8%EB%8D%B8%20F%2C%203%2C%203&amp;model_g=%EB%AA%A8%EB%8D%B8%20G%2C%204%2C%202&amp;compare=1\"\u003e일곱 모델 견적서 · 모델 7종 월간 비용 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/llm-budget.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "AI·개발",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/embed-cost.html",
+           "url": "https://minstar.github.io/haru-tools/embed-cost.html",
+           "external_url": "https://minstar.github.io/haru-tools/embed-cost.html?doc_count=10000&doc_tokens=2300&chunk_size=512&chunk_overlap=64&price_per_1m=0.1&monthly_churn_pct=10&compare=1",
+           "title": "검색 문서 작업실 · 문서 임베딩 견적",
+           "summary": "문서를 겹쳐 자르면 얼마나 더 읽게 될까요? RAG 문서를 슬라이딩 윈도우(예 512토큰·겹침 64토큰)로 자르면 문서당 5청크로 나뉘며 오버랩 중복만으로 총 임베딩 토큰이 11.1%(+256만 토큰) 증폭됩니다. 청크 크기·겹침 비율별 초기 색인과 월간 재색인 비용을 계산하세요. [Baseline: 첫 색인: $2.556 | 문서당 청크: 5개 | 전체 임베딩 토큰: 25,560,000 | 겹침 추가량: 2,560,000토큰 | 월 교체 예상: $0.2556] (Query Params: doc_count, doc_tokens, chunk_size, chunk_overlap, price_per_1m, monthly_churn_pct)",
+           "content_text": "문서를 겹쳐 자르면 얼마나 더 읽게 될까요? RAG 문서를 슬라이딩 윈도우(예 512토큰·겹침 64토큰)로 자르면 문서당 5청크로 나뉘며 오버랩 중복만으로 총 임베딩 토큰이 11.1%(+256만 토큰) 증폭됩니다. 청크 크기·겹침 비율별 초기 색인과 월간 재색인 비용을 계산하세요. [Baseline: 첫 색인: $2.556 | 문서당 청크: 5개 | 전체 임베딩 토큰: 25,560,000 | 겹침 추가량: 2,560,000토큰 | 월 교체 예상: $0.2556] (Query Params: doc_count, doc_tokens, chunk_size, chunk_overlap, price_per_1m, monthly_churn_pct)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e문서를 겹쳐 자르면 얼마나 더 읽게 될까요?\u003c/strong\u003e RAG 문서를 슬라이딩 윈도우(예 512토큰·겹침 64토큰)로 자르면 문서당 5청크로 나뉘며 오버랩 중복만으로 총 임베딩 토큰이 11.1%(+256만 토큰) 증폭됩니다. 청크 크기·겹침 비율별 초기 색인과 월간 재색인 비용을 계산하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e첫 색인: $2.556\u003c/li\u003e\u003cli\u003e문서당 청크: 5개\u003c/li\u003e\u003cli\u003e전체 임베딩 토큰: 25,560,000\u003c/li\u003e\u003cli\u003e겹침 추가량: 2,560,000토큰\u003c/li\u003e\u003cli\u003e월 교체 예상: $0.2556\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003edoc_count, doc_tokens, chunk_size, chunk_overlap, price_per_1m, monthly_churn_pct\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/embed-cost.html?doc_count=10000&amp;doc_tokens=2300&amp;chunk_size=512&amp;chunk_overlap=64&amp;price_per_1m=0.1&amp;monthly_churn_pct=10&amp;compare=1\"\u003e검색 문서 작업실 · 문서 임베딩 견적 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/embed-cost.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "AI·개발",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/r2-cost.html",
+           "url": "https://minstar.github.io/haru-tools/r2-cost.html",
+           "external_url": "https://minstar.github.io/haru-tools/r2-cost.html?peak_gb_first=80&first_days=10&peak_gb_rest=170&ops_class_a=1300000&ops_class_b=12000000&rate_gb_month=0.015&rate_class_a=4.5&rate_class_b=0.36&compare=1",
+           "title": "저장소 청구서 · R2 표준 저장 요금 분해",
+           "summary": "저장량은 그대로인데 요금이 왜 늘었을까요? Cloudflare R2(전송료 $0, 무료 10GB·Class A 100만·B 1,000만 회)는 초과 요청이 100만 회 묶음 올림($4.50/$0.36)으로 과금돼 저장량이 그대로여도 요청 한도 돌파 시 요금이 계단식으로 뜁니다. 월 청구액을 분해하세요. [Baseline: 예상 월 요금: $7.17 | 일별 최대의 평균: 140 GB | 과금 저장량: 130 GB·월 | A 과금 묶음: 1 × 100만 회 | B 과금 묶음: 2 × 100만 회] (Query Params: peak_gb_first, first_days, peak_gb_rest, ops_class_a, ops_class_b, rate_gb_month, rate_class_a, rate_class_b)",
+           "content_text": "저장량은 그대로인데 요금이 왜 늘었을까요? Cloudflare R2(전송료 $0, 무료 10GB·Class A 100만·B 1,000만 회)는 초과 요청이 100만 회 묶음 올림($4.50/$0.36)으로 과금돼 저장량이 그대로여도 요청 한도 돌파 시 요금이 계단식으로 뜁니다. 월 청구액을 분해하세요. [Baseline: 예상 월 요금: $7.17 | 일별 최대의 평균: 140 GB | 과금 저장량: 130 GB·월 | A 과금 묶음: 1 × 100만 회 | B 과금 묶음: 2 × 100만 회] (Query Params: peak_gb_first, first_days, peak_gb_rest, ops_class_a, ops_class_b, rate_gb_month, rate_class_a, rate_class_b)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e저장량은 그대로인데 요금이 왜 늘었을까요?\u003c/strong\u003e Cloudflare R2(전송료 $0, 무료 10GB·Class A 100만·B 1,000만 회)는 초과 요청이 100만 회 묶음 올림($4.50/$0.36)으로 과금돼 저장량이 그대로여도 요청 한도 돌파 시 요금이 계단식으로 뜁니다. 월 청구액을 분해하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e예상 월 요금: $7.17\u003c/li\u003e\u003cli\u003e일별 최대의 평균: 140 GB\u003c/li\u003e\u003cli\u003e과금 저장량: 130 GB·월\u003c/li\u003e\u003cli\u003eA 과금 묶음: 1 × 100만 회\u003c/li\u003e\u003cli\u003eB 과금 묶음: 2 × 100만 회\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003epeak_gb_first, first_days, peak_gb_rest, ops_class_a, ops_class_b, rate_gb_month, rate_class_a, rate_class_b\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/r2-cost.html?peak_gb_first=80&amp;first_days=10&amp;peak_gb_rest=170&amp;ops_class_a=1300000&amp;ops_class_b=12000000&amp;rate_gb_month=0.015&amp;rate_class_a=4.5&amp;rate_class_b=0.36&amp;compare=1\"\u003e저장소 청구서 · R2 표준 저장 요금 분해 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/r2-cost.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "AI·개발",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/eval-budget.html",
+           "url": "https://minstar.github.io/haru-tools/eval-budget.html",
+           "external_url": "https://minstar.github.io/haru-tools/eval-budget.html?tasks=200&repeats=3&gen_in_tokens=5000&gen_out_tokens=1200&gen_in_rate=2&gen_out_rate=8&judge_in_tokens=7000&judge_out_tokens=200&judge_in_rate=1&judge_out_rate=4&compare=1",
+           "title": "평가 예산표 · 벤치마크 반복 예산",
+           "summary": "판정까지 세 번 돌리면 예산이 맞을까요? LLM-as-a-Judge 벤치마크는 N문항×K회 반복 시 후보 생성과 채점 Judge 호출(총 2NK회, 200건×3회=$16.44)이 동시에 불어나며 후보 출력이 길수록 판정 입력비도 연쇄 상승합니다. 1회·K회·2K회 평가 예산을 산출하세요. [Baseline: 계획한 3회: $16.44 | 전체 1회: $5.48 | 반복을 두 배로: $32.88 | 계획 중 생성: $11.76 | 계획 중 판정: $4.68 | 호출 수: 1,200회] (Query Params: tasks, repeats, gen_in_tokens, gen_out_tokens, gen_in_rate, gen_out_rate, judge_in_tokens, judge_out_tokens, judge_in_rate, judge_out_rate)",
+           "content_text": "판정까지 세 번 돌리면 예산이 맞을까요? LLM-as-a-Judge 벤치마크는 N문항×K회 반복 시 후보 생성과 채점 Judge 호출(총 2NK회, 200건×3회=$16.44)이 동시에 불어나며 후보 출력이 길수록 판정 입력비도 연쇄 상승합니다. 1회·K회·2K회 평가 예산을 산출하세요. [Baseline: 계획한 3회: $16.44 | 전체 1회: $5.48 | 반복을 두 배로: $32.88 | 계획 중 생성: $11.76 | 계획 중 판정: $4.68 | 호출 수: 1,200회] (Query Params: tasks, repeats, gen_in_tokens, gen_out_tokens, gen_in_rate, gen_out_rate, judge_in_tokens, judge_out_tokens, judge_in_rate, judge_out_rate)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e판정까지 세 번 돌리면 예산이 맞을까요?\u003c/strong\u003e LLM-as-a-Judge 벤치마크는 N문항×K회 반복 시 후보 생성과 채점 Judge 호출(총 2NK회, 200건×3회=$16.44)이 동시에 불어나며 후보 출력이 길수록 판정 입력비도 연쇄 상승합니다. 1회·K회·2K회 평가 예산을 산출하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e계획한 3회: $16.44\u003c/li\u003e\u003cli\u003e전체 1회: $5.48\u003c/li\u003e\u003cli\u003e반복을 두 배로: $32.88\u003c/li\u003e\u003cli\u003e계획 중 생성: $11.76\u003c/li\u003e\u003cli\u003e계획 중 판정: $4.68\u003c/li\u003e\u003cli\u003e호출 수: 1,200회\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003etasks, repeats, gen_in_tokens, gen_out_tokens, gen_in_rate, gen_out_rate, judge_in_tokens, judge_out_tokens, judge_in_rate, judge_out_rate\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/eval-budget.html?tasks=200&amp;repeats=3&amp;gen_in_tokens=5000&amp;gen_out_tokens=1200&amp;gen_in_rate=2&amp;gen_out_rate=8&amp;judge_in_tokens=7000&amp;judge_out_tokens=200&amp;judge_in_rate=1&amp;judge_out_rate=4&amp;compare=1\"\u003e평가 예산표 · 벤치마크 반복 예산 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/eval-budget.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "AI·개발",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/gpu-hours.html",
+           "url": "https://minstar.github.io/haru-tools/gpu-hours.html",
+           "external_url": "https://minstar.github.io/haru-tools/gpu-hours.html?budget_usd=150&gpu_count=4&price_per_sec=0.0009&setup_min=18&job_runs=3&compare=1",
+           "title": "GPU 대여 시계 · GPU 대여 가능 시간",
+           "summary": "준비 시간을 빼면 몇 시간 학습할 수 있죠? 초당 과금 멀티 GPU(예 4장×$0.0009/초, 예산 $150)는 총 11.57시간 중 회당 18분 콜드스타트·가중치 로드 3회만으로 $11.66이 빠져 순수 학습이 회당 213분(42.7 GPU·시간)으로 줄어듭니다. 실학습 가능 시간을 역산하세요. [Baseline: 작업당 학습 가능 시간: 213분 | 전체 대여 시간: 11.574시간 | 예정된 대기 비용: $11.664 | 실제 연산량 상한: 42.7 GPU·시간 | 예산 판정: 준비를 뺀 시간을 작업 수로 나눴어요.] (Query Params: budget_usd, gpu_count, price_per_sec, setup_min, job_runs)",
+           "content_text": "준비 시간을 빼면 몇 시간 학습할 수 있죠? 초당 과금 멀티 GPU(예 4장×$0.0009/초, 예산 $150)는 총 11.57시간 중 회당 18분 콜드스타트·가중치 로드 3회만으로 $11.66이 빠져 순수 학습이 회당 213분(42.7 GPU·시간)으로 줄어듭니다. 실학습 가능 시간을 역산하세요. [Baseline: 작업당 학습 가능 시간: 213분 | 전체 대여 시간: 11.574시간 | 예정된 대기 비용: $11.664 | 실제 연산량 상한: 42.7 GPU·시간 | 예산 판정: 준비를 뺀 시간을 작업 수로 나눴어요.] (Query Params: budget_usd, gpu_count, price_per_sec, setup_min, job_runs)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e준비 시간을 빼면 몇 시간 학습할 수 있죠?\u003c/strong\u003e 초당 과금 멀티 GPU(예 4장×$0.0009/초, 예산 $150)는 총 11.57시간 중 회당 18분 콜드스타트·가중치 로드 3회만으로 $11.66이 빠져 순수 학습이 회당 213분(42.7 GPU·시간)으로 줄어듭니다. 실학습 가능 시간을 역산하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e작업당 학습 가능 시간: 213분\u003c/li\u003e\u003cli\u003e전체 대여 시간: 11.574시간\u003c/li\u003e\u003cli\u003e예정된 대기 비용: $11.664\u003c/li\u003e\u003cli\u003e실제 연산량 상한: 42.7 GPU·시간\u003c/li\u003e\u003cli\u003e예산 판정: 준비를 뺀 시간을 작업 수로 나눴어요.\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003ebudget_usd, gpu_count, price_per_sec, setup_min, job_runs\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/gpu-hours.html?budget_usd=150&amp;gpu_count=4&amp;price_per_sec=0.0009&amp;setup_min=18&amp;job_runs=3&amp;compare=1\"\u003eGPU 대여 시계 · GPU 대여 가능 시간 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/gpu-hours.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "AI·개발",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/loan-prepay-break.html",
+           "url": "https://minstar.github.io/haru-tools/loan-prepay-break.html",
+           "external_url": "https://minstar.github.io/haru-tools/loan-prepay-break.html?amount=20000000&loan_rate=4.6&fee_rate=0.7&total_days=1095&left_days=540&free_pct=0&hold_months=12&dep_rate=3.3&tax_rate=15.4&compare=1",
+           "title": "중도상환 저울 · 대출 중도상환수수료와 예금 운용 손익분기점",
+           "summary": "여유 자금으로 대출을 바로 갚을까요, 예금에 묶어 둘까요? 잔존일수 비례 중도상환수수료(예시 0.7%·잔여 540일 69,041원)는 28일만 조기 상환해도 회수되며, 예금 이자 15.4% 과세 때문에 연 4.6% 대출을 이기려면 세전 5.44% 예금이 필요합니다. 면제한도·잔여기간별 유불리를 비교하세요. [Baseline: 예상 중도상환수수료: 69,041원 (과세 대상 원금 20,000,000원) | 비교 기간 아끼는 대출 이자: 920,000원 (12개월) | 수수료 차감 후 순이자 절감액: 850,959원 | 같은 기간 정기예금 세후 이자: 558,360원 | 중도상환 순이득 − 예금 세후이자: 중도상환이 292,599원 유리 | 수수료 회수 손익분기 일수: 28일 이상 앞당겨 갚으면 수수료 회수] (Query Params: amount, loan_rate, fee_rate, total_days, left_days, free_pct, hold_months, dep_rate, tax_rate)",
+           "content_text": "여유 자금으로 대출을 바로 갚을까요, 예금에 묶어 둘까요? 잔존일수 비례 중도상환수수료(예시 0.7%·잔여 540일 69,041원)는 28일만 조기 상환해도 회수되며, 예금 이자 15.4% 과세 때문에 연 4.6% 대출을 이기려면 세전 5.44% 예금이 필요합니다. 면제한도·잔여기간별 유불리를 비교하세요. [Baseline: 예상 중도상환수수료: 69,041원 (과세 대상 원금 20,000,000원) | 비교 기간 아끼는 대출 이자: 920,000원 (12개월) | 수수료 차감 후 순이자 절감액: 850,959원 | 같은 기간 정기예금 세후 이자: 558,360원 | 중도상환 순이득 − 예금 세후이자: 중도상환이 292,599원 유리 | 수수료 회수 손익분기 일수: 28일 이상 앞당겨 갚으면 수수료 회수] (Query Params: amount, loan_rate, fee_rate, total_days, left_days, free_pct, hold_months, dep_rate, tax_rate)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e여유 자금으로 대출을 바로 갚을까요, 예금에 묶어 둘까요?\u003c/strong\u003e 잔존일수 비례 중도상환수수료(예시 0.7%·잔여 540일 69,041원)는 28일만 조기 상환해도 회수되며, 예금 이자 15.4% 과세 때문에 연 4.6% 대출을 이기려면 세전 5.44% 예금이 필요합니다. 면제한도·잔여기간별 유불리를 비교하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e예상 중도상환수수료: 69,041원 (과세 대상 원금 20,000,000원)\u003c/li\u003e\u003cli\u003e비교 기간 아끼는 대출 이자: 920,000원 (12개월)\u003c/li\u003e\u003cli\u003e수수료 차감 후 순이자 절감액: 850,959원\u003c/li\u003e\u003cli\u003e같은 기간 정기예금 세후 이자: 558,360원\u003c/li\u003e\u003cli\u003e중도상환 순이득 − 예금 세후이자: 중도상환이 292,599원 유리\u003c/li\u003e\u003cli\u003e수수료 회수 손익분기 일수: 28일 이상 앞당겨 갚으면 수수료 회수\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003eamount, loan_rate, fee_rate, total_days, left_days, free_pct, hold_months, dep_rate, tax_rate\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/loan-prepay-break.html?amount=20000000&amp;loan_rate=4.6&amp;fee_rate=0.7&amp;total_days=1095&amp;left_days=540&amp;free_pct=0&amp;hold_months=12&amp;dep_rate=3.3&amp;tax_rate=15.4&amp;compare=1\"\u003e중도상환 저울 · 대출 중도상환수수료와 예금 운용 손익분기점 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/loan-prepay-break.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "금융·저축",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/isa-tax-compare.html",
+           "url": "https://minstar.github.io/haru-tools/isa-tax-compare.html",
+           "external_url": "https://minstar.github.io/haru-tools/isa-tax-compare.html?isa_type=0&div_gain=5500000&etf_loss=1500000&kr_stock_gain=1000000&normal_tax=15.4&isa_excess_tax=9.9&compare=1",
+           "title": "절세계좌 명세서 · 일반계좌와 ISA 손익통산·비과세 세후 비교",
+           "summary": "배당 수익과 손실이 섞였을 때 ISA는 세금을 얼마나 줄여 줄까요? 일반계좌는 손실(-150만)이 나도 배당·해외ETF 이익(550만) 전체에 15.4%(84.7만 원)를 과세하지만, ISA는 손익통산 후 200만·400만 비과세와 9.9% 분리과세로 세액을 76.6%(64.9만 원) 줄입니다. 내 세후 수익을 비교하세요. [Baseline: 세전 계좌 전체 순손익: 5,000,000원 (국내주식 차익 1,000,000원 포함) | 일반계좌 예상 세금 (손익통산 불가): 847,000원 | ISA 손익통산 후 과세표준: 4,000,000원 → 비과세 공제 후 2,000,000원 | ISA 예상 분리과세 세액: 198,000원 | ISA 절세 금액 (일반 − ISA): 649,000원 절세 (76.6% 감소) | 세후 실질 순수익 (일반 → ISA): 4,153,000원 → 4,802,000원] (Query Params: isa_type, div_gain, etf_loss, kr_stock_gain, normal_tax, isa_excess_tax)",
+           "content_text": "배당 수익과 손실이 섞였을 때 ISA는 세금을 얼마나 줄여 줄까요? 일반계좌는 손실(-150만)이 나도 배당·해외ETF 이익(550만) 전체에 15.4%(84.7만 원)를 과세하지만, ISA는 손익통산 후 200만·400만 비과세와 9.9% 분리과세로 세액을 76.6%(64.9만 원) 줄입니다. 내 세후 수익을 비교하세요. [Baseline: 세전 계좌 전체 순손익: 5,000,000원 (국내주식 차익 1,000,000원 포함) | 일반계좌 예상 세금 (손익통산 불가): 847,000원 | ISA 손익통산 후 과세표준: 4,000,000원 → 비과세 공제 후 2,000,000원 | ISA 예상 분리과세 세액: 198,000원 | ISA 절세 금액 (일반 − ISA): 649,000원 절세 (76.6% 감소) | 세후 실질 순수익 (일반 → ISA): 4,153,000원 → 4,802,000원] (Query Params: isa_type, div_gain, etf_loss, kr_stock_gain, normal_tax, isa_excess_tax)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e배당 수익과 손실이 섞였을 때 ISA는 세금을 얼마나 줄여 줄까요?\u003c/strong\u003e 일반계좌는 손실(-150만)이 나도 배당·해외ETF 이익(550만) 전체에 15.4%(84.7만 원)를 과세하지만, ISA는 손익통산 후 200만·400만 비과세와 9.9% 분리과세로 세액을 76.6%(64.9만 원) 줄입니다. 내 세후 수익을 비교하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e세전 계좌 전체 순손익: 5,000,000원 (국내주식 차익 1,000,000원 포함)\u003c/li\u003e\u003cli\u003e일반계좌 예상 세금 (손익통산 불가): 847,000원\u003c/li\u003e\u003cli\u003eISA 손익통산 후 과세표준: 4,000,000원 → 비과세 공제 후 2,000,000원\u003c/li\u003e\u003cli\u003eISA 예상 분리과세 세액: 198,000원\u003c/li\u003e\u003cli\u003eISA 절세 금액 (일반 − ISA): 649,000원 절세 (76.6% 감소)\u003c/li\u003e\u003cli\u003e세후 실질 순수익 (일반 → ISA): 4,153,000원 → 4,802,000원\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003eisa_type, div_gain, etf_loss, kr_stock_gain, normal_tax, isa_excess_tax\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/isa-tax-compare.html?isa_type=0&amp;div_gain=5500000&amp;etf_loss=1500000&amp;kr_stock_gain=1000000&amp;normal_tax=15.4&amp;isa_excess_tax=9.9&amp;compare=1\"\u003e절세계좌 명세서 · 일반계좌와 ISA 손익통산·비과세 세후 비교 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/isa-tax-compare.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "금융·저축",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/savings-pair.html",
+           "url": "https://minstar.github.io/haru-tools/savings-pair.html",
+           "external_url": "https://minstar.github.io/haru-tools/savings-pair.html?dep_org=0&sav_org=2&monthly=500000&months=12&dep_rate=3&dep_bonus=0.2&sav_rate=4&sav_bonus=0.5&wait_rate=1&tax_rate=15.4&compare=1",
+           "title": "목돈 나란히 · 같은 목돈으로 예금과 적금 비교",
+           "summary": "적금에 넣기 전 남은 돈도 이자가 붙나요? 12개월 적금(평잔 13/24)은 대기이자 0%면 예금의 1.85배 금리가 필요하지만, 미납입 대기원금 파킹통장 금리와 과세율(15.4% vs 1.4%)에서 세후 만기액이 역전됩니다. 내 목돈·우대금리 손익분기점을 비교하세요. [Baseline: 동일한 시작 자금: 6,000,000원 | 은행 예금 기본 → 우대: 6,152,280원 → 6,162,432원 | 신협 적금 기본 → 우대: 6,133,245원 → 6,146,993원 | 적금 쪽에 더한 대기 이자: 23,265원 | 우대 적용 후 적금 − 예금: -15,440원 | 자금이 급할 때: 중도해지율과 일부 출금 조건 별도 확인] (Query Params: dep_org, sav_org, monthly, months, dep_rate, dep_bonus, sav_rate, sav_bonus, wait_rate, tax_rate)",
+           "content_text": "적금에 넣기 전 남은 돈도 이자가 붙나요? 12개월 적금(평잔 13/24)은 대기이자 0%면 예금의 1.85배 금리가 필요하지만, 미납입 대기원금 파킹통장 금리와 과세율(15.4% vs 1.4%)에서 세후 만기액이 역전됩니다. 내 목돈·우대금리 손익분기점을 비교하세요. [Baseline: 동일한 시작 자금: 6,000,000원 | 은행 예금 기본 → 우대: 6,152,280원 → 6,162,432원 | 신협 적금 기본 → 우대: 6,133,245원 → 6,146,993원 | 적금 쪽에 더한 대기 이자: 23,265원 | 우대 적용 후 적금 − 예금: -15,440원 | 자금이 급할 때: 중도해지율과 일부 출금 조건 별도 확인] (Query Params: dep_org, sav_org, monthly, months, dep_rate, dep_bonus, sav_rate, sav_bonus, wait_rate, tax_rate)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e적금에 넣기 전 남은 돈도 이자가 붙나요?\u003c/strong\u003e 12개월 적금(평잔 13/24)은 대기이자 0%면 예금의 1.85배 금리가 필요하지만, 미납입 대기원금 파킹통장 금리와 과세율(15.4% vs 1.4%)에서 세후 만기액이 역전됩니다. 내 목돈·우대금리 손익분기점을 비교하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e동일한 시작 자금: 6,000,000원\u003c/li\u003e\u003cli\u003e은행 예금 기본 → 우대: 6,152,280원 → 6,162,432원\u003c/li\u003e\u003cli\u003e신협 적금 기본 → 우대: 6,133,245원 → 6,146,993원\u003c/li\u003e\u003cli\u003e적금 쪽에 더한 대기 이자: 23,265원\u003c/li\u003e\u003cli\u003e우대 적용 후 적금 − 예금: -15,440원\u003c/li\u003e\u003cli\u003e자금이 급할 때: 중도해지율과 일부 출금 조건 별도 확인\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003edep_org, sav_org, monthly, months, dep_rate, dep_bonus, sav_rate, sav_bonus, wait_rate, tax_rate\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/savings-pair.html?dep_org=0&amp;sav_org=2&amp;monthly=500000&amp;months=12&amp;dep_rate=3&amp;dep_bonus=0.2&amp;sav_rate=4&amp;sav_bonus=0.5&amp;wait_rate=1&amp;tax_rate=15.4&amp;compare=1\"\u003e목돈 나란히 · 같은 목돈으로 예금과 적금 비교 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/savings-pair.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "금융·저축",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/deposit-coverage.html",
+           "url": "https://minstar.github.io/haru-tools/deposit-coverage.html",
+           "external_url": "https://minstar.github.io/haru-tools/deposit-coverage.html?org_type=0&entity_rel=0&prin_a=60000000&int_a=800000&prin_b=45000000&int_b=700000&compare=1",
+           "title": "예금보호 수첩 · 두 계좌의 예금보호 한도 점검",
+           "summary": "지점이 두 곳이면 보호 한도도 따로일까요? 예금자보호 한도는 원금·이자 합산 법인당 1억 원이라 동일 은행·조합 본·지점 두 계좌(예 1억 650만 원)는 650만 원이 초과되지만, 독립 법인 조합으로 나누면 전액 보호됩니다. 내 두 계좌의 법인 합산 초과액을 확인하세요. [Baseline: 입력한 원금과 소정의 이자: 106,500,000원 | 같은 법인이면 한도 이내: 100,000,000원 | 다른 법인이면 한도 이내: 106,500,000원 | 선택 조건에서 한도 초과: 6,500,000원 | 보호 제도 문의처: 예금보험공사] (Query Params: org_type, entity_rel, prin_a, int_a, prin_b, int_b)",
+           "content_text": "지점이 두 곳이면 보호 한도도 따로일까요? 예금자보호 한도는 원금·이자 합산 법인당 1억 원이라 동일 은행·조합 본·지점 두 계좌(예 1억 650만 원)는 650만 원이 초과되지만, 독립 법인 조합으로 나누면 전액 보호됩니다. 내 두 계좌의 법인 합산 초과액을 확인하세요. [Baseline: 입력한 원금과 소정의 이자: 106,500,000원 | 같은 법인이면 한도 이내: 100,000,000원 | 다른 법인이면 한도 이내: 106,500,000원 | 선택 조건에서 한도 초과: 6,500,000원 | 보호 제도 문의처: 예금보험공사] (Query Params: org_type, entity_rel, prin_a, int_a, prin_b, int_b)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e지점이 두 곳이면 보호 한도도 따로일까요?\u003c/strong\u003e 예금자보호 한도는 원금·이자 합산 법인당 1억 원이라 동일 은행·조합 본·지점 두 계좌(예 1억 650만 원)는 650만 원이 초과되지만, 독립 법인 조합으로 나누면 전액 보호됩니다. 내 두 계좌의 법인 합산 초과액을 확인하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e입력한 원금과 소정의 이자: 106,500,000원\u003c/li\u003e\u003cli\u003e같은 법인이면 한도 이내: 100,000,000원\u003c/li\u003e\u003cli\u003e다른 법인이면 한도 이내: 106,500,000원\u003c/li\u003e\u003cli\u003e선택 조건에서 한도 초과: 6,500,000원\u003c/li\u003e\u003cli\u003e보호 제도 문의처: 예금보험공사\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003eorg_type, entity_rel, prin_a, int_a, prin_b, int_b\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/deposit-coverage.html?org_type=0&amp;entity_rel=0&amp;prin_a=60000000&amp;int_a=800000&amp;prin_b=45000000&amp;int_b=700000&amp;compare=1\"\u003e예금보호 수첩 · 두 계좌의 예금보호 한도 점검 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/deposit-coverage.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "금융·저축",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/rollover-threshold.html",
+           "url": "https://minstar.github.io/haru-tools/rollover-threshold.html",
+           "external_url": "https://minstar.github.io/haru-tools/rollover-threshold.html?principal=10000000&total_days=365&first_days=180&gap_days=2&single_rate=3.2&first_rate=3.5&second_rate=3&tax_rate=15.4&compare=1",
+           "title": "다시 맡길 때 · 단기 예금 재예치 금리 분기점",
+           "summary": "두 번째 예금은 몇 퍼센트여야 같아질까요? 1년 단일 예금(3.2%) 대신 180일 특판(3.5%) 후 재예치하면 세후 복리 효과로 2회차 금리가 연 2.90%(공백 2일 기준)만 넘어도 유리하지만, 무이자 공백일이 길어지면 역전됩니다. 내 갈아타기 분기점 금리를 계산하세요. [Baseline: 두 번째 금리 분기점: 연 2.8976% | 다시 맡길 세후 원리금: 10,146,022원 | 남은 예치 기간: 183일 | 단일 예금 세후액: 10,270,720원 | 재예치 세후액: 10,275,128원 | 재예치 − 단일 예금: 4,408원] (Query Params: principal, total_days, first_days, gap_days, single_rate, first_rate, second_rate, tax_rate)",
+           "content_text": "두 번째 예금은 몇 퍼센트여야 같아질까요? 1년 단일 예금(3.2%) 대신 180일 특판(3.5%) 후 재예치하면 세후 복리 효과로 2회차 금리가 연 2.90%(공백 2일 기준)만 넘어도 유리하지만, 무이자 공백일이 길어지면 역전됩니다. 내 갈아타기 분기점 금리를 계산하세요. [Baseline: 두 번째 금리 분기점: 연 2.8976% | 다시 맡길 세후 원리금: 10,146,022원 | 남은 예치 기간: 183일 | 단일 예금 세후액: 10,270,720원 | 재예치 세후액: 10,275,128원 | 재예치 − 단일 예금: 4,408원] (Query Params: principal, total_days, first_days, gap_days, single_rate, first_rate, second_rate, tax_rate)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e두 번째 예금은 몇 퍼센트여야 같아질까요?\u003c/strong\u003e 1년 단일 예금(3.2%) 대신 180일 특판(3.5%) 후 재예치하면 세후 복리 효과로 2회차 금리가 연 2.90%(공백 2일 기준)만 넘어도 유리하지만, 무이자 공백일이 길어지면 역전됩니다. 내 갈아타기 분기점 금리를 계산하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e두 번째 금리 분기점: 연 2.8976%\u003c/li\u003e\u003cli\u003e다시 맡길 세후 원리금: 10,146,022원\u003c/li\u003e\u003cli\u003e남은 예치 기간: 183일\u003c/li\u003e\u003cli\u003e단일 예금 세후액: 10,270,720원\u003c/li\u003e\u003cli\u003e재예치 세후액: 10,275,128원\u003c/li\u003e\u003cli\u003e재예치 − 단일 예금: 4,408원\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003eprincipal, total_days, first_days, gap_days, single_rate, first_rate, second_rate, tax_rate\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/rollover-threshold.html?principal=10000000&amp;total_days=365&amp;first_days=180&amp;gap_days=2&amp;single_rate=3.2&amp;first_rate=3.5&amp;second_rate=3&amp;tax_rate=15.4&amp;compare=1\"\u003e다시 맡길 때 · 단기 예금 재예치 금리 분기점 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/rollover-threshold.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "금융·저축",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/interest-withholding.html",
+           "url": "https://minstar.github.io/haru-tools/interest-withholding.html",
+           "external_url": "https://minstar.github.io/haru-tools/interest-withholding.html?gross_interest=200000&income_tax_rate=14&local_tax_ratio=10&actual_net_interest=169200&compare=1",
+           "title": "이자 명세서 · 예금 이자에서 빠지는 두 세금",
+           "summary": "통장에 찍힌 이자와 계산이 맞을까요? 예금 원천징수 15.4%는 소득세 14%와 지방소득세(소득세의 10%)를 각각 원단위 절사해 빼므로(상호금융 세금우대는 농특세 1.4%), 소액·월지급 이자일수록 단순 계산과 실입금액이 달라집니다. 통장 명세서 차액을 검산하세요. [Baseline: 세후 이자 추정: 169,200원 | 이자소득세: 28,000원 | 지방소득세: 2,800원 | 세전 이자 대비 세율: 15.4% | 실제 입금액 − 추정액: 0원] (Query Params: gross_interest, income_tax_rate, local_tax_ratio, actual_net_interest)",
+           "content_text": "통장에 찍힌 이자와 계산이 맞을까요? 예금 원천징수 15.4%는 소득세 14%와 지방소득세(소득세의 10%)를 각각 원단위 절사해 빼므로(상호금융 세금우대는 농특세 1.4%), 소액·월지급 이자일수록 단순 계산과 실입금액이 달라집니다. 통장 명세서 차액을 검산하세요. [Baseline: 세후 이자 추정: 169,200원 | 이자소득세: 28,000원 | 지방소득세: 2,800원 | 세전 이자 대비 세율: 15.4% | 실제 입금액 − 추정액: 0원] (Query Params: gross_interest, income_tax_rate, local_tax_ratio, actual_net_interest)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e통장에 찍힌 이자와 계산이 맞을까요?\u003c/strong\u003e 예금 원천징수 15.4%는 소득세 14%와 지방소득세(소득세의 10%)를 각각 원단위 절사해 빼므로(상호금융 세금우대는 농특세 1.4%), 소액·월지급 이자일수록 단순 계산과 실입금액이 달라집니다. 통장 명세서 차액을 검산하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e세후 이자 추정: 169,200원\u003c/li\u003e\u003cli\u003e이자소득세: 28,000원\u003c/li\u003e\u003cli\u003e지방소득세: 2,800원\u003c/li\u003e\u003cli\u003e세전 이자 대비 세율: 15.4%\u003c/li\u003e\u003cli\u003e실제 입금액 − 추정액: 0원\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003egross_interest, income_tax_rate, local_tax_ratio, actual_net_interest\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/interest-withholding.html?gross_interest=200000&amp;income_tax_rate=14&amp;local_tax_ratio=10&amp;actual_net_interest=169200&amp;compare=1\"\u003e이자 명세서 · 예금 이자에서 빠지는 두 세금 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/interest-withholding.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "금융·저축",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/term-interest.html",
+           "url": "https://minstar.github.io/haru-tools/term-interest.html",
+           "external_url": "https://minstar.github.io/haru-tools/term-interest.html?principal=10000000&rate_6m=2.8&rate_12m=3.1&rate_24m=3.2&payout_mode=1&compare=1",
+           "title": "예금 시간표 · 저축은행 예금 기간별 이자표",
+           "summary": "첫 6개월에 받을 이자는 얼마일까요? 6·12·24개월 정기예금은 만기단리·월이자지급·월복리((1+r/12)^n−1)에 따라 첫 6개월 현금수령액과 귀속연도 이자 합산액(연 2,000만 원 종합과세 기준)이 달라집니다. 내 원금·기간별 실수령 흐름을 비교하세요. [Baseline: 6개월 세전 총이자: 140,000원 · 월평균 23,333원 | 12개월 세전 총이자: 310,000원 · 월평균 25,833원 | 24개월 세전 총이자: 640,000원 · 월평균 26,667원 | 지급 방식: 매월 지급 | 첫 6개월 수령 이자 · 상품 순: 140,000원 / 155,000원 / 160,000원] (Query Params: principal, rate_6m, rate_12m, rate_24m, payout_mode)",
+           "content_text": "첫 6개월에 받을 이자는 얼마일까요? 6·12·24개월 정기예금은 만기단리·월이자지급·월복리((1+r/12)^n−1)에 따라 첫 6개월 현금수령액과 귀속연도 이자 합산액(연 2,000만 원 종합과세 기준)이 달라집니다. 내 원금·기간별 실수령 흐름을 비교하세요. [Baseline: 6개월 세전 총이자: 140,000원 · 월평균 23,333원 | 12개월 세전 총이자: 310,000원 · 월평균 25,833원 | 24개월 세전 총이자: 640,000원 · 월평균 26,667원 | 지급 방식: 매월 지급 | 첫 6개월 수령 이자 · 상품 순: 140,000원 / 155,000원 / 160,000원] (Query Params: principal, rate_6m, rate_12m, rate_24m, payout_mode)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e첫 6개월에 받을 이자는 얼마일까요?\u003c/strong\u003e 6·12·24개월 정기예금은 만기단리·월이자지급·월복리((1+r/12)^n−1)에 따라 첫 6개월 현금수령액과 귀속연도 이자 합산액(연 2,000만 원 종합과세 기준)이 달라집니다. 내 원금·기간별 실수령 흐름을 비교하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e6개월 세전 총이자: 140,000원 · 월평균 23,333원\u003c/li\u003e\u003cli\u003e12개월 세전 총이자: 310,000원 · 월평균 25,833원\u003c/li\u003e\u003cli\u003e24개월 세전 총이자: 640,000원 · 월평균 26,667원\u003c/li\u003e\u003cli\u003e지급 방식: 매월 지급\u003c/li\u003e\u003cli\u003e첫 6개월 수령 이자 · 상품 순: 140,000원 / 155,000원 / 160,000원\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003eprincipal, rate_6m, rate_12m, rate_24m, payout_mode\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/term-interest.html?principal=10000000&amp;rate_6m=2.8&amp;rate_12m=3.1&amp;rate_24m=3.2&amp;payout_mode=1&amp;compare=1\"\u003e예금 시간표 · 저축은행 예금 기간별 이자표 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/term-interest.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "금융·저축",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/freelance-tax-reserve.html",
+           "url": "https://minstar.github.io/haru-tools/freelance-tax-reserve.html",
+           "external_url": "https://minstar.github.io/haru-tools/freelance-tax-reserve.html?income_type=0&gross_pay=6000000&expense_rate=60&marginal_rate=16.5&compare=1",
+           "title": "원천징수 보관함 · 3.3% 사업소득과 8.8% 기타소득 실수령·세금 예비비",
+           "summary": "강연료와 외주비, 3.3%와 8.8% 중 5월에 세금이 더 남는 쪽은 어디일까요? 3.3% 사업소득은 전액 5월 종합합산 필수지만 8.8% 기타소득(경비 60%·실효 22%)은 소득 300만 원(세전 750만) 이하 시 한계세율 16.5% 이하는 합산 환급, 26.4% 이상은 분리과세 종결이 유리합니다. 5월 세금 예비비를 계산하세요. [Baseline: 입금 당일 실수령액 (원천징수 차감): 5,802,000원 (원천징수 198,000원) | 필요경비 차감 후 과세대상 소득금액: 2,400,000원 (경비율 60% 차감) | 유리한 과세 방식 판정: 5월 종합소득 필수 합산 (한계세율 16.5% 적용) | 5월 세금 예비비 또는 환급 예상액: 198,000원 추가 납부 예상 (세금 통장 예비비 보관) | 5월 정산 완료 후 최종 세후 수령액: 5,604,000원 (총 실효세율 6.6%)] (Query Params: income_type, gross_pay, expense_rate, marginal_rate)",
+           "content_text": "강연료와 외주비, 3.3%와 8.8% 중 5월에 세금이 더 남는 쪽은 어디일까요? 3.3% 사업소득은 전액 5월 종합합산 필수지만 8.8% 기타소득(경비 60%·실효 22%)은 소득 300만 원(세전 750만) 이하 시 한계세율 16.5% 이하는 합산 환급, 26.4% 이상은 분리과세 종결이 유리합니다. 5월 세금 예비비를 계산하세요. [Baseline: 입금 당일 실수령액 (원천징수 차감): 5,802,000원 (원천징수 198,000원) | 필요경비 차감 후 과세대상 소득금액: 2,400,000원 (경비율 60% 차감) | 유리한 과세 방식 판정: 5월 종합소득 필수 합산 (한계세율 16.5% 적용) | 5월 세금 예비비 또는 환급 예상액: 198,000원 추가 납부 예상 (세금 통장 예비비 보관) | 5월 정산 완료 후 최종 세후 수령액: 5,604,000원 (총 실효세율 6.6%)] (Query Params: income_type, gross_pay, expense_rate, marginal_rate)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e강연료와 외주비, 3.3%와 8.8% 중 5월에 세금이 더 남는 쪽은 어디일까요?\u003c/strong\u003e 3.3% 사업소득은 전액 5월 종합합산 필수지만 8.8% 기타소득(경비 60%·실효 22%)은 소득 300만 원(세전 750만) 이하 시 한계세율 16.5% 이하는 합산 환급, 26.4% 이상은 분리과세 종결이 유리합니다. 5월 세금 예비비를 계산하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e입금 당일 실수령액 (원천징수 차감): 5,802,000원 (원천징수 198,000원)\u003c/li\u003e\u003cli\u003e필요경비 차감 후 과세대상 소득금액: 2,400,000원 (경비율 60% 차감)\u003c/li\u003e\u003cli\u003e유리한 과세 방식 판정: 5월 종합소득 필수 합산 (한계세율 16.5% 적용)\u003c/li\u003e\u003cli\u003e5월 세금 예비비 또는 환급 예상액: 198,000원 추가 납부 예상 (세금 통장 예비비 보관)\u003c/li\u003e\u003cli\u003e5월 정산 완료 후 최종 세후 수령액: 5,604,000원 (총 실효세율 6.6%)\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003eincome_type, gross_pay, expense_rate, marginal_rate\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/freelance-tax-reserve.html?income_type=0&amp;gross_pay=6000000&amp;expense_rate=60&amp;marginal_rate=16.5&amp;compare=1\"\u003e원천징수 보관함 · 3.3% 사업소득과 8.8% 기타소득 실수령·세금 예비비 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/freelance-tax-reserve.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "일·학습",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/jeonse-vs-wolse.html",
+           "url": "https://minstar.github.io/haru-tools/jeonse-vs-wolse.html",
+           "external_url": "https://minstar.github.io/haru-tools/jeonse-vs-wolse.html?jeonse_dep=300000000&my_cash=100000000&loan_rate=4.1&guar_rate=0.15&wolse_dep=50000000&wolse_rent=950000&opp_rate=3.2&tax_credit=0&compare=1",
+           "title": "전월세 저울 · 전세대출 이자·보증료와 월세·세액공제 월 실부담 비교",
+           "summary": "전세대출 이자와 보증료를 더하면 월세보다 얼마나 아낄까요? 자기자본 1억 기준 3억 전세(대출 4.1%·보증료 0.15%)는 묶인 돈의 세후 예금 기회비용을 합치면 월 실질 부담이 94.6만 원(손익분기 월세 83.4만 원)이며, 월세 세액공제(15%·17%) 적용 시 손익분기가 역전됩니다. 내 조건을 비교하세요. [Baseline: 전세 현금 유출 (대출이자+보증료): 720,833원 (대출 200,000,000원 · 보증료 월 37,500원) | 월세 현금 유출 (월세+이자−공제): 950,000원 (세액공제 미적용) | 현금 유출만 비교하면: 전세가 월 229,167원 적게 지출 | 기회비용 포함 총 실질 월 비용: 전세 946,433원 vs 월세 1,062,800원 | 기회비용 반영 최종 판정: 월 116,367원 전세가 유리 (2년 2,792,800원) | 동일 실질 부담 손익분기 월세: 월 833,633원 이하일 때 월세 유리] (Query Params: jeonse_dep, my_cash, loan_rate, guar_rate, wolse_dep, wolse_rent, opp_rate, tax_credit)",
+           "content_text": "전세대출 이자와 보증료를 더하면 월세보다 얼마나 아낄까요? 자기자본 1억 기준 3억 전세(대출 4.1%·보증료 0.15%)는 묶인 돈의 세후 예금 기회비용을 합치면 월 실질 부담이 94.6만 원(손익분기 월세 83.4만 원)이며, 월세 세액공제(15%·17%) 적용 시 손익분기가 역전됩니다. 내 조건을 비교하세요. [Baseline: 전세 현금 유출 (대출이자+보증료): 720,833원 (대출 200,000,000원 · 보증료 월 37,500원) | 월세 현금 유출 (월세+이자−공제): 950,000원 (세액공제 미적용) | 현금 유출만 비교하면: 전세가 월 229,167원 적게 지출 | 기회비용 포함 총 실질 월 비용: 전세 946,433원 vs 월세 1,062,800원 | 기회비용 반영 최종 판정: 월 116,367원 전세가 유리 (2년 2,792,800원) | 동일 실질 부담 손익분기 월세: 월 833,633원 이하일 때 월세 유리] (Query Params: jeonse_dep, my_cash, loan_rate, guar_rate, wolse_dep, wolse_rent, opp_rate, tax_credit)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e전세대출 이자와 보증료를 더하면 월세보다 얼마나 아낄까요?\u003c/strong\u003e 자기자본 1억 기준 3억 전세(대출 4.1%·보증료 0.15%)는 묶인 돈의 세후 예금 기회비용을 합치면 월 실질 부담이 94.6만 원(손익분기 월세 83.4만 원)이며, 월세 세액공제(15%·17%) 적용 시 손익분기가 역전됩니다. 내 조건을 비교하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e전세 현금 유출 (대출이자+보증료): 720,833원 (대출 200,000,000원 · 보증료 월 37,500원)\u003c/li\u003e\u003cli\u003e월세 현금 유출 (월세+이자−공제): 950,000원 (세액공제 미적용)\u003c/li\u003e\u003cli\u003e현금 유출만 비교하면: 전세가 월 229,167원 적게 지출\u003c/li\u003e\u003cli\u003e기회비용 포함 총 실질 월 비용: 전세 946,433원 vs 월세 1,062,800원\u003c/li\u003e\u003cli\u003e기회비용 반영 최종 판정: 월 116,367원 전세가 유리 (2년 2,792,800원)\u003c/li\u003e\u003cli\u003e동일 실질 부담 손익분기 월세: 월 833,633원 이하일 때 월세 유리\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003ejeonse_dep, my_cash, loan_rate, guar_rate, wolse_dep, wolse_rent, opp_rate, tax_credit\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/jeonse-vs-wolse.html?jeonse_dep=300000000&amp;my_cash=100000000&amp;loan_rate=4.1&amp;guar_rate=0.15&amp;wolse_dep=50000000&amp;wolse_rent=950000&amp;opp_rate=3.2&amp;tax_credit=0&amp;compare=1\"\u003e전월세 저울 · 전세대출 이자·보증료와 월세·세액공제 월 실부담 비교 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/jeonse-vs-wolse.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "생활비·주거",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/seoul-home-fee.html",
+           "url": "https://minstar.github.io/haru-tools/seoul-home-fee.html",
+           "external_url": "https://minstar.github.io/haru-tools/seoul-home-fee.html?deposit=10000000&monthly_rent=650000&quoted_fee=300000&compare=1",
+           "title": "서울 복비 수첩 · 서울 주택 임대차 중개보수 상한",
+           "summary": "중개보수 견적에서 어디까지 비교할까요? 서울 전·월세 중개보수는 보증금+월세×100(5천만 원 미만은 ×70) 환산액에 0.3~0.6% 상한요율을 곱하되, 5천만 미만 20만·1억 미만 30만 원 한도액(부가세 별도)이 우선 적용됩니다. 중개사 견적 초과분을 검산하세요. [Baseline: 부가세 제외 보수 상한: 300,000원 | 거래금액: 75,000,000원 | 환산 방식: 보증금 + 월세 × 100 | 상한요율: 0.4% | 별도 한도액: 300,000원 | 제시액 − 상한: 0원] (Query Params: deposit, monthly_rent, quoted_fee)",
+           "content_text": "중개보수 견적에서 어디까지 비교할까요? 서울 전·월세 중개보수는 보증금+월세×100(5천만 원 미만은 ×70) 환산액에 0.3~0.6% 상한요율을 곱하되, 5천만 미만 20만·1억 미만 30만 원 한도액(부가세 별도)이 우선 적용됩니다. 중개사 견적 초과분을 검산하세요. [Baseline: 부가세 제외 보수 상한: 300,000원 | 거래금액: 75,000,000원 | 환산 방식: 보증금 + 월세 × 100 | 상한요율: 0.4% | 별도 한도액: 300,000원 | 제시액 − 상한: 0원] (Query Params: deposit, monthly_rent, quoted_fee)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e중개보수 견적에서 어디까지 비교할까요?\u003c/strong\u003e 서울 전·월세 중개보수는 보증금+월세×100(5천만 원 미만은 ×70) 환산액에 0.3~0.6% 상한요율을 곱하되, 5천만 미만 20만·1억 미만 30만 원 한도액(부가세 별도)이 우선 적용됩니다. 중개사 견적 초과분을 검산하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e부가세 제외 보수 상한: 300,000원\u003c/li\u003e\u003cli\u003e거래금액: 75,000,000원\u003c/li\u003e\u003cli\u003e환산 방식: 보증금 + 월세 × 100\u003c/li\u003e\u003cli\u003e상한요율: 0.4%\u003c/li\u003e\u003cli\u003e별도 한도액: 300,000원\u003c/li\u003e\u003cli\u003e제시액 − 상한: 0원\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003edeposit, monthly_rent, quoted_fee\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/seoul-home-fee.html?deposit=10000000&amp;monthly_rent=650000&amp;quoted_fee=300000&amp;compare=1\"\u003e서울 복비 수첩 · 서울 주택 임대차 중개보수 상한 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/seoul-home-fee.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "생활비·주거",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/rent-exchange.html",
+           "url": "https://minstar.github.io/haru-tools/rent-exchange.html",
+           "external_url": "https://minstar.github.io/haru-tools/rent-exchange.html?low_deposit=10000000&high_rent=750000&high_deposit=30000000&low_rent=660000&compare_rate=4&stay_months=24&compare=1",
+           "title": "월세 바꿔보기 · 보증금과 월세의 교환 비율",
+           "summary": "보증금 천만 원을 더 내면 월세는요? 보증금 2,000만 원 증액 시 월세가 9만 원 줄면 내재 전월세전환율은 연 5.4%로 기준금리(4.0%)보다 1.4%p 유리하지만, 내 예금·대출 금리와 월세 감액 폭에 따라 유불리가 역전됩니다. 적정 월세와 2년 절감액을 계산하세요. [Baseline: 두 조건의 연 환산율: 5.4% | 추가 보증금: 20,000,000원 | 한 달 월세 감소액: 90,000원 | 기준 연이율과의 차이: 1.4%p | 기준 연이율에 해당하는 월세: 683,333원 | 기간 중 월세 감소 합계: 2,160,000원] (Query Params: low_deposit, high_rent, high_deposit, low_rent, compare_rate, stay_months)",
+           "content_text": "보증금 천만 원을 더 내면 월세는요? 보증금 2,000만 원 증액 시 월세가 9만 원 줄면 내재 전월세전환율은 연 5.4%로 기준금리(4.0%)보다 1.4%p 유리하지만, 내 예금·대출 금리와 월세 감액 폭에 따라 유불리가 역전됩니다. 적정 월세와 2년 절감액을 계산하세요. [Baseline: 두 조건의 연 환산율: 5.4% | 추가 보증금: 20,000,000원 | 한 달 월세 감소액: 90,000원 | 기준 연이율과의 차이: 1.4%p | 기준 연이율에 해당하는 월세: 683,333원 | 기간 중 월세 감소 합계: 2,160,000원] (Query Params: low_deposit, high_rent, high_deposit, low_rent, compare_rate, stay_months)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e보증금 천만 원을 더 내면 월세는요?\u003c/strong\u003e 보증금 2,000만 원 증액 시 월세가 9만 원 줄면 내재 전월세전환율은 연 5.4%로 기준금리(4.0%)보다 1.4%p 유리하지만, 내 예금·대출 금리와 월세 감액 폭에 따라 유불리가 역전됩니다. 적정 월세와 2년 절감액을 계산하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e두 조건의 연 환산율: 5.4%\u003c/li\u003e\u003cli\u003e추가 보증금: 20,000,000원\u003c/li\u003e\u003cli\u003e한 달 월세 감소액: 90,000원\u003c/li\u003e\u003cli\u003e기준 연이율과의 차이: 1.4%p\u003c/li\u003e\u003cli\u003e기준 연이율에 해당하는 월세: 683,333원\u003c/li\u003e\u003cli\u003e기간 중 월세 감소 합계: 2,160,000원\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003elow_deposit, high_rent, high_deposit, low_rent, compare_rate, stay_months\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/rent-exchange.html?low_deposit=10000000&amp;high_rent=750000&amp;high_deposit=30000000&amp;low_rent=660000&amp;compare_rate=4&amp;stay_months=24&amp;compare=1\"\u003e월세 바꿔보기 · 보증금과 월세의 교환 비율 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/rent-exchange.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "생활비·주거",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/rent-cashbook.html",
+           "url": "https://minstar.github.io/haru-tools/rent-cashbook.html",
+           "external_url": "https://minstar.github.io/haru-tools/rent-cashbook.html?stay_months=24&dep_a=10000000&rent_a=650000&maint_a=70000&onetime_a=500000&dep_b=30000000&rent_b=520000&maint_b=100000&onetime_b=800000&compare=1",
+           "title": "월세살이 장부 · 두 집의 입주 자금과 거주비",
+           "summary": "이삿날 쓸 돈과 사는 동안 쓸 돈은요? 반환받을 보증금과 소멸성 지출(월세·관리비+복비·이사비)을 분리하면 입주 첫달 현금은 2,020만 원 더 들어도 24개월 실지출은 210만 원(월평균 8.8만 원) 절감됩니다. 두 매물의 초기 목돈과 월 실질 주거비를 대조하세요. [Baseline: 총지출 차이 B − A: -2,100,000원 | 첫 달 필요 자금 A / B: 11,220,000원 / 31,420,000원 | 매달 고정비 A / B: 720,000원 / 620,000원 | 거주 기간 지출 A / B: 17,780,000원 / 15,680,000원 | 추가로 묶이는 보증금 B − A: 20,000,000원 | 일회성 비용 포함 월평균 A / B: 740,833원 / 653,333원] (Query Params: stay_months, dep_a, rent_a, maint_a, onetime_a, dep_b, rent_b, maint_b, onetime_b)",
+           "content_text": "이삿날 쓸 돈과 사는 동안 쓸 돈은요? 반환받을 보증금과 소멸성 지출(월세·관리비+복비·이사비)을 분리하면 입주 첫달 현금은 2,020만 원 더 들어도 24개월 실지출은 210만 원(월평균 8.8만 원) 절감됩니다. 두 매물의 초기 목돈과 월 실질 주거비를 대조하세요. [Baseline: 총지출 차이 B − A: -2,100,000원 | 첫 달 필요 자금 A / B: 11,220,000원 / 31,420,000원 | 매달 고정비 A / B: 720,000원 / 620,000원 | 거주 기간 지출 A / B: 17,780,000원 / 15,680,000원 | 추가로 묶이는 보증금 B − A: 20,000,000원 | 일회성 비용 포함 월평균 A / B: 740,833원 / 653,333원] (Query Params: stay_months, dep_a, rent_a, maint_a, onetime_a, dep_b, rent_b, maint_b, onetime_b)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e이삿날 쓸 돈과 사는 동안 쓸 돈은요?\u003c/strong\u003e 반환받을 보증금과 소멸성 지출(월세·관리비+복비·이사비)을 분리하면 입주 첫달 현금은 2,020만 원 더 들어도 24개월 실지출은 210만 원(월평균 8.8만 원) 절감됩니다. 두 매물의 초기 목돈과 월 실질 주거비를 대조하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e총지출 차이 B − A: -2,100,000원\u003c/li\u003e\u003cli\u003e첫 달 필요 자금 A / B: 11,220,000원 / 31,420,000원\u003c/li\u003e\u003cli\u003e매달 고정비 A / B: 720,000원 / 620,000원\u003c/li\u003e\u003cli\u003e거주 기간 지출 A / B: 17,780,000원 / 15,680,000원\u003c/li\u003e\u003cli\u003e추가로 묶이는 보증금 B − A: 20,000,000원\u003c/li\u003e\u003cli\u003e일회성 비용 포함 월평균 A / B: 740,833원 / 653,333원\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003estay_months, dep_a, rent_a, maint_a, onetime_a, dep_b, rent_b, maint_b, onetime_b\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/rent-cashbook.html?stay_months=24&amp;dep_a=10000000&amp;rent_a=650000&amp;maint_a=70000&amp;onetime_a=500000&amp;dep_b=30000000&amp;rent_b=520000&amp;maint_b=100000&amp;onetime_b=800000&amp;compare=1\"\u003e월세살이 장부 · 두 집의 입주 자금과 거주비 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/rent-cashbook.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "생활비·주거",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/guarantee-paperwork.html",
+           "url": "https://minstar.github.io/haru-tools/guarantee-paperwork.html",
+           "external_url": "https://minstar.github.io/haru-tools/guarantee-paperwork.html?apply_type=0&house_type=0&deadline_date=2027-04-20&request_date=2027-04-05&prep_days=5&buffer_days=7&deposit_changed=0&compare=1",
+           "title": "보증 준비 달력 · 전세반환보증 서류 준비 일정",
+           "summary": "서류를 언제 요청해야 보완할 틈이 날까요? 전세보증금반환보증은 계약기간 1/2 경과 전까지 신청해야 하며 서류 유효기간(통상 1개월 이내)과 발급·보완 예비일을 빼면 실제 서류 요청 마감일이 앞당겨집니다. 신규·갱신 및 주택 유형별 안전 요청일과 필수 증빙을 역산하세요. [Baseline: 준비 여유: 3일 남음 | 늦어도 요청할 날: 2027-04-08 | 예상 서류 준비일: 2027-04-10 | 목표 접수일: 2027-04-13 | 계약 확인: 확정일자 관련 자료와 보증금 지급 증빙 확인 | 주택별 확인: 등기사항과 전입 내역] (Query Params: apply_type, house_type, deadline_date, request_date, prep_days, buffer_days, deposit_changed)",
+           "content_text": "서류를 언제 요청해야 보완할 틈이 날까요? 전세보증금반환보증은 계약기간 1/2 경과 전까지 신청해야 하며 서류 유효기간(통상 1개월 이내)과 발급·보완 예비일을 빼면 실제 서류 요청 마감일이 앞당겨집니다. 신규·갱신 및 주택 유형별 안전 요청일과 필수 증빙을 역산하세요. [Baseline: 준비 여유: 3일 남음 | 늦어도 요청할 날: 2027-04-08 | 예상 서류 준비일: 2027-04-10 | 목표 접수일: 2027-04-13 | 계약 확인: 확정일자 관련 자료와 보증금 지급 증빙 확인 | 주택별 확인: 등기사항과 전입 내역] (Query Params: apply_type, house_type, deadline_date, request_date, prep_days, buffer_days, deposit_changed)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e서류를 언제 요청해야 보완할 틈이 날까요?\u003c/strong\u003e 전세보증금반환보증은 계약기간 1/2 경과 전까지 신청해야 하며 서류 유효기간(통상 1개월 이내)과 발급·보완 예비일을 빼면 실제 서류 요청 마감일이 앞당겨집니다. 신규·갱신 및 주택 유형별 안전 요청일과 필수 증빙을 역산하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e준비 여유: 3일 남음\u003c/li\u003e\u003cli\u003e늦어도 요청할 날: 2027-04-08\u003c/li\u003e\u003cli\u003e예상 서류 준비일: 2027-04-10\u003c/li\u003e\u003cli\u003e목표 접수일: 2027-04-13\u003c/li\u003e\u003cli\u003e계약 확인: 확정일자 관련 자료와 보증금 지급 증빙 확인\u003c/li\u003e\u003cli\u003e주택별 확인: 등기사항과 전입 내역\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003eapply_type, house_type, deadline_date, request_date, prep_days, buffer_days, deposit_changed\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/guarantee-paperwork.html?apply_type=0&amp;house_type=0&amp;deadline_date=2027-04-20&amp;request_date=2027-04-05&amp;prep_days=5&amp;buffer_days=7&amp;deposit_changed=0&amp;compare=1\"\u003e보증 준비 달력 · 전세반환보증 서류 준비 일정 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/guarantee-paperwork.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "생활비·주거",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/apartment-bills.html",
+           "url": "https://minstar.github.io/haru-tools/apartment-bills.html",
+           "external_url": "https://minstar.github.io/haru-tools/apartment-bills.html?area_a=84&common_a=108000&usage_a=98000&area_b=59&common_b=83000&usage_b=84000&match_basis=0&compare=1",
+           "title": "관리비 두 장 · 아파트 관리비를 같은 면적으로 비교",
+           "summary": "평수가 달라도 관리비를 비교할 수 있을까요? 59㎡ 관리비(16.7만 원)가 84㎡(20.6만 원)보다 적어 보여도 ㎡당 단가(2,830.5 vs 2,452.4원/㎡)로 동일 면적 환산 시 오히려 월 31,763원 더 비쌉니다. 공용관리비와 개별사용료 실질 단가를 비교하세요. [Baseline: B를 A 면적으로 환산한 차액: 31,763원 | A의 면적당 비용: 2,452.4원/㎡ | B의 면적당 비용: 2,830.5원/㎡ | 공용관리비 B − A: 121.1원/㎡ | 개별 사용료 B − A: 257.1원/㎡ | 조건 점검: 입력한 두 항목만 비교] (Query Params: area_a, common_a, usage_a, area_b, common_b, usage_b, match_basis)",
+           "content_text": "평수가 달라도 관리비를 비교할 수 있을까요? 59㎡ 관리비(16.7만 원)가 84㎡(20.6만 원)보다 적어 보여도 ㎡당 단가(2,830.5 vs 2,452.4원/㎡)로 동일 면적 환산 시 오히려 월 31,763원 더 비쌉니다. 공용관리비와 개별사용료 실질 단가를 비교하세요. [Baseline: B를 A 면적으로 환산한 차액: 31,763원 | A의 면적당 비용: 2,452.4원/㎡ | B의 면적당 비용: 2,830.5원/㎡ | 공용관리비 B − A: 121.1원/㎡ | 개별 사용료 B − A: 257.1원/㎡ | 조건 점검: 입력한 두 항목만 비교] (Query Params: area_a, common_a, usage_a, area_b, common_b, usage_b, match_basis)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e평수가 달라도 관리비를 비교할 수 있을까요?\u003c/strong\u003e 59㎡ 관리비(16.7만 원)가 84㎡(20.6만 원)보다 적어 보여도 ㎡당 단가(2,830.5 vs 2,452.4원/㎡)로 동일 면적 환산 시 오히려 월 31,763원 더 비쌉니다. 공용관리비와 개별사용료 실질 단가를 비교하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003eB를 A 면적으로 환산한 차액: 31,763원\u003c/li\u003e\u003cli\u003eA의 면적당 비용: 2,452.4원/㎡\u003c/li\u003e\u003cli\u003eB의 면적당 비용: 2,830.5원/㎡\u003c/li\u003e\u003cli\u003e공용관리비 B − A: 121.1원/㎡\u003c/li\u003e\u003cli\u003e개별 사용료 B − A: 257.1원/㎡\u003c/li\u003e\u003cli\u003e조건 점검: 입력한 두 항목만 비교\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003earea_a, common_a, usage_a, area_b, common_b, usage_b, match_basis\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/apartment-bills.html?area_a=84&amp;common_a=108000&amp;usage_a=98000&amp;area_b=59&amp;common_b=83000&amp;usage_b=84000&amp;match_basis=0&amp;compare=1\"\u003e관리비 두 장 · 아파트 관리비를 같은 면적으로 비교 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/apartment-bills.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "생활비·주거",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/korea-transit-pass.html",
+           "url": "https://minstar.github.io/haru-tools/korea-transit-pass.html",
+           "external_url": "https://minstar.github.io/haru-tools/korea-transit-pass.html?pass_days=3&rides_per_day=4&base_fare=1500&card_cost=3000&arex_dir=2&excluded_rides=1&compare=1",
+           "title": "서울 교통패스 저울 · 서울 기후동행카드 관광권·티머니 손익분기점 (Climate Card vs T-money)",
+           "summary": "서울 여행 며칠 동안 지하철을 몇 번 타야 기후동행카드 관광권이 이득일까요? 서울 기후동행카드 관광권(1~7일권 5천~2만 원+카드 3천 원)은 인천공항 일반열차 출국 하차만 무료이고 입국 탑승(4,450원)·신분당선·광역버스는 제외됩니다. 공항 동선과 일일 탑승 수별 티머니 손익분기 횟수를 계산하세요. [Baseline: 기후동행카드 총 지출 · Climate Pass Total: 19,950원 (권종 10,000원 + 카드 3,000원 + 별도 6,950원) | 순수 티머니 총 지출 · Pure T-money Total: 29,400원 (시내 12회 18,000원 + 공항·제외 11,400원) | 비교 결과 · Recommendation: 기후동행카드가 9,450원 절약 · Climate Card saves ₩9,450 | 손익분기 시내 탑승 · Break-even Rides: 총 6회 (일평균 2회 · 2 rides/day) | 인천공항철도 반영 · ICN AREX Rule: 입국 T-money 4,450원 별도 · 출국 하차 패스 무료] (Query Params: pass_days, rides_per_day, base_fare, card_cost, arex_dir, excluded_rides)",
+           "content_text": "서울 여행 며칠 동안 지하철을 몇 번 타야 기후동행카드 관광권이 이득일까요? 서울 기후동행카드 관광권(1~7일권 5천~2만 원+카드 3천 원)은 인천공항 일반열차 출국 하차만 무료이고 입국 탑승(4,450원)·신분당선·광역버스는 제외됩니다. 공항 동선과 일일 탑승 수별 티머니 손익분기 횟수를 계산하세요. [Baseline: 기후동행카드 총 지출 · Climate Pass Total: 19,950원 (권종 10,000원 + 카드 3,000원 + 별도 6,950원) | 순수 티머니 총 지출 · Pure T-money Total: 29,400원 (시내 12회 18,000원 + 공항·제외 11,400원) | 비교 결과 · Recommendation: 기후동행카드가 9,450원 절약 · Climate Card saves ₩9,450 | 손익분기 시내 탑승 · Break-even Rides: 총 6회 (일평균 2회 · 2 rides/day) | 인천공항철도 반영 · ICN AREX Rule: 입국 T-money 4,450원 별도 · 출국 하차 패스 무료] (Query Params: pass_days, rides_per_day, base_fare, card_cost, arex_dir, excluded_rides)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e서울 여행 며칠 동안 지하철을 몇 번 타야 기후동행카드 관광권이 이득일까요?\u003c/strong\u003e 서울 기후동행카드 관광권(1~7일권 5천~2만 원+카드 3천 원)은 인천공항 일반열차 출국 하차만 무료이고 입국 탑승(4,450원)·신분당선·광역버스는 제외됩니다. 공항 동선과 일일 탑승 수별 티머니 손익분기 횟수를 계산하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e기후동행카드 총 지출 · Climate Pass Total: 19,950원 (권종 10,000원 + 카드 3,000원 + 별도 6,950원)\u003c/li\u003e\u003cli\u003e순수 티머니 총 지출 · Pure T-money Total: 29,400원 (시내 12회 18,000원 + 공항·제외 11,400원)\u003c/li\u003e\u003cli\u003e비교 결과 · Recommendation: 기후동행카드가 9,450원 절약 · Climate Card saves ₩9,450\u003c/li\u003e\u003cli\u003e손익분기 시내 탑승 · Break-even Rides: 총 6회 (일평균 2회 · 2 rides/day)\u003c/li\u003e\u003cli\u003e인천공항철도 반영 · ICN AREX Rule: 입국 T-money 4,450원 별도 · 출국 하차 패스 무료\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003epass_days, rides_per_day, base_fare, card_cost, arex_dir, excluded_rides\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/korea-transit-pass.html?pass_days=3&amp;rides_per_day=4&amp;base_fare=1500&amp;card_cost=3000&amp;arex_dir=2&amp;excluded_rides=1&amp;compare=1\"\u003e서울 교통패스 저울 · 서울 기후동행카드 관광권·티머니 손익분기점 (Climate Card vs T-money) (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/korea-transit-pass.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "방한여행",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/korea-tax-refund.html",
+           "url": "https://minstar.github.io/haru-tools/korea-tax-refund.html",
+           "external_url": "https://minstar.github.io/haru-tools/korea-tax-refund.html?r1=85000&r2=240000&r3=12000&refund_mode=0&prior_spent=0&compare=1",
+           "title": "방한 면세 환급표 · 외국인 관광객 부가세 즉시·사후 환급 계산기 (Korea Tax Refund)",
+           "summary": "영수증마다 부가세 10%가 아니라 왜 구간별 환급액이 다를까요? 방한 외국인 부가세 환급은 구간 정액표(건당 15,000원 최소·실효 3.3~7.5%)를 따르며, 즉시환급 한도(건당 100만 미만·누적 500만) 초과나 환급액 75,000원 이상 시 공항 세관 확인이 필수입니다. 영수증별 실수령액을 계산하세요. [Baseline: 영수증별 환급액 · Per Receipt: ① 85,000원 → 환급 5,000원 / ② 240,000원 → 환급 13,500원 / ③ 12,000원 → 0원 (15,000원 미만 제외) | 총 실제 환급액 · Total Tax Refund: ₩18,500 (18,500원 · 체감 환급률 5.49%) | 명목 부가세(10/110)와 차이 · vs Nominal VAT: 명목 부가세 30,636원 중 대행 수수료·구간 절사 12,136원 (1.5만 미만 1건 제외 포함) | 환급 후 실질 지불 총액 · Net Paid: 318,500원 (결제 합계 337,000원) | 한도·공항 절차 판정 · Limit & Customs: 매장 즉시 차감 결제 가능 (공항 별도 절차 없음 · Instant OK)] (Query Params: r1, r2, r3, refund_mode, prior_spent)",
+           "content_text": "영수증마다 부가세 10%가 아니라 왜 구간별 환급액이 다를까요? 방한 외국인 부가세 환급은 구간 정액표(건당 15,000원 최소·실효 3.3~7.5%)를 따르며, 즉시환급 한도(건당 100만 미만·누적 500만) 초과나 환급액 75,000원 이상 시 공항 세관 확인이 필수입니다. 영수증별 실수령액을 계산하세요. [Baseline: 영수증별 환급액 · Per Receipt: ① 85,000원 → 환급 5,000원 / ② 240,000원 → 환급 13,500원 / ③ 12,000원 → 0원 (15,000원 미만 제외) | 총 실제 환급액 · Total Tax Refund: ₩18,500 (18,500원 · 체감 환급률 5.49%) | 명목 부가세(10/110)와 차이 · vs Nominal VAT: 명목 부가세 30,636원 중 대행 수수료·구간 절사 12,136원 (1.5만 미만 1건 제외 포함) | 환급 후 실질 지불 총액 · Net Paid: 318,500원 (결제 합계 337,000원) | 한도·공항 절차 판정 · Limit & Customs: 매장 즉시 차감 결제 가능 (공항 별도 절차 없음 · Instant OK)] (Query Params: r1, r2, r3, refund_mode, prior_spent)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e영수증마다 부가세 10%가 아니라 왜 구간별 환급액이 다를까요?\u003c/strong\u003e 방한 외국인 부가세 환급은 구간 정액표(건당 15,000원 최소·실효 3.3~7.5%)를 따르며, 즉시환급 한도(건당 100만 미만·누적 500만) 초과나 환급액 75,000원 이상 시 공항 세관 확인이 필수입니다. 영수증별 실수령액을 계산하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e영수증별 환급액 · Per Receipt: ① 85,000원 → 환급 5,000원 / ② 240,000원 → 환급 13,500원 / ③ 12,000원 → 0원 (15,000원 미만 제외)\u003c/li\u003e\u003cli\u003e총 실제 환급액 · Total Tax Refund: ₩18,500 (18,500원 · 체감 환급률 5.49%)\u003c/li\u003e\u003cli\u003e명목 부가세(10/110)와 차이 · vs Nominal VAT: 명목 부가세 30,636원 중 대행 수수료·구간 절사 12,136원 (1.5만 미만 1건 제외 포함)\u003c/li\u003e\u003cli\u003e환급 후 실질 지불 총액 · Net Paid: 318,500원 (결제 합계 337,000원)\u003c/li\u003e\u003cli\u003e한도·공항 절차 판정 · Limit &amp; Customs: 매장 즉시 차감 결제 가능 (공항 별도 절차 없음 · Instant OK)\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003er1, r2, r3, refund_mode, prior_spent\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/korea-tax-refund.html?r1=85000&amp;r2=240000&amp;r3=12000&amp;refund_mode=0&amp;prior_spent=0&amp;compare=1\"\u003e방한 면세 환급표 · 외국인 관광객 부가세 즉시·사후 환급 계산기 (Korea Tax Refund) (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/korea-tax-refund.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "방한여행",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/incheon-transit-window.html",
+           "url": "https://minstar.github.io/haru-tools/incheon-transit-window.html",
+           "external_url": "https://minstar.github.io/haru-tools/incheon-transit-window.html?terminal=0&arr_time=07%3A15&dep_time=18%3A40&dep_day=0&tour_start=10%3A00&tour_day=0&tour_dur_min=240&clear_min=85&reboard_min=180&compare=1",
+           "title": "인천 환승 시계 · 인천공항 환승 투어 시간표",
+           "summary": "두 항공편 사이에 투어를 다녀올 수 있나요? 인천공항 무료 환승투어(24시간 내 환승)는 입국심사 후 출발 30분 전까지 T1(19·20번)·T2(5·6번) 데스크 현장 등록을 마쳐야 하며 복귀 뒤 재탑승 보안검색 여유가 필수입니다. 내 항공편 사이 투어 가능 시간을 점검하세요. [Baseline: 환승 구간: 11시간 25분 | 등록대 도착 기한: 09:30 · 50분 여유 | 투어 후 복귀 예상: 14:00 | 탑승 준비 시간 차감 후: 100분 여유 | 등록 위치 확인: T1 입국장 1층 1·2번 출구 부근 19·20번 데스크 | 준비물: 여권과 도착편·출발편 탑승권 모두 지참] (Query Params: terminal, arr_time, dep_time, dep_day, tour_start, tour_day, tour_dur_min, clear_min, reboard_min)",
+           "content_text": "두 항공편 사이에 투어를 다녀올 수 있나요? 인천공항 무료 환승투어(24시간 내 환승)는 입국심사 후 출발 30분 전까지 T1(19·20번)·T2(5·6번) 데스크 현장 등록을 마쳐야 하며 복귀 뒤 재탑승 보안검색 여유가 필수입니다. 내 항공편 사이 투어 가능 시간을 점검하세요. [Baseline: 환승 구간: 11시간 25분 | 등록대 도착 기한: 09:30 · 50분 여유 | 투어 후 복귀 예상: 14:00 | 탑승 준비 시간 차감 후: 100분 여유 | 등록 위치 확인: T1 입국장 1층 1·2번 출구 부근 19·20번 데스크 | 준비물: 여권과 도착편·출발편 탑승권 모두 지참] (Query Params: terminal, arr_time, dep_time, dep_day, tour_start, tour_day, tour_dur_min, clear_min, reboard_min)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e두 항공편 사이에 투어를 다녀올 수 있나요?\u003c/strong\u003e 인천공항 무료 환승투어(24시간 내 환승)는 입국심사 후 출발 30분 전까지 T1(19·20번)·T2(5·6번) 데스크 현장 등록을 마쳐야 하며 복귀 뒤 재탑승 보안검색 여유가 필수입니다. 내 항공편 사이 투어 가능 시간을 점검하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e환승 구간: 11시간 25분\u003c/li\u003e\u003cli\u003e등록대 도착 기한: 09:30 · 50분 여유\u003c/li\u003e\u003cli\u003e투어 후 복귀 예상: 14:00\u003c/li\u003e\u003cli\u003e탑승 준비 시간 차감 후: 100분 여유\u003c/li\u003e\u003cli\u003e등록 위치 확인: T1 입국장 1층 1·2번 출구 부근 19·20번 데스크\u003c/li\u003e\u003cli\u003e준비물: 여권과 도착편·출발편 탑승권 모두 지참\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003eterminal, arr_time, dep_time, dep_day, tour_start, tour_day, tour_dur_min, clear_min, reboard_min\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/incheon-transit-window.html?terminal=0&amp;arr_time=07%3A15&amp;dep_time=18%3A40&amp;dep_day=0&amp;tour_start=10%3A00&amp;tour_day=0&amp;tour_dur_min=240&amp;clear_min=85&amp;reboard_min=180&amp;compare=1\"\u003e인천 환승 시계 · 인천공항 환승 투어 시간표 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/incheon-transit-window.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "방한여행",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/seoul-bag-fit.html",
+           "url": "https://minstar.github.io/haru-tools/seoul-bag-fit.html",
+           "external_url": "https://minstar.github.io/haru-tools/seoul-bag-fit.html?bag_w_cm=39&bag_h_cm=57&bag_d_cm=25&locker_w_cm=50&locker_h_cm=44&locker_d_cm=70&duration_min=185&hourly_fee=1000&flat_fee=5000&compare=1",
+           "title": "서울역 짐 한 칸 · 서울역 캐리어 보관함 비교",
+           "summary": "내 캐리어, 눕히면 보관함에 들어갈까요? 높이 57cm 캐리어도 중형 보관함(50×44×70cm)에 90° 눕혀 넣으면 11cm 여유로 수납되며, 시간제 과금(올림 시간×단가, 185분→4,000원)과 유인 정액제(5,000원)는 보관 시간에서 역전됩니다. 내 가방 3변 치수를 맞춰 보세요. [Baseline: 가방 한 개 규격: 직각으로 돌리면 내부 치수 안에 들어감 | 가장 빠듯한 변: 11cm 여유 | 시간제 예상: 4,000원 · 4시간 과금 가정 | 정액과 비교: 시간제가 1,000원 저렴 | 짐 보관 문의: Will this suitcase fit through the locker door?] (Query Params: bag_w_cm, bag_h_cm, bag_d_cm, locker_w_cm, locker_h_cm, locker_d_cm, duration_min, hourly_fee, flat_fee)",
+           "content_text": "내 캐리어, 눕히면 보관함에 들어갈까요? 높이 57cm 캐리어도 중형 보관함(50×44×70cm)에 90° 눕혀 넣으면 11cm 여유로 수납되며, 시간제 과금(올림 시간×단가, 185분→4,000원)과 유인 정액제(5,000원)는 보관 시간에서 역전됩니다. 내 가방 3변 치수를 맞춰 보세요. [Baseline: 가방 한 개 규격: 직각으로 돌리면 내부 치수 안에 들어감 | 가장 빠듯한 변: 11cm 여유 | 시간제 예상: 4,000원 · 4시간 과금 가정 | 정액과 비교: 시간제가 1,000원 저렴 | 짐 보관 문의: Will this suitcase fit through the locker door?] (Query Params: bag_w_cm, bag_h_cm, bag_d_cm, locker_w_cm, locker_h_cm, locker_d_cm, duration_min, hourly_fee, flat_fee)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e내 캐리어, 눕히면 보관함에 들어갈까요?\u003c/strong\u003e 높이 57cm 캐리어도 중형 보관함(50×44×70cm)에 90° 눕혀 넣으면 11cm 여유로 수납되며, 시간제 과금(올림 시간×단가, 185분→4,000원)과 유인 정액제(5,000원)는 보관 시간에서 역전됩니다. 내 가방 3변 치수를 맞춰 보세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e가방 한 개 규격: 직각으로 돌리면 내부 치수 안에 들어감\u003c/li\u003e\u003cli\u003e가장 빠듯한 변: 11cm 여유\u003c/li\u003e\u003cli\u003e시간제 예상: 4,000원 · 4시간 과금 가정\u003c/li\u003e\u003cli\u003e정액과 비교: 시간제가 1,000원 저렴\u003c/li\u003e\u003cli\u003e짐 보관 문의: Will this suitcase fit through the locker door?\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003ebag_w_cm, bag_h_cm, bag_d_cm, locker_w_cm, locker_h_cm, locker_d_cm, duration_min, hourly_fee, flat_fee\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/seoul-bag-fit.html?bag_w_cm=39&amp;bag_h_cm=57&amp;bag_d_cm=25&amp;locker_w_cm=50&amp;locker_h_cm=44&amp;locker_d_cm=70&amp;duration_min=185&amp;hourly_fee=1000&amp;flat_fee=5000&amp;compare=1\"\u003e서울역 짐 한 칸 · 서울역 캐리어 보관함 비교 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/seoul-bag-fit.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "방한여행",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/gwangjang-order-card.html",
+           "url": "https://minstar.github.io/haru-tools/gwangjang-order-card.html",
+           "external_url": "https://minstar.github.io/haru-tools/gwangjang-order-card.html?dish=0&qty=2&dining_mode=0&ask_topic=0&compare=1",
+           "title": "광장시장 한마디 · 광장시장 한영 주문 카드",
+           "summary": "시장 음식, 한국어로 어떻게 주문할까요? 광장시장 주문은 메뉴별 고유 단위(빈대떡 장·칼국수 그릇·김밥 인분)가 다르고 녹두빈대떡 다진 돼지고기·칼국수 해산물 육수 등 숨은 재료가 포함됩니다. 수량·포장 여부와 알레르기 확인용 한영 큰글씨 주문 카드를 즉시 만드세요. [Baseline: 먼저 질문 · Ask first: 돼지고기가 들어가나요? | 영어 뜻 · Meaning: Does this contain pork? | 주문 · Show the vendor: 빈대떡 두 장 주세요. 여기서 먹을게요. | 영어 주문 · English: 2 mung bean pancakes, please. We’ll eat here. | 확인 · Check: 순희네 빈대떡에는 돼지고기가 들어갑니다. Contains pork at Soonheenae.] (Query Params: dish, qty, dining_mode, ask_topic)",
+           "content_text": "시장 음식, 한국어로 어떻게 주문할까요? 광장시장 주문은 메뉴별 고유 단위(빈대떡 장·칼국수 그릇·김밥 인분)가 다르고 녹두빈대떡 다진 돼지고기·칼국수 해산물 육수 등 숨은 재료가 포함됩니다. 수량·포장 여부와 알레르기 확인용 한영 큰글씨 주문 카드를 즉시 만드세요. [Baseline: 먼저 질문 · Ask first: 돼지고기가 들어가나요? | 영어 뜻 · Meaning: Does this contain pork? | 주문 · Show the vendor: 빈대떡 두 장 주세요. 여기서 먹을게요. | 영어 주문 · English: 2 mung bean pancakes, please. We’ll eat here. | 확인 · Check: 순희네 빈대떡에는 돼지고기가 들어갑니다. Contains pork at Soonheenae.] (Query Params: dish, qty, dining_mode, ask_topic)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e시장 음식, 한국어로 어떻게 주문할까요?\u003c/strong\u003e 광장시장 주문은 메뉴별 고유 단위(빈대떡 장·칼국수 그릇·김밥 인분)가 다르고 녹두빈대떡 다진 돼지고기·칼국수 해산물 육수 등 숨은 재료가 포함됩니다. 수량·포장 여부와 알레르기 확인용 한영 큰글씨 주문 카드를 즉시 만드세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e먼저 질문 · Ask first: 돼지고기가 들어가나요?\u003c/li\u003e\u003cli\u003e영어 뜻 · Meaning: Does this contain pork?\u003c/li\u003e\u003cli\u003e주문 · Show the vendor: 빈대떡 두 장 주세요. 여기서 먹을게요.\u003c/li\u003e\u003cli\u003e영어 주문 · English: 2 mung bean pancakes, please. We’ll eat here.\u003c/li\u003e\u003cli\u003e확인 · Check: 순희네 빈대떡에는 돼지고기가 들어갑니다. Contains pork at Soonheenae.\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003edish, qty, dining_mode, ask_topic\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/gwangjang-order-card.html?dish=0&amp;qty=2&amp;dining_mode=0&amp;ask_topic=0&amp;compare=1\"\u003e광장시장 한마디 · 광장시장 한영 주문 카드 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/gwangjang-order-card.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "방한여행",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/busan-loop-return.html",
+           "url": "https://minstar.github.io/haru-tools/busan-loop-return.html",
+           "external_url": "https://minstar.github.io/haru-tools/busan-loop-return.html?stop_id=0&depart_time=10%3A00&stay_min=65&return_goal=18%3A00&buffer_min=25&compare=1",
+           "title": "부산 한 곳 산책 · 부산 시티투어 한 곳 들르기",
+           "summary": "부산역으로 돌아오기 전 어디서 내릴까요? 부산시티투어버스(레드·그린·오렌지 순환 130분, 배차 50~80분)는 하차 체류가 조금만 길어져도 다음 순환차를 놓쳐 부산역 KTX 복귀가 늦어집니다. 해운대·태종대·감천 정류장별 재탑승 시각과 최대 체류 가능 시간을 계산하세요. [Baseline: 순환노선: 레드 · Red | 부산역 출발과 하차: 10:35 출발 · 11:40 도착 | 희망 체류 후 다시 탈 시각: 13:30 | 부산역 복귀: 14:35 · 180분 여유 | 복귀 목표 안의 최대 체류: 260분 · 정류장 대기 포함 | 다른 노선으로 갈 때: 그린행은 용호만 또는 평화공원에서 확인] (Query Params: stop_id, depart_time, stay_min, return_goal, buffer_min)",
+           "content_text": "부산역으로 돌아오기 전 어디서 내릴까요? 부산시티투어버스(레드·그린·오렌지 순환 130분, 배차 50~80분)는 하차 체류가 조금만 길어져도 다음 순환차를 놓쳐 부산역 KTX 복귀가 늦어집니다. 해운대·태종대·감천 정류장별 재탑승 시각과 최대 체류 가능 시간을 계산하세요. [Baseline: 순환노선: 레드 · Red | 부산역 출발과 하차: 10:35 출발 · 11:40 도착 | 희망 체류 후 다시 탈 시각: 13:30 | 부산역 복귀: 14:35 · 180분 여유 | 복귀 목표 안의 최대 체류: 260분 · 정류장 대기 포함 | 다른 노선으로 갈 때: 그린행은 용호만 또는 평화공원에서 확인] (Query Params: stop_id, depart_time, stay_min, return_goal, buffer_min)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e부산역으로 돌아오기 전 어디서 내릴까요?\u003c/strong\u003e 부산시티투어버스(레드·그린·오렌지 순환 130분, 배차 50~80분)는 하차 체류가 조금만 길어져도 다음 순환차를 놓쳐 부산역 KTX 복귀가 늦어집니다. 해운대·태종대·감천 정류장별 재탑승 시각과 최대 체류 가능 시간을 계산하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e순환노선: 레드 · Red\u003c/li\u003e\u003cli\u003e부산역 출발과 하차: 10:35 출발 · 11:40 도착\u003c/li\u003e\u003cli\u003e희망 체류 후 다시 탈 시각: 13:30\u003c/li\u003e\u003cli\u003e부산역 복귀: 14:35 · 180분 여유\u003c/li\u003e\u003cli\u003e복귀 목표 안의 최대 체류: 260분 · 정류장 대기 포함\u003c/li\u003e\u003cli\u003e다른 노선으로 갈 때: 그린행은 용호만 또는 평화공원에서 확인\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003estop_id, depart_time, stay_min, return_goal, buffer_min\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/busan-loop-return.html?stop_id=0&amp;depart_time=10%3A00&amp;stay_min=65&amp;return_goal=18%3A00&amp;buffer_min=25&amp;compare=1\"\u003e부산 한 곳 산책 · 부산 시티투어 한 곳 들르기 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/busan-loop-return.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "방한여행",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/haeundae-capsule-fare.html",
+           "url": "https://minstar.github.io/haru-tools/haeundae-capsule-fare.html",
+           "external_url": "https://minstar.github.io/haru-tools/haeundae-capsule-fare.html?capsule_dir=0&group_size=0&return_ride=0&train_fare=0&capsule_fare=0&package_fare=0&compare=1",
+           "title": "해운대 왕복표 · 해운대 캡슐과 열차 조합",
+           "summary": "캡슐 한 대와 돌아오는 열차표, 따로 살까요? 해운대 스카이캡슐(2~4인실 5만~6만 원)과 해변열차(인당 8천~1.6만 원)는 2인 직행 복귀 시 개별 구매(6.6만 원)가 패키지(7.3만 원)보다 7,000원 싸지만 중간 하차 횟수가 늘면 역전됩니다. 인원별 최저가 조합을 비교하세요. [Baseline: 개별 구매 합계: 66,000원 | 열차 승차 지점: 청사포 · Cheongsapo | 구성: 50,000원 + 8,000원 × 2명 | 패키지 합계: 73,000원 · 캡슐 편도와 열차 모든역 | 비용 차이: 개별 구매가 7,000원 저렴 | 비교 조건: 패키지는 선택한 열차표보다 이용 범위가 넓습니다.] (Query Params: capsule_dir, group_size, return_ride, train_fare, capsule_fare, package_fare)",
+           "content_text": "캡슐 한 대와 돌아오는 열차표, 따로 살까요? 해운대 스카이캡슐(2~4인실 5만~6만 원)과 해변열차(인당 8천~1.6만 원)는 2인 직행 복귀 시 개별 구매(6.6만 원)가 패키지(7.3만 원)보다 7,000원 싸지만 중간 하차 횟수가 늘면 역전됩니다. 인원별 최저가 조합을 비교하세요. [Baseline: 개별 구매 합계: 66,000원 | 열차 승차 지점: 청사포 · Cheongsapo | 구성: 50,000원 + 8,000원 × 2명 | 패키지 합계: 73,000원 · 캡슐 편도와 열차 모든역 | 비용 차이: 개별 구매가 7,000원 저렴 | 비교 조건: 패키지는 선택한 열차표보다 이용 범위가 넓습니다.] (Query Params: capsule_dir, group_size, return_ride, train_fare, capsule_fare, package_fare)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e캡슐 한 대와 돌아오는 열차표, 따로 살까요?\u003c/strong\u003e 해운대 스카이캡슐(2~4인실 5만~6만 원)과 해변열차(인당 8천~1.6만 원)는 2인 직행 복귀 시 개별 구매(6.6만 원)가 패키지(7.3만 원)보다 7,000원 싸지만 중간 하차 횟수가 늘면 역전됩니다. 인원별 최저가 조합을 비교하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e개별 구매 합계: 66,000원\u003c/li\u003e\u003cli\u003e열차 승차 지점: 청사포 · Cheongsapo\u003c/li\u003e\u003cli\u003e구성: 50,000원 + 8,000원 × 2명\u003c/li\u003e\u003cli\u003e패키지 합계: 73,000원 · 캡슐 편도와 열차 모든역\u003c/li\u003e\u003cli\u003e비용 차이: 개별 구매가 7,000원 저렴\u003c/li\u003e\u003cli\u003e비교 조건: 패키지는 선택한 열차표보다 이용 범위가 넓습니다.\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003ecapsule_dir, group_size, return_ride, train_fare, capsule_fare, package_fare\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/haeundae-capsule-fare.html?capsule_dir=0&amp;group_size=0&amp;return_ride=0&amp;train_fare=0&amp;capsule_fare=0&amp;package_fare=0&amp;compare=1\"\u003e해운대 왕복표 · 해운대 캡슐과 열차 조합 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/haeundae-capsule-fare.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "방한여행",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/jagalchi-bill-split.html",
+           "url": "https://minstar.github.io/haru-tools/jagalchi-bill-split.html",
+           "external_url": "https://minstar.github.io/haru-tools/jagalchi-bill-split.html?price_unit=0&quoted_price=40000&weight_g=1250&group_size=3&table_fee_pp=4000&cook_fee=10000&other_fee=0&compare=1",
+           "title": "자갈치 한 상 · 자갈치시장 일행별 예상 결제액",
+           "summary": "회 한 접시에 상차림까지, 각자 얼마죠? 자갈치시장은 1층 활어 무게값(1kg당 vs 100g당 호가 구분 필수) 외에 2층 초장집 인당 상차림비(4,000원)와 매운탕·찜 조리비가 추가돼 총 결제액이 달라집니다. 그램 수·인원별 1원 단위 분담액과 한영 확인 카드를 계산하세요. [Baseline: 일행 총액: 72,000원 | 생선값: 50,000원 · 1,250g | 상차림과 기타: 12,000원 + 10,000원 | 원 단위 분담: 각자 24,000원 | 결제 전 질문: 상차림과 조리비까지 모두 72,000원인가요? | Confirm the total: Is it KRW 72,000 in total, including table and cooking fees?] (Query Params: price_unit, quoted_price, weight_g, group_size, table_fee_pp, cook_fee, other_fee)",
+           "content_text": "회 한 접시에 상차림까지, 각자 얼마죠? 자갈치시장은 1층 활어 무게값(1kg당 vs 100g당 호가 구분 필수) 외에 2층 초장집 인당 상차림비(4,000원)와 매운탕·찜 조리비가 추가돼 총 결제액이 달라집니다. 그램 수·인원별 1원 단위 분담액과 한영 확인 카드를 계산하세요. [Baseline: 일행 총액: 72,000원 | 생선값: 50,000원 · 1,250g | 상차림과 기타: 12,000원 + 10,000원 | 원 단위 분담: 각자 24,000원 | 결제 전 질문: 상차림과 조리비까지 모두 72,000원인가요? | Confirm the total: Is it KRW 72,000 in total, including table and cooking fees?] (Query Params: price_unit, quoted_price, weight_g, group_size, table_fee_pp, cook_fee, other_fee)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003e회 한 접시에 상차림까지, 각자 얼마죠?\u003c/strong\u003e 자갈치시장은 1층 활어 무게값(1kg당 vs 100g당 호가 구분 필수) 외에 2층 초장집 인당 상차림비(4,000원)와 매운탕·찜 조리비가 추가돼 총 결제액이 달라집니다. 그램 수·인원별 1원 단위 분담액과 한영 확인 카드를 계산하세요.\u003c/p\u003e\u003cul\u003e\u003cli\u003e일행 총액: 72,000원\u003c/li\u003e\u003cli\u003e생선값: 50,000원 · 1,250g\u003c/li\u003e\u003cli\u003e상차림과 기타: 12,000원 + 10,000원\u003c/li\u003e\u003cli\u003e원 단위 분담: 각자 24,000원\u003c/li\u003e\u003cli\u003e결제 전 질문: 상차림과 조리비까지 모두 72,000원인가요?\u003c/li\u003e\u003cli\u003eConfirm the total: Is it KRW 72,000 in total, including table and cooking fees?\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003eprice_unit, quoted_price, weight_g, group_size, table_fee_pp, cook_fee, other_fee\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/jagalchi-bill-split.html?price_unit=0&amp;quoted_price=40000&amp;weight_g=1250&amp;group_size=3&amp;table_fee_pp=4000&amp;cook_fee=10000&amp;other_fee=0&amp;compare=1\"\u003e자갈치 한 상 · 자갈치시장 일행별 예상 결제액 (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/jagalchi-bill-split.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "ko",
+           "tags": [
+                  "calculator",
+                  "방한여행",
+                  "ko",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/seoul-home-fee.html",
+           "url": "https://minstar.github.io/haru-tools/en/seoul-home-fee.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/seoul-home-fee.html?deposit=10000000&monthly_rent=650000&quoted_fee=300000&compare=1",
+           "title": "Seoul Real Estate Brokerage Fee (Bokbi) Cap Calculator · Jeonse & Wolse Rates | Haru Tools",
+           "summary": "Is your Seoul realtor’s brokerage fee quote within the legal cap? Seoul lease caps convert rent at ×100 (×70 under 50M KRW) with 0.3%–0.6% tiers and 200k/300k KRW limits. Check your realtor’s Bokbi quote against the cap. [Baseline: Max Statutory Fee (Excl. VAT): 300,000 KRW | Converted Transaction Value: 75,000,000 KRW | Conversion Formula: Deposit + Monthly Rent × 100 | Statutory Rate Cap: 0.4% | Tier Hard Cap: 300,000 KRW | Quoted Fee − Statutory Cap: 0 KRW] (Query Params: deposit, monthly_rent, quoted_fee)",
+           "content_text": "Is your Seoul realtor’s brokerage fee quote within the legal cap? Seoul lease caps convert rent at ×100 (×70 under 50M KRW) with 0.3%–0.6% tiers and 200k/300k KRW limits. Check your realtor’s Bokbi quote against the cap. [Baseline: Max Statutory Fee (Excl. VAT): 300,000 KRW | Converted Transaction Value: 75,000,000 KRW | Conversion Formula: Deposit + Monthly Rent × 100 | Statutory Rate Cap: 0.4% | Tier Hard Cap: 300,000 KRW | Quoted Fee − Statutory Cap: 0 KRW] (Query Params: deposit, monthly_rent, quoted_fee)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eIs your Seoul realtor’s brokerage fee quote within the legal cap?\u003c/strong\u003e Seoul lease caps convert rent at ×100 (×70 under 50M KRW) with 0.3%–0.6% tiers and 200k/300k KRW limits. Check your realtor’s Bokbi quote against the cap.\u003c/p\u003e\u003cul\u003e\u003cli\u003eMax Statutory Fee (Excl. VAT): 300,000 KRW\u003c/li\u003e\u003cli\u003eConverted Transaction Value: 75,000,000 KRW\u003c/li\u003e\u003cli\u003eConversion Formula: Deposit + Monthly Rent × 100\u003c/li\u003e\u003cli\u003eStatutory Rate Cap: 0.4%\u003c/li\u003e\u003cli\u003eTier Hard Cap: 300,000 KRW\u003c/li\u003e\u003cli\u003eQuoted Fee − Statutory Cap: 0 KRW\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003edeposit, monthly_rent, quoted_fee\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/seoul-home-fee.html?deposit=10000000&amp;monthly_rent=650000&amp;quoted_fee=300000&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/seoul-home-fee.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "Korea Inbound Travel",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/rent-exchange.html",
+           "url": "https://minstar.github.io/haru-tools/en/rent-exchange.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/rent-exchange.html?low_deposit=10000000&high_rent=750000&high_deposit=30000000&low_rent=660000&compare_rate=4&stay_months=24&compare=1",
+           "title": "Korea Jeonse-to-Wolse Deposit Conversion Rate Calculator · Fair Rent Split | Haru Tools",
+           "summary": "If you put down 10M KRW more deposit, how much should your monthly Wolse drop? A 90k KRW/mo cut for +20M KRW deposit yields 5.4%/yr, flipping against your loan rate or 15%–17% rent tax credit. Compare your two Korean lease offers. [Baseline: Implied Annual Conversion Rate: 5.4% | Extra Deposit Committed: 20,000,000 KRW | Monthly Rent Reduction: 90,000 KRW | Spread vs. Benchmark Rate: 1.4%p | Equivalent Rent at Benchmark Rate: 683,333 KRW | Total Rent Saved Over Lease: 2,160,000 KRW] (Query Params: low_deposit, high_rent, high_deposit, low_rent, compare_rate, stay_months)",
+           "content_text": "If you put down 10M KRW more deposit, how much should your monthly Wolse drop? A 90k KRW/mo cut for +20M KRW deposit yields 5.4%/yr, flipping against your loan rate or 15%–17% rent tax credit. Compare your two Korean lease offers. [Baseline: Implied Annual Conversion Rate: 5.4% | Extra Deposit Committed: 20,000,000 KRW | Monthly Rent Reduction: 90,000 KRW | Spread vs. Benchmark Rate: 1.4%p | Equivalent Rent at Benchmark Rate: 683,333 KRW | Total Rent Saved Over Lease: 2,160,000 KRW] (Query Params: low_deposit, high_rent, high_deposit, low_rent, compare_rate, stay_months)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eIf you put down 10M KRW more deposit, how much should your monthly Wolse drop?\u003c/strong\u003e A 90k KRW/mo cut for +20M KRW deposit yields 5.4%/yr, flipping against your loan rate or 15%–17% rent tax credit. Compare your two Korean lease offers.\u003c/p\u003e\u003cul\u003e\u003cli\u003eImplied Annual Conversion Rate: 5.4%\u003c/li\u003e\u003cli\u003eExtra Deposit Committed: 20,000,000 KRW\u003c/li\u003e\u003cli\u003eMonthly Rent Reduction: 90,000 KRW\u003c/li\u003e\u003cli\u003eSpread vs. Benchmark Rate: 1.4%p\u003c/li\u003e\u003cli\u003eEquivalent Rent at Benchmark Rate: 683,333 KRW\u003c/li\u003e\u003cli\u003eTotal Rent Saved Over Lease: 2,160,000 KRW\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003elow_deposit, high_rent, high_deposit, low_rent, compare_rate, stay_months\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/rent-exchange.html?low_deposit=10000000&amp;high_rent=750000&amp;high_deposit=30000000&amp;low_rent=660000&amp;compare_rate=4&amp;stay_months=24&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/rent-exchange.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "Korea Inbound Travel",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/seoul-transfer-cost.html",
+           "url": "https://minstar.github.io/haru-tools/en/seoul-transfer-cost.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/seoul-transfer-cost.html?card_type=0&max_base_fare=1550&oneway_km=17&commute_days_a=20&commute_days_b=12&riders=1&compare=1",
+           "title": "Seoul Commuter Transit Cost Calculator · Monthly Climate Card vs. K-Pass vs. T-money | Haru Tools",
+           "summary": "Working hybrid in Seoul—should you buy a 30-Day Climate Card, K-Pass, or pay per ride? Seoul fares (+100 KRW/5 km over 10 km) drop from 70k to 42k KRW/mo on hybrid schedules, flipping Climate Card (62k) vs. K-Pass (20%–30% off) break-even. [Baseline: Schedule A Monthly Pay-Per-Ride: 70,000 KRW | Schedule B Monthly Pay-Per-Ride: 42,000 KRW | Schedule Difference (A − B): 28,000 KRW | One-Way Integrated Fare (1 Rider): 1,750 KRW | Distance Surcharge (\u003e10 km): 2 blocks × 100 KRW | Daily Round-Trip (All Riders): 3,500 KRW] (Query Params: card_type, max_base_fare, oneway_km, commute_days_a, commute_days_b, riders)",
+           "content_text": "Working hybrid in Seoul—should you buy a 30-Day Climate Card, K-Pass, or pay per ride? Seoul fares (+100 KRW/5 km over 10 km) drop from 70k to 42k KRW/mo on hybrid schedules, flipping Climate Card (62k) vs. K-Pass (20%–30% off) break-even. [Baseline: Schedule A Monthly Pay-Per-Ride: 70,000 KRW | Schedule B Monthly Pay-Per-Ride: 42,000 KRW | Schedule Difference (A − B): 28,000 KRW | One-Way Integrated Fare (1 Rider): 1,750 KRW | Distance Surcharge (\u003e10 km): 2 blocks × 100 KRW | Daily Round-Trip (All Riders): 3,500 KRW] (Query Params: card_type, max_base_fare, oneway_km, commute_days_a, commute_days_b, riders)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eWorking hybrid in Seoul—should you buy a 30-Day Climate Card, K-Pass, or pay per ride?\u003c/strong\u003e Seoul fares (+100 KRW/5 km over 10 km) drop from 70k to 42k KRW/mo on hybrid schedules, flipping Climate Card (62k) vs. K-Pass (20%–30% off) break-even.\u003c/p\u003e\u003cul\u003e\u003cli\u003eSchedule A Monthly Pay-Per-Ride: 70,000 KRW\u003c/li\u003e\u003cli\u003eSchedule B Monthly Pay-Per-Ride: 42,000 KRW\u003c/li\u003e\u003cli\u003eSchedule Difference (A − B): 28,000 KRW\u003c/li\u003e\u003cli\u003eOne-Way Integrated Fare (1 Rider): 1,750 KRW\u003c/li\u003e\u003cli\u003eDistance Surcharge (&gt;10 km): 2 blocks × 100 KRW\u003c/li\u003e\u003cli\u003eDaily Round-Trip (All Riders): 3,500 KRW\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003ecard_type, max_base_fare, oneway_km, commute_days_a, commute_days_b, riders\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/seoul-transfer-cost.html?card_type=0&amp;max_base_fare=1550&amp;oneway_km=17&amp;commute_days_a=20&amp;commute_days_b=12&amp;riders=1&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/seoul-transfer-cost.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "Korea Inbound Travel",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/museum-last-entry.html",
+           "url": "https://minstar.github.io/haru-tools/en/museum-last-entry.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/museum-last-entry.html?visit_date=today%2B0&arr_time=15%3A40&prep_min=15&per_gallery_min=35&rest_move_min=15&compare=1",
+           "title": "National Museum of Korea Late Entry & Hours Planner · Wed/Sat Night Opening | Haru Tools",
+           "summary": "Arriving at the National Museum of Korea late in the day—how many galleries can you see? National Museum of Korea closes at 17:30 (17:00 cutoff) vs. 21:00 Wed/Sat. Test your arrival time for net viewing minutes and priority galleries. [Baseline: Usable Gallery Viewing Time: 70 min | Last Permanent Hall Entry: 17:00 | Margin Before Last Entry: 65 min before cutoff | Gallery Exit Announcement: 17:20 | Priority Galleries You Can Fit: 2 galleries] (Query Params: visit_date, arr_time, prep_min, per_gallery_min, rest_move_min)",
+           "content_text": "Arriving at the National Museum of Korea late in the day—how many galleries can you see? National Museum of Korea closes at 17:30 (17:00 cutoff) vs. 21:00 Wed/Sat. Test your arrival time for net viewing minutes and priority galleries. [Baseline: Usable Gallery Viewing Time: 70 min | Last Permanent Hall Entry: 17:00 | Margin Before Last Entry: 65 min before cutoff | Gallery Exit Announcement: 17:20 | Priority Galleries You Can Fit: 2 galleries] (Query Params: visit_date, arr_time, prep_min, per_gallery_min, rest_move_min)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eArriving at the National Museum of Korea late in the day—how many galleries can you see?\u003c/strong\u003e National Museum of Korea closes at 17:30 (17:00 cutoff) vs. 21:00 Wed/Sat. Test your arrival time for net viewing minutes and priority galleries.\u003c/p\u003e\u003cul\u003e\u003cli\u003eUsable Gallery Viewing Time: 70 min\u003c/li\u003e\u003cli\u003eLast Permanent Hall Entry: 17:00\u003c/li\u003e\u003cli\u003eMargin Before Last Entry: 65 min before cutoff\u003c/li\u003e\u003cli\u003eGallery Exit Announcement: 17:20\u003c/li\u003e\u003cli\u003ePriority Galleries You Can Fit: 2 galleries\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003evisit_date, arr_time, prep_min, per_gallery_min, rest_move_min\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/museum-last-entry.html?visit_date=today%2B0&amp;arr_time=15%3A40&amp;prep_min=15&amp;per_gallery_min=35&amp;rest_move_min=15&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/museum-last-entry.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "Korea Inbound Travel",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/seoul-bag-fit.html",
+           "url": "https://minstar.github.io/haru-tools/en/seoul-bag-fit.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/seoul-bag-fit.html?bag_w_cm=39&bag_h_cm=57&bag_d_cm=25&locker_w_cm=50&locker_h_cm=44&locker_d_cm=70&duration_min=185&hourly_fee=1000&flat_fee=5000&compare=1",
+           "title": "Seoul Station Luggage Locker Size & Fee Checker · 3D Suitcase Fit vs. Flat Storage | Haru Tools",
+           "summary": "Will my suitcase fit in a Seoul Station locker if I lay it flat? A 57 cm bag fits a 50×44×70 cm Seoul Station locker rotated 90° (11 cm spare), while hourly fees flip vs. flat counters by hours. Test your 3D bag fit. [Baseline: Single Bag Fit: Fits inside when rotated 90° | Tightest Side Clearance: 11 cm spare | Hourly Locker Estimate: 4,000 KRW · billed as 4 hours | Hourly vs. Flat Storage: Hourly is cheaper by 1,000 KRW | Show Staff (Korean + English): 이 캐리어가 보관함 문으로 들어갈까요? — Will this suitcase fit through the locker door?] (Query Params: bag_w_cm, bag_h_cm, bag_d_cm, locker_w_cm, locker_h_cm, locker_d_cm, duration_min, hourly_fee, flat_fee)",
+           "content_text": "Will my suitcase fit in a Seoul Station locker if I lay it flat? A 57 cm bag fits a 50×44×70 cm Seoul Station locker rotated 90° (11 cm spare), while hourly fees flip vs. flat counters by hours. Test your 3D bag fit. [Baseline: Single Bag Fit: Fits inside when rotated 90° | Tightest Side Clearance: 11 cm spare | Hourly Locker Estimate: 4,000 KRW · billed as 4 hours | Hourly vs. Flat Storage: Hourly is cheaper by 1,000 KRW | Show Staff (Korean + English): 이 캐리어가 보관함 문으로 들어갈까요? — Will this suitcase fit through the locker door?] (Query Params: bag_w_cm, bag_h_cm, bag_d_cm, locker_w_cm, locker_h_cm, locker_d_cm, duration_min, hourly_fee, flat_fee)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eWill my suitcase fit in a Seoul Station locker if I lay it flat?\u003c/strong\u003e A 57 cm bag fits a 50×44×70 cm Seoul Station locker rotated 90° (11 cm spare), while hourly fees flip vs. flat counters by hours. Test your 3D bag fit.\u003c/p\u003e\u003cul\u003e\u003cli\u003eSingle Bag Fit: Fits inside when rotated 90°\u003c/li\u003e\u003cli\u003eTightest Side Clearance: 11 cm spare\u003c/li\u003e\u003cli\u003eHourly Locker Estimate: 4,000 KRW · billed as 4 hours\u003c/li\u003e\u003cli\u003eHourly vs. Flat Storage: Hourly is cheaper by 1,000 KRW\u003c/li\u003e\u003cli\u003eShow Staff (Korean + English): 이 캐리어가 보관함 문으로 들어갈까요? — Will this suitcase fit through the locker door?\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003ebag_w_cm, bag_h_cm, bag_d_cm, locker_w_cm, locker_h_cm, locker_d_cm, duration_min, hourly_fee, flat_fee\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/seoul-bag-fit.html?bag_w_cm=39&amp;bag_h_cm=57&amp;bag_d_cm=25&amp;locker_w_cm=50&amp;locker_h_cm=44&amp;locker_d_cm=70&amp;duration_min=185&amp;hourly_fee=1000&amp;flat_fee=5000&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/seoul-bag-fit.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "Korea Inbound Travel",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/gwangjang-order-card.html",
+           "url": "https://minstar.github.io/haru-tools/en/gwangjang-order-card.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/gwangjang-order-card.html?dish=0&qty=2&dining_mode=0&ask_topic=0&compare=1",
+           "title": "Gwangjang Market Korean Order Card · Bilingual Street Food & Ingredient Phrases | Haru Tools",
+           "summary": "How do I order at Gwangjang Market—and check ingredients in Korean? Gwangjang Market dishes use specific Korean counters (jang, geureut, inbun) and often hide pork or seafood. Generate a Hangul allergy and stall order card. [Baseline: Ask Vendor First (Korean): 돼지고기가 들어가나요? (Dwaeji-gogi-ga deureo-ganayo?) | Question Meaning: Does this contain pork? | Show the Vendor (Korean): 빈대떡 두 장 주세요. 여기서 먹을게요. | Pronunciation & English: Bindaetteok du jang juseyo. Yeogiseo meogeulgeyo. — 2 mung bean pancakes, please. We’ll eat here. | Ingredient & Stall Note: Soonheenae’s classic mung bean pancake contains minced pork (순희네 녹두빈대떡 돼지고기 포함).] (Query Params: dish, qty, dining_mode, ask_topic)",
+           "content_text": "How do I order at Gwangjang Market—and check ingredients in Korean? Gwangjang Market dishes use specific Korean counters (jang, geureut, inbun) and often hide pork or seafood. Generate a Hangul allergy and stall order card. [Baseline: Ask Vendor First (Korean): 돼지고기가 들어가나요? (Dwaeji-gogi-ga deureo-ganayo?) | Question Meaning: Does this contain pork? | Show the Vendor (Korean): 빈대떡 두 장 주세요. 여기서 먹을게요. | Pronunciation & English: Bindaetteok du jang juseyo. Yeogiseo meogeulgeyo. — 2 mung bean pancakes, please. We’ll eat here. | Ingredient & Stall Note: Soonheenae’s classic mung bean pancake contains minced pork (순희네 녹두빈대떡 돼지고기 포함).] (Query Params: dish, qty, dining_mode, ask_topic)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eHow do I order at Gwangjang Market—and check ingredients in Korean?\u003c/strong\u003e Gwangjang Market dishes use specific Korean counters (jang, geureut, inbun) and often hide pork or seafood. Generate a Hangul allergy and stall order card.\u003c/p\u003e\u003cul\u003e\u003cli\u003eAsk Vendor First (Korean): 돼지고기가 들어가나요? (Dwaeji-gogi-ga deureo-ganayo?)\u003c/li\u003e\u003cli\u003eQuestion Meaning: Does this contain pork?\u003c/li\u003e\u003cli\u003eShow the Vendor (Korean): 빈대떡 두 장 주세요. 여기서 먹을게요.\u003c/li\u003e\u003cli\u003ePronunciation &amp; English: Bindaetteok du jang juseyo. Yeogiseo meogeulgeyo. — 2 mung bean pancakes, please. We’ll eat here.\u003c/li\u003e\u003cli\u003eIngredient &amp; Stall Note: Soonheenae’s classic mung bean pancake contains minced pork (순희네 녹두빈대떡 돼지고기 포함).\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003edish, qty, dining_mode, ask_topic\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/gwangjang-order-card.html?dish=0&amp;qty=2&amp;dining_mode=0&amp;ask_topic=0&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/gwangjang-order-card.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "Korea Inbound Travel",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/incheon-transit-window.html",
+           "url": "https://minstar.github.io/haru-tools/en/incheon-transit-window.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/incheon-transit-window.html?terminal=0&arr_time=07%3A15&dep_time=18%3A40&dep_day=0&tour_start=10%3A00&tour_day=0&tour_dur_min=240&clear_min=85&reboard_min=180&compare=1",
+           "title": "Incheon Airport Free Transit Tour Planner · Layover Buffer & Desk Cutoff | Haru Tools",
+           "summary": "Can I squeeze in an Incheon layover tour between my two flights? Free Incheon Transit Tours (under 24h layover) require T1/T2 desk check-in 30 min prior plus a 2–3h re-boarding buffer. Test if your flight times fit. [Baseline: Total Layover Window: 11h 25m | Desk Check-In Deadline: 09:30 · 50 min buffer | Expected Airport Return: 14:00 | Buffer After Re-Boarding Prep: 100 min buffer | Transit Tour Desk Location: T1 1F Arrivals (Landside), Booths 19–20 near Exits 1–2 | Required Documents: Passport + both inbound & onward boarding passes] (Query Params: terminal, arr_time, dep_time, dep_day, tour_start, tour_day, tour_dur_min, clear_min, reboard_min)",
+           "content_text": "Can I squeeze in an Incheon layover tour between my two flights? Free Incheon Transit Tours (under 24h layover) require T1/T2 desk check-in 30 min prior plus a 2–3h re-boarding buffer. Test if your flight times fit. [Baseline: Total Layover Window: 11h 25m | Desk Check-In Deadline: 09:30 · 50 min buffer | Expected Airport Return: 14:00 | Buffer After Re-Boarding Prep: 100 min buffer | Transit Tour Desk Location: T1 1F Arrivals (Landside), Booths 19–20 near Exits 1–2 | Required Documents: Passport + both inbound & onward boarding passes] (Query Params: terminal, arr_time, dep_time, dep_day, tour_start, tour_day, tour_dur_min, clear_min, reboard_min)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eCan I squeeze in an Incheon layover tour between my two flights?\u003c/strong\u003e Free Incheon Transit Tours (under 24h layover) require T1/T2 desk check-in 30 min prior plus a 2–3h re-boarding buffer. Test if your flight times fit.\u003c/p\u003e\u003cul\u003e\u003cli\u003eTotal Layover Window: 11h 25m\u003c/li\u003e\u003cli\u003eDesk Check-In Deadline: 09:30 · 50 min buffer\u003c/li\u003e\u003cli\u003eExpected Airport Return: 14:00\u003c/li\u003e\u003cli\u003eBuffer After Re-Boarding Prep: 100 min buffer\u003c/li\u003e\u003cli\u003eTransit Tour Desk Location: T1 1F Arrivals (Landside), Booths 19–20 near Exits 1–2\u003c/li\u003e\u003cli\u003eRequired Documents: Passport + both inbound &amp; onward boarding passes\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003eterminal, arr_time, dep_time, dep_day, tour_start, tour_day, tour_dur_min, clear_min, reboard_min\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/incheon-transit-window.html?terminal=0&amp;arr_time=07%3A15&amp;dep_time=18%3A40&amp;dep_day=0&amp;tour_start=10%3A00&amp;tour_day=0&amp;tour_dur_min=240&amp;clear_min=85&amp;reboard_min=180&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/incheon-transit-window.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "Korea Inbound Travel",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/busan-loop-return.html",
+           "url": "https://minstar.github.io/haru-tools/en/busan-loop-return.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/busan-loop-return.html?stop_id=0&depart_time=10%3A00&stay_min=65&return_goal=18%3A00&buffer_min=25&compare=1",
+           "title": "Busan City Tour Bus Hop-Off Planner · Red, Green & Orange Loop KTX Return Calculator | Haru Tools",
+           "summary": "Where can I hop off the Busan City Tour Bus and still make it back to Busan Station? Busan City Tour loops run 130 min on 50–80 min headways (closed Mon/Tue), so one missed bus risks your KTX. Check your max coastal stay and return pickup. [Baseline: Tour Loop Line: Red Line | Busan Station Outbound & Drop-Off: Departs 10:35 · Arrives 11:40 | Next Return Bus Pickup: 13:30 | Back at Busan Station: 14:35 · 180 min buffer | Max Stay Within Target: 260 min · incl. stop wait time | Switching Loop Lines: Transfer to Green Line at Yonghoman or Peace Park] (Query Params: stop_id, depart_time, stay_min, return_goal, buffer_min)",
+           "content_text": "Where can I hop off the Busan City Tour Bus and still make it back to Busan Station? Busan City Tour loops run 130 min on 50–80 min headways (closed Mon/Tue), so one missed bus risks your KTX. Check your max coastal stay and return pickup. [Baseline: Tour Loop Line: Red Line | Busan Station Outbound & Drop-Off: Departs 10:35 · Arrives 11:40 | Next Return Bus Pickup: 13:30 | Back at Busan Station: 14:35 · 180 min buffer | Max Stay Within Target: 260 min · incl. stop wait time | Switching Loop Lines: Transfer to Green Line at Yonghoman or Peace Park] (Query Params: stop_id, depart_time, stay_min, return_goal, buffer_min)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eWhere can I hop off the Busan City Tour Bus and still make it back to Busan Station?\u003c/strong\u003e Busan City Tour loops run 130 min on 50–80 min headways (closed Mon/Tue), so one missed bus risks your KTX. Check your max coastal stay and return pickup.\u003c/p\u003e\u003cul\u003e\u003cli\u003eTour Loop Line: Red Line\u003c/li\u003e\u003cli\u003eBusan Station Outbound &amp; Drop-Off: Departs 10:35 · Arrives 11:40\u003c/li\u003e\u003cli\u003eNext Return Bus Pickup: 13:30\u003c/li\u003e\u003cli\u003eBack at Busan Station: 14:35 · 180 min buffer\u003c/li\u003e\u003cli\u003eMax Stay Within Target: 260 min · incl. stop wait time\u003c/li\u003e\u003cli\u003eSwitching Loop Lines: Transfer to Green Line at Yonghoman or Peace Park\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003estop_id, depart_time, stay_min, return_goal, buffer_min\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/busan-loop-return.html?stop_id=0&amp;depart_time=10%3A00&amp;stay_min=65&amp;return_goal=18%3A00&amp;buffer_min=25&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/busan-loop-return.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "Korea Inbound Travel",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/haeundae-capsule-fare.html",
+           "url": "https://minstar.github.io/haru-tools/en/haeundae-capsule-fare.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/haeundae-capsule-fare.html?capsule_dir=0&group_size=0&return_ride=0&train_fare=0&capsule_fare=0&package_fare=0&compare=1",
+           "title": "Haeundae Blueline Park Sky Capsule & Beach Train Fare Calculator · Separate vs. Package | Haru Tools",
+           "summary": "Should we buy our Sky Capsule and return Beach Train tickets separately or as a package? Separate Haeundae Sky Capsule (50k–60k/cabin) + 1 Beach Train (8k/guest) saves 7,000 KRW for two vs. 73k combo, flipping on hop-offs. Check your group. [Baseline: Separate Tickets Total: 66,000 KRW | Beach Train Boarding Stop: Cheongsapo Station | Separate Cost Breakdown: 50,000 KRW cabin + 8,000 KRW × 2 guests | Combo Package Total: 73,000 KRW · One-way Capsule + All-Stations Train | Price Difference: Separate tickets save 7,000 KRW | Coverage Comparison: Package includes wider All-Stations Beach Train access.] (Query Params: capsule_dir, group_size, return_ride, train_fare, capsule_fare, package_fare)",
+           "content_text": "Should we buy our Sky Capsule and return Beach Train tickets separately or as a package? Separate Haeundae Sky Capsule (50k–60k/cabin) + 1 Beach Train (8k/guest) saves 7,000 KRW for two vs. 73k combo, flipping on hop-offs. Check your group. [Baseline: Separate Tickets Total: 66,000 KRW | Beach Train Boarding Stop: Cheongsapo Station | Separate Cost Breakdown: 50,000 KRW cabin + 8,000 KRW × 2 guests | Combo Package Total: 73,000 KRW · One-way Capsule + All-Stations Train | Price Difference: Separate tickets save 7,000 KRW | Coverage Comparison: Package includes wider All-Stations Beach Train access.] (Query Params: capsule_dir, group_size, return_ride, train_fare, capsule_fare, package_fare)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eShould we buy our Sky Capsule and return Beach Train tickets separately or as a package?\u003c/strong\u003e Separate Haeundae Sky Capsule (50k–60k/cabin) + 1 Beach Train (8k/guest) saves 7,000 KRW for two vs. 73k combo, flipping on hop-offs. Check your group.\u003c/p\u003e\u003cul\u003e\u003cli\u003eSeparate Tickets Total: 66,000 KRW\u003c/li\u003e\u003cli\u003eBeach Train Boarding Stop: Cheongsapo Station\u003c/li\u003e\u003cli\u003eSeparate Cost Breakdown: 50,000 KRW cabin + 8,000 KRW × 2 guests\u003c/li\u003e\u003cli\u003eCombo Package Total: 73,000 KRW · One-way Capsule + All-Stations Train\u003c/li\u003e\u003cli\u003ePrice Difference: Separate tickets save 7,000 KRW\u003c/li\u003e\u003cli\u003eCoverage Comparison: Package includes wider All-Stations Beach Train access.\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003ecapsule_dir, group_size, return_ride, train_fare, capsule_fare, package_fare\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/haeundae-capsule-fare.html?capsule_dir=0&amp;group_size=0&amp;return_ride=0&amp;train_fare=0&amp;capsule_fare=0&amp;package_fare=0&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/haeundae-capsule-fare.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "Korea Inbound Travel",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/jagalchi-bill-split.html",
+           "url": "https://minstar.github.io/haru-tools/en/jagalchi-bill-split.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/jagalchi-bill-split.html?price_unit=0&quoted_price=40000&weight_g=1250&group_size=3&table_fee_pp=4000&cook_fee=10000&other_fee=0&compare=1",
+           "title": "Busan Jagalchi Market Seafood Bill Calculator · Per-100g/1kg Price, Table Fee & Vendor Card | Haru Tools",
+           "summary": "Fresh sashimi downstairs plus table fees upstairs—what does each person owe? Jagalchi Market adds 2F table fees (4k–5k KRW/guest) and 10k–15k cooking onto 1F per-kg or 100g fish quotes. Split per-person KRW and show a Hangul card. [Baseline: Total Group Bill: 72,000 KRW | 1F Seafood Subtotal: 50,000 KRW · 1,250 g | 2F Table & Cooking Extras: 12,000 KRW table + 10,000 KRW cooking/drinks | Exact Split per Guest: 24,000 KRW each | Show Vendor (Korean): 상차림과 조리비까지 모두 72,000원인가요? (Sangcharim-gwa joribi-kkaji modu 72,000-won-ingayo?) | English Confirmation: Is it KRW 72,000 in total, including table and cooking fees?] (Query Params: price_unit, quoted_price, weight_g, group_size, table_fee_pp, cook_fee, other_fee)",
+           "content_text": "Fresh sashimi downstairs plus table fees upstairs—what does each person owe? Jagalchi Market adds 2F table fees (4k–5k KRW/guest) and 10k–15k cooking onto 1F per-kg or 100g fish quotes. Split per-person KRW and show a Hangul card. [Baseline: Total Group Bill: 72,000 KRW | 1F Seafood Subtotal: 50,000 KRW · 1,250 g | 2F Table & Cooking Extras: 12,000 KRW table + 10,000 KRW cooking/drinks | Exact Split per Guest: 24,000 KRW each | Show Vendor (Korean): 상차림과 조리비까지 모두 72,000원인가요? (Sangcharim-gwa joribi-kkaji modu 72,000-won-ingayo?) | English Confirmation: Is it KRW 72,000 in total, including table and cooking fees?] (Query Params: price_unit, quoted_price, weight_g, group_size, table_fee_pp, cook_fee, other_fee)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eFresh sashimi downstairs plus table fees upstairs—what does each person owe?\u003c/strong\u003e Jagalchi Market adds 2F table fees (4k–5k KRW/guest) and 10k–15k cooking onto 1F per-kg or 100g fish quotes. Split per-person KRW and show a Hangul card.\u003c/p\u003e\u003cul\u003e\u003cli\u003eTotal Group Bill: 72,000 KRW\u003c/li\u003e\u003cli\u003e1F Seafood Subtotal: 50,000 KRW · 1,250 g\u003c/li\u003e\u003cli\u003e2F Table &amp; Cooking Extras: 12,000 KRW table + 10,000 KRW cooking/drinks\u003c/li\u003e\u003cli\u003eExact Split per Guest: 24,000 KRW each\u003c/li\u003e\u003cli\u003eShow Vendor (Korean): 상차림과 조리비까지 모두 72,000원인가요? (Sangcharim-gwa joribi-kkaji modu 72,000-won-ingayo?)\u003c/li\u003e\u003cli\u003eEnglish Confirmation: Is it KRW 72,000 in total, including table and cooking fees?\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003eprice_unit, quoted_price, weight_g, group_size, table_fee_pp, cook_fee, other_fee\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/jagalchi-bill-split.html?price_unit=0&amp;quoted_price=40000&amp;weight_g=1250&amp;group_size=3&amp;table_fee_pp=4000&amp;cook_fee=10000&amp;other_fee=0&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/jagalchi-bill-split.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "Korea Inbound Travel",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/temple-stay-packing.html",
+           "url": "https://minstar.github.io/haru-tools/en/temple-stay-packing.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/temple-stay-packing.html?checkin_date=today%2B0&checkin_time=15%3A00&travel_min=145&buffer_min=20&nights=1&towel_policy=2&compare=1",
+           "title": "Korea Templestay Departure Countdown & Packing Checklist · Etiquette & Gear | Haru Tools",
+           "summary": "What time should you leave to reach the mountain temple gate unhurried? Korean Templestays supply Suryeonbok uniforms (15:00 check-in) yet require Dharma-hall socks, toiletries, and rural trail buffers. Plan departure and gear. [Baseline: Target Departure Time: 2026-12-29 12:15 | Program Span: 1 night, 2 days · Check-out 2026-12-30 | Core Essentials: Booking voucher, slip-on walking shoes, modest base tee, tumbler, seasonal layer | Overnight & Hall Gear: Toothbrush, toiletries, 1 change(s) of innerwear & clean socks for Dharma halls | Towel Plan: Check your temple confirmation email first to see if towels are provided.] (Query Params: checkin_date, checkin_time, travel_min, buffer_min, nights, towel_policy)",
+           "content_text": "What time should you leave to reach the mountain temple gate unhurried? Korean Templestays supply Suryeonbok uniforms (15:00 check-in) yet require Dharma-hall socks, toiletries, and rural trail buffers. Plan departure and gear. [Baseline: Target Departure Time: 2026-12-29 12:15 | Program Span: 1 night, 2 days · Check-out 2026-12-30 | Core Essentials: Booking voucher, slip-on walking shoes, modest base tee, tumbler, seasonal layer | Overnight & Hall Gear: Toothbrush, toiletries, 1 change(s) of innerwear & clean socks for Dharma halls | Towel Plan: Check your temple confirmation email first to see if towels are provided.] (Query Params: checkin_date, checkin_time, travel_min, buffer_min, nights, towel_policy)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eWhat time should you leave to reach the mountain temple gate unhurried?\u003c/strong\u003e Korean Templestays supply Suryeonbok uniforms (15:00 check-in) yet require Dharma-hall socks, toiletries, and rural trail buffers. Plan departure and gear.\u003c/p\u003e\u003cul\u003e\u003cli\u003eTarget Departure Time: 2026-12-29 12:15\u003c/li\u003e\u003cli\u003eProgram Span: 1 night, 2 days · Check-out 2026-12-30\u003c/li\u003e\u003cli\u003eCore Essentials: Booking voucher, slip-on walking shoes, modest base tee, tumbler, seasonal layer\u003c/li\u003e\u003cli\u003eOvernight &amp; Hall Gear: Toothbrush, toiletries, 1 change(s) of innerwear &amp; clean socks for Dharma halls\u003c/li\u003e\u003cli\u003eTowel Plan: Check your temple confirmation email first to see if towels are provided.\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003echeckin_date, checkin_time, travel_min, buffer_min, nights, towel_policy\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/temple-stay-packing.html?checkin_date=today%2B0&amp;checkin_time=15%3A00&amp;travel_min=145&amp;buffer_min=20&amp;nights=1&amp;towel_policy=2&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/temple-stay-packing.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "Korea Inbound Travel",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/palace-arrival.html",
+           "url": "https://minstar.github.io/haru-tools/en/palace-arrival.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/palace-arrival.html?visit_date=today%2B0&stay_min=90&ticket_wait_min=20&eta_time=15%3A30&compare=1",
+           "title": "Gyeongbokgung Palace Last Admission & Arrival Calculator · Seasonal Hours & Guard Ceremony | Haru Tools",
+           "summary": "To spend 90 minutes inside Gyeongbokgung Palace, what is the latest time you can arrive? Gyeongbokgung closes 17:00–18:30 by season with last entry 1h prior (closed Tue; free in Hanbok). Enter tour and queue minutes to find your latest arrival. [Baseline: Latest Arrival Cutoff (Open Day): By 15:10 | Last Ticket & Gate Entry: 16:00 | Palace Closing Time: 17:00 | At Your Planned Arrival: Arrive 20 min earlier | Closure & Schedule Notice: Closed every Tuesday — check public-holiday opening exceptions first.] (Query Params: visit_date, stay_min, ticket_wait_min, eta_time)",
+           "content_text": "To spend 90 minutes inside Gyeongbokgung Palace, what is the latest time you can arrive? Gyeongbokgung closes 17:00–18:30 by season with last entry 1h prior (closed Tue; free in Hanbok). Enter tour and queue minutes to find your latest arrival. [Baseline: Latest Arrival Cutoff (Open Day): By 15:10 | Last Ticket & Gate Entry: 16:00 | Palace Closing Time: 17:00 | At Your Planned Arrival: Arrive 20 min earlier | Closure & Schedule Notice: Closed every Tuesday — check public-holiday opening exceptions first.] (Query Params: visit_date, stay_min, ticket_wait_min, eta_time)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eTo spend 90 minutes inside Gyeongbokgung Palace, what is the latest time you can arrive?\u003c/strong\u003e Gyeongbokgung closes 17:00–18:30 by season with last entry 1h prior (closed Tue; free in Hanbok). Enter tour and queue minutes to find your latest arrival.\u003c/p\u003e\u003cul\u003e\u003cli\u003eLatest Arrival Cutoff (Open Day): By 15:10\u003c/li\u003e\u003cli\u003eLast Ticket &amp; Gate Entry: 16:00\u003c/li\u003e\u003cli\u003ePalace Closing Time: 17:00\u003c/li\u003e\u003cli\u003eAt Your Planned Arrival: Arrive 20 min earlier\u003c/li\u003e\u003cli\u003eClosure &amp; Schedule Notice: Closed every Tuesday — check public-holiday opening exceptions first.\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003evisit_date, stay_min, ticket_wait_min, eta_time\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/palace-arrival.html?visit_date=today%2B0&amp;stay_min=90&amp;ticket_wait_min=20&amp;eta_time=15%3A30&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/palace-arrival.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "Korea Inbound Travel",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/return-cost.html",
+           "url": "https://minstar.github.io/haru-tools/en/return-cost.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/return-cost.html?foreign_price=190&fx_rate=1400&ship_fee=19000&duty_tax_fee=26000&return_ship_fee=39000&expected_refund=266000&domestic_price=340000&compare=1",
+           "title": "Korea Cross-Border Shopping Customs & Return Cost Calculator · $150/$200 Duty Rule | Haru Tools",
+           "summary": "If an overseas order delivered to Korea doesn’t fit, how much do you lose returning it? Korea taxes full CIF over $150 ($200 US); UNI-PASS refunds duty on returns, yet two-way shipping stays sunk. Compare landed KRW cost vs. net return loss. [Baseline: Keep Item (Total Landed Cost): 311,000 KRW | Return Item (Net Sunk Outlay): 84,000 KRW | Vs. Korea Domestic Retail: Overseas is 29,000 KRW cheaper | Pre-Return Check: Verify whether return shipping was already deducted from your refund quote.] (Query Params: foreign_price, fx_rate, ship_fee, duty_tax_fee, return_ship_fee, expected_refund, domestic_price)",
+           "content_text": "If an overseas order delivered to Korea doesn’t fit, how much do you lose returning it? Korea taxes full CIF over $150 ($200 US); UNI-PASS refunds duty on returns, yet two-way shipping stays sunk. Compare landed KRW cost vs. net return loss. [Baseline: Keep Item (Total Landed Cost): 311,000 KRW | Return Item (Net Sunk Outlay): 84,000 KRW | Vs. Korea Domestic Retail: Overseas is 29,000 KRW cheaper | Pre-Return Check: Verify whether return shipping was already deducted from your refund quote.] (Query Params: foreign_price, fx_rate, ship_fee, duty_tax_fee, return_ship_fee, expected_refund, domestic_price)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eIf an overseas order delivered to Korea doesn’t fit, how much do you lose returning it?\u003c/strong\u003e Korea taxes full CIF over $150 ($200 US); UNI-PASS refunds duty on returns, yet two-way shipping stays sunk. Compare landed KRW cost vs. net return loss.\u003c/p\u003e\u003cul\u003e\u003cli\u003eKeep Item (Total Landed Cost): 311,000 KRW\u003c/li\u003e\u003cli\u003eReturn Item (Net Sunk Outlay): 84,000 KRW\u003c/li\u003e\u003cli\u003eVs. Korea Domestic Retail: Overseas is 29,000 KRW cheaper\u003c/li\u003e\u003cli\u003ePre-Return Check: Verify whether return shipping was already deducted from your refund quote.\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003eforeign_price, fx_rate, ship_fee, duty_tax_fee, return_ship_fee, expected_refund, domestic_price\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/return-cost.html?foreign_price=190&amp;fx_rate=1400&amp;ship_fee=19000&amp;duty_tax_fee=26000&amp;return_ship_fee=39000&amp;expected_refund=266000&amp;domestic_price=340000&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/return-cost.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "Korea Inbound Travel",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/llm-budget.html",
+           "url": "https://minstar.github.io/haru-tools/en/llm-budget.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=Model%20A%2C%201%2C%206&model_b=Model%20B%2C%202%2C%204&model_c=Model%20C%2C%200.8%2C%208&model_d=Model%20D%2C%202.5%2C%205&model_e=Model%20E%2C%200.5%2C%2010&model_f=Model%20F%2C%203%2C%203&model_g=Model%20G%2C%204%2C%202&compare=1",
+           "title": "7-Model LLM API Cost Calculator · Monthly Token Budget Comparison",
+           "summary": "Does the same LLM stay cheapest for both summarization and drafting? Because LLM output costs 3×–20× input rates, cheapest rankings ($120–$216/mo baseline) flip between RAG input and long generation. Compare 7 custom models. [Baseline: Lowest monthly estimate: Model A $120 | 2nd & 3rd place: Model C $134.4 · Model B $144 | 4th & 5th place: Model E $144 · Model D $180 | 6th & 7th place: Model F $180 · Model G $216 | Max monthly spread: $96] (Query Params: monthly_reqs, input_tokens, output_tokens, model_a, model_b, model_c, model_d, model_e, model_f, model_g)",
+           "content_text": "Does the same LLM stay cheapest for both summarization and drafting? Because LLM output costs 3×–20× input rates, cheapest rankings ($120–$216/mo baseline) flip between RAG input and long generation. Compare 7 custom models. [Baseline: Lowest monthly estimate: Model A $120 | 2nd & 3rd place: Model C $134.4 · Model B $144 | 4th & 5th place: Model E $144 · Model D $180 | 6th & 7th place: Model F $180 · Model G $216 | Max monthly spread: $96] (Query Params: monthly_reqs, input_tokens, output_tokens, model_a, model_b, model_c, model_d, model_e, model_f, model_g)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eDoes the same LLM stay cheapest for both summarization and drafting?\u003c/strong\u003e Because LLM output costs 3×–20× input rates, cheapest rankings ($120–$216/mo baseline) flip between RAG input and long generation. Compare 7 custom models.\u003c/p\u003e\u003cul\u003e\u003cli\u003eLowest monthly estimate: Model A $120\u003c/li\u003e\u003cli\u003e2nd &amp; 3rd place: Model C $134.4 · Model B $144\u003c/li\u003e\u003cli\u003e4th &amp; 5th place: Model E $144 · Model D $180\u003c/li\u003e\u003cli\u003e6th &amp; 7th place: Model F $180 · Model G $216\u003c/li\u003e\u003cli\u003eMax monthly spread: $96\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003emonthly_reqs, input_tokens, output_tokens, model_a, model_b, model_c, model_d, model_e, model_f, model_g\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/llm-budget.html?monthly_reqs=20000&amp;input_tokens=2400&amp;output_tokens=600&amp;model_a=Model%20A%2C%201%2C%206&amp;model_b=Model%20B%2C%202%2C%204&amp;model_c=Model%20C%2C%200.8%2C%208&amp;model_d=Model%20D%2C%202.5%2C%205&amp;model_e=Model%20E%2C%200.5%2C%2010&amp;model_f=Model%20F%2C%203%2C%203&amp;model_g=Model%20G%2C%204%2C%202&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/llm-budget.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "AI FinOps",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/embed-cost.html",
+           "url": "https://minstar.github.io/haru-tools/en/embed-cost.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/embed-cost.html?doc_count=10000&doc_tokens=2300&chunk_size=512&chunk_overlap=64&price_per_1m=0.1&monthly_churn_pct=10&compare=1",
+           "title": "RAG Document Embedding & Chunk Overlap Cost Calculator",
+           "summary": "How many extra tokens does sliding-window chunk overlap add to your index? Sliding-window chunking (512 size, 64 overlap) adds 11.1% extra tokens across 5 chunks per 2,300-token doc. Calculate RAG backfill and monthly churn spend. [Baseline: Initial backfill cost: $2.556 | Chunks per document: 5 chunks | Total embedded tokens: 25,560,000 | Overlap token overhead: 2,560,000 tokens | Monthly re-indexing cost: $0.2556] (Query Params: doc_count, doc_tokens, chunk_size, chunk_overlap, price_per_1m, monthly_churn_pct)",
+           "content_text": "How many extra tokens does sliding-window chunk overlap add to your index? Sliding-window chunking (512 size, 64 overlap) adds 11.1% extra tokens across 5 chunks per 2,300-token doc. Calculate RAG backfill and monthly churn spend. [Baseline: Initial backfill cost: $2.556 | Chunks per document: 5 chunks | Total embedded tokens: 25,560,000 | Overlap token overhead: 2,560,000 tokens | Monthly re-indexing cost: $0.2556] (Query Params: doc_count, doc_tokens, chunk_size, chunk_overlap, price_per_1m, monthly_churn_pct)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eHow many extra tokens does sliding-window chunk overlap add to your index?\u003c/strong\u003e Sliding-window chunking (512 size, 64 overlap) adds 11.1% extra tokens across 5 chunks per 2,300-token doc. Calculate RAG backfill and monthly churn spend.\u003c/p\u003e\u003cul\u003e\u003cli\u003eInitial backfill cost: $2.556\u003c/li\u003e\u003cli\u003eChunks per document: 5 chunks\u003c/li\u003e\u003cli\u003eTotal embedded tokens: 25,560,000\u003c/li\u003e\u003cli\u003eOverlap token overhead: 2,560,000 tokens\u003c/li\u003e\u003cli\u003eMonthly re-indexing cost: $0.2556\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003edoc_count, doc_tokens, chunk_size, chunk_overlap, price_per_1m, monthly_churn_pct\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/embed-cost.html?doc_count=10000&amp;doc_tokens=2300&amp;chunk_size=512&amp;chunk_overlap=64&amp;price_per_1m=0.1&amp;monthly_churn_pct=10&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/embed-cost.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "AI FinOps",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/gpu-hours.html",
+           "url": "https://minstar.github.io/haru-tools/en/gpu-hours.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/gpu-hours.html?budget_usd=150&gpu_count=4&price_per_sec=0.0009&setup_min=18&job_runs=3&compare=1",
+           "title": "Cloud GPU Training Hours & Cold-Start Overhead Calculator",
+           "summary": "After subtracting setup and weight pulls, how many hours can you actually train? On a $150 4-GPU budget ($0.0009/s), three 18m cold starts burn $11.66 and cut 11.57h rental to 213 net min/run (42.7 GPU-h). Calculate usable training time. [Baseline: Usable training time per run: 213 min | Total wall-clock rental: 11.574 hours | Billable setup & idle cost: $11.664 | Net compute ceiling: 42.7 GPU-hours | Budget verdict: Net training time split across scheduled runs.] (Query Params: budget_usd, gpu_count, price_per_sec, setup_min, job_runs)",
+           "content_text": "After subtracting setup and weight pulls, how many hours can you actually train? On a $150 4-GPU budget ($0.0009/s), three 18m cold starts burn $11.66 and cut 11.57h rental to 213 net min/run (42.7 GPU-h). Calculate usable training time. [Baseline: Usable training time per run: 213 min | Total wall-clock rental: 11.574 hours | Billable setup & idle cost: $11.664 | Net compute ceiling: 42.7 GPU-hours | Budget verdict: Net training time split across scheduled runs.] (Query Params: budget_usd, gpu_count, price_per_sec, setup_min, job_runs)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eAfter subtracting setup and weight pulls, how many hours can you actually train?\u003c/strong\u003e On a $150 4-GPU budget ($0.0009/s), three 18m cold starts burn $11.66 and cut 11.57h rental to 213 net min/run (42.7 GPU-h). Calculate usable training time.\u003c/p\u003e\u003cul\u003e\u003cli\u003eUsable training time per run: 213 min\u003c/li\u003e\u003cli\u003eTotal wall-clock rental: 11.574 hours\u003c/li\u003e\u003cli\u003eBillable setup &amp; idle cost: $11.664\u003c/li\u003e\u003cli\u003eNet compute ceiling: 42.7 GPU-hours\u003c/li\u003e\u003cli\u003eBudget verdict: Net training time split across scheduled runs.\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003ebudget_usd, gpu_count, price_per_sec, setup_min, job_runs\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/gpu-hours.html?budget_usd=150&amp;gpu_count=4&amp;price_per_sec=0.0009&amp;setup_min=18&amp;job_runs=3&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/gpu-hours.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "AI FinOps",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/r2-cost.html",
+           "url": "https://minstar.github.io/haru-tools/en/r2-cost.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/r2-cost.html?peak_gb_first=80&first_days=10&peak_gb_rest=170&ops_class_a=1300000&ops_class_b=12000000&rate_gb_month=0.015&rate_class_a=4.5&rate_class_b=0.36&compare=1",
+           "title": "Cloudflare R2 Storage & Class A/B Operations Cost Calculator",
+           "summary": "Why did your object storage bill jump when stored gigabytes stayed flat? Cloudflare R2 ($0 egress; 10 GB, 1M Class A, 10M B free) rounds overages to 1M-op blocks ($4.50/$0.36), spiking bills at flat GB. Model your monthly bill. [Baseline: Estimated monthly bill: $7.17 | 30-day average daily peak: 140 GB | Billable storage: 130 GB-month | Billable Class A blocks: 1 × 1M ops | Billable Class B blocks: 2 × 1M ops] (Query Params: peak_gb_first, first_days, peak_gb_rest, ops_class_a, ops_class_b, rate_gb_month, rate_class_a, rate_class_b)",
+           "content_text": "Why did your object storage bill jump when stored gigabytes stayed flat? Cloudflare R2 ($0 egress; 10 GB, 1M Class A, 10M B free) rounds overages to 1M-op blocks ($4.50/$0.36), spiking bills at flat GB. Model your monthly bill. [Baseline: Estimated monthly bill: $7.17 | 30-day average daily peak: 140 GB | Billable storage: 130 GB-month | Billable Class A blocks: 1 × 1M ops | Billable Class B blocks: 2 × 1M ops] (Query Params: peak_gb_first, first_days, peak_gb_rest, ops_class_a, ops_class_b, rate_gb_month, rate_class_a, rate_class_b)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eWhy did your object storage bill jump when stored gigabytes stayed flat?\u003c/strong\u003e Cloudflare R2 ($0 egress; 10 GB, 1M Class A, 10M B free) rounds overages to 1M-op blocks ($4.50/$0.36), spiking bills at flat GB. Model your monthly bill.\u003c/p\u003e\u003cul\u003e\u003cli\u003eEstimated monthly bill: $7.17\u003c/li\u003e\u003cli\u003e30-day average daily peak: 140 GB\u003c/li\u003e\u003cli\u003eBillable storage: 130 GB-month\u003c/li\u003e\u003cli\u003eBillable Class A blocks: 1 × 1M ops\u003c/li\u003e\u003cli\u003eBillable Class B blocks: 2 × 1M ops\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003epeak_gb_first, first_days, peak_gb_rest, ops_class_a, ops_class_b, rate_gb_month, rate_class_a, rate_class_b\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/r2-cost.html?peak_gb_first=80&amp;first_days=10&amp;peak_gb_rest=170&amp;ops_class_a=1300000&amp;ops_class_b=12000000&amp;rate_gb_month=0.015&amp;rate_class_a=4.5&amp;rate_class_b=0.36&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/r2-cost.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "AI FinOps",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/eval-budget.html",
+           "url": "https://minstar.github.io/haru-tools/en/eval-budget.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/eval-budget.html?tasks=200&repeats=3&gen_in_tokens=5000&gen_out_tokens=1200&gen_in_rate=2&gen_out_rate=8&judge_in_tokens=7000&judge_out_tokens=200&judge_in_rate=1&judge_out_rate=4&compare=1",
+           "title": "LLM-as-a-Judge Evaluation & Benchmark Cost Calculator",
+           "summary": "If you run generation plus an LLM judge across 3 trials, will your budget hold? LLM-as-a-Judge evals run 2×N×K calls (200 tasks × 3 trials = $16.44), where verbose outputs inflate judge input tokens. Forecast 1×, k×, and 2k CI budgets. [Baseline: Planned 3-trial run: $16.44 | Single full pass (1×): $5.48 | Double trials (6×): $32.88 | Candidate generation cost: $11.76 | LLM judge grading cost: $4.68 | Total API calls: 1,200 calls] (Query Params: tasks, repeats, gen_in_tokens, gen_out_tokens, gen_in_rate, gen_out_rate, judge_in_tokens, judge_out_tokens, judge_in_rate, judge_out_rate)",
+           "content_text": "If you run generation plus an LLM judge across 3 trials, will your budget hold? LLM-as-a-Judge evals run 2×N×K calls (200 tasks × 3 trials = $16.44), where verbose outputs inflate judge input tokens. Forecast 1×, k×, and 2k CI budgets. [Baseline: Planned 3-trial run: $16.44 | Single full pass (1×): $5.48 | Double trials (6×): $32.88 | Candidate generation cost: $11.76 | LLM judge grading cost: $4.68 | Total API calls: 1,200 calls] (Query Params: tasks, repeats, gen_in_tokens, gen_out_tokens, gen_in_rate, gen_out_rate, judge_in_tokens, judge_out_tokens, judge_in_rate, judge_out_rate)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eIf you run generation plus an LLM judge across 3 trials, will your budget hold?\u003c/strong\u003e LLM-as-a-Judge evals run 2×N×K calls (200 tasks × 3 trials = $16.44), where verbose outputs inflate judge input tokens. Forecast 1×, k×, and 2k CI budgets.\u003c/p\u003e\u003cul\u003e\u003cli\u003ePlanned 3-trial run: $16.44\u003c/li\u003e\u003cli\u003eSingle full pass (1×): $5.48\u003c/li\u003e\u003cli\u003eDouble trials (6×): $32.88\u003c/li\u003e\u003cli\u003eCandidate generation cost: $11.76\u003c/li\u003e\u003cli\u003eLLM judge grading cost: $4.68\u003c/li\u003e\u003cli\u003eTotal API calls: 1,200 calls\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003etasks, repeats, gen_in_tokens, gen_out_tokens, gen_in_rate, gen_out_rate, judge_in_tokens, judge_out_tokens, judge_in_rate, judge_out_rate\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/eval-budget.html?tasks=200&amp;repeats=3&amp;gen_in_tokens=5000&amp;gen_out_tokens=1200&amp;gen_in_rate=2&amp;gen_out_rate=8&amp;judge_in_tokens=7000&amp;judge_out_tokens=200&amp;judge_in_rate=1&amp;judge_out_rate=4&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/eval-budget.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "AI FinOps",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/rail-day.html",
+           "url": "https://minstar.github.io/haru-tools/en/rail-day.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/rail-day.html?arr_time=10%3A12&ret_dep_time=18%3A20&to_first_min=35&to_station_min=50&meal_wait_min=80&station_buffer_min=25&target_visit_min=240&compare=1",
+           "title": "Korea KTX Train Day-Trip Free Time & Schedule Calculator · Gyeongju, Jeonju, Gangneung | Haru Tools",
+           "summary": "Between your morning and evening KTX trains, how many hours can you actually explore? An 8h 08m KTX window (10:12–18:20) leaves 4h 58m net sightseeing (17:05 cutoff) after local transfers, meals, and station buffer. Time your Korea day trip. [Baseline: Net Sightseeing Free Time: 4h 58m | Leave Last Stop By: 17:05 | Vs. Target Sightseeing Goal: 58 min spare] (Query Params: arr_time, ret_dep_time, to_first_min, to_station_min, meal_wait_min, station_buffer_min, target_visit_min)",
+           "content_text": "Between your morning and evening KTX trains, how many hours can you actually explore? An 8h 08m KTX window (10:12–18:20) leaves 4h 58m net sightseeing (17:05 cutoff) after local transfers, meals, and station buffer. Time your Korea day trip. [Baseline: Net Sightseeing Free Time: 4h 58m | Leave Last Stop By: 17:05 | Vs. Target Sightseeing Goal: 58 min spare] (Query Params: arr_time, ret_dep_time, to_first_min, to_station_min, meal_wait_min, station_buffer_min, target_visit_min)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eBetween your morning and evening KTX trains, how many hours can you actually explore?\u003c/strong\u003e An 8h 08m KTX window (10:12–18:20) leaves 4h 58m net sightseeing (17:05 cutoff) after local transfers, meals, and station buffer. Time your Korea day trip.\u003c/p\u003e\u003cul\u003e\u003cli\u003eNet Sightseeing Free Time: 4h 58m\u003c/li\u003e\u003cli\u003eLeave Last Stop By: 17:05\u003c/li\u003e\u003cli\u003eVs. Target Sightseeing Goal: 58 min spare\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003earr_time, ret_dep_time, to_first_min, to_station_min, meal_wait_min, station_buffer_min, target_visit_min\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/rail-day.html?arr_time=10%3A12&amp;ret_dep_time=18%3A20&amp;to_first_min=35&amp;to_station_min=50&amp;meal_wait_min=80&amp;station_buffer_min=25&amp;target_visit_min=240&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/rail-day.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "Korea Inbound Travel",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/airport-fares.html",
+           "url": "https://minstar.github.io/haru-tools/en/airport-fares.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/airport-fares.html?passengers=3&park_days=5&daily_park_fee=9000&fuel_toll_rt=44000&bus_fare_ow=17000&taxi_fare_rt=150000&vehicles=1&compare=1",
+           "title": "Incheon Airport Transport Cost Calculator · Limousine Bus vs. Taxi vs. Long-Term Parking | Haru Tools",
+           "summary": "With 3 or 4 travelers, when does an Incheon Airport taxi or parked car beat the Limousine Bus? On 5-day ICN trips, solo flyers save via 17k KRW Limousine Bus, but at 3+ riders Long-Term Parking (9k/day + tolls, 89k total) beats Bus (102k) and Taxi. [Baseline: Lowest Group Total: Private Car · 89,000 KRW | Private Car (Per Person): 29,667 KRW | Limousine Bus (Per Person): 34,000 KRW | Taxi (Per Person): 50,000 KRW | Max Total Cost Spread: 61,000 KRW] (Query Params: passengers, park_days, daily_park_fee, fuel_toll_rt, bus_fare_ow, taxi_fare_rt, vehicles)",
+           "content_text": "With 3 or 4 travelers, when does an Incheon Airport taxi or parked car beat the Limousine Bus? On 5-day ICN trips, solo flyers save via 17k KRW Limousine Bus, but at 3+ riders Long-Term Parking (9k/day + tolls, 89k total) beats Bus (102k) and Taxi. [Baseline: Lowest Group Total: Private Car · 89,000 KRW | Private Car (Per Person): 29,667 KRW | Limousine Bus (Per Person): 34,000 KRW | Taxi (Per Person): 50,000 KRW | Max Total Cost Spread: 61,000 KRW] (Query Params: passengers, park_days, daily_park_fee, fuel_toll_rt, bus_fare_ow, taxi_fare_rt, vehicles)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eWith 3 or 4 travelers, when does an Incheon Airport taxi or parked car beat the Limousine Bus?\u003c/strong\u003e On 5-day ICN trips, solo flyers save via 17k KRW Limousine Bus, but at 3+ riders Long-Term Parking (9k/day + tolls, 89k total) beats Bus (102k) and Taxi.\u003c/p\u003e\u003cul\u003e\u003cli\u003eLowest Group Total: Private Car · 89,000 KRW\u003c/li\u003e\u003cli\u003ePrivate Car (Per Person): 29,667 KRW\u003c/li\u003e\u003cli\u003eLimousine Bus (Per Person): 34,000 KRW\u003c/li\u003e\u003cli\u003eTaxi (Per Person): 50,000 KRW\u003c/li\u003e\u003cli\u003eMax Total Cost Spread: 61,000 KRW\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003epassengers, park_days, daily_park_fee, fuel_toll_rt, bus_fare_ow, taxi_fare_rt, vehicles\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/airport-fares.html?passengers=3&amp;park_days=5&amp;daily_park_fee=9000&amp;fuel_toll_rt=44000&amp;bus_fare_ow=17000&amp;taxi_fare_rt=150000&amp;vehicles=1&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/airport-fares.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "Korea Inbound Travel",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/prompt-cache-cost.html",
+           "url": "https://minstar.github.io/haru-tools/en/prompt-cache-cost.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/prompt-cache-cost.html?calls=50000&prefix_tokens=12000&var_tokens=600&out_tokens=500&in_price=3&out_price=15&write_mult=1.25&read_mult=0.1&hit_rate=85&mode=0&compare=1",
+           "title": "LLM Prompt Caching & Batch API Break-Even Calculator · Prefix Cache ROI",
+           "summary": "How many hits does a long system prompt need before caching pays off? 5m TTL caching (1.25x write, 0.1x read) breaks even above 21.8% hit rate vs. 52.7% for 1h TTL (2.0x write). Compare exact monthly LLM and 50% Batch savings. [Baseline: Uncached monthly cost (real-time baseline): $2,265 | Cached monthly cost: $955.5 (Real-time) | Estimated monthly net savings: $1,309.5 saved (57.8%) | Break-even after 1 cache write: Min 1 reuse hit (2 total calls) | Average cost per API call: $0.0453 → $0.0191 | Monthly total token volume: 630M input · 25M output] (Query Params: calls, prefix_tokens, var_tokens, out_tokens, in_price, out_price, write_mult, read_mult, hit_rate, mode)",
+           "content_text": "How many hits does a long system prompt need before caching pays off? 5m TTL caching (1.25x write, 0.1x read) breaks even above 21.8% hit rate vs. 52.7% for 1h TTL (2.0x write). Compare exact monthly LLM and 50% Batch savings. [Baseline: Uncached monthly cost (real-time baseline): $2,265 | Cached monthly cost: $955.5 (Real-time) | Estimated monthly net savings: $1,309.5 saved (57.8%) | Break-even after 1 cache write: Min 1 reuse hit (2 total calls) | Average cost per API call: $0.0453 → $0.0191 | Monthly total token volume: 630M input · 25M output] (Query Params: calls, prefix_tokens, var_tokens, out_tokens, in_price, out_price, write_mult, read_mult, hit_rate, mode)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eHow many hits does a long system prompt need before caching pays off?\u003c/strong\u003e 5m TTL caching (1.25x write, 0.1x read) breaks even above 21.8% hit rate vs. 52.7% for 1h TTL (2.0x write). Compare exact monthly LLM and 50% Batch savings.\u003c/p\u003e\u003cul\u003e\u003cli\u003eUncached monthly cost (real-time baseline): $2,265\u003c/li\u003e\u003cli\u003eCached monthly cost: $955.5 (Real-time)\u003c/li\u003e\u003cli\u003eEstimated monthly net savings: $1,309.5 saved (57.8%)\u003c/li\u003e\u003cli\u003eBreak-even after 1 cache write: Min 1 reuse hit (2 total calls)\u003c/li\u003e\u003cli\u003eAverage cost per API call: $0.0453 → $0.0191\u003c/li\u003e\u003cli\u003eMonthly total token volume: 630M input · 25M output\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003ecalls, prefix_tokens, var_tokens, out_tokens, in_price, out_price, write_mult, read_mult, hit_rate, mode\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/prompt-cache-cost.html?calls=50000&amp;prefix_tokens=12000&amp;var_tokens=600&amp;out_tokens=500&amp;in_price=3&amp;out_price=15&amp;write_mult=1.25&amp;read_mult=0.1&amp;hit_rate=85&amp;mode=0&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/prompt-cache-cost.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "AI FinOps",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/agent-search-cost.html",
+           "url": "https://minstar.github.io/haru-tools/en/agent-search-cost.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/agent-search-cost.html?runs=10000&steps=5&sys_tokens=3500&obs_tokens=2200&step_out=450&searches=3&in_price=2.5&out_price=10&cache_hit=60&search_fee=10&compare=1",
+           "title": "Multi-Step AI Agent & Web Search Cost Calculator · ReAct Loop Token Ledger",
+           "summary": "When an agent searches five times in a loop, what does one task really cost? Multi-step agents grow input as O(N²) (50.5k tokens at 5 steps; 156k at 10, 27.4×) while $10/1K search fees shift unit cost. Model your true per-run budget. [Baseline: Cumulative tokens per run: 50,500 input (39,500 repeated) · 2,250 output | Total unit cost per run (cached + search): $0.1195 ($119.5 / 1K runs) | Monthly agent budget (with caching): $1,195 ($1,787.5 uncached) | Monthly LLM tokens vs. Search API: $895 LLM + $300 Search | Cost split (LLM tokens : Search API): 74.9% : 25.1% | Monthly savings from multi-turn cache: $592.5 saved] (Query Params: runs, steps, sys_tokens, obs_tokens, step_out, searches, in_price, out_price, cache_hit, search_fee)",
+           "content_text": "When an agent searches five times in a loop, what does one task really cost? Multi-step agents grow input as O(N²) (50.5k tokens at 5 steps; 156k at 10, 27.4×) while $10/1K search fees shift unit cost. Model your true per-run budget. [Baseline: Cumulative tokens per run: 50,500 input (39,500 repeated) · 2,250 output | Total unit cost per run (cached + search): $0.1195 ($119.5 / 1K runs) | Monthly agent budget (with caching): $1,195 ($1,787.5 uncached) | Monthly LLM tokens vs. Search API: $895 LLM + $300 Search | Cost split (LLM tokens : Search API): 74.9% : 25.1% | Monthly savings from multi-turn cache: $592.5 saved] (Query Params: runs, steps, sys_tokens, obs_tokens, step_out, searches, in_price, out_price, cache_hit, search_fee)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eWhen an agent searches five times in a loop, what does one task really cost?\u003c/strong\u003e Multi-step agents grow input as O(N²) (50.5k tokens at 5 steps; 156k at 10, 27.4×) while $10/1K search fees shift unit cost. Model your true per-run budget.\u003c/p\u003e\u003cul\u003e\u003cli\u003eCumulative tokens per run: 50,500 input (39,500 repeated) · 2,250 output\u003c/li\u003e\u003cli\u003eTotal unit cost per run (cached + search): $0.1195 ($119.5 / 1K runs)\u003c/li\u003e\u003cli\u003eMonthly agent budget (with caching): $1,195 ($1,787.5 uncached)\u003c/li\u003e\u003cli\u003eMonthly LLM tokens vs. Search API: $895 LLM + $300 Search\u003c/li\u003e\u003cli\u003eCost split (LLM tokens : Search API): 74.9% : 25.1%\u003c/li\u003e\u003cli\u003eMonthly savings from multi-turn cache: $592.5 saved\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003eruns, steps, sys_tokens, obs_tokens, step_out, searches, in_price, out_price, cache_hit, search_fee\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/agent-search-cost.html?runs=10000&amp;steps=5&amp;sys_tokens=3500&amp;obs_tokens=2200&amp;step_out=450&amp;searches=3&amp;in_price=2.5&amp;out_price=10&amp;cache_hit=60&amp;search_fee=10&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/agent-search-cost.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "AI FinOps",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/jeonse-vs-wolse.html",
+           "url": "https://minstar.github.io/haru-tools/en/jeonse-vs-wolse.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/jeonse-vs-wolse.html?jeonse_dep=300000000&my_cash=100000000&loan_rate=4.1&guar_rate=0.15&wolse_dep=50000000&wolse_rent=950000&opp_rate=3.2&tax_credit=0&compare=1",
+           "title": "Korea Jeonse Loan vs. Wolse Rent Calculator · Guarantee Fee & Tax Credit | Haru Tools",
+           "summary": "Once you add Jeonse loan interest and guarantee fees, how much do you really save over Wolse? On 300M KRW Jeonse (100M cash, 4.1% loan, 0.15% fee), true cost is 946k/mo (834k break-even Wolse), shifting with 15%–17% rent tax credits. Compare yours. [Baseline: Jeonse Monthly Cash Outflow: 720,833 KRW (Loan 200,000,000 KRW · Guar. 37,500 KRW/mo) | Wolse Monthly Cash Outflow: 950,000 KRW (No tax credit applied) | Cash-Flow Comparison Only: Jeonse spends 229,167 KRW/mo less cash | True Monthly Cost (Incl. Opportunity Cost): Jeonse 946,433 KRW vs. Wolse 1,062,800 KRW | True Economic Verdict (Incl. Opportunity Cost): Jeonse saves 116,367 KRW/mo (2,792,800 KRW / 2 yrs) | Break-Even Monthly Rent: Wolse wins at or below 833,633 KRW/mo] (Query Params: jeonse_dep, my_cash, loan_rate, guar_rate, wolse_dep, wolse_rent, opp_rate, tax_credit)",
+           "content_text": "Once you add Jeonse loan interest and guarantee fees, how much do you really save over Wolse? On 300M KRW Jeonse (100M cash, 4.1% loan, 0.15% fee), true cost is 946k/mo (834k break-even Wolse), shifting with 15%–17% rent tax credits. Compare yours. [Baseline: Jeonse Monthly Cash Outflow: 720,833 KRW (Loan 200,000,000 KRW · Guar. 37,500 KRW/mo) | Wolse Monthly Cash Outflow: 950,000 KRW (No tax credit applied) | Cash-Flow Comparison Only: Jeonse spends 229,167 KRW/mo less cash | True Monthly Cost (Incl. Opportunity Cost): Jeonse 946,433 KRW vs. Wolse 1,062,800 KRW | True Economic Verdict (Incl. Opportunity Cost): Jeonse saves 116,367 KRW/mo (2,792,800 KRW / 2 yrs) | Break-Even Monthly Rent: Wolse wins at or below 833,633 KRW/mo] (Query Params: jeonse_dep, my_cash, loan_rate, guar_rate, wolse_dep, wolse_rent, opp_rate, tax_credit)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eOnce you add Jeonse loan interest and guarantee fees, how much do you really save over Wolse?\u003c/strong\u003e On 300M KRW Jeonse (100M cash, 4.1% loan, 0.15% fee), true cost is 946k/mo (834k break-even Wolse), shifting with 15%–17% rent tax credits. Compare yours.\u003c/p\u003e\u003cul\u003e\u003cli\u003eJeonse Monthly Cash Outflow: 720,833 KRW (Loan 200,000,000 KRW · Guar. 37,500 KRW/mo)\u003c/li\u003e\u003cli\u003eWolse Monthly Cash Outflow: 950,000 KRW (No tax credit applied)\u003c/li\u003e\u003cli\u003eCash-Flow Comparison Only: Jeonse spends 229,167 KRW/mo less cash\u003c/li\u003e\u003cli\u003eTrue Monthly Cost (Incl. Opportunity Cost): Jeonse 946,433 KRW vs. Wolse 1,062,800 KRW\u003c/li\u003e\u003cli\u003eTrue Economic Verdict (Incl. Opportunity Cost): Jeonse saves 116,367 KRW/mo (2,792,800 KRW / 2 yrs)\u003c/li\u003e\u003cli\u003eBreak-Even Monthly Rent: Wolse wins at or below 833,633 KRW/mo\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003ejeonse_dep, my_cash, loan_rate, guar_rate, wolse_dep, wolse_rent, opp_rate, tax_credit\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/jeonse-vs-wolse.html?jeonse_dep=300000000&amp;my_cash=100000000&amp;loan_rate=4.1&amp;guar_rate=0.15&amp;wolse_dep=50000000&amp;wolse_rent=950000&amp;opp_rate=3.2&amp;tax_credit=0&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/jeonse-vs-wolse.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "Korea Inbound Travel",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/korea-transit-pass.html",
+           "url": "https://minstar.github.io/haru-tools/en/korea-transit-pass.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/korea-transit-pass.html?pass_days=3&rides_per_day=4&base_fare=1500&card_cost=3000&arex_dir=2&excluded_rides=1&compare=1",
+           "title": "Seoul Climate Card vs. T-money Calculator · Tourist Pass Break-Even & AREX Guide | Haru Tools",
+           "summary": "How many subway rides until the Seoul Climate Card beats T-money? Seoul Climate Card Passes (5k–20k KRW + 3k card) cover outbound ICN AREX drop-off free but block inbound ICN (4,450 KRW) and Shinbundang. Test break-even. [Baseline: Climate Card Total: 19,950 KRW (Pass 10,000 + Card 3,000 + Separate 6,950 KRW) | Pay-as-You-Go T-money Total: 29,400 KRW (12 city rides 18,000 + AREX/Excluded 11,400 KRW) | Best Value: Climate Card saves 9,450 KRW | Break-Even City Rides: 6 rides total (2 rides/day) | Incheon Airport AREX Rule: Inbound via T-money (4,450 KRW) · Outbound drop-off free on Pass] (Query Params: pass_days, rides_per_day, base_fare, card_cost, arex_dir, excluded_rides)",
+           "content_text": "How many subway rides until the Seoul Climate Card beats T-money? Seoul Climate Card Passes (5k–20k KRW + 3k card) cover outbound ICN AREX drop-off free but block inbound ICN (4,450 KRW) and Shinbundang. Test break-even. [Baseline: Climate Card Total: 19,950 KRW (Pass 10,000 + Card 3,000 + Separate 6,950 KRW) | Pay-as-You-Go T-money Total: 29,400 KRW (12 city rides 18,000 + AREX/Excluded 11,400 KRW) | Best Value: Climate Card saves 9,450 KRW | Break-Even City Rides: 6 rides total (2 rides/day) | Incheon Airport AREX Rule: Inbound via T-money (4,450 KRW) · Outbound drop-off free on Pass] (Query Params: pass_days, rides_per_day, base_fare, card_cost, arex_dir, excluded_rides)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eHow many subway rides until the Seoul Climate Card beats T-money?\u003c/strong\u003e Seoul Climate Card Passes (5k–20k KRW + 3k card) cover outbound ICN AREX drop-off free but block inbound ICN (4,450 KRW) and Shinbundang. Test break-even.\u003c/p\u003e\u003cul\u003e\u003cli\u003eClimate Card Total: 19,950 KRW (Pass 10,000 + Card 3,000 + Separate 6,950 KRW)\u003c/li\u003e\u003cli\u003ePay-as-You-Go T-money Total: 29,400 KRW (12 city rides 18,000 + AREX/Excluded 11,400 KRW)\u003c/li\u003e\u003cli\u003eBest Value: Climate Card saves 9,450 KRW\u003c/li\u003e\u003cli\u003eBreak-Even City Rides: 6 rides total (2 rides/day)\u003c/li\u003e\u003cli\u003eIncheon Airport AREX Rule: Inbound via T-money (4,450 KRW) · Outbound drop-off free on Pass\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003epass_days, rides_per_day, base_fare, card_cost, arex_dir, excluded_rides\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/korea-transit-pass.html?pass_days=3&amp;rides_per_day=4&amp;base_fare=1500&amp;card_cost=3000&amp;arex_dir=2&amp;excluded_rides=1&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/korea-transit-pass.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "Korea Inbound Travel",
+                  "en",
+                  "url-as-api"
+                ]
+         },
+         {
+           "id": "https://minstar.github.io/haru-tools/en/korea-tax-refund.html",
+           "url": "https://minstar.github.io/haru-tools/en/korea-tax-refund.html",
+           "external_url": "https://minstar.github.io/haru-tools/en/korea-tax-refund.html?r1=85000&r2=240000&r3=12000&refund_mode=0&prior_spent=0&compare=1",
+           "title": "Korea Tourist VAT Tax Refund Calculator · Instant Limit & 2026 Bracket Table | Haru Tools",
+           "summary": "Why isn’t your Korea tax refund a flat 10%—and how much will you get back? Korea VAT refunds pay 3.3%–7.5% tiers (15k KRW min, not 10%), cap Instant Refund under 1M (5M/trip), and trigger Customs at 75k+ refund. Test your receipts. [Baseline: Refund per Receipt: #1: 85,000 → 5,000 KRW / #2: 240,000 → 13,500 KRW / #3: 12,000 → 0 KRW (under 15,000 min) | Total Tax Refund: 18,500 KRW (Effective rate 5.49%) | vs. Nominal VAT (10/110): 12,136 KRW agency fee & bracket rounding out of 30,636 KRW VAT (incl. 1 receipt \u003c 15k) | Net Amount Paid: 318,500 KRW (out of 337,000 KRW gross) | Limit & Airport Procedure: Eligible for Instant Store Deduction (No airport kiosk step needed)] (Query Params: r1, r2, r3, refund_mode, prior_spent)",
+           "content_text": "Why isn’t your Korea tax refund a flat 10%—and how much will you get back? Korea VAT refunds pay 3.3%–7.5% tiers (15k KRW min, not 10%), cap Instant Refund under 1M (5M/trip), and trigger Customs at 75k+ refund. Test your receipts. [Baseline: Refund per Receipt: #1: 85,000 → 5,000 KRW / #2: 240,000 → 13,500 KRW / #3: 12,000 → 0 KRW (under 15,000 min) | Total Tax Refund: 18,500 KRW (Effective rate 5.49%) | vs. Nominal VAT (10/110): 12,136 KRW agency fee & bracket rounding out of 30,636 KRW VAT (incl. 1 receipt \u003c 15k) | Net Amount Paid: 318,500 KRW (out of 337,000 KRW gross) | Limit & Airport Procedure: Eligible for Instant Store Deduction (No airport kiosk step needed)] (Query Params: r1, r2, r3, refund_mode, prior_spent)",
+           "content_html": "\u003cp\u003e\u003cstrong\u003eWhy isn’t your Korea tax refund a flat 10%—and how much will you get back?\u003c/strong\u003e Korea VAT refunds pay 3.3%–7.5% tiers (15k KRW min, not 10%), cap Instant Refund under 1M (5M/trip), and trigger Customs at 75k+ refund. Test your receipts.\u003c/p\u003e\u003cul\u003e\u003cli\u003eRefund per Receipt: #1: 85,000 → 5,000 KRW / #2: 240,000 → 13,500 KRW / #3: 12,000 → 0 KRW (under 15,000 min)\u003c/li\u003e\u003cli\u003eTotal Tax Refund: 18,500 KRW (Effective rate 5.49%)\u003c/li\u003e\u003cli\u003evs. Nominal VAT (10/110): 12,136 KRW agency fee &amp; bracket rounding out of 30,636 KRW VAT (incl. 1 receipt &lt; 15k)\u003c/li\u003e\u003cli\u003eNet Amount Paid: 318,500 KRW (out of 337,000 KRW gross)\u003c/li\u003e\u003cli\u003eLimit &amp; Airport Procedure: Eligible for Instant Store Deduction (No airport kiosk step needed)\u003c/li\u003e\u003c/ul\u003e\u003cp\u003eQuery Parameters: \u003ccode\u003er1, r2, r3, refund_mode, prior_spent\u003c/code\u003e\u003c/p\u003e\u003cp\u003e\u003ca href=\"https://minstar.github.io/haru-tools/en/korea-tax-refund.html?r1=85000&amp;r2=240000&amp;r3=12000&amp;refund_mode=0&amp;prior_spent=0&amp;compare=1\"\u003eOpen Interactive Scenario (&amp;compare=1)\u003c/a\u003e | \u003ca href=\"https://minstar.github.io/haru-tools/api/v1/tools/korea-tax-refund.json\"\u003eJSON Schema\u003c/a\u003e\u003c/p\u003e",
+           "date_published": "2026-12-29T00:00:00Z",
+           "date_modified": "2026-12-29T00:00:00Z",
+           "language": "en",
+           "tags": [
+                  "calculator",
+                  "Korea Inbound Travel",
+                  "en",
+                  "url-as-api"
+                ]
+         }
+       ]
+}

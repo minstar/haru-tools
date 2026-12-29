@@ -1,0 +1,104 @@
+{
+  "id": 32,
+  "slug": "snow-plan-swap",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "겨울·가족여행",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": false,
+  "ko": {
+        "title": "눈 오는 날의 순서 · 눈 예보와 야외 일정 바꾸기",
+        "short_name": "눈 오는 날의 순서",
+        "question": "눈 예보가 있으면 산책을 먼저 할까요?",
+        "description": "실내 일정과 야외 일정의 순서를 바꿨을 때 눈 예보와 겹치는 시간이 얼마나 줄어드는지 비교합니다.",
+        "canonical_url": "https://minstar.github.io/haru-tools/snow-plan-swap.html",
+        "url_template": "https://minstar.github.io/haru-tools/snow-plan-swap.html?start_time={start_time}&indoor_min={indoor_min}&outdoor_min={outdoor_min}&transfer_min={transfer_min}&snow_start={snow_start}&snow_end={snow_end}&compare=1",
+        "query_template": "start_time={start_time}&indoor_min={indoor_min}&outdoor_min={outdoor_min}&transfer_min={transfer_min}&snow_start={snow_start}&snow_end={snow_end}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/snow-plan-swap.html?start_time=10%3A00&indoor_min=90&outdoor_min=70&transfer_min=30&snow_start=09%3A00&snow_end=11%3A30&compare=1",
+        "default_results": [
+                    "예보와 덜 겹치는 순서: 실내 후 야외",
+                    "야외 먼저: 10:00 ~ 11:10 · 70분 겹침",
+                    "실내 먼저: 12:00 ~ 13:10 · 0분 겹침",
+                    "두 일정 차이: 70분",
+                    "전체 일정 종료: 13:10"
+                  ],
+        "citation_markdown": "[눈 오는 날의 순서 · 눈 예보와 야외 일정 바꾸기 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/snow-plan-swap.html?start_time=10%3A00&indoor_min=90&outdoor_min=70&transfer_min=30&snow_start=09%3A00&snow_end=11%3A30&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "start_time",
+              "type": "time",
+              "default": "10:00",
+              "unit": "",
+              "label": "첫 일정 시작"
+            },
+            {
+              "index": 1,
+              "param": "indoor_min",
+              "type": "number",
+              "default": "90",
+              "unit": "분",
+              "label": "실내 체류",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 2,
+              "param": "outdoor_min",
+              "type": "number",
+              "default": "70",
+              "unit": "분",
+              "label": "야외 체류",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 3,
+              "param": "transfer_min",
+              "type": "number",
+              "default": "30",
+              "unit": "분",
+              "label": "두 장소 사이 이동",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 4,
+              "param": "snow_start",
+              "type": "time",
+              "default": "09:00",
+              "unit": "",
+              "label": "눈 예보 시작"
+            },
+            {
+              "index": 5,
+              "param": "snow_end",
+              "type": "time",
+              "default": "11:30",
+              "unit": "",
+              "label": "눈 예보 끝"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

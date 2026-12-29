@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="일반계좌와 ISA 계좌의 손익통산 및 비과세 절세 비교 일러스트">
+  <!-- Backdrop -->
+  <rect x="18" y="22" width="348" height="296" rx="28" fill="#e3f5ee" opacity="0.8"/>
+  <circle cx="84" cy="78" r="40" fill="#ccebe0" opacity="0.7"/>
+  <circle cx="304" cy="254" r="48" fill="#c7eadc" opacity="0.65"/>
+
+  <!-- Left Card: Normal Brokerage Account (No Loss Netting, Full 15.4% Tax) -->
+  <g stroke="#17312b" stroke-width="2" stroke-linejoin="round">
+    <rect x="32" y="64" width="140" height="224" rx="16" fill="#fafcfb"/>
+    <rect x="32" y="64" width="140" height="36" rx="16" fill="#ccebe0"/>
+    <rect x="32" y="84" width="140" height="16" fill="#ccebe0" stroke="none"/>
+    <line x1="32" y1="100" x2="172" y2="100"/>
+  </g>
+  <line x1="50" y1="82" x2="118" y2="82" stroke="#17312b" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Left Gain Block with big tax bite taken out -->
+  <rect x="50" y="118" width="104" height="58" rx="10" fill="#e3f5ee" stroke="#17312b" stroke-width="1.8"/>
+  <!-- Tax bite block (15.4% deducted before loss!) -->
+  <rect x="114" y="118" width="40" height="58" rx="8" fill="#e8997a" stroke="#17312b" stroke-width="1.8"/>
+  <line x1="62" y1="138" x2="102" y2="138" stroke="#17312b" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="62" y1="154" x2="94" y2="154" stroke="#156b52" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Blocked divider (cannot offset loss!) -->
+  <line x1="52" y1="192" x2="152" y2="192" stroke="#17312b" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.5"/>
+  <circle cx="102" cy="192" r="9" fill="#fafcfb" stroke="#17312b" stroke-width="1.8"/>
+  <line x1="98" y1="188" x2="106" y2="196" stroke="#c4513b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="106" y1="188" x2="98" y2="196" stroke="#c4513b" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Uncompensated Loss Block sitting separately -->
+  <rect x="50" y="210" width="104" height="34" rx="8" fill="#f5ebe6" stroke="#17312b" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <line x1="64" y1="227" x2="128" y2="227" stroke="#17312b" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Lower after-tax meter on left -->
+  <rect x="50" y="258" width="104" height="14" rx="7" fill="#dcebe5"/>
+  <rect x="50" y="258" width="62" height="14" rx="7" fill="#6b8f84"/>
+
+  <!-- Center Arrow -->
+  <path d="M180 176h22" stroke="#156b52" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M196 169l8 7-8 7" stroke="#156b52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right Card: ISA Tax-Saving Account (Loss Netting + Tax-Free Shield + 9.9%) -->
+  <g stroke="#17312b" stroke-width="2.2" stroke-linejoin="round">
+    <rect x="210" y="48" width="144" height="240" rx="16" fill="#fafcfb"/>
+    <rect x="210" y="48" width="144" height="40" rx="16" fill="#156b52"/>
+    <rect x="210" y="72" width="144" height="16" fill="#156b52" stroke="none"/>
+    <line x1="210" y1="88" x2="354" y2="88"/>
+  </g>
+  <!-- Shield emblem in ISA header -->
+  <path d="M232 60l9 3v7c0 6-4 10-9 12-5-2-9-6-9-12v-7z" fill="#b2f2d1" stroke="#17312b" stroke-width="1.5"/>
+  <line x1="250" y1="69" x2="332" y2="69" stroke="#fafcfb" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Interlocking Netted Profit + Loss Block (손익통산) -->
+  <rect x="228" y="106" width="108" height="72" rx="10" fill="#ccebe0" stroke="#17312b" stroke-width="1.8"/>
+  <!-- Loss neatly subtracted at bottom of gain box -->
+  <rect x="228" y="152" width="108" height="26" rx="8" fill="#fafcfb" stroke="#156b52" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <line x1="242" y1="124" x2="316" y2="124" stroke="#17312b" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="242" y1="138" x2="296" y2="138" stroke="#156b52" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="242" y1="165" x2="304" y2="165" stroke="#156b52" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Tax-Exempt Shield Zone + Tiny 9.9% Tax Slice -->
+  <rect x="228" y="192" width="84" height="46" rx="9" fill="#156b52" stroke="#17312b" stroke-width="1.8"/>
+  <!-- Checkmark inside tax-free zone -->
+  <path d="M258 215l7 7 15-15" stroke="#b2f2d1" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tiny 9.9% slice -->
+  <rect x="318" y="192" width="18" height="46" rx="6" fill="#f3c65f" stroke="#17312b" stroke-width="1.8"/>
+
+  <!-- Taller after-tax net profit meter on right -->
+  <rect x="228" y="256" width="108" height="16" rx="8" fill="#dcebe5"/>
+  <rect x="228" y="256" width="96" height="16" rx="8" fill="#156b52"/>
+</svg>

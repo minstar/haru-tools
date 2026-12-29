@@ -1,0 +1,109 @@
+{
+  "id": 69,
+  "slug": "palace-arrival",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "가족·문화",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": true,
+  "ko": {
+        "title": "궁궐 오후 시계 · 경복궁 몇 시까지 갈까",
+        "short_name": "궁궐 오후 시계",
+        "question": "경복궁을 두 시간 보려면 몇 시에 갈까요?",
+        "description": "경복궁 일반 관람의 계절별 입장 마감과 원하는 체류 시간을 모두 지키려면 언제 도착해야 할까요?",
+        "canonical_url": "https://minstar.github.io/haru-tools/palace-arrival.html",
+        "url_template": "https://minstar.github.io/haru-tools/palace-arrival.html?visit_date={visit_date}&stay_min={stay_min}&ticket_wait_min={ticket_wait_min}&eta_time={eta_time}&compare=1",
+        "query_template": "visit_date={visit_date}&stay_min={stay_min}&ticket_wait_min={ticket_wait_min}&eta_time={eta_time}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/palace-arrival.html?visit_date=today%2B0&stay_min=90&ticket_wait_min=20&eta_time=15%3A30&compare=1",
+        "default_results": [
+                    "개방일 도착 기준: 15:10까지",
+                    "입장 마감: 16:00",
+                    "폐장: 17:00",
+                    "예정대로라면: 20분 앞당겨 도착하세요.",
+                    "휴궁 안내: 화요일은 정기 휴궁일입니다. 공휴일 예외 공지를 먼저 확인하세요."
+                  ],
+        "citation_markdown": "[궁궐 오후 시계 · 경복궁 몇 시까지 갈까 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/palace-arrival.html?visit_date=today%2B0&stay_min=90&ticket_wait_min=20&eta_time=15%3A30&compare=1)"
+      },
+  "en": {
+        "title": "Gyeongbokgung Palace Last Admission & Arrival Calculator · Seasonal Hours & Guard Ceremony | Haru Tools",
+        "short_name": "Gyeongbokgung Palace Last Admission & Arrival Calculator",
+        "question": "To spend 90 minutes inside Gyeongbokgung Palace, what is the latest time you can arrive?",
+        "description": "Gyeongbokgung closes 17:00–18:30 by season with last entry 1h prior (closed Tue; free in Hanbok). Enter tour and queue minutes to find your latest arrival.",
+        "canonical_url": "https://minstar.github.io/haru-tools/en/palace-arrival.html",
+        "url_template": "https://minstar.github.io/haru-tools/en/palace-arrival.html?visit_date={visit_date}&stay_min={stay_min}&ticket_wait_min={ticket_wait_min}&eta_time={eta_time}&compare=1",
+        "query_template": "visit_date={visit_date}&stay_min={stay_min}&ticket_wait_min={ticket_wait_min}&eta_time={eta_time}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/palace-arrival.html?visit_date=today%2B0&stay_min=90&ticket_wait_min=20&eta_time=15%3A30&compare=1",
+        "default_results": [
+                    "Latest Arrival Cutoff (Open Day): By 15:10",
+                    "Last Ticket & Gate Entry: 16:00",
+                    "Palace Closing Time: 17:00",
+                    "At Your Planned Arrival: Arrive 20 min earlier",
+                    "Closure & Schedule Notice: Closed every Tuesday — check public-holiday opening exceptions first."
+                  ],
+        "citation_markdown": "[Gyeongbokgung Palace Last Admission & Arrival Calculator · Seasonal Hours & Guard Ceremony | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/palace-arrival.html?visit_date=today%2B0&stay_min=90&ticket_wait_min=20&eta_time=15%3A30&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "visit_date",
+              "type": "date",
+              "default": "today+0",
+              "unit": "",
+              "label": "방문일",
+              "label_en": "Visit date"
+            },
+            {
+              "index": 1,
+              "param": "stay_min",
+              "type": "number",
+              "default": "90",
+              "unit": "분",
+              "label": "희망 관람 시간",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Desired time inside palace",
+              "unit_en": "min"
+            },
+            {
+              "index": 2,
+              "param": "ticket_wait_min",
+              "type": "number",
+              "default": "20",
+              "unit": "분",
+              "label": "표 확인과 대기 여유",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Ticket queue / Hanbok walk buffer",
+              "unit_en": "min"
+            },
+            {
+              "index": 3,
+              "param": "eta_time",
+              "type": "time",
+              "default": "15:30",
+              "unit": "",
+              "label": "도착 예정",
+              "label_en": "Planned arrival time"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

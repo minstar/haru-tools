@@ -1,0 +1,112 @@
+{
+  "id": 81,
+  "slug": "winter-pants",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "계절·쇼핑",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": false,
+  "ko": {
+        "title": "바짓단 수첩 · 겨울 바지 실측 수첩",
+        "short_name": "바짓단 수첩",
+        "question": "기장은 맞는데 앉으면 허리가 당길까요?",
+        "description": "자주 입는 바지와 후보의 안쪽 기장, 밑위, 허리 단면을 같은 기준으로 비교해 보세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/winter-pants.html",
+        "url_template": "https://minstar.github.io/haru-tools/winter-pants.html?base_inseam_cm={base_inseam_cm}&new_inseam_cm={new_inseam_cm}&base_rise_cm={base_rise_cm}&new_rise_cm={new_rise_cm}&base_waist_cm={base_waist_cm}&new_waist_cm={new_waist_cm}&compare=1",
+        "query_template": "base_inseam_cm={base_inseam_cm}&new_inseam_cm={new_inseam_cm}&base_rise_cm={base_rise_cm}&new_rise_cm={new_rise_cm}&base_waist_cm={base_waist_cm}&new_waist_cm={new_waist_cm}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/winter-pants.html?base_inseam_cm=71&new_inseam_cm=74&base_rise_cm=31&new_rise_cm=29&base_waist_cm=37&new_waist_cm=37&compare=1",
+        "default_results": [
+                    "안쪽 기장 차이: +3cm",
+                    "앞밑위 차이: -2cm",
+                    "허리둘레 차이 추정: 동일",
+                    "매장에 물어볼 말: 앉아 볼 수 있을까요? 입던 옷보다 앞밑위가 짧아요."
+                  ],
+        "citation_markdown": "[바짓단 수첩 · 겨울 바지 실측 수첩 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/winter-pants.html?base_inseam_cm=71&new_inseam_cm=74&base_rise_cm=31&new_rise_cm=29&base_waist_cm=37&new_waist_cm=37&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "base_inseam_cm",
+              "type": "number",
+              "default": "71",
+              "unit": "cm",
+              "label": "기준 안쪽 기장",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 1,
+              "param": "new_inseam_cm",
+              "type": "number",
+              "default": "74",
+              "unit": "cm",
+              "label": "후보 안쪽 기장",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 2,
+              "param": "base_rise_cm",
+              "type": "number",
+              "default": "31",
+              "unit": "cm",
+              "label": "기준 앞밑위",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 3,
+              "param": "new_rise_cm",
+              "type": "number",
+              "default": "29",
+              "unit": "cm",
+              "label": "후보 앞밑위",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 4,
+              "param": "base_waist_cm",
+              "type": "number",
+              "default": "37",
+              "unit": "cm",
+              "label": "기준 허리 단면",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 5,
+              "param": "new_waist_cm",
+              "type": "number",
+              "default": "37",
+              "unit": "cm",
+              "label": "후보 허리 단면",
+              "min": null,
+              "max": null,
+              "step": null
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

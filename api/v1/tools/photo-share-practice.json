@@ -1,0 +1,74 @@
+{
+  "id": 61,
+  "slug": "photo-share-practice",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "시니어·디지털",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": false,
+  "ko": {
+        "title": "보내기 전 한 번 · 가족 사진 공유 연습장",
+        "short_name": "보내기 전 한 번",
+        "question": "꽃 사진 한 장, 누구까지 볼 수 있을까요?",
+        "description": "가상의 사진을 한 사람에게만 보낸다는 상황에서 사진과 받는 사람을 확인하는 연습입니다.",
+        "canonical_url": "https://minstar.github.io/haru-tools/photo-share-practice.html",
+        "url_template": "https://minstar.github.io/haru-tools/photo-share-practice.html?photo_choice={photo_choice}&share_method={share_method}&audience_checked={audience_checked}&compare=1",
+        "query_template": "photo_choice={photo_choice}&share_method={share_method}&audience_checked={audience_checked}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/photo-share-practice.html?photo_choice=0&share_method=1&audience_checked=0&compare=1",
+        "default_results": [
+                    "연습 결과: 공유 전에 다시 살펴보세요.",
+                    "사진 확인: 꽃 사진 한 장만 선택했어요.",
+                    "공개 범위: 앨범을 볼 수 있는 다른 가족에게도 보일 수 있어요.",
+                    "마지막 점검: 받는 계정과 사진 수를 한 번 더 확인하세요.",
+                    "실제 전송: 사진을 열거나 전송하지 않는 연습입니다."
+                  ],
+        "citation_markdown": "[보내기 전 한 번 · 가족 사진 공유 연습장 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/photo-share-practice.html?photo_choice=0&share_method=1&audience_checked=0&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "photo_choice",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "선택한 사진",
+              "options": "0=꽃 사진만, 1=꽃과 우편물 사진, 2=공원 단체 사진"
+            },
+            {
+              "index": 1,
+              "param": "share_method",
+              "type": "select",
+              "default": "1",
+              "unit": "",
+              "label": "보내는 방법",
+              "options": "0=가족 한 명의 계정, 1=가족 전체 앨범, 2=공유 링크 만들기"
+            },
+            {
+              "index": 2,
+              "param": "audience_checked",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "누구에게 보일지 확인했나요?",
+              "options": "0=아직, 1=확인했어요"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

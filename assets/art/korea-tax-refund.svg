@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="방한 외국인 부가세 면세 영수증 구간표와 여권 즉시·사후 환급 일러스트">
+  <!-- Soft ice-blue travel backdrop -->
+  <rect x="30" y="34" width="324" height="272" rx="28" fill="#e4f2fc" opacity="0.8"/>
+  <circle cx="96" cy="96" r="44" fill="#cbe5f8" opacity="0.65"/>
+
+  <!-- Passport on left -->
+  <g transform="rotate(-7 112 186)">
+    <rect x="54" y="112" width="112" height="152" rx="12" fill="#172a3a" stroke="#172a3a" stroke-width="2.2"/>
+    <rect x="64" y="122" width="92" height="132" rx="8" stroke="#7fbbe0" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <circle cx="110" cy="174" r="22" stroke="#f0b44c" stroke-width="2"/>
+    <path d="M88 174h44M110 152v44" stroke="#f0b44c" stroke-width="1.5"/>
+    <text x="110" y="226" text-anchor="middle" fill="#fbfdff" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700">PASSPORT</text>
+  </g>
+
+  <!-- Center: Tax-Free Stepped Bracket Receipt -->
+  <path d="M154 56h126v214l-10-8-11 8-10-8-11 8-10-8-11 8-10-8-11 8-10-8-11 8-10-8-11 8V56Z" fill="#fbfdff" stroke="#172a3a" stroke-width="2.3" stroke-linejoin="round"/>
+  <rect x="170" y="72" width="94" height="24" rx="6" fill="#155e8a"/>
+  <text x="217" y="88" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="800">TAX FREE</text>
+
+  <!-- Stepped refund bracket bars on receipt -->
+  <rect x="172" y="112" width="32" height="12" rx="3" fill="#b7dcf4" stroke="#172a3a" stroke-width="1.5"/>
+  <text x="258" y="122" text-anchor="end" fill="#172a3a" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700">15K+</text>
+
+  <rect x="172" y="134" width="54" height="12" rx="3" fill="#79bce6" stroke="#172a3a" stroke-width="1.5"/>
+  <text x="258" y="144" text-anchor="end" fill="#172a3a" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700">75K+</text>
+
+  <rect x="172" y="156" width="76" height="12" rx="3" fill="#155e8a" stroke="#172a3a" stroke-width="1.5"/>
+  <text x="258" y="166" text-anchor="end" fill="#155e8a" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="800">200K+</text>
+
+  <path d="M172 186h90" stroke="#172a3a" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <path d="M172 204h54M172 220h72" stroke="#172a3a" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Circular Customs / Instant Refund Stamp overlapping receipt -->
+  <g transform="rotate(11 292 214)">
+    <circle cx="292" cy="214" r="38" fill="#fff5e0" stroke="#d9822b" stroke-width="2.6"/>
+    <circle cx="292" cy="214" r="31" stroke="#d9822b" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <text x="292" y="210" text-anchor="middle" fill="#d9822b" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="800">REFUND</text>
+    <text x="292" y="226" text-anchor="middle" fill="#172a3a" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="800">KRW ₩</text>
+  </g>
+
+  <!-- Kiosk / Check badge top-right -->
+  <circle cx="306" cy="108" r="22" fill="#155e8a" stroke="#172a3a" stroke-width="2.2"/>
+  <path d="M297 108l6 6 13-13" stroke="#fbfdff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M44 292h296" stroke="#172a3a" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

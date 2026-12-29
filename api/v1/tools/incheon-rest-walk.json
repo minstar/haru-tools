@@ -1,0 +1,122 @@
+{
+  "id": 29,
+  "slug": "incheon-rest-walk",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "겨울·가족여행",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": false,
+  "ko": {
+        "title": "쉬어가는 개항장 · 인천 개항장 휴식 계획",
+        "short_name": "쉬어가는 개항장",
+        "question": "신포시장에서 출발하면 어디서 쉴까요?",
+        "description": "신포시장과 개항장 사이의 걷는 시간을 나눠 보고 동행자가 쉴 자리와 출입구를 미리 찾으세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/incheon-rest-walk.html",
+        "url_template": "https://minstar.github.io/haru-tools/incheon-rest-walk.html?market_walk_min={market_walk_min}&link_walk_min={link_walk_min}&port_walk_min={port_walk_min}&walk_interval_min={walk_interval_min}&rest_dur_min={rest_dur_min}&total_budget_min={total_budget_min}&access_priority={access_priority}&compare=1",
+        "query_template": "market_walk_min={market_walk_min}&link_walk_min={link_walk_min}&port_walk_min={port_walk_min}&walk_interval_min={walk_interval_min}&rest_dur_min={rest_dur_min}&total_budget_min={total_budget_min}&access_priority={access_priority}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/incheon-rest-walk.html?market_walk_min=15&link_walk_min=18&port_walk_min=22&walk_interval_min=15&rest_dur_min=8&total_budget_min=75&access_priority=0&compare=1",
+        "default_results": [
+                    "걷기와 휴식 합계: 79분 · 휴식 3회",
+                    "계획한 시간과 차이: 4분 초과",
+                    "시간 안에 걸을 수 있는 분량: 51분",
+                    "단축안: 시장부터 개항장 도착까지 49분",
+                    "출발 전: 시장 건물 출입구와 개항장 박물관별 경사로 확인"
+                  ],
+        "citation_markdown": "[쉬어가는 개항장 · 인천 개항장 휴식 계획 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/incheon-rest-walk.html?market_walk_min=15&link_walk_min=18&port_walk_min=22&walk_interval_min=15&rest_dur_min=8&total_budget_min=75&access_priority=0&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "market_walk_min",
+              "type": "number",
+              "default": "15",
+              "unit": "분",
+              "label": "신포국제시장 안에서 걷기",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 1,
+              "param": "link_walk_min",
+              "type": "number",
+              "default": "18",
+              "unit": "분",
+              "label": "시장부터 개항장까지 걷기",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 2,
+              "param": "port_walk_min",
+              "type": "number",
+              "default": "22",
+              "unit": "분",
+              "label": "개항장 안에서 걷기",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 3,
+              "param": "walk_interval_min",
+              "type": "number",
+              "default": "15",
+              "unit": "분",
+              "label": "한 번에 걸을 시간",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 4,
+              "param": "rest_dur_min",
+              "type": "number",
+              "default": "8",
+              "unit": "분",
+              "label": "한 번 쉴 시간",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 5,
+              "param": "total_budget_min",
+              "type": "number",
+              "default": "75",
+              "unit": "분",
+              "label": "전체 일정 중 걷기와 쉬기에 쓸 시간",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 6,
+              "param": "access_priority",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "이동 조건",
+              "options": "0=경사로 확인 필요, 1=화장실 위치 우선, 2=휴식 시간만 계산"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

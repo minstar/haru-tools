@@ -1,0 +1,105 @@
+{
+  "id": 75,
+  "slug": "weekend-ballpark",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "가족·문화",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": false,
+  "ko": {
+        "title": "주말 홈경기 수첩 · 가족 야구장 주말 달력",
+        "short_name": "주말 홈경기 수첩",
+        "question": "이번 달 토요일, 홈구장에 갈 날이 있나요?",
+        "description": "KBO에서 고른 한 팀의 홈경기 날짜를 한 달씩 넣으면 원하는 주말과 준비 일정을 추립니다.",
+        "canonical_url": "https://minstar.github.io/haru-tools/weekend-ballpark.html",
+        "url_template": "https://minstar.github.io/haru-tools/weekend-ballpark.html?target_month_date={target_month_date}&home_game_days={home_game_days}&weekend_filter={weekend_filter}&prep_days_before={prep_days_before}&travel_min={travel_min}&entry_seat_min={entry_seat_min}&compare=1",
+        "query_template": "target_month_date={target_month_date}&home_game_days={home_game_days}&weekend_filter={weekend_filter}&prep_days_before={prep_days_before}&travel_min={travel_min}&entry_seat_min={entry_seat_min}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/weekend-ballpark.html?target_month_date=2027-05-01&home_game_days=1%2C%202%2C%205%2C%207%2C%208%2C%209%2C%2017%2C%2022%2C%2023&weekend_filter=0&prep_days_before=3&travel_min=45&entry_seat_min=30&compare=1",
+        "default_results": [
+                    "해당 주말: 6일",
+                    "관람 후보: 1일(토) · 2일(일) · 8일(토) · 9일(일) · 22일(토) · 23일(일)",
+                    "첫 후보 준비일: 2027-04-28",
+                    "출발 여유: 경기 시작 75분 전",
+                    "준비물: 예매 내역, 좌석 구역, 구장별 반입 규정과 경기 변경 공지 확인"
+                  ],
+        "citation_markdown": "[주말 홈경기 수첩 · 가족 야구장 주말 달력 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/weekend-ballpark.html?target_month_date=2027-05-01&home_game_days=1%2C%202%2C%205%2C%207%2C%208%2C%209%2C%2017%2C%2022%2C%2023&weekend_filter=0&prep_days_before=3&travel_min=45&entry_seat_min=30&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "target_month_date",
+              "type": "date",
+              "default": "2027-05-01",
+              "unit": "",
+              "label": "고를 달에 속한 날짜"
+            },
+            {
+              "index": 1,
+              "param": "home_game_days",
+              "type": "text",
+              "default": "1, 2, 5, 7, 8, 9, 17, 22, 23",
+              "unit": "",
+              "label": "홈경기 일자 예시"
+            },
+            {
+              "index": 2,
+              "param": "weekend_filter",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "갈 수 있는 날",
+              "options": "0=토·일요일, 1=토요일, 2=일요일"
+            },
+            {
+              "index": 3,
+              "param": "prep_days_before",
+              "type": "number",
+              "default": "3",
+              "unit": "일 전",
+              "label": "준비를 시작할 때",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 4,
+              "param": "travel_min",
+              "type": "number",
+              "default": "45",
+              "unit": "분",
+              "label": "구장까지 편도",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 5,
+              "param": "entry_seat_min",
+              "type": "number",
+              "default": "30",
+              "unit": "분",
+              "label": "입장과 자리 찾기",
+              "min": null,
+              "max": null,
+              "step": null
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

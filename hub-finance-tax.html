@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>예적금·대출·절세 설계 플레이북 · 목돈 예치·중도상환·ISA 손익통산·예금보호 1억 가이드 · 하루도구</title>
+<meta name="description" content="여유 자금의 대출 중도상환 vs 정기예금 손익분기부터 목돈 예금 vs 적금+파킹통장 대기이자 비교, 일반과세 15.4%·상호금융 1.4%·ISA 손익통산 9.9% 절세, 2025.09 시행 예금자보호 1억 원 한도까지 4단계로 검증하는 금융·저축 플레이북입니다.">
+<link rel="canonical" href="https://minstar.github.io/haru-tools/hub-finance-tax.html">
+<meta name="theme-color" content="#1548c9">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="article:modified_time" content="2026-12-29">
+<meta property="og:title" content="예적금·대출·절세 설계 플레이북 · 목돈 예치·중도상환·ISA 손익통산·예금보호 1억 가이드">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://minstar.github.io/haru-tools/hub-finance-tax.html">
+<meta property="og:description" content="대출 중도상환 수수료 손익분기, 예금 vs 적금 대기이자, ISA 손익통산·9.9% 분리과세, 예금자보호 1억 원 한도를 15개 계산기로 순서대로 확인하세요.">
+<meta property="og:image" content="https://minstar.github.io/haru-tools/cover.webp">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="haru.css">
+<link rel="stylesheet" href="hub.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://minstar.github.io/haru-tools/hub-finance-tax.html#webpage",
+      "url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
+      "name": "예적금·대출·절세 설계 플레이북 · 목돈 예치·중도상환·ISA 손익통산·예금보호 1억 가이드",
+      "description": "여유 자금 대출 중도상환 vs 예적금 운용, 목돈 일시예치 vs 분할 적금+대기이자, 15.4% 일반과세 vs 상호금융 저율과세 vs ISA 손익통산·9.9% 분리과세, 예금자보호 1억 원 한도 및 만기 재예치를 통합 설계하는 금융·저축 플레이북입니다.",
+      "inLanguage": "ko-KR",
+      "dateModified": "2026-12-29",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "하루도구 · Haru Tools",
+        "url": "https://minstar.github.io/haru-tools/"
+      },
+      "mainEntity": {
+        "@id": "https://minstar.github.io/haru-tools/hub-finance-tax.html#tool-list"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://minstar.github.io/haru-tools/hub-finance-tax.html#tool-list",
+      "name": "금융·저축·절세 시뮬레이터 15종",
+      "numberOfItems": 15,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "중도상환 저울 · 대출 중도상환수수료와 예금 운용 손익분기점",
+          "description": "잔존일수 비례 중도상환수수료·면제 한도를 차감한 대출 이자 절감액과 정기예금 세후 이자를 비교합니다.",
+          "url": "https://minstar.github.io/haru-tools/loan-prepay-break.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "생활비 달력 · 소득 감소와 예금 만기 사이의 생활비",
+          "description": "소득 감소 구간에서 정기예금 만기(3개월 vs 12개월) 전에 현금이 처음 부족해지는 달을 역산합니다.",
+          "url": "https://minstar.github.io/haru-tools/income-gap.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "목돈 나란히 · 같은 목돈으로 예금과 적금 비교",
+          "description": "동일한 목돈을 정기예금에 한 번에 맡길 때와 파킹통장 대기 이자를 받으며 적금에 분할 납입할 때의 세후 수령액을 비교합니다.",
+          "url": "https://minstar.github.io/haru-tools/savings-pair.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "예금 시간표 · 저축은행 예금 기간별 이자표",
+          "description": "6·12·24개월 예금의 만기 단리, 월이자 지급, 월복리 수령액과 첫 6개월 현금 유입을 비교합니다.",
+          "url": "https://minstar.github.io/haru-tools/term-interest.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "적금 한 칸 · 적금 한 회차의 이자와 만기액",
+          "description": "정기적금의 회차별 예치 월수 차이에 따른 세전·세후 이자 구조를 분해합니다.",
+          "url": "https://minstar.github.io/haru-tools/installment-months.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "하루 이자표 · 잔액 구간별 하루 이자",
+          "description": "파킹통장의 금액 구간별 차등 금리(한도 이내 고금리·초과분 저금리)와 잔액 변동일별 일할 이자를 계산합니다.",
+          "url": "https://minstar.github.io/haru-tools/balance-tiers.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "이체 출석표 · 자동이체 우대 조건 남은 횟수",
+          "description": "경과 월수와 은행 인정 자동이체 월수를 구분해 만기 전 우대금리 달성 가능 여부를 점검합니다.",
+          "url": "https://minstar.github.io/haru-tools/autopay-months.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "응모 달력 · 은행 행사 참여 일정 점검",
+          "description": "이벤트 응모 기간과 상품 가입 기간이 다를 때 선착순·순서 요건을 충족하는 공통 처리 기간을 찾습니다.",
+          "url": "https://minstar.github.io/haru-tools/promo-window.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "절세계좌 명세서 · 일반계좌와 ISA 손익통산·비과세 세후 비교",
+          "description": "배당·해외주식형 ETF 수익과 손실이 함께 발생했을 때 일반계좌(15.4%)와 중개형 ISA(손익통산·비과세 후 9.9%)의 세후 순수익을 비교합니다.",
+          "url": "https://minstar.github.io/haru-tools/isa-tax-compare.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "이자 명세서 · 예금 이자에서 빠지는 두 세금",
+          "description": "이자소득세(14%)와 지방소득세(소득세의 10%) 원천징수 단수 처리 과정을 실제 입금액과 대조합니다.",
+          "url": "https://minstar.github.io/haru-tools/interest-withholding.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "신협 가는 길 · 신협 두 곳의 방문비와 이자 차이",
+          "description": "원거리 상호금융 조합 특판 가입 시 왕복 교통비를 뺀 순이자 차액과 손익분기 금리차를 계산합니다.",
+          "url": "https://minstar.github.io/haru-tools/coop-visit-cost.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "예금보호 수첩 · 두 계좌의 예금보호 한도 점검",
+          "description": "2025년 9월 상향된 금융회사(동일 법인)별 원리금 1억 원 예금자보호 한도 초과 여부를 두 계좌 합산으로 점검합니다.",
+          "url": "https://minstar.github.io/haru-tools/deposit-coverage.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "다시 맡길 때 · 단기 예금 재예치 금리 분기점",
+          "description": "1년 단일 예금과 단기 예금 만기 후 재예치(공백일 포함)의 세후 원리금이 같아지는 두 번째 금리 분기점을 구합니다.",
+          "url": "https://minstar.github.io/haru-tools/rollover-threshold.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "해지일 비교표 · 예금 해지일별 이자 차이",
+          "description": "중도해지 이율 구간 경계일 전후 두 날짜와 만기일의 세전 이자 차이를 계산합니다.",
+          "url": "https://minstar.github.io/haru-tools/early-exit-dates.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "금고 들르기 · 새마을금고 방문 전 통화 메모",
+          "description": "상호금융 창구 마감 전 도착 가능 시각과 법인 별도 여부·판매 한도 확인 질문을 정리합니다.",
+          "url": "https://minstar.github.io/haru-tools/branch-call-sheet.html"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "하루도구",
+          "item": "https://minstar.github.io/haru-tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "금융·저축",
+          "item": "https://minstar.github.io/haru-tools/#topic-0"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "예적금·대출·절세 설계 플레이북",
+          "item": "https://minstar.github.io/haru-tools/hub-finance-tax.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "목돈이 생겼을 때 대출 중도상환과 정기예금·고금리 적금 중 무엇을 가장 먼저 비교해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가장 먼저 현재 대출 금리와 대안 정기예금의 세후 금리(세전 금리 × 0.846)를 비교해야 합니다. 예금 이자에는 15.4% 원천징수가 붙기 때문에 연 4.6% 대출을 상환하는 것은 세전 연 5.44% 정기예금에 가입하는 것과 같은 확정 수익 효과를 냅니다. 연간 최초 대출금의 10% 중도상환수수료 면제 한도를 우선 활용하고, 수수료가 부과되는 잔액도 잔존일수 비례 수수료를 아끼는 대출 이자로 나눈 회수 일수(보통 30~60일 내외)보다 오래 묶어 둘 자금이라면 중도상환이 유리합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이미 가진 목돈을 연 5% 적금에 나눠 넣는 것이 왜 연 3.5% 정기예금보다 불리할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "12개월 정기적금은 첫 달 납입분만 12개월치 이자를 받고 마지막 달 납입분은 1개월치 이자만 받아 평균 자금 운용 기간이 6.5개월(12개월의 54.2%)에 불과하기 때문입니다. 대기 자금이 무이자 통장에 머문다면 12개월 적금 금리가 정기예금 금리의 약 1.85배(연 3.5% 예금 대비 연 6.46% 적금) 이상이어야 세전 이자가 같아집니다. 파킹통장 대기 이자(연 2~3%·구간 한도 주의)를 합산하더라도 우대금리 미달 위험까지 감안해 반드시 동시 비교해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2025년 9월 상향된 예금자보호 1억 원 한도와 ISA 손익통산·상호금융 저율과세는 어떻게 조합하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2025년 9월 1일부터 은행·저축은행뿐 아니라 신협·농축협·수협·산림조합·새마을금고의 중앙회 예금자보호 한도도 금융회사(동일 법인)당 원금과 소정의 이자를 합산해 1억 원으로 상향되었습니다. 따라서 만기 이자(예: 연 3.5% 시 350만 원)가 1억 원을 넘지 않도록 한 법인당 원금은 9,600만~9,700만 원 이하로 쪼개고, 본점과 지점은 같은 법인으로 합산되지만 개별 지역 금고·조합은 별도 법인인지 확인해야 합니다. 동시에 배당·해외주식형 국내상장 ETF 투자는 손실 상계가 안 되는 일반계좌(15.4%) 대신 중개형 ISA에 담아 손익통산 후 200만 원(서민형 400만 원) 비과세 및 초과분 9.9% 분리과세 혜택을 챙기는 것이 세후 수익률을 극대화합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="hub-fin">
+<a class="skip" href="#main">본문으로 이동</a>
+<header id="top">
+  <div class="bar wrap">
+    <a class="logo" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="11" fill="#1749cd"/><path d="M8 14h20M13 9h10" stroke="white" stroke-width="2.8" stroke-linecap="round"/><circle cx="18" cy="23" r="5.7" fill="#ffc945"/></svg>하루도구<span class="brandEn">Haru tools</span></a>
+    <nav class="tools" aria-label="주요 메뉴">
+      <button id="bigger" aria-pressed="false">큰 글씨</button>
+      <a href="./#topic-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M4 9V7l8-4 8 4v2M6 12v6m6-6v6m6-6v6M3 21h18"/></svg> 금융·저축 도구</a>
+      <a href="about.html" class="hide">소개</a>
+    </nav>
+  </div>
+</header>
+<noscript>계산기 실행에는 자바스크립트가 필요합니다. 본문 금융·절세 의사결정 순서도와 15개 도구 기준표 및 조건 딥링크는 그대로 이용할 수 있습니다.</noscript>
+
+<main id="main" class="hub-main">
+  <div class="hub-top">
+    <nav class="crumb" aria-label="현재 위치">
+      <a href="./">하루도구</a> &rsaquo; <a href="./#topic-0">금융·저축</a> &rsaquo; <span>예적금·대출·절세 설계 플레이북</span>
+    </nav>
+    <div class="hub-badges">
+      <span class="fresh-badge"><i aria-hidden="true"></i>기준 검증 · 2026. 12.</span>
+    </div>
+  </div>
+
+  <section class="hub-hero" aria-labelledby="hub-title">
+    <div class="hub-kicker"><span>FINANCE · SAVINGS · TAX PLAYBOOK</span> 금융·저축 시뮬레이터 15종 통합 가이드</div>
+    <h1 id="hub-title">예적금·대출·절세 설계 플레이북: 목돈 예치·중도상환·ISA 손익통산·예금보호 1억 가이드</h1>
+    <p class="hub-lead">상여금·만기 자금·비상금 같은 목돈을 굴릴 때 표면 금리 숫자만 보고 가입하면 세금(15.4%)과 대기 자금 기회비용, 우대 조건 누락으로 세후 수령액이 역전됩니다. <strong>① 대출 중도상환 손익분기 및 생활비 공백 점검</strong> &rarr; <strong>② 예금 일시예치 vs 적금+파킹통장 대기이자 비교</strong> &rarr; <strong>③ 일반과세·상호금융 저율과세·ISA 손익통산 세후 비교</strong> &rarr; <strong>④ 예금자보호 1억 원 한도와 재예치·중도해지 점검</strong>의 4단계 순서로 결정하세요.</p>
+
+    <div class="hub-metrics" aria-label="핵심 금융·세제 임계 수치">
+      <div class="metric-card">
+        <span>대출 4.6% 상환의 예금 환산 금리</span>
+        <strong>세전 연 5.44% 효과</strong>
+        <small>일반과세(15.4%) 차감 전 예금 수익률로 환산한 무위험 기준선</small>
+      </div>
+      <div class="metric-card">
+        <span>12개월 적금 vs 예금 동등 배율</span>
+        <strong>적금 ≈ 예금 × 1.85배</strong>
+        <small>평균 거치 6.5개월(54.2%) · 대기 자금 파킹 이자 별도 합산 필수</small>
+      </div>
+      <div class="metric-card">
+        <span>이자·배당 원천징수 및 절세율</span>
+        <strong>15.4% &rarr; 9.9% / 1.4%</strong>
+        <small>일반계좌 15.4% vs ISA 비과세 초과분 9.9% · 조합 예탁금 1.4%</small>
+      </div>
+      <div class="metric-card">
+        <span>예금자보호 한도 (2025. 09.~)</span>
+        <strong>법인당 원리금 1억 원</strong>
+        <small>이자 포함 1억 상한 · 원금 9,600만~9,700만 원 이하 분산 권장</small>
+      </div>
+    </div>
+
+    <nav class="hub-jumps" aria-label="플레이북 섹션 이동">
+      <a class="jump-link accent" href="#playbook">1. 4단계 자금 배분 의사결정 순서도</a>
+      <a class="jump-link" href="#matrix">2. 금융·저축 도구 15종 &amp; 조건 딥링크 표</a>
+      <a class="jump-link" href="#thresholds">3. 세율·예금보호·우대조건 핵심 수칙</a>
+      <a class="jump-link" href="#faq">4. 복합 금융·절세 FAQ</a>
+    </nav>
+  </section>
+
+  <section class="hub-section" id="playbook" aria-labelledby="sec-playbook">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Step-by-Step Decision Flow</span>
+      <h2 id="sec-playbook">목돈이 생겼을 때 어떤 순서로 계산기를 돌려야 할까요? (4단계 순서도)</h2>
+      <p>확정 비용 절감(대출 이자·현금 부족 방어)을 먼저 끝낸 뒤, 상품 구조(예금 vs 적금)와 과세 계좌(일반 vs 상호금융 vs ISA), 법인별 보호 한도를 순서대로 확정합니다.</p>
+    </div>
+
+    <div class="playbook-grid">
+      <article class="step-card">
+        <div class="step-top">
+          <span class="step-num">STEP 01 · 부채 &amp; 유동성</span>
+          <span class="step-rule">대출 금리 vs 예금 세후 금리</span>
+        </div>
+        <h3>1단계: 여유 자금으로 대출 중도상환 vs 정기예금 운용 및 현금 공백 판정</h3>
+        <p>정기예금에 돈을 묶기 전 두 가지를 먼저 확인하세요. 첫째, 이직·육아휴직 등 소득 감소 예정 구간에서 만기 전에 생활비가 바닥나 중도해지할 위험이 없는지 봅니다. 둘째, 보유 대출이 있다면 잔존일수 비례 중도상환수수료(및 연 10% 면제 한도)를 내고서라도 갚는 편이 정기예금 세후 이자보다 큰지 저울질합니다.</p>
+        <div class="step-threshold"><strong>판정 기준:</strong> <code>대출금리 &gt; 예금금리 × 0.846 + 잔여기간 환산 중도상환수수료율</code>이면 조기 상환이 확정 이득입니다(2천만 원·대출 4.6%·수수료 0.7%·잔여 540일 기준 <strong>28일 이상 앞당기면 수수료 회수</strong>).</div>
+        <div class="step-links">
+          <a class="tool-pill" href="loan-prepay-break.html">중도상환 저울 &rarr;</a>
+          <a class="tool-pill" href="income-gap.html">생활비 달력(만기 전 부족 월 점검) &rarr;</a>
+        </div>
+      </article>
+
+      <article class="step-card">
+        <div class="step-top">
+          <span class="step-num">STEP 02 · 예치 구조 &amp; 우대</span>
+          <span class="step-rule">일시예치 vs 분할적금+파킹</span>
+        </div>
+        <h3>2단계: 예금 일시예치 vs 적금+파킹통장 대기이자 세후 비교</h3>
+        <p>처음부터 손에 쥔 목돈 600만~2,400만 원을 고금리 적금에 매달 나눠 넣을 때는 아직 적금에 들어가지 않은 대기 자금의 파킹통장 이자(구간별 한도 초과 시 금리 급락 주의)까지 합쳐야 공정한 비교가 됩니다. 또한 자동이체 인정 횟수와 이벤트 응모·가입 선후 관계를 놓치면 우대금리가 통째로 증발합니다.</p>
+        <div class="step-threshold"><strong>판정 기준:</strong> 대기 금리가 연 1~2%일 때 연 4.5% 적금보다 연 3.2% 정기예금의 세후 수령액이 더 높을 수 있습니다. 가입 전 파킹통장 구간 상한과 자동이체 잔여 인정 월수를 함께 검증하세요.</div>
+        <div class="step-links">
+          <a class="tool-pill" href="savings-pair.html">목돈 나란히 &rarr;</a>
+          <a class="tool-pill" href="term-interest.html">예금 시간표</a>
+          <a class="tool-pill" href="installment-months.html">적금 한 칸</a>
+          <a class="tool-pill" href="balance-tiers.html">하루 이자표</a>
+          <a class="tool-pill" href="autopay-months.html">이체 출석표</a>
+          <a class="tool-pill" href="promo-window.html">응모 달력</a>
+        </div>
+      </article>
+
+      <article class="step-card">
+        <div class="step-top">
+          <span class="step-num">STEP 03 · 과세 &amp; 계좌 선택</span>
+          <span class="step-rule">15.4% vs 1.4% vs ISA 9.9%</span>
+        </div>
+        <h3>3단계: 15.4% 일반과세 vs 상호금융 1.4% 농특세 vs ISA 손익통산·분리과세</h3>
+        <p>일반 예적금 이자는 소득세 14%와 지방소득세 1.4%(합계 15.4%)가 원천징수됩니다. 상호금융 조합 예탁금 저율과세(농특세 1.4%)를 쓰러 먼 조합에 갈 때는 왕복 방문 교통비를 뺀 순차액을 확인하고, 배당주·국내상장 해외 ETF 투자는 손실 상계가 불가능한 일반 위탁계좌 대신 중개형 ISA로 옮겨 손익통산과 비과세 한도를 적용합니다.</p>
+        <div class="step-threshold"><strong>판정 기준:</strong> 배당·ETF 수익 550만 원과 손실 150만 원이 동시에 난 경우, 일반계좌는 수익 전체에 15.4%(84.7만 원)가 과세되지만 <strong>일반형 ISA는 손익통산(400만) 후 200만 비과세 + 9.9%(19.8만 원)만 과세되어 64.9만 원을 절세</strong>합니다.</div>
+        <div class="step-links">
+          <a class="tool-pill" href="isa-tax-compare.html">절세계좌 명세서 &rarr;</a>
+          <a class="tool-pill" href="interest-withholding.html">이자 명세서</a>
+          <a class="tool-pill" href="coop-visit-cost.html">신협 가는 길</a>
+        </div>
+      </article>
+
+      <article class="step-card">
+        <div class="step-top">
+          <span class="step-num">STEP 04 · 보호 한도 &amp; 만기 관리</span>
+          <span class="step-rule">2025.09 시행 1억 한도 · 재예치</span>
+        </div>
+        <h3>4단계: 예금자보호 1억 원 법인 합산 점검 및 재예치·중도해지일 최적화</h3>
+        <p>2025년 9월 시행된 예금자보호 1억 원 한도는 계좌 수가 아니라 <strong>동일 금융회사(법인)별 원금+이자 합산</strong> 기준입니다. 같은 저축은행의 본점·지점 두 계좌는 하나로 합산되며, 새마을금고·신협은 개별 금고·조합 법인이 다른지 출발 전 전화로 확인해야 합니다. 금리 인하기에는 6개월 단기 예금 후 재예치 손익분기 금리와 중도해지 경계일(예: 180일 vs 184일)을 함께 점검하세요.</p>
+        <div class="step-threshold"><strong>판정 기준:</strong> 연 3.5% 예금 1년치 세전 이자(약 339만~350만 원)까지 전액 보호받으려면 한 법인당 예치 원금을 <strong>9,650만 원 이하</strong>로 유지하세요.</div>
+        <div class="step-links">
+          <a class="tool-pill" href="deposit-coverage.html">예금보호 수첩 &rarr;</a>
+          <a class="tool-pill" href="rollover-threshold.html">다시 맡길 때</a>
+          <a class="tool-pill" href="early-exit-dates.html">해지일 비교표</a>
+          <a class="tool-pill" href="branch-call-sheet.html">금고 들르기</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="hub-section" id="matrix" aria-labelledby="sec-matrix">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Master Scenario &amp; Deep-Link Matrix</span>
+      <h2 id="sec-matrix">금융·저축 시뮬레이터 15종 마스터 기준선 &amp; 원클릭 조건 딥링크 표</h2>
+      <p>우측 시나리오 딥링크(<code>&amp;compare=1</code>)를 열면 각 계산기의 기본 기준안과 맞춤 조건 변경 결과가 즉시 비교표로 펼쳐집니다.</p>
+    </div>
+
+    <div class="hub-table-wrap">
+      <table class="hub-table">
+        <caption>금융·저축·절세 시뮬레이터 15종 전체 목록 및 사전 계산 벤치마크 <span>브라우저 로컬 즉시 계산 · 개인정보 무저장</span></caption>
+        <thead>
+          <tr>
+            <th scope="col" class="hub-tool-cell">도구 · 핵심 역할</th>
+            <th scope="col" class="hub-trap-cell">해결하는 금융 함정 · 임계 기준</th>
+            <th scope="col" class="hub-bench-cell">사전 검증된 기준선 (Rule-of-Thumb)</th>
+            <th scope="col" class="hub-dl-cell">맞춤 조건 딥링크 (클릭 시 기본안과 즉시 비교)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="loan-prepay-break.html">중도상환 저울</a>
+              <span class="tool-sub">대출 중도상환수수료 vs 정기예금 손익분기</span>
+            </td>
+            <td class="hub-trap-cell">중도상환수수료가 아까워 고금리 대출을 둔 채 그보다 세후 수익이 낮은 예금에 목돈을 묶어 두는 역마진 방지</td>
+            <td class="hub-bench-cell">2,000만 원(대출 4.6%·수수료 0.7%·잔여 540일) 상환 시 예금(3.3%) 대비 <span class="bench-num">+292,599원 유리</span> · <span class="bench-num">28일</span> 이상 앞당기면 수수료 회수</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="loan-prepay-break.html?amount=30000000&amp;loan_rate=4.8&amp;fee_rate=0.65&amp;total_days=1095&amp;left_days=540&amp;free_pct=10&amp;hold_months=12&amp;dep_rate=3.3&amp;tax_rate=15.4&amp;compare=1"><span>주담대 3천만 원 · 10% 면제한도 적용</span><code>compare=1</code></a>
+                <a class="dl-chip" href="loan-prepay-break.html?amount=20000000&amp;loan_rate=4.2&amp;fee_rate=0.7&amp;total_days=1095&amp;left_days=90&amp;free_pct=0&amp;hold_months=6&amp;dep_rate=3.5&amp;tax_rate=15.4&amp;compare=1"><span>수수료 만료 90일 전 상환 vs 6개월 예금</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="savings-pair.html">목돈 나란히</a>
+              <span class="tool-sub">동일 목돈 예금 일시예치 vs 적금+대기이자</span>
+            </td>
+            <td class="hub-trap-cell">적금 표면 금리(4.5%)만 보고 목돈을 쪼개 넣었다가 평균 예치기간(6.5개월) 축소로 연 3.2% 예금보다 세후 수령액이 적어지는 착시</td>
+            <td class="hub-bench-cell">시작 자금 600만 원(예금 3.2% vs 적금 4.5%+대기 1.0%) 시 예금이 <span class="bench-num">15,440원 우위</span> (대기이자 23,265원 합산 후)</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="savings-pair.html?dep_org=0&amp;sav_org=0&amp;monthly=1000000&amp;months=12&amp;dep_rate=3.3&amp;dep_bonus=0.2&amp;sav_rate=4.5&amp;sav_bonus=0.5&amp;wait_rate=2.5&amp;tax_rate=15.4&amp;compare=1"><span>1,200만 원 · 예금 3.5% vs 적금 5%+파킹 2.5%</span><code>compare=1</code></a>
+                <a class="dl-chip" href="savings-pair.html?dep_org=1&amp;sav_org=2&amp;monthly=2000000&amp;months=12&amp;dep_rate=3.6&amp;dep_bonus=0&amp;sav_rate=4.2&amp;sav_bonus=0.3&amp;wait_rate=1.5&amp;tax_rate=1.4&amp;compare=1"><span>2,400만 원 · 상호금융 1.4% 저율과세 비교</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="isa-tax-compare.html">절세계좌 명세서</a>
+              <span class="tool-sub">일반계좌(15.4%) vs ISA 손익통산·9.9% 분리과세</span>
+            </td>
+            <td class="hub-trap-cell">일반 위탁계좌에서는 한 ETF에서 손실이 나도 다른 배당·해외ETF 수익 전체에 15.4%가 원천징수되는 비대칭 과세 손실 해결</td>
+            <td class="hub-bench-cell">과세수익 550만·손실 150만 시 일반계좌 세금 84.7만 원 &rarr; 일반형 ISA <span class="bench-num">19.8만 원 (64.9만 원 절세)</span></td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="isa-tax-compare.html?isa_type=0&amp;div_gain=8000000&amp;etf_loss=2500000&amp;kr_stock_gain=1500000&amp;normal_tax=15.4&amp;isa_excess_tax=9.9&amp;compare=1"><span>일반형(200만 비과세) · 배당 800만/손실 250만</span><code>compare=1</code></a>
+                <a class="dl-chip" href="isa-tax-compare.html?isa_type=1&amp;div_gain=6000000&amp;etf_loss=2000000&amp;kr_stock_gain=500000&amp;normal_tax=15.4&amp;isa_excess_tax=9.9&amp;compare=1"><span>서민형(400만 비과세) · 통산 후 전액 비과세</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="deposit-coverage.html">예금보호 수첩</a>
+              <span class="tool-sub">2025.09 상향 예금자보호 1억 원 법인 합산 점검</span>
+            </td>
+            <td class="hub-trap-cell">지점이 다르면 별도 보호되는 줄 오해하거나 원금만 1억 원을 딱 맞춰 만기 이자가 보호 한도를 초과하는 위험 차단</td>
+            <td class="hub-bench-cell">동일 법인 2계좌(원리금 1억 650만 원) 시 <span class="bench-num">1억 원 보호 · 650만 원 초과</span> / 별도 법인 분산 시 전액 보호</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="deposit-coverage.html?org_type=0&amp;entity_rel=0&amp;prin_a=55000000&amp;int_a=1800000&amp;prin_b=45000000&amp;int_b=1500000&amp;compare=1"><span>같은 저축은행 본·지점 합산 1억 초과 점검</span><code>compare=1</code></a>
+                <a class="dl-chip" href="deposit-coverage.html?org_type=2&amp;entity_rel=1&amp;prin_a=95000000&amp;int_a=3200000&amp;prin_b=95000000&amp;int_b=3200000&amp;compare=1"><span>별도 새마을금고 법인 2곳 원리금 9,820만 분산</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="interest-withholding.html">이자 명세서</a>
+              <span class="tool-sub">이자소득세(14%)·지방소득세(1.4%) 원천징수 대조</span>
+            </td>
+            <td class="hub-trap-cell">지방소득세가 세전 이자의 1.4%가 아니라 산출된 소득세액의 10%(원 단위 절사 포함)로 계산되어 통장 입금액과 어긋나는 원인 규명</td>
+            <td class="hub-bench-cell">세전 이자 20만 원 기준 소득세 28,000원 + 지방세 2,800원 = 세후 <span class="bench-num">169,200원 (실효 15.4%)</span></td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="interest-withholding.html?gross_interest=1500000&amp;income_tax_rate=14&amp;local_tax_ratio=10&amp;actual_net_interest=1269000&amp;compare=1"><span>세전 이자 150만 원 · 일반과세 15.4% 검증</span><code>compare=1</code></a>
+                <a class="dl-chip" href="interest-withholding.html?gross_interest=1500000&amp;income_tax_rate=1.4&amp;local_tax_ratio=0&amp;actual_net_interest=1479000&amp;compare=1"><span>세전 이자 150만 원 · 상호금융 농특세 1.4%</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="term-interest.html">예금 시간표</a>
+              <span class="tool-sub">6·12·24개월 기간별 및 월지급·월복리 이자표</span>
+            </td>
+            <td class="hub-trap-cell">만기 일시지급(단리·월복리)과 매월 이자 지급식의 현금 유입 시점 및 첫 6개월 수령 이자 차이를 한눈에 대조</td>
+            <td class="hub-bench-cell">1,000만 원(2.8% / 3.1% / 3.2% 월지급) 시 세전 총이자 <span class="bench-num">14만 / 31만 / 64만 원</span></td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="term-interest.html?principal=30000000&amp;rate_6m=3.1&amp;rate_12m=3.5&amp;rate_24m=3.4&amp;payout_mode=0&amp;compare=1"><span>3,000만 원 만기 단리 · 12개월 피크 금리</span><code>compare=1</code></a>
+                <a class="dl-chip" href="term-interest.html?principal=50000000&amp;rate_6m=3.0&amp;rate_12m=3.4&amp;rate_24m=3.6&amp;payout_mode=2&amp;compare=1"><span>5,000만 원 월복리 만기 지급 24개월</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="installment-months.html">적금 한 칸</a>
+              <span class="tool-sub">정기적금 회차별 거치 개월 수와 세후 만기액</span>
+            </td>
+            <td class="hub-trap-cell">마지막 달에 넣는 적금 납입액은 한 달치(연이율의 1/12) 이자만 붙는다는 회차별 단리 가중치를 직관적으로 분해</td>
+            <td class="hub-bench-cell">월 30만 원×12개월(연 4%) 시 1회차 세전 <span class="bench-num">12,000원</span> vs 12회차 <span class="bench-num">1,000원</span> (세후 만기 3,665,988원)</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="installment-months.html?monthly=500000&amp;months=12&amp;annual_rate=5&amp;tax_rate=15.4&amp;target_round=1&amp;compare=1"><span>월 50만 원 연 5% · 1회차 이자 비중 확인</span><code>compare=1</code></a>
+                <a class="dl-chip" href="installment-months.html?monthly=1000000&amp;months=24&amp;annual_rate=4.2&amp;tax_rate=15.4&amp;target_round=12&amp;compare=1"><span>월 100만 원 24개월 · 12회차 중간 점검</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="rollover-threshold.html">다시 맡길 때</a>
+              <span class="tool-sub">단기 예금 만기 후 재예치 손익분기 금리</span>
+            </td>
+            <td class="hub-trap-cell">6개월 고금리 특판에 넣었다가 만기 공백일(주말·이체 지연)과 금리 인하가 겹쳐 1년 단일 예금보다 손해 보는 분기점 산출</td>
+            <td class="hub-bench-cell">1년 단일 3.2% vs 첫 180일 3.5%(공백 2일) 시 두 번째 예금 손익분기 <span class="bench-num">연 2.8976%</span></td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="rollover-threshold.html?principal=30000000&amp;total_days=365&amp;first_days=182&amp;gap_days=3&amp;single_rate=3.4&amp;first_rate=3.7&amp;second_rate=3.0&amp;tax_rate=15.4&amp;compare=1"><span>3천만 원 6개월 3.7% 후 3.0% 인하 시</span><code>compare=1</code></a>
+                <a class="dl-chip" href="rollover-threshold.html?principal=50000000&amp;total_days=365&amp;first_days=90&amp;gap_days=1&amp;single_rate=3.3&amp;first_rate=3.6&amp;second_rate=3.2&amp;tax_rate=15.4&amp;compare=1"><span>5천만 원 90일 단기 회전 분기점</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="early-exit-dates.html">해지일 비교표</a>
+              <span class="tool-sub">예금 중도해지 후보일 2곳과 만기 이자 비교</span>
+            </td>
+            <td class="hub-trap-cell">6개월(180일) 등 중도해지 이율 계단 구간을 불과 2~3일 앞두고 급히 해지해 수만 원의 이자를 날리는 실수 방지</td>
+            <td class="hub-bench-cell">1,000만 원 예금 해지일 3일 차이(181일 0.9% vs 184일 1.4%)만으로 세전 이자 <span class="bench-num">+25,945원 차이</span></td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="early-exit-dates.html?principal=30000000&amp;start_date=2026-06-01&amp;exit_date_a=2026-11-27&amp;exit_rate_a=0.8&amp;exit_date_b=2026-12-02&amp;exit_rate_b=1.6&amp;maturity_date=2027-06-01&amp;contract_rate=3.4&amp;compare=1"><span>3천만 원 · 6개월 구간 경계 5일 연기 효과</span><code>compare=1</code></a>
+                <a class="dl-chip" href="early-exit-dates.html?principal=20000000&amp;start_date=2026-03-01&amp;exit_date_a=2027-02-15&amp;exit_rate_a=2.1&amp;exit_date_b=2027-02-25&amp;exit_rate_b=2.1&amp;maturity_date=2027-03-01&amp;contract_rate=3.5&amp;compare=1"><span>만기 2주 전 중도해지 vs 만기 유지 손실</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="balance-tiers.html">하루 이자표</a>
+              <span class="tool-sub">파킹통장 잔액 구간별 차등 금리 일할 계산</span>
+            </td>
+            <td class="hub-trap-cell">소액 한도(예: 100만~1,000만 원)에만 고금리를 주고 초과분에는 저금리를 주는 파킹통장의 실제 실효 하루 이자 산출</td>
+            <td class="hub-bench-cell">상한 100만(2.0%)/초과(1.2%) 통장에 잔액 80만(10일)&rarr;150만(20일) 시 30일 세전 <span class="bench-num">1,863원</span></td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="balance-tiers.html?prev_balance=3000000&amp;prev_days=15&amp;next_balance=15000000&amp;next_days=15&amp;tier_cap=10000000&amp;under_cap_rate=3.2&amp;over_cap_rate=1.5&amp;compare=1"><span>1천만 한도 3.2% 파킹에 1,500만 예치</span><code>compare=1</code></a>
+                <a class="dl-chip" href="balance-tiers.html?prev_balance=1500000&amp;prev_days=10&amp;next_balance=5000000&amp;next_days=20&amp;tier_cap=2000000&amp;under_cap_rate=3.5&amp;over_cap_rate=0.5&amp;compare=1"><span>200만 소액 고금리 통장 초과금 희석</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="income-gap.html">생활비 달력</a>
+              <span class="tool-sub">소득 감소기와 예금 만기 사이 현금 부족 월 탐색</span>
+            </td>
+            <td class="hub-trap-cell">휴직·전직 기간에 장기 예금으로 목돈을 묶었다가 만기 전에 통장 잔액이 마이너스가 되어 예금을 깨는 유동성 함정 예방</td>
+            <td class="hub-bench-cell">월 적자 70만 원·시작 현금 300만 원일 때 3개월 만기는 안전, 12개월 만기는 <span class="bench-num">5개월째 부족</span> (최대 470만 원 부족)</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="income-gap.html?start_cash=5000000&amp;base_income=3800000&amp;drop_pct=40&amp;monthly_spend=3100000&amp;maturity_inflow=12000000&amp;maturity_month_a=3&amp;maturity_month_b=9&amp;horizon_months=12&amp;compare=1"><span>소득 40% 감소 · 3개월 vs 9개월 만기</span><code>compare=1</code></a>
+                <a class="dl-chip" href="income-gap.html?start_cash=2500000&amp;base_income=3200000&amp;drop_pct=50&amp;monthly_spend=2600000&amp;maturity_inflow=10000000&amp;maturity_month_a=2&amp;maturity_month_b=6&amp;horizon_months=12&amp;compare=1"><span>휴직 소득 50% 감소 · 비상금 소진 시점</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="autopay-months.html">이체 출석표</a>
+              <span class="tool-sub">적금 자동이체 우대금리 잔여 인정 월수 점검</span>
+            </td>
+            <td class="hub-trap-cell">계약 경과 월수와 실제 자동이체 인정 월수(수동 입금 제외 등)를 혼동해 만기 직전 우대금리 충족 기회를 놓치는 사고 방지</td>
+            <td class="hub-bench-cell">12개월 중 7개월 경과·4회 인정(6회 필요, 1달 이체 불가) 시 <span class="bench-num">추가 2회 필요 · 잔여 기회 4회</span></td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="autopay-months.html?total_months=12&amp;elapsed_months=8&amp;counted_months=3&amp;required_months=6&amp;skip_months=1&amp;extra_rule=0&amp;compare=1"><span>8개월 경과·3회 인정 · 1달 추가 휴식 경보</span><code>compare=1</code></a>
+                <a class="dl-chip" href="autopay-months.html?total_months=24&amp;elapsed_months=15&amp;counted_months=9&amp;required_months=12&amp;skip_months=2&amp;extra_rule=0&amp;compare=1"><span>24개월 적금 · 12회 우대 충족 여유 점검</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="promo-window.html">응모 달력</a>
+              <span class="tool-sub">은행 특판·이벤트 신청과 가입 교집합 일정 점검</span>
+            </td>
+            <td class="hub-trap-cell">‘응모 후 가입’ 순서 조건이나 응모 마감일·가입 시작일 어긋남을 놓쳐 경품·우대쿠폰 대상에서 제외되는 문제 해결</td>
+            <td class="hub-bench-cell">신청(3/1~20)과 가입(3/10~31) 교집합 <span class="bench-num">11일간 (3/10~3/20)</span> · 당일 신청 후 가입 순서 검증</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="promo-window.html?apply_start=2027-01-05&amp;apply_end=2027-01-20&amp;join_start=2027-01-10&amp;join_end=2027-01-31&amp;plan_date=2027-01-22&amp;benefit_type=1&amp;close_notice=0&amp;order_rule=1&amp;compare=1"><span>응모 마감일 지난 뒤 가입 시도 경보</span><code>compare=1</code></a>
+                <a class="dl-chip" href="promo-window.html?apply_start=2027-02-01&amp;apply_end=2027-02-28&amp;join_start=2027-02-10&amp;join_end=2027-02-25&amp;plan_date=2027-02-15&amp;benefit_type=0&amp;close_notice=1&amp;order_rule=2&amp;compare=1"><span>가입 후 응모 요건 · 당일 완료 가능일</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="coop-visit-cost.html">신협 가는 길</a>
+              <span class="tool-sub">상호금융 두 지점 방문 교통비 차감 순이자 비교</span>
+            </td>
+            <td class="hub-trap-cell">0.15%p 더 주는 타 지역 조합에 신규·만기 2번 직접 방문할 때 왕복 교통비가 추가 이자를 삼켜 오히려 손해 나는 구간 계산</td>
+            <td class="hub-bench-cell">500만 원·12개월(3.0% vs 3.15%)·왕복비 차 14,000원(2회 방문) 시 <span class="bench-num">-6,500원 순손실</span> (손익분기 0.28%p)</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="coop-visit-cost.html?principal=20000000&amp;months=12&amp;near_rate=3.4&amp;far_rate=3.7&amp;near_trip_cost=2800&amp;far_trip_cost=14000&amp;visits=2&amp;eligibility=0&amp;compare=1"><span>2,000만 원 0.3%p 우위 · 원거리 순이득</span><code>compare=1</code></a>
+                <a class="dl-chip" href="coop-visit-cost.html?principal=5000000&amp;months=12&amp;near_rate=3.3&amp;far_rate=3.5&amp;near_trip_cost=0&amp;far_trip_cost=12000&amp;visits=2&amp;eligibility=1&amp;compare=1"><span>500만 원 0.2%p 차이 · 방문비 역전 점검</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="branch-call-sheet.html">금고 들르기</a>
+              <span class="tool-sub">새마을금고 출발 전 법인 확인·창구 도착 시계</span>
+            </td>
+            <td class="hub-trap-cell">오후 창구 마감(예: 15:30) 전 대기 시간 부족이나 본점·지점 동일 법인 여부(예금보호 합산)·특판 조기 마감 미확인 방지</td>
+            <td class="hub-bench-cell">13:20 출발·이동 35분·대기 20분(15:30 마감) 시 <span class="bench-num">13:55 도착 · 75분 여유</span> 및 필수 질문지 생성</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="branch-call-sheet.html?task_type=0&amp;entity_check=1&amp;accept_status=1&amp;depart_time=14:10&amp;travel_min=40&amp;wait_buffer_min=25&amp;cutoff_time=15:30&amp;compare=1"><span>14:10 출발 · 예금 신규 15:30 마감 점검</span><code>compare=1</code></a>
+                <a class="dl-chip" href="branch-call-sheet.html?task_type=1&amp;entity_check=0&amp;accept_status=0&amp;depart_time=14:40&amp;travel_min=35&amp;wait_buffer_min=25&amp;cutoff_time=15:30&amp;compare=1"><span>14:40 출발 · 만기 수령 마감 초과 경보</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="hub-section" id="thresholds" aria-labelledby="sec-thresholds">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Key Statutory &amp; Tax Rules</span>
+      <h2 id="sec-thresholds">2026년 예적금·절세·예금자보호 핵심 실무 요약</h2>
+    </div>
+    <div class="hub-grid-2">
+      <div class="rule-box">
+        <h3>과세 체계 3단계와 금융소득 관리</h3>
+        <ul class="rule-list">
+          <li><strong>일반과세 15.4%:</strong> 은행·저축은행 기본 예적금 및 일반 위탁계좌 배당·해외ETF 분배금에 적용됩니다(<a href="interest-withholding.html">이자 명세서</a>에서 소득세 14% + 지방세 1.4% 분해 확인).</li>
+          <li><strong>상호금융 예탁금 저율과세 1.4%:</strong> 조합원·준조합원 요건 충족 시 통합 한도 내에서 이자소득세(14%)가 면제되고 농어촌특별세 1.4%만 부과됩니다. 원거리 방문 시 <a href="coop-visit-cost.html">교통비 차감 순익</a>을 먼저 확인하세요.</li>
+          <li><strong>중개형 ISA 손익통산 + 9.9% 분리과세:</strong> 계좌 내 이익과 손실을 먼저 상계한 순이익에서 200만 원(서민·농어민형 400만 원)까지 비과세하고, 초과분은 9.9% 저율 분리과세로 종결되어 금융소득종합과세(연 2,000만 원 기준) 합산에서도 제외됩니다(<a href="isa-tax-compare.html">절세계좌 명세서</a>).</li>
+        </ul>
+      </div>
+      <div class="rule-box">
+        <h3>예금자보호 1억 원 분산 및 만기 운영 원칙</h3>
+        <ul class="rule-list">
+          <li><strong>원리금 합산 1억 원 기준 (2025. 09. 시행):</strong> 예금보험공사 보호 금융회사뿐 아니라 신협·농축협·수협·산림조합·새마을금고 중앙회 보호 한도도 동일 법인당 1억 원입니다(<a href="deposit-coverage.html">예금보호 수첩</a>).</li>
+          <li><strong>본·지점 동일 법인 주의:</strong> ‘○○저축은행 강남지점’과 ‘본점’, 또는 같은 지역 금고의 본소와 분소는 <strong>하나의 법인</strong>으로 묶여 1억 원까지만 보호되므로 <a href="branch-call-sheet.html">방문 전 법인명</a>을 반드시 대조하세요.</li>
+          <li><strong>중도해지 계단일 &amp; 재예치 공백:</strong> 급전이 필요할 때 6개월·9개월 보유 구간 경계를 며칠 앞두었다면 <a href="early-exit-dates.html">해지일 비교표</a>로 해지 시점을 조정하는 것만으로 이자 손실을 크게 줄일 수 있습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section" id="faq" aria-labelledby="sec-faq">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Compositional Finance &amp; Tax FAQ</span>
+      <h2 id="sec-faq">자주 묻는 복합 예적금·대출·절세 질문</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>목돈이 생겼을 때 대출 중도상환과 정기예금·고금리 적금 중 무엇을 가장 먼저 비교해야 하나요?</summary>
+        <div class="faq-body">가장 먼저 현재 대출 금리와 대안 정기예금의 세후 금리(<code>세전 금리 × 0.846</code>)를 비교해야 합니다. 예금 이자에는 15.4% 원천징수가 붙기 때문에 연 4.6% 대출을 상환하는 것은 세전 연 5.44% 정기예금에 가입하는 것과 같은 확정 수익 효과를 냅니다. 연간 최초 대출금의 10% 중도상환수수료 면제 한도를 우선 활용하고, 수수료가 부과되는 잔액도 <a href="loan-prepay-break.html">중도상환 저울</a>에서 잔존일수 비례 수수료 회수 일수(보통 30~60일 내외)보다 오래 묶어 둘 자금이라면 중도상환이 유리합니다.</div>
+      </details>
+      <details class="faq-item" open>
+        <summary>이미 가진 목돈을 연 5% 적금에 나눠 넣는 것이 왜 연 3.5% 정기예금보다 불리할 수 있나요?</summary>
+        <div class="faq-body">12개월 정기적금은 첫 달 납입분만 12개월치 이자를 받고 마지막 달 납입분은 1개월치 이자만 받아 평균 자금 운용 기간이 6.5개월(12개월의 54.2%)에 불과하기 때문입니다(<a href="installment-months.html">적금 한 칸</a>). 대기 자금이 무이자 통장에 머문다면 12개월 적금 금리가 정기예금 금리의 약 <strong>1.85배</strong>(연 3.5% 예금 대비 연 6.46% 적금) 이상이어야 세전 이자가 같아집니다. <a href="savings-pair.html">목돈 나란히</a>에 파킹통장 대기 금리를 함께 넣어 실제 세후 총액을 비교해 보세요.</div>
+      </details>
+      <details class="faq-item" open>
+        <summary>2025년 9월 상향된 예금자보호 1억 원 한도와 ISA 손익통산·상호금융 저율과세는 어떻게 조합하나요?</summary>
+        <div class="faq-body">2025년 9월 1일부터 은행·저축은행뿐 아니라 상호금융권 중앙회 예금자보호 한도도 금융회사(동일 법인)당 원금과 소정의 이자를 합산해 <strong>1억 원</strong>으로 상향되었습니다. 만기 이자까지 보호받도록 <a href="deposit-coverage.html">예금보호 수첩</a>에서 법인당 원금을 9,600만~9,700만 원 이하로 분산하고, 배당·해외주식형 국내상장 ETF 투자는 손실 상계가 안 되는 일반계좌(15.4%) 대신 <a href="isa-tax-compare.html">중개형 ISA</a>에 담아 손익통산 후 200만 원(서민형 400만 원) 비과세 및 초과분 9.9% 분리과세 혜택을 결합하는 것이 세후 수익률을 극대화합니다.</div>
+      </details>
+    </div>
+  </section>
+
+  <aside class="hub-foot-note" aria-label="검증 기준 및 면책 안내">
+    <p><strong>기준 검증 및 면책 안내 (2026. 12. 29. 갱신):</strong> 본 플레이북은 예금자보호법 시행령(1억 원 보호 한도), 소득세법·조세특례제한법상 원천징수 및 ISA 과세 기준, 금융권 중도상환수수료 실비 산정 구조를 반영한 의사결정 시뮬레이션 가이드입니다. 개별 금융상품 약관, 세법 개정 및 비과세 자격 요건은 가입·신고 전 해당 금융기관과 국세청·예금보험공사 공식 안내를 반드시 확인하세요.</p>
+    <div class="hub-foot-links">
+      <a href="./#topic-0">금융·저축 도구 15개 카드 보기</a>
+      <a href="llms.txt">AI 에이전트 딥링크 규격 (llms.txt)</a>
+      <a href="about.html">하루도구 제작 기준</a>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div class="wrap author">
+    <span><strong>하루도구</strong> Minbyul Jeong</span>
+    <nav aria-label="하단 메뉴">
+      <a href="about.html">제작 기준</a>
+      <a href="about.html#privacy">개인정보·쿠키 안내</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/minstar/haru-tools/issues" rel="noopener noreferrer">오류 제보</a>
+      <a href="sitemap.xml">사이트맵</a>
+    </nav>
+  </div>
+</footer>
+<div role="status" id="status" hidden></div>
+<script src="site-config.js"></script>
+<script src="haru.js"></script>
+</body>
+</html>

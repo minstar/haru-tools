@@ -1,0 +1,58 @@
+{
+  "verifiedMonth": "2026-12",
+  "verifiedDate": "2026-12-29",
+  "finance": {
+    "depositProtectionLimitKrw": 100000000,
+    "depositProtectionEffectiveDate": "2025-09-01",
+    "standardInterestTaxPct": 15.4,
+    "mutualFinanceSpecialTaxPct": 1.4,
+    "isaTaxFreeGeneralKrw": 2000000,
+    "isaTaxFreeLowIncomeKrw": 4000000,
+    "isaExcessSeparateTaxPct": 9.9
+  },
+  "housing": {
+    "seoulLeaseBrokerageCaps": [
+      { "underKrw": 50000000, "ratePct": 0.5, "capKrw": 200000 },
+      { "underKrw": 100000000, "ratePct": 0.4, "capKrw": 300000 },
+      { "underKrw": 600000000, "ratePct": 0.3, "capKrw": null },
+      { "underKrw": 1200000000, "ratePct": 0.4, "capKrw": null },
+      { "underKrw": 1500000000, "ratePct": 0.5, "capKrw": null }
+    ],
+    "monthlyRentTaxCredit": {
+      "under55mPct": 17,
+      "under80mPct": 15,
+      "annualLimitKrw": 10000000
+    }
+  },
+  "aiFinOps": {
+    "promptCaching": {
+      "anthropic5m": { "writeMultiplier": 1.25, "readMultiplier": 0.1 },
+      "anthropic1h": { "writeMultiplier": 2.0, "readMultiplier": 0.1 },
+      "openaiAuto": { "writeMultiplier": 1.0, "readMultiplier": 0.5 },
+      "batchDiscountMultiplier": 0.5
+    },
+    "cloudflareR2": {
+      "storageUsdPerGbMonth": 0.015,
+      "freeStorageGb": 10,
+      "classAUsdPerMillion": 4.5,
+      "classBUsdPerMillion": 0.36,
+      "egressUsdPerGb": 0
+    }
+  },
+  "koreaTravel": {
+    "climateCardTouristPassKrw": {
+      "1d": 5000,
+      "2d": 8000,
+      "3d": 10000,
+      "5d": 15000,
+      "7d": 20000,
+      "physicalCardKrw": 3000
+    },
+    "taxRefund": {
+      "minReceiptKrw": 15000,
+      "instantSingleLimitKrw": 1000000,
+      "instantTripLimitKrw": 5000000,
+      "customsInspectionRefundThresholdKrw": 75000
+    }
+  }
+}

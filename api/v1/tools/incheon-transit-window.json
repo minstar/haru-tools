@@ -1,0 +1,166 @@
+{
+  "id": 47,
+  "slug": "incheon-transit-window",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "방한여행",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/hub-korea-travel.html",
+  "has_english_twin": true,
+  "ko": {
+        "title": "인천 환승 시계 · 인천공항 환승 투어 시간표",
+        "short_name": "인천 환승 시계",
+        "question": "두 항공편 사이에 투어를 다녀올 수 있나요?",
+        "description": "인천공항 무료 환승투어(24시간 내 환승)는 입국심사 후 출발 30분 전까지 T1(19·20번)·T2(5·6번) 데스크 현장 등록을 마쳐야 하며 복귀 뒤 재탑승 보안검색 여유가 필수입니다. 내 항공편 사이 투어 가능 시간을 점검하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/incheon-transit-window.html",
+        "url_template": "https://minstar.github.io/haru-tools/incheon-transit-window.html?terminal={terminal}&arr_time={arr_time}&dep_time={dep_time}&dep_day={dep_day}&tour_start={tour_start}&tour_day={tour_day}&tour_dur_min={tour_dur_min}&clear_min={clear_min}&reboard_min={reboard_min}&compare=1",
+        "query_template": "terminal={terminal}&arr_time={arr_time}&dep_time={dep_time}&dep_day={dep_day}&tour_start={tour_start}&tour_day={tour_day}&tour_dur_min={tour_dur_min}&clear_min={clear_min}&reboard_min={reboard_min}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/incheon-transit-window.html?terminal=0&arr_time=07%3A15&dep_time=18%3A40&dep_day=0&tour_start=10%3A00&tour_day=0&tour_dur_min=240&clear_min=85&reboard_min=180&compare=1",
+        "default_results": [
+                    "환승 구간: 11시간 25분",
+                    "등록대 도착 기한: 09:30 · 50분 여유",
+                    "투어 후 복귀 예상: 14:00",
+                    "탑승 준비 시간 차감 후: 100분 여유",
+                    "등록 위치 확인: T1 입국장 1층 1·2번 출구 부근 19·20번 데스크",
+                    "준비물: 여권과 도착편·출발편 탑승권 모두 지참"
+                  ],
+        "citation_markdown": "[인천 환승 시계 · 인천공항 환승 투어 시간표 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/incheon-transit-window.html?terminal=0&arr_time=07%3A15&dep_time=18%3A40&dep_day=0&tour_start=10%3A00&tour_day=0&tour_dur_min=240&clear_min=85&reboard_min=180&compare=1)"
+      },
+  "en": {
+        "title": "Incheon Airport Free Transit Tour Planner · Layover Buffer & Desk Cutoff | Haru Tools",
+        "short_name": "Incheon Airport Free Transit Tour Planner",
+        "question": "Can I squeeze in an Incheon layover tour between my two flights?",
+        "description": "Free Incheon Transit Tours (under 24h layover) require T1/T2 desk check-in 30 min prior plus a 2–3h re-boarding buffer. Test if your flight times fit.",
+        "canonical_url": "https://minstar.github.io/haru-tools/en/incheon-transit-window.html",
+        "url_template": "https://minstar.github.io/haru-tools/en/incheon-transit-window.html?terminal={terminal}&arr_time={arr_time}&dep_time={dep_time}&dep_day={dep_day}&tour_start={tour_start}&tour_day={tour_day}&tour_dur_min={tour_dur_min}&clear_min={clear_min}&reboard_min={reboard_min}&compare=1",
+        "query_template": "terminal={terminal}&arr_time={arr_time}&dep_time={dep_time}&dep_day={dep_day}&tour_start={tour_start}&tour_day={tour_day}&tour_dur_min={tour_dur_min}&clear_min={clear_min}&reboard_min={reboard_min}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/incheon-transit-window.html?terminal=0&arr_time=07%3A15&dep_time=18%3A40&dep_day=0&tour_start=10%3A00&tour_day=0&tour_dur_min=240&clear_min=85&reboard_min=180&compare=1",
+        "default_results": [
+                    "Total Layover Window: 11h 25m",
+                    "Desk Check-In Deadline: 09:30 · 50 min buffer",
+                    "Expected Airport Return: 14:00",
+                    "Buffer After Re-Boarding Prep: 100 min buffer",
+                    "Transit Tour Desk Location: T1 1F Arrivals (Landside), Booths 19–20 near Exits 1–2",
+                    "Required Documents: Passport + both inbound & onward boarding passes"
+                  ],
+        "citation_markdown": "[Incheon Airport Free Transit Tour Planner · Layover Buffer & Desk Cutoff | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/incheon-transit-window.html?terminal=0&arr_time=07%3A15&dep_time=18%3A40&dep_day=0&tour_start=10%3A00&tour_day=0&tour_dur_min=240&clear_min=85&reboard_min=180&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "terminal",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "등록할 터미널",
+              "options": "0=제1터미널 · T1, 1=제2터미널 · T2",
+              "label_en": "Registration terminal",
+              "options_en": "0=Terminal 1 (T1), 1=Terminal 2 (T2)"
+            },
+            {
+              "index": 1,
+              "param": "arr_time",
+              "type": "time",
+              "default": "07:15",
+              "unit": "",
+              "label": "인천 도착편 현지 시각",
+              "label_en": "ICN arrival time (KST)"
+            },
+            {
+              "index": 2,
+              "param": "dep_time",
+              "type": "time",
+              "default": "18:40",
+              "unit": "",
+              "label": "다음 항공편 출발",
+              "label_en": "Onward flight departure"
+            },
+            {
+              "index": 3,
+              "param": "dep_day",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "항공편 출발일",
+              "options": "0=도착 당일, 1=도착 다음 날",
+              "label_en": "Onward flight day",
+              "options_en": "0=Same day as arrival, 1=Next day (+1 day)"
+            },
+            {
+              "index": 4,
+              "param": "tour_start",
+              "type": "time",
+              "default": "10:00",
+              "unit": "",
+              "label": "예약한 투어 시작",
+              "label_en": "Scheduled tour start"
+            },
+            {
+              "index": 5,
+              "param": "tour_day",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "투어 출발일",
+              "options": "0=도착 당일, 1=도착 다음 날",
+              "label_en": "Tour departure day",
+              "options_en": "0=Same day as arrival, 1=Next day (+1 day)"
+            },
+            {
+              "index": 6,
+              "param": "tour_dur_min",
+              "type": "number",
+              "default": "240",
+              "unit": "분",
+              "label": "투어 시작부터 공항 복귀까지",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Tour duration (start to airport return)",
+              "unit_en": "min"
+            },
+            {
+              "index": 7,
+              "param": "clear_min",
+              "type": "number",
+              "default": "85",
+              "unit": "분",
+              "label": "도착부터 등록대까지 예상",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Touchdown to tour desk (immigration)",
+              "unit_en": "min"
+            },
+            {
+              "index": 8,
+              "param": "reboard_min",
+              "type": "number",
+              "default": "180",
+              "unit": "분",
+              "label": "다음 편 탑승 준비에 남길 시간",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Re-boarding & security buffer before flight",
+              "unit_en": "min"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

@@ -1,0 +1,145 @@
+{
+  "id": 21,
+  "slug": "mobile-plan-bill",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "생활비·주거",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/hub-housing-living.html",
+  "has_english_twin": false,
+  "ko": {
+        "title": "할인 다음 달 · 통신 요금제 할인 종료 후 지출",
+        "short_name": "할인 다음 달",
+        "question": "통신비 할인이 끝나면 월평균은 얼마일까요?",
+        "description": "월 15,900원 프로모션 요금제도 7개월 뒤 정상가(32,900원)로 뛰면 1년 총액이 85,000원 늘어 월평균 22,983원이 되며, 기본 데이터 초과와 QoS 속도(1~5Mbps)에서 체감이 갈립니다. 내 실질 통신비를 비교하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/mobile-plan-bill.html",
+        "url_template": "https://minstar.github.io/haru-tools/mobile-plan-bill.html?usage_m1={usage_m1}&usage_m2={usage_m2}&usage_m3={usage_m3}&base_data_gb={base_data_gb}&promo_fee={promo_fee}&promo_months_left={promo_months_left}&regular_fee={regular_fee}&compare_months={compare_months}&qos_mode={qos_mode}&compare=1",
+        "query_template": "usage_m1={usage_m1}&usage_m2={usage_m2}&usage_m3={usage_m3}&base_data_gb={base_data_gb}&promo_fee={promo_fee}&promo_months_left={promo_months_left}&regular_fee={regular_fee}&compare_months={compare_months}&qos_mode={qos_mode}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/mobile-plan-bill.html?usage_m1=12.2&usage_m2=17.5&usage_m3=14&base_data_gb=15&promo_fee=15900&promo_months_left=7&regular_fee=32900&compare_months=12&qos_mode=0&compare=1",
+        "default_results": [
+                    "비교 기간 기본료 합계: 275,800원",
+                    "월평균 기본료: 22,983원",
+                    "할인 종료로 생기는 차액: 85,000원",
+                    "최근 세 달 평균 사용량: 14.57 GB",
+                    "기본량 초과: 1개월 · 총 2.5 GB",
+                    "소진 뒤 확인: 제한 속도와 적용 시점"
+                  ],
+        "citation_markdown": "[할인 다음 달 · 통신 요금제 할인 종료 후 지출 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/mobile-plan-bill.html?usage_m1=12.2&usage_m2=17.5&usage_m3=14&base_data_gb=15&promo_fee=15900&promo_months_left=7&regular_fee=32900&compare_months=12&qos_mode=0&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "usage_m1",
+              "type": "number",
+              "default": "12.2",
+              "unit": "GB",
+              "label": "첫째 달 사용량",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 1,
+              "param": "usage_m2",
+              "type": "number",
+              "default": "17.5",
+              "unit": "GB",
+              "label": "둘째 달 사용량",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 2,
+              "param": "usage_m3",
+              "type": "number",
+              "default": "14",
+              "unit": "GB",
+              "label": "셋째 달 사용량",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 3,
+              "param": "base_data_gb",
+              "type": "number",
+              "default": "15",
+              "unit": "GB",
+              "label": "월 기본 데이터",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 4,
+              "param": "promo_fee",
+              "type": "number",
+              "default": "15900",
+              "unit": "원",
+              "label": "할인 중 월요금",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 5,
+              "param": "promo_months_left",
+              "type": "number",
+              "default": "7",
+              "unit": "개월",
+              "label": "남은 할인 기간",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 6,
+              "param": "regular_fee",
+              "type": "number",
+              "default": "32900",
+              "unit": "원",
+              "label": "할인 종료 뒤 월요금",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 7,
+              "param": "compare_months",
+              "type": "number",
+              "default": "12",
+              "unit": "개월",
+              "label": "비교 기간",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 8,
+              "param": "qos_mode",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "기본량 소진 뒤",
+              "options": "0=속도 제한, 1=추가 요금, 2=이용 중지"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

@@ -1,0 +1,95 @@
+{
+  "id": 43,
+  "slug": "coex-book-exchange",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "데이트·주말",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": false,
+  "ko": {
+        "title": "별마당 책약속 · 별마당도서관 책 교환 데이트",
+        "short_name": "별마당 책약속",
+        "question": "서로 골라 준 한 권, 무슨 말부터 꺼낼까요?",
+        "description": "두 사람이 서로 다른 책을 골라 만날 장소와 시간을 정하고, 한 번도 묻지 않았던 질문을 건네 보세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/coex-book-exchange.html",
+        "url_template": "https://minstar.github.io/haru-tools/coex-book-exchange.html?start_time={start_time}&total_min={total_min}&meet_spot={meet_spot}&topic={topic}&prompt_idx={prompt_idx}&compare=1",
+        "query_template": "start_time={start_time}&total_min={total_min}&meet_spot={meet_spot}&topic={topic}&prompt_idx={prompt_idx}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/coex-book-exchange.html?start_time=14%3A30&total_min=50&meet_spot=0&topic=0&prompt_idx=1&compare=1",
+        "default_results": [
+                    "오늘의 질문: 같이 걸어 볼 동네를 한 곳 고른다면?",
+                    "다시 만날 시간: 14:50 · 아래층 서가 앞",
+                    "서로의 책 펼치기: 15분 · 그림이나 문장 하나씩 고르기",
+                    "이야기 나눌 시간: 15:05 ~ 15:20",
+                    "찾아볼 서가: 여행서와 해외 잡지"
+                  ],
+        "citation_markdown": "[별마당 책약속 · 별마당도서관 책 교환 데이트 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/coex-book-exchange.html?start_time=14%3A30&total_min=50&meet_spot=0&topic=0&prompt_idx=1&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "start_time",
+              "type": "time",
+              "default": "14:30",
+              "unit": "",
+              "label": "각자 책을 찾기 시작"
+            },
+            {
+              "index": 1,
+              "param": "total_min",
+              "type": "number",
+              "default": "50",
+              "unit": "분",
+              "label": "함께 쓸 시간",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 2,
+              "param": "meet_spot",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "만나는 곳",
+              "options": "0=아래층 서가 앞, 1=위층에서 아래가 보이는 곳"
+            },
+            {
+              "index": 3,
+              "param": "topic",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "오늘 이야기",
+              "options": "0=여행, 1=우리의 과거, 2=다음 계절, 3=먹고 싶은 것, 4=일과 취미, 5=상상 속 하루"
+            },
+            {
+              "index": 4,
+              "param": "prompt_idx",
+              "type": "number",
+              "default": "1",
+              "unit": "번째",
+              "label": "다른 질문 보기",
+              "min": null,
+              "max": null,
+              "step": null
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

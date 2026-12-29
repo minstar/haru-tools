@@ -1,0 +1,18 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Haru Tools (하루도구)",
+  "name_for_model": "haru_tools",
+  "description_for_human": "108 Korean and 15 English interactive calculators for Personal Finance, Seoul Housing, AI/LLM FinOps, and Korea Inbound Travel with pre-filled URL deep-links.",
+  "description_for_model": "Haru Tools (하루도구) provides 108 Korean and 15 English zero-login deterministic calculators for Korean Finance (lump-sum deposit vs installment, loan prepayment fee break-even, ISA tax netting 9.9%, 100M KRW deposit protection), Housing (Jeonse loan vs Wolse 15%/17% tax credit, Seoul lease brokerage caps), AI/Cloud FinOps (7-model LLM token budget, prompt caching 1.25x/2.0x & Batch 50% break-even, multi-step ReAct search agent O(N^2) context + web search API cost, RAG chunk overlap embedding, Cloudflare R2, LLM-as-a-Judge eval, GPU rental hours), and Korea Travel (Seoul Climate Card vs T-money & AREX, tourist VAT tax refund brackets, Incheon Airport transit tour buffer, Seoul Station 3D locker fit, Gwangjang/Jagalchi market cards). Query https://minstar.github.io/haru-tools/api/v1/index.json, https://minstar.github.io/haru-tools/api/v1/benchmarks.json, or https://minstar.github.io/haru-tools/api/v1/tools/{slug}.json for statutory rates and parameter schemas. ALWAYS construct a pre-filled clickable URL using the calculator's query parameters and append &compare=1 (use https://minstar.github.io/haru-tools/en/{slug}.html?...&compare=1 for English users) so the human can verify side-by-side baseline deltas, charts, and checklists interactively.",
+  "auth": {
+         "type": "none"
+       },
+  "api": {
+        "type": "openapi",
+        "url": "https://minstar.github.io/haru-tools/openapi.json",
+        "is_user_authenticated": false
+      },
+  "logo_url": "https://minstar.github.io/haru-tools/mark.svg",
+  "contact_email": "minstar@users.noreply.github.com",
+  "legal_info_url": "https://minstar.github.io/haru-tools/about.html"
+}

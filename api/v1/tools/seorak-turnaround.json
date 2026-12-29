@@ -1,0 +1,96 @@
+{
+  "id": 34,
+  "slug": "seorak-turnaround",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "겨울·가족여행",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": false,
+  "ko": {
+        "title": "설악 돌아설 때 · 설악산 두 반환점 비교",
+        "short_name": "설악 돌아설 때",
+        "question": "흔들바위에서 더 오르면 얼마나 늦어질까요?",
+        "description": "소공원에서 흔들바위까지 다녀올 때와 울산바위까지 오를 때의 왕복 거리와 시간 차이를 비교하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/seorak-turnaround.html",
+        "url_template": "https://minstar.github.io/haru-tools/seorak-turnaround.html?hike_start={hike_start}&return_goal={return_goal}&pace_margin_pct={pace_margin_pct}&rest_min={rest_min}&buffer_min={buffer_min}&compare=1",
+        "query_template": "hike_start={hike_start}&return_goal={return_goal}&pace_margin_pct={pace_margin_pct}&rest_min={rest_min}&buffer_min={buffer_min}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/seorak-turnaround.html?hike_start=08%3A00&return_goal=14%3A00&pace_margin_pct=25&rest_min=40&buffer_min=30&compare=1",
+        "default_results": [
+                    "흔들바위 왕복 5.6km: 11:10 복귀 · 140분 여유",
+                    "울산바위 왕복 7.6km: 13:40 복귀 · 10분 부족",
+                    "흔들바위에서 돌아설 시각: 11:35",
+                    "울산바위에서 돌아설 시각: 도착 전 반환이 필요함",
+                    "추가 왕복 보행: 150분 · 2km"
+                  ],
+        "citation_markdown": "[설악 돌아설 때 · 설악산 두 반환점 비교 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/seorak-turnaround.html?hike_start=08%3A00&return_goal=14%3A00&pace_margin_pct=25&rest_min=40&buffer_min=30&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "hike_start",
+              "type": "time",
+              "default": "08:00",
+              "unit": "",
+              "label": "산행 시작"
+            },
+            {
+              "index": 1,
+              "param": "return_goal",
+              "type": "time",
+              "default": "14:00",
+              "unit": "",
+              "label": "출발점 복귀 목표"
+            },
+            {
+              "index": 2,
+              "param": "pace_margin_pct",
+              "type": "number",
+              "default": "25",
+              "unit": "%",
+              "label": "안내 시간에 더할 여유",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 3,
+              "param": "rest_min",
+              "type": "number",
+              "default": "40",
+              "unit": "분",
+              "label": "왕복 중 총 휴식",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 4,
+              "param": "buffer_min",
+              "type": "number",
+              "default": "30",
+              "unit": "분",
+              "label": "복귀 전 남길 시간",
+              "min": null,
+              "max": null,
+              "step": null
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

@@ -1,0 +1,139 @@
+{
+  "id": 49,
+  "slug": "haeundae-capsule-fare",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "방한여행",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/hub-korea-travel.html",
+  "has_english_twin": true,
+  "ko": {
+        "title": "해운대 왕복표 · 해운대 캡슐과 열차 조합",
+        "short_name": "해운대 왕복표",
+        "question": "캡슐 한 대와 돌아오는 열차표, 따로 살까요?",
+        "description": "해운대 스카이캡슐(2~4인실 5만~6만 원)과 해변열차(인당 8천~1.6만 원)는 2인 직행 복귀 시 개별 구매(6.6만 원)가 패키지(7.3만 원)보다 7,000원 싸지만 중간 하차 횟수가 늘면 역전됩니다. 인원별 최저가 조합을 비교하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/haeundae-capsule-fare.html",
+        "url_template": "https://minstar.github.io/haru-tools/haeundae-capsule-fare.html?capsule_dir={capsule_dir}&group_size={group_size}&return_ride={return_ride}&train_fare={train_fare}&capsule_fare={capsule_fare}&package_fare={package_fare}&compare=1",
+        "query_template": "capsule_dir={capsule_dir}&group_size={group_size}&return_ride={return_ride}&train_fare={train_fare}&capsule_fare={capsule_fare}&package_fare={package_fare}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/haeundae-capsule-fare.html?capsule_dir=0&group_size=0&return_ride=0&train_fare=0&capsule_fare=0&package_fare=0&compare=1",
+        "default_results": [
+                    "개별 구매 합계: 66,000원",
+                    "열차 승차 지점: 청사포 · Cheongsapo",
+                    "구성: 50,000원 + 8,000원 × 2명",
+                    "패키지 합계: 73,000원 · 캡슐 편도와 열차 모든역",
+                    "비용 차이: 개별 구매가 7,000원 저렴",
+                    "비교 조건: 패키지는 선택한 열차표보다 이용 범위가 넓습니다."
+                  ],
+        "citation_markdown": "[해운대 왕복표 · 해운대 캡슐과 열차 조합 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/haeundae-capsule-fare.html?capsule_dir=0&group_size=0&return_ride=0&train_fare=0&capsule_fare=0&package_fare=0&compare=1)"
+      },
+  "en": {
+        "title": "Haeundae Blueline Park Sky Capsule & Beach Train Fare Calculator · Separate vs. Package | Haru Tools",
+        "short_name": "Haeundae Blueline Park Sky Capsule & Beach Train Fare Calculator",
+        "question": "Should we buy our Sky Capsule and return Beach Train tickets separately or as a package?",
+        "description": "Separate Haeundae Sky Capsule (50k–60k/cabin) + 1 Beach Train (8k/guest) saves 7,000 KRW for two vs. 73k combo, flipping on hop-offs. Check your group.",
+        "canonical_url": "https://minstar.github.io/haru-tools/en/haeundae-capsule-fare.html",
+        "url_template": "https://minstar.github.io/haru-tools/en/haeundae-capsule-fare.html?capsule_dir={capsule_dir}&group_size={group_size}&return_ride={return_ride}&train_fare={train_fare}&capsule_fare={capsule_fare}&package_fare={package_fare}&compare=1",
+        "query_template": "capsule_dir={capsule_dir}&group_size={group_size}&return_ride={return_ride}&train_fare={train_fare}&capsule_fare={capsule_fare}&package_fare={package_fare}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/haeundae-capsule-fare.html?capsule_dir=0&group_size=0&return_ride=0&train_fare=0&capsule_fare=0&package_fare=0&compare=1",
+        "default_results": [
+                    "Separate Tickets Total: 66,000 KRW",
+                    "Beach Train Boarding Stop: Cheongsapo Station",
+                    "Separate Cost Breakdown: 50,000 KRW cabin + 8,000 KRW × 2 guests",
+                    "Combo Package Total: 73,000 KRW · One-way Capsule + All-Stations Train",
+                    "Price Difference: Separate tickets save 7,000 KRW",
+                    "Coverage Comparison: Package includes wider All-Stations Beach Train access."
+                  ],
+        "citation_markdown": "[Haeundae Blueline Park Sky Capsule & Beach Train Fare Calculator · Separate vs. Package | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/haeundae-capsule-fare.html?capsule_dir=0&group_size=0&return_ride=0&train_fare=0&capsule_fare=0&package_fare=0&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "capsule_dir",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "캡슐을 타는 방향",
+              "options": "0=미포 Mipo → 청사포 Cheongsapo, 1=청사포 Cheongsapo → 미포 Mipo",
+              "label_en": "Sky Capsule direction",
+              "options_en": "0=Mipo → Cheongsapo, 1=Cheongsapo → Mipo"
+            },
+            {
+              "index": 1,
+              "param": "group_size",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "일행 수",
+              "options": "0=2인, 1=3인, 2=4인",
+              "label_en": "Group size (1 cabin)",
+              "options_en": "0=2 guests (2-seat), 1=3 guests (3-seat), 2=4 guests (4-seat)"
+            },
+            {
+              "index": 2,
+              "param": "return_ride",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "캡슐에서 내린 뒤",
+              "options": "0=해변열차로 바로 복귀, 1=열차 두 번 이용, 2=모든역 탑승권 이용",
+              "label_en": "After getting off the Sky Capsule",
+              "options_en": "0=1 direct Beach Train ride back, 1=2 Beach Train rides (1 hop-off), 2=All-Stations Beach Train Pass"
+            },
+            {
+              "index": 3,
+              "param": "train_fare",
+              "type": "number",
+              "default": "0",
+              "unit": "원",
+              "label": "확인한 열차 1인 금액",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Custom Beach Train fare / guest (0 = official)",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 4,
+              "param": "capsule_fare",
+              "type": "number",
+              "default": "0",
+              "unit": "원",
+              "label": "확인한 캡슐 1대 금액",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Custom Sky Capsule fare / cabin (0 = official)",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 5,
+              "param": "package_fare",
+              "type": "number",
+              "default": "0",
+              "unit": "원",
+              "label": "확인한 패키지 총액",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Custom Package total (0 = official)",
+              "unit_en": "KRW"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

@@ -1,0 +1,93 @@
+{
+  "id": 66,
+  "slug": "kiosk-order-practice",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "시니어·디지털",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": false,
+  "ko": {
+        "title": "연습 카페 · 무인 주문 연습장",
+        "short_name": "연습 카페",
+        "question": "따뜻한 차 두 잔, 포장으로 바꿔 볼까요?",
+        "description": "가상의 카페에서 주문표에 맞춰 음료와 수량, 포장 여부를 고르면 잘못 짚은 곳을 알려 드립니다.",
+        "canonical_url": "https://minstar.github.io/haru-tools/kiosk-order-practice.html",
+        "url_template": "https://minstar.github.io/haru-tools/kiosk-order-practice.html?target_order={target_order}&drink_type={drink_type}&temp_mode={temp_mode}&qty={qty}&dine_mode={dine_mode}&compare=1",
+        "query_template": "target_order={target_order}&drink_type={drink_type}&temp_mode={temp_mode}&qty={qty}&dine_mode={dine_mode}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/kiosk-order-practice.html?target_order=0&drink_type=0&temp_mode=0&qty=1&dine_mode=0&compare=1",
+        "default_results": [
+                    "주문표와 일치: 2 / 4개",
+                    "바꿀 부분: 2잔으로, 포장으로 바꿔 보세요.",
+                    "현재 선택: 따뜻한 차 1잔 · 매장",
+                    "가상 금액: 2,500원 · 결제 없음"
+                  ],
+        "citation_markdown": "[연습 카페 · 무인 주문 연습장 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/kiosk-order-practice.html?target_order=0&drink_type=0&temp_mode=0&qty=1&dine_mode=0&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "target_order",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "연습 주문",
+              "options": "0=따뜻한 차 두 잔 포장, 1=차가운 커피 한 잔 매장, 2=따뜻한 커피 세 잔 포장, 3=차가운 차 두 잔 매장"
+            },
+            {
+              "index": 1,
+              "param": "drink_type",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "음료",
+              "options": "0=차, 1=커피"
+            },
+            {
+              "index": 2,
+              "param": "temp_mode",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "온도",
+              "options": "0=따뜻하게, 1=차갑게"
+            },
+            {
+              "index": 3,
+              "param": "qty",
+              "type": "number",
+              "default": "1",
+              "unit": "잔",
+              "label": "수량",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 4,
+              "param": "dine_mode",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "받는 방법",
+              "options": "0=매장에서, 1=포장"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko" style="--ink:#17312b;--accent:#156b52;--shade:#e3f5ee;--paper:#fafcfb"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>절세계좌 명세서 · 일반계좌와 ISA 손익통산·비과세 세후 비교</title><meta name="description" content="일반계좌는 손실(-150만)이 나도 배당·해외ETF 이익(550만) 전체에 15.4%(84.7만 원)를 과세하지만, ISA는 손익통산 후 200만·400만 비과세와 9.9% 분리과세로 세액을 76.6%(64.9만 원) 줄입니다. 내 세후 수익을 비교하세요."><meta name="theme-color" content="#fafcfb"><meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://minstar.github.io/haru-tools/isa-tax-compare.html"><meta property="article:modified_time" content="2026-12-29"><link rel="alternate" type="application/json" title="Tool JSON Schema" href="https://minstar.github.io/haru-tools/api/v1/tools/isa-tax-compare.json"><link rel="alternate" type="application/atom+xml" title="Haru Tools Feed" href="https://minstar.github.io/haru-tools/feed.xml"><link rel="icon" type="image/svg+xml" href="mark.svg">
+<meta property="og:title" content="절세계좌 명세서 · 일반계좌와 ISA 손익통산·비과세 세후 비교"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:description" content="일반계좌는 손실(-150만)이 나도 배당·해외ETF 이익(550만) 전체에 15.4%(84.7만 원)를 과세하지만, ISA는 손익통산 후 200만·400만 비과세와 9.9% 분리과세로 세액을 76.6%(64.9만 원) 줄입니다. 내 세후 수익을 비교하세요."><meta property="og:url" content="https://minstar.github.io/haru-tools/isa-tax-compare.html"><meta property="og:image" content="https://minstar.github.io/haru-tools/assets/art/isa-tax-compare.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"url":"https://minstar.github.io/haru-tools/isa-tax-compare.html","description":"일반계좌는 손실(-150만)이 나도 배당·해외ETF 이익(550만) 전체에 15.4%(84.7만 원)를 과세하지만, ISA는 손익통산 후 200만·400만 비과세와 9.9% 분리과세로 세액을 76.6%(64.9만 원) 줄입니다. 내 세후 수익을 비교하세요.","@type":"WebApplication","potentialAction":{"target":{"actionPlatform":["http://schema.org/DesktopWebPlatform","http://schema.org/MobileWebPlatform"],"urlTemplate":"isa_type={isa_type}\u0026div_gain={div_gain}\u0026etf_loss={etf_loss}\u0026kr_stock_gain={kr_stock_gain}\u0026normal_tax={normal_tax}\u0026isa_excess_tax={isa_excess_tax}","@type":"EntryPoint"},"@type":"AssessAction"},"dateModified":"2026-12-29","applicationCategory":"FinanceApplication","name":"절세계좌 명세서 · 일반계좌와 ISA 손익통산·비과세 세후 비교","offers":{"price":"0","priceCurrency":"KRW","@type":"Offer"},"inLanguage":"ko-KR","operatingSystem":"Any","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"position":1,"name":"하루도구","item":"https://minstar.github.io/haru-tools/","@type":"ListItem"},{"position":2,"name":"금융·저축","item":"https://minstar.github.io/haru-tools/hub-finance-tax.html","@type":"ListItem"},{"position":3,"name":"절세계좌 명세서","item":"https://minstar.github.io/haru-tools/isa-tax-compare.html","@type":"ListItem"}]},{"mainEntity":[{"acceptedAnswer":{"text":"일반 위탁계좌에서는 한쪽 ETF에서 손실이 나도 다른 종목 배당금·매매수익에 15.4% 세금이 그대로 부과됩니다. 계좌 전체 이익과 손실을 먼저 합산(손익통산)한 뒤 비과세와 9.9% 분리과세를 적용하는 ISA와 세후 실수령액을 대조해 보세요. (기본 예시 계산: 세전 계좌 전체 순손익: 5,000,000원 (국내주식 차익 1,000,000원 포함), 일반계좌 예상 세금 (손익통산 불가): 847,000원)","@type":"Answer"},"name":"배당 수익과 손실이 섞였을 때 ISA는 세금을 얼마나 줄여 줄까요?","@type":"Question"},{"acceptedAnswer":{"text":"일반계좌에서 배당·해외ETF 수익 550만 원을 받고 다른 해외ETF에서 150만 원 손실을 보면 실제 번 돈은 400만 원이지만, 세금은 550만 원 전체에 15.4%(84만 7천 원)가 매겨집니다. ISA는 이를 400만 원으로 먼저 줄인 뒤 비과세를 빼 줍니다.","@type":"Answer"},"name":"손실이 있어도 세금을 내는 일반계좌","@type":"Question"}],"@type":"FAQPage"}]}</script>
+<link rel="stylesheet" href="tool.css"></head><body id="top" class="money">
+<a class="skip" href="#tool">도구로 바로 가기</a><header><div class="bar wrap"><a class="mark" href="#top"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18M4 9V7l8-4 8 4v2M6 12v6m6-6v6m6-6v6M3 21h18"/></svg></i>절세계좌 명세서</a><nav aria-label="이 페이지에서"><a href="#tool">세금 비교</a><a href="#guide">체크리스트</a><a href="#reference">과세 기준표</a><a href="#read">손익통산 읽기</a></nav><div class="utilities"><button id="bigger" aria-pressed="false">큰 글씨</button><button id="share" aria-label="이 페이지 주소 복사"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H4v16h16V10M13 11l8-8m-6 0h6v6"/></svg><span>공유</span></button><button data-star="104" aria-label="이 페이지 저장" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>저장</span></button></div></div></header>
+<main><section class="hero"><div class="wrap heroInner"><div class="heroText"><div class="kicker">일반계좌와 ISA 손익통산·비과세 세후 비교</div><h1>배당 수익과 손실이 섞였을 때 ISA는 세금을 얼마나 줄여 줄까요?</h1>
+ <p class="intro">일반 위탁계좌에서는 한쪽 ETF에서 손실이 나도 다른 종목 배당금·매매수익에 15.4% 세금이 그대로 부과됩니다. 계좌 전체 이익과 손실을 먼저 합산(손익통산)한 뒤 비과세와 9.9% 분리과세를 적용하는 ISA와 세후 실수령액을 대조해 보세요.</p>
+ <div class="links"><a class="mainlink" href="#tool">두 계좌 세금 비교하기 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="go" href="#reference">일반계좌 vs ISA 과세 비교표 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+ <div class="brief"><span id="liveterm">ISA 절세 금액 (일반 − ISA)</span><b id="livevalue">649,000원 절세 (76.6% 감소)</b></div></div>
+ <figure class="art"><img src="assets/art/isa-tax-compare.svg" width="384" height="340" fetchpriority="high" alt="손실 공제 없이 배당에 세금이 먼저 빠지는 일반계좌 명세서와 손익통산 후 비과세 방패로 세금을 줄이는 ISA 명세서를 나란히 비교하는 일러스트"></figure></div></section><noscript><p class="wrap">계산이나 연습을 하려면 자바스크립트를 켜 주세요. 아래 일반 위탁계좌와 ISA(일반형·서민형) 비과세·손익통산 기준표는 그대로 읽을 수 있습니다.</p></noscript>
+<section class="work wrap" id="tool"><div class="worktop"><div><span class="overline">금융·저축</span><h2>일반계좌와 ISA 손익통산·비과세 세후 비교</h2></div><div id="demos" role="group" aria-label="예시 선택"><button aria-pressed="true">기본 예시</button><button aria-pressed="false">서민형 400만 비과세</button><button aria-pressed="false">고배당 2,500만 원</button></div></div><div class="workgrid"><form id="inputs" autocomplete="off" action="#results"><div class="row"><h3>계좌 유형과 손익 내역</h3><button class="bare" id="reset" type="button">처음으로</button></div><p class="warning">3년 이상 의무가입 요건을 채운 ISA 만기·해지 정산 기준입니다. 해외 상장 개별주식은 ISA 편입 대상이 아니며, 국내 상장 해외ETF·배당주·리츠·예적금 등을 기준으로 입력합니다.</p>
+ <div class="fields"><h3>계좌 유형과 과세 손익</h3>
+<label class="field wide">ISA 유형<span class="control"><select data-param="isa_type" id="f0"><option value="0" selected>일반형 (비과세 200만 원)</option><option value="1">서민·농어민형 (비과세 400만 원)</option></select></span></label>
+<label class="field">과세 대상 배당·이자·해외ETF 수익 합계<span class="control"><input data-param="div_gain" id="f1" type="number" value="5500000" min="0" max="10000000000" step="1" inputmode="numeric" required><small>원</small></span></label>
+<label class="field">계좌 내 과세형 ETF·펀드 평가/매매 손실 합계<span class="control"><input data-param="etf_loss" id="f2" type="number" value="1500000" min="0" max="10000000000" step="1" inputmode="numeric" required><small>원</small></span></label>
+<label class="field wide">국내 상장주식 매매차익 (소액주주 비과세 항목)<span class="control"><input data-param="kr_stock_gain" id="f3" type="number" value="1000000" min="0" max="10000000000" step="1" inputmode="numeric" required><small>원</small></span></label>
+<h3>적용 세율</h3>
+<label class="field">일반계좌 배당·이자 원천징수 세율<span class="control"><input data-param="normal_tax" id="f4" type="number" value="15.4" min="0" max="100" step="any" inputmode="decimal" required><small>%</small></span></label>
+<label class="field">ISA 비과세 초과분 분리과세 세율<span class="control"><input data-param="isa_excess_tax" id="f5" type="number" value="9.9" min="0" max="100" step="any" inputmode="decimal" required><small>%</small></span></label></div>
+ <button class="mainlink submit" type="submit">ISA 절세액 계산하기 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></form><div class="right"><section id="results" aria-label="계산 명세" tabindex="-1"><div class="row"><h3>계산 명세</h3><span class="stamp" id="state">예시</span></div><dl id="rows" aria-live="polite"><div><dt>세전 계좌 전체 순손익</dt><dd>5,000,000원 (국내주식 차익 1,000,000원 포함)</dd></div><div><dt>일반계좌 예상 세금 (손익통산 불가)</dt><dd>847,000원</dd></div><div><dt>ISA 손익통산 후 과세표준</dt><dd>4,000,000원 → 비과세 공제 후 2,000,000원</dd></div><div><dt>ISA 예상 분리과세 세액</dt><dd>198,000원</dd></div><div class="key"><dt>ISA 절세 금액 (일반 − ISA)</dt><dd>649,000원 절세 (76.6% 감소)</dd></div><div><dt>세후 실질 순수익 (일반 → ISA)</dt><dd>4,153,000원 → 4,802,000원</dd></div></dl>
+ <div id="graphic"></div><div id="extra"></div>
+ <div class="actions"><button id="snap" class="pill hot">결과 비교하기</button><button class="pill" id="copy">결과 복사</button><button class="pill" id="print">인쇄</button></div></section>
+ <aside id="comparison" hidden><div class="row"><h3 id="freezeTitle"></h3><button class="bare" id="unsnap">지우기</button></div><dl id="frozen"></dl><div id="compared"></div></aside>
+ <div class="muted">비교할 결과는 이 탭을 새로고침하면 사라집니다. 입력값은 서버로 전송하지 않습니다.</div></div></div></section>
+<section class="wrap essay" id="guide"><div><span class="overline">Money notes</span><h2>어떤 상품을 ISA에 먼저 담아야 할까요</h2><p>국내 상장주식이나 국내 주식형 ETF의 매매차익은 일반계좌에서도 원래 비과세이므로 ISA 한도를 채워 넣어도 추가 절세 폭이 작습니다. 반면 매매차익과 분배금 모두 15.4% 배당소득세가 붙는 ‘국내 상장 해외주식형 ETF’, 고배당주, 리츠(REITs), 채권형 ETF를 ISA에 우선 배치해야 손익통산과 비과세·분리과세 혜택을 온전히 누릴 수 있습니다.</p></div>
+ <div class="toCheck"><div class="row"><h3>가입·운용 전 점검</h3><span id="done" role="status">0 / 3</span></div><div class="track"><span id="meter"></span></div><div id="tasks"><label><input type="checkbox" autocomplete="off"><span>서민형 전환 자격(총급여 5,000만 원·종합소득 3,800만 원 이하) 확인</span></label><label><input type="checkbox" autocomplete="off"><span>직전 3개 과세기간 중 금융소득종합과세 대상 여부 확인</span></label><label><input type="checkbox" autocomplete="off"><span>3년 의무가입 기간 내 원금 범위 중도인출 규칙 이해하기</span></label></div><button id="startOver" class="bare">체크 지우기</button></div></section>
+<section class="wrap ref-box" id="reference"><h2>일반 위탁계좌 vs ISA(일반형·서민형) 과세 및 손익통산 비교표</h2><p class="ref-lead">조세특례제한법상 개인종합자산관리계좌(ISA)와 일반 증권 위탁계좌의 과세 표준, 손익통산 범위, 금융소득종합과세 합산 여부를 비교한 기준표입니다.</p>
+<div class="table-wrap"><table class="ref-table"><thead><tr><th scope="col">구분 항목</th><th scope="col">일반 위탁계좌</th><th scope="col">ISA 일반형</th><th scope="col">ISA 서민·농어민형</th></tr></thead><tbody>
+<tr><td><strong>가입 소득 요건</strong></td><td>제한 없음</td><td>19세 이상(근로소득자 15세 이상) · 금융소득종합과세자 제외</td><td>총급여 5,000만 원 이하 또는 종합소득 3,800만 원 이하 등</td></tr>
+<tr><td><strong>손익통산(이익 − 손실)</strong></td><td>불가 (손실이 나도 배당·과세ETF 이익에 개별 과세)</td><td>계좌 내 과세 손익 합산 후 순이익에만 과세</td><td>계좌 내 과세 손익 합산 후 순이익에만 과세</td></tr>
+<tr><td><strong>비과세 공제 한도</strong></td><td>없음 (0원)</td><td>순과세이익 200만 원까지 비과세</td><td>순과세이익 400만 원까지 비과세</td></tr>
+<tr><td><strong>초과분 적용 세율</strong></td><td>15.4% 원천징수 (지방소득세 포함)</td><td>9.9% 저율 분리과세 (지방소득세 포함)</td><td>9.9% 저율 분리과세 (지방소득세 포함)</td></tr>
+<tr><td><strong>금융소득종합과세(연 2,000만 원)</strong></td><td>연간 이자·배당 합산 2,000만 원 초과 시 최고 49.5% 누진 합산</td><td>전액 분리과세 종결 (종합소득 및 건보료 산정 합산 제외)</td><td>전액 분리과세 종결 (종합소득 및 건보료 산정 합산 제외)</td></tr>
+<tr><td><strong>과세 이연 및 납부 시점</strong></td><td>배당·매도 발생 때마다 즉시 원천징수</td><td>만기·해지 시점까지 과세 이연(세금 재투자 복리 효과)</td><td>만기·해지 시점까지 과세 이연(세금 재투자 복리 효과)</td></tr>
+</tbody></table></div>
+<p class="ref-note">※ 국내 상장주식 매매차익은 소액주주 기준 양쪽 계좌 모두 비과세이나, ISA 안에서 국내 상장주식 매매 ‘손실’이 발생한 경우에는 계좌 내 배당·기타 과세소득과 통산되어 과세표준을 줄여 줍니다. 비과세 한도 상향 등 세법 개정안 시행 여부는 해지 연도 국세청 안내를 함께 확인하세요.</p>
+<details class="agent-spec"><summary>조건 딥링크 · AI 검색 연동 파라미터 규격</summary><p class="muted">URL 쿼리에 아래 파라미터를 붙여 열면 해당 조건이 즉시 입력·계산됩니다(<code>&amp;compare=1</code> 추가 시 기본 예시와 자동 비교).</p><p style="margin-top:8px"><code>isa_type={isa_type}&amp;div_gain={div_gain}&amp;etf_loss={etf_loss}&amp;kr_stock_gain={kr_stock_gain}&amp;normal_tax={normal_tax}&amp;isa_excess_tax={isa_excess_tax}</code></p><ul><li><code>isa_type</code> — ISA 유형 · 기본값 <code>0</code> · 선택값: 0=일반형 (비과세 200만 원), 1=서민·농어민형 (비과세 400만 원)</li><li><code>div_gain</code> — 과세 대상 배당·이자·해외ETF 수익 합계 (원) · 기본값 <code>5500000</code></li><li><code>etf_loss</code> — 계좌 내 과세형 ETF·펀드 평가/매매 손실 합계 (원) · 기본값 <code>1500000</code></li><li><code>kr_stock_gain</code> — 국내 상장주식 매매차익 (소액주주 비과세 항목) (원) · 기본값 <code>1000000</code></li><li><code>normal_tax</code> — 일반계좌 배당·이자 원천징수 세율 (%) · 기본값 <code>15.4</code></li><li><code>isa_excess_tax</code> — ISA 비과세 초과분 분리과세 세율 (%) · 기본값 <code>9.9</code></li></ul></details></section>
+<section class="wrap ref-box scenario-matrix" id="scenarios"><h2>조건 구간별 빠른 계산표 (과세 대상 배당·이자·해외ETF 수익 합계 기준)</h2><p class="ref-lead">나머지 조건은 기본 예시로 두고 '과세 대상 배당·이자·해외ETF 수익 합계'만 바꿨을 때의 사전 계산 결과입니다. 행 우측 링크를 누르면 해당 조건이 입력된 비교 화면이 바로 열립니다.</p><div class="table-wrap"><table class="ref-table"><thead><tr><th>과세 대상 배당·이자·해외ETF 수익 합계</th><th>ISA 절세 금액 (일반 − ISA)</th><th>세전 계좌 전체 순손익</th><th>맞춤 시뮬레이션</th></tr></thead><tbody><tr><td><strong>2,200,000 원</strong></td><td>338,800원 절세 (100% 감소)</td><td>1,700,000원 (국내주식 차익 1,000,000원 포함)</td><td><a class="tool-link" href="isa-tax-compare.html?div_gain=2200000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>3,800,000 원</strong></td><td>555,500원 절세 (94.9% 감소)</td><td>3,300,000원 (국내주식 차익 1,000,000원 포함)</td><td><a class="tool-link" href="isa-tax-compare.html?div_gain=3800000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>5,500,000 원</strong></td><td>649,000원 절세 (76.6% 감소)</td><td>5,000,000원 (국내주식 차익 1,000,000원 포함)</td><td><a class="tool-link" href="isa-tax-compare.html?div_gain=5500000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>11,000,000 원</strong></td><td>951,500원 절세 (56.2% 감소)</td><td>10,500,000원 (국내주식 차익 1,000,000원 포함)</td><td><a class="tool-link" href="isa-tax-compare.html?div_gain=11000000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>22,000,000 원</strong></td><td>1,556,500원 절세 (45.9% 감소)</td><td>21,500,000원 (국내주식 차익 1,000,000원 포함)</td><td><a class="tool-link" href="isa-tax-compare.html?div_gain=22000000&amp;compare=1#tool">이 조건 열기 →</a></td></tr></tbody></table></div></section><section class="wrap notes" id="read"><h2>손익통산과 세제 조건 읽기</h2><p class="cite-capsule" data-agent-summary="true"><strong>핵심 계산 기준:</strong> 손익통산 없이 배당·해외ETF 이익 전체에 15.4%를 원천징수하는 일반계좌와 계좌 내 손실 상계 후 비과세 한도(일반형 200만·서민형 400만 원) 초과분만 9.9% 분리과세하는 ISA의 세후 실질 순수익 차이를 계산합니다.</p><div class="explain"><article><span class="num">01</span><h3>손실이 있어도 세금을 내는 일반계좌</h3><p>일반계좌에서 배당·해외ETF 수익 550만 원을 받고 다른 해외ETF에서 150만 원 손실을 보면 실제 번 돈은 400만 원이지만, 세금은 550만 원 전체에 15.4%(84만 7천 원)가 매겨집니다. ISA는 이를 400만 원으로 먼저 줄인 뒤 비과세를 빼 줍니다.</p></article><article><span class="num">02</span><h3>외국납부세액과 배당 원천징수</h3><p>해외 현지에서 이미 원천징수된 배당세나 펀드 내 외국납부세액공제 정산 방식에 따라 실제 만기 정산 세액이 일부 달라질 수 있습니다. 또한 의무가입 기간(3년)을 채우지 못하고 중도 해지하면 감면받은 세액이 추징됩니다.</p></article><article><span class="num">03</span><h3>연금계좌 전환 추가 세액공제</h3><p>ISA 만기 자금을 해지일로부터 60일 이내에 연금저축이나 IRP로 이체하면 전환 금액의 10%(최대 300만 원 한도)만큼 연말정산 세액공제 대상 한도가 추가로 늘어납니다.</p></article></div><div class="meta"><a href="https://www.nts.go.kr" target="_blank" rel="noopener noreferrer">국세청 금융소득·절세계좌 세무 안내 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H4v16h16V10M13 11l8-8m-6 0h6v6"/></svg></a><span class="muted">작성 2026. 12. 29.</span><span class="verified-badge">기준 검증 · 2026. 12.</span></div></section>
+<section class="wrap more"><h2>추천하는 다른 페이지</h2><div class="chain"><a href="hub-finance-tax.html"><strong>예적금·대출·절세 플레이북</strong> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="interest-withholding.html">이자 명세서 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="loan-prepay-break.html">중도상환 저울 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="savings-pair.html">목돈 나란히 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="./#topic-0">금융·저축 모두 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></a></div></section>
+</main>
+<footer><div class="wrap"><div><b>절세계좌 명세서</b>　Minbyul Jeong</div><div class="chain"><a href="./">하루도구 전체 목록</a><a href="about.html">제작 기준</a><a href="about.html#privacy">개인정보 처리 안내</a><a href="https://github.com/minstar/haru-tools/issues">오류 제보</a></div></div></footer>
+<div id="status" role="status" hidden></div>
+
+<script src="site-config.js"></script><script src="tool.js"></script>
+<script>mount(104,([type,divGain,etfLoss,krGain,normRate,isaRate],u)=>{
+ const exempt=type===1?4000000:2000000;
+ const grossNet=divGain-etfLoss+krGain;
+ const normalTax=Math.round(divGain*(normRate/100));
+ const isaNetTaxable=Math.max(0,divGain-etfLoss);
+ const isaTaxBase=Math.max(0,isaNetTaxable-exempt);
+ const isaTax=Math.round(isaTaxBase*(isaRate/100));
+ const taxSaved=normalTax-isaTax;
+ const normalAfter=grossNet-normalTax;
+ const isaAfter=grossNet-isaTax;
+ const money=x=>(x<0?'−'+u.n(Math.abs(x)):u.n(x))+'원';
+ const savedPct=normalTax>0?(taxSaved/normalTax*100):0;
+ const savedLabel=taxSaved>=0?(money(taxSaved)+' 절세 ('+u.n(savedPct,1)+'% 감소)'):(money(Math.abs(taxSaved))+' 추가 부담');
+ return [
+  ['세전 계좌 전체 순손익',money(grossNet)+' (국내주식 차익 '+money(krGain)+' 포함)'],
+  ['일반계좌 예상 세금 (손익통산 불가)',money(normalTax)],
+  ['ISA 손익통산 후 과세표준',money(isaNetTaxable)+' → 비과세 공제 후 '+money(isaTaxBase)],
+  ['ISA 예상 분리과세 세액',money(isaTax)],
+  ['ISA 절세 금액 (일반 − ISA)',savedLabel],
+  ['세후 실질 순수익 (일반 → ISA)',money(normalAfter)+' → '+money(isaAfter)]
+ ];
+});enhance({
+ id:104,
+ mode:'money',
+ focus:4,
+ params:['isa_type','div_gain','etf_loss','kr_stock_gain','normal_tax','isa_excess_tax'],
+ presets:[
+  ['서민형 400만 비과세',{'0':1}],
+  ['고배당 2,500만 원',{'1':25000000,'2':3000000,'3':0}]
+ ],
+ chart:(draw,v)=>{
+  const exempt=v(0)===1?4000000:2000000,divG=v(1),loss=v(2),normR=v(4),isaR=v(5);
+  const normalTax=Math.round(divG*(normR/100));
+  const isaBase=Math.max(0,Math.max(0,divG-loss)-exempt);
+  const isaTax=Math.round(isaBase*(isaR/100));
+  const saved=Math.max(0,normalTax-isaTax);
+  draw([
+   ['일반계좌 세금',normalTax,'원',0],
+   ['ISA 세금',isaTax,'원',0],
+   ['ISA 절세액',saved,'원',0]
+  ],'계좌별 납부 세금 및 절세 규모');
+ },
+ extras:(head,row,v,fields,u)=>{
+  const exempt=v(0)===1?4000000:2000000,divG=v(1),loss=v(2),normR=v(4),isaR=v(5);
+  const offsetAmt=Math.min(divG,loss);
+  const isaNet=Math.max(0,divG-loss);
+  const exemptUsed=Math.min(isaNet,exempt);
+  const isaBase=Math.max(0,isaNet-exempt);
+  const s1=Math.round(offsetAmt*(normR/100));
+  const s2=Math.round(exemptUsed*(normR/100));
+  const s3=Math.round(isaBase*Math.max(0,normR-isaR)/100);
+  head('절세 효과 3단계 분해');
+  row('① 손익통산으로 아낀 세금',u.n(s1)+'원 (손실 '+u.n(offsetAmt)+'원 상계)');
+  row('② 비과세 한도로 아낀 세금',u.n(s2)+'원 ('+u.n(exemptUsed)+'원 공제)');
+  row('③ 저율 분리과세로 아낀 세금',u.n(s3)+'원 ('+normR+'% → '+isaR+'%)');
+  if(divG>20000000)row('금융소득종합과세 주의','일반계좌는 2,000만 원 초과분 종합과세 합산 대상');
+ }
+});</script></body></html>

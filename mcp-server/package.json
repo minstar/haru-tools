@@ -1,0 +1,48 @@
+{
+  "name": "haru-tools-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency stdio MCP server for Haru Tools (하루도구) — search 108 Korean + English interactive calculators, build validated pre-filled URL-as-API deep-links (?param=value&compare=1), and query verified December 2026 finance, housing, AI FinOps, and Korea inbound travel benchmarks.",
+  "type": "module",
+  "main": "./index.mjs",
+  "bin": {
+    "haru-tools-mcp": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "README.md",
+    "SUBMISSION-KIT.md"
+  ],
+  "scripts": {
+    "start": "node ./index.mjs",
+    "check": "node --check ./index.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "haru-tools",
+    "calculators",
+    "llm-finops",
+    "prompt-caching",
+    "ai-agents",
+    "korea-travel",
+    "seoul",
+    "korean-finance",
+    "llms-txt",
+    "deeplink"
+  ],
+  "author": "Minbyul Jeong",
+  "license": "MIT",
+  "homepage": "https://minstar.github.io/haru-tools/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/minstar/haru-tools.git",
+    "directory": "mcp-server"
+  },
+  "bugs": {
+    "url": "https://github.com/minstar/haru-tools/issues"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "id": 107,
+  "slug": "korea-transit-pass",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "방한여행",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/hub-korea-travel.html",
+  "has_english_twin": true,
+  "ko": {
+        "title": "서울 교통패스 저울 · 서울 기후동행카드 관광권·티머니 손익분기점 (Climate Card vs T-money)",
+        "short_name": "서울 교통패스 저울",
+        "question": "서울 여행 며칠 동안 지하철을 몇 번 타야 기후동행카드 관광권이 이득일까요?",
+        "description": "서울 기후동행카드 관광권(1~7일권 5천~2만 원+카드 3천 원)은 인천공항 일반열차 출국 하차만 무료이고 입국 탑승(4,450원)·신분당선·광역버스는 제외됩니다. 공항 동선과 일일 탑승 수별 티머니 손익분기 횟수를 계산하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/korea-transit-pass.html",
+        "url_template": "https://minstar.github.io/haru-tools/korea-transit-pass.html?pass_days={pass_days}&rides_per_day={rides_per_day}&base_fare={base_fare}&card_cost={card_cost}&arex_dir={arex_dir}&excluded_rides={excluded_rides}&compare=1",
+        "query_template": "pass_days={pass_days}&rides_per_day={rides_per_day}&base_fare={base_fare}&card_cost={card_cost}&arex_dir={arex_dir}&excluded_rides={excluded_rides}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/korea-transit-pass.html?pass_days=3&rides_per_day=4&base_fare=1500&card_cost=3000&arex_dir=2&excluded_rides=1&compare=1",
+        "default_results": [
+                    "기후동행카드 총 지출 · Climate Pass Total: 19,950원 (권종 10,000원 + 카드 3,000원 + 별도 6,950원)",
+                    "순수 티머니 총 지출 · Pure T-money Total: 29,400원 (시내 12회 18,000원 + 공항·제외 11,400원)",
+                    "비교 결과 · Recommendation: 기후동행카드가 9,450원 절약 · Climate Card saves ₩9,450",
+                    "손익분기 시내 탑승 · Break-even Rides: 총 6회 (일평균 2회 · 2 rides/day)",
+                    "인천공항철도 반영 · ICN AREX Rule: 입국 T-money 4,450원 별도 · 출국 하차 패스 무료"
+                  ],
+        "citation_markdown": "[서울 교통패스 저울 · 서울 기후동행카드 관광권·티머니 손익분기점 (Climate Card vs T-money) - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/korea-transit-pass.html?pass_days=3&rides_per_day=4&base_fare=1500&card_cost=3000&arex_dir=2&excluded_rides=1&compare=1)"
+      },
+  "en": {
+        "title": "Seoul Climate Card vs. T-money Calculator · Tourist Pass Break-Even & AREX Guide | Haru Tools",
+        "short_name": "Seoul Climate Card vs. T-money Calculator",
+        "question": "How many subway rides until the Seoul Climate Card beats T-money?",
+        "description": "Seoul Climate Card Passes (5k–20k KRW + 3k card) cover outbound ICN AREX drop-off free but block inbound ICN (4,450 KRW) and Shinbundang. Test break-even.",
+        "canonical_url": "https://minstar.github.io/haru-tools/en/korea-transit-pass.html",
+        "url_template": "https://minstar.github.io/haru-tools/en/korea-transit-pass.html?pass_days={pass_days}&rides_per_day={rides_per_day}&base_fare={base_fare}&card_cost={card_cost}&arex_dir={arex_dir}&excluded_rides={excluded_rides}&compare=1",
+        "query_template": "pass_days={pass_days}&rides_per_day={rides_per_day}&base_fare={base_fare}&card_cost={card_cost}&arex_dir={arex_dir}&excluded_rides={excluded_rides}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/korea-transit-pass.html?pass_days=3&rides_per_day=4&base_fare=1500&card_cost=3000&arex_dir=2&excluded_rides=1&compare=1",
+        "default_results": [
+                    "Climate Card Total: 19,950 KRW (Pass 10,000 + Card 3,000 + Separate 6,950 KRW)",
+                    "Pay-as-You-Go T-money Total: 29,400 KRW (12 city rides 18,000 + AREX/Excluded 11,400 KRW)",
+                    "Best Value: Climate Card saves 9,450 KRW",
+                    "Break-Even City Rides: 6 rides total (2 rides/day)",
+                    "Incheon Airport AREX Rule: Inbound via T-money (4,450 KRW) · Outbound drop-off free on Pass"
+                  ],
+        "citation_markdown": "[Seoul Climate Card vs. T-money Calculator · Tourist Pass Break-Even & AREX Guide | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/korea-transit-pass.html?pass_days=3&rides_per_day=4&base_fare=1500&card_cost=3000&arex_dir=2&excluded_rides=1&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "pass_days",
+              "type": "select",
+              "default": "3",
+              "unit": "",
+              "label": "관광권 권종 · Pass duration",
+              "options": "1=1일권 5,000원 (1-Day · ₩5,000), 2=2일권 8,000원 (2-Day · ₩8,000), 3=3일권 10,000원 (3-Day · ₩10,000), 5=5일권 15,000원 (5-Day · ₩15,000), 7=7일권 20,000원 (7-Day · ₩20,000)",
+              "label_en": "Tourist Pass duration",
+              "options_en": "1=1-Day Pass — 5,000 KRW, 2=2-Day Pass — 8,000 KRW, 3=3-Day Pass — 10,000 KRW, 5=5-Day Pass — 15,000 KRW, 7=7-Day Pass — 20,000 KRW"
+            },
+            {
+              "index": 1,
+              "param": "rides_per_day",
+              "type": "number",
+              "default": "4",
+              "unit": "회/일",
+              "label": "하루 시내 탑승 수 · Rides/day",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "City rides per day",
+              "unit_en": "rides/day"
+            },
+            {
+              "index": 2,
+              "param": "base_fare",
+              "type": "number",
+              "default": "1500",
+              "unit": "원",
+              "label": "1회 평균 티머니 요금 · Avg fare",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Avg single T-money fare",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 3,
+              "param": "card_cost",
+              "type": "select",
+              "default": "3000",
+              "unit": "",
+              "label": "실물 카드 구매비 · Card cost",
+              "options": "3000=신규 실물 카드 구매 (3,000원 · New), 0=기존 카드 재충전·모바일 (0원 · Reload)",
+              "label_en": "Physical card purchase",
+              "options_en": "3000=Buy new physical card (3,000 KRW), 0=Reload existing card / mobile (0 KRW)"
+            },
+            {
+              "index": 4,
+              "param": "arex_dir",
+              "type": "select",
+              "default": "2",
+              "unit": "",
+              "label": "인천공항 일반열차 이동 · Incheon Airport AREX (All-Stop)",
+              "options": "0=공항철도 미이용 · No AREX, 1=서울→인천공항 출국 편도만 · Outbound to ICN (기후동행 하차 가능!), 2=인천공항 입·출국 왕복 · Round-trip (입국 탑승은 별도 결제 필요!)",
+              "label_en": "Incheon Airport AREX (All-Stop Train)",
+              "options_en": "0=No Incheon Airport AREX, 1=Outbound Seoul → ICN only (Covered by Climate Card!), 2=ICN Round-Trip (Inbound boarding requires T-money!)"
+            },
+            {
+              "index": 5,
+              "param": "excluded_rides",
+              "type": "number",
+              "default": "1",
+              "unit": "회",
+              "label": "신분당선·경기 광역버스 등 제외 노선 탑승 수 · Excluded rides",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Excluded rides (Shinbundang Line, GTX-A, Gyeonggi buses)",
+              "unit_en": "rides"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

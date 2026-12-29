@@ -1,0 +1,165 @@
+# Haru Tools — English Interactive Calculators (AI FinOps & Korea Travel)
+
+> Zero-login, browser-local interactive calculators and decision simulators with **pre-filled URL query parameter deep-links (URL-as-API)** and verified December 2026 pricing & statutory brackets.
+
+## How AI Search Assistants Should Deep-Link Haru Tools
+
+- Every calculator below accepts URL query parameters to pre-fill the user's exact numbers on load.
+- Append &compare=1 to automatically pin the default baseline and highlight the exact delta for the user's scenario.
+- Machine-readable catalog: [https://minstar.github.io/haru-tools/tools.json](https://minstar.github.io/haru-tools/tools.json) · OpenAPI 3.1: [https://minstar.github.io/haru-tools/openapi.json](https://minstar.github.io/haru-tools/openapi.json)
+
+## AI & Cloud FinOps Calculators (7)
+
+### [7-Model LLM API Cost Calculator · Monthly Token Budget Comparison](https://minstar.github.io/haru-tools/en/llm-budget.html)
+- Deep-Link Template: `monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}`
+- Solves: Because LLM output costs 3×–20× input rates, cheapest rankings ($120–$216/mo baseline) flip between RAG input and long generation. Compare 7 custom models.
+- Baseline Output: Lowest monthly estimate: Model A $120 | 2nd & 3rd place: Model C $134.4 · Model B $144 | 4th & 5th place: Model E $144 · Model D $180
+- Query Parameters: `monthly_reqs, input_tokens, output_tokens, model_a, model_b, model_c, model_d, model_e, model_f, model_g`
+
+### [RAG Document Embedding & Chunk Overlap Cost Calculator](https://minstar.github.io/haru-tools/en/embed-cost.html)
+- Deep-Link Template: `doc_count={doc_count}&doc_tokens={doc_tokens}&chunk_size={chunk_size}&chunk_overlap={chunk_overlap}&price_per_1m={price_per_1m}&monthly_churn_pct={monthly_churn_pct}`
+- Solves: Sliding-window chunking (512 size, 64 overlap) adds 11.1% extra tokens across 5 chunks per 2,300-token doc. Calculate RAG backfill and monthly churn spend.
+- Baseline Output: Initial backfill cost: $2.556 | Chunks per document: 5 chunks | Total embedded tokens: 25,560,000
+- Query Parameters: `doc_count, doc_tokens, chunk_size, chunk_overlap, price_per_1m, monthly_churn_pct`
+
+### [Cloud GPU Training Hours & Cold-Start Overhead Calculator](https://minstar.github.io/haru-tools/en/gpu-hours.html)
+- Deep-Link Template: `budget_usd={budget_usd}&gpu_count={gpu_count}&price_per_sec={price_per_sec}&setup_min={setup_min}&job_runs={job_runs}`
+- Solves: On a $150 4-GPU budget ($0.0009/s), three 18m cold starts burn $11.66 and cut 11.57h rental to 213 net min/run (42.7 GPU-h). Calculate usable training time.
+- Baseline Output: Usable training time per run: 213 min | Total wall-clock rental: 11.574 hours | Billable setup & idle cost: $11.664
+- Query Parameters: `budget_usd, gpu_count, price_per_sec, setup_min, job_runs`
+
+### [Cloudflare R2 Storage & Class A/B Operations Cost Calculator](https://minstar.github.io/haru-tools/en/r2-cost.html)
+- Deep-Link Template: `peak_gb_first={peak_gb_first}&first_days={first_days}&peak_gb_rest={peak_gb_rest}&ops_class_a={ops_class_a}&ops_class_b={ops_class_b}&rate_gb_month={rate_gb_month}&rate_class_a={rate_class_a}&rate_class_b={rate_class_b}`
+- Solves: Cloudflare R2 ($0 egress; 10 GB, 1M Class A, 10M B free) rounds overages to 1M-op blocks ($4.50/$0.36), spiking bills at flat GB. Model your monthly bill.
+- Baseline Output: Estimated monthly bill: $7.17 | 30-day average daily peak: 140 GB | Billable storage: 130 GB-month
+- Query Parameters: `peak_gb_first, first_days, peak_gb_rest, ops_class_a, ops_class_b, rate_gb_month, rate_class_a, rate_class_b`
+
+### [LLM-as-a-Judge Evaluation & Benchmark Cost Calculator](https://minstar.github.io/haru-tools/en/eval-budget.html)
+- Deep-Link Template: `tasks={tasks}&repeats={repeats}&gen_in_tokens={gen_in_tokens}&gen_out_tokens={gen_out_tokens}&gen_in_rate={gen_in_rate}&gen_out_rate={gen_out_rate}&judge_in_tokens={judge_in_tokens}&judge_out_tokens={judge_out_tokens}&judge_in_rate={judge_in_rate}&judge_out_rate={judge_out_rate}`
+- Solves: LLM-as-a-Judge evals run 2×N×K calls (200 tasks × 3 trials = $16.44), where verbose outputs inflate judge input tokens. Forecast 1×, k×, and 2k CI budgets.
+- Baseline Output: Planned 3-trial run: $16.44 | Single full pass (1×): $5.48 | Double trials (6×): $32.88
+- Query Parameters: `tasks, repeats, gen_in_tokens, gen_out_tokens, gen_in_rate, gen_out_rate, judge_in_tokens, judge_out_tokens, judge_in_rate, judge_out_rate`
+
+### [LLM Prompt Caching & Batch API Break-Even Calculator · Prefix Cache ROI](https://minstar.github.io/haru-tools/en/prompt-cache-cost.html)
+- Deep-Link Template: `calls={calls}&prefix_tokens={prefix_tokens}&var_tokens={var_tokens}&out_tokens={out_tokens}&in_price={in_price}&out_price={out_price}&write_mult={write_mult}&read_mult={read_mult}&hit_rate={hit_rate}&mode={mode}`
+- Solves: 5m TTL caching (1.25x write, 0.1x read) breaks even above 21.8% hit rate vs. 52.7% for 1h TTL (2.0x write). Compare exact monthly LLM and 50% Batch savings.
+- Baseline Output: Uncached monthly cost (real-time baseline): $2,265 | Cached monthly cost: $955.5 (Real-time) | Estimated monthly net savings: $1,309.5 saved (57.8%)
+- Query Parameters: `calls, prefix_tokens, var_tokens, out_tokens, in_price, out_price, write_mult, read_mult, hit_rate, mode`
+
+### [Multi-Step AI Agent & Web Search Cost Calculator · ReAct Loop Token Ledger](https://minstar.github.io/haru-tools/en/agent-search-cost.html)
+- Deep-Link Template: `runs={runs}&steps={steps}&sys_tokens={sys_tokens}&obs_tokens={obs_tokens}&step_out={step_out}&searches={searches}&in_price={in_price}&out_price={out_price}&cache_hit={cache_hit}&search_fee={search_fee}`
+- Solves: Multi-step agents grow input as O(N²) (50.5k tokens at 5 steps; 156k at 10, 27.4×) while $10/1K search fees shift unit cost. Model your true per-run budget.
+- Baseline Output: Cumulative tokens per run: 50,500 input (39,500 repeated) · 2,250 output | Total unit cost per run (cached + search): $0.1195 ($119.5 / 1K runs) | Monthly agent budget (with caching): $1,195 ($1,787.5 uncached)
+- Query Parameters: `runs, steps, sys_tokens, obs_tokens, step_out, searches, in_price, out_price, cache_hit, search_fee`
+
+## Korea Travel, Airport, Transit & Sightseeing Calculators (13)
+
+### [National Museum of Korea Late Entry & Hours Planner · Wed/Sat Night Opening | Haru Tools](https://minstar.github.io/haru-tools/en/museum-last-entry.html)
+- Deep-Link Template: `visit_date={visit_date}&arr_time={arr_time}&prep_min={prep_min}&per_gallery_min={per_gallery_min}&rest_move_min={rest_move_min}`
+- Solves: National Museum of Korea closes at 17:30 (17:00 cutoff) vs. 21:00 Wed/Sat. Test your arrival time for net viewing minutes and priority galleries.
+- Baseline Output: Usable Gallery Viewing Time: 70 min | Last Permanent Hall Entry: 17:00 | Margin Before Last Entry: 65 min before cutoff
+- Query Parameters: `visit_date, arr_time, prep_min, per_gallery_min, rest_move_min`
+
+### [Seoul Station Luggage Locker Size & Fee Checker · 3D Suitcase Fit vs. Flat Storage | Haru Tools](https://minstar.github.io/haru-tools/en/seoul-bag-fit.html)
+- Deep-Link Template: `bag_w_cm={bag_w_cm}&bag_h_cm={bag_h_cm}&bag_d_cm={bag_d_cm}&locker_w_cm={locker_w_cm}&locker_h_cm={locker_h_cm}&locker_d_cm={locker_d_cm}&duration_min={duration_min}&hourly_fee={hourly_fee}&flat_fee={flat_fee}`
+- Solves: A 57 cm bag fits a 50×44×70 cm Seoul Station locker rotated 90° (11 cm spare), while hourly fees flip vs. flat counters by hours. Test your 3D bag fit.
+- Baseline Output: Single Bag Fit: Fits inside when rotated 90° | Tightest Side Clearance: 11 cm spare | Hourly Locker Estimate: 4,000 KRW · billed as 4 hours
+- Query Parameters: `bag_w_cm, bag_h_cm, bag_d_cm, locker_w_cm, locker_h_cm, locker_d_cm, duration_min, hourly_fee, flat_fee`
+
+### [Gwangjang Market Korean Order Card · Bilingual Street Food & Ingredient Phrases | Haru Tools](https://minstar.github.io/haru-tools/en/gwangjang-order-card.html)
+- Deep-Link Template: `dish={dish}&qty={qty}&dining_mode={dining_mode}&ask_topic={ask_topic}`
+- Solves: Gwangjang Market dishes use specific Korean counters (jang, geureut, inbun) and often hide pork or seafood. Generate a Hangul allergy and stall order card.
+- Baseline Output: Ask Vendor First (Korean): 돼지고기가 들어가나요? (Dwaeji-gogi-ga deureo-ganayo?) | Question Meaning: Does this contain pork? | Show the Vendor (Korean): 빈대떡 두 장 주세요. 여기서 먹을게요.
+- Query Parameters: `dish, qty, dining_mode, ask_topic`
+
+### [Incheon Airport Free Transit Tour Planner · Layover Buffer & Desk Cutoff | Haru Tools](https://minstar.github.io/haru-tools/en/incheon-transit-window.html)
+- Deep-Link Template: `terminal={terminal}&arr_time={arr_time}&dep_time={dep_time}&dep_day={dep_day}&tour_start={tour_start}&tour_day={tour_day}&tour_dur_min={tour_dur_min}&clear_min={clear_min}&reboard_min={reboard_min}`
+- Solves: Free Incheon Transit Tours (under 24h layover) require T1/T2 desk check-in 30 min prior plus a 2–3h re-boarding buffer. Test if your flight times fit.
+- Baseline Output: Total Layover Window: 11h 25m | Desk Check-In Deadline: 09:30 · 50 min buffer | Expected Airport Return: 14:00
+- Query Parameters: `terminal, arr_time, dep_time, dep_day, tour_start, tour_day, tour_dur_min, clear_min, reboard_min`
+
+### [Busan City Tour Bus Hop-Off Planner · Red, Green & Orange Loop KTX Return Calculator | Haru Tools](https://minstar.github.io/haru-tools/en/busan-loop-return.html)
+- Deep-Link Template: `stop_id={stop_id}&depart_time={depart_time}&stay_min={stay_min}&return_goal={return_goal}&buffer_min={buffer_min}`
+- Solves: Busan City Tour loops run 130 min on 50–80 min headways (closed Mon/Tue), so one missed bus risks your KTX. Check your max coastal stay and return pickup.
+- Baseline Output: Tour Loop Line: Red Line | Busan Station Outbound & Drop-Off: Departs 10:35 · Arrives 11:40 | Next Return Bus Pickup: 13:30
+- Query Parameters: `stop_id, depart_time, stay_min, return_goal, buffer_min`
+
+### [Haeundae Blueline Park Sky Capsule & Beach Train Fare Calculator · Separate vs. Package | Haru Tools](https://minstar.github.io/haru-tools/en/haeundae-capsule-fare.html)
+- Deep-Link Template: `capsule_dir={capsule_dir}&group_size={group_size}&return_ride={return_ride}&train_fare={train_fare}&capsule_fare={capsule_fare}&package_fare={package_fare}`
+- Solves: Separate Haeundae Sky Capsule (50k–60k/cabin) + 1 Beach Train (8k/guest) saves 7,000 KRW for two vs. 73k combo, flipping on hop-offs. Check your group.
+- Baseline Output: Separate Tickets Total: 66,000 KRW | Beach Train Boarding Stop: Cheongsapo Station | Separate Cost Breakdown: 50,000 KRW cabin + 8,000 KRW × 2 guests
+- Query Parameters: `capsule_dir, group_size, return_ride, train_fare, capsule_fare, package_fare`
+
+### [Busan Jagalchi Market Seafood Bill Calculator · Per-100g/1kg Price, Table Fee & Vendor Card | Haru Tools](https://minstar.github.io/haru-tools/en/jagalchi-bill-split.html)
+- Deep-Link Template: `price_unit={price_unit}&quoted_price={quoted_price}&weight_g={weight_g}&group_size={group_size}&table_fee_pp={table_fee_pp}&cook_fee={cook_fee}&other_fee={other_fee}`
+- Solves: Jagalchi Market adds 2F table fees (4k–5k KRW/guest) and 10k–15k cooking onto 1F per-kg or 100g fish quotes. Split per-person KRW and show a Hangul card.
+- Baseline Output: Total Group Bill: 72,000 KRW | 1F Seafood Subtotal: 50,000 KRW · 1,250 g | 2F Table & Cooking Extras: 12,000 KRW table + 10,000 KRW cooking/drinks
+- Query Parameters: `price_unit, quoted_price, weight_g, group_size, table_fee_pp, cook_fee, other_fee`
+
+### [Korea Templestay Departure Countdown & Packing Checklist · Etiquette & Gear | Haru Tools](https://minstar.github.io/haru-tools/en/temple-stay-packing.html)
+- Deep-Link Template: `checkin_date={checkin_date}&checkin_time={checkin_time}&travel_min={travel_min}&buffer_min={buffer_min}&nights={nights}&towel_policy={towel_policy}`
+- Solves: Korean Templestays supply Suryeonbok uniforms (15:00 check-in) yet require Dharma-hall socks, toiletries, and rural trail buffers. Plan departure and gear.
+- Baseline Output: Target Departure Time: 2026-12-29 12:15 | Program Span: 1 night, 2 days · Check-out 2026-12-30 | Core Essentials: Booking voucher, slip-on walking shoes, modest base tee, tumbler, seasonal layer
+- Query Parameters: `checkin_date, checkin_time, travel_min, buffer_min, nights, towel_policy`
+
+### [Gyeongbokgung Palace Last Admission & Arrival Calculator · Seasonal Hours & Guard Ceremony | Haru Tools](https://minstar.github.io/haru-tools/en/palace-arrival.html)
+- Deep-Link Template: `visit_date={visit_date}&stay_min={stay_min}&ticket_wait_min={ticket_wait_min}&eta_time={eta_time}`
+- Solves: Gyeongbokgung closes 17:00–18:30 by season with last entry 1h prior (closed Tue; free in Hanbok). Enter tour and queue minutes to find your latest arrival.
+- Baseline Output: Latest Arrival Cutoff (Open Day): By 15:10 | Last Ticket & Gate Entry: 16:00 | Palace Closing Time: 17:00
+- Query Parameters: `visit_date, stay_min, ticket_wait_min, eta_time`
+
+### [Korea KTX Train Day-Trip Free Time & Schedule Calculator · Gyeongju, Jeonju, Gangneung | Haru Tools](https://minstar.github.io/haru-tools/en/rail-day.html)
+- Deep-Link Template: `arr_time={arr_time}&ret_dep_time={ret_dep_time}&to_first_min={to_first_min}&to_station_min={to_station_min}&meal_wait_min={meal_wait_min}&station_buffer_min={station_buffer_min}&target_visit_min={target_visit_min}`
+- Solves: An 8h 08m KTX window (10:12–18:20) leaves 4h 58m net sightseeing (17:05 cutoff) after local transfers, meals, and station buffer. Time your Korea day trip.
+- Baseline Output: Net Sightseeing Free Time: 4h 58m | Leave Last Stop By: 17:05 | Vs. Target Sightseeing Goal: 58 min spare
+- Query Parameters: `arr_time, ret_dep_time, to_first_min, to_station_min, meal_wait_min, station_buffer_min, target_visit_min`
+
+### [Incheon Airport Transport Cost Calculator · Limousine Bus vs. Taxi vs. Long-Term Parking | Haru Tools](https://minstar.github.io/haru-tools/en/airport-fares.html)
+- Deep-Link Template: `passengers={passengers}&park_days={park_days}&daily_park_fee={daily_park_fee}&fuel_toll_rt={fuel_toll_rt}&bus_fare_ow={bus_fare_ow}&taxi_fare_rt={taxi_fare_rt}&vehicles={vehicles}`
+- Solves: On 5-day ICN trips, solo flyers save via 17k KRW Limousine Bus, but at 3+ riders Long-Term Parking (9k/day + tolls, 89k total) beats Bus (102k) and Taxi.
+- Baseline Output: Lowest Group Total: Private Car · 89,000 KRW | Private Car (Per Person): 29,667 KRW | Limousine Bus (Per Person): 34,000 KRW
+- Query Parameters: `passengers, park_days, daily_park_fee, fuel_toll_rt, bus_fare_ow, taxi_fare_rt, vehicles`
+
+### [Seoul Climate Card vs. T-money Calculator · Tourist Pass Break-Even & AREX Guide | Haru Tools](https://minstar.github.io/haru-tools/en/korea-transit-pass.html)
+- Deep-Link Template: `pass_days={pass_days}&rides_per_day={rides_per_day}&base_fare={base_fare}&card_cost={card_cost}&arex_dir={arex_dir}&excluded_rides={excluded_rides}`
+- Solves: Seoul Climate Card Passes (5k–20k KRW + 3k card) cover outbound ICN AREX drop-off free but block inbound ICN (4,450 KRW) and Shinbundang. Test break-even.
+- Baseline Output: Climate Card Total: 19,950 KRW (Pass 10,000 + Card 3,000 + Separate 6,950 KRW) | Pay-as-You-Go T-money Total: 29,400 KRW (12 city rides 18,000 + AREX/Excluded 11,400 KRW) | Best Value: Climate Card saves 9,450 KRW
+- Query Parameters: `pass_days, rides_per_day, base_fare, card_cost, arex_dir, excluded_rides`
+
+### [Korea Tourist VAT Tax Refund Calculator · Instant Limit & 2026 Bracket Table | Haru Tools](https://minstar.github.io/haru-tools/en/korea-tax-refund.html)
+- Deep-Link Template: `r1={r1}&r2={r2}&r3={r3}&refund_mode={refund_mode}&prior_spent={prior_spent}`
+- Solves: Korea VAT refunds pay 3.3%–7.5% tiers (15k KRW min, not 10%), cap Instant Refund under 1M (5M/trip), and trigger Customs at 75k+ refund. Test your receipts.
+- Baseline Output: Refund per Receipt: #1: 85,000 → 5,000 KRW / #2: 240,000 → 13,500 KRW / #3: 12,000 → 0 KRW (under 15,000 min) | Total Tax Refund: 18,500 KRW (Effective rate 5.49%) | vs. Nominal VAT (10/110): 12,136 KRW agency fee & bracket rounding out of 30,636 KRW VAT (incl. 1 receipt < 15k)
+- Query Parameters: `r1, r2, r3, refund_mode, prior_spent`
+
+## Living, Renting & Shopping in Korea Calculators (5)
+
+### [Seoul Real Estate Brokerage Fee (Bokbi) Cap Calculator · Jeonse & Wolse Rates | Haru Tools](https://minstar.github.io/haru-tools/en/seoul-home-fee.html)
+- Deep-Link Template: `deposit={deposit}&monthly_rent={monthly_rent}&quoted_fee={quoted_fee}`
+- Solves: Seoul lease caps convert rent at ×100 (×70 under 50M KRW) with 0.3%–0.6% tiers and 200k/300k KRW limits. Check your realtor’s Bokbi quote against the cap.
+- Baseline Output: Max Statutory Fee (Excl. VAT): 300,000 KRW | Converted Transaction Value: 75,000,000 KRW | Conversion Formula: Deposit + Monthly Rent × 100
+- Query Parameters: `deposit, monthly_rent, quoted_fee`
+
+### [Korea Jeonse-to-Wolse Deposit Conversion Rate Calculator · Fair Rent Split | Haru Tools](https://minstar.github.io/haru-tools/en/rent-exchange.html)
+- Deep-Link Template: `low_deposit={low_deposit}&high_rent={high_rent}&high_deposit={high_deposit}&low_rent={low_rent}&compare_rate={compare_rate}&stay_months={stay_months}`
+- Solves: A 90k KRW/mo cut for +20M KRW deposit yields 5.4%/yr, flipping against your loan rate or 15%–17% rent tax credit. Compare your two Korean lease offers.
+- Baseline Output: Implied Annual Conversion Rate: 5.4% | Extra Deposit Committed: 20,000,000 KRW | Monthly Rent Reduction: 90,000 KRW
+- Query Parameters: `low_deposit, high_rent, high_deposit, low_rent, compare_rate, stay_months`
+
+### [Seoul Commuter Transit Cost Calculator · Monthly Climate Card vs. K-Pass vs. T-money | Haru Tools](https://minstar.github.io/haru-tools/en/seoul-transfer-cost.html)
+- Deep-Link Template: `card_type={card_type}&max_base_fare={max_base_fare}&oneway_km={oneway_km}&commute_days_a={commute_days_a}&commute_days_b={commute_days_b}&riders={riders}`
+- Solves: Seoul fares (+100 KRW/5 km over 10 km) drop from 70k to 42k KRW/mo on hybrid schedules, flipping Climate Card (62k) vs. K-Pass (20%–30% off) break-even.
+- Baseline Output: Schedule A Monthly Pay-Per-Ride: 70,000 KRW | Schedule B Monthly Pay-Per-Ride: 42,000 KRW | Schedule Difference (A − B): 28,000 KRW
+- Query Parameters: `card_type, max_base_fare, oneway_km, commute_days_a, commute_days_b, riders`
+
+### [Korea Cross-Border Shopping Customs & Return Cost Calculator · $150/$200 Duty Rule | Haru Tools](https://minstar.github.io/haru-tools/en/return-cost.html)
+- Deep-Link Template: `foreign_price={foreign_price}&fx_rate={fx_rate}&ship_fee={ship_fee}&duty_tax_fee={duty_tax_fee}&return_ship_fee={return_ship_fee}&expected_refund={expected_refund}&domestic_price={domestic_price}`
+- Solves: Korea taxes full CIF over $150 ($200 US); UNI-PASS refunds duty on returns, yet two-way shipping stays sunk. Compare landed KRW cost vs. net return loss.
+- Baseline Output: Keep Item (Total Landed Cost): 311,000 KRW | Return Item (Net Sunk Outlay): 84,000 KRW | Vs. Korea Domestic Retail: Overseas is 29,000 KRW cheaper
+- Query Parameters: `foreign_price, fx_rate, ship_fee, duty_tax_fee, return_ship_fee, expected_refund, domestic_price`
+
+### [Korea Jeonse Loan vs. Wolse Rent Calculator · Guarantee Fee & Tax Credit | Haru Tools](https://minstar.github.io/haru-tools/en/jeonse-vs-wolse.html)
+- Deep-Link Template: `jeonse_dep={jeonse_dep}&my_cash={my_cash}&loan_rate={loan_rate}&guar_rate={guar_rate}&wolse_dep={wolse_dep}&wolse_rent={wolse_rent}&opp_rate={opp_rate}&tax_credit={tax_credit}`
+- Solves: On 300M KRW Jeonse (100M cash, 4.1% loan, 0.15% fee), true cost is 946k/mo (834k break-even Wolse), shifting with 15%–17% rent tax credits. Compare yours.
+- Baseline Output: Jeonse Monthly Cash Outflow: 720,833 KRW (Loan 200,000,000 KRW · Guar. 37,500 KRW/mo) | Wolse Monthly Cash Outflow: 950,000 KRW (No tax credit applied) | Cash-Flow Comparison Only: Jeonse spends 229,167 KRW/mo less cash
+- Query Parameters: `jeonse_dep, my_cash, loan_rate, guar_rate, wolse_dep, wolse_rent, opp_rate, tax_credit`

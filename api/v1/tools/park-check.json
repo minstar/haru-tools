@@ -1,0 +1,97 @@
+{
+  "id": 99,
+  "slug": "park-check",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "취미·야외",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": false,
+  "ko": {
+        "title": "산길 출발 수첩 · 산행 공지 확인 수첩",
+        "short_name": "산길 출발 수첩",
+        "question": "산행 전에 어떤 공지를 더 봐야 할까요?",
+        "description": "탐방로 개방, 예약과 교통 정보를 언제 확인했는지 한 장에 모아 보세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/park-check.html",
+        "url_template": "https://minstar.github.io/haru-tools/park-check.html?hike_date={hike_date}&checked_date={checked_date}&checked_time={checked_time}&trail_status={trail_status}&booking_status={booking_status}&transit_status={transit_status}&compare=1",
+        "query_template": "hike_date={hike_date}&checked_date={checked_date}&checked_time={checked_time}&trail_status={trail_status}&booking_status={booking_status}&transit_status={transit_status}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/park-check.html?hike_date=today%2B0&checked_date=today%2B0&checked_time=08%3A00&trail_status=2&booking_status=2&transit_status=2&compare=1",
+        "default_results": [
+                    "먼저 볼 항목: 탐방로 통제 공지",
+                    "확인 기록: 2026-12-29 08:00",
+                    "확인일부터 산행까지: 0일",
+                    "미확인 수: 3건"
+                  ],
+        "citation_markdown": "[산길 출발 수첩 · 산행 공지 확인 수첩 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/park-check.html?hike_date=today%2B0&checked_date=today%2B0&checked_time=08%3A00&trail_status=2&booking_status=2&transit_status=2&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "hike_date",
+              "type": "date",
+              "default": "today+0",
+              "unit": "",
+              "label": "산행 예정"
+            },
+            {
+              "index": 1,
+              "param": "checked_date",
+              "type": "date",
+              "default": "today+0",
+              "unit": "",
+              "label": "공지 본 날"
+            },
+            {
+              "index": 2,
+              "param": "checked_time",
+              "type": "time",
+              "default": "08:00",
+              "unit": "",
+              "label": "확인 시각"
+            },
+            {
+              "index": 3,
+              "param": "trail_status",
+              "type": "select",
+              "default": "2",
+              "unit": "",
+              "label": "해당 구간",
+              "options": "0=개방 공지 확인, 1=통제 공지 확인, 2=미확인"
+            },
+            {
+              "index": 4,
+              "param": "booking_status",
+              "type": "select",
+              "default": "2",
+              "unit": "",
+              "label": "예약",
+              "options": "0=예약 완료, 1=예약 불필요 확인, 2=미확인"
+            },
+            {
+              "index": 5,
+              "param": "transit_status",
+              "type": "select",
+              "default": "2",
+              "unit": "",
+              "label": "교통",
+              "options": "0=왕복편 확인, 1=주차 확인, 2=미확인"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

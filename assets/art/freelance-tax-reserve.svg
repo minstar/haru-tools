@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="3.3%와 8.8% 원천징수 지급명세서와 5월 종합소득세 예비비 보관함 일러스트">
+  <!-- Soft studio backdrop -->
+  <rect x="34" y="36" width="316" height="266" rx="28" fill="#e8eeff" opacity="0.72"/>
+  <circle cx="286" cy="88" r="46" fill="#cddaff" opacity="0.65"/>
+
+  <!-- Left: Payment Statement / Contract Clipboard -->
+  <g transform="rotate(-3 122 168)">
+    <rect x="52" y="64" width="136" height="196" rx="12" fill="#f9fbff" stroke="#182642" stroke-width="2.3"/>
+    <rect x="92" y="54" width="56" height="20" rx="6" fill="#2848ad" stroke="#182642" stroke-width="2"/>
+    <!-- 3.3% pill -->
+    <rect x="68" y="92" width="50" height="24" rx="6" fill="#2848ad"/>
+    <text x="93" y="108" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700">3.3%</text>
+    <!-- 8.8% pill -->
+    <rect x="124" y="92" width="50" height="24" rx="6" fill="#e8eeff" stroke="#182642" stroke-width="1.8"/>
+    <text x="149" y="108" text-anchor="middle" fill="#182642" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700">8.8%</text>
+
+    <path d="M68 134h104M68 152h84M68 170h96" stroke="#182642" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+    <rect x="68" y="190" width="104" height="48" rx="8" fill="#e8eeff" stroke="#2848ad" stroke-width="1.8"/>
+    <path d="M80 208h46M80 222h76" stroke="#2848ad" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Flow arrow from statement to May Tax Reserve Safe -->
+  <path d="M188 154c18-10 34-10 50 0" stroke="#2848ad" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <path d="M233 148l7 6-8 5" stroke="#2848ad" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right: May ("5월") Tax Reserve Vault / Lockbox -->
+  <rect x="206" y="114" width="132" height="152" rx="16" fill="#ffffff" stroke="#182642" stroke-width="2.4"/>
+  <rect x="218" y="126" width="108" height="128" rx="10" fill="#f2f6ff" stroke="#182642" stroke-width="1.8"/>
+  <!-- Top calendar tab "MAY · 5" -->
+  <rect x="236" y="96" width="72" height="28" rx="8" fill="#182642"/>
+  <text x="272" y="114" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700">MAY · 05</text>
+
+  <!-- Safe dial & reserve level bars -->
+  <circle cx="272" cy="176" r="24" fill="#2848ad" stroke="#182642" stroke-width="2.2"/>
+  <circle cx="272" cy="176" r="10" fill="#f9fbff" stroke="#182642" stroke-width="2"/>
+  <path d="M272 152v7M272 193v7M248 176h7M289 176h7" stroke="#f9fbff" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Reserve gauge bar inside vault -->
+  <rect x="232" y="216" width="80" height="12" rx="6" fill="#dce5ff" stroke="#182642" stroke-width="1.6"/>
+  <rect x="232" y="216" width="52" height="12" rx="6" fill="#f0b43c"/>
+  <path d="M232 238h80" stroke="#182642" stroke-width="1.8" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Coins stacked in front -->
+  <g>
+    <ellipse cx="188" cy="272" rx="18" ry="6.5" fill="#f0b43c" stroke="#182642" stroke-width="2"/>
+    <ellipse cx="188" cy="262" rx="18" ry="6.5" fill="#f7cb6b" stroke="#182642" stroke-width="2"/>
+    <ellipse cx="188" cy="252" rx="18" ry="6.5" fill="#ffe094" stroke="#182642" stroke-width="2"/>
+  </g>
+  <path d="M36 286h312" stroke="#182642" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

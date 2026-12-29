@@ -1,0 +1,154 @@
+{
+  "id": 1,
+  "slug": "savings-pair",
+  "verified_at": "2026-12-29",
+  "verified_month": "2026-12",
+  "category": "금융·저축",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
+  "has_english_twin": false,
+  "ko": {
+        "title": "목돈 나란히 · 같은 목돈으로 예금과 적금 비교",
+        "short_name": "목돈 나란히",
+        "question": "적금에 넣기 전 남은 돈도 이자가 붙나요?",
+        "description": "12개월 적금(평잔 13/24)은 대기이자 0%면 예금의 1.85배 금리가 필요하지만, 미납입 대기원금 파킹통장 금리와 과세율(15.4% vs 1.4%)에서 세후 만기액이 역전됩니다. 내 목돈·우대금리 손익분기점을 비교하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/savings-pair.html",
+        "url_template": "https://minstar.github.io/haru-tools/savings-pair.html?dep_org={dep_org}&sav_org={sav_org}&monthly={monthly}&months={months}&dep_rate={dep_rate}&dep_bonus={dep_bonus}&sav_rate={sav_rate}&sav_bonus={sav_bonus}&wait_rate={wait_rate}&tax_rate={tax_rate}&compare=1",
+        "query_template": "dep_org={dep_org}&sav_org={sav_org}&monthly={monthly}&months={months}&dep_rate={dep_rate}&dep_bonus={dep_bonus}&sav_rate={sav_rate}&sav_bonus={sav_bonus}&wait_rate={wait_rate}&tax_rate={tax_rate}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/savings-pair.html?dep_org=0&sav_org=2&monthly=500000&months=12&dep_rate=3&dep_bonus=0.2&sav_rate=4&sav_bonus=0.5&wait_rate=1&tax_rate=15.4&compare=1",
+        "default_results": [
+                    "동일한 시작 자금: 6,000,000원",
+                    "은행 예금 기본 → 우대: 6,152,280원 → 6,162,432원",
+                    "신협 적금 기본 → 우대: 6,133,245원 → 6,146,993원",
+                    "적금 쪽에 더한 대기 이자: 23,265원",
+                    "우대 적용 후 적금 − 예금: -15,440원",
+                    "자금이 급할 때: 중도해지율과 일부 출금 조건 별도 확인"
+                  ],
+        "citation_markdown": "[목돈 나란히 · 같은 목돈으로 예금과 적금 비교 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/savings-pair.html?dep_org=0&sav_org=2&monthly=500000&months=12&dep_rate=3&dep_bonus=0.2&sav_rate=4&sav_bonus=0.5&wait_rate=1&tax_rate=15.4&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "dep_org",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "예금 취급 기관",
+              "options": "0=은행, 1=저축은행, 2=신협, 3=새마을금고, 4=지역 농·축협, 5=회원수협, 6=산림조합"
+            },
+            {
+              "index": 1,
+              "param": "sav_org",
+              "type": "select",
+              "default": "2",
+              "unit": "",
+              "label": "적금 취급 기관",
+              "options": "0=은행, 1=저축은행, 2=신협, 3=새마을금고, 4=지역 농·축협, 5=회원수협, 6=산림조합"
+            },
+            {
+              "index": 2,
+              "param": "monthly",
+              "type": "number",
+              "default": "500000",
+              "unit": "원",
+              "label": "매월 적금에 넣을 금액",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 3,
+              "param": "months",
+              "type": "number",
+              "default": "12",
+              "unit": "개월",
+              "label": "계약 기간",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 4,
+              "param": "dep_rate",
+              "type": "number",
+              "default": "3",
+              "unit": "연 %",
+              "label": "예금 기본금리",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 5,
+              "param": "dep_bonus",
+              "type": "number",
+              "default": "0.2",
+              "unit": "%p",
+              "label": "예금 우대폭",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 6,
+              "param": "sav_rate",
+              "type": "number",
+              "default": "4",
+              "unit": "연 %",
+              "label": "적금 기본금리",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 7,
+              "param": "sav_bonus",
+              "type": "number",
+              "default": "0.5",
+              "unit": "%p",
+              "label": "적금 우대폭",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 8,
+              "param": "wait_rate",
+              "type": "number",
+              "default": "1",
+              "unit": "연 %",
+              "label": "납입 대기 자금 금리",
+              "min": null,
+              "max": null,
+              "step": null
+            },
+            {
+              "index": 9,
+              "param": "tax_rate",
+              "type": "number",
+              "default": "15.4",
+              "unit": "%",
+              "label": "두 상품 공통 가정 세율",
+              "min": null,
+              "max": null,
+              "step": null
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}
