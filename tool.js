@@ -74,13 +74,16 @@ starState();
 window.addEventListener('pageshow',()=>{stars=new Set(get('saved').split(',').filter(Boolean));starState();});
 window.addEventListener('storage',()=>{stars=new Set(get('saved').split(',').filter(Boolean));starState();});
 
-/* AI Search Agent Referrer & Analytics / AdSense Bootstrap */
+/* AI Search Agent, Search Engine, Community & Dark-Agent Referrer Classifier + Beacon Emitter */
 const AI_AGENTS=[
   ['chatgpt',/chatgpt\.com|openai\.com/i],
   ['perplexity',/perplexity\.ai/i],
   ['claude',/claude\.ai|anthropic\.com/i],
   ['gemini',/gemini\.google\.com|bard\.google\.com/i],
   ['copilot',/copilot\.microsoft\.com|bing\.com\/chat/i],
+  ['grok',/grok\.com|x\.ai/i],
+  ['deepseek',/deepseek\.com/i],
+  ['mistral',/mistral\.ai/i],
   ['genspark',/genspark\.ai/i],
   ['felo',/felo\.ai/i],
   ['wrtn',/wrtn\.ai/i],
@@ -89,12 +92,92 @@ const AI_AGENTS=[
   ['you',/you\.com/i],
   ['kagi',/kagi\.com/i]
 ];
+const SEARCH_ENGINES=[
+  ['google',/google\./i],
+  ['bing',/bing\.com/i],
+  ['naver',/naver\.com/i],
+  ['brave',/search\.brave\.com/i],
+  ['duckduckgo',/duckduckgo\.com/i],
+  ['daum',/daum\.net/i],
+  ['yahoo',/yahoo\./i]
+];
+const COMMUNITIES=[
+  ['github',/github\.com/i],
+  ['reddit',/reddit\.com/i],
+  ['hackernews',/news\.ycombinator\.com/i],
+  ['velog',/velog\.io/i],
+  ['tistory',/tistory\.com/i],
+  ['brunch',/brunch\.co\.kr/i],
+  ['devto',/dev\.to/i]
+];
 function detectAgentSource(){
   const sp=new URLSearchParams(location.search);
   const src=(sp.get('utm_source')||sp.get('ref')||sp.get('source')||document.referrer||'').trim();
   if(!src)return '';
   for(const [name,rx] of AI_AGENTS){if(rx.test(src))return name;}
   return '';
+}
+function classifyTrafficContext(){
+  const sp=new URLSearchParams(location.search);
+  const nonUtmKeys=[...sp.keys()].filter(k=>!/^(utm_|ref$|source$|fbclid$|gclid$)/i.test(k));
+  const rawRef=(sp.get('utm_source')||sp.get('ref')||sp.get('source')||document.referrer||'').trim();
+  const ua=navigator.userAgent||'';
+  const isWebdriver=Boolean(navigator.webdriver)||/HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|Operator|Claude-User/i.test(ua);
+  const agent=detectAgentSource();
+  if(isWebdriver)return {channel:'browser_agent',source:agent||'headless_browser',nonUtmKeys,isWebdriver:true};
+  if(agent)return {channel:'web_ai_agent',source:agent,nonUtmKeys,isWebdriver:false};
+  if(document.referrer){
+    try{
+      const rh=new URL(document.referrer).hostname;
+      if(rh===location.hostname)return {channel:'internal_nav',source:'haru_internal',nonUtmKeys,isWebdriver:false};
+    }catch{}
+  }
+  for(const [n,rx] of SEARCH_ENGINES){if(rx.test(rawRef))return {channel:'search_engine',source:n,nonUtmKeys,isWebdriver:false};}
+  for(const [n,rx] of COMMUNITIES){if(rx.test(rawRef))return {channel:'community',source:n,nonUtmKeys,isWebdriver:false};}
+  if(!rawRef && nonUtmKeys.length>=2)return {channel:'dark_agent_deeplink',source:'dark_app_or_cli',nonUtmKeys,isWebdriver:false};
+  if(rawRef)return {channel:'referral',source:rawRef.replace(/^https?:\/\//,'').split('/')[0].slice(0,40),nonUtmKeys,isWebdriver:false};
+  return {channel:'direct',source:'direct',nonUtmKeys,isWebdriver:false};
+}
+function emitHaruBeacon(eventType,extra={}){
+  const cfg=window.HARU_SITE||{};
+  const ctx=classifyTrafficContext();
+  const sp=new URLSearchParams(location.search);
+  const slug=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'')||'index';
+  const payload={
+    ts:new Date().toISOString(),
+    event_type:eventType,
+    slug:slug,
+    surface:IS_EN?'en_tool':'ko_tool',
+    lang:IS_EN?'en':'ko',
+    channel:extra.channel||ctx.channel,
+    source_name:extra.source_name||ctx.source,
+    tool_id:extra.tool_id||0,
+    has_compare:sp.get('compare')==='1'?1:0,
+    param_count:extra.param_count!==undefined?extra.param_count:ctx.nonUtmKeys.length,
+    param_keys:(extra.param_keys||ctx.nonUtmKeys.slice(0,6).join(',')).slice(0,120),
+    is_webdriver:ctx.isWebdriver?1:0
+  };
+  try{
+    const prev=JSON.parse(localStorage.getItem('haru.telemetry_log')||'[]');
+    prev.unshift(payload);
+    if(prev.length>60)prev.length=60;
+    localStorage.setItem('haru.telemetry_log',JSON.stringify(prev));
+  }catch{}
+  let endpoint=(cfg.statsEndpoint||'').trim();
+  if(!endpoint){try{endpoint=(localStorage.getItem('haru.stats_endpoint')||'').trim();}catch{}}
+  if(endpoint && /^https?:\/\//i.test(endpoint)){
+    const url=endpoint.replace(/\/$/,'')+'/api/stats/collect';
+    const body=JSON.stringify(payload);
+    setTimeout(()=>{
+      try{
+        if(navigator.sendBeacon){
+          navigator.sendBeacon(url,new Blob([body],{type:'text/plain;charset=UTF-8'}));
+        }else{
+          fetch(url,{method:'POST',body,headers:{'Content-Type':'text/plain;charset=UTF-8'},keepalive:true,mode:'cors'}).catch(()=>{});
+        }
+      }catch{}
+    },0);
+  }
 }
 function trackEvent(eventName,params={}){
   if(typeof window.gtag==='function'){try{window.gtag('event',eventName,params)}catch{}}
@@ -117,6 +200,7 @@ function initMonetizationAndAnalytics(toolId){
     window.gtag('js',new Date());
     window.gtag('config',cfg.gaMeasurementId,{anonymize_ip:true});
   }
+  emitHaruBeacon('pageview',{tool_id:toolId});
   if(agentSource){
     trackEvent('ai_agent_referral',{agent_source:agentSource,traffic_channel:'web_ai_agent',tool_id:toolId,lang:IS_EN?'en':'ko',deeplink:hasParams,has_compare:sp.get('compare')==='1'});
   }else if(isDarkAgent){
@@ -256,6 +340,8 @@ function registerWebMcpTool(id,fields,form,getContent){
        if(args[key]!==undefined)applyFieldQueryValue(f,args[key]);
      });
      form.dispatchEvent(new Event('input',{bubbles:true}));
+     emitHaruBeacon('webmcp_execute',{tool_id:id,channel:'webmcp_inbrowser',source_name:'navigator_modelContext',param_count:Object.keys(args||{}).length,param_keys:Object.keys(args||{}).slice(0,6).join(',')});
+     trackEvent('webmcp_execute',{tool_id:id,lang:IS_EN?'en':'ko'});
      const pairs=getContent();
      return {
        toolId:id,
@@ -290,7 +376,7 @@ function enhance(config) {
    dlBtn.id='shareLink';dlBtn.type='button';dlBtn.title=I18N.shareLinkTitle;
    dlBtn.onclick=async()=>{
      const url=buildDeepLinkUrl(fields);
-     try{await navigator.clipboard.writeText(url);say(I18N.copiedDeepLink);trackEvent('copy_deeplink',{tool_id:id,lang:IS_EN?'en':'ko'});}
+     try{await navigator.clipboard.writeText(url);say(I18N.copiedDeepLink);trackEvent('copy_deeplink',{tool_id:id,lang:IS_EN?'en':'ko'});emitHaruBeacon('copy_deeplink',{tool_id:id});}
      catch{prompt(I18N.promptUrl,url)}
    };
    actionsBox.append(dlBtn);
@@ -300,7 +386,7 @@ function enhance(config) {
    mdBtn.id='copyMd';mdBtn.type='button';mdBtn.title=I18N.copyMdTitle;
    mdBtn.onclick=async()=>{
      const md=buildMarkdownReport(fields,content());
-     try{await navigator.clipboard.writeText(md);say(I18N.copiedMd);trackEvent('copy_markdown',{tool_id:id,lang:IS_EN?'en':'ko'});}
+     try{await navigator.clipboard.writeText(md);say(I18N.copiedMd);trackEvent('copy_markdown',{tool_id:id,lang:IS_EN?'en':'ko'});emitHaruBeacon('copy_markdown',{tool_id:id});}
      catch{prompt('Markdown',md)}
    };
    actionsBox.append(mdBtn);
@@ -439,6 +525,7 @@ function enhance(config) {
      const hydratedKeys=fields.map((f,i)=>f.dataset.param||('f'+i)).filter((k,i)=>sp.has(k)||sp.has('f'+i)||sp.has('p'+i));
      const channel=detectAgentSource()?'web_ai_agent':(!document.referrer&&hydratedCount>=2?'dark_agent_deeplink':'shared_deeplink');
      trackEvent('deeplink_hydrated',{tool_id:id,lang:IS_EN?'en':'ko',param_count:hydratedCount,has_compare:sp.get('compare')==='1',traffic_channel:channel,param_keys:hydratedKeys.slice(0,6).join(',')});
+     emitHaruBeacon('deeplink_hydrated',{tool_id:id,channel:channel,param_count:hydratedCount,param_keys:hydratedKeys.slice(0,6).join(',')});
    }
  }
 

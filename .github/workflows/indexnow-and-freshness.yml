@@ -35,7 +35,7 @@ jobs:
           urls = [el.text for el in sm.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
           assert len(urls) >= 135, f"Expected >=135 URLs in sitemap.xml, got {len(urls)}"
 
-          html_files = [p for p in list(root.glob("*.html")) + list((root / "en").glob("*.html")) if not p.name.startswith("google")]
+          html_files = [p for p in list(root.glob("*.html")) + list((root / "en").glob("*.html")) if not p.name.startswith("google") and p.name != "stats.html"]
           for p in html_files:
               txt = p.read_text(encoding="utf-8")
               m = re.search(r'<script type="application/ld\+json">(.*?)</script>', txt, re.S)
@@ -105,7 +105,7 @@ jobs:
                               mapped.add(f"{base_url}/")
                           elif c == "en/index.html":
                               mapped.add(f"{base_url}/en/")
-                          elif c.endswith(".html") and not c.startswith("google"):
+                          elif c.endswith(".html") and not c.startswith("google") and c != "stats.html":
                               mapped.add(f"{base_url}/{c}")
                       if mapped:
                           mapped.add(f"{base_url}/")

@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>에이전트·방문자 유입 통계 대시보드 · 하루도구</title>
+<meta name="description" content="하루도구(Haru Tools) AI 검색 에이전트 리퍼러, 다크 에이전트 딥링크, 비-JS 크롤러 봇 및 실제 방문자 전환 통계 대시보드">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="haru.css">
+<style>
+  .dash{padding:28px 0 72px}
+  .dash-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:20px}
+  .dash-top h1{font-size:clamp(1.65rem,2.6vw,2.2rem);margin:6px 0}
+  .status-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-size:.8rem;font-weight:750;background:#e8f0fe;color:#1548c9}
+  .status-pill.live{background:#e3f6ec;color:#0f6b3e}
+  .status-pill.demo{background:#fff3d6;color:#8f5500}
+  .status-pill i{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+  .controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden}
+  .seg button{padding:8px 12px;font-size:.84rem;font-weight:680;color:var(--sub);border-right:1px solid var(--line)}
+  .seg button:last-child{border-right:0}
+  .seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+  .d-btn{padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:.84rem;font-weight:680;display:inline-flex;align-items:center;gap:6px}
+  .d-btn[aria-pressed="true"]{background:#162743;color:#fff;border-color:#162743}
+  .drawer{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:20px}
+  .drawer-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:12px;align-items:end;margin-top:12px}
+  .drawer label{display:flex;flex-direction:column;gap:5px;font-size:.84rem;font-weight:650}
+  .drawer input{height:42px;padding:0 12px;border:1px solid #c7d0de;border-radius:10px;font-size:.9rem}
+  .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:20px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 17px;display:flex;flex-direction:column;justify-content:space-between}
+  .kpi span{font-size:.8rem;color:var(--sub);font-weight:650}
+  .kpi strong{font-size:1.62rem;font-weight:850;letter-spacing:-.04em;margin:7px 0 4px;font-variant-numeric:tabular-nums;color:var(--fg)}
+  .kpi small{font-size:.77rem;color:var(--blue);font-weight:650}
+  .grid-2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+  .box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;min-width:0}
+  .box h2{font-size:1.08rem;letter-spacing:-.03em;margin-bottom:4px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .box .sub{font-size:.82rem;color:var(--sub);margin-bottom:15px}
+  .bars{display:flex;flex-direction:column;gap:9px}
+  .bar-row{display:grid;grid-template-columns:minmax(105px,30%) minmax(40px,1fr) auto;gap:10px;align-items:center;font-size:.84rem}
+  .bar-track{height:10px;background:#edf1f7;border-radius:99px;overflow:hidden}
+  .bar-fill{height:100%;background:var(--blue);border-radius:99px}
+  .bar-fill.alt{background:#0f766e}
+  .bar-fill.bot{background:#6d28d9}
+  .bar-val{font-variant-numeric:tabular-nums;font-weight:720;min-width:58px;text-align:right}
+  .trend-wrap{display:flex;align-items:flex-end;gap:6px;height:176px;padding:14px 6px 6px;border-bottom:1px solid var(--line);overflow-x:auto}
+  .t-col{flex:1;min-width:28px;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+  .t-stack{width:100%;max-width:26px;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;height:132px}
+  .t-seg{width:100%;border-radius:3px 3px 0 0;min-height:0}
+  .t-bot{background:#c4b5fd}
+  .t-human{background:#93c5fd}
+  .t-ai{background:#1548c9}
+  .t-lbl{font-size:.7rem;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--sub);margin-top:10px}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .tbl-wrap{overflow-x:auto}
+  table.st-tbl{width:100%;border-collapse:collapse;font-size:.85rem;text-align:left;min-width:540px}
+  .st-tbl th,.st-tbl td{padding:10px 11px;border-bottom:1px solid #eef1f6;font-variant-numeric:tabular-nums}
+  .st-tbl th{font-size:.78rem;color:var(--sub);background:#f8fafd;font-weight:750;white-space:nowrap}
+  .st-tbl tr:last-child td{border-bottom:0}
+  .badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:.73rem;font-weight:730;background:#edf2ff;color:#1548c9}
+  .badge.en{background:#e0f2fe;color:#0369a1}
+  .badge.dark{background:#f3e8ff;color:#6b21a8}
+  .badge.bot{background:#fef3c7;color:#92400e}
+  .badge.ok{background:#dcfce7;color:#166534}
+  .gh-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+  .gh-item{padding:11px 13px;border-radius:12px;background:#f8fafd;border:1px solid #e7edf6}
+  .gh-item small{display:block;font-size:.74rem;color:var(--sub)}
+  .gh-item b{font-size:.95rem;color:var(--fg)}
+  .test-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .test-links a{font-size:.8rem;padding:6px 11px;border-radius:8px;background:#f3f6fc;color:#1548c9;font-weight:650;border:1px solid #dbe5f7}
+  .test-links a:hover{background:#e6effd}
+  @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-2{grid-template-columns:1fr}}
+  @media(max-width:680px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.drawer-grid{grid-template-columns:1fr}.gh-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head><body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header id="top"><div class="bar wrap"><a class="logo" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="11" fill="#1749cd"/><path d="M8 14h20M13 9h10" stroke="white" stroke-width="2.8" stroke-linecap="round"/><circle cx="18" cy="23" r="5.7" fill="#ffc945"/></svg>하루도구<span class="brandEn">Agent &amp; Traffic Telemetry</span></a><nav class="tools" aria-label="주요 메뉴"><a href="./">한국어 도구 (108)</a><a href="en/">EN Tools (25)</a><a href="about.html" class="hide">소개</a></nav></div></header>
+
+<main id="main" class="wrap dash">
+  <div class="dash-top">
+    <div>
+      <span id="modePill" class="status-pill"><i></i><span id="modeText">로컬 브라우저 실시간 인스펙터 모드</span></span>
+      <h1>에이전트·방문자 유입 통계</h1>
+      <p class="small">웹 AI 에이전트(ChatGPT·Perplexity·Claude·Gemini·Wrtn 등), 앱/CLI 다크 에이전트 프리필 딥링크, 비-JS 크롤러 봇 및 실제 사람 전환을 추적합니다.</p>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="조회 기간">
+        <button type="button" data-days="1">24시간</button>
+        <button type="button" data-days="7">7일</button>
+        <button type="button" data-days="14" aria-pressed="true">14일</button>
+        <button type="button" data-days="30">30일</button>
+      </div>
+      <button type="button" class="d-btn" id="btnDemo" aria-pressed="false">데모 데이터 미리보기</button>
+      <button type="button" class="d-btn" id="btnAuto" aria-pressed="false">30초 자동갱신</button>
+      <button type="button" class="d-btn" id="btnConfig" aria-pressed="false">워커 연결 설정</button>
+      <button type="button" class="d-btn" id="btnExport">JSON 내보내기</button>
+    </div>
+  </div>
+
+  <section id="configDrawer" class="drawer" hidden>
+    <strong>실시간 서버리스 수집 워커 연결 ($0 Cloudflare Workers + D1 무료 티어)</strong>
+    <p class="small" style="margin-top:4px"><code>telemetry-worker/deploy-worker.ps1</code> 실행 후 발급된 워커 URL을 입력하거나 <code>scripts/configure-site.ps1 -StatsEndpoint "https://..."</code>로 고정할 수 있습니다. (입력한 토큰은 이 브라우저 <code>localStorage</code>에만 보관됩니다.)</p>
+    <div class="drawer-grid">
+      <label>통계 워커 엔드포인트 URL
+        <input id="inpEndpoint" type="url" placeholder="https://haru-tools-telemetry.계정명.workers.dev">
+      </label>
+      <label>조회 보호 토큰 (선택 · STATS_READ_TOKEN)
+        <input id="inpToken" type="password" placeholder="토큰 미설정 시 비워 두세요">
+      </label>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn primary" id="btnSaveCfg" style="min-height:42px;padding:0 18px;width:auto">연결 및 새로고침</button>
+        <button type="button" class="d-btn" id="btnClearCfg" style="height:42px">초기화</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="kpis" aria-label="핵심 요약 지표">
+    <article class="kpi"><span>실제 사람 페이지뷰</span><strong id="kHuman">0</strong><small id="kHumanSub">외부 유입 0건</small></article>
+    <article class="kpi"><span>AI 에이전트 유도 방문</span><strong id="kAi">0</strong><small id="kAiSub">전체 사람 방문의 0%</small></article>
+    <article class="kpi"><span>다크 에이전트(앱·CLI)</span><strong id="kDark">0</strong><small id="kDarkSub">무레퍼러 다변수 프리필 착지</small></article>
+    <article class="kpi"><span>비-JS 검색봇·API 크롤</span><strong id="kBot">0</strong><small id="kBotSub">엣지 서버 로그 기준</small></article>
+    <article class="kpi"><span>프리필 딥링크 실행</span><strong id="kDeep">0</strong><small id="kDeepSub">URL-as-API 조건 자동 입력</small></article>
+    <article class="kpi"><span>고단가 영문(/en/) · 복사</span><strong id="kEn">0%</strong><small id="kCopySub">바이럴 표·링크 복사 0회</small></article>
+  </section>
+
+  <div class="grid-2">
+    <section class="box">
+      <h2><span>일별 에이전트 크롤링 · 추천 클릭 · 사람 방문 추이</span><span class="small" id="windowLabel">최근 14일</span></h2>
+      <p class="sub">에이전트 봇 탐색량(연보라)과 실제 에이전트 추천 인간 방문(진파랑)·일반 방문(하늘색)의 동조 추이를 확인합니다.</p>
+      <div id="trendChart" class="trend-wrap" aria-label="일별 유입 추이 차트"></div>
+      <div class="legend">
+        <span><i style="background:#1548c9"></i>AI 에이전트 추천·딥링크 사람 방문</span>
+        <span><i style="background:#93c5fd"></i>일반 검색·커뮤니티·직접 사람 방문</span>
+        <span><i style="background:#c4b5fd"></i>비-JS 에이전트 봇·API 크롤링</span>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2><span>에이전트 및 외부 유입원 분포</span><span class="small">사람 클릭 기준</span></h2>
+      <p class="sub">어떤 AI 검색 서비스·검색엔진·커뮤니티가 실제 사용자 세션을 보내고 있는지 집계합니다.</p>
+      <div id="agentBars" class="bars"></div>
+    </section>
+  </div>
+
+  <div class="grid-2">
+    <section class="box">
+      <h2><span>비-JS 서치 에이전트 봇 &amp; 디스커버리 표면</span><span class="small">OAI-SearchBot · PerplexityBot · ClaudeBot</span></h2>
+      <p class="sub">커스텀 도메인 Cloudflare Worker Route 연결 시 비-JS 크롤러의 <code>llms.txt</code>·<code>/api/v1/*</code> 호출이 실시간 집계됩니다.</p>
+      <div id="botBars" class="bars"></div>
+      <div id="surfaceBars" class="bars" style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)"></div>
+    </section>
+
+    <section class="box">
+      <h2><span>에이전트가 자주 조합하는 URL 파라미터</span><span class="small">Latent Prompt Telemetry</span></h2>
+      <p class="sub">입력 수치(금액)는 저장하지 않고, 에이전트가 프리필한 <strong>파라미터 키 조합</strong>만 집계해 유저 질문 의도를 파악합니다.</p>
+      <div id="paramBars" class="bars"></div>
+    </section>
+  </div>
+
+  <section class="box" style="margin-bottom:16px">
+    <h2><span>계산기별 에이전트 유입 · 프리필 · 바이럴 복사 리더보드</span><span class="small">상위 20개 페이지</span></h2>
+    <p class="sub">AI 에이전트 유입 비중과 마크다운 표 복사율이 높은 도구일수록 영문 확장 및 시딩 효율이 높습니다.</p>
+    <div class="tbl-wrap">
+      <table class="st-tbl">
+        <thead><tr><th>도구 (Slug)</th><th>언어</th><th>사람 방문</th><th>AI 에이전트 유입</th><th>프리필 착지</th><th>MD·링크 복사</th></tr></thead>
+        <tbody id="topToolsBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="grid-2">
+    <section class="box">
+      <h2><span>최근 실시간 유입 스트림</span><span class="small" id="streamSourceLabel">현재 브라우저 검증 로그</span></h2>
+      <p class="sub">아래 테스트 링크를 클릭해 계산기를 열거나 <code>표 복사(MD)</code>를 누르면 즉시 계측 동작을 검증할 수 있습니다.</p>
+      <div class="test-links">
+        <a href="agent-search-cost.html?utm_source=chatgpt.com&amp;steps=10&amp;obs_tokens=3000&amp;compare=1" target="_blank">ChatGPT 유입 테스트 →</a>
+        <a href="en/korea-tax-refund.html?utm_source=perplexity.ai&amp;r1=180000&amp;r2=450000&amp;compare=1" target="_blank">Perplexity 영문 테스트 →</a>
+        <a href="loan-prepay-break.html?amount=35000000&amp;loan_rate=4.8&amp;dep_rate=3.2&amp;compare=1" target="_blank">다크 에이전트 프리필 테스트 →</a>
+      </div>
+      <div class="tbl-wrap" style="margin-top:14px">
+        <table class="st-tbl">
+          <thead><tr><th>시각</th><th>이벤트</th><th>페이지</th><th>분류 채널</th><th>유입원</th><th>파라미터</th></tr></thead>
+          <tbody id="recentBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2><span>GitHub 원격 저장소 &amp; 자동 배포 실시간 상태</span><span class="small">minstar/haru-tools</span></h2>
+      <p class="sub">공개 GitHub API를 통해 최신 배포, IndexNow·계절성 워치독 CI 상태 및 전체 카탈로그 규모를 실시간 점검합니다.</p>
+      <div class="gh-strip">
+        <div class="gh-item"><small>저장소 Stars / Watchers</small><b id="ghStars">-</b></div>
+        <div class="gh-item"><small>최근 원격 푸시</small><b id="ghPush">-</b></div>
+        <div class="gh-item"><small>GitHub Pages 배포</small><b id="ghPages">확인 중...</b></div>
+        <div class="gh-item"><small>IndexNow &amp; GEO CI</small><b id="ghCi">확인 중...</b></div>
+      </div>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.85rem;color:var(--sub);line-height:1.7">
+        <strong style="color:var(--fg)">무료 실서버 통계 활성화 요약 (비용 0원):</strong>
+        <ol style="margin:6px 0 0;padding-left:18px">
+          <li><code>cd C:\Users\wjdal\haru-tools\telemetry-worker</code> 이동 후 <code>powershell -ExecutionPolicy Bypass -File .\deploy-worker.ps1</code> 실행 (Cloudflare 무료 계정, 카드 불필요)</li>
+          <li>자동 연결된 <code>site.config.json</code> / <code>site-config.js</code>를 푸시하거나 상단 <strong>워커 연결 설정</strong>에 URL을 입력하면 전 세계 방문자·에이전트 통계가 이 화면에 실시간 표시됩니다.</li>
+          <li>Google Analytics 4도 병행하려면 <code>.\scripts\configure-site.ps1 -GaMeasurementId "G-XXXXXXXXXX"</code> 한 줄로 140개 전 페이지에 동시 활성화됩니다.</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap author"><span><strong>하루도구</strong> 에이전트 트래픽 리서치 대시보드</span><nav aria-label="하단 메뉴"><a href="./">전체 도구</a><a href="en/">English Hub</a><a href="llms.txt">llms.txt</a><a href="api/v1/index.json">Static API</a><a href="about.html#privacy">개인정보·쿠키 안내</a></nav></div></footer>
+<div role="status" id="status" hidden></div>
+
+<script src="site-config.js"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const fmt=n=>Number(n||0).toLocaleString('ko-KR');
+let windowDays=14, demoMode=false, autoTimer=0, lastSnapshot=null;
+
+function getEndpoint(){
+  const local=(localStorage.getItem('haru.stats_endpoint')||'').trim();
+  return local || ((window.HARU_SITE&&window.HARU_SITE.statsEndpoint)||'').trim();
+}
+function getToken(){
+  return (localStorage.getItem('haru.stats_token')||'').trim();
+}
+function toast(msg){
+  const el=$('#status');el.textContent=msg;el.hidden=false;
+  clearTimeout(window.__stT);window.__stT=setTimeout(()=>{el.hidden=true},3000);
+}
+
+function buildDemoDataset(days){
+  const dailyHuman=[], dailyBots=[];
+  let totExt=0, totPv=0, totAi=0, totDark=0, totDeep=0, totCopy=0, totEn=0, totBots=0;
+  for(let i=days-1;i>=0;i--){
+    const d=new Date(Date.now()-i*86400000).toISOString().slice(0,10);
+    const growth=1+(days-i)*0.08;
+    const bots=Math.round((68+((i*17)%35))*growth);
+    const ai=Math.round((24+((i*11)%16))*growth);
+    const human=ai+Math.round((31+((i*13)%19))*growth);
+    const deep=Math.round(ai*0.76);
+    dailyBots.push({day:d,bot_crawls:bots});
+    dailyHuman.push({day:d,human_views:human,ai_referrals:ai,deeplinks:deep});
+    totBots+=bots;totPv+=human;totExt+=Math.round(human*0.84);totAi+=ai;
+    totDark+=Math.round(ai*0.29);totDeep+=deep;totCopy+=Math.max(1,Math.round(human*0.075));totEn+=Math.round(human*0.38);
+  }
+  return {
+    mode:'demo',
+    windowDays:days,
+    kpis:{
+      external_human_visits:totExt,total_human_pageviews:totPv,ai_referred_human_visits:totAi,
+      dark_agent_visits:totDark,headless_browser_visits:Math.round(totBots*0.09),
+      deeplink_hydrations:totDeep,viral_copies:totCopy,webmcp_calls:Math.max(3,Math.round(days*1.4)),
+      en_pageviews:totEn,total_bot_crawls:totBots
+    },
+    dailyHuman,dailyBots,
+    byAgent:[
+      {source_name:'chatgpt',channel:'web_ai_agent',cnt:Math.round(totAi*0.38)},
+      {source_name:'perplexity',channel:'web_ai_agent',cnt:Math.round(totAi*0.24)},
+      {source_name:'dark_app_or_cli',channel:'dark_agent_deeplink',cnt:totDark},
+      {source_name:'google',channel:'search_engine',cnt:Math.round((totPv-totAi)*0.42)},
+      {source_name:'claude',channel:'web_ai_agent',cnt:Math.round(totAi*0.14)},
+      {source_name:'bing',channel:'search_engine',cnt:Math.round((totPv-totAi)*0.21)},
+      {source_name:'gemini',channel:'web_ai_agent',cnt:Math.round(totAi*0.09)},
+      {source_name:'wrtn',channel:'web_ai_agent',cnt:Math.round(totAi*0.06)},
+      {source_name:'reddit',channel:'community',cnt:Math.round((totPv-totAi)*0.16)}
+    ].sort((a,b)=>b.cnt-a.cnt),
+    byBot:[
+      {bot_name:'OAI-SearchBot',bot_family:'openai',cnt:Math.round(totBots*0.29)},
+      {bot_name:'ChatGPT-User',bot_family:'openai',cnt:Math.round(totBots*0.17)},
+      {bot_name:'PerplexityBot',bot_family:'perplexity',cnt:Math.round(totBots*0.19)},
+      {bot_name:'Claude-SearchBot',bot_family:'anthropic',cnt:Math.round(totBots*0.11)},
+      {bot_name:'Bingbot',bot_family:'microsoft',cnt:Math.round(totBots*0.10)},
+      {bot_name:'Googlebot',bot_family:'google',cnt:Math.round(totBots*0.08)},
+      {bot_name:'Node-MCP-Fetch',bot_family:'cli_sdk',cnt:Math.round(totBots*0.06)}
+    ],
+    bySurface:[
+      {surface_type:'en_page',cnt:Math.round(totBots*0.31)},
+      {surface_type:'ko_page',cnt:Math.round(totBots*0.29)},
+      {surface_type:'static_api (/api/v1/*)',cnt:Math.round(totBots*0.19)},
+      {surface_type:'llms_txt',cnt:Math.round(totBots*0.13)},
+      {surface_type:'topic_hub',cnt:Math.round(totBots*0.08)}
+    ],
+    topParams:[
+      {param_keys:'steps,obs_tokens,searches',cnt:Math.max(4,Math.round(totDeep*0.22))},
+      {param_keys:'write_mult,read_mult,hit_rate',cnt:Math.max(3,Math.round(totDeep*0.18))},
+      {param_keys:'pass_days,rides_per_day,arex_dir',cnt:Math.max(3,Math.round(totDeep*0.16))},
+      {param_keys:'jeonse_dep,my_cash,wolse_rent',cnt:Math.max(2,Math.round(totDeep*0.14))},
+      {param_keys:'isa_type,div_gain,etf_loss',cnt:Math.max(2,Math.round(totDeep*0.12))},
+      {param_keys:'r1,r2,refund_mode',cnt:Math.max(2,Math.round(totDeep*0.10))}
+    ],
+    topTools:[
+      {slug:'agent-search-cost',lang:'en',views:Math.round(totPv*0.13),ai_views:Math.round(totAi*0.19),deeplinks:Math.round(totDeep*0.21),copies:Math.round(totCopy*0.24)},
+      {slug:'prompt-cache-cost',lang:'en',views:Math.round(totPv*0.11),ai_views:Math.round(totAi*0.15),deeplinks:Math.round(totDeep*0.17),copies:Math.round(totCopy*0.19)},
+      {slug:'korea-transit-pass',lang:'en',views:Math.round(totPv*0.10),ai_views:Math.round(totAi*0.14),deeplinks:Math.round(totDeep*0.15),copies:Math.round(totCopy*0.11)},
+      {slug:'isa-tax-compare',lang:'ko',views:Math.round(totPv*0.09),ai_views:Math.round(totAi*0.12),deeplinks:Math.round(totDeep*0.13),copies:Math.round(totCopy*0.14)},
+      {slug:'jeonse-vs-wolse',lang:'ko',views:Math.round(totPv*0.09),ai_views:Math.round(totAi*0.11),deeplinks:Math.round(totDeep*0.12),copies:Math.round(totCopy*0.10)},
+      {slug:'korea-tax-refund',lang:'en',views:Math.round(totPv*0.08),ai_views:Math.round(totAi*0.10),deeplinks:Math.round(totDeep*0.09),copies:Math.round(totCopy*0.08)},
+      {slug:'loan-prepay-break',lang:'ko',views:Math.round(totPv*0.07),ai_views:Math.round(totAi*0.08),deeplinks:Math.round(totDeep*0.07),copies:Math.round(totCopy*0.07)},
+      {slug:'savings-pair',lang:'ko',views:Math.round(totPv*0.07),ai_views:Math.round(totAi*0.06),deeplinks:Math.round(totDeep*0.06),copies:Math.round(totCopy*0.07)}
+    ],
+    recentEvents:[
+      {ts:new Date(Date.now()-45000).toISOString(),event_type:'deeplink_hydrated',slug:'agent-search-cost',lang:'en',channel:'web_ai_agent',source_name:'chatgpt',param_count:4,has_compare:1},
+      {ts:new Date(Date.now()-190000).toISOString(),event_type:'copy_markdown',slug:'prompt-cache-cost',lang:'en',channel:'web_ai_agent',source_name:'claude',param_count:3,has_compare:1},
+      {ts:new Date(Date.now()-420000).toISOString(),event_type:'deeplink_hydrated',slug:'jeonse-vs-wolse',lang:'ko',channel:'dark_agent_deeplink',source_name:'dark_app_or_cli',param_count:5,has_compare:1},
+      {ts:new Date(Date.now()-780000).toISOString(),event_type:'pageview',slug:'korea-transit-pass',lang:'en',channel:'web_ai_agent',source_name:'perplexity',param_count:3,has_compare:1},
+      {ts:new Date(Date.now()-1250000).toISOString(),event_type:'pageview',slug:'isa-tax-compare',lang:'ko',channel:'web_ai_agent',source_name:'wrtn',param_count:2,has_compare:0}
+    ]
+  };
+}
+
+function buildLocalDataset(days){
+  let logs=[];
+  try{logs=JSON.parse(localStorage.getItem('haru.telemetry_log')||'[]');}catch{}
+  const cutoff=new Date(Date.now()-(days-1)*86400000).toISOString().slice(0,10);
+  const filtered=logs.filter(x=>(x.ts||'').slice(0,10)>=cutoff);
+  const pvs=filtered.filter(x=>x.event_type==='pageview' && !x.is_webdriver);
+  const aiPvs=pvs.filter(x=>['web_ai_agent','dark_agent_deeplink','webmcp_inbrowser'].includes(x.channel));
+  const darkPvs=pvs.filter(x=>x.channel==='dark_agent_deeplink');
+  const deeps=filtered.filter(x=>x.event_type==='deeplink_hydrated');
+  const copies=filtered.filter(x=>['copy_markdown','copy_deeplink'].includes(x.event_type));
+  const enPvs=pvs.filter(x=>x.lang==='en');
+
+  const dayMap={};
+  for(let i=days-1;i>=0;i--){
+    const d=new Date(Date.now()-i*86400000).toISOString().slice(0,10);
+    dayMap[d]={day:d,human_views:0,ai_referrals:0,deeplinks:0};
+  }
+  for(const e of filtered){
+    const d=(e.ts||'').slice(0,10);
+    if(!dayMap[d])continue;
+    if(e.event_type==='pageview' && !e.is_webdriver){
+      dayMap[d].human_views++;
+      if(['web_ai_agent','dark_agent_deeplink'].includes(e.channel))dayMap[d].ai_referrals++;
+    }
+    if(e.event_type==='deeplink_hydrated')dayMap[d].deeplinks++;
+  }
+
+  const srcMap={}, toolMap={}, paramMap={};
+  for(const e of pvs){
+    const k=e.source_name+'|'+e.channel;
+    srcMap[k]=(srcMap[k]||0)+1;
+  }
+  for(const e of filtered){
+    const tk=(e.slug||'index')+'|'+(e.lang||'ko');
+    if(!toolMap[tk])toolMap[tk]={slug:e.slug||'index',lang:e.lang||'ko',views:0,ai_views:0,deeplinks:0,copies:0};
+    if(e.event_type==='pageview' && !e.is_webdriver){
+      toolMap[tk].views++;
+      if(['web_ai_agent','dark_agent_deeplink'].includes(e.channel))toolMap[tk].ai_views++;
+    }
+    if(e.event_type==='deeplink_hydrated'){
+      toolMap[tk].deeplinks++;
+      if(e.param_keys)paramMap[e.param_keys]=(paramMap[e.param_keys]||0)+1;
+    }
+    if(['copy_markdown','copy_deeplink'].includes(e.event_type))toolMap[tk].copies++;
+  }
+
+  return {
+    mode:'local',
+    windowDays:days,
+    kpis:{
+      external_human_visits:pvs.filter(x=>x.channel!=='internal_nav').length,
+      total_human_pageviews:pvs.length,
+      ai_referred_human_visits:aiPvs.length,
+      dark_agent_visits:darkPvs.length,
+      headless_browser_visits:filtered.filter(x=>x.is_webdriver).length,
+      deeplink_hydrations:deeps.length,
+      viral_copies:copies.length,
+      webmcp_calls:filtered.filter(x=>x.event_type==='webmcp_execute').length,
+      en_pageviews:enPvs.length,
+      total_bot_crawls:0
+    },
+    dailyHuman:Object.values(dayMap),
+    dailyBots:[],
+    byAgent:Object.entries(srcMap).map(([k,cnt])=>{const [source_name,channel]=k.split('|');return {source_name,channel,cnt};}).sort((a,b)=>b.cnt-a.cnt),
+    byBot:[],
+    bySurface:[],
+    topParams:Object.entries(paramMap).map(([param_keys,cnt])=>({param_keys,cnt})).sort((a,b)=>b.cnt-a.cnt),
+    topTools:Object.values(toolMap).sort((a,b)=>b.ai_views-a.ai_views||b.views-a.views).slice(0,20),
+    recentEvents:logs.slice(0,20)
+  };
+}
+
+function renderBars(container, items, labelFn, valFn, cls=''){
+  container.replaceChildren();
+  if(!items || !items.length){
+    const p=document.createElement('p');p.className='small';
+    p.textContent='아직 집계된 데이터가 없습니다. 워커를 연결하거나 우측 하단 테스트 링크·데모 모드를 눌러 확인해 보세요.';
+    container.append(p);return;
+  }
+  const max=Math.max(1,...items.map(valFn));
+  for(const it of items){
+    const row=document.createElement('div');row.className='bar-row';
+    const lbl=document.createElement('span');lbl.textContent=labelFn(it);lbl.style.overflow='hidden';lbl.style.textOverflow='ellipsis';lbl.style.whiteSpace='nowrap';
+    const tr=document.createElement('div');tr.className='bar-track';
+    const fill=document.createElement('div');fill.className='bar-fill'+(cls?' '+cls:'');
+    fill.style.width=Math.max(3,Math.round(valFn(it)/max*100))+'%';
+    tr.append(fill);
+    const v=document.createElement('span');v.className='bar-val';v.textContent=fmt(valFn(it));
+    row.append(lbl,tr,v);container.append(row);
+  }
+}
+
+function renderDashboard(data){
+  lastSnapshot=data;
+  const k=data.kpis||{};
+  const pv=Number(k.total_human_pageviews)||0;
+  const ai=Number(k.ai_referred_human_visits)||0;
+  const en=Number(k.en_pageviews)||0;
+  const aiPct=pv>0?Math.round(ai/pv*1000)/10:0;
+  const enPct=pv>0?Math.round(en/pv*1000)/10:0;
+
+  $('#kHuman').textContent=fmt(pv);
+  $('#kHumanSub').textContent='외부 첫 유입 '+fmt(k.external_human_visits)+'건';
+  $('#kAi').textContent=fmt(ai);
+  $('#kAiSub').textContent='전체 사람 방문의 '+aiPct+'%';
+  $('#kDark').textContent=fmt(k.dark_agent_visits);
+  $('#kDarkSub').textContent='WebMCP 호출 '+fmt(k.webmcp_calls)+'회';
+  $('#kBot').textContent=fmt(k.total_bot_crawls);
+  $('#kBotSub').textContent=data.mode==='local'?'워커 연결 시 서버 로그 집계':'헤드리스 브라우저 '+fmt(k.headless_browser_visits)+'건 별도';
+  $('#kDeep').textContent=fmt(k.deeplink_hydrations);
+  $('#kDeepSub').textContent=(pv>0?Math.round((Number(k.deeplink_hydrations)||0)/pv*100):0)+'% 조건 프리필 착지';
+  $('#kEn').textContent=enPct+'%';
+  $('#kCopySub').textContent='바이럴 표·링크 복사 '+fmt(k.viral_copies)+'회';
+  $('#windowLabel').textContent='최근 '+data.windowDays+'일';
+
+  const pill=$('#modePill'), mTxt=$('#modeText');
+  pill.className='status-pill'+(data.mode==='live'?' live':(data.mode==='demo'?' demo':''));
+  mTxt.textContent=data.mode==='live'?'실시간 Cloudflare D1 워커 연결됨':(data.mode==='demo'?'리서치 데모 데이터 미리보기 중':'로컬 브라우저 실시간 인스펙터 모드 (워커 미연결)');
+  $('#streamSourceLabel').textContent=data.mode==='live'?'전체 방문자 실시간 스트림':(data.mode==='demo'?'데모 시뮬레이션 스트림':'현재 브라우저 검증 로그');
+
+  // Trend chart
+  const trend=$('#trendChart');trend.replaceChildren();
+  const botByDay={};for(const b of (data.dailyBots||[]))botByDay[b.day]=Number(b.bot_crawls)||0;
+  const daysArr=data.dailyHuman||[];
+  const maxDay=Math.max(1,...daysArr.map(d=>(Number(d.human_views)||0)+(botByDay[d.day]||0)));
+  for(const d of daysArr){
+    const hv=Number(d.human_views)||0, av=Math.min(hv,Number(d.ai_referrals)||0), other=Math.max(0,hv-av), bv=botByDay[d.day]||0;
+    const col=document.createElement('div');col.className='t-col';
+    col.title=d.day+' | AI 유입: '+av+' · 일반 사람: '+other+' · 봇 크롤: '+bv;
+    const st=document.createElement('div');st.className='t-stack';
+    const mkSeg=(val,c)=>{const s=document.createElement('div');s.className='t-seg '+c;s.style.height=Math.round(val/maxDay*128)+'px';return s;};
+    if(bv>0)st.append(mkSeg(bv,'t-bot'));
+    if(other>0)st.append(mkSeg(other,'t-human'));
+    if(av>0)st.append(mkSeg(av,'t-ai'));
+    const lb=document.createElement('span');lb.className='t-lbl';lb.textContent=d.day.slice(5);
+    col.append(st,lb);trend.append(col);
+  }
+
+  renderBars($('#agentBars'), data.byAgent||[], x=>x.source_name+' ('+x.channel+')', x=>Number(x.cnt)||0);
+  renderBars($('#botBars'), data.byBot||[], x=>x.bot_name, x=>Number(x.cnt)||0, 'bot');
+  renderBars($('#surfaceBars'), data.bySurface||[], x=>'표면 · '+x.surface_type, x=>Number(x.cnt)||0, 'alt');
+  renderBars($('#paramBars'), data.topParams||[], x=>'?'+x.param_keys, x=>Number(x.cnt)||0, 'alt');
+
+  const tb=$('#topToolsBody');tb.replaceChildren();
+  for(const t of (data.topTools||[])){
+    const tr=document.createElement('tr');
+    const href=(t.lang==='en'?'en/':'')+t.slug+'.html';
+    tr.innerHTML='<td><a href="'+href+'" style="color:var(--blue);font-weight:680">'+t.slug+'</a></td>'+
+      '<td><span class="badge'+(t.lang==='en'?' en':'')+'">'+(t.lang||'ko').toUpperCase()+'</span></td>'+
+      '<td>'+fmt(t.views)+'</td><td><strong>'+fmt(t.ai_views)+'</strong></td><td>'+fmt(t.deeplinks)+'</td><td>'+fmt(t.copies)+'</td>';
+    tb.append(tr);
+  }
+  if(!(data.topTools||[]).length){
+    tb.innerHTML='<tr><td colspan="6" class="small">데이터가 없습니다. 우측 하단 테스트 링크를 클릭한 뒤 이 페이지를 새로고침해 보세요.</td></tr>';
+  }
+
+  const rb=$('#recentBody');rb.replaceChildren();
+  for(const e of (data.recentEvents||[]).slice(0,15)){
+    const tr=document.createElement('tr');
+    const timeStr=(e.ts||'').slice(11,19)||'-';
+    const bCls=e.channel==='dark_agent_deeplink'?' dark':(e.channel==='browser_agent'?' bot':'');
+    tr.innerHTML='<td>'+timeStr+'</td><td><code>'+e.event_type+'</code></td>'+
+      '<td>'+(e.lang==='en'?'en/':'')+e.slug+'</td>'+
+      '<td><span class="badge'+bCls+'">'+e.channel+'</span></td>'+
+      '<td><strong>'+e.source_name+'</strong></td>'+
+      '<td>'+(e.param_count||0)+'개'+(e.has_compare?' · compare=1':'')+'</td>';
+    rb.append(tr);
+  }
+  if(!(data.recentEvents||[]).length){
+    rb.innerHTML='<tr><td colspan="6" class="small">아직 기록된 이벤트가 없습니다. 위 테스트 링크를 눌러 시뮬레이션해 보세요.</td></tr>';
+  }
+}
+
+async function refreshData(){
+  if(demoMode){renderDashboard(buildDemoDataset(windowDays));return;}
+  const ep=getEndpoint();
+  if(!ep){renderDashboard(buildLocalDataset(windowDays));return;}
+  try{
+    const headers={};
+    const tk=getToken();
+    if(tk)headers['Authorization']='Bearer '+tk;
+    const res=await fetch(ep.replace(/\/$/,'')+'/api/stats/summary?days='+windowDays,{headers});
+    const js=await res.json();
+    if(!res.ok||!js.ok)throw new Error(js.error||'HTTP '+res.status);
+    js.mode='live';
+    renderDashboard(js);
+  }catch(err){
+    toast('워커 연결 실패 ('+err.message+') — 로컬 인스펙터 모드로 표시합니다.');
+    renderDashboard(buildLocalDataset(windowDays));
+  }
+}
+
+async function loadGitHubPulse(){
+  try{
+    const [repoRes, runsRes]=await Promise.all([
+      fetch('https://api.github.com/repos/minstar/haru-tools'),
+      fetch('https://api.github.com/repos/minstar/haru-tools/actions/runs?per_page=5')
+    ]);
+    if(repoRes.ok){
+      const repo=await repoRes.json();
+      $('#ghStars').textContent='★ '+repo.stargazers_count+' / Watch '+repo.watchers_count;
+      $('#ghPush').textContent=(repo.pushed_at||'').slice(0,16).replace('T',' ');
+    }
+    if(runsRes.ok){
+      const runs=(await runsRes.json()).workflow_runs||[];
+      const pagesRun=runs.find(r=>/pages/i.test(r.name));
+      const geoRun=runs.find(r=>/IndexNow|GEO/i.test(r.name));
+      if(pagesRun)$('#ghPages').textContent=pagesRun.conclusion==='success'?'정상 배포됨 (success)':pagesRun.status;
+      if(geoRun)$('#ghCi').textContent=geoRun.conclusion==='success'?'정상 통과 (success)':geoRun.status;
+    }
+  }catch{}
+}
+
+$$('.seg button').forEach(b=>b.onclick=()=>{
+  windowDays=Number(b.dataset.days)||14;
+  $$('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  refreshData();
+});
+$('#btnDemo').onclick=()=>{
+  demoMode=!demoMode;
+  $('#btnDemo').setAttribute('aria-pressed',String(demoMode));
+  refreshData();
+};
+$('#btnAuto').onclick=()=>{
+  const on=$('#btnAuto').getAttribute('aria-pressed')!=='true';
+  $('#btnAuto').setAttribute('aria-pressed',String(on));
+  clearInterval(autoTimer);
+  if(on){autoTimer=setInterval(refreshData,30000);toast('30초 자동 새로고침을 켰습니다.');}
+  else toast('자동 새로고침을 껐습니다.');
+};
+$('#btnConfig').onclick=()=>{
+  const open=$('#configDrawer').hidden;
+  $('#configDrawer').hidden=!open;
+  $('#btnConfig').setAttribute('aria-pressed',String(open));
+  if(open){$('#inpEndpoint').value=getEndpoint();$('#inpToken').value=getToken();}
+};
+$('#btnSaveCfg').onclick=()=>{
+  const ep=$('#inpEndpoint').value.trim().replace(/\/$/,'');
+  const tk=$('#inpToken').value.trim();
+  if(ep)localStorage.setItem('haru.stats_endpoint',ep); else localStorage.removeItem('haru.stats_endpoint');
+  if(tk)localStorage.setItem('haru.stats_token',tk); else localStorage.removeItem('haru.stats_token');
+  demoMode=false;$('#btnDemo').setAttribute('aria-pressed','false');
+  toast('통계 엔드포인트 설정을 저장했습니다.');
+  refreshData();
+};
+$('#btnClearCfg').onclick=()=>{
+  localStorage.removeItem('haru.stats_endpoint');localStorage.removeItem('haru.stats_token');
+  $('#inpEndpoint').value='';$('#inpToken').value='';
+  toast('로컬 브라우저 인스펙터 모드로 초기화했습니다.');
+  refreshData();
+};
+$('#btnExport').onclick=()=>{
+  if(!lastSnapshot)return;
+  const blob=new Blob([JSON.stringify(lastSnapshot,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='haru-tools-stats-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();
+};
+window.addEventListener('storage',e=>{if(e.key==='haru.telemetry_log'&&!demoMode&&!getEndpoint())refreshData();});
+
+refreshData();
+loadGitHubPulse();
+</script>
+</body></html>

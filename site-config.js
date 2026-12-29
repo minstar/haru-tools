@@ -3,6 +3,7 @@ window.HARU_SITE = {
   siteName: "하루도구",
   baseUrl: "https://minstar.github.io/haru-tools",
   customDomain: "",
+  statsEndpoint: "",
   adsenseClient: "",
   adsenseSlots: {
     postResult: "",

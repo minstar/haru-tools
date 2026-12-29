@@ -1,0 +1,13 @@
+name = "haru-tools-telemetry"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+ALLOWED_ORIGIN = "*"
+
+# Run `npx wrangler d1 create haru-stats-db` (Free Tier, $0, no credit card needed)
+# and paste the returned database_id below (or run ./deploy-worker.ps1 which automates it!):
+[[d1_databases]]
+binding = "DB"
+database_name = "haru-stats-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

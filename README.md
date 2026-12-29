@@ -1,6 +1,6 @@
 # 하루도구 (Haru Tools)
 
-[도구 108개 둘러보기](https://minstar.github.io/haru-tools/) · [운영 및 개인정보·쿠키 안내](https://minstar.github.io/haru-tools/about.html) · [AI 에이전트 색인(llms.txt)](https://minstar.github.io/haru-tools/llms.txt) · [사이트맵](https://minstar.github.io/haru-tools/sitemap.xml)
+[도구 108개 둘러보기](https://minstar.github.io/haru-tools/) · [영문 도구 25개(EN)](https://minstar.github.io/haru-tools/en/) · [에이전트·방문자 통계 대시보드](https://minstar.github.io/haru-tools/stats.html) · [운영 및 개인정보·쿠키 안내](https://minstar.github.io/haru-tools/about.html) · [AI 에이전트 색인(llms.txt)](https://minstar.github.io/haru-tools/llms.txt) · [사이트맵](https://minstar.github.io/haru-tools/sitemap.xml)
 
 금융·저축, 주거, AI·개발 비용, 방한 여행, 일·학습 등 13개 주제를 **108개의 인터랙티브 시뮬레이터 페이지**로 구성한 정적 웹 프로젝트입니다. 모든 도구는 서버 통신 없이 브라우저에서 즉시 계산되며, **URL 쿼리 파라미터 프리필(Deep-Link)**과 **정적 기준표·초기 결과 프리렌더링(SSR)**을 지원해 사람과 AI 검색 에이전트 모두 정확하게 탐색하고 활용할 수 있습니다.
 

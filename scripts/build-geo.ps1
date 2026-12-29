@@ -594,7 +594,7 @@ JSON.stringify({rows: outRows, focus: outFocus, driverIdx: chosenIdx, tiers: tie
 
 # Process 108 Korean tools
 $koToolFiles = Get-ChildItem -Path $root -Filter *.html | Where-Object {
-  $_.Name -notin @("index.html", "about.html", "google6e3a6c244703d545.html") -and ($_.Name -notmatch '^hub-')
+  $_.Name -notin @("index.html", "about.html", "stats.html", "google6e3a6c244703d545.html") -and ($_.Name -notmatch '^hub-')
 }
 $koCatalog = @()
 foreach ($f in ($koToolFiles | Sort-Object Name)) {
