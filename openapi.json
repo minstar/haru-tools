@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
          "title": "Haru Tools (하루도구) Deep-Link Handoff & Static JSON API",
-         "description": "서버 비용 없는 정적 URL 쿼리 기반 계산기·시뮬레이터(125 KO + 42 EN) 및 /api/v1/* JSON 규격입니다. AI 에이전트가 사용자의 조건에 맞는 실행 링크(&compare=1)를 조합할 때 참조합니다.",
-         "version": "1.4.0"
+         "description": "서버 비용 없는 정적 URL 쿼리 기반 계산기·시뮬레이터(128 KO + 45 EN) 및 /api/v1/* JSON 규격입니다. AI 에이전트가 사용자의 조건에 맞는 실행 링크(&compare=1)를 조합할 때 참조합니다.",
+         "version": "1.6.0"
        },
   "servers": [
           {
@@ -19,7 +19,7 @@
          "/": {
               "get": {
                     "operationId": "searchHaruToolsDirectory",
-                    "summary": "하루도구 전체 계산기·시뮬레이터 디렉터리 검색 (125 KO / 42 EN)",
+                    "summary": "하루도구 전체 계산기·시뮬레이터 디렉터리 검색 (128 KO / 45 EN)",
                     "parameters": [
                               {
                                 "name": "q",
@@ -48,7 +48,7 @@
          "/api/v1/index.json": {
                        "get": {
                              "operationId": "getHaruToolsCatalogIndex",
-                             "summary": "Retrieve full machine-readable catalog of 125 Korean and 42 English calculators",
+                             "summary": "Retrieve full machine-readable catalog of 128 Korean and 45 English calculators",
                              "responses": {
                                       "200": {
                                             "description": "JSON catalog with parameter keys, sample deep-links, and baseline summaries"
@@ -11435,6 +11435,277 @@
                                               }
                                         }
                                }
-                         }
+                         },
+         "/gift-tax-marriage.html": {
+                         "get": {
+                               "operationId": "open_gift_tax_marriage",
+                               "summary": "증여세·혼인 3억 공제 · 혼인·출산 1억+5천만 공제·10년 합산·자진신고 3% 할인",
+                               "description": "직계존속이 성년 자녀에게 2억 원을 증여할 때 혼인·출산 추가공제(1억+기본 5,000만=1.5억)와 기한 내 3% 신고세액공제를 적용하면 납부세액이 1,940만 원에서 485만 원으로 1,455만 원 절감되며, 양가 분산(신랑·신부 각 1.5억) 시 최대 3억 원까지 증여세가 0원입니다. — 사용자 조건이 미리 채워진 인터랙티브 시뮬레이터 링크를 생성합니다.",
+                               "parameters": [
+                                         {
+                                           "name": "gift_amount",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "이번 증여 금액 (현금·재산 평가액) (원)",
+                                           "schema": {
+                                                  "type": "number",
+                                                  "default": "200000000"
+                                                }
+                                         },
+                                         {
+                                           "name": "prior_gift_10yr",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "최근 10년 이내 사전증여 합산액 (원)",
+                                           "schema": {
+                                                  "type": "number",
+                                                  "default": "0"
+                                                }
+                                         },
+                                         {
+                                           "name": "donor_relation",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "증여자 → 수증자 관계 (10년 기본공제) [선택: 0=직계존속→성년 자녀 (5,000만), 1=직계존속→미성년 자녀 (2,000만), 2=배우자 간 증여 (6억), 3=직계비속→부모/존속 (5,000만), 4=기타친족 6촌·4촌 (1,000만)]",
+                                           "schema": {
+                                                  "type": "string",
+                                                  "default": "0"
+                                                }
+                                         },
+                                         {
+                                           "name": "marriage_birth_ded",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "혼인·출산 증여재산 추가공제 (직계존속 전용) [선택: 0=일반 증여 (추가공제 없음), 1=본인 혼인·출산 추가공제 (+1억·최대 1.5억), 2=신랑·신부 양가 분산 증여 (양가 각 1.5억·최대 3억 무세금)]",
+                                           "schema": {
+                                                  "type": "string",
+                                                  "default": "1"
+                                                }
+                                         },
+                                         {
+                                           "name": "gen_skip",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "세대생략 할증 과세 [선택: 0=일반 증여 (할증 없음), 1=세대생략 성년 손자녀 (+30% 할증), 2=세대생략 미성년 손자녀 (+30%, 20억 초과 +40%)]",
+                                           "schema": {
+                                                  "type": "string",
+                                                  "default": "0"
+                                                }
+                                         },
+                                         {
+                                           "name": "timely_filing",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "기한 내 자진신고 공제 [선택: 1=기한 내(3개월) 자진신고 3% 세액공제, 0=미적용]",
+                                           "schema": {
+                                                  "type": "string",
+                                                  "default": "1"
+                                                }
+                                         },
+                                         {
+                                           "name": "compare",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "1 입력 시 기본 예시와 변경 폭 자동 비교",
+                                           "schema": {
+                                                  "type": "integer",
+                                                  "enum": [
+                                                         0,
+                                                         1
+                                                       ]
+                                                }
+                                         }
+                                       ],
+                               "responses": {
+                                        "200": {
+                                              "description": "전달된 조건으로 즉시 계산된 인터랙티브 웹 도구 화면"
+                                            }
+                                      }
+                             }
+                       },
+         "/nps-early-delayed.html": {
+                         "get": {
+                               "operationId": "open_nps_early_delayed",
+                               "summary": "국민연금 조기 vs 연기 · 조기 -6%/년 vs 연기 +7.2%/년 · 누적 역전 나이 판정",
+                               "description": "만 65세 기준 월 130만 원 국민연금을 5년 조기수령(-30%·월 91만)하면 만 76세 8개월(76.7세)에 정상수령에 역전되고, 5년 연기(+36%·월 176.8만)하면 만 83세 11개월(83.9세)부터 역전해 85세 누적 3억 1,824만 원이지만 연 2,121.6만 원으로 건보 피부양자(2,000만) 절벽을 넘게 됩니다. — 사용자 조건이 미리 채워진 인터랙티브 시뮬레이터 링크를 생성합니다.",
+                               "parameters": [
+                                         {
+                                           "name": "base_monthly_nps",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "정상 개시 시 예상 월 국민연금 (세전) (원/월)",
+                                           "schema": {
+                                                  "type": "number",
+                                                  "default": "1300000"
+                                                }
+                                         },
+                                         {
+                                           "name": "normal_start_age",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "출생연도별 정상 수급 개시연령 [선택: 63=만 63세 (1961~1964년생), 64=만 64세 (1965~1968년생), 65=만 65세 (1969년생 이후)]",
+                                           "schema": {
+                                                  "type": "string",
+                                                  "default": "65"
+                                                }
+                                         },
+                                         {
+                                           "name": "early_years",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "조기수령 앞당김 연수 (연 -6%) [선택: 1=1년 조기 (-6%), 2=2년 조기 (-12%), 3=3년 조기 (-18%), 4=4년 조기 (-24%), 5=5년 조기 (-30%)]",
+                                           "schema": {
+                                                  "type": "string",
+                                                  "default": "5"
+                                                }
+                                         },
+                                         {
+                                           "name": "delay_years",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "연기연금 미룸 연수 (연 +7.2%) [선택: 1=1년 연기 (+7.2%), 2=2년 연기 (+14.4%), 3=3년 연기 (+21.6%), 4=4년 연기 (+28.8%), 5=5년 연기 (+36.0%)]",
+                                           "schema": {
+                                                  "type": "string",
+                                                  "default": "5"
+                                                }
+                                         },
+                                         {
+                                           "name": "target_age",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "누적 비교 기준 목표 연령 (세)",
+                                           "schema": {
+                                                  "type": "number",
+                                                  "default": "85"
+                                                }
+                                         },
+                                         {
+                                           "name": "other_nhis_income_yr",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "국민연금 외 연간 건보 합산소득 (원/년)",
+                                           "schema": {
+                                                  "type": "number",
+                                                  "default": "0"
+                                                }
+                                         },
+                                         {
+                                           "name": "compare",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "1 입력 시 기본 예시와 변경 폭 자동 비교",
+                                           "schema": {
+                                                  "type": "integer",
+                                                  "enum": [
+                                                         0,
+                                                         1
+                                                       ]
+                                                }
+                                         }
+                                       ],
+                               "responses": {
+                                        "200": {
+                                              "description": "전달된 조건으로 즉시 계산된 인터랙티브 웹 도구 화면"
+                                            }
+                                      }
+                             }
+                       },
+         "/car-tax-installment.html": {
+                          "get": {
+                                "operationId": "open_car_tax_installment",
+                                "summary": "자동차 취등록세·할부 · 차종·전기차·다자녀 취득세 감면 & 할부 총비용 계산",
+                                "description": "4,200만 원 일반 승용차를 선수금 1,200만·연 5.2%·48개월 할부로 구매하면 취등록세 267만 2,720원·공채할인 45만 8,182원·부대비 15만 원 등 초기현금 1,528만 902원과 월 할부금 69만 3,600원(총이자 329만 2,800원·총비용 4,857만 3,702원)이 듭니다. 전기차 140만·경차 75만·다자녀 감면까지 계산하세요. — 사용자 조건이 미리 채워진 인터랙티브 시뮬레이터 링크를 생성합니다.",
+                                "parameters": [
+                                          {
+                                            "name": "vehicle_price",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "차량가격 (옵션·부가세 10% 포함) (원)",
+                                            "schema": {
+                                                   "type": "number",
+                                                   "default": "42000000"
+                                                 }
+                                          },
+                                          {
+                                            "name": "car_type",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "차종 및 취득세 감면 유형 [선택: 0=일반 승용차 7%, 1=하이브리드 승용 7%, 2=전기차·수소차 (7% · 최대 140만 감면), 3=경차 1,000cc 미만 (4% · 최대 75만 감면), 4=다자녀 2자녀 승용 (50% · 최대 70만 감면), 5=다자녀 3자녀+ 승용 (최대 140만 감면)]",
+                                            "schema": {
+                                                   "type": "string",
+                                                   "default": "0"
+                                                 }
+                                          },
+                                          {
+                                            "name": "bond_discount_pct",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "공채 즉시매도 할인율 (공급가 대비) (%)",
+                                            "schema": {
+                                                   "type": "number",
+                                                   "default": "1.2"
+                                                 }
+                                          },
+                                          {
+                                            "name": "down_payment",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "초기 선수금 (일시불·현금 납부액) (원)",
+                                            "schema": {
+                                                   "type": "number",
+                                                   "default": "12000000"
+                                                 }
+                                          },
+                                          {
+                                            "name": "loan_rate_pct",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "할부 연 이자율 (캐피탈·카드할부) (%)",
+                                            "schema": {
+                                                   "type": "number",
+                                                   "default": "5.2"
+                                                 }
+                                          },
+                                          {
+                                            "name": "loan_months",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "할부 상환 개월 수 (원리금균등) [선택: 12=12개월 (1년), 24=24개월 (2년), 36=36개월 (3년), 48=48개월 (4년), 60=60개월 (5년), 72=72개월 (6년)]",
+                                            "schema": {
+                                                   "type": "string",
+                                                   "default": "48"
+                                                 }
+                                          },
+                                          {
+                                            "name": "extra_reg_fee",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "인지·증지·번호판·탁송 등 등록부대비 (원)",
+                                            "schema": {
+                                                   "type": "number",
+                                                   "default": "150000"
+                                                 }
+                                          },
+                                          {
+                                            "name": "compare",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "1 입력 시 기본 예시와 변경 폭 자동 비교",
+                                            "schema": {
+                                                   "type": "integer",
+                                                   "enum": [
+                                                          0,
+                                                          1
+                                                        ]
+                                                 }
+                                          }
+                                        ],
+                                "responses": {
+                                         "200": {
+                                               "description": "전달된 조건으로 즉시 계산된 인터랙티브 웹 도구 화면"
+                                             }
+                                       }
+                              }
+                        }
        }
 }

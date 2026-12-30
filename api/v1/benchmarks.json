@@ -15,6 +15,16 @@
           "isaExcessSeparateTaxPct": 9.9,
           "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
           "deeplink_templates": {
+                        "year-end-tax-refund": "https://minstar.github.io/haru-tools/year-end-tax-refund.html?annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}&compare=1",
+                        "year-end-tax-refund_en": "https://minstar.github.io/haru-tools/en/year-end-tax-refund.html?annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}&compare=1",
+                        "gift-tax-marriage": "https://minstar.github.io/haru-tools/gift-tax-marriage.html?gift_amount={gift_amount}&prior_gift_10yr={prior_gift_10yr}&donor_relation={donor_relation}&marriage_birth_ded={marriage_birth_ded}&gen_skip={gen_skip}&timely_filing={timely_filing}&compare=1",
+                        "gift-tax-marriage_en": "https://minstar.github.io/haru-tools/en/gift-tax-marriage.html?gift_amount={gift_amount}&prior_gift_10yr={prior_gift_10yr}&donor_relation={donor_relation}&marriage_birth_ded={marriage_birth_ded}&gen_skip={gen_skip}&timely_filing={timely_filing}&compare=1",
+                        "mortgage-dsr-schedule": "https://minstar.github.io/haru-tools/mortgage-dsr-schedule.html?loan_amount={loan_amount}&annual_rate={annual_rate}&loan_years={loan_years}&grace_months={grace_months}&annual_income={annual_income}&stress_add_rate={stress_add_rate}&other_debt_annual={other_debt_annual}&compare=1",
+                        "mortgage-dsr-schedule_en": "https://minstar.github.io/haru-tools/en/mortgage-dsr-schedule.html?loan_amount={loan_amount}&annual_rate={annual_rate}&loan_years={loan_years}&grace_months={grace_months}&annual_income={annual_income}&stress_add_rate={stress_add_rate}&other_debt_annual={other_debt_annual}&compare=1",
+                        "nps-early-delayed": "https://minstar.github.io/haru-tools/nps-early-delayed.html?base_monthly_nps={base_monthly_nps}&normal_start_age={normal_start_age}&early_years={early_years}&delay_years={delay_years}&target_age={target_age}&other_nhis_income_yr={other_nhis_income_yr}&compare=1",
+                        "nps-early-delayed_en": "https://minstar.github.io/haru-tools/en/nps-early-delayed.html?base_monthly_nps={base_monthly_nps}&normal_start_age={normal_start_age}&early_years={early_years}&delay_years={delay_years}&target_age={target_age}&other_nhis_income_yr={other_nhis_income_yr}&compare=1",
+                        "car-tax-installment": "https://minstar.github.io/haru-tools/car-tax-installment.html?vehicle_price={vehicle_price}&car_type={car_type}&bond_discount_pct={bond_discount_pct}&down_payment={down_payment}&loan_rate_pct={loan_rate_pct}&loan_months={loan_months}&extra_reg_fee={extra_reg_fee}&compare=1",
+                        "car-tax-installment_en": "https://minstar.github.io/haru-tools/en/car-tax-installment.html?vehicle_price={vehicle_price}&car_type={car_type}&bond_discount_pct={bond_discount_pct}&down_payment={down_payment}&loan_rate_pct={loan_rate_pct}&loan_months={loan_months}&extra_reg_fee={extra_reg_fee}&compare=1",
                         "retirement-pension-nhis": "https://minstar.github.io/haru-tools/retirement-pension-nhis.html?nps_monthly={nps_monthly}&private_pension_yr={private_pension_yr}&fin_income_yr={fin_income_yr}&other_income_yr={other_income_yr}&retiree_age={retiree_age}&house_asset_krw={house_asset_krw}&compare=1",
                         "retirement-pension-nhis_en": "https://minstar.github.io/haru-tools/en/retirement-pension-nhis.html?nps_monthly={nps_monthly}&private_pension_yr={private_pension_yr}&fin_income_yr={fin_income_yr}&other_income_yr={other_income_yr}&retiree_age={retiree_age}&house_asset_krw={house_asset_krw}&compare=1",
                         "pension-irp-tax": "https://minstar.github.io/haru-tools/pension-irp-tax.html?salary_bracket={salary_bracket}&pension_contrib={pension_contrib}&irp_contrib={irp_contrib}&isa_rollover={isa_rollover}&pension_age_tax={pension_age_tax}&expected_return={expected_return}&compare=1",
@@ -42,6 +52,66 @@
                         "parental-leave-pay_en": "https://minstar.github.io/haru-tools/en/parental-leave-pay.html?ordinary_wage_a={ordinary_wage_a}&leave_months_a={leave_months_a}&scheme_mode={scheme_mode}&ordinary_wage_b={ordinary_wage_b}&leave_months_b={leave_months_b}&child_age_tier={child_age_tier}&compare=1"
                       },
           "recommended_calculators": [
+                          {
+                            "slug": "year-end-tax-refund",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/year-end-tax-refund.json",
+                            "title_ko": "2026·2027 연말정산 카드 25% 소득공제·환급액 계산기 · 신용카드·체크카드 황금비율 · 하루도구",
+                            "canonical_url": "https://minstar.github.io/haru-tools/year-end-tax-refund.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/year-end-tax-refund.html?annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/year-end-tax-refund.html?annual_salary=55000000&credit_spend=18000000&debit_cash_spend=6000000&market_transit_spend=2400000&pension_irp_paid=6000000&marginal_tax_bracket=0&compare=1",
+                            "title_en": "Korea 2026–2027 Year-End Tax Refund & Credit/Debit Card 25% Deduction Calculator | Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/year-end-tax-refund.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/year-end-tax-refund.html?annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}&compare=1",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/year-end-tax-refund.html?annual_salary=55000000&credit_spend=18000000&debit_cash_spend=6000000&market_transit_spend=2400000&pension_irp_paid=6000000&marginal_tax_bracket=0&compare=1"
+                          },
+                          {
+                            "slug": "gift-tax-marriage",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/gift-tax-marriage.json",
+                            "title_ko": "2026·2027 증여세·혼인·출산 3억 공제 계산기 · 세대생략·신고세액공제 3% · 하루도구",
+                            "canonical_url": "https://minstar.github.io/haru-tools/gift-tax-marriage.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/gift-tax-marriage.html?gift_amount={gift_amount}&prior_gift_10yr={prior_gift_10yr}&donor_relation={donor_relation}&marriage_birth_ded={marriage_birth_ded}&gen_skip={gen_skip}&timely_filing={timely_filing}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/gift-tax-marriage.html?gift_amount=200000000&prior_gift_10yr=0&donor_relation=0&marriage_birth_ded=1&gen_skip=0&timely_filing=1&compare=1",
+                            "title_en": "Korea 2026–2027 Gift Tax & Marriage/Childbirth 300M KRW Exemption Calculator | Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/gift-tax-marriage.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/gift-tax-marriage.html?gift_amount={gift_amount}&prior_gift_10yr={prior_gift_10yr}&donor_relation={donor_relation}&marriage_birth_ded={marriage_birth_ded}&gen_skip={gen_skip}&timely_filing={timely_filing}&compare=1",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/gift-tax-marriage.html?gift_amount=200000000&prior_gift_10yr=0&donor_relation=0&marriage_birth_ded=1&gen_skip=0&timely_filing=1&compare=1"
+                          },
+                          {
+                            "slug": "mortgage-dsr-schedule",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/mortgage-dsr-schedule.json",
+                            "title_ko": "2026·2027 주택담보대출 계산기 · 원리금균등·원금균등·체증식 월 상환액 & 스트레스 DSR 40% 한도 · 하루도구",
+                            "canonical_url": "https://minstar.github.io/haru-tools/mortgage-dsr-schedule.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/mortgage-dsr-schedule.html?loan_amount={loan_amount}&annual_rate={annual_rate}&loan_years={loan_years}&grace_months={grace_months}&annual_income={annual_income}&stress_add_rate={stress_add_rate}&other_debt_annual={other_debt_annual}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/mortgage-dsr-schedule.html?loan_amount=400000000&annual_rate=4.15&loan_years=30&grace_months=0&annual_income=85000000&stress_add_rate=1.5&other_debt_annual=0&compare=1",
+                            "title_en": "Korea 2026–2027 Mortgage Calculator · Equal P&I vs. Equal Principal & Stress DSR 40% Limit | Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/mortgage-dsr-schedule.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/mortgage-dsr-schedule.html?loan_amount={loan_amount}&annual_rate={annual_rate}&loan_years={loan_years}&grace_months={grace_months}&annual_income={annual_income}&stress_add_rate={stress_add_rate}&other_debt_annual={other_debt_annual}&compare=1",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/mortgage-dsr-schedule.html?loan_amount=400000000&annual_rate=4.15&loan_years=30&grace_months=0&annual_income=85000000&stress_add_rate=1.5&other_debt_annual=0&compare=1"
+                          },
+                          {
+                            "slug": "nps-early-delayed",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/nps-early-delayed.json",
+                            "title_ko": "2026·2027 국민연금 조기수령(-30%) vs 연기연금(+36%) 손익분기 연령 계산기 · 건보 피부양자 절벽 · 하루도구",
+                            "canonical_url": "https://minstar.github.io/haru-tools/nps-early-delayed.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/nps-early-delayed.html?base_monthly_nps={base_monthly_nps}&normal_start_age={normal_start_age}&early_years={early_years}&delay_years={delay_years}&target_age={target_age}&other_nhis_income_yr={other_nhis_income_yr}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/nps-early-delayed.html?base_monthly_nps=1300000&normal_start_age=65&early_years=5&delay_years=5&target_age=85&other_nhis_income_yr=0&compare=1",
+                            "title_en": "Korea 2026–2027 National Pension (NPS) Early (-30%) vs. Delayed (+36%) Break-Even Age Calculator | Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/nps-early-delayed.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/nps-early-delayed.html?base_monthly_nps={base_monthly_nps}&normal_start_age={normal_start_age}&early_years={early_years}&delay_years={delay_years}&target_age={target_age}&other_nhis_income_yr={other_nhis_income_yr}&compare=1",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/nps-early-delayed.html?base_monthly_nps=1300000&normal_start_age=65&early_years=5&delay_years=5&target_age=85&other_nhis_income_yr=0&compare=1"
+                          },
+                          {
+                            "slug": "car-tax-installment",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/car-tax-installment.json",
+                            "title_ko": "2026·2027 자동차 취등록세·공채할인·할부 월 납입금 계산기 · 전기차·경차·다자녀 감면 · 하루도구",
+                            "canonical_url": "https://minstar.github.io/haru-tools/car-tax-installment.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/car-tax-installment.html?vehicle_price={vehicle_price}&car_type={car_type}&bond_discount_pct={bond_discount_pct}&down_payment={down_payment}&loan_rate_pct={loan_rate_pct}&loan_months={loan_months}&extra_reg_fee={extra_reg_fee}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/car-tax-installment.html?vehicle_price=42000000&car_type=0&bond_discount_pct=1.2&down_payment=12000000&loan_rate_pct=5.2&loan_months=48&extra_reg_fee=150000&compare=1",
+                            "title_en": "Korea 2026–2027 Car Acquisition Tax, Bond Discount & Auto Loan Installment Calculator | Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/car-tax-installment.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/car-tax-installment.html?vehicle_price={vehicle_price}&car_type={car_type}&bond_discount_pct={bond_discount_pct}&down_payment={down_payment}&loan_rate_pct={loan_rate_pct}&loan_months={loan_months}&extra_reg_fee={extra_reg_fee}&compare=1",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/car-tax-installment.html?vehicle_price=42000000&car_type=0&bond_discount_pct=1.2&down_payment=12000000&loan_rate_pct=5.2&loan_months=48&extra_reg_fee=150000&compare=1"
+                          },
                           {
                             "slug": "retirement-pension-nhis",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/retirement-pension-nhis.json",

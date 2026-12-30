@@ -1,6 +1,6 @@
 # 하루도구 (Haru Tools)
 
-> 한국 생활 금융(예적금·대출 중도상환·대환대출·연금저축/IRP·은퇴 사적연금 1,500만·건보 피부양자 방어(`retirement-pension-nhis`)·ISA 손익통산·해외주식 양도세 250만 공제·예금보호 1억), 급여·노무(연봉 4대보험 실수령·퇴직금 통상임금 하한·실업급여·연차수당·3.3% 원천징수), 주거·부동산(2027 청약 안전마진 보드(`cheongyak-home-board`)·1주택 상급지 갈아타기 일시적 2주택 비과세(`home-upgrade-tax`)·전월세 세액공제·주택 매매 취득세 6~9억 사선세율·생애최초 감면·중개보수), AI·클라우드 FinOps(GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek-V3 API 단가·$200 구독 vs BYOK API·프롬프트 캐싱·멀티스텝 검색 에이전트 토큰 원가·GPU·R2), 방한 외국인 여행(Climate Card vs T-money·환전/eSIM·면세 부가세 환급·인천공항 환승·시장 주문 카드) 등 13개 분야 **한국어 도구 125종 + 영문 전용 도구 42종 + 의사결정 플레이북 허브 4종** 및 실시간 시장·청약 그라운딩 JSON 피드(`/api/v1/live-market.json`, `/api/v1/cheongyak-radar.json`)로 구성된 무료 정적 인터랙티브 시뮬레이터입니다. (기준 검증일: 2026-12-30)
+> 한국 생활 금융(예적금·대출 중도상환·대환대출·연금저축/IRP·은퇴 사적연금 1,500만·건보 피부양자 방어(`retirement-pension-nhis`)·ISA 손익통산·해외주식 양도세 250만 공제·예금보호 1억), 급여·노무(연봉 4대보험 실수령·퇴직금 통상임금 하한·실업급여·연차수당·3.3% 원천징수), 주거·부동산(2027 청약 안전마진 보드(`cheongyak-home-board`)·1주택 상급지 갈아타기 일시적 2주택 비과세(`home-upgrade-tax`)·전월세 세액공제·주택 매매 취득세 6~9억 사선세율·생애최초 감면·중개보수), AI·클라우드 FinOps(GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek-V3 API 단가·$200 구독 vs BYOK API·프롬프트 캐싱·멀티스텝 검색 에이전트 토큰 원가·GPU·R2), 방한 외국인 여행(Climate Card vs T-money·환전/eSIM·면세 부가세 환급·인천공항 환승·시장 주문 카드) 등 13개 분야 **한국어 도구 128종 + 영문 전용 도구 45종 + 의사결정 플레이북 허브 4종** 및 실시간 시장·청약 그라운딩 JSON 피드(`/api/v1/live-market.json`, `/api/v1/cheongyak-radar.json`)로 구성된 무료 정적 인터랙티브 시뮬레이터입니다. (기준 검증일: 2026-12-30)
 
 ## AI 검색 에이전트 인용 및 맞춤 조건 딥링크(URL-as-API) 안내
 
@@ -15,9 +15,9 @@
 - [예적금·대출·절세·은퇴 설계 플레이북](https://minstar.github.io/haru-tools/hub-finance-tax.html): 은퇴 사적연금 1,500만·건보 피부양자 방어(`retirement-pension-nhis`), 연금저축·IRP 16.5% 공제, 주담대 대환·중도상환 vs 예적금, 15.4%/1.4%/ISA 9.9% 과세 및 예금자보호 1억 원 통합 가이드
 - [AI·클라우드 FinOps 원가 플레이북](https://minstar.github.io/haru-tools/hub-ai-finops.html): LLM 7종 단가, $200 구독 vs BYOK API, 프롬프트 캐싱·배치 할인 손익분기점, 멀티스텝 검색 에이전트 누적 토큰·검색 API, GPU·R2 견적 가이드
 - [방한·국내 여행 교통·환급 플레이북 (KO/EN)](https://minstar.github.io/haru-tools/hub-korea-travel.html): 환전·eSIM·로밍 비교, 인천공항 환승·교통비, 서울 기후동행카드 관광권 vs 티머니, 외국인 부가세 환급표, 전통시장 한영 주문 카드 가이드
-- [Haru Tools English Calculators Hub (42 Tools)](https://minstar.github.io/haru-tools/en/): Dedicated English interactive calculators for AI Engineering FinOps and Korea Inbound Travel
+- [Haru Tools English Calculators Hub (45 Tools)](https://minstar.github.io/haru-tools/en/): Dedicated English interactive calculators for AI Engineering FinOps and Korea Inbound Travel
 
-## 금융·저축 (21)
+## 금융·저축 (23)
 
 - [목돈 나란히 · 같은 목돈으로 예금과 적금 비교](https://minstar.github.io/haru-tools/savings-pair.html) · [EN](https://minstar.github.io/haru-tools/en/savings-pair.html) : 12개월 적금(평잔 13/24)은 대기이자 0%면 예금의 1.85배 금리가 필요하지만, 미납입 대기원금 파킹통장 금리와 과세율(15.4% vs 1.4%)에서 세후 만기액이 역전됩니다. 내 목돈·우대금리 손익분기점을 비교하세요. (파라미터: `dep_org, sav_org, monthly, months, dep_rate, dep_bonus, sav_rate, sav_bonus, wait_rate, tax_rate`)
 - [응모 달력 · 은행 행사 참여 일정 점검](https://minstar.github.io/haru-tools/promo-window.html) : 은행 특판·이벤트는 응모 기간과 가입 기간의 교집합(예시 11일) 안에서만 당일 동시 처리가 가능하며, 선후 순서(응모 후 가입 vs 가입 후 응모)가 어긋나면 우대 혜택이 제외됩니다. 내 예정일 충족 여부를 즉시 점검하세요. (파라미터: `apply_start, apply_end, join_start, join_end, plan_date, benefit_type, close_notice, order_rule`)
@@ -40,6 +40,8 @@
 - [은퇴 연금·건보료 방패 · 사적연금 1,500만(3.3~5.5%)·건보 피부양자 연 2,000만 방어 계산기](https://minstar.github.io/haru-tools/retirement-pension-nhis.html) · [EN](https://minstar.github.io/haru-tools/en/retirement-pension-nhis.html) : 국민연금 월 125만(연 1,500만)·사적연금 연 1,440만(5.5% 저율과세)·예금이자 600만 원 조합은 건보 반영 소득이 1,500만 원으로 피부양자가 유지되며 월 세후 약 280만 원을 확보합니다. 1,500만 연금 절벽과 건보료 탈락 위험을 점검하세요. (파라미터: `nps_monthly, private_pension_yr, fin_income_yr, other_income_yr, retiree_age, house_asset_krw`)
 - [연말정산 카드 25% 환급액 · 25% 문턱 황금비율·추가한도·IRP 합산 환급 계산](https://minstar.github.io/haru-tools/year-end-tax-refund.html) · [EN](https://minstar.github.io/haru-tools/en/year-end-tax-refund.html) : 총급여 5,500만 원 근로자가 신용카드 1,800만·체크카드 600만·전통시장/교통 240만 원과 연금·IRP 600만 원을 지출하면 총 1,550,588원(카드 560,588 + IRP 990,000원)을 환급받으며, 25% 초과분만 체크카드로 옮겨도 92,813원을 더 돌려받습니다. (파라미터: `annual_salary, credit_spend, debit_cash_spend, market_transit_spend, pension_irp_paid, marginal_tax_bracket`)
 - [주담대 상환액·DSR 40% · 3가지 상환방식 총이자 비교 & 스트레스 DSR 40% 판정](https://minstar.github.io/haru-tools/mortgage-dsr-schedule.html) · [EN](https://minstar.github.io/haru-tools/en/mortgage-dsr-schedule.html) : 4억 원 주택담보대출(연 4.15%·30년)은 원리금균등 월 1,944,413원(총이자 2.99억), 원금균등 첫 달 2,494,444원(총이자 2.49억·5,029만 원 절감), 체증식 첫 달 1,389,489원이며, 연소득 8,500만 원·수도권 스트레스 DSR +1.50%p 기준 최대 한도는 4억 9,084만 원(DSR 32.6%)입니다. (파라미터: `loan_amount, annual_rate, loan_years, grace_months, annual_income, stress_add_rate, other_debt_annual`)
+- [증여세·혼인 3억 공제 · 혼인·출산 1억+5천만 공제·10년 합산·자진신고 3% 할인](https://minstar.github.io/haru-tools/gift-tax-marriage.html) · [EN](https://minstar.github.io/haru-tools/en/gift-tax-marriage.html) : 직계존속이 성년 자녀에게 2억 원을 증여할 때 혼인·출산 추가공제(1억+기본 5,000만=1.5억)와 기한 내 3% 신고세액공제를 적용하면 납부세액이 1,940만 원에서 485만 원으로 1,455만 원 절감되며, 양가 분산(신랑·신부 각 1.5억) 시 최대 3억 원까지 증여세가 0원입니다. (파라미터: `gift_amount, prior_gift_10yr, donor_relation, marriage_birth_ded, gen_skip, timely_filing`)
+- [국민연금 조기 vs 연기 · 조기 -6%/년 vs 연기 +7.2%/년 · 누적 역전 나이 판정](https://minstar.github.io/haru-tools/nps-early-delayed.html) · [EN](https://minstar.github.io/haru-tools/en/nps-early-delayed.html) : 만 65세 기준 월 130만 원 국민연금을 5년 조기수령(-30%·월 91만)하면 만 76세 8개월(76.7세)에 정상수령에 역전되고, 5년 연기(+36%·월 176.8만)하면 만 83세 11개월(83.9세)부터 역전해 85세 누적 3억 1,824만 원이지만 연 2,121.6만 원으로 건보 피부양자(2,000만) 절벽을 넘게 됩니다. (파라미터: `base_monthly_nps, normal_start_age, early_years, delay_years, target_age, other_nhis_income_yr`)
 
 ## 생활비·주거 (16)
 
@@ -167,12 +169,13 @@
 - [에이전트 토큰 장부 · 멀티스텝 검색 에이전트 누적 토큰·검색 API 원가](https://minstar.github.io/haru-tools/agent-search-cost.html) · [EN](https://minstar.github.io/haru-tools/en/agent-search-cost.html) : N스텝 검색 에이전트는 입력이 O(N²) 공식(N×sys+N(N+1)/2×obs)으로 누적돼 5스텝 50,500토큰·10스텝 15.6만 토큰(27.4배)으로 뛰며 캐시율·검색 API 요금에 따라 원가 비중이 역전됩니다. 건당 원가를 계산하세요. (파라미터: `runs, steps, sys_tokens, obs_tokens, step_out, searches, in_price, out_price, cache_hit, search_fee`)
 - [구독 대 API 손익분기표 · AI 코딩·검색 에이전트 월 정액($20·$200) vs API 종량제](https://minstar.github.io/haru-tools/ai-plan-vs-api.html) · [EN](https://minstar.github.io/haru-tools/en/ai-plan-vs-api.html) : 하루 18건(건당 6.5만 입력·4,500 출력) Sonnet 4 에이전트는 캐시 75% 적용 시 월 API 요금이 $51.83에 그쳐 $200 정액 구독보다 월 $148.17(약 20.7만 원) 저렴하며 하루 70건부터 역전됩니다. 손익분기를 계산하세요. (파라미터: `sub_price_usd, active_days, tasks_per_day, in_tokens_task, out_tokens_task, in_rate, out_rate, cache_hit_pct`)
 
-## 이동·교통 (4)
+## 이동·교통 (5)
 
 - [같이 탄 길 · 왕복 주유비와 정산](https://minstar.github.io/haru-tools/drive-share.html) : 갈 때와 올 때 거리가 다른 여행에서 연료비와 통행료를 합산해 동승자끼리 나눕니다. (파라미터: `outbound_km, inbound_km, fuel_eff_kml, fuel_price_per_l, toll_total, passengers`)
 - [역과 역 사이 · 기차 여행의 자유 시간](https://minstar.github.io/haru-tools/rail-day.html) · [EN](https://minstar.github.io/haru-tools/en/rail-day.html) : 도착 열차와 돌아오는 열차 사이에 현지 이동, 식사와 승차 여유를 빼고 실제 머물 시간을 계산하세요. (파라미터: `arr_time, ret_dep_time, to_first_min, to_station_min, meal_wait_min, station_buffer_min, target_visit_min`)
 - [공항 가는 길 · 공항 가는 세 가지 비용](https://minstar.github.io/haru-tools/airport-fares.html) · [EN](https://minstar.github.io/haru-tools/en/airport-fares.html) : 인천공항 5일 여행(장기주차 일 9,000원·통행료 포함)은 1~2인일 때 리무진 버스(편도 1.7만 원)가 유리하지만 3인부터는 자차(총 8.9만·인당 29,667원)가 버스(10.2만)·택시(15만 원)보다 저렴해집니다. 인원·일수별 최저가를 비교하세요. (파라미터: `passengers, park_days, daily_park_fee, fuel_toll_rt, bus_fare_ow, taxi_fare_rt, vehicles`)
 - [예약 마감 수첩 · 여행 취소 마감 시계](https://minstar.github.io/haru-tools/cancel-clock.html) : 예약 두 건의 무료 취소 마감이 언제인지 같은 시간대로 맞춘 뒤 순서를 확인하세요. (파라미터: `now_date, now_time, stay_deadline_date, stay_deadline_time, act_deadline_date, act_deadline_time`)
+- [자동차 취등록세·할부 · 차종·전기차·다자녀 취득세 감면 & 할부 총비용 계산](https://minstar.github.io/haru-tools/car-tax-installment.html) · [EN](https://minstar.github.io/haru-tools/en/car-tax-installment.html) : 4,200만 원 일반 승용차를 선수금 1,200만·연 5.2%·48개월 할부로 구매하면 취등록세 267만 2,720원·공채할인 45만 8,182원·부대비 15만 원 등 초기현금 1,528만 902원과 월 할부금 69만 3,600원(총이자 329만 2,800원·총비용 4,857만 3,702원)이 듭니다. 전기차 140만·경차 75만·다자녀 감면까지 계산하세요. (파라미터: `vehicle_price, car_type, bond_discount_pct, down_payment, loan_rate_pct, loan_months, extra_reg_fee`)
 
 ## 취미·야외 (4)
 

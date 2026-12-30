@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko" style="--ink:#142d26;--accent:#1b5c58;--shade:#e3f3f1;--paper:#fafdfd"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026·2027 국민연금 조기수령(-30%) vs 연기연금(+36%) 손익분기 연령 계산기 · 건보 피부양자 절벽 · 하루도구</title><meta name="description" content="만 65세 기준 월 130만 원 국민연금을 5년 조기수령(-30%·월 91만)하면 만 76세 8개월(76.7세)에 정상수령에 역전되고, 5년 연기(+36%·월 176.8만)하면 만 83세 11개월(83.9세)부터 역전해 85세 누적 3억 1,824만 원이지만 연 2,121.6만 원으로 건보 피부양자(2,000만) 절벽을 넘게 됩니다."><meta name="theme-color" content="#fafdfd"><meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://minstar.github.io/haru-tools/nps-early-delayed.html"><meta name="google-adsense-account" content="ca-pub-3115373189689319"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3115373189689319" crossorigin="anonymous"></script><meta property="article:modified_time" content="2026-12-30"><link rel="alternate" type="application/json" title="Tool JSON Schema" href="https://minstar.github.io/haru-tools/api/v1/tools/nps-early-delayed.json"><link rel="alternate" type="application/atom+xml" title="Haru Tools Feed" href="https://minstar.github.io/haru-tools/feed.xml"><link rel="alternate" hreflang="ko" href="https://minstar.github.io/haru-tools/nps-early-delayed.html"><link rel="alternate" hreflang="en" href="https://minstar.github.io/haru-tools/en/nps-early-delayed.html"><link rel="alternate" hreflang="x-default" href="https://minstar.github.io/haru-tools/en/nps-early-delayed.html"><link rel="icon" type="image/svg+xml" href="mark.svg">
+<meta property="og:title" content="2026·2027 국민연금 조기수령(-30%) vs 연기연금(+36%) 손익분기 연령 계산기 · 건보 피부양자 절벽 · 하루도구"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:description" content="만 65세 기준 월 130만 원 국민연금을 5년 조기수령(-30%·월 91만)하면 만 76세 8개월(76.7세)에 정상수령에 역전되고, 5년 연기(+36%·월 176.8만)하면 만 83세 11개월(83.9세)부터 역전해 85세 누적 3억 1,824만 원이지만 연 2,121.6만 원으로 건보 피부양자(2,000만) 절벽을 넘게 됩니다."><meta property="og:url" content="https://minstar.github.io/haru-tools/nps-early-delayed.html"><meta property="og:image" content="https://minstar.github.io/haru-tools/assets/art/nps-early-delayed.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"url":"https://minstar.github.io/haru-tools/nps-early-delayed.html","description":"만 65세 기준 월 130만 원 국민연금을 5년 조기수령(-30%·월 91만)하면 만 76세 8개월(76.7세)에 정상수령에 역전되고, 5년 연기(+36%·월 176.8만)하면 만 83세 11개월(83.9세)부터 역전해 85세 누적 3억 1,824만 원이지만 연 2,121.6만 원으로 건보 피부양자(2,000만) 절벽을 넘게 됩니다.","@type":"WebApplication","potentialAction":{"target":{"actionPlatform":["http://schema.org/DesktopWebPlatform","http://schema.org/MobileWebPlatform"],"urlTemplate":"base_monthly_nps={base_monthly_nps}\u0026normal_start_age={normal_start_age}\u0026early_years={early_years}\u0026delay_years={delay_years}\u0026target_age={target_age}\u0026other_nhis_income_yr={other_nhis_income_yr}","@type":"EntryPoint"},"@type":"AssessAction"},"dateModified":"2026-12-30","applicationCategory":"FinanceApplication","name":"2026·2027 국민연금 조기수령(-30%) vs 연기연금(+36%) 손익분기 연령 계산기 · 건보 피부양자 절벽 · 하루도구","offers":{"price":"0","priceCurrency":"KRW","@type":"Offer"},"inLanguage":"ko-KR","operatingSystem":"Any","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"position":1,"name":"하루도구","item":"https://minstar.github.io/haru-tools/","@type":"ListItem"},{"position":2,"name":"금융·저축","item":"https://minstar.github.io/haru-tools/hub-finance-tax.html","@type":"ListItem"},{"position":3,"name":"국민연금 조기 vs 연기","item":"https://minstar.github.io/haru-tools/nps-early-delayed.html","@type":"ListItem"}]},{"mainEntity":[{"acceptedAnswer":{"text":"국민연금 조기노령연금은 정상 개시연령보다 1년 당길 때마다 연 6%(월 0.5%)씩 감액되어 최대 5년 앞당기면 -30%를 평생 받습니다. 만 65세 정상 기준 5년 조기수령(60세 개시)은 만 76세 8개월(76.7세)에 정상수령 누적액과 같아지며, 그보다 오래 살수록 정상수령이 유리해집니다.","@type":"Answer"},"name":"국민연금 5년 조기수령(-30%)과 정상수령의 정확한 손익분기 나이는 몇 세인가요?","@type":"Question"},{"acceptedAnswer":{"text":"연기연금은 1년 미룰 때마다 연 7.2%(월 0.6%)씩 가산되어 최대 5년 연기 시 +36%가 평생 반영됩니다. 만 65세 기준 5년 연기(70세 개시)는 만 83세 11개월(83.9세)부터 정상수령 누적액을 역전하지만, 월 130만 원 수급자가 +36% 연기하면 연 2,121.6만 원이 되어 건강보험 피부양자 소득 상한(연 2,000만 원)을 초과하므로 건보료 증가분을 반드시 함께 비교해야 합니다.","@type":"Answer"},"name":"연기연금(+36%)은 몇 세부터 유리해지며 건보 피부양자 탈락 위험은 어떻게 확인하나요?","@type":"Question"},{"acceptedAnswer":{"text":"국민연금 조기노령연금은 정상 개시연령 5년 전부터 신청할 수 있지만, 2026년 기준 근로·사업소득 등 월평균 소득이 전체 가입자 평균소득월액(A값, 약 309만 원 전후)을 초과하는 소득 있는 업무에 종사하면 지급이 정지됩니다. 또한 연기연금은 연금액의 50%·60%·70%·80%·90%·100% 중 부분 연기도 선택해 건보 2,000만 원 선을 조절할 수 있습니다.","@type":"Answer"},"name":"조기수령 시 소득 활동 제한과 연기연금 부분 연기 활용법은 무엇인가요?","@type":"Question"}],"@type":"FAQPage"}]}</script>
+<link rel="stylesheet" href="tool.css"></head><body id="top" class="money">
+<a class="skip" href="#tool">도구로 바로 가기</a><header><div class="bar wrap"><a class="mark" href="#top"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></i>국민연금 조기·연기 손익분기</a><nav aria-label="이 페이지에서"><a href="#tool">손익분기 계산</a><a href="#guide">건보 2천만 절벽</a><a href="#reference">감액·증액 기준표</a><a href="#read">산식 읽기</a></nav><div class="utilities"><a class="lang-pill" href="en/nps-early-delayed.html" hreflang="en" title="English version">EN</a><button id="bigger" aria-pressed="false">큰 글씨</button><button id="share" aria-label="이 페이지 주소 복사"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H4v16h16V10M13 11l8-8m-6 0h6v6"/></svg><span>공유</span></button><button data-star="127" aria-label="이 페이지 저장" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>저장</span></button></div></div></header>
+<main><section class="hero"><div class="wrap heroInner"><div class="heroText"><div class="kicker">2026·2027 국민연금 조기노령연금(-6%/년) vs 연기연금(+7.2%/년) · 건보 피부양자 2,000만 절벽 동시 판정</div><h1>2026·2027 국민연금 조기수령(-30%) vs 연기연금(+36%) 손익분기 연령 계산기</h1>
+ <p class="intro">정상 개시연령(63·64·65세) 기준 예상 월 연금액에 조기수령(1~5년, 연 -6%)과 연기연금(1~5년, 연 +7.2%)을 적용해 목표 수명(예: 만 85세) 누적 수령액 승자와 정확한 역전 연령(세·개월), 그리고 건강보험 피부양자 연 2,000만 원 탈락 경보를 한 번에 판정합니다.</p>
+ <div class="links"><a class="mainlink" href="#tool">손익분기 연령·건보 절벽 계산하기 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="go" href="#reference">출생연도별 개시연령·조기/연기 요율표 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+ <div class="brief"><span id="liveterm">만 85세 기준 최다 누적 전략</span><b id="livevalue">연기연금(+36%) 318,240,000원 (정상 대비 +6,240,000원 · 단 건보 2천만 초과 주의)</b></div></div>
+ <figure class="art"><img src="assets/art/nps-early-delayed.svg" width="384" height="340" fetchpriority="high" alt="국민연금 조기수령(-30%)과 정상수령, 연기연금(+36%) 누적 수령액 손익분기 연령(76.7세·83.9세) 및 건강보험 피부양자 연 2,000만 원 절벽 비교 일러스트"></figure></div></section><noscript><p class="wrap">실시간 국민연금 조기·연기 손익분기 나이와 건보 피부양자 절벽을 계산하려면 자바스크립트를 켜 주세요. 아래 출생연도별 수급개시연령 및 연차별 감액·가산율표는 그대로 읽을 수 있습니다.</p><img class="haru-ns-px" src="https://haru-tools-telemetry.minstar-haru.workers.dev/api/stats/pixel.gif?p=%2Fnps-early-delayed.html" alt="" width="1" height="1" style="display:none"></noscript>
+<section class="work wrap" id="tool"><div class="worktop"><div><span class="overline">금융·저축</span><h2>국민연금 조기수령 · 정상수령 · 연기연금 손익분기 및 건보 절벽 시뮬레이터</h2></div><div id="demos" role="group" aria-label="예시 선택"><button aria-pressed="true">월 130만 · 만 85세 기본</button><button aria-pressed="false">장수형 만 90세 기준 (연기 +36% 유리)</button><button aria-pressed="false">피부양자 2,000만 방어 (기타소득 500만 · 조기수령 검토)</button></div></div><div class="workgrid"><form id="inputs" autocomplete="off" action="#results"><div class="row"><h3>예상 국민연금과 수령 전략·목표 수명</h3><button class="bare" id="reset" type="button">처음으로</button></div><p class="warning">실제 국민연금은 매년 전년도 소비자물가상승률만큼 인상되지만, 세 전략 모두 동일 비율로 연동되므로 명목·실질 손익분기 연령(세·개월)은 동일하게 유지됩니다. 건강보험 피부양자 소득 판정(연 2,000만 원 이하)에는 국민연금 100%와 기타 건보 합산소득(1,000만 초과 금융소득·임대·사업 등)이 포함됩니다.</p>
+ <div class="fields"><h3>예상 연금액 및 정상 개시연령</h3>
+<label class="field">정상 개시 시 예상 월 국민연금 (세전)<span class="control"><input data-param="base_monthly_nps" id="f0" type="number" value="1300000" min="100000" max="5000000" step="10000" inputmode="numeric" required><small>원/월</small></span></label>
+<label class="field">출생연도별 정상 수급 개시연령<span class="control"><select data-param="normal_start_age" id="f1"><option value="63">만 63세 (1961~1964년생)</option><option value="64">만 64세 (1965~1968년생)</option><option value="65" selected>만 65세 (1969년생 이후)</option></select></span></label>
+<h3>조기·연기 연수 및 목표 수명·기타소득</h3>
+<label class="field">조기수령 앞당김 연수 (연 -6%)<span class="control"><select data-param="early_years" id="f2"><option value="1">1년 조기 (-6%)</option><option value="2">2년 조기 (-12%)</option><option value="3">3년 조기 (-18%)</option><option value="4">4년 조기 (-24%)</option><option value="5" selected>5년 조기 (-30%)</option></select></span></label>
+<label class="field">연기연금 미룸 연수 (연 +7.2%)<span class="control"><select data-param="delay_years" id="f3"><option value="1">1년 연기 (+7.2%)</option><option value="2">2년 연기 (+14.4%)</option><option value="3">3년 연기 (+21.6%)</option><option value="4">4년 연기 (+28.8%)</option><option value="5" selected>5년 연기 (+36.0%)</option></select></span></label>
+<label class="field">누적 비교 기준 목표 연령<span class="control"><input data-param="target_age" id="f4" type="number" value="85" min="70" max="105" step="1" inputmode="numeric" required><small>세</small></span></label>
+<label class="field">국민연금 외 연간 건보 합산소득<span class="control"><input data-param="other_nhis_income_yr" id="f5" type="number" value="0" min="0" max="200000000" step="500000" inputmode="numeric" required><small>원/년</small></span></label></div>
+ <button class="mainlink submit" type="submit">손익분기 연령·누적액 계산 보기 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></form><div class="right"><section id="results" aria-label="국민연금 조기·정상·연기 손익분기 명세" tabindex="-1"><div class="row"><h3>조기·정상·연기 손익분기 명세</h3><span class="stamp" id="state">예시</span></div><dl id="rows" aria-live="polite"><div class="key"><dt>만 85세 기준 최다 누적 전략</dt><dd>연기연금(+36%) 318,240,000원 (정상 대비 +6,240,000원 · 단 건보 2천만 초과 주의)</dd></div><div><dt>조기수령 (만 60세 개시 · -30%)</dt><dd>월 910,000원 · 만 85세 누적 273,000,000원 (300개월)</dd></div><div><dt>정상수령 (만 65세 개시 · 100%)</dt><dd>월 1,300,000원 · 만 85세 누적 312,000,000원 (240개월)</dd></div><div><dt>연기연금 (만 70세 개시 · +36%)</dt><dd>월 1,768,000원 · 만 85세 누적 318,240,000원 (180개월)</dd></div><div><dt>정확한 손익분기 역전 연령</dt><dd>조기→정상 만 76세 8개월 (76.7세) · 정상→연기 만 83세 11개월 (83.9세)</dd></div><div><dt>건강보험 피부양자 (연 2,000만) 판정</dt><dd>조기 유지(1,092만) · 정상 유지(1,560만) · 연기 탈락 경보(2,121.6만)</dd></div></dl>
+ <div id="graphic"></div><div id="extra"></div>
+ <div class="actions"><button id="snap" class="pill hot">결과 비교하기</button><button class="pill" id="copy">결과 복사</button><button class="pill" id="print">인쇄</button></div></section>
+ <aside id="comparison" hidden><div class="row"><h3 id="freezeTitle"></h3><button class="bare" id="unsnap">지우기</button></div><dl id="frozen"></dl><div id="compared"></div></aside>
+ <div class="muted">비교할 결과는 이 탭을 새로고침하면 사라집니다. 입력값은 서버로 전송하지 않습니다.</div></div></div></section>
+<section class="wrap essay" id="guide"><div><span class="overline">Break-Even &amp; NHIS 20M Cliff</span><h2>연기연금(+36%)이 만 85세에 624만 원 더 많아도 피부양자 탈락으로 오히려 손해 볼 수 있는 이유</h2><p>단순 누적액만 보면 만 65세 기준 월 130만 원 수급자가 5년 연기(+36%·월 176.8만 원)를 선택할 경우 <strong>만 83세 11개월(83.9세)</strong>에 정상수령을 추월해 만 85세 기준 624만 원이 더 많습니다. 하지만 <strong>건강보험 피부양자 소득 상한(연 2,000만 원)</strong>을 대입하면 판도가 바뀝니다. 정상수령은 연 1,560만 원으로 피부양자가 유지되어 건보료가 0원이지만, 5년 연기는 연 <strong>2,121.6만 원</strong>으로 2,000만 원 절벽을 단 121.6만 원 넘기면서 지역가입자로 전환됩니다. 자가 주택을 보유해 연간 180만~250만 원대 지역 건보료를 15년간 낸다면 2,700만~3,700만 원이 빠져나가 연기연금 증액분을 상쇄하고도 남으므로, <strong>2~3년만 연기하거나 50~80% 부분 연기</strong>로 연 2,000만 원 이하를 맞추는 전략이 핵심입니다.</p></div>
+ <div class="toCheck"><div class="row"><h3>국민연금 수령 시기 결정 전 4가지 점검</h3><span id="done" role="status">0 / 4</span></div><div class="track"><span id="meter"></span></div><div id="tasks"><label><input type="checkbox" autocomplete="off"><span>국민연금공단 ‘내 곁에 국민연금’에서 본인 출생연도 정상 개시연령(63~65세)과 예상 월액 조회</span></label><label><input type="checkbox" autocomplete="off"><span>연기연금 선택 시 공적연금 100%+기타 건보 합산소득이 연 2,000만 원 피부양자 절벽을 넘는지 확인</span></label><label><input type="checkbox" autocomplete="off"><span>조기수령 예정자는 퇴직 후 월평균 근로·사업소득이 A값(약 309만 원)을 넘어 지급정지되지 않는지 확인</span></label><label><input type="checkbox" autocomplete="off"><span>연 2,000만 원 턱걸이 구간이라면 50~90% 부분 연기 또는 2~3년 단기 연기로 피부양자 유지 시뮬레이션</span></label></div><button id="startOver" class="bare">체크 지우기</button></div></section>
+<section class="wrap ref-box" id="reference"><h2>2026·2027 국민연금 출생연도별 개시연령 및 조기(-6%/년)·연기(+7.2%/년) 기준표</h2><p class="ref-lead">국민연금법 제61조·제62조·제66조에 따른 출생연도별 노령연금 개시연령과 연차별 감액·증액률, 정확 손익분기 연령 기준표입니다.</p>
+<div class="table-wrap"><table class="ref-table"><thead><tr><th scope="col">수령 방식 · 연수</th><th scope="col">지급률 변화</th><th scope="col">만 65세 기준 개시연령</th><th scope="col">정상수령 대비 역전 연령 (손익분기)</th></tr></thead><tbody>
+<tr><td><strong>5년 조기수령</strong></td><td><strong>-30.0%</strong> (70.0%)</td><td>만 60세</td><td><strong>만 76세 8개월 (76.7세)</strong> — 76세 이전엔 조기 유리</td></tr>
+<tr><td><strong>3년 조기수령</strong></td><td><strong>-18.0%</strong> (82.0%)</td><td>만 62세</td><td><strong>만 78세 8개월 (78.7세)</strong> — 78세 이전엔 조기 유리</td></tr>
+<tr><td><strong>1년 조기수령</strong></td><td><strong>-6.0%</strong> (94.0%)</td><td>만 64세</td><td><strong>만 80세 8개월 (80.7세)</strong> — 80세 이전엔 조기 유리</td></tr>
+<tr><td><strong>정상 노령연금</strong></td><td><strong>100.0%</strong> (기준)</td><td>만 65세 (69년생+)</td><td>1961~64년생 만 63세 · 1965~68년생 만 64세 개시</td></tr>
+<tr><td><strong>1년 연기연금</strong></td><td><strong>+7.2%</strong> (107.2%)</td><td>만 66세</td><td><strong>만 79세 11개월 (79.9세)</strong> — 80세 이후 연기 유리</td></tr>
+<tr><td><strong>3년 연기연금</strong></td><td><strong>+21.6%</strong> (121.6%)</td><td>만 68세</td><td><strong>만 81세 11개월 (81.9세)</strong> — 82세 이후 연기 유리</td></tr>
+<tr><td><strong>5년 연기연금</strong></td><td><strong>+36.0%</strong> (136.0%)</td><td>만 70세</td><td><strong>만 83세 11개월 (83.9세)</strong> — 84세 이후 연기 유리</td></tr>
+</tbody></table></div>
+<p class="ref-note">※ 조기수령(1~5년)의 손익분기 공식은 <code>정상개시연령 + (1 − 0.06×조기년수) ÷ 0.06</code>으로 조기 연수를 1년 줄일 때마다 역전 나이가 정확히 1년씩 늦어집니다. 반대로 연기연금(1~5년)의 역전 기간은 연기 종료 시점으로부터 항상 <strong>13년 11개월(167개월)</strong> 후이므로 1년 연기할 때마다 역전 나이가 1년씩 올라갑니다.</p>
+<details class="agent-spec"><summary>조건 딥링크 · AI 검색 연동 파라미터 규격</summary><p class="muted">URL 쿼리에 아래 파라미터를 붙여 열면 해당 조건이 즉시 입력·계산됩니다(<code>&amp;compare=1</code> 추가 시 기본 예시와 자동 비교).</p><p style="margin-top:8px"><code>base_monthly_nps={base_monthly_nps}&amp;normal_start_age={normal_start_age}&amp;early_years={early_years}&amp;delay_years={delay_years}&amp;target_age={target_age}&amp;other_nhis_income_yr={other_nhis_income_yr}</code></p><ul><li><code>base_monthly_nps</code> — 정상 개시 시 예상 월 국민연금 (세전) (원/월) · 기본값 <code>1300000</code></li><li><code>normal_start_age</code> — 출생연도별 정상 수급 개시연령 · 기본값 <code>65</code> · 선택값: 63=만 63세 (1961~1964년생), 64=만 64세 (1965~1968년생), 65=만 65세 (1969년생 이후)</li><li><code>early_years</code> — 조기수령 앞당김 연수 (연 -6%) · 기본값 <code>5</code> · 선택값: 1=1년 조기 (-6%), 2=2년 조기 (-12%), 3=3년 조기 (-18%), 4=4년 조기 (-24%), 5=5년 조기 (-30%)</li><li><code>delay_years</code> — 연기연금 미룸 연수 (연 +7.2%) · 기본값 <code>5</code> · 선택값: 1=1년 연기 (+7.2%), 2=2년 연기 (+14.4%), 3=3년 연기 (+21.6%), 4=4년 연기 (+28.8%), 5=5년 연기 (+36.0%)</li><li><code>target_age</code> — 누적 비교 기준 목표 연령 (세) · 기본값 <code>85</code></li><li><code>other_nhis_income_yr</code> — 국민연금 외 연간 건보 합산소득 (원/년) · 기본값 <code>0</code></li></ul></details></section>
+<section class="wrap ref-box scenario-matrix" id="scenarios"><h2>조건 구간별 빠른 계산표 (정상 개시 시 예상 월 국민연금 (세전) 기준)</h2><p class="ref-lead">나머지 조건은 기본 예시로 두고 '정상 개시 시 예상 월 국민연금 (세전)'만 바꿨을 때의 사전 계산 결과입니다. 행 우측 링크를 누르면 해당 조건이 입력된 비교 화면이 바로 열립니다.</p><div class="table-wrap"><table class="ref-table"><thead><tr><th>정상 개시 시 예상 월 국민연금 (세전)</th><th>만 85세 기준 최다 누적 전략</th><th>조기수령 (만 60세 개시 · -30%)</th><th>맞춤 시뮬레이션</th></tr></thead><tbody><tr><td><strong>520,000 원/월</strong></td><td>연기연금(+36%) 127,296,000원 (정상 대비 +2,496,000원 · 피부양자 유지)</td><td>월 364,000원 · 만 85세 누적 109,200,000원 (300개월)</td><td><a class="tool-link" href="nps-early-delayed.html?base_monthly_nps=520000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>910,000 원/월</strong></td><td>연기연금(+36%) 222,768,000원 (정상 대비 +4,368,000원 · 피부양자 유지)</td><td>월 637,000원 · 만 85세 누적 191,100,000원 (300개월)</td><td><a class="tool-link" href="nps-early-delayed.html?base_monthly_nps=910000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>1,300,000 원/월</strong></td><td>연기연금(+36%) 318,240,000원 (정상 대비 +6,240,000원 · 단 건보 2천만 초과 주의)</td><td>월 910,000원 · 만 85세 누적 273,000,000원 (300개월)</td><td><a class="tool-link" href="nps-early-delayed.html?base_monthly_nps=1300000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>2,600,000 원/월</strong></td><td>연기연금(+36%) 636,480,000원 (정상 대비 +12,480,000원 · 단 건보 2천만 초과 주의)</td><td>월 1,820,000원 · 만 85세 누적 546,000,000원 (300개월)</td><td><a class="tool-link" href="nps-early-delayed.html?base_monthly_nps=2600000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>5,000,000 원/월</strong></td><td>연기연금(+36%) 1,224,000,000원 (정상 대비 +24,000,000원 · 단 건보 2천만 초과 주의)</td><td>월 3,500,000원 · 만 85세 누적 1,050,000,000원 (300개월)</td><td><a class="tool-link" href="nps-early-delayed.html?base_monthly_nps=5000000&amp;compare=1#tool">이 조건 열기 →</a></td></tr></tbody></table></div></section><section class="wrap notes" id="read"><h2>국민연금 조기·연기 손익분기 수학 원리와 건보 피부양자 변수 읽기</h2><p class="cite-capsule" data-agent-summary="true"><strong>핵심 계산 기준:</strong> 정상 월 연금(B)에 조기수령 월액 <code>B×(1−0.06×조기년수)</code>과 연기연금 월액 <code>B×(1+0.072×연기년수)</code>을 산출해 목표 연령까지의 총 수령월수를 곱하며, 조기→정상 역전월수 <code>ceil(조기월액×조기월수 ÷ (정상−조기))</code>와 정상→연기 역전월수 <code>ceil(정상월액×연기월수 ÷ (연기−정상))</code> 및 각 전략별 연소득+기타소득의 건강보험 피부양자 2,000만 원 초과 여부를 동시에 판정합니다.</p><div class="explain"><article><span class="num">01</span><h3>조기수령(-6%/년)이 유리한 3가지 현실 조건</h3><p>만 76~78세 이전까지 누적 수령액이 더 크다는 수학적 구간 외에도, ① 은퇴 직후 소득 공백기(60~64세)에 고금리 대출을 갚거나 투자 원금을 지키려는 경우, ② 건강 상태상 기대수명이 평균보다 짧은 경우, ③ 정상·연기 수령 시 건강보험 피부양자 2,000만 원 한도를 아슬아슬하게 초과해 건보료 절벽이 발생하는 경우에는 조기수령이 실익이 큽니다.</p></article><article><span class="num">02</span><h3>연기연금(+7.2%/년)은 왜 13년 11개월 뒤에야 역전될까</h3><p>연기연금은 1년 미루고 포기한 연금(100%)을 매년 +7.2%씩 회수하는 구조이므로 <code>100 ÷ 7.2 = 13.888년(167개월)</code>이 필요합니다. 즉 1년을 미루든 5년을 미루든 연기 수령을 시작한 시점으로부터 13년 11개월이 지나야 정상수령 누적액을 따라잡으며, 만 90세 이상 장수할수록 물가연동 복리 효과가 크게 벌어집니다.</p></article><article><span class="num">03</span><h3>연 2,000만 원 건보 피부양자 방어와 부분 연기(50~90%)</h3><p>건강보험 피부양자 소득 판정에는 연금저축·IRP(사적연금)는 0원으로 제외되지만 국민연금은 100% 전액 반영됩니다. 월 130만~150만 원대 수급자가 5년 전액 연기를 하면 연 2,000만 원을 넘어 피부양자에서 탈락하므로, 국민연금공단의 ‘부분 연기(50%·60%·70%·80%·90%)’ 제도를 활용해 연간 수령액을 1,950만 원 선으로 맞추는 미세 조정이 매우 효과적입니다.</p></article></div><div class="meta"><a href="https://www.nps.or.kr" target="_blank" rel="noopener noreferrer">국민연금공단(NPS) 조기노령연금 · 연기연금 제도 공식 안내 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H4v16h16V10M13 11l8-8m-6 0h6v6"/></svg></a><span class="muted">작성 2026. 12. 30.</span><span class="verified-badge">기준 검증 · 2026. 12.</span></div></section>
+<section class="wrap more"><h2>추천하는 다른 페이지</h2><div class="chain"><a href="hub-finance-tax.html"><strong>예적금·연금·절세 플레이북</strong> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="retirement-pension-nhis.html"><strong>은퇴 사적연금 1,500만 · 건보 피부양자 방패</strong> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="pension-irp-tax.html">연금저축·IRP 세액공제 계산기 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="isa-tax-compare.html">중개형 ISA 절세 비교 계산기 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="year-end-tax-refund.html">연말정산 카드 25% 환급액 계산기 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="./#topic-0">금융·저축 모두 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></a></div></section>
+</main>
+<footer><div class="wrap"><div><b>국민연금 조기·연기 손익분기</b>　Minbyul Jeong</div><div class="chain"><a href="./">하루도구 전체 목록</a><a href="en/nps-early-delayed.html" hreflang="en">English Version</a><a href="about.html">제작 기준</a><a href="about.html#privacy">개인정보 처리 안내</a><a href="https://github.com/minstar/haru-tools/issues">오류 제보</a></div></div></footer>
+<div id="status" role="status" hidden></div>
+
+<script src="site-config.js"></script><script src="tool.js"></script>
+<script>function __fmtAgeKo127(baseAge,addMonths,u){
+ var totalM=Math.round(baseAge*12+addMonths);
+ var yr=Math.floor(totalM/12);
+ var mo=totalM%12;
+ var dec=u.n(totalM/12,1);
+ return '만 '+yr+'세'+(mo>0?(' '+mo+'개월'):'')+' ('+dec+'세)';
+}
+function __calcNpsBreak127(base,normalAge,earlyY,delayY,targetAge,otherInc){
+ var earlyAge=normalAge-earlyY;
+ var earlyRate=1-0.06*earlyY;
+ var earlyMo=Math.round(base*earlyRate);
+ var delayAge=normalAge+delayY;
+ var delayRate=1+0.072*delayY;
+ var delayMo=Math.round(base*delayRate);
+ var mEarly=Math.max(0,(targetAge-earlyAge)*12);
+ var mNorm=Math.max(0,(targetAge-normalAge)*12);
+ var mDelay=Math.max(0,(targetAge-delayAge)*12);
+ var cumEarly=earlyMo*mEarly;
+ var cumNorm=base*mNorm;
+ var cumDelay=delayMo*mDelay;
+ var beENMonths=Math.ceil((earlyMo*earlyY*12)/Math.max(1,base-earlyMo));
+ var beENAge=normalAge+beENMonths/12;
+ var beNDMonths=Math.ceil((base*delayY*12)/Math.max(1,delayMo-base));
+ var beNDAge=delayAge+beNDMonths/12;
+ var beEDMonths=Math.ceil((earlyMo*(earlyY+delayY)*12)/Math.max(1,delayMo-earlyMo));
+ var nhisEarly=earlyMo*12+otherInc;
+ var nhisNorm=base*12+otherInc;
+ var nhisDelay=delayMo*12+otherInc;
+ var safeEarly=nhisEarly<=20000000;
+ var safeNorm=nhisNorm<=20000000;
+ var safeDelay=nhisDelay<=20000000;
+ var winKey='normal',winCum=cumNorm,winSafe=safeNorm;
+ if(cumEarly>=cumNorm&&cumEarly>=cumDelay){winKey='early';winCum=cumEarly;winSafe=safeEarly;}
+ else if(cumDelay>=cumNorm&&cumDelay>=cumEarly){winKey='delay';winCum=cumDelay;winSafe=safeDelay;}
+ return {
+  earlyAge:earlyAge,earlyRate:earlyRate,earlyMo:earlyMo,
+  normalAge:normalAge,base:base,
+  delayAge:delayAge,delayRate:delayRate,delayMo:delayMo,
+  mEarly:mEarly,mNorm:mNorm,mDelay:mDelay,
+  cumEarly:cumEarly,cumNorm:cumNorm,cumDelay:cumDelay,
+  beENMonths:beENMonths,beENAge:beENAge,
+  beNDMonths:beNDMonths,beNDAge:beNDAge,beEDMonths:beEDMonths,
+  nhisEarly:nhisEarly,nhisNorm:nhisNorm,nhisDelay:nhisDelay,
+  safeEarly:safeEarly,safeNorm:safeNorm,safeDelay:safeDelay,
+  winKey:winKey,winCum:winCum,winSafe:winSafe,
+  earlyPctOff:Math.round(earlyY*6),delayPctAdd:Math.round(delayY*72)/10
+ };
+}
+mount(127,function(vals,u){
+ var base=vals[0],normalAge=vals[1],earlyY=vals[2],delayY=vals[3],targetAge=vals[4],otherInc=vals[5];
+ if(base<=0||targetAge<65||otherInc<0)return [['입력 확인','월 예상 연금액은 0원 초과, 목표 연령은 65세 이상으로 입력해 주세요.']];
+ var r=__calcNpsBreak127(base,normalAge,earlyY,delayY,targetAge,otherInc);
+ var money=function(x){return u.n(Math.round(x))+'원';};
+ var man=function(x){return u.n(Math.round(x/1000)/10,1)+'만';};
+ var winLabel=r.winKey==='delay'?('연기연금(+'+u.n(r.delayPctAdd,1)+'%)'):(r.winKey==='early'?('조기수령(-'+r.earlyPctOff+'%)'):'정상수령(100%)');
+ var vsNorm=r.winKey==='normal'?('조기 대비 +'+money(r.cumNorm-r.cumEarly)):('정상 대비 +'+money(r.winCum-r.cumNorm));
+ var nhisWarn=r.winSafe?'피부양자 유지':'단 건보 2천만 초과 주의';
+ var beENTxt=__fmtAgeKo127(normalAge,r.beENMonths,u);
+ var beNDTxt=__fmtAgeKo127(r.delayAge,r.beNDMonths,u);
+ var nhisTxt='조기 '+(r.safeEarly?'유지':'탈락 경보')+'('+man(r.nhisEarly)+') · 정상 '+(r.safeNorm?'유지':'탈락 경보')+'('+man(r.nhisNorm)+') · 연기 '+(r.safeDelay?'유지':'탈락 경보')+'('+man(r.nhisDelay)+')';
+ return [
+  ['만 '+targetAge+'세 기준 최다 누적 전략',winLabel+' '+money(r.winCum)+' ('+vsNorm+' · '+nhisWarn+')'],
+  ['조기수령 (만 '+r.earlyAge+'세 개시 · -'+r.earlyPctOff+'%)','월 '+money(r.earlyMo)+' · 만 '+targetAge+'세 누적 '+money(r.cumEarly)+' ('+r.mEarly+'개월)'],
+  ['정상수령 (만 '+normalAge+'세 개시 · 100%)','월 '+money(base)+' · 만 '+targetAge+'세 누적 '+money(r.cumNorm)+' ('+r.mNorm+'개월)'],
+  ['연기연금 (만 '+r.delayAge+'세 개시 · +'+u.n(r.delayPctAdd,1)+'%)','월 '+money(r.delayMo)+' · 만 '+targetAge+'세 누적 '+money(r.cumDelay)+' ('+r.mDelay+'개월)'],
+  ['정확한 손익분기 역전 연령','조기→정상 '+beENTxt+' · 정상→연기 '+beNDTxt],
+  ['건강보험 피부양자 (연 2,000만) 판정',nhisTxt]
+ ];
+});enhance({
+ id:127,
+ mode:'money',
+ focus:0,
+ params:['base_monthly_nps','normal_start_age','early_years','delay_years','target_age','other_nhis_income_yr'],
+ presets:[
+  ['장수형 만 90세 기준 (연기 +36% 유리)',{'0':1300000,'1':65,'2':5,'3':5,'4':90,'5':0}],
+  ['피부양자 2,000만 방어 (기타소득 500만 · 조기수령 검토)',{'0':1400000,'1':65,'2':3,'3':3,'4':82,'5':5000000}]
+ ],
+ chart:function(draw,v){
+  var r=__calcNpsBreak127(v(0),v(1),v(2),v(3),v(4),v(5));
+  draw([
+   ['조기수령 (-'+r.earlyPctOff+'%)',r.cumEarly,'원',0],
+   ['정상수령 (100%)',r.cumNorm,'원',0],
+   ['연기연금 (+'+Math.round(v(3)*72)/10+'%)',r.cumDelay,'원',0]
+  ],'만 '+v(4)+'세 기준 전략별 국민연금 누적 수령 총액 비교');
+ },
+ extras:function(head,row,v,fields,u){
+  var r=__calcNpsBreak127(v(0),v(1),v(2),v(3),v(4),v(5));
+  var beEDTxt=__fmtAgeKo127(r.delayAge,r.beEDMonths,u);
+  var safeCapMo=Math.floor(Math.max(0,20000000-v(5))/12);
+  head('손익분기 정밀 분석 · 피부양자 2,000만 방어 코칭');
+  row('조기수령 vs 연기연금 직접 역전 연령',beEDTxt+' 이후부터 연기연금이 조기수령 누적액 추월');
+  row('피부양자(2,000만) 유지 가능 월 연금 상한','월 '+u.n(safeCapMo)+'원 이하 (기타 건보 합산소득 '+u.n(v(5))+'원 반영)');
+  row('건보 절벽 회피 전략 판정',(!r.safeDelay&&r.safeNorm)?('5년 연기 시 '+u.n(r.nhisDelay-20000000)+'원 초과로 피부양자 탈락 → 정상수령 또는 부분 연기(50~80%) 권장'):((!r.safeNorm&&r.safeEarly)?('정상수령도 '+u.n(r.nhisNorm-20000000)+'원 초과 → 조기수령으로 피부양자 유지 시 건보료 절감 효과 큼'):(r.safeDelay?'조기·정상·연기 3개 전략 모두 연 2,000만 원 이하 피부양자 안전권':'3개 전략 모두 연 2,000만 원 초과 → 지역가입 전제로 장수 누적액 중심 선택')));
+ }
+});</script></body></html>

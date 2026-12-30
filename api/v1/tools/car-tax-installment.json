@@ -1,0 +1,154 @@
+{
+  "id": 128,
+  "slug": "car-tax-installment",
+  "verified_at": "2026-12-30",
+  "verified_month": "2026-12",
+  "category": "이동·교통",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": true,
+  "ko": {
+        "title": "2026·2027 자동차 취등록세·공채할인·할부 월 납입금 계산기 · 전기차·경차·다자녀 감면 · 하루도구",
+        "short_name": "자동차 취등록세·할부",
+        "question": "2026·2027 자동차 취등록세·공채할인·할부 월 납입금 계산기",
+        "description": "4,200만 원 일반 승용차를 선수금 1,200만·연 5.2%·48개월 할부로 구매하면 취등록세 267만 2,720원·공채할인 45만 8,182원·부대비 15만 원 등 초기현금 1,528만 902원과 월 할부금 69만 3,600원(총이자 329만 2,800원·총비용 4,857만 3,702원)이 듭니다. 전기차 140만·경차 75만·다자녀 감면까지 계산하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/car-tax-installment.html",
+        "url_template": "https://minstar.github.io/haru-tools/car-tax-installment.html?vehicle_price={vehicle_price}&car_type={car_type}&bond_discount_pct={bond_discount_pct}&down_payment={down_payment}&loan_rate_pct={loan_rate_pct}&loan_months={loan_months}&extra_reg_fee={extra_reg_fee}&compare=1",
+        "query_template": "vehicle_price={vehicle_price}&car_type={car_type}&bond_discount_pct={bond_discount_pct}&down_payment={down_payment}&loan_rate_pct={loan_rate_pct}&loan_months={loan_months}&extra_reg_fee={extra_reg_fee}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/car-tax-installment.html?vehicle_price=42000000&car_type=0&bond_discount_pct=1.2&down_payment=12000000&loan_rate_pct=5.2&loan_months=48&extra_reg_fee=150000&compare=1",
+        "default_results": [
+                    "초기 필요현금 · 월 할부 납입금: 초기 15,280,902원 · 월 693,600원 (48개월 · 총 구매비용 48,573,702원)",
+                    "자동차 취등록세 (감면 후 실납부): 2,672,720원 (과표 38,181,818원 × 7% · 감면 0원)",
+                    "공채할인 · 총 등록비용 합계: 3,280,902원 (취득세 2,672,720 + 공채 458,182 + 부대비 150,000원)",
+                    "출고 시 초기 필요현금 (선수금+등록비): 15,280,902원 (선수금 12,000,000 + 총 등록비 3,280,902원)",
+                    "월 할부 원리금 · 총 할부이자: 월 693,600원 (원금 30,000,000원 · 연 5.2% 48개월 총이자 3,292,800원)",
+                    "차량 총 구매비용 (차량+등록+이자): 48,573,702원 (차량가 대비 부대·이자 추가부담 +6,573,702원 · +15.7%)"
+                  ],
+        "citation_markdown": "[2026·2027 자동차 취등록세·공채할인·할부 월 납입금 계산기 · 전기차·경차·다자녀 감면 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/car-tax-installment.html?vehicle_price=42000000&car_type=0&bond_discount_pct=1.2&down_payment=12000000&loan_rate_pct=5.2&loan_months=48&extra_reg_fee=150000&compare=1)"
+      },
+  "en": {
+        "title": "Korea 2026–2027 Car Acquisition Tax, Bond Discount & Auto Loan Installment Calculator | Haru Tools",
+        "short_name": "Korea 2026–2027 Car Acquisition Tax, Bond Discount & Auto Loan Installment Calculator",
+        "question": "Korea 2026–2027 Car Acquisition Tax, Bond Discount & Auto Loan Installment Calculator",
+        "description": "Buying a 42M KRW passenger car in Korea with 12M down and a 48-month 5.2% loan requires 15,280,902 KRW upfront (2,672,720 acquisition tax + 458,182 bond + 150,000 fee) and 693,600 KRW/mo (3,292,800 interest; 48,573,702 all-in). Includes EV 1.4M, compact 750k, and multi-child tax reliefs.",
+        "canonical_url": "https://minstar.github.io/haru-tools/en/car-tax-installment.html",
+        "url_template": "https://minstar.github.io/haru-tools/en/car-tax-installment.html?vehicle_price={vehicle_price}&car_type={car_type}&bond_discount_pct={bond_discount_pct}&down_payment={down_payment}&loan_rate_pct={loan_rate_pct}&loan_months={loan_months}&extra_reg_fee={extra_reg_fee}&compare=1",
+        "query_template": "vehicle_price={vehicle_price}&car_type={car_type}&bond_discount_pct={bond_discount_pct}&down_payment={down_payment}&loan_rate_pct={loan_rate_pct}&loan_months={loan_months}&extra_reg_fee={extra_reg_fee}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/car-tax-installment.html?vehicle_price=42000000&car_type=0&bond_discount_pct=1.2&down_payment=12000000&loan_rate_pct=5.2&loan_months=48&extra_reg_fee=150000&compare=1",
+        "default_results": [
+                    "Upfront Cash & Monthly Loan Payment: Upfront 15,280,902 KRW · 693,600 KRW/mo (48 mo · All-in 48,573,702 KRW)",
+                    "Net Car Acquisition Tax (After Relief): 2,672,720 KRW (Tax base 38,181,818 KRW × 7% · Relief 0 KRW)",
+                    "Total Registration Costs (Tax + Bond + Fees): 3,280,902 KRW (Tax 2,672,720 + Bond 458,182 + Fees 150,000 KRW)",
+                    "Total Upfront Cash Needed (Down + Reg): 15,280,902 KRW (Down 12,000,000 + Registration 3,280,902 KRW)",
+                    "Monthly Equal P&I · Total Loan Interest: 693,600 KRW/mo (Principal 30,000,000 KRW · 5.2% 48 mo Interest 3,292,800 KRW)",
+                    "All-In Ownership Cost (Price + Reg + Interest): 48,573,702 KRW (+6,573,702 KRW / +15.7% above sticker price)"
+                  ],
+        "citation_markdown": "[Korea 2026–2027 Car Acquisition Tax, Bond Discount & Auto Loan Installment Calculator | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/car-tax-installment.html?vehicle_price=42000000&car_type=0&bond_discount_pct=1.2&down_payment=12000000&loan_rate_pct=5.2&loan_months=48&extra_reg_fee=150000&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "vehicle_price",
+              "type": "number",
+              "default": "42000000",
+              "unit": "원",
+              "label": "차량가격 (옵션·부가세 10% 포함)",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Vehicle sticker price (incl. options & 10% VAT)",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 1,
+              "param": "car_type",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "차종 및 취득세 감면 유형",
+              "options": "0=일반 승용차 7%, 1=하이브리드 승용 7%, 2=전기차·수소차 (7% · 최대 140만 감면), 3=경차 1,000cc 미만 (4% · 최대 75만 감면), 4=다자녀 2자녀 승용 (50% · 최대 70만 감면), 5=다자녀 3자녀+ 승용 (최대 140만 감면)",
+              "label_en": "Vehicle class & statutory tax relief",
+              "options_en": "0=Standard Passenger 7%, 1=Hybrid 7%, 2=Electric EV (7%, up to 1.4M relief), 3=Compact \u003c1,000cc (4%, up to 750k relief), 4=Multi-Child 2 Kids (50%, up to 700k relief), 5=Multi-Child 3+ Kids (up to 1.4M relief)"
+            },
+            {
+              "index": 2,
+              "param": "bond_discount_pct",
+              "type": "number",
+              "default": "1.2",
+              "unit": "%",
+              "label": "공채 즉시매도 할인율 (공급가 대비)",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Municipal bond immediate-sale discount (% of supply)",
+              "unit_en": "%"
+            },
+            {
+              "index": 3,
+              "param": "down_payment",
+              "type": "number",
+              "default": "12000000",
+              "unit": "원",
+              "label": "초기 선수금 (일시불·현금 납부액)",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Upfront down payment (cash / card lump sum)",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 4,
+              "param": "loan_rate_pct",
+              "type": "number",
+              "default": "5.2",
+              "unit": "%",
+              "label": "할부 연 이자율 (캐피탈·카드할부)",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Auto loan annual interest rate (APR)",
+              "unit_en": "%"
+            },
+            {
+              "index": 5,
+              "param": "loan_months",
+              "type": "select",
+              "default": "48",
+              "unit": "",
+              "label": "할부 상환 개월 수 (원리금균등)",
+              "options": "12=12개월 (1년), 24=24개월 (2년), 36=36개월 (3년), 48=48개월 (4년), 60=60개월 (5년), 72=72개월 (6년)",
+              "label_en": "Installment term (equal P&I monthly)",
+              "options_en": "12=12 Months (1 yr), 24=24 Months (2 yrs), 36=36 Months (3 yrs), 48=48 Months (4 yrs), 60=60 Months (5 yrs), 72=72 Months (6 yrs)"
+            },
+            {
+              "index": 6,
+              "param": "extra_reg_fee",
+              "type": "number",
+              "default": "150000",
+              "unit": "원",
+              "label": "인지·증지·번호판·탁송 등 등록부대비",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Plate, stamp, delivery & extra registration fees",
+              "unit_en": "KRW"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

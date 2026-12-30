@@ -369,7 +369,7 @@ function initMonetizationAndAnalytics(toolId){
 
   if(!mountedPreRelAd && cfg.sponsorFallback!==false && preRelTarget){
     const cl=document.body.classList;
-    const vKey=cl.contains('lab')?'ai-finops':(cl.contains('money')?'finance-tax':(cl.contains('home')?'housing-loan':(cl.contains('travel')||cl.contains('transit')?'korea-travel':(cl.contains('desk')?'payroll-career':'general'))));
+    const vKey=toolId===128?'finance-tax':(cl.contains('lab')?'ai-finops':(cl.contains('money')?'finance-tax':(cl.contains('home')?'housing-loan':(cl.contains('travel')||cl.contains('transit')?'korea-travel':(cl.contains('desk')?'payroll-career':'general')))));
     const copyMap=IS_EN?{
       'ai-finops':['SPONSOR THIS AI FINOPS CALCULATOR','Reach AI engineers comparing GPT-4.1, Claude, Prompt Caching, Agents & Cloud GPU/R2 budgets','Zero-cookie contextual placement · View live traffic DB & media kit'],
       'finance-tax':['SPONSOR THIS KOREA FINANCE CALCULATOR','Reach high-intent expats & investors modeling Korean tax, ISA, pension & banking','Zero-cookie contextual placement · View live traffic DB & media kit'],
@@ -536,6 +536,66 @@ function registerWebMcpTool(id,fields,form,getContent){
 }
 
 const NEXT_CHAINS={
+ 1:[
+  {slug:'isa-tax-compare',en:true,ko:'중개형 ISA 9.9% 손익통산·비과세 절세액 비교',enTxt:'Compare Brokerage ISA 9.9% Tax-Loss Netting',map:()=>({})},
+  {slug:'loan-prepay-break',en:true,ko:'목돈 대출 중도상환 vs 정기예금 세후 수익 저울',enTxt:'Compare Loan Prepayment vs. Fixed Deposit After-Tax',map:()=>({})},
+  {slug:'pension-irp-tax',en:true,ko:'연금저축·IRP 16.5% 세액공제 환급액 계산',enTxt:'Calculate Pension / IRP 16.5% Tax Credit Refund',map:()=>({})}
+ ],
+ 89:[
+  {slug:'llm-budget',en:true,ko:'GPT-4.1·Claude·Gemini 모델별 월간 토큰 예산',enTxt:'Compare GPT-4.1, Claude & Gemini Monthly API Bills',map:()=>({})},
+  {slug:'prompt-cache-cost',en:true,ko:'프롬프트 캐싱 90% 할인·배치 50% 손익분기',enTxt:'Check Prompt Caching TTL & 50% Batch Break-Even',map:()=>({})},
+  {slug:'agent-search-cost',en:true,ko:'멀티스텝 검색 에이전트 누적 토큰·API 원가',enTxt:'Model Multi-Step ReAct Agent & Search API Cost',map:()=>({})}
+ ],
+ 90:[
+  {slug:'llm-budget',en:true,ko:'자체 GPU 서빙 vs 상용 LLM API 7종 월간 예산',enTxt:'Compare Self-Hosted GPU vs. 7 Commercial LLM APIs',map:()=>({})},
+  {slug:'ai-plan-vs-api',en:true,ko:'$20/$200 AI 월 구독 vs 캐싱 BYOK API 손익분기',enTxt:'Compare $20/$200 Flat Plan vs. Cached BYOK API',map:()=>({})},
+  {slug:'eval-budget',en:true,ko:'파인튜닝 후 LLM-as-a-Judge 반복 벤치마크 예산',enTxt:'Estimate Post-Training LLM-as-a-Judge Eval Budget',map:()=>({})}
+ ],
+ 91:[
+  {slug:'llm-budget',en:true,ko:'RAG·서비스용 LLM API 7종 월간 토큰 예산',enTxt:'Compare 7-Model LLM API Monthly Token Budgets',map:()=>({})},
+  {slug:'embed-cost',en:true,ko:'RAG 문서 청크 오버랩·월간 재색인 임베딩 비용',enTxt:'Estimate RAG Document Chunk Overlap Embedding Cost',map:()=>({})},
+  {slug:'gpu-hours',en:true,ko:'멀티 GPU 학습·셋업 유휴시간 대여 예산 계산',enTxt:'Calculate Cloud GPU Hours & Cold-Start Overhead',map:()=>({})}
+ ],
+ 92:[
+  {slug:'prompt-cache-cost',en:true,ko:'평가 루브릭 프롬프트 캐싱·배치 50% 절감액',enTxt:'Cut Eval Rubric Bills with Prompt Caching & Batch 50%',map:()=>({})},
+  {slug:'agent-search-cost',en:true,ko:'멀티스텝 검색 에이전트 누적 토큰·검색 API 원가',enTxt:'Model Multi-Step Agent Loop & Search API Cost',map:()=>({})},
+  {slug:'llm-budget',en:true,ko:'후보·판정 모델 7종 월간 API 단가 비교',enTxt:'Compare 7 Candidate & Judge LLM API Monthly Costs',map:()=>({})}
+ ],
+ 103:[
+  {slug:'loan-refinance-break',en:true,ko:'기존 대출 갈아타기(대환) 수수료·인지세 회수 개월',enTxt:'Check Mortgage Refinancing Break-Even Months',map:()=>({})},
+  {slug:'mortgage-dsr-schedule',en:true,ko:'주담대 원리금균등·원금균등 총이자·DSR 40%',enTxt:'Compare Mortgage Schedules & Stress DSR 40% Cap',map:()=>({})},
+  {slug:'savings-pair',en:true,ko:'여유 목돈 정기예금 일시예치 vs 적금+파킹통장',enTxt:'Compare Lump-Sum Deposit vs. Installment Savings',map:()=>({})}
+ ],
+ 107:[
+  {slug:'korea-esim-exchange',en:true,ko:'공항 환전·로밍 vs 명동·트래블카드 + eSIM 절약액',enTxt:'Compare Airport FX & Roaming vs. Myeongdong + eSIM',map:()=>({})},
+  {slug:'korea-tax-refund',en:true,ko:'방한 쇼핑 부가세 즉시·사후 면세 환급액 계산',enTxt:'Calculate Korea Tourist VAT Tax Refund Brackets',map:()=>({})},
+  {slug:'airport-fares',en:true,ko:'인천공항 리무진버스 vs 택시·자차 장기주차 비교',enTxt:'Compare Incheon Airport Bus vs. Taxi vs. Parking',map:()=>({})}
+ ],
+ 108:[
+  {slug:'korea-esim-exchange',en:true,ko:'공항 환전·ATM vs 트래블카드·명동 + eSIM 절약액',enTxt:'Compare Korea FX Spread & eSIM vs. Roaming Savings',map:()=>({})},
+  {slug:'korea-transit-pass',en:true,ko:'서울 기후동행카드 관광권 vs 티머니 손익분기',enTxt:'Check Seoul Climate Card vs. T-money Break-Even',map:()=>({})},
+  {slug:'jagalchi-bill-split',en:true,ko:'부산 자갈치시장 활어·상차림 1인당 결제 정산',enTxt:'Split Busan Jagalchi Seafood & Table-Setting Bill',map:()=>({})}
+ ],
+ 114:[
+  {slug:'isa-tax-compare',en:true,ko:'국내상장 해외ETF 중개형 ISA 9.9% 절세 비교',enTxt:'Compare Brokerage ISA 9.9% Tax-Loss Netting',map:()=>({})},
+  {slug:'pension-irp-tax',en:true,ko:'연금저축·IRP 과세이연·16.5% 세액공제 환급',enTxt:'Calculate Pension / IRP 16.5% Tax Credit Refund',map:()=>({})},
+  {slug:'year-end-tax-refund',en:true,ko:'연말정산 카드 25% 공제·환급액 합산 계산',enTxt:'Calculate Korea Year-End Tax Refund & 25% Card Rule',map:()=>({})}
+ ],
+ 126:[
+  {slug:'home-acquisition-tax',en:true,ko:'증여 자금으로 내집마련 시 매매 취득세·생애최초 감면',enTxt:'Calculate Korea Home Acquisition Tax & First-Time Relief',map:()=>({})},
+  {slug:'cheongyak-home-board',en:true,ko:'증여 자본 반영 2027 청약 매수가능 분양가 보드',enTxt:'Check 2027 Cheongyak Affordability with Gifted Equity',map:()=>({})},
+  {slug:'home-upgrade-tax',en:true,ko:'1주택 상급지 갈아타기 비과세·순현금 정산서',enTxt:'Model 1-Home Upgrade 1.2B Tax Exemption & Net Cash',map:()=>({})}
+ ],
+ 127:[
+  {slug:'retirement-pension-nhis',en:true,ko:'이 국민연금 수령액으로 건보 피부양자(연 2,000만) 방어',enTxt:'Check NHIS Dependent 20M Cliff with This NPS Pension',map:v=>({nps_monthly:v(0)})},
+  {slug:'pension-irp-tax',en:true,ko:'국민연금 보완용 연금저축·IRP 16.5% 세액공제',enTxt:'Optimize Pension Savings / IRP 16.5% Tax Credit',map:()=>({})},
+  {slug:'isa-tax-compare',en:true,ko:'중개형 ISA 9.9% 분리과세로 은퇴 건보료 방어',enTxt:'Use Brokerage ISA 9.9% to Shield Retirement NHIS',map:()=>({})}
+ ],
+ 128:[
+  {slug:'loan-prepay-break',en:true,ko:'이 자동차 할부원금 조기상환 vs 정기예금 세후 수익',enTxt:'Compare Prepaying This Car Loan vs. Fixed Deposit',map:(v,fs)=>{const byP=k=>Number((fs||[]).find(f=>f.dataset.param===k)?.value??0);return {amount:Math.max(0,byP('vehicle_price')-byP('down_payment')),loan_rate:byP('loan_rate_pct')};}},
+  {slug:'year-end-tax-refund',en:true,ko:'신차·중고차(10%) 카드 결제 연말정산 환급 확인',enTxt:'Check Year-End Tax Refund & Card Deduction Impact',map:()=>({})},
+  {slug:'savings-pair',en:true,ko:'할부 선수금 목돈 예치 vs 적금+파킹통장 세후 비교',enTxt:'Compare Lump-Sum Deposit vs. Installment Savings',map:()=>({})}
+ ],
  109:[
   {slug:'year-end-tax-refund',en:true,ko:'이 연봉으로 연말정산 카드 25% 환급액 계산',enTxt:'Check Korea Year-End Tax Refund with this salary',map:v=>({annual_salary:v(0)})},
   {slug:'mortgage-dsr-schedule',en:true,ko:'이 소득으로 주담대 DSR 40% 한도·월 상환액',enTxt:'Check Mortgage Stress DSR 40% limit with this income',map:v=>({annual_income:v(0)})},
@@ -630,6 +690,44 @@ const NEXT_CHAINS={
  ]
 };
 
+const DEFAULT_CHAIN_BY_CLASS={
+ lab:[
+  {slug:'ai-plan-vs-api',en:true,ko:'$20/$200 AI 월 구독 vs 캐싱 BYOK API 손익분기',enTxt:'Compare $20/$200 AI Plan vs. Cached BYOK API',map:()=>({})},
+  {slug:'prompt-cache-cost',en:true,ko:'프롬프트 캐싱 90% 할인·배치 50% 손익분기',enTxt:'Check Prompt Caching TTL & 50% Batch ROI',map:()=>({})},
+  {slug:'llm-budget',en:true,ko:'GPT-4.1·Claude·Gemini 모델별 월간 토큰 예산',enTxt:'Compare GPT-4.1, Claude & Gemini Monthly Budgets',map:()=>({})}
+ ],
+ money:[
+  {slug:'year-end-tax-refund',en:true,ko:'2026·2027 연말정산 카드 25% 환급액 계산',enTxt:'Calculate Korea Year-End Tax Refund & 25% Card Rule',map:()=>({})},
+  {slug:'gift-tax-marriage',en:true,ko:'혼인·출산 3억 증여세 공제·10년 합산 계산',enTxt:'Calculate Korea Marriage 300M Gift Tax Deduction',map:()=>({})},
+  {slug:'pension-irp-tax',en:true,ko:'연금저축·IRP 900만 16.5% 세액공제 환급액',enTxt:'Compare Pension / IRP 16.5% Tax Credit Refund',map:()=>({})}
+ ],
+ home:[
+  {slug:'mortgage-dsr-schedule',en:true,ko:'주담대 원리금균등·원금균등·스트레스 DSR 40%',enTxt:'Compare Mortgage Payments & Stress DSR 40% Cap',map:()=>({})},
+  {slug:'cheongyak-home-board',en:true,ko:'2027 수도권 청약 매수한도·안전마진 보드',enTxt:'Check 2027 Cheongyak Affordability & Safety Margin',map:()=>({})},
+  {slug:'home-acquisition-tax',en:true,ko:'주택 매매 취득세 6~9억 사선세율·생애최초 감면',enTxt:'Calculate Korea Home Acquisition Tax & Relief',map:()=>({})}
+ ],
+ desk:[
+  {slug:'salary-net-pay',en:true,ko:'2026 연봉 4대보험·간이세액 월 실수령액',enTxt:'Check Monthly Net Salary & 4-Insurances Breakdown',map:()=>({})},
+  {slug:'year-end-tax-refund',en:true,ko:'연말정산 카드 25% 소득공제·환급액 계산',enTxt:'Calculate Korea Year-End Tax Refund & 25% Card Rule',map:()=>({})},
+  {slug:'severance-pay',en:true,ko:'3개월 평균임금·상여금·통상임금 퇴직금 정산',enTxt:'Calculate Statutory Severance Pay & IRP Tax',map:()=>({})}
+ ],
+ travel:[
+  {slug:'korea-esim-exchange',en:true,ko:'공항 환전·로밍 vs 명동·트래블카드 + eSIM 절약액',enTxt:'Compare Airport FX & Roaming vs. Myeongdong + eSIM',map:()=>({})},
+  {slug:'korea-transit-pass',en:true,ko:'서울 기후동행카드 관광권 vs 티머니 손익분기',enTxt:'Check Seoul Climate Card vs. T-money Break-Even',map:()=>({})},
+  {slug:'korea-tax-refund',en:true,ko:'외국인 면세 부가세 환급표 & 7.5만 세관 기준',enTxt:'Calculate Korea Tourist VAT Tax Refund Brackets',map:()=>({})}
+ ],
+ transit:[
+  {slug:'car-tax-installment',en:true,ko:'자동차 취등록세·공채·할부 월 납입금 계산',enTxt:'Calculate Korea Car Acquisition Tax & Installment',map:()=>({})},
+  {slug:'korea-transit-pass',en:true,ko:'서울 기후동행카드 관광권 vs 티머니 손익분기',enTxt:'Check Seoul Climate Card vs. T-money Break-Even',map:()=>({})},
+  {slug:'airport-fares',en:true,ko:'인천공항 자차 장기주차 vs 리무진버스·택시 비교',enTxt:'Compare Incheon Airport Bus vs. Taxi vs. Parking',map:()=>({})}
+ ],
+ default:[
+  {slug:'year-end-tax-refund',en:true,ko:'2026·2027 연말정산 카드 25% 환급액 계산',enTxt:'Calculate Korea Year-End Tax Refund & 25% Card Rule',map:()=>({})},
+  {slug:'salary-net-pay',en:true,ko:'연봉 4대보험·간이세액 월 실수령액 명세서',enTxt:'Check Monthly Net Salary & 4-Insurances Breakdown',map:()=>({})},
+  {slug:'mortgage-dsr-schedule',en:true,ko:'주담대 원리금균등·원금균등·스트레스 DSR 40%',enTxt:'Compare Mortgage Payments & Stress DSR 40% Cap',map:()=>({})}
+ ]
+};
+
 function mountLiveMarketBar(){
  const cl=document.body.classList;
  const isFin=cl.contains('money')||cl.contains('home');
@@ -716,10 +814,14 @@ function enhance(config) {
  const v=i=>Number(fields[i]?.value??0);
  mountLiveMarketBar();
  const updateNextChain=(ok)=>{
-   const items=NEXT_CHAINS[id];
+   const cl=document.body.classList;
+   const fallbackKey=cl.contains('lab')?'lab':(cl.contains('money')?'money':(cl.contains('home')?'home':(cl.contains('desk')?'desk':(cl.contains('travel')?'travel':(cl.contains('transit')?'transit':'default')))));
+   const items=NEXT_CHAINS[id]||DEFAULT_CHAIN_BY_CLASS[fallbackKey]||DEFAULT_CHAIN_BY_CLASS.default;
    const rightCol=$('#results')?.parentElement;
    if(!items||!items.length||!rightCol)return;
-   const usable=items.filter(it=>!IS_EN||it.en);
+   const curSlug=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');
+   let usable=items.filter(it=>it.slug!==curSlug && (!IS_EN||it.en));
+   if(!usable.length)usable=(DEFAULT_CHAIN_BY_CLASS[fallbackKey]||DEFAULT_CHAIN_BY_CLASS.default).filter(it=>it.slug!==curSlug && (!IS_EN||it.en));
    if(!usable.length)return;
    let box=$('#nextChain');
    if(!box){

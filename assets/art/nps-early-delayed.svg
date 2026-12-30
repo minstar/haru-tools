@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="국민연금 조기수령(-30%)과 정상수령, 연기연금(+36%) 누적 수령액 손익분기 연령(76.7세·83.9세) 및 건강보험 피부양자 연 2,000만 원 절벽 비교 일러스트">
+  <!-- Soft Teal Studio Backdrop -->
+  <rect x="22" y="24" width="340" height="288" rx="28" fill="#e3f3f1" opacity="0.9"/>
+  <circle cx="90" cy="86" r="48" fill="#c7e8e3" opacity="0.72"/>
+  <circle cx="298" cy="242" r="50" fill="#c7e8e3" opacity="0.58"/>
+
+  <!-- Left Main Panel: Break-Even Age Crossover Graph -->
+  <g transform="translate(36, 42)">
+    <rect x="0" y="0" width="188" height="240" rx="16" fill="#fafdfd" stroke="#142d26" stroke-width="2.3"/>
+    <!-- Header -->
+    <rect x="0" y="0" width="188" height="36" rx="16" fill="#142d26"/>
+    <rect x="0" y="20" width="188" height="16" fill="#142d26"/>
+    <circle cx="17" cy="18" r="4.2" fill="#8ce3d9"/>
+    <text x="29" y="22" fill="#fafdfd" font-family="ui-monospace,Consolas,monospace" font-size="9.8" font-weight="700">NPS BREAK-EVEN CURVE</text>
+
+    <!-- Chart Grid -->
+    <line x1="22" y1="64" x2="172" y2="64" stroke="#1b5c58" stroke-width="1" opacity="0.16"/>
+    <line x1="22" y1="102" x2="172" y2="102" stroke="#1b5c58" stroke-width="1" opacity="0.16"/>
+    <line x1="22" y1="140" x2="172" y2="140" stroke="#1b5c58" stroke-width="1" opacity="0.16"/>
+    <line x1="22" y1="178" x2="172" y2="178" stroke="#142d26" stroke-width="1.6"/>
+    <line x1="22" y1="54" x2="22" y2="178" stroke="#142d26" stroke-width="1.6"/>
+
+    <!-- Early (-30% from age 60): starts x=26,y=178 -> ends x=170,y=84 -->
+    <line x1="26" y1="178" x2="170" y2="84" stroke="#d96b52" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Normal (100% from age 65): starts x=50,y=178 -> crosses Early at (106,126) -> ends x=170,y=67 -->
+    <line x1="50" y1="178" x2="170" y2="67" stroke="#142d26" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Delayed (+36% from age 70): starts x=74,y=178 -> crosses Normal at (141,94) -> ends x=170,y=54 -->
+    <line x1="74" y1="178" x2="170" y2="54" stroke="#1b5c58" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Crossover Marker 1: 76.7y -->
+    <line x1="106" y1="126" x2="106" y2="178" stroke="#d96b52" stroke-width="1.3" stroke-dasharray="3 2.5"/>
+    <circle cx="106" cy="126" r="4.5" fill="#f0b43c" stroke="#142d26" stroke-width="1.8"/>
+    <rect x="64" y="102" width="46" height="17" rx="5" fill="#fff6db" stroke="#142d26" stroke-width="1.3"/>
+    <text x="87" y="114" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8.2" font-weight="700">76.7y</text>
+
+    <!-- Crossover Marker 2: 83.9y -->
+    <line x1="141" y1="92" x2="141" y2="178" stroke="#1b5c58" stroke-width="1.3" stroke-dasharray="3 2.5"/>
+    <circle cx="141" cy="92" r="4.5" fill="#8ce3d9" stroke="#142d26" stroke-width="1.8"/>
+    <rect x="116" y="64" width="48" height="17" rx="5" fill="#1b5c58" stroke="#142d26" stroke-width="1.3"/>
+    <text x="140" y="76" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="8.2" font-weight="700">83.9y</text>
+
+    <!-- X-Axis Age Ticks -->
+    <text x="26" y="192" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="700">60</text>
+    <text x="50" y="192" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="700">65</text>
+    <text x="74" y="192" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="700">70</text>
+    <text x="122" y="192" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="700">80</text>
+    <text x="168" y="192" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="700">90</text>
+
+    <!-- Legend Pills -->
+    <rect x="14" y="204" width="50" height="22" rx="7" fill="#fcebe6" stroke="#142d26" stroke-width="1.3"/>
+    <text x="39" y="218" text-anchor="middle" fill="#b8432a" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="700">-30%</text>
+
+    <rect x="69" y="204" width="50" height="22" rx="7" fill="#eef4f3" stroke="#142d26" stroke-width="1.3"/>
+    <text x="94" y="218" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="700">100%</text>
+
+    <rect x="124" y="204" width="50" height="22" rx="7" fill="#1b5c58" stroke="#142d26" stroke-width="1.3"/>
+    <text x="149" y="218" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="700">+36%</text>
+  </g>
+
+  <!-- Right Panel: NHIS 20M Cliff & Strategy Check -->
+  <g transform="translate(234, 42)">
+    <!-- Top NHIS Warning Pill -->
+    <rect x="0" y="0" width="114" height="34" rx="17" fill="#f0b43c" stroke="#142d26" stroke-width="2.1"/>
+    <text x="57" y="21" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">NHIS 20M CLIFF</text>
+
+    <!-- Main Strategy Card -->
+    <rect x="0" y="44" width="114" height="196" rx="16" fill="#ffffff" stroke="#142d26" stroke-width="2.2"/>
+
+    <!-- Early Chip -->
+    <rect x="10" y="56" width="94" height="38" rx="9" fill="#e3f3f1" stroke="#142d26" stroke-width="1.5"/>
+    <text x="57" y="71" text-anchor="middle" fill="#1b5c58" font-family="ui-monospace,Consolas,monospace" font-size="8.2" font-weight="700">EARLY (60y)</text>
+    <text x="57" y="86" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">10.9M · SAFE</text>
+
+    <!-- Normal Chip -->
+    <rect x="10" y="102" width="94" height="38" rx="9" fill="#e3f3f1" stroke="#142d26" stroke-width="1.5"/>
+    <text x="57" y="117" text-anchor="middle" fill="#1b5c58" font-family="ui-monospace,Consolas,monospace" font-size="8.2" font-weight="700">NORMAL (65y)</text>
+    <text x="57" y="132" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">15.6M · SAFE</text>
+
+    <!-- Dashed 20M Threshold -->
+    <line x1="8" y1="150" x2="106" y2="150" stroke="#d96b52" stroke-width="2" stroke-dasharray="4 2.5"/>
+
+    <!-- Delayed Alert Chip -->
+    <rect x="10" y="159" width="94" height="44" rx="9" fill="#fcebe6" stroke="#142d26" stroke-width="1.6"/>
+    <text x="57" y="175" text-anchor="middle" fill="#b8432a" font-family="ui-monospace,Consolas,monospace" font-size="8.2" font-weight="700">DELAY +36%</text>
+    <text x="57" y="191" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="9.2" font-weight="700">21.2M · ALERT</text>
+
+    <!-- Bottom Tag -->
+    <rect x="10" y="210" width="94" height="22" rx="7" fill="#142d26"/>
+    <text x="57" y="224" text-anchor="middle" fill="#8ce3d9" font-family="ui-monospace,Consolas,monospace" font-size="8.2" font-weight="700">AGE 85 WINNER</text>
+  </g>
+
+  <!-- Brass Coin Stack Accent -->
+  <g>
+    <ellipse cx="226" cy="284" rx="14" ry="5" fill="#f0b43c" stroke="#142d26" stroke-width="2"/>
+    <ellipse cx="226" cy="276" rx="14" ry="5" fill="#f7cb68" stroke="#142d26" stroke-width="2"/>
+    <ellipse cx="226" cy="268" rx="14" ry="5" fill="#ffe196" stroke="#142d26" stroke-width="2"/>
+  </g>
+
+  <!-- Grounded Baseline -->
+  <line x1="32" y1="297" x2="352" y2="297" stroke="#142d26" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

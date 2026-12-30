@@ -106,6 +106,10 @@ Test your own prefix length, hit rate, and Batch mode side-by-side:
 - [1-Hour Extended TTL at 55% Hit Rate vs. 5-Min Default (&compare=1)](https://minstar.github.io/haru-tools/en/prompt-cache-cost.html?calls=50000&prefix_tokens=12000&var_tokens=600&out_tokens=500&in_price=3&out_price=15&write_mult=2.0&read_mult=0.1&hit_rate=55&mode=0&compare=1)
 - [1-Hour Extended TTL at 40% Hit Rate (Net Loss Case, &compare=1)](https://minstar.github.io/haru-tools/en/prompt-cache-cost.html?calls=50000&prefix_tokens=12000&var_tokens=600&out_tokens=500&in_price=3&out_price=15&write_mult=2.0&read_mult=0.1&hit_rate=40&mode=0&compare=1)
 
+> **Zero-Install Remote Streamable-HTTP MCP**: Want Claude Code, Cursor, or any MCP client to query all 173 calculators (128 KO + 45 EN) and build validated `&compare=1` links directly? Connect without installing anything:
+> - Endpoint: `https://haru-tools-telemetry.minstar-haru.workers.dev/mcp`
+> - Claude Code CLI: `claude mcp add --transport http haru-tools https://haru-tools-telemetry.minstar-haru.workers.dev/mcp`
+
 ---
 
 ## Post 2. [패턴 B · English Korea Inbound Travel] Reddit `r/koreatravel` · `r/seoul` FAQ Reference
@@ -500,4 +504,25 @@ $$r_{\text{sav}}^* = \frac{24 \cdot r_{\text{dep}} - 11 \cdot r_{\text{wait}}}{1
 - [단독 육아휴직 12개월 (통상임금 350만 · 사후유보 0% · 0세 부모급여 +100만) (&compare=1)](https://minstar.github.io/haru-tools/parental-leave-pay.html?ordinary_wage_a=3500000&leave_months_a=12&scheme_mode=0&ordinary_wage_b=0&leave_months_b=0&child_age_tier=0&compare=1)
 - [6+6 맞돌봄 6개월 (부부 각 통상임금 450만 · 6개월차 각 450만 상한 + 0세 부모급여) (&compare=1)](https://minstar.github.io/haru-tools/parental-leave-pay.html?ordinary_wage_a=4500000&leave_months_a=6&scheme_mode=1&ordinary_wage_b=4500000&leave_months_b=6&child_age_tier=0&compare=1)
 - [English Twin: Korea Parental Leave Pay & 6+6 Dual-Parent Bonus Calculator (&compare=1)](https://minstar.github.io/haru-tools/en/parental-leave-pay.html?ordinary_wage_a=4500000&leave_months_a=6&scheme_mode=1&ordinary_wage_b=4500000&leave_months_b=6&child_age_tier=0&compare=1)
+
+---
+
+## Post 8. [패턴 C-6 · 2026·2027 5대 생활재무 핵심 결정 총정리] Velog / Tistory / 브런치 / 네이버 재테크·자동차·은퇴 카페
+
+- **Target Channels**: Velog, Tistory, 브런치스토리, 네이버 재테크·신혼부부·자동차·은퇴 커뮤니티, Reddit `r/living_in_korea`
+- **Suggested Title**: **2026·2027 5대 재무 분기점 총정리: 연말정산 카드 25% · 주담대 DSR 40% · 혼인·출산 3억 증여세 · 국민연금 조기(-30%) vs 연기(+36%) 손익분기 · 자동차 취등록세/할부**
+
+### Publication-Ready Body (Markdown)
+
+2026~2027년 가계 현금흐름에서 수백만 원에서 수천만 원 차이가 나는 **5대 핵심 법정 계산**의 정확한 손익분기 기준선과, 본인 숫자를 바로 대입해 기본안과 나란히 비교할 수 있는 `&compare=1` 딥링크(한·영)를 한 페이지로 정리합니다.
+
+| 영역 · 계산기 | 핵심 법정 공식 · 임계 절벽 | 사전 검증 기준선 (2026. 12. 기준) | 한·영 프리필 비교 (`&compare=1`) |
+| --- | --- | --- | --- |
+| **1. 연말정산 카드 25% 환급** (`year-end-tax-refund`) | 총급여 25% 문턱은 공제율이 낮은 **신용카드(15%)부터 우선 차감** → 초과분 체크카드(30%)·전통시장/대중교통(40%) + 연금·IRP 세액공제(16.5%/13.2%) | 연봉 5,500만(신용 1,800만·체크 600만·시장/교통 240만·IRP 600만) 시 **총 1,550,588원 환급** · 25% 초과 신용카드를 체크로 돌리면 **+92,813원 추가 환급** | [KO 황금비율 비교](https://minstar.github.io/haru-tools/year-end-tax-refund.html?annual_salary=55000000&credit_spend=13750000&debit_cash_spend=10250000&market_transit_spend=2400000&pension_irp_paid=6000000&marginal_tax_bracket=0&compare=1) · [EN Twin](https://minstar.github.io/haru-tools/en/year-end-tax-refund.html?annual_salary=55000000&credit_spend=13750000&debit_cash_spend=10250000&market_transit_spend=2400000&pension_irp_paid=6000000&marginal_tax_bracket=0&compare=1) |
+| **2. 주담대 상환액 & 스트레스 DSR 40%** (`mortgage-dsr-schedule`) | 원리금균등·원금균등·체증식 3종 총이자 비교 + **수도권 스트레스 DSR 3단계(+1.50%p)** 평가금리 기준 은행권 DSR 40% 한도 역산 | 4억·연 4.15%·30년: 원리금균등 월 **194.4만**(총이자 3.00억) vs 원금균등 첫 달 **249.4만**(총이자 2.50억 · **5,030만 절감**) · 연봉 8,500만 DSR 한도 **4억 9,084만** | [KO 6억 수도권 3단계](https://minstar.github.io/haru-tools/mortgage-dsr-schedule.html?loan_amount=600000000&annual_rate=4.35&loan_years=30&grace_months=0&annual_income=110000000&stress_add_rate=1.5&other_debt_annual=6000000&compare=1) · [EN Twin](https://minstar.github.io/haru-tools/en/mortgage-dsr-schedule.html?loan_amount=600000000&annual_rate=4.35&loan_years=30&grace_months=0&annual_income=110000000&stress_add_rate=1.5&other_debt_annual=6000000&compare=1) |
+| **3. 혼인·출산 3억 증여세 공제** (`gift-tax-marriage`) | 직계존속 기본공제(성년 5천만) + **혼인·출산 추가공제 1억(양가 분산 시 신랑·신부 각 1.5억 = 3억 무세금)** · 10년 합산 · 세대생략 30%/40% 할증 · 3개월 자진신고 3% 공제 | 성년 자녀 2억 증여 시 혼인·출산+3% 공제로 **485만 원**(일반 1,940만 대비 **1,455만 절세**) · 양가 3억 분산 시 **증여세 0원** | [KO 양가 3억 무세금](https://minstar.github.io/haru-tools/gift-tax-marriage.html?gift_amount=300000000&prior_gift_10yr=0&donor_relation=0&marriage_birth_ded=2&gen_skip=0&timely_filing=1&compare=1) · [EN Twin](https://minstar.github.io/haru-tools/en/gift-tax-marriage.html?gift_amount=300000000&prior_gift_10yr=0&donor_relation=0&marriage_birth_ded=2&gen_skip=0&timely_filing=1&compare=1) |
+| **4. 국민연금 조기(-30%) vs 연기(+36%) 손익분기** (`nps-early-delayed`) | 조기수령 연 **-6%**(최대 5년 -30%) vs 연기연금 연 **+7.2%**(최대 5년 +36%) 누적 수령액 역전 연령 + **건강보험 피부양자(연 2,000만) 절벽** 동시 점검 | 만 65세 기준 월 130만: 조기→정상 역전 **만 76세 8개월(76.7세)** · 정상→연기 역전 **만 83세 11개월(83.9세)** · 단 5년 연기 시 연 **2,121.6만 원**으로 피부양자 탈락 경보 | [KO 만 90세 장수형](https://minstar.github.io/haru-tools/nps-early-delayed.html?base_monthly_nps=1300000&normal_start_age=65&early_years=5&delay_years=5&target_age=90&other_nhis_income_yr=0&compare=1) · [EN Twin](https://minstar.github.io/haru-tools/en/nps-early-delayed.html?base_monthly_nps=1300000&normal_start_age=65&early_years=5&delay_years=5&target_age=90&other_nhis_income_yr=0&compare=1) |
+| **5. 자동차 취등록세·공채할인·할부** (`car-tax-installment`) | 과세표준 `차량가 ÷ 1.1`(부가세 제외) × **승용 7% / 경차 4%** − 전기차(140만)·경차(75만)·다자녀(2자녀 70만 / 3자녀 140만) 감면 + 공채할인 + 원리금균등 할부 | 4,200만 승용(선수 1,200만·5.2%·48개월): 취득세 **267.3만** + 공채 **45.8만** + 부대 15만 → **초기현금 1,528.1만 · 월 69.36만**(총비용 4,857.4만 · +15.7%) / 경차 1,950만은 **취득세 0원** | [KO 전기차 5,200만(140만 감면)](https://minstar.github.io/haru-tools/car-tax-installment.html?vehicle_price=52000000&car_type=2&bond_discount_pct=0&down_payment=15000000&loan_rate_pct=4.9&loan_months=60&extra_reg_fee=150000&compare=1) · [EN Twin](https://minstar.github.io/haru-tools/en/car-tax-installment.html?vehicle_price=52000000&car_type=2&bond_discount_pct=0&down_payment=15000000&loan_rate_pct=4.9&loan_months=60&extra_reg_fee=150000&compare=1) |
+
+> **AI 에이전트 직접 연동 (Zero-Install Remote MCP)**: 위 5대 계산기를 포함한 전체 **173개(128 KO + 45 EN)** 시뮬레이터는 별도 설치 없이 원격 Streamable-HTTP MCP(`https://haru-tools-telemetry.minstar-haru.workers.dev/mcp`)로 Claude Code·Cursor·Windsurf·Antigravity에 즉시 연결할 수 있습니다.
 

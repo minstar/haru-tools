@@ -1,0 +1,139 @@
+{
+  "id": 127,
+  "slug": "nps-early-delayed",
+  "verified_at": "2026-12-30",
+  "verified_month": "2026-12",
+  "category": "금융·저축",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
+  "has_english_twin": true,
+  "ko": {
+        "title": "2026·2027 국민연금 조기수령(-30%) vs 연기연금(+36%) 손익분기 연령 계산기 · 건보 피부양자 절벽 · 하루도구",
+        "short_name": "국민연금 조기 vs 연기",
+        "question": "2026·2027 국민연금 조기수령(-30%) vs 연기연금(+36%) 손익분기 연령 계산기",
+        "description": "만 65세 기준 월 130만 원 국민연금을 5년 조기수령(-30%·월 91만)하면 만 76세 8개월(76.7세)에 정상수령에 역전되고, 5년 연기(+36%·월 176.8만)하면 만 83세 11개월(83.9세)부터 역전해 85세 누적 3억 1,824만 원이지만 연 2,121.6만 원으로 건보 피부양자(2,000만) 절벽을 넘게 됩니다.",
+        "canonical_url": "https://minstar.github.io/haru-tools/nps-early-delayed.html",
+        "url_template": "https://minstar.github.io/haru-tools/nps-early-delayed.html?base_monthly_nps={base_monthly_nps}&normal_start_age={normal_start_age}&early_years={early_years}&delay_years={delay_years}&target_age={target_age}&other_nhis_income_yr={other_nhis_income_yr}&compare=1",
+        "query_template": "base_monthly_nps={base_monthly_nps}&normal_start_age={normal_start_age}&early_years={early_years}&delay_years={delay_years}&target_age={target_age}&other_nhis_income_yr={other_nhis_income_yr}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/nps-early-delayed.html?base_monthly_nps=1300000&normal_start_age=65&early_years=5&delay_years=5&target_age=85&other_nhis_income_yr=0&compare=1",
+        "default_results": [
+                    "만 85세 기준 최다 누적 전략: 연기연금(+36%) 318,240,000원 (정상 대비 +6,240,000원 · 단 건보 2천만 초과 주의)",
+                    "조기수령 (만 60세 개시 · -30%): 월 910,000원 · 만 85세 누적 273,000,000원 (300개월)",
+                    "정상수령 (만 65세 개시 · 100%): 월 1,300,000원 · 만 85세 누적 312,000,000원 (240개월)",
+                    "연기연금 (만 70세 개시 · +36%): 월 1,768,000원 · 만 85세 누적 318,240,000원 (180개월)",
+                    "정확한 손익분기 역전 연령: 조기→정상 만 76세 8개월 (76.7세) · 정상→연기 만 83세 11개월 (83.9세)",
+                    "건강보험 피부양자 (연 2,000만) 판정: 조기 유지(1,092만) · 정상 유지(1,560만) · 연기 탈락 경보(2,121.6만)"
+                  ],
+        "citation_markdown": "[2026·2027 국민연금 조기수령(-30%) vs 연기연금(+36%) 손익분기 연령 계산기 · 건보 피부양자 절벽 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/nps-early-delayed.html?base_monthly_nps=1300000&normal_start_age=65&early_years=5&delay_years=5&target_age=85&other_nhis_income_yr=0&compare=1)"
+      },
+  "en": {
+        "title": "Korea 2026–2027 National Pension (NPS) Early (-30%) vs. Delayed (+36%) Break-Even Age Calculator | Haru Tools",
+        "short_name": "Korea 2026–2027 National Pension (NPS) Early (-30%) vs. Delayed (+36%) Break-Even Age Calculator",
+        "question": "Korea 2026–2027 National Pension (NPS) Early (-30%) vs. Delayed (+36%) Break-Even Age Calculator",
+        "description": "On a 1.3M KRW/mo Korean National Pension at age 65, claiming 5 years early (-30%, 910k/mo) breaks even with normal payout at age 76y 8m (76.7), while delaying 5 years (+36%, 1.768M/mo) breaks even at age 83y 11m (83.9) and reaches 318.24M by age 85—but crosses the 20M KRW NHIS Dependent cliff (21.22M/yr).",
+        "canonical_url": "https://minstar.github.io/haru-tools/en/nps-early-delayed.html",
+        "url_template": "https://minstar.github.io/haru-tools/en/nps-early-delayed.html?base_monthly_nps={base_monthly_nps}&normal_start_age={normal_start_age}&early_years={early_years}&delay_years={delay_years}&target_age={target_age}&other_nhis_income_yr={other_nhis_income_yr}&compare=1",
+        "query_template": "base_monthly_nps={base_monthly_nps}&normal_start_age={normal_start_age}&early_years={early_years}&delay_years={delay_years}&target_age={target_age}&other_nhis_income_yr={other_nhis_income_yr}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/nps-early-delayed.html?base_monthly_nps=1300000&normal_start_age=65&early_years=5&delay_years=5&target_age=85&other_nhis_income_yr=0&compare=1",
+        "default_results": [
+                    "Best Cumulative Strategy at Age 85: Delayed (+36%) 318,240,000 KRW (+6,240,000 vs Normal · NHIS \u003e20M Alert)",
+                    "Early Claiming (Age 60 · -30%): 910,000 KRW/mo · Age 85 Total 273,000,000 KRW (300 mo)",
+                    "Normal Claiming (Age 65 · 100%): 1,300,000 KRW/mo · Age 85 Total 312,000,000 KRW (240 mo)",
+                    "Delayed Claiming (Age 70 · +36%): 1,768,000 KRW/mo · Age 85 Total 318,240,000 KRW (180 mo)",
+                    "Exact Break-Even Crossover Ages: Early→Normal Age 76y 8m (76.7) · Normal→Delayed Age 83y 11m (83.9)",
+                    "NHIS Dependent 20M KRW/yr Audit: Early Safe (10.92M) · Normal Safe (15.6M) · Delayed Lost! (21.22M)"
+                  ],
+        "citation_markdown": "[Korea 2026–2027 National Pension (NPS) Early (-30%) vs. Delayed (+36%) Break-Even Age Calculator | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/nps-early-delayed.html?base_monthly_nps=1300000&normal_start_age=65&early_years=5&delay_years=5&target_age=85&other_nhis_income_yr=0&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "base_monthly_nps",
+              "type": "number",
+              "default": "1300000",
+              "unit": "원/월",
+              "label": "정상 개시 시 예상 월 국민연금 (세전)",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Expected monthly NPS at normal age (gross)",
+              "unit_en": "KRW/mo"
+            },
+            {
+              "index": 1,
+              "param": "normal_start_age",
+              "type": "select",
+              "default": "65",
+              "unit": "",
+              "label": "출생연도별 정상 수급 개시연령",
+              "options": "63=만 63세 (1961~1964년생), 64=만 64세 (1965~1968년생), 65=만 65세 (1969년생 이후)",
+              "label_en": "Normal NPS claiming age (by birth year)",
+              "options_en": "63=Age 63 (Born 1961–1964), 64=Age 64 (Born 1965–1968), 65=Age 65 (Born 1969 or later)"
+            },
+            {
+              "index": 2,
+              "param": "early_years",
+              "type": "select",
+              "default": "5",
+              "unit": "",
+              "label": "조기수령 앞당김 연수 (연 -6%)",
+              "options": "1=1년 조기 (-6%), 2=2년 조기 (-12%), 3=3년 조기 (-18%), 4=4년 조기 (-24%), 5=5년 조기 (-30%)",
+              "label_en": "Years claimed early (-6% per year)",
+              "options_en": "1=1 Year Early (-6%), 2=2 Years Early (-12%), 3=3 Years Early (-18%), 4=4 Years Early (-24%), 5=5 Years Early (-30%)"
+            },
+            {
+              "index": 3,
+              "param": "delay_years",
+              "type": "select",
+              "default": "5",
+              "unit": "",
+              "label": "연기연금 미룸 연수 (연 +7.2%)",
+              "options": "1=1년 연기 (+7.2%), 2=2년 연기 (+14.4%), 3=3년 연기 (+21.6%), 4=4년 연기 (+28.8%), 5=5년 연기 (+36.0%)",
+              "label_en": "Years delayed (+7.2% per year)",
+              "options_en": "1=1 Year Delayed (+7.2%), 2=2 Years Delayed (+14.4%), 3=3 Years Delayed (+21.6%), 4=4 Years Delayed (+28.8%), 5=5 Years Delayed (+36.0%)"
+            },
+            {
+              "index": 4,
+              "param": "target_age",
+              "type": "number",
+              "default": "85",
+              "unit": "세",
+              "label": "누적 비교 기준 목표 연령",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Target longevity age for cumulative comparison",
+              "unit_en": "yrs"
+            },
+            {
+              "index": 5,
+              "param": "other_nhis_income_yr",
+              "type": "number",
+              "default": "0",
+              "unit": "원/년",
+              "label": "국민연금 외 연간 건보 합산소득",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Other annual NHIS countable income",
+              "unit_en": "KRW/yr"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

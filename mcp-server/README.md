@@ -1,16 +1,51 @@
 # Haru Tools MCP Server (`haru-tools-mcp`)
 
-Zero-dependency **Model Context Protocol (MCP)** stdio server for **[Haru Tools (하루도구)](https://minstar.github.io/haru-tools/)** — giving Claude Desktop, Claude Code, Cursor, Windsurf, Cline, and Antigravity direct access to **108 Korean + English interactive calculators**, **verified December 2026 statutory & FinOps benchmarks**, and **validated pre-filled URL-as-API deep-links (`?param=value&compare=1`)**.
+Live **Remote Streamable-HTTP MCP** (`https://haru-tools-telemetry.minstar-haru.workers.dev/mcp`) and zero-dependency local **stdio MCP** server for **[Haru Tools (하루도구)](https://minstar.github.io/haru-tools/)** — giving Claude Desktop, Claude Code, Cursor, Windsurf, Cline, and Antigravity direct access to **173 interactive calculators (128 Korean + 45 English)**, **verified December 2026 statutory & FinOps benchmarks**, and **validated pre-filled URL-as-API deep-links (`?param=value&compare=1`)**.
 
-## Why Zero-Dependency?
+## Why Remote HTTP + Zero-Dependency Stdio?
 
-- **Pure Node.js ES Module (`index.mjs`)**: Uses only built-in `node:fs`, `node:path`, `node:readline`, and `node:url` (`Node.js >= 18`).
-- **No `npm install` Required**: Clone the repository (or download `index.mjs` standalone with `HARU_BASE_URL`) and run `node mcp-server/index.mjs` immediately—zero supply-chain bloat or native build steps.
+- **Zero-Install Remote Streamable-HTTP (`https://haru-tools-telemetry.minstar-haru.workers.dev/mcp`)**: Connect any MCP-compatible client over HTTPS immediately—no repo clone, no Node.js setup, and zero API key required.
+- **Pure Node.js Local Stdio (`index.mjs`)**: Uses only built-in `node:fs`, `node:path`, `node:readline`, and `node:url` (`Node.js >= 18`) with zero `npm install` dependencies.
 - **Interactive Deep-Link Handoff**: Every tool output equips AI assistants to give users a clickable, pre-filled interactive calculator link with `&compare=1` pinned baseline deltas, visual charts, Markdown report copy buttons, and bilingual Korean Hangul vendor show-cards.
 
 ---
 
-## 1. Quick Configuration (`mcpServers`)
+## 1A. Zero-Install Remote Streamable-HTTP MCP (Recommended)
+
+Connect directly to the live Cloudflare Workers Streamable-HTTP MCP endpoint:
+
+- **Endpoint URL**: `https://haru-tools-telemetry.minstar-haru.workers.dev/mcp`
+- **Transport**: `streamable-http` (MCP JSON-RPC 2.0, protocol versions `2025-03-26` & `2024-11-05`)
+- **Authentication**: None (read-only public endpoint)
+
+### Claude Code CLI (1-Command Remote Connect)
+
+```bash
+claude mcp add --transport http haru-tools https://haru-tools-telemetry.minstar-haru.workers.dev/mcp
+```
+
+### Cursor (`.cursor/mcp.json`) / Windsurf / Antigravity / MCP Clients
+
+```json
+{
+  "mcpServers": {
+    "haru-tools": {
+      "type": "streamable-http",
+      "url": "https://haru-tools-telemetry.minstar-haru.workers.dev/mcp"
+    }
+  }
+}
+```
+
+### Quick Discovery Check (`GET /mcp`)
+
+```bash
+curl -s https://haru-tools-telemetry.minstar-haru.workers.dev/mcp
+```
+
+---
+
+## 1B. Local Stdio Configuration (`mcpServers`)
 
 ### Claude Desktop (`claude_desktop_config.json`)
 
@@ -77,13 +112,13 @@ npx skills add minstar/haru-tools --skill korea-travel-calculator
 ## 3. Exposed MCP Tools
 
 ### 1) `search_calculators`
-Searches all Korean (`108`) and English (`/en/*`) interactive calculators by keyword, domain/topic alias (`"ai"`, `"finops"`, `"korea-travel"`, `"finance"`, `"housing"`, `"tax"`, `"work"`), and language (`"en"`, `"ko"`, `"all"`).
+Searches all **173 interactive calculators** (**128 Korean** + **45 English** `/en/*`) by keyword, domain/topic alias (`"ai"`, `"finops"`, `"korea-travel"`, `"finance"`, `"housing"`, `"tax"`, `"work"`), and language (`"en"`, `"ko"`, `"all"`).
 - **Returns**: Matching `slug`, `lang`, `title`, `category`, `urlTemplate`, `sampleDeepLink`, `defaultResults`, and full parameter definitions (`param`, `type`, `default`, `unit`, `options`).
 
-### 2) `build_prefilled_deeplink`
+### 2) `build_prefilled_deeplink` *(Remote HTTP: `build_prefilled_calculator_link` + `get_calculator_schema`)*
 Validates parameter names, numeric ranges, and `select` option codes against `tools.json` and constructs a ready-to-click Markdown deep-link (`?param=value&compare=1`).
 - **Inputs**:
-  - `slug` *(required)*: e.g., `"prompt-cache-cost"`, `"agent-search-cost"`, `"korea-transit-pass"`, `"korea-tax-refund"`, `"isa-tax-compare"`, `"seoul-home-fee"`, `"jeonse-vs-wolse"`
+  - `slug` *(required)*: e.g., `"year-end-tax-refund"`, `"gift-tax-marriage"`, `"mortgage-dsr-schedule"`, `"nps-early-delayed"`, `"car-tax-installment"`, `"prompt-cache-cost"`, `"agent-search-cost"`, `"korea-transit-pass"`, `"korea-tax-refund"`, `"isa-tax-compare"`, `"seoul-home-fee"`, `"jeonse-vs-wolse"`
   - `lang`: `"en"` or `"ko"` (automatically falls back to `"ko"` with a notice if a calculator is Korean-only)
   - `params`: key-value object of user inputs (e.g., `{"pass_days": 5, "rides_per_day": 5, "arex_dir": 2}`)
   - `compare`: `true` *(default)* — appends `&compare=1` to pin the baseline snapshot on page load
@@ -105,7 +140,7 @@ Returns verified **December 2026** statutory and pricing ground-truth thresholds
 | `haru://benchmarks/2026` | `application/json` | Raw verified December 2026 benchmarks (`data/benchmarks.json`) |
 | `haru://catalog/summary` | `application/json` | Compact catalog of Korean & English calculators and categories |
 | `haru://llms/en` | `text/plain` | English LLM index (`en/llms.txt`) |
-| `haru://llms/ko` | `text/plain` | Korean 108-tool LLM index (`llms.txt`) |
+| `haru://llms/ko` | `text/plain` | Korean 128-tool LLM index (`llms.txt`) |
 
 ---
 

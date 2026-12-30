@@ -1,14 +1,14 @@
 ﻿<#
 .SYNOPSIS
-  Haru Tools (하루도구) 163-Tool GEO Readiness Automated Verification Gate
+  Haru Tools (하루도구) 173-Tool GEO Readiness Automated Verification Gate
   Pure Windows PowerShell 5.1 + Node.js stdio JSON-RPC smoke test.
 .DESCRIPTION
-  Verifies all release gates for the 123 KO + 40 EN (163-tool) + 4 Topic Hub GEO release:
-    1. Exact HTML counts (123 KO calculators, 40 EN calculators, 4 Topic Hubs)
-    2. Zero SSR corruption across ALL root & en/ HTML files + index.html card regex match (123)
+  Verifies all release gates for the 128 KO + 45 EN (173-tool) + 4 Topic Hub GEO release:
+    1. Exact HTML counts (128 KO calculators, 45 EN calculators, 4 Topic Hubs)
+    2. Zero SSR corruption across ALL root & en/ HTML files + index.html card regex match (128)
     3. Zero broken internal href links across ALL root & en/ HTML files
     4. Valid JSON-LD (<script type="application/ld+json">) across all calculators, hubs, index.html, en/index.html, advertise.html
-    5. Valid JSON & 123/40 count consistency across tools.json, openapi.json, api/v1/*, .well-known/*, mcp-server/server.json,
+    5. Valid JSON & 128/45 count consistency across tools.json, openapi.json, api/v1/*, .well-known/*, mcp-server/server.json,
        root-bridge/.well-known/*, XML validation for sitemap.xml & feed.xml, and 7+ root-bridge files (incl. ads.txt)
     6. Zero illegal ASCII control characters or corrupted patterns in mcp-server/SUBMISSION-KIT.md
     7. Live stdio JSON-RPC smoke test via node against mcp-server/index.mjs
@@ -17,8 +17,8 @@
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $enDir = Join-Path $root "en"
-$expectedKo = 125
-$expectedEn = 42
+$expectedKo = 128
+$expectedEn = 45
 $expectedTotal = $expectedKo + $expectedEn
 $failures = New-Object System.Collections.Generic.List[string]
 
@@ -52,7 +52,7 @@ Write-Host "Workspace: $root"
 Write-Host ""
 
 # ==============================================================================
-# 1. Exact HTML Counts (123 KO, 40 EN, 4 Hubs)
+# 1. Exact HTML Counts (128 KO, 45 EN, 4 Hubs)
 # ==============================================================================
 $rootHtmlFiles = @(Get-ChildItem -LiteralPath $root -Filter "*.html" -File | Sort-Object Name)
 $enHtmlFiles = if (Test-Path -LiteralPath $enDir -PathType Container) {
@@ -206,7 +206,7 @@ foreach ($tf in $jsonLdTargets) {
 Write-Host "[4/7] JSON-LD validation: $($jsonLdTargets.Count) pages checked ($jsonLdErrors error(s))"
 
 # ==============================================================================
-# 5. JSON, XML, Count Consistency (123 KO / 40 EN), and root-bridge/ Completeness
+# 5. JSON, XML, Count Consistency (128 KO / 45 EN), and root-bridge/ Completeness
 # ==============================================================================
 # 5a. tools.json
 $toolsObj = Parse-JsonFile (Join-Path $root "tools.json") "JSON-Consistency"
@@ -283,7 +283,7 @@ if ($null -ne $radarObj) {
   }
 }
 
-# 5e. api/v1/tools/*.json (123 files, all valid JSON)
+# 5e. api/v1/tools/*.json (128 files, all valid JSON)
 $apiToolsDir = Join-Path $root "api\v1\tools"
 if (-not (Test-Path -LiteralPath $apiToolsDir -PathType Container)) {
   Add-Failure "JSON-Consistency" "Missing directory: api\v1\tools"
@@ -416,8 +416,8 @@ if (-not (Test-Path -LiteralPath $sitemapPath -PathType Leaf)) {
   try {
     [xml]$smXml = Read-Utf8Text $sitemapPath
     $urlNodes = $smXml.SelectNodes("//*[local-name()='url']")
-    if ($urlNodes.Count -lt 170) {
-      Add-Failure "XML-Feeds" "sitemap.xml contains $($urlNodes.Count) <url> entries (expected >= 170 for $expectedKo KO + $expectedEn EN + 4 Hubs + roots)"
+    if ($urlNodes.Count -lt 175) {
+      Add-Failure "XML-Feeds" "sitemap.xml contains $($urlNodes.Count) <url> entries (expected >= 175 for $expectedKo KO + $expectedEn EN + 4 Hubs + roots = 181 URLs)"
     }
   } catch {
     Add-Failure "XML-Feeds" "sitemap.xml failed [xml] parse: $($_.Exception.Message)"

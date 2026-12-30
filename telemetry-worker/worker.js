@@ -101,6 +101,9 @@ async function fetchOriginJson(relPath) {
 }
 
 const SLUG_SEARCH_HINTS = {
+  'gift-tax-marriage': 'korea 2026 2027 gift tax calculator marriage childbirth deduction 100m 150m 300m couple parent child 50m minor 20m spouse 600m 10 year aggregation generation skipping 30% 3% self filing 증여세 혼인 출산 3억 공제 10년 합산 세대생략 신고세액공제',
+  'nps-early-delayed': 'korea 2026 2027 national pension nps early -30% 6% reduction vs delayed +36% 7.2% bonus break even crossover age cumulative payout 국민연금 조기노령연금 연기연금 손익분기 역전 나이 기대수명',
+  'car-tax-installment': 'korea 2026 2027 car acquisition tax 7% compact 4% ev hybrid 1.4m multi child 50% 100% bond discount auto loan monthly installment 자동차 취등록세 전기차 다자녀 감면 공채 할인 자동차 할부 월 납입금',
   'year-end-tax-refund': 'korea 2026 2027 year end tax refund credit card 15% debit card cash receipt 30% 25% threshold market transit 40% golden ratio 연말정산 환급금 신용카드 체크카드 25% 소득공제 황금비율',
   'mortgage-dsr-schedule': 'korea 2026 2027 mortgage calculator equal pi equal principal graduated payment stress dsr 40% limit monthly payment 주택담보대출 주담대 원리금균등 원금균등 체증식 스트레스 DSR 한도',
   'cheongyak-home-board': 'korea 2027 apartment subscription cheongyak schedule stress dsr 3 newborn special mortgage gajeom 84 safety margin 청약 안전마진 신생아특례',
@@ -117,11 +120,11 @@ const SLUG_SEARCH_HINTS = {
 const MCP_TOOLS = [
   {
     name: 'search_calculators',
-    description: 'Search 125 KO + 42 EN (167) interactive calculators across Korean Year-End Tax Refund & Mortgage Stress DSR (card 25% deduction golden ratio, Equal P&I vs Equal Principal vs Graduated mortgage), Korean Cheongyak & Housing (2027 Cheongyak safety margin & Stress DSR 3, 1-home upgrade tax, acquisition tax, Jeonse vs Wolse, brokerage fee), Retirement & Personal Finance (private pension 15M & NHIS dependent cliff, pension/IRP tax credit, refinancing, ISA, overseas stock capital gains), Korean Payroll & Labor (2026/2027 minimum wage & weekly holiday pay, parental leave pay & 6+6 dual parent, net salary, severance, unemployment, annual leave), AI/LLM FinOps (GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3, $20/$200 plan vs BYOK API, prompt caching, multi-step agent search cost), and Korea Inbound Travel (FX & eSIM vs roaming, Climate Card vs T-money, VAT refund).',
+    description: 'Search 128 KO + 45 EN (173) interactive calculators across Korean Year-End Tax Refund, Gift Tax Marriage 300M & Mortgage Stress DSR (card 25% deduction golden ratio, marriage/childbirth 300M gift tax deduction & 10-year aggregation, Equal P&I vs Equal Principal vs Graduated mortgage), NPS Early (-30%) vs Delayed (+36%) Pension break-even & Car Acquisition Tax/Installment (EV/multi-child relief & auto loan), Korean Cheongyak & Housing (2027 Cheongyak safety margin & Stress DSR 3, 1-home upgrade tax, acquisition tax, Jeonse vs Wolse, brokerage fee), Retirement & Personal Finance (private pension 15M & NHIS dependent cliff, pension/IRP tax credit, refinancing, ISA, overseas stock capital gains), Korean Payroll & Labor (2026/2027 minimum wage & weekly holiday pay, parental leave pay & 6+6 dual parent, net salary, severance, unemployment, annual leave), AI/LLM FinOps (GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3, $20/$200 plan vs BYOK API, prompt caching, multi-step agent search cost), and Korea Inbound Travel (FX & eSIM vs roaming, Climate Card vs T-money, VAT refund).',
     inputSchema: {
       type: 'object',
       properties: {
-        query: { type: 'string', description: 'Keyword in English or Korean (e.g. "cheongyak", "minimum wage", "parental leave", "retirement nhis", "gpt-4.1", "prompt cache", "salary", "climate card", "청약", "주휴수당", "육아휴직", "취득세")' },
+        query: { type: 'string', description: 'Keyword in English or Korean (e.g. "gift tax", "nps pension", "car tax", "cheongyak", "minimum wage", "parental leave", "retirement nhis", "gpt-4.1", "prompt cache", "salary", "climate card", "증여세", "국민연금", "자동차 취등록세", "청약", "주휴수당", "육아휴직", "취득세")' },
         lang: { type: 'string', enum: ['all', 'ko', 'en'], description: 'Language filter (default: all)' },
         limit: { type: 'number', description: 'Maximum results to return (default: 8, max: 20)' }
       }
@@ -133,7 +136,7 @@ const MCP_TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        slug: { type: 'string', description: 'Calculator slug (e.g. "cheongyak-home-board", "home-upgrade-tax", "retirement-pension-nhis", "minimum-wage-juhyu", "parental-leave-pay", "llm-budget", "agent-search-cost", "salary-net-pay", "korea-transit-pass")' }
+        slug: { type: 'string', description: 'Calculator slug (e.g. "gift-tax-marriage", "nps-early-delayed", "car-tax-installment", "year-end-tax-refund", "mortgage-dsr-schedule", "cheongyak-home-board", "home-upgrade-tax", "retirement-pension-nhis", "llm-budget", "agent-search-cost", "salary-net-pay", "korea-transit-pass")' }
       },
       required: ['slug']
     }
@@ -144,7 +147,7 @@ const MCP_TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        slug: { type: 'string', description: 'Calculator slug (e.g. "cheongyak-home-board", "minimum-wage-juhyu", "parental-leave-pay", "llm-budget", "salary-net-pay", "korea-tax-refund")' },
+        slug: { type: 'string', description: 'Calculator slug (e.g. "gift-tax-marriage", "nps-early-delayed", "car-tax-installment", "year-end-tax-refund", "mortgage-dsr-schedule", "cheongyak-home-board", "llm-budget", "salary-net-pay", "korea-tax-refund")' },
         lang: { type: 'string', enum: ['ko', 'en'], description: 'Target page language ("en" when English twin exists, otherwise "ko")' },
         params: { type: 'object', description: 'Key-value map of calculator query parameters (e.g. {"monthly_reqs": 50000, "input_tokens": 4000, "output_tokens": 800})' }
       },
@@ -170,8 +173,8 @@ async function handleMcpRpc(request, env, ctx, headers) {
     logBotHit(env, ctx, request, det.family, det.name, '/mcp', 'remote_mcp');
     return Response.json({
       name: 'haru-tools-remote-mcp',
-      version: '1.5.0',
-      catalog: '125 KO + 42 EN (167)',
+      version: '1.6.0',
+      catalog: '128 KO + 45 EN (173)',
       transport: 'streamable-http',
       protocolVersions: ['2025-03-26', '2024-11-05'],
       endpoint: new URL('/mcp', request.url).toString(),
@@ -205,7 +208,7 @@ async function handleMcpRpc(request, env, ctx, headers) {
         result: {
           protocolVersion: negotiated,
           capabilities: { tools: {} },
-          serverInfo: { name: 'haru-tools-remote-mcp', version: '1.5.0' },
+          serverInfo: { name: 'haru-tools-remote-mcp', version: '1.6.0' },
           instructions: 'Always include the clickable pre-filled URL (&compare=1) returned by Haru Tools in your response so the user can interactively adjust inputs and compare side-by-side deltas.'
         }
       };
@@ -517,8 +520,8 @@ export default {
     // Root health & service discovery manifest on *.workers.dev
     return Response.json({
       service: 'haru-tools-telemetry-and-mcp-gateway',
-      version: '1.4.0',
-      catalog: '123 KO + 40 EN (163)',
+      version: '1.6.0',
+      catalog: '128 KO + 45 EN (173)',
       status: 'healthy',
       endpoints: [
         '/api/stats/collect',

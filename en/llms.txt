@@ -58,7 +58,7 @@
 - Baseline Output: Subscription vs. BYOK API Verdict: BYOK API saves $148.17/mo (74.1% cheaper than $200 plan) | Break-Even Daily Agent Volume: 70 tasks/day (1,529/mo · 35/day if uncached) | Monthly BYOK API Bill (with Cache): $51.83/mo ($103.95/mo uncached)
 - Query Parameters: `sub_price_usd, active_days, tasks_per_day, in_tokens_task, out_tokens_task, in_rate, out_rate, cache_hit_pct`
 
-## Korea Travel, Airport, Transit & Sightseeing Calculators (14)
+## Korea Travel, Airport, Transit & Sightseeing Calculators (15)
 
 ### [National Museum of Korea Late Entry & Hours Planner · Wed/Sat Night Opening | Haru Tools](https://minstar.github.io/haru-tools/en/museum-last-entry.html)
 - Deep-Link Template: `visit_date={visit_date}&arr_time={arr_time}&prep_min={prep_min}&per_gallery_min={per_gallery_min}&rest_move_min={rest_move_min}`
@@ -144,7 +144,13 @@
 - Baseline Output: Total Trip Fees Saved (FX + ATM + Data): 86,250 KRW saved (~$61.61 USD · 75.7% lower fees) | Total Friction Cost (Airport+Roaming → Smart): 114,000 KRW (~$81.43) → 27,750 KRW (~$19.82) | Airport FX + Global ATM Fee Cost: 30,000 KRW (~$21.43 · FX 22,800 + ATM 7,200 KRW)
 - Query Parameters: `trip_days, cash_budget_krw, airport_spread_pct, city_spread_pct, atm_withdrawals, roaming_day_krw, esim_total_krw`
 
-## Living, Renting & Shopping in Korea Calculators (20)
+### [Korea 2026–2027 Car Acquisition Tax, Bond Discount & Auto Loan Installment Calculator | Haru Tools](https://minstar.github.io/haru-tools/en/car-tax-installment.html)
+- Deep-Link Template: `vehicle_price={vehicle_price}&car_type={car_type}&bond_discount_pct={bond_discount_pct}&down_payment={down_payment}&loan_rate_pct={loan_rate_pct}&loan_months={loan_months}&extra_reg_fee={extra_reg_fee}`
+- Solves: Buying a 42M KRW passenger car in Korea with 12M down and a 48-month 5.2% loan requires 15,280,902 KRW upfront (2,672,720 acquisition tax + 458,182 bond + 150,000 fee) and 693,600 KRW/mo (3,292,800 interest; 48,573,702 all-in). Includes EV 1.4M, compact 750k, and multi-child tax reliefs.
+- Baseline Output: Upfront Cash & Monthly Loan Payment: Upfront 15,280,902 KRW · 693,600 KRW/mo (48 mo · All-in 48,573,702 KRW) | Net Car Acquisition Tax (After Relief): 2,672,720 KRW (Tax base 38,181,818 KRW × 7% · Relief 0 KRW) | Total Registration Costs (Tax + Bond + Fees): 3,280,902 KRW (Tax 2,672,720 + Bond 458,182 + Fees 150,000 KRW)
+- Query Parameters: `vehicle_price, car_type, bond_discount_pct, down_payment, loan_rate_pct, loan_months, extra_reg_fee`
+
+## Living, Renting & Shopping in Korea Calculators (22)
 
 ### [Korea Lump-Sum Fixed Deposit vs. Monthly Installment Savings Calculator · 13/24 Rule, Parking Yield & 1.4% Tax | Haru Tools](https://minstar.github.io/haru-tools/en/savings-pair.html)
 - Deep-Link Template: `dep_org={dep_org}&sav_org={sav_org}&monthly={monthly}&months={months}&dep_rate={dep_rate}&dep_bonus={dep_bonus}&sav_rate={sav_rate}&sav_bonus={sav_bonus}&wait_rate={wait_rate}&tax_rate={tax_rate}`
@@ -265,3 +271,15 @@
 - Solves: On a 400M KRW Korean mortgage (4.15%, 30yr), Equal P&I costs 1,944,413 KRW/mo (299.99M interest), Equal Principal cuts total interest by 50.3M KRW (249.69M), Graduated starts at 1,389,489 KRW/mo, and Stress DSR (+1.50%p) caps borrowing at 490.85M KRW on 85M income.
 - Baseline Output: Equal P&I Monthly Payment · Stress DSR: 1,944,413 KRW/mo · Stress DSR 32.6% (Within 40% cap) | Equal P&I Total Interest · Total Repaid: Interest 299,988,785 KRW · Total 699,988,785 KRW | Equal Principal (1st → Last · Interest): 1st 2,494,444 → Last 1,114,954 KRW (Int 249,691,667 KRW)
 - Query Parameters: `loan_amount, annual_rate, loan_years, grace_months, annual_income, stress_add_rate, other_debt_annual`
+
+### [Korea 2026–2027 Gift Tax & Marriage/Childbirth 300M KRW Exemption Calculator | Haru Tools](https://minstar.github.io/haru-tools/en/gift-tax-marriage.html)
+- Deep-Link Template: `gift_amount={gift_amount}&prior_gift_10yr={prior_gift_10yr}&donor_relation={donor_relation}&marriage_birth_ded={marriage_birth_ded}&gen_skip={gen_skip}&timely_filing={timely_filing}`
+- Solves: When Korean parents gift 200M KRW to an adult child with the 100M marriage/childbirth exemption (150M total) and 3% timely filing credit, gift tax drops from 19,400,000 to 4,850,000 KRW (saving 14,550,000 KRW). Splitting 150M from each side makes up to 300M KRW 100% tax-free.
+- Baseline Output: Final Gift Tax Payable (Effective Rate): 4,850,000 KRW (2.4% eff. · 14,550,000 KRW saved via Marriage/Birth) | Total Statutory Exemption Applied: 150,000,000 KRW (Base 50,000,000 + Marriage/Birth 100,000,000 KRW) | Taxable Base & Top Marginal Bracket: 50,000,000 KRW (10% bracket · 10-yr cumulative 200,000,000 KRW)
+- Query Parameters: `gift_amount, prior_gift_10yr, donor_relation, marriage_birth_ded, gen_skip, timely_filing`
+
+### [Korea 2026–2027 National Pension (NPS) Early (-30%) vs. Delayed (+36%) Break-Even Age Calculator | Haru Tools](https://minstar.github.io/haru-tools/en/nps-early-delayed.html)
+- Deep-Link Template: `base_monthly_nps={base_monthly_nps}&normal_start_age={normal_start_age}&early_years={early_years}&delay_years={delay_years}&target_age={target_age}&other_nhis_income_yr={other_nhis_income_yr}`
+- Solves: On a 1.3M KRW/mo Korean National Pension at age 65, claiming 5 years early (-30%, 910k/mo) breaks even with normal payout at age 76y 8m (76.7), while delaying 5 years (+36%, 1.768M/mo) breaks even at age 83y 11m (83.9) and reaches 318.24M by age 85—but crosses the 20M KRW NHIS Dependent cliff (21.22M/yr).
+- Baseline Output: Best Cumulative Strategy at Age 85: Delayed (+36%) 318,240,000 KRW (+6,240,000 vs Normal · NHIS >20M Alert) | Early Claiming (Age 60 · -30%): 910,000 KRW/mo · Age 85 Total 273,000,000 KRW (300 mo) | Normal Claiming (Age 65 · 100%): 1,300,000 KRW/mo · Age 85 Total 312,000,000 KRW (240 mo)
+- Query Parameters: `base_monthly_nps, normal_start_age, early_years, delay_years, target_age, other_nhis_income_yr`

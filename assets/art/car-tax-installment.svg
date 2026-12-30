@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="자동차 취등록세 7%·경차 4% 감면, 전기차 140만 원·다자녀 감면, 공채할인 및 원리금균등 할부 월 납입금 계산 일러스트">
+  <!-- Soft Cobalt Studio Backdrop -->
+  <rect x="22" y="24" width="340" height="288" rx="28" fill="#e4effa" opacity="0.9"/>
+  <circle cx="94" cy="92" r="50" fill="#cde1f5" opacity="0.74"/>
+  <circle cx="298" cy="242" r="52" fill="#cde1f5" opacity="0.58"/>
+  <path d="M46 92h292M46 164h292M46 236h292" stroke="#1a558b" stroke-width="1" opacity="0.14"/>
+
+  <!-- Top-Left Card: Vehicle Profile & EV / Compact Relief -->
+  <g transform="translate(36, 42)">
+    <rect x="0" y="0" width="152" height="122" rx="16" fill="#fafcff" stroke="#14283b" stroke-width="2.2"/>
+    <text x="14" y="22" fill="#14283b" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">VEHICLE · TAX</text>
+    <!-- EV Relief Badge -->
+    <rect x="96" y="9" width="44" height="18" rx="9" fill="#1a558b"/>
+    <text x="118" y="21" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="700">EV-1.4M</text>
+
+    <!-- Stylized Geometric Sedan Silhouette -->
+    <g transform="translate(18, 38)">
+      <path d="M12 36L24 14h52l18 16h14a8 8 0 0 1 8 8v12H4V42a6 6 0 0 1 6-6h2Z" fill="#1a558b" stroke="#14283b" stroke-width="2.2" stroke-linejoin="round"/>
+      <!-- Cabin Glass -->
+      <path d="M29 19h22v15H19l10-15Z" fill="#cde1f5" stroke="#14283b" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M56 19h18l12 15H56V19Z" fill="#e4effa" stroke="#14283b" stroke-width="1.6" stroke-linejoin="round"/>
+      <!-- Headlight Accent -->
+      <rect x="106" y="36" width="8" height="5" rx="2" fill="#f0b43c" stroke="#14283b" stroke-width="1.2"/>
+      <!-- Wheels -->
+      <circle cx="28" cy="51" r="10" fill="#14283b"/>
+      <circle cx="28" cy="51" r="4.5" fill="#fafcff"/>
+      <circle cx="90" cy="51" r="10" fill="#14283b"/>
+      <circle cx="90" cy="51" r="4.5" fill="#fafcff"/>
+    </g>
+    <line x1="14" y1="100" x2="138" y2="100" stroke="#14283b" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.5"/>
+    <text x="76" y="114" text-anchor="middle" fill="#1a558b" font-family="ui-monospace,Consolas,monospace" font-size="8.2" font-weight="700">VAT-EX BASE ÷ 1.1</text>
+  </g>
+
+  <!-- Bottom-Left Card: Tax & Bond Tiers -->
+  <g transform="translate(36, 174)">
+    <rect x="0" y="0" width="152" height="108" rx="14" fill="#ffffff" stroke="#14283b" stroke-width="2.2"/>
+    <text x="14" y="21" fill="#14283b" font-family="ui-monospace,Consolas,monospace" font-size="9.2" font-weight="700">TAX &amp; RELIEF CAPS</text>
+
+    <text x="14" y="42" fill="#1a558b" font-family="ui-monospace,Consolas,monospace" font-size="8.4" font-weight="700">SEDAN 7%</text>
+    <rect x="70" y="33" width="68" height="10" rx="5" fill="#e4effa" stroke="#14283b" stroke-width="1.3"/>
+    <rect x="70" y="33" width="64" height="10" rx="5" fill="#1a558b"/>
+
+    <text x="14" y="65" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="8.4" font-weight="700">EV -1.4M</text>
+    <rect x="70" y="56" width="68" height="10" rx="5" fill="#e2f4ed" stroke="#14283b" stroke-width="1.3"/>
+    <rect x="70" y="56" width="44" height="10" rx="5" fill="#2b9e78"/>
+
+    <text x="14" y="88" fill="#14283b" font-family="ui-monospace,Consolas,monospace" font-size="8.4" font-weight="700">MINI 4%</text>
+    <rect x="70" y="79" width="68" height="10" rx="5" fill="#fff6db" stroke="#14283b" stroke-width="1.3"/>
+    <rect x="70" y="79" width="24" height="10" rx="5" fill="#f0b43c"/>
+  </g>
+
+  <!-- Connector Arrow -->
+  <path d="M190 120h10" stroke="#1a558b" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 3"/>
+  <path d="M196 115l6 5-6 5" stroke="#1a558b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right Panel: All-In Acquisition & Auto Loan Statement -->
+  <g transform="translate(204, 42)">
+    <rect x="0" y="0" width="144" height="240" rx="16" fill="#fafcff" stroke="#14283b" stroke-width="2.4"/>
+    <!-- Dark Navy Header -->
+    <rect x="0" y="0" width="144" height="38" rx="16" fill="#14283b"/>
+    <rect x="0" y="22" width="144" height="16" fill="#14283b"/>
+    <circle cx="18" cy="19" r="4.5" fill="#8cc4ff"/>
+    <text x="30" y="23" fill="#fafcff" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700">AUTO · INSTALL</text>
+
+    <!-- Line Items -->
+    <text x="14" y="58" fill="#14283b" font-family="ui-monospace,Consolas,monospace" font-size="8.4" font-weight="700">ACQ TAX + BOND</text>
+    <text x="130" y="58" text-anchor="end" fill="#1a558b" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="700">3.28M</text>
+    <rect x="14" y="65" width="116" height="7" rx="3.5" fill="#cde1f5"/>
+    <rect x="14" y="65" width="62" height="7" rx="3.5" fill="#1a558b"/>
+
+    <text x="14" y="91" fill="#14283b" font-family="ui-monospace,Consolas,monospace" font-size="8.4" font-weight="700">UPFRONT CASH</text>
+    <text x="130" y="91" text-anchor="end" fill="#14283b" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="700">15.28M</text>
+    <rect x="14" y="98" width="116" height="7" rx="3.5" fill="#fff6db"/>
+    <rect x="14" y="98" width="82" height="7" rx="3.5" fill="#f0b43c"/>
+
+    <text x="14" y="124" fill="#14283b" font-family="ui-monospace,Consolas,monospace" font-size="8.4" font-weight="700">48M INTEREST</text>
+    <text x="130" y="124" text-anchor="end" fill="#d96b52" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="700">3.29M</text>
+    <rect x="14" y="131" width="116" height="7" rx="3.5" fill="#fcebe6"/>
+    <rect x="14" y="131" width="54" height="7" rx="3.5" fill="#d96b52"/>
+
+    <!-- Dashed Divider -->
+    <line x1="14" y1="154" x2="130" y2="154" stroke="#14283b" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.5"/>
+
+    <!-- Monthly Payment Highlight Box -->
+    <rect x="14" y="166" width="116" height="58" rx="10" fill="#1a558b" stroke="#14283b" stroke-width="1.8"/>
+    <text x="72" y="182" text-anchor="middle" fill="#cde1f5" font-family="ui-monospace,Consolas,monospace" font-size="8.2" font-weight="700">MONTHLY (5.2% · 48M)</text>
+    <text x="72" y="199" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="12.5" font-weight="700">693,600</text>
+    <text x="72" y="214" text-anchor="middle" fill="#ffe196" font-family="ui-monospace,Consolas,monospace" font-size="8.2" font-weight="700">ALL-IN 48.57M</text>
+  </g>
+
+  <!-- Brass Coin Stack Accent -->
+  <g>
+    <ellipse cx="196" cy="284" rx="14.5" ry="5.2" fill="#f0b43c" stroke="#14283b" stroke-width="2"/>
+    <ellipse cx="196" cy="276" rx="14.5" ry="5.2" fill="#f7cb68" stroke="#14283b" stroke-width="2"/>
+    <ellipse cx="196" cy="268" rx="14.5" ry="5.2" fill="#ffe196" stroke="#14283b" stroke-width="2"/>
+  </g>
+
+  <!-- Grounded Baseline -->
+  <line x1="32" y1="297" x2="352" y2="297" stroke="#14283b" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

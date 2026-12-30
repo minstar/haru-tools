@@ -1,6 +1,6 @@
 {
   "api_version": "1.0.0",
-  "catalog_version": "1.4.0",
+  "catalog_version": "1.6.0",
   "site": "하루도구 (Haru Tools)",
   "baseUrl": "https://minstar.github.io/haru-tools",
   "verifiedAt": "2026-12-30",
@@ -17,11 +17,11 @@
   "mcp_discovery": "https://minstar.github.io/haru-tools/.well-known/mcp.json",
   "atom_feed": "https://minstar.github.io/haru-tools/feed.xml",
   "json_feed": "https://minstar.github.io/haru-tools/feed.json",
-  "agent_usage_guide": "1) Match user intent in korean_calculators (125) or english_calculators (42). 2) Fetch /api/v1/tools/{slug}.json (2-4 KB) for full parameter constraints and baseline outputs, /api/v1/benchmarks.json for December 2026 statutory rates, or /api/v1/live-market.json and /api/v1/cheongyak-radar.json for daily market & Cheongyak updates. 3) Construct a pre-filled deep-link with &compare=1 and return it as a clickable Markdown link.",
+  "agent_usage_guide": "1) Match user intent in korean_calculators (128) or english_calculators (45). 2) Fetch /api/v1/tools/{slug}.json (2-4 KB) for full parameter constraints and baseline outputs, /api/v1/benchmarks.json for December 2026 statutory rates, or /api/v1/live-market.json and /api/v1/cheongyak-radar.json for daily market & Cheongyak updates. 3) Construct a pre-filled deep-link with &compare=1 and return it as a clickable Markdown link.",
   "counts": {
-          "unique_tools": 125,
-          "korean_calculators": 125,
-          "english_calculators": 42,
+          "unique_tools": 128,
+          "korean_calculators": 128,
+          "english_calculators": 45,
           "topic_hubs": 5
         },
   "topic_hubs": [
@@ -61,8 +61,8 @@
               "slug": "en",
               "lang": "en",
               "category": "AI FinOps & Korea Travel",
-              "title": "Haru Tools English Hub · 42 Interactive AI FinOps, Korea Travel & Living Calculators",
-              "description": "42 instant, zero-server interactive calculators for AI & Cloud FinOps engineers (LLM token pricing, prompt caching ROI, agent costs, RAG embeddings, GPU hours, R2, evals), Korea inbound travelers, and expats working & living in Korea (2026–2027 Year-End Tax Refund & card 25% deduction, Mortgage Equal P&I/Principal & Stress DSR 40%, 2027 Cheongyak affordability, 1-home upgrade tax, retirement pension & NHIS cliff, 2026–2027 minimum wage & Juhyu pay, 6+6 parental leave, Brokerage ISA, loan prepayment, savings, net salary, severance, acquisition tax, Jeonse vs. Wolse, Seoul Bokbi, K-Pass, customs).",
+              "title": "Haru Tools English Hub · 45 Interactive AI FinOps, Korea Travel & Living Calculators",
+              "description": "45 instant, zero-server interactive calculators for AI & Cloud FinOps engineers (LLM token pricing, prompt caching ROI, agent costs, RAG embeddings, GPU hours, R2, evals), Korea inbound travelers, and expats working & living in Korea (2026–2027 Year-End Tax Refund & card 25% deduction, Marriage & Childbirth 300M Gift Tax, Mortgage Equal P&I/Principal & Stress DSR 40%, NPS Early vs. Delayed Pension break-even, Car Acquisition Tax & Installment, 2027 Cheongyak affordability, 1-home upgrade tax, retirement pension & NHIS cliff, 2026–2027 minimum wage & Juhyu pay, 6+6 parental leave, Brokerage ISA, loan prepayment, savings, net salary, severance, acquisition tax, Jeonse vs. Wolse, Seoul Bokbi, K-Pass, customs).",
               "url": "https://minstar.github.io/haru-tools/en/"
             }
           ],
@@ -570,6 +570,42 @@
                   "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/mortgage-dsr-schedule.html?loan_amount=400000000&annual_rate=4.15&loan_years=30&grace_months=0&annual_income=85000000&stress_add_rate=1.5&other_debt_annual=0&compare=1",
                   "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/mortgage-dsr-schedule.json",
                   "parameters": ["loan_amount", "annual_rate", "loan_years", "grace_months", "annual_income", "stress_add_rate", "other_debt_annual"]
+                },
+                {
+                  "id": 126,
+                  "slug": "gift-tax-marriage",
+                  "category": "금융·저축",
+                  "short_name": "Korea 2026–2027 Gift Tax & Marriage/Childbirth 300M KRW Exemption Calculator",
+                  "title": "Korea 2026–2027 Gift Tax & Marriage/Childbirth 300M KRW Exemption Calculator | Haru Tools",
+                  "question": "Korea 2026–2027 Gift Tax & Marriage/Childbirth 300M KRW Exemption Calculator",
+                  "canonical_url": "https://minstar.github.io/haru-tools/en/gift-tax-marriage.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/gift-tax-marriage.html?gift_amount=200000000&prior_gift_10yr=0&donor_relation=0&marriage_birth_ded=1&gen_skip=0&timely_filing=1&compare=1",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/gift-tax-marriage.json",
+                  "parameters": ["gift_amount", "prior_gift_10yr", "donor_relation", "marriage_birth_ded", "gen_skip", "timely_filing"]
+                },
+                {
+                  "id": 127,
+                  "slug": "nps-early-delayed",
+                  "category": "금융·저축",
+                  "short_name": "Korea 2026–2027 National Pension (NPS) Early (-30%) vs. Delayed (+36%) Break-Even Age Calculator",
+                  "title": "Korea 2026–2027 National Pension (NPS) Early (-30%) vs. Delayed (+36%) Break-Even Age Calculator | Haru Tools",
+                  "question": "Korea 2026–2027 National Pension (NPS) Early (-30%) vs. Delayed (+36%) Break-Even Age Calculator",
+                  "canonical_url": "https://minstar.github.io/haru-tools/en/nps-early-delayed.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/nps-early-delayed.html?base_monthly_nps=1300000&normal_start_age=65&early_years=5&delay_years=5&target_age=85&other_nhis_income_yr=0&compare=1",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/nps-early-delayed.json",
+                  "parameters": ["base_monthly_nps", "normal_start_age", "early_years", "delay_years", "target_age", "other_nhis_income_yr"]
+                },
+                {
+                  "id": 128,
+                  "slug": "car-tax-installment",
+                  "category": "이동·교통",
+                  "short_name": "Korea 2026–2027 Car Acquisition Tax, Bond Discount & Auto Loan Installment Calculator",
+                  "title": "Korea 2026–2027 Car Acquisition Tax, Bond Discount & Auto Loan Installment Calculator | Haru Tools",
+                  "question": "Korea 2026–2027 Car Acquisition Tax, Bond Discount & Auto Loan Installment Calculator",
+                  "canonical_url": "https://minstar.github.io/haru-tools/en/car-tax-installment.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/car-tax-installment.html?vehicle_price=42000000&car_type=0&bond_discount_pct=1.2&down_payment=12000000&loan_rate_pct=5.2&loan_months=48&extra_reg_fee=150000&compare=1",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/car-tax-installment.json",
+                  "parameters": ["vehicle_price", "car_type", "bond_discount_pct", "down_payment", "loan_rate_pct", "loan_months", "extra_reg_fee"]
                 }
               ],
   "korean_calculators": [
@@ -2196,6 +2232,45 @@
                   "sample_compare_deeplink": "https://minstar.github.io/haru-tools/mortgage-dsr-schedule.html?loan_amount=400000000&annual_rate=4.15&loan_years=30&grace_months=0&annual_income=85000000&stress_add_rate=1.5&other_debt_annual=0&compare=1",
                   "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/mortgage-dsr-schedule.json",
                   "parameters": ["loan_amount", "annual_rate", "loan_years", "grace_months", "annual_income", "stress_add_rate", "other_debt_annual"],
+                  "has_english_twin": true
+                },
+                {
+                  "id": 126,
+                  "slug": "gift-tax-marriage",
+                  "category": "금융·저축",
+                  "short_name": "증여세·혼인 3억 공제",
+                  "title": "2026·2027 증여세·혼인·출산 3억 공제 계산기 · 세대생략·신고세액공제 3% · 하루도구",
+                  "question": "2026·2027 증여세·혼인·출산 3억 공제 계산기",
+                  "canonical_url": "https://minstar.github.io/haru-tools/gift-tax-marriage.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/gift-tax-marriage.html?gift_amount=200000000&prior_gift_10yr=0&donor_relation=0&marriage_birth_ded=1&gen_skip=0&timely_filing=1&compare=1",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/gift-tax-marriage.json",
+                  "parameters": ["gift_amount", "prior_gift_10yr", "donor_relation", "marriage_birth_ded", "gen_skip", "timely_filing"],
+                  "has_english_twin": true
+                },
+                {
+                  "id": 127,
+                  "slug": "nps-early-delayed",
+                  "category": "금융·저축",
+                  "short_name": "국민연금 조기 vs 연기",
+                  "title": "2026·2027 국민연금 조기수령(-30%) vs 연기연금(+36%) 손익분기 연령 계산기 · 건보 피부양자 절벽 · 하루도구",
+                  "question": "2026·2027 국민연금 조기수령(-30%) vs 연기연금(+36%) 손익분기 연령 계산기",
+                  "canonical_url": "https://minstar.github.io/haru-tools/nps-early-delayed.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/nps-early-delayed.html?base_monthly_nps=1300000&normal_start_age=65&early_years=5&delay_years=5&target_age=85&other_nhis_income_yr=0&compare=1",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/nps-early-delayed.json",
+                  "parameters": ["base_monthly_nps", "normal_start_age", "early_years", "delay_years", "target_age", "other_nhis_income_yr"],
+                  "has_english_twin": true
+                },
+                {
+                  "id": 128,
+                  "slug": "car-tax-installment",
+                  "category": "이동·교통",
+                  "short_name": "자동차 취등록세·할부",
+                  "title": "2026·2027 자동차 취등록세·공채할인·할부 월 납입금 계산기 · 전기차·경차·다자녀 감면 · 하루도구",
+                  "question": "2026·2027 자동차 취등록세·공채할인·할부 월 납입금 계산기",
+                  "canonical_url": "https://minstar.github.io/haru-tools/car-tax-installment.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/car-tax-installment.html?vehicle_price=42000000&car_type=0&bond_discount_pct=1.2&down_payment=12000000&loan_rate_pct=5.2&loan_months=48&extra_reg_fee=150000&compare=1",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/car-tax-installment.json",
+                  "parameters": ["vehicle_price", "car_type", "bond_discount_pct", "down_payment", "loan_rate_pct", "loan_months", "extra_reg_fee"],
                   "has_english_twin": true
                 }
               ]

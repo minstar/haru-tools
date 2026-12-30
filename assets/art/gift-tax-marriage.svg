@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="증여세 10년 기본공제 5,000만 원과 혼인·출산 추가공제 1억 원, 양가 분산 3억 무세금 및 자진신고 3% 세액공제 일러스트">
+  <!-- Soft Emerald Studio Backdrop -->
+  <rect x="22" y="24" width="340" height="288" rx="28" fill="#e2f4ed" opacity="0.9"/>
+  <circle cx="92" cy="88" r="50" fill="#cbe9de" opacity="0.72"/>
+  <circle cx="298" cy="244" r="52" fill="#cbe9de" opacity="0.58"/>
+  <path d="M46 92h292M46 164h292M46 236h292" stroke="#14684f" stroke-width="1" opacity="0.13"/>
+
+  <!-- Top-Left Card: Marriage & Childbirth 300M Split Exemption -->
+  <g transform="translate(36, 42)">
+    <rect x="0" y="0" width="150" height="126" rx="16" fill="#fafdfc" stroke="#142d26" stroke-width="2.2"/>
+    <text x="14" y="22" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">MARRIAGE · BIRTH</text>
+    <!-- Interlocking Wedding Rings Emblem -->
+    <circle cx="122" cy="18" r="6.5" stroke="#f0b43c" stroke-width="2.2"/>
+    <circle cx="131" cy="18" r="6.5" stroke="#14684f" stroke-width="2.2"/>
+
+    <!-- Two-Side Family Pillars -->
+    <rect x="14" y="34" width="56" height="50" rx="9" fill="#e2f4ed" stroke="#142d26" stroke-width="1.6"/>
+    <text x="42" y="51" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8.2" font-weight="700">SIDE A</text>
+    <text x="42" y="65" text-anchor="middle" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700">150M</text>
+    <text x="42" y="77" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="7.5" font-weight="700">50+100M</text>
+
+    <text x="75" y="64" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700">+</text>
+
+    <rect x="80" y="34" width="56" height="50" rx="9" fill="#fff6db" stroke="#142d26" stroke-width="1.6"/>
+    <text x="108" y="51" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8.2" font-weight="700">SIDE B</text>
+    <text x="108" y="65" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700">150M</text>
+    <text x="108" y="77" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="7.5" font-weight="700">50+100M</text>
+
+    <!-- 300M Tax-Free Banner Pill -->
+    <rect x="14" y="94" width="122" height="22" rx="11" fill="#14684f"/>
+    <text x="75" y="108" text-anchor="middle" fill="#fafdfc" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">COUPLE 300M · 0% TAX</text>
+  </g>
+
+  <!-- Bottom-Left Card: 10-Year Relationship Deduction Bars -->
+  <g transform="translate(36, 178)">
+    <rect x="0" y="0" width="150" height="104" rx="14" fill="#ffffff" stroke="#142d26" stroke-width="2.2"/>
+    <text x="14" y="21" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="9.2" font-weight="700">10-YR EXEMPTION</text>
+
+    <text x="14" y="42" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">SPOUSE</text>
+    <rect x="58" y="33" width="78" height="10" rx="5" fill="#e2f4ed" stroke="#142d26" stroke-width="1.3"/>
+    <rect x="58" y="33" width="78" height="10" rx="5" fill="#14684f"/>
+
+    <text x="14" y="64" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">ADULT</text>
+    <rect x="58" y="55" width="78" height="10" rx="5" fill="#fff6db" stroke="#142d26" stroke-width="1.3"/>
+    <rect x="58" y="55" width="38" height="10" rx="5" fill="#f0b43c"/>
+
+    <text x="14" y="86" fill="#d96b52" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">GEN+30%</text>
+    <rect x="58" y="77" width="78" height="10" rx="5" fill="#fcebe6" stroke="#142d26" stroke-width="1.3"/>
+    <rect x="58" y="77" width="52" height="10" rx="5" fill="#d96b52"/>
+  </g>
+
+  <!-- Connector Arrow -->
+  <path d="M188 122h11" stroke="#14684f" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 3"/>
+  <path d="M195 117l6 5-6 5" stroke="#14684f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right Panel: Gift Tax Filing Statement -->
+  <g transform="translate(202, 42)">
+    <rect x="0" y="0" width="146" height="240" rx="16" fill="#fafdfc" stroke="#142d26" stroke-width="2.4"/>
+    <!-- Dark Header -->
+    <rect x="0" y="0" width="146" height="38" rx="16" fill="#142d26"/>
+    <rect x="0" y="22" width="146" height="16" fill="#142d26"/>
+    <circle cx="18" cy="19" r="4.5" fill="#7be0b8"/>
+    <text x="30" y="23" fill="#fafdfc" font-family="ui-monospace,Consolas,monospace" font-size="10.2" font-weight="700">GIFT TAX · NTS</text>
+
+    <!-- Progressive Rate Ladder -->
+    <text x="14" y="58" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">BASE 10% (≤100M)</text>
+    <text x="132" y="58" text-anchor="end" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="700">5.00M</text>
+    <rect x="14" y="65" width="118" height="7" rx="3.5" fill="#cbe9de"/>
+    <rect x="14" y="65" width="42" height="7" rx="3.5" fill="#14684f"/>
+
+    <text x="14" y="91" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">STD 20% (NO EX.)</text>
+    <text x="132" y="91" text-anchor="end" fill="#d96b52" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="700">19.40M</text>
+    <rect x="14" y="98" width="118" height="7" rx="3.5" fill="#fcebe6"/>
+    <rect x="14" y="98" width="106" height="7" rx="3.5" fill="#d96b52"/>
+
+    <text x="14" y="124" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">TIMELY 3M CREDIT</text>
+    <text x="132" y="124" text-anchor="end" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="700">-3.0%</text>
+    <rect x="14" y="131" width="118" height="7" rx="3.5" fill="#fff6db"/>
+    <rect x="14" y="131" width="66" height="7" rx="3.5" fill="#f0b43c"/>
+
+    <!-- Dashed Divider -->
+    <line x1="14" y1="154" x2="132" y2="154" stroke="#142d26" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.5"/>
+
+    <!-- Final Payable & Tax Saved Box -->
+    <rect x="14" y="166" width="118" height="58" rx="10" fill="#14684f" stroke="#142d26" stroke-width="1.8"/>
+    <text x="73" y="182" text-anchor="middle" fill="#b7f0d8" font-family="ui-monospace,Consolas,monospace" font-size="8.2" font-weight="700">FINAL TAX (200M)</text>
+    <text x="73" y="199" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="12.5" font-weight="700">4,850,000</text>
+    <text x="73" y="214" text-anchor="middle" fill="#ffe196" font-family="ui-monospace,Consolas,monospace" font-size="8.2" font-weight="700">SAVE 14.55M KRW</text>
+  </g>
+
+  <!-- Brass Coin Stack Accent -->
+  <g>
+    <ellipse cx="194" cy="284" rx="15" ry="5.2" fill="#f0b43c" stroke="#142d26" stroke-width="2"/>
+    <ellipse cx="194" cy="276" rx="15" ry="5.2" fill="#f7cb68" stroke="#142d26" stroke-width="2"/>
+    <ellipse cx="194" cy="268" rx="15" ry="5.2" fill="#ffe196" stroke="#142d26" stroke-width="2"/>
+  </g>
+
+  <!-- Grounded Baseline -->
+  <line x1="32" y1="297" x2="352" y2="297" stroke="#142d26" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
