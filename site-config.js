@@ -4,14 +4,14 @@ window.HARU_SITE = {
   baseUrl: "https://minstar.github.io/haru-tools",
   customDomain: "",
   counterNamespace: "haru-tools-minstar-v1",
-  statsEndpoint: "",
+  statsEndpoint: "https://haru-tools-telemetry.minstar-haru.workers.dev",
   adsenseClient: "ca-pub-3115373189689319",
   adsenseAutoAds: true,
   adsenseSlots: {
-    postResult: "",
+    postResult: "4346586768",
     midContent: "",
     preRelated: "",
-    directoryMid: "",
+    directoryMid: "4346586768",
     hubMid: "",
     hubPreFaq: ""
   },

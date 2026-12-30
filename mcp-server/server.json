@@ -11,6 +11,12 @@
     "id": "1514685315",
     "subfolder": "mcp-server"
   },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://haru-tools-telemetry.minstar-haru.workers.dev/mcp"
+    }
+  ],
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "entrypoint": "mcp-server/index.mjs",
@@ -51,7 +57,8 @@
         "llmsFullTxt": "https://minstar.github.io/haru-tools/llms-full.txt",
         "englishLlmsTxt": "https://minstar.github.io/haru-tools/en/llms.txt",
         "toolsSchema": "https://minstar.github.io/haru-tools/tools.json",
-        "openApi": "https://minstar.github.io/haru-tools/openapi.json"
+        "openApi": "https://minstar.github.io/haru-tools/openapi.json",
+        "remoteMcp": "https://haru-tools-telemetry.minstar-haru.workers.dev/mcp"
       }
     }
   }

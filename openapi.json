@@ -9,6 +9,10 @@
           {
             "url": "https://minstar.github.io/haru-tools",
             "description": "Static GitHub Pages & URL-as-API Interactive Calculators"
+          },
+          {
+            "url": "https://haru-tools-telemetry.minstar-haru.workers.dev",
+            "description": "Edge Agent API Gateway & Remote Streamable HTTP MCP (/mcp)"
           }
         ],
   "paths": {

@@ -11,7 +11,9 @@
             "path": "mcp-server/",
             "repository_url": "https://github.com/minstar/haru-tools/tree/main/mcp-server",
             "transport": "stdio",
-            "runtime": "node"
+            "runtime": "node",
+            "remote_endpoint": "https://haru-tools-telemetry.minstar-haru.workers.dev/mcp",
+            "remote_transport": "streamable-http"
           },
   "skills": {
           "path": "skills/",
