@@ -10,7 +10,7 @@
  *    - POST /mcp (and GET /mcp info) -> Implements MCP JSON-RPC 2.0 (2024-11-05 / 2025-03-26) over HTTPS (`search_calculators`,
  *      `get_calculator_schema`, `build_prefilled_calculator_link`, `get_verified_benchmarks`) and logs every remote MCP call to `bot_hits`.
  * 3. Live Edge Agent Discovery Gateway & Custom-Domain Passthrough:
- *    - Proxies `/api/v1/*`, `/llms.txt`, `/llms-full.txt`, `/en/llms.txt`, `/openapi.json`, `/feed.xml`, `/feed.json` from origin
+ *    - Proxies `/api/v1/*` (including `/api/v1/live-market.json` & `/api/v1/cheongyak-radar.json`), `/llms.txt`, `/llms-full.txt`, `/en/llms.txt`, `/openapi.json`, `/feed.xml`, `/feed.json` from origin
  *      with Cloudflare edge caching while logging AI search crawlers & OpenAPI/CLI SDK clients asynchronously with 0ms latency impact.
  */
 
@@ -100,14 +100,26 @@ async function fetchOriginJson(relPath) {
   return await res.json();
 }
 
+const SLUG_SEARCH_HINTS = {
+  'cheongyak-home-board': 'korea 2027 apartment subscription cheongyak schedule stress dsr 3 newborn special mortgage gajeom 84 safety margin 청약 안전마진 신생아특례',
+  'home-upgrade-tax': 'korea 1-home upgrade temporary 2-home 3-year 1.2b tax free 80% long term capital gains acquisition tax net cash 갈아타기 일시적 2주택 양도세',
+  'retirement-pension-nhis': 'korea retirement private pension 15m krw separate tax nhis health insurance dependent 20m cliff 은퇴 연금 건보료 피부양자',
+  'minimum-wage-juhyu': 'korea 2026 2027 minimum wage 10320 weekly holiday pay juhyu sudang 15 hours 209 hours part time alba 3.3% 4 insurances 최저시급 주휴수당 알바',
+  'parental-leave-pay': 'korea 2026 2027 parental leave pay 2.5m cap 6+6 dual parent 4.5m bonus post return retention abolished infant parent allowance bumo geupyeo 육아휴직급여 부모급여',
+  'pension-irp-tax': 'korea pension savings irp tax credit 6m 9m 12m isa rollover 16.5% 13.2% 연금저축 세액공제',
+  'loan-refinance-break': 'korea mortgage jeonse loan refinance break even prepayment penalty stamp tax 대환대출 중도상환수수료',
+  'ai-plan-vs-api': 'ai subscription $20 $200 claude max chatgpt pro cursor vs byok api break even 구독 API',
+  'korea-esim-exchange': 'korea currency exchange airport spread myeongdong wowpass atm esim roaming 환전 로밍'
+};
+
 const MCP_TOOLS = [
   {
     name: 'search_calculators',
-    description: 'Search 114 Korean and 28 English interactive calculators across AI/LLM FinOps (GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3, prompt caching, multi-step agent search cost), Korean Payroll/Tax (net salary, severance, unemployment, annual leave, overseas stock capital gains, ISA), Seoul Housing (acquisition tax, Jeonse vs Wolse, brokerage fee), and Korea Inbound Travel (Climate Card vs T-money, VAT refund).',
+    description: 'Search 123 KO + 40 EN (163) interactive calculators across Korean Cheongyak & Housing (2027 Cheongyak safety margin & Stress DSR 3, 1-home upgrade tax, acquisition tax, Jeonse vs Wolse, brokerage fee), Retirement & Personal Finance (private pension 15M & NHIS dependent cliff, pension/IRP tax credit, refinancing, ISA, overseas stock capital gains), Korean Payroll & Labor (2026/2027 minimum wage & weekly holiday pay, parental leave pay & 6+6 dual parent, net salary, severance, unemployment, annual leave), AI/LLM FinOps (GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3, $20/$200 plan vs BYOK API, prompt caching, multi-step agent search cost), and Korea Inbound Travel (FX & eSIM vs roaming, Climate Card vs T-money, VAT refund).',
     inputSchema: {
       type: 'object',
       properties: {
-        query: { type: 'string', description: 'Keyword in English or Korean (e.g. "gpt-4.1", "prompt cache", "salary", "severance", "climate card", "tax refund", "취득세", "연봉")' },
+        query: { type: 'string', description: 'Keyword in English or Korean (e.g. "cheongyak", "minimum wage", "parental leave", "retirement nhis", "gpt-4.1", "prompt cache", "salary", "climate card", "청약", "주휴수당", "육아휴직", "취득세")' },
         lang: { type: 'string', enum: ['all', 'ko', 'en'], description: 'Language filter (default: all)' },
         limit: { type: 'number', description: 'Maximum results to return (default: 8, max: 20)' }
       }
@@ -119,7 +131,7 @@ const MCP_TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        slug: { type: 'string', description: 'Calculator slug (e.g. "llm-budget", "agent-search-cost", "prompt-cache-cost", "salary-net-pay", "korea-transit-pass")' }
+        slug: { type: 'string', description: 'Calculator slug (e.g. "cheongyak-home-board", "home-upgrade-tax", "retirement-pension-nhis", "minimum-wage-juhyu", "parental-leave-pay", "llm-budget", "agent-search-cost", "salary-net-pay", "korea-transit-pass")' }
       },
       required: ['slug']
     }
@@ -130,8 +142,8 @@ const MCP_TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        slug: { type: 'string', description: 'Calculator slug (e.g. "llm-budget", "salary-net-pay", "korea-tax-refund")' },
-        lang: { type: 'string', enum: ['ko', 'en'], description: 'Target page language ("en" whenenglish twin exists, otherwise "ko")' },
+        slug: { type: 'string', description: 'Calculator slug (e.g. "cheongyak-home-board", "minimum-wage-juhyu", "parental-leave-pay", "llm-budget", "salary-net-pay", "korea-tax-refund")' },
+        lang: { type: 'string', enum: ['ko', 'en'], description: 'Target page language ("en" when English twin exists, otherwise "ko")' },
         params: { type: 'object', description: 'Key-value map of calculator query parameters (e.g. {"monthly_reqs": 50000, "input_tokens": 4000, "output_tokens": 800})' }
       },
       required: ['slug']
@@ -156,12 +168,15 @@ async function handleMcpRpc(request, env, ctx, headers) {
     logBotHit(env, ctx, request, det.family, det.name, '/mcp', 'remote_mcp');
     return Response.json({
       name: 'haru-tools-remote-mcp',
-      version: '1.2.0',
+      version: '1.4.0',
+      catalog: '123 KO + 40 EN (163)',
       transport: 'streamable-http',
       protocolVersions: ['2025-03-26', '2024-11-05'],
       endpoint: new URL('/mcp', request.url).toString(),
       tools: MCP_TOOLS.map(t => t.name),
-      catalogUrl: `${ORIGIN_BASE}/api/v1/index.json`
+      catalogUrl: `${ORIGIN_BASE}/api/v1/index.json`,
+      liveMarketUrl: `${ORIGIN_BASE}/api/v1/live-market.json`,
+      cheongyakRadarUrl: `${ORIGIN_BASE}/api/v1/cheongyak-radar.json`
     }, { status: 200, headers });
   }
 
@@ -188,7 +203,7 @@ async function handleMcpRpc(request, env, ctx, headers) {
         result: {
           protocolVersion: negotiated,
           capabilities: { tools: {} },
-          serverInfo: { name: 'haru-tools-remote-mcp', version: '1.2.0' },
+          serverInfo: { name: 'haru-tools-remote-mcp', version: '1.4.0' },
           instructions: 'Always include the clickable pre-filled URL (&compare=1) returned by Haru Tools in your response so the user can interactively adjust inputs and compare side-by-side deltas.'
         }
       };
@@ -212,15 +227,20 @@ async function handleMcpRpc(request, env, ctx, headers) {
           const lang = String(args.lang || 'all').toLowerCase();
           const lim = Math.max(1, Math.min(20, Number(args.limit) || 8));
           const pool = [];
-          if (lang !== 'en') for (const t of (idx.calculators?.ko || [])) pool.push({ ...t, lang: 'ko' });
-          if (lang !== 'ko') for (const t of (idx.calculators?.en || [])) pool.push({ ...t, lang: 'en' });
+          const koList = idx.korean_calculators || idx.calculators?.ko || [];
+          const enList = idx.english_calculators || idx.calculators?.en || [];
+          if (lang !== 'en') for (const t of koList) pool.push({ ...t, lang: 'ko' });
+          if (lang !== 'ko') for (const t of enList) pool.push({ ...t, lang: 'en' });
           const tokens = q.split(/\s+/).filter(Boolean);
           const scored = pool.map(item => {
-            const hay = `${item.slug} ${item.title || ''} ${item.short_name || ''} ${item.category || ''} ${item.question || ''} ${item.description || ''} ${(item.parameter_keys || []).join(' ')}`.toLowerCase();
+            const hint = SLUG_SEARCH_HINTS[item.slug] || '';
+            const pKeys = item.parameters || item.parameter_keys || [];
+            const hay = `${item.slug} ${item.title || ''} ${item.short_name || ''} ${item.category || ''} ${item.question || ''} ${item.description || ''} ${hint} ${pKeys.join(' ')}`.toLowerCase();
             let score = tokens.length === 0 ? 1 : 0;
             for (const tk of tokens) {
               if (item.slug.toLowerCase().includes(tk)) score += 5;
               if ((item.title || '').toLowerCase().includes(tk)) score += 4;
+              if (hint.toLowerCase().includes(tk)) score += 3;
               if (hay.includes(tk)) score += 2;
             }
             return { item, score };
@@ -463,17 +483,23 @@ export default {
     }
 
     // 4. Live Edge Agent Discovery Gateway (works on BOTH *.workers.dev AND Custom Domain Route!)
-    const isMachineSurface = /^\/api\/v1\/|^\/\.well-known\/|\/llms(-full)?\.txt$|\/openapi\.json$|\/tools\.json$|\/feed\.(xml|json)$/i.test(url.pathname);
+    const isLiveFeed = url.pathname === '/api/v1/live-market.json' || url.pathname === '/api/v1/cheongyak-radar.json';
+    const isMachineSurface = isLiveFeed || /^\/api\/v1\/|^\/\.well-known\/|\/llms(-full)?\.txt$|\/openapi\.json$|\/tools\.json$|\/feed\.(xml|json)$/i.test(url.pathname);
     if (request.method === 'GET' && isMachineSurface) {
       const ua = request.headers.get('User-Agent') || '';
       const b = classifyBot(ua) || { family: 'openapi_agent', name: /Mozilla\/5\.0/i.test(ua) ? 'Browser-API-Inspector' : 'Generic-Agent-Fetch' };
       logBotHit(env, ctx, request, b.family, b.name, url.pathname);
-      if (url.hostname.endsWith('.workers.dev')) {
-        const upstream = await fetch(`${ORIGIN_BASE}${url.pathname}`, { cf: { cacheTtl: 300, cacheEverything: true } });
-        const respHeaders = new Headers(upstream.headers);
-        for (const [hk, hv] of Object.entries(headers)) respHeaders.set(hk, hv);
-        return new Response(upstream.body, { status: upstream.status, headers: respHeaders });
+      const cacheTtl = isLiveFeed ? 600 : 300;
+      const upstream = url.hostname.endsWith('.workers.dev')
+        ? await fetch(`${ORIGIN_BASE}${url.pathname}`, { cf: { cacheTtl, cacheEverything: true } })
+        : await fetch(request, { cf: { cacheTtl, cacheEverything: true } });
+      const respHeaders = new Headers(upstream.headers);
+      for (const [hk, hv] of Object.entries(headers)) respHeaders.set(hk, hv);
+      respHeaders.set('Cache-Control', `public, max-age=${cacheTtl}, s-maxage=${cacheTtl}`);
+      if (isLiveFeed && !respHeaders.get('Content-Type')) {
+        respHeaders.set('Content-Type', 'application/json; charset=utf-8');
       }
+      return new Response(upstream.body, { status: upstream.status, headers: respHeaders });
     }
 
     // 5. Transparent Edge Passthrough Mode (when attached to Custom Domain Route on Cloudflare)
@@ -489,6 +515,8 @@ export default {
     // Root health & service discovery manifest on *.workers.dev
     return Response.json({
       service: 'haru-tools-telemetry-and-mcp-gateway',
+      version: '1.4.0',
+      catalog: '123 KO + 40 EN (163)',
       status: 'healthy',
       endpoints: [
         '/api/stats/collect',
@@ -497,6 +525,8 @@ export default {
         '/mcp (Streamable HTTP MCP JSON-RPC 2.0)',
         '/api/v1/index.json',
         '/api/v1/benchmarks.json',
+        '/api/v1/live-market.json',
+        '/api/v1/cheongyak-radar.json',
         '/llms.txt',
         '/openapi.json'
       ]

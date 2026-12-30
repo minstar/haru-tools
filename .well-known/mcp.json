@@ -2,9 +2,9 @@
   "schema_version": "1.0",
   "name": "haru-tools",
   "display_name": "Haru Tools (하루도구) - URL-as-API Calculators & Statutory Benchmarks",
-  "version": "1.2.0",
+  "version": "1.4.0",
   "verified_at": "2026-12-30",
-  "description": "Zero-backend bilingual (121 KO / 38 EN) calculators and statutory benchmarks for Korean personal finance, payroll/severance/tax, Seoul housing, AI/Cloud FinOps (GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3), and Korea Inbound Travel. Exposes a zero-install remote Streamable HTTP MCP endpoint, a local stdio MCP server (mcp-server/), CLI Agent Skills (skills/), in-browser WebMCP tools (navigator.modelContext), and CORS-enabled JSON endpoints (/api/v1/).",
+  "description": "Zero-backend bilingual (123 KO / 40 EN) calculators and statutory benchmarks for Korean 2027 Cheongyak & Stress DSR 3, 1-home upgrade tax, retirement private pension & NHIS dependent cliff, personal finance, payroll/minimum wage & weekly holiday pay/parental leave 6+6/severance/tax, Seoul housing, AI/Cloud FinOps (GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3), and Korea Inbound Travel. Exposes a zero-install remote Streamable HTTP MCP endpoint, a local stdio MCP server (mcp-server/), CLI Agent Skills (skills/), in-browser WebMCP tools (navigator.modelContext), and CORS-enabled JSON endpoints (/api/v1/).",
   "homepage": "https://minstar.github.io/haru-tools/",
   "repository": "https://github.com/minstar/haru-tools",
   "mcp_server": {
@@ -33,6 +33,8 @@
   "discovery": {
            "api_index": "https://minstar.github.io/haru-tools/api/v1/index.json",
            "benchmarks": "https://minstar.github.io/haru-tools/api/v1/benchmarks.json",
+           "live_market": "https://minstar.github.io/haru-tools/api/v1/live-market.json",
+           "cheongyak_radar": "https://minstar.github.io/haru-tools/api/v1/cheongyak-radar.json",
            "tool_template": "https://minstar.github.io/haru-tools/api/v1/tools/{slug}.json",
            "llms_txt": "https://minstar.github.io/haru-tools/llms.txt",
            "llms_full_txt": "https://minstar.github.io/haru-tools/llms-full.txt",

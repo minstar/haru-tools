@@ -7,9 +7,9 @@
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-korea-travel.html",
   "has_english_twin": true,
   "ko": {
-        "title": "방한 면세 환급표 · 외국인 관광객 부가세 즉시·사후 환급 계산기 (Korea Tax Refund)",
+        "title": "2026·2027 방한 면세 환급표 · 외국인 관광객 부가세 즉시·사후 환급 계산기 (Korea Tax Refund)",
         "short_name": "방한 면세 환급표",
-        "question": "영수증마다 부가세 10%가 아니라 왜 구간별 환급액이 다를까요?",
+        "question": "2026·2027 한국 면세 환급, 영수증마다 부가세 10%가 아니라 왜 구간별 환급액이 다를까요?",
         "description": "방한 외국인 부가세 환급은 구간 정액표(건당 15,000원 최소·실효 3.3~7.5%)를 따르며, 즉시환급 한도(건당 100만 미만·누적 500만) 초과나 환급액 75,000원 이상 시 공항 세관 확인이 필수입니다. 영수증별 실수령액을 계산하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/korea-tax-refund.html",
         "url_template": "https://minstar.github.io/haru-tools/korea-tax-refund.html?r1={r1}&r2={r2}&r3={r3}&refund_mode={refund_mode}&prior_spent={prior_spent}&compare=1",
@@ -22,12 +22,12 @@
                     "환급 후 실질 지불 총액 · Net Paid: 318,500원 (결제 합계 337,000원)",
                     "한도·공항 절차 판정 · Limit & Customs: 매장 즉시 차감 결제 가능 (공항 별도 절차 없음 · Instant OK)"
                   ],
-        "citation_markdown": "[방한 면세 환급표 · 외국인 관광객 부가세 즉시·사후 환급 계산기 (Korea Tax Refund) - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/korea-tax-refund.html?r1=85000&r2=240000&r3=12000&refund_mode=0&prior_spent=0&compare=1)"
+        "citation_markdown": "[2026·2027 방한 면세 환급표 · 외국인 관광객 부가세 즉시·사후 환급 계산기 (Korea Tax Refund) - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/korea-tax-refund.html?r1=85000&r2=240000&r3=12000&refund_mode=0&prior_spent=0&compare=1)"
       },
   "en": {
-        "title": "Korea Tourist VAT Tax Refund Calculator · Instant Limit & 2026 Bracket Table | Haru Tools",
+        "title": "Korea Tourist VAT Tax Refund Calculator · Instant Limit & 2026–2027 Bracket Table | Haru Tools",
         "short_name": "Korea Tourist VAT Tax Refund Calculator",
-        "question": "Why isn’t your Korea tax refund a flat 10%—and how much will you get back?",
+        "question": "Why isn’t your 2026–2027 Korea tax refund a flat 10%—and how much will you get back?",
         "description": "Korea VAT refunds pay 3.3%–7.5% tiers (15k KRW min, not 10%), cap Instant Refund under 1M (5M/trip), and trigger Customs at 75k+ refund. Test your receipts.",
         "canonical_url": "https://minstar.github.io/haru-tools/en/korea-tax-refund.html",
         "url_template": "https://minstar.github.io/haru-tools/en/korea-tax-refund.html?r1={r1}&r2={r2}&r3={r3}&refund_mode={refund_mode}&prior_spent={prior_spent}&compare=1",
@@ -40,7 +40,7 @@
                     "Net Amount Paid: 318,500 KRW (out of 337,000 KRW gross)",
                     "Limit & Airport Procedure: Eligible for Instant Store Deduction (No airport kiosk step needed)"
                   ],
-        "citation_markdown": "[Korea Tourist VAT Tax Refund Calculator · Instant Limit & 2026 Bracket Table | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/korea-tax-refund.html?r1=85000&r2=240000&r3=12000&refund_mode=0&prior_spent=0&compare=1)"
+        "citation_markdown": "[Korea Tourist VAT Tax Refund Calculator · Instant Limit & 2026–2027 Bracket Table | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/korea-tax-refund.html?r1=85000&r2=240000&r3=12000&refund_mode=0&prior_spent=0&compare=1)"
       },
   "parameters": [
             {

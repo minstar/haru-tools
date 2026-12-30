@@ -1,7 +1,7 @@
 # 하루도구(Haru Tools) AI 에이전트 트래픽 획득 및 인용 극대화 기술 플레이북
 
-- **문서 버전**: `v1.3.0` (기준 검증일: `2026-12-30`)
-- **대상 아키텍처**: `$0` 정적 인프라 (`GitHub Pages + Fastly CDN + minstar.github.io 루트 도메인 브리지 + Zero-Cloudflare Abacus/GitHub Live Telemetry`) · `121개 한국어 도구 + 38개 영문(/en/) 도구 (총 159종) + 4대 의사결정 플레이북 허브 + /api/v1/ 정적 JSON API & 일일 실시간 그라운딩 피드(/api/v1/live-market.json, /api/v1/cheongyak-radar.json)`
+- **문서 버전**: `v1.4.0` (기준 검증일: `2026-12-30`)
+- **대상 아키텍처**: `$0` 정적 인프라 (`GitHub Pages + Fastly CDN + minstar.github.io 루트 도메인 브리지 + Zero-Cloudflare Abacus/GitHub Live Telemetry`) · `123개 한국어 + 40개 영문 (총 163종) + 4대 의사결정 플레이북 허브 + /api/v1/ 정적 JSON API & 일일 실시간 그라운딩 피드(/api/v1/live-market.json, /api/v1/cheongyak-radar.json)`
 - **수익화 및 전환 목표**: 다양한 클래스의 AI 에이전트가 하루도구를 **발견(Discover) → 검색·추출(Retrieve) → 신뢰·인용(Cite) → 파라미터가 프리필된 비교 딥링크(`?param=...&compare=1`)로 인간 사용자를 핸드오프(Handoff)**하여 유효 AdSense 노출(Viewable Impression)과 재방문 북마크·역링크 루프를 창출하도록 설계
 
 ---
@@ -30,7 +30,7 @@ flowchart LR
   end
 
   subgraph Surface["하루도구 $0 정적 디스커버리 표면"]
-    S1["SSR HTML + JSON-LD + Scenario Matrix\n(121 KO + 38 EN + 4 Hubs)"]
+    S1["SSR HTML + JSON-LD + Scenario Matrix\n(123 KO + 40 EN + 4 Hubs)"]
     S2["llms.txt / en/llms.txt\nskills/SKILL.md + mcp-server/"]
     S3["/api/v1/index.json · benchmarks.json\nlive-market.json · cheongyak-radar.json\n/api/v1/tools/{slug}.json (4~11 KB)"]
     S4[".well-known/ai-plugin.json & mcp.json\nopenapi.json (OpenAPI 3.1)"]
@@ -66,11 +66,11 @@ flowchart LR
 
 | 에이전트 클래스 | 대표 시스템 | 페치 방식 및 트렁케이션 한계 | 핵심 랭킹·선택 신호 | 하루도구 대응 아키텍처 (배포 완료) | 페이로드 크기 (실측) | Anti-Zero-Click 핸드오프 기제 |
 | --- | --- | --- | --- | --- | --- | --- |
-| **1. 소비자용 웹 검색 에이전트** | ChatGPT Search/Deep Research, Perplexity, Gemini Grounding, Claude Web Search, Copilot, Wrtn, Liner | 비-JS HTTP GET (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`), 상단 **32~64 KB** 청크 우선 색인 | BM25 키워드·수치 일치 + Dense 임베딩 유사도 + Cross-Encoder 답변성 + `dateModified` 최신성 | 159개 전체 계산기 정적 SSR(`#rows`, `#livevalue`), 다구간 `#scenarios` 표, 4대 허브, 한·영 `/en/` 분리(`hreflang`), `FAQPage`+`AssessAction` JSON-LD | 개별 HTML **16~38 KB** (트렁케이션 손실 0%) | 이산 기준표 인용 후 사용자 고유 변수 계산을 위해 `?param=val&compare=1` 맞춤 비교 링크 클릭 유도 |
-| **2. 코딩 및 자율 CLI 에이전트** | Claude Code, Codex, Cursor, Windsurf, Cline, Antigravity | `WebFetch`/`curl` (**46~100 KB** 잘림), GitHub 코드·토픽 검색, 로컬 MCP stdio, `SKILL.md` | 컨텍스트 효율성(토큰당 정보 밀도), 결정론적 파라미터 타입·범위 명세, CORS 에러 부재 | `llms.txt`, `en/llms.txt`, `skills/`, `mcp-server/`, `.well-known/mcp.json`, 일일 실시간 피드(`live-market.json`, `cheongyak-radar.json`), 단일 도구 전용 `/api/v1/tools/{slug}.json` (121개) | `mcp.json` **2.5 KB**, 개별 도구 API **4~11 KB** (<1,500 토큰) | `citation_markdown` 및 `interactive_features` 필드로 CLI 출력에 클릭 가능한 검증 링크 강제 삽입 |
+| **1. 소비자용 웹 검색 에이전트** | ChatGPT Search/Deep Research, Perplexity, Gemini Grounding, Claude Web Search, Copilot, Wrtn, Liner | 비-JS HTTP GET (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`), 상단 **32~64 KB** 청크 우선 색인 | BM25 키워드·수치 일치 + Dense 임베딩 유사도 + Cross-Encoder 답변성 + `dateModified` 최신성 | 163개 전체 계산기 정적 SSR(`#rows`, `#livevalue`), 다구간 `#scenarios` 표, 4대 허브, 한·영 `/en/` 분리(`hreflang`), `FAQPage`+`AssessAction` JSON-LD | 개별 HTML **16~38 KB** (트렁케이션 손실 0%) | 이산 기준표 인용 후 사용자 고유 변수 계산을 위해 `?param=val&compare=1` 맞춤 비교 링크 클릭 유도 |
+| **2. 코딩 및 자율 CLI 에이전트** | Claude Code, Codex, Cursor, Windsurf, Cline, Antigravity | `WebFetch`/`curl` (**46~100 KB** 잘림), GitHub 코드·토픽 검색, 로컬 MCP stdio, `SKILL.md` | 컨텍스트 효율성(토큰당 정보 밀도), 결정론적 파라미터 타입·범위 명세, CORS 에러 부재 | `llms.txt`, `en/llms.txt`, `skills/`, `mcp-server/`, `.well-known/mcp.json`, 일일 실시간 피드(`live-market.json`, `cheongyak-radar.json`), 단일 도구 전용 `/api/v1/tools/{slug}.json` (123개) | `mcp.json` **2.5 KB**, 개별 도구 API **4~11 KB** (<1,500 토큰) | `citation_markdown` 및 `interactive_features` 필드로 CLI 출력에 클릭 가능한 검증 링크 강제 삽입 |
 | **3. 워크플로 및 GPT Action 에이전트** | Custom GPT Actions, Dify, n8n, Zapier, Flowise, LangChain | OpenAPI 스키마 파싱 및 CORS REST `GET` (`application/json`) | 유효한 OpenAPI 3.1 규격, 무인증(`auth: none`), 명확한 `operationId` 및 쿼리 템플릿 | `.well-known/ai-plugin.json`, `openapi.json` (`open_{slug}`), `/api/v1/benchmarks.json`, `/api/v1/live-market.json`, `/api/v1/cheongyak-radar.json` | `ai-plugin.json` **2.0 KB**, `benchmarks.json` **54.7 KB** | 정적 JSON은 기준 상수·실시간 시세와 `deeplink_template`만 반환하므로 최종 계산 화면은 웹 딥링크로 핸드오프 |
 | **4. 인브라우저 및 OS 에이전트** | Chrome Gemini / WebMCP, OpenAI Operator, Claude Computer Use | 실사용자 브라우저 세션 내 DOM 트리·접근성 레이블 조작 또는 `navigator.modelContext` 호출 | 시맨틱 `<label>`-`<input data-param>` 매핑, `aria-live="polite"`, WebMCP 도구 스키마 | `tool.js` 내 `registerWebMcpTool()` (`calculate_{slug}` 자동 등록) + URL 쿼리 원샷 하이드레이션 | 추가 네트워크 **0 B** (`tool.js` 내장) | 실제 사용자 브라우저 뷰포트 안에서 실행되므로 AdSense `adsbygoogle.js`가 정상 로드되어 유효 노출 발생 |
-| **5. 피드·지식 어그리게이터** | Feedly, Inoreader, Planet/RSS 봇, IndexNow(Bing/Naver), GitHub Topics | 주기적 `feed.xml`/`feed.json`/`sitemap.xml` 폴링 및 IndexNow Push | RFC 4287 Atom 1.0 / JSON Feed 1.1 유효성, 고유 `<id>`, `<updated>`, 카테고리 태그 | `feed.xml`, `feed.json`, `sitemap.xml` (167 URL), `.github/workflows/indexnow-and-freshness.yml` 및 `minstar.github.io` 루트 브리지 | `feed.xml` **139.2 KB**, `feed.json` **168.2 KB** | 각 피드 엔트리에 `<link rel="related">`로 프리필 시나리오(`&compare=1`) URL 직접 내장 |
+| **5. 피드·지식 어그리게이터** | Feedly, Inoreader, Planet/RSS 봇, IndexNow(Bing/Naver), GitHub Topics | 주기적 `feed.xml`/`feed.json`/`sitemap.xml` 폴링 및 IndexNow Push | RFC 4287 Atom 1.0 / JSON Feed 1.1 유효성, 고유 `<id>`, `<updated>`, 카테고리 태그 | `feed.xml`, `feed.json`, `sitemap.xml` (171 URL), `.github/workflows/indexnow-and-freshness.yml` 및 `minstar.github.io` 루트 브리지 | `feed.xml` **139.2 KB**, `feed.json` **168.2 KB** | 각 피드 엔트리에 `<link rel="related">`로 프리필 시나리오(`&compare=1`) URL 직접 내장 |
 
 ### 1.1 소비자용 웹 검색·그라운딩 에이전트 (BM25 + Dense + Reranker + Freshness)
 
@@ -78,9 +78,9 @@ flowchart LR
    - 대부분의 실시간 검색 에이전트 렌더러는 지연 시간(Latency SLA < 1.5s)과 비용 때문에 Headless Chromium을 생략하고 Raw HTML만 파싱합니다.
    - 하루도구의 모든 계산기 HTML은 `<h1>`(질문형 제목) 직후 `.brief`의 `#livevalue`와 `<dl id="rows">`에 기본 시나리오 결과값(예: `우대 적용 후 적금 − 예금: -15,440원`, `작업 1건당 총원가: $0.1195`)을 정적 렌더링하고, 하단 `#reference`에 공식 산식표(`13/24 평잔 계수`, `O(N²) 누적 공식 N×sys + N(N+1)/2×obs`, `기후동행카드 1·2·3·5·7일권 요금`, `면세 최소 15,000원·세관 75,000원`)를 배치합니다.
    - 결과적으로 법령·단가 관련 구체 수치 질의(Exact-match BM25 높은 IDF 토큰)에서 일반 설명형 문서 대비 높은 초기 후보군(Top-50 Recall) 점수를 확보합니다.
-2. **한·영 이중 언어 벡터 분리 (`/en/` 38개 전략 도구)**:
+2. **한·영 이중 언어 벡터 분리 (`/en/` 40개 전략 도구)**:
    - 다국어 임베딩 모델(OpenAI `text-embedding-3`, Cohere, Google Gecko)에서 영어 질의(`"Claude prompt caching 5m vs 1h TTL break even hit rate"`, `"Seoul Climate Card tourist pass vs T-money AREX"`)가 한국어 전용 페이지와 매칭될 때 동일 언어 문서 대비 코사인 유사도가 평균 **0.08~0.15 하락**하여 Top-$k$ 컷오프에서 밀려납니다.
-   - 고단가 CPC 버티컬인 **AI/Cloud FinOps, 방한 외국인 여행(Korea Inbound Travel), 한국 급여·청약·은퇴·절세·주거 등 총 38종**을 순수 영문 DOM(`/en/*.html`), 영문 전용 색인(`/en/llms.txt`), 양방향 `hreflang`(`ko`, `en`, `x-default`)으로 분리함으로써 글로벌 개발자·방한 관광객·주한 외국인 에이전트 트래픽을 직접 포착합니다.
+   - 고단가 CPC 버티컬인 **AI/Cloud FinOps, 방한 외국인 여행(Korea Inbound Travel), 한국 급여·최저시급·육아휴직·청약·은퇴·절세·주거 등 총 40종**을 순수 영문 DOM(`/en/*.html`), 영문 전용 색인(`/en/llms.txt`), 양방향 `hreflang`(`ko`, `en`, `x-default`)으로 분리함으로써 글로벌 개발자·방한 관광객·주한 외국인 에이전트 트래픽을 직접 포착합니다.
 3. **Cross-Encoder 리랭킹 및 최신성(Freshness) 스코어링**:
    - 각 페이지 `<head>`의 JSON-LD `@graph`가 `WebApplication`(`potentialAction: AssessAction` + `urlTemplate`), `BreadcrumbList`, `FAQPage`(수치 근거가 포함된 Q&A)를 단일 그래프로 묶어 제공하므로 스니펫 추출기와 Answer-First 리랭커의 신뢰도 점수를 높입니다.
    - `<meta property="article:modified_time" content="2026-12-30">`, JSON-LD `"dateModified": "2026-12-30"`, 본문 `.verified-badge`가 일치하여 금융·세법·API 요금 질의에서 발생하는 구버전 감점(Temporal Decay Penalty)을 방지합니다.
@@ -183,7 +183,7 @@ AI 에이전트가 하루도구를 인용할 때 **"답변만 뺏기고 클릭�
 | 우선순위 | 대상 플랫폼 / 프로토콜 | 영향받는 하위 AI 에이전트 | 정확히 제출·설정할 항목 ($0) | 기대 효과 |
 | --- | --- | --- | --- | --- |
 | **P0** | **Bing Webmaster Tools + IndexNow** | **ChatGPT Search**, Microsoft Copilot, DuckDuckGo, Yahoo | `configure-site.ps1 -BingVerifyCode` 실행 → `sitemap.xml` 및 `feed.xml` 제출 → GitHub Actions IndexNow 활성화 | Bing 인덱싱 리드타임을 수주에서 **수분~24시간 이내**로 단축 (ChatGPT Search 즉각 반영) |
-| **P0** | **Google Search Console** | **Gemini Grounding**, Google AI Overviews, Perplexity(보조) | 도메인 속성(DNS TXT) 인증 → `sitemap.xml` 제출 → **4대 토픽 허브(`hub-*.html`) 및 `en/index.html` 우선 색인 요청** | 167개 전체 URL 크롤링 트리거 및 `FAQPage`/`WebApplication` 구조화 데이터 인식 |
+| **P0** | **Google Search Console** | **Gemini Grounding**, Google AI Overviews, Perplexity(보조) | 도메인 속성(DNS TXT) 인증 → `sitemap.xml` 제출 → **4대 토픽 허브(`hub-*.html`) 및 `en/index.html` 우선 색인 요청** | 171개 전체 URL 크롤링 트리거 및 `FAQPage`/`WebApplication` 구조화 데이터 인식 |
 | **P0** | **Naver Search Advisor (서치어드바이저)** | **뤼튼(Wrtn)**, 라이너(Liner), 네이버 Cue:/AI 브리핑 | 소유 확인 → `sitemap.xml` 및 **RSS/Atom 피드로 `feed.xml` 등록** | 한국어 생활금융·주거·여행 롱테일 질의의 국내 AI 에이전트 노출 확보 |
 | **P1** | **Brave Search Web Discovery / Ping** | **Claude Web Search**, Kagi, Brave Leo | Brave Search에서 도메인 루트 및 `/en/` 허브 검색·제출 + 공개 GitHub/Reddit 링크를 통한 크롤 유도 | 자체 독립 인덱스를 쓰는 Claude Web Search의 초기 발견 경로 개척 |
 
@@ -233,7 +233,7 @@ Perplexity, ChatGPT Search, Gemini는 신생 도메인 단독 페이지만으로
 
 | 측정 지표 | 데이터 소스 | 초기 4주 목표 | 12주 확장 목표 | 의사결정 트리거 |
 | --- | --- | --- | --- | --- |
-| **색인 완료 URL 비율** | Google Search Console + Bing Webmaster | 167개 중 **80%+** 색인 | **98%+** 색인 유지 | 미색인 페이지는 상위 토픽 허브(`hub-*.html`) 본문 문맥 링크 보강 |
+| **색인 완료 URL 비율** | Google Search Console + Bing Webmaster | 171개 중 **80%+** 색인 | **98%+** 색인 유지 | 미색인 페이지는 상위 토픽 허브(`hub-*.html`) 본문 문맥 링크 보강 |
 | **AI 에이전트 리퍼러 세션 비중** | GA4 `ai_agent_referral` + `Direct & deeplink_hydrated` | 전체 유입의 **15%+** | 전체 유입의 **30%+** | 유입 상위 에이전트(예: Perplexity vs ChatGPT)의 선호 문서 길이·표 포맷 분석 |
 | **프리필 딥링크 착지율** | `deeplink_hydrated / total_tool_views` | **20%+** | **40%+** | 낮을 경우 `llms.txt` 및 `/api/v1/` 내 `sample_deeplink` 노출 강화 |
 | **바이럴 마크다운/링크 복사율** | `(copy_markdown + copy_deeplink) / sessions` | **3.5%+** | **6.0%+** | 복사율이 높은 도구의 영어 트윈(`/en/`) 추가 확장 |

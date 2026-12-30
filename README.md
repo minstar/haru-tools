@@ -1,8 +1,8 @@
 # 하루도구 (Haru Tools)
 
-[도구 121개 둘러보기](https://minstar.github.io/haru-tools/) · [영문 도구 38개(EN)](https://minstar.github.io/haru-tools/en/) · [에이전트·방문자 통계 대시보드](https://minstar.github.io/haru-tools/stats.html) · [광고·스폰서 미디어킷](https://minstar.github.io/haru-tools/advertise.html) · [운영 및 개인정보·쿠키 안내](https://minstar.github.io/haru-tools/about.html) · [AI 에이전트 색인(llms.txt)](https://minstar.github.io/haru-tools/llms.txt) · [사이트맵](https://minstar.github.io/haru-tools/sitemap.xml)
+[도구 123개 둘러보기](https://minstar.github.io/haru-tools/) · [영문 도구 40개(EN)](https://minstar.github.io/haru-tools/en/) · [에이전트·방문자 통계 대시보드](https://minstar.github.io/haru-tools/stats.html) · [광고·스폰서 미디어킷](https://minstar.github.io/haru-tools/advertise.html) · [운영 및 개인정보·쿠키 안내](https://minstar.github.io/haru-tools/about.html) · [AI 에이전트 색인(llms.txt)](https://minstar.github.io/haru-tools/llms.txt) · [사이트맵](https://minstar.github.io/haru-tools/sitemap.xml)
 
-2027 청약 안전마진·상급지 갈아타기·은퇴연금·건보료, 금융·저축·연금·대환대출, 주거·취득세, 연봉·퇴직금·실업급여, AI·개발 비용(GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek·$200 구독 vs API), 방한 여행(환전·eSIM·기후동행·면세) 등 13개 주제를 **한국어 121개 + 영문 38개 인터랙티브 시뮬레이터 페이지(총 159종)**로 구성한 정적 웹 프로젝트입니다. 모든 도구는 개인 입력 수치를 서버로 전송하지 않고 브라우저에서 즉시 계산하며, **URL 쿼리 파라미터 프리필(Deep-Link)**과 **정적 기준표·초기 결과 프리렌더링(SSR)**을 지원해 사람과 AI 검색 에이전트 모두 정확하게 탐색하고 활용할 수 있습니다.
+2027 청약 안전마진·상급지 갈아타기·은퇴연금·건보료, 금융·저축·연금·대환대출, 주거·취득세, 최저시급·주휴수당·육아휴직·연봉·퇴직금·실업급여, AI·개발 비용(GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek·$200 구독 vs API), 방한 여행(환전·eSIM·기후동행·면세) 등 13개 주제를 **한국어 123개 + 영문 40개 인터랙티브 시뮬레이터 페이지(총 163종)**로 구성한 정적 웹 프로젝트입니다. 모든 도구는 개인 입력 수치를 서버로 전송하지 않고 브라우저에서 즉시 계산하며, **URL 쿼리 파라미터 프리필(Deep-Link)**과 **정적 기준표·초기 결과 프리렌더링(SSR)**을 지원해 사람과 AI 검색 에이전트 모두 정확하게 탐색하고 활용할 수 있습니다.
 
 ## GitHub Pages + 커스텀 도메인 + Google AdSense 원클릭 설정 (초기 비용 0원)
 
@@ -22,7 +22,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configure-site.ps1 -Domain "�
 - [청약·갈아타기·전월세 주거 플레이북 (16선)](https://minstar.github.io/haru-tools/hub-housing-living.html)
 - [AI·클라우드 FinOps 원가 플레이북 (8선)](https://minstar.github.io/haru-tools/hub-ai-finops.html)
 - [방한·국내 여행 교통·환급 플레이북 (11선)](https://minstar.github.io/haru-tools/hub-korea-travel.html)
-- [English Calculators Hub — AI FinOps, Korea Travel, Payroll & Living (38 Tools)](https://minstar.github.io/haru-tools/en/) · [en/llms.txt](https://minstar.github.io/haru-tools/en/llms.txt)
+- [English Calculators Hub — AI FinOps, Korea Travel, Payroll & Living (40 Tools)](https://minstar.github.io/haru-tools/en/) · [en/llms.txt](https://minstar.github.io/haru-tools/en/llms.txt)
 
 ## AI 에이전트·개발자 연동 생태계 (Zero-Cost Agentic Discovery)
 
@@ -33,7 +33,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configure-site.ps1 -Domain "�
 - **무의존성 로컬 & 원격 MCP 서버**: `node mcp-server/index.mjs` ([mcp-server/README.md](mcp-server/README.md) 및 [SUBMISSION-KIT.md](mcp-server/SUBMISSION-KIT.md))
 - **에이전트 유입 분석 플레이북**: [docs/AGENT-ACQUISITION-PLAYBOOK.md](docs/AGENT-ACQUISITION-PLAYBOOK.md)
 
-## 분야별 바로가기 (121편)
+## 분야별 바로가기 (123편)
 
 ### 금융·저축 (19)
 
@@ -156,7 +156,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configure-site.ps1 -Domain "�
 - [직구 반품표 · 해외 구매와 반품 비용](https://minstar.github.io/haru-tools/return-cost.html)
 - [바짓단 수첩 · 겨울 바지 실측 수첩](https://minstar.github.io/haru-tools/winter-pants.html)
 
-### 일·학습 (11)
+### 일·학습 (13)
 
 - [시험과 지원 사이 · 자격시험과 지원 마감](https://minstar.github.io/haru-tools/exam-dates.html)
 - [저녁 수업길 · 퇴근 후 수업 도착표](https://minstar.github.io/haru-tools/after-work.html)
@@ -169,6 +169,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configure-site.ps1 -Domain "�
 - [퇴직금 정산서 · 3개월 평균임금·상여금·통상임금 하한 반영 퇴직금 계산기](https://minstar.github.io/haru-tools/severance-pay.html)
 - [구직급여 달력 · 실업급여 1일 상·하한액과 연령·가입기간별 총수령액](https://minstar.github.io/haru-tools/unemployment-benefit.html)
 - [연차수당 수첩 · 근속연수별 발생 연차와 통상임금 기준 미사용 연차수당](https://minstar.github.io/haru-tools/annual-leave-pay.html)
+- [최저시급·주휴수당 명세서 · 2026·2027 최저시급(10,320원)·주 15시간 주휴수당·월 209시간·4대보험 vs 3.3% 실수령](https://minstar.github.io/haru-tools/minimum-wage-juhyu.html)
+- [육아휴직급여·6+6 맞돌봄 계산기 · 월 250만 상한·사후지급금 폐지(100% 즉시지급)·6+6 최대 450만·부모급여 합산](https://minstar.github.io/haru-tools/parental-leave-pay.html)
 
 ### AI·개발 (8)
 

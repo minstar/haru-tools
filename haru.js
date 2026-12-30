@@ -87,6 +87,7 @@ if($('#cards')){
    else{
      for(const [n,rx] of SEARCH_ENGINES){if(rx.test(src)){channel='search_engine';sourceName=n;break;}}
      if(channel==='direct'){for(const [n,rx] of COMMUNITIES){if(rx.test(src)){channel='community';sourceName=n;break;}}}
+     if(channel==='direct' && !document.referrer && [...sp.keys()].filter(k=>!/^(utm_|ref$|source$|fbclid$|gclid$)/i.test(k)).length>=1){channel='dark_agent_deeplink';sourceName='dark_app_or_cli';}
      if(channel==='direct' && src){channel='referral';sourceName=src.replace(/^https?:\/\//,'').split('/')[0].slice(0,40);}
    }
  }
@@ -126,6 +127,7 @@ if($('#cards')){
            if(channel!=='internal_nav')keys.push('ext_total','src_'+sourceName);
            if(isEn)keys.push('en_total');
            if(['web_ai_agent','dark_agent_deeplink'].includes(channel))keys.push('ai_total','d_ai_'+dayKey);
+           if(channel==='dark_agent_deeplink')keys.push('dark_total');
          }
          for(const k of keys){
            const sk=String(k).replace(/[^a-zA-Z0-9_-]/g,'_').slice(0,60);
@@ -194,7 +196,7 @@ if($('#cards')){
      const left=make('div','');
      left.append(
        make('span',isEn?'DIRECT CATEGORY SPONSORSHIP · MEDIA KIT':'카테고리 스폰서 배너 · 실시간 미디어킷','sp-tag'),
-       make('strong',isEn?'Reach high-intent users & AI-referred sessions across 150 interactive calculators':'150개 인터랙티브 계산기 & 4대 플레이북 허브의 고관여 의사결정 사용자에게 도달하세요'),
+       make('strong',isEn?'Reach high-intent users & AI-referred sessions across 163 interactive calculators':'163개 인터랙티브 계산기 & 4대 플레이북 허브의 고관여 의사결정 사용자에게 도달하세요'),
        make('span',isEn?'Zero-cookie contextual sponsorship · Live verified traffic & AI agent telemetry':'쿠키 무사용 문맥 광고 · 실시간 검증된 에이전트·방문자 DB 지표를 투명하게 공개합니다')
      );
      const btn=make('a',isEn?'Advertise · Live Media Kit →':'광고·스폰서 미디어킷 →','sp-btn');

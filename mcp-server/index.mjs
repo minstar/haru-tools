@@ -6,7 +6,7 @@
  * built-in Node.js modules (node:fs, node:path, node:readline, node:url).
  *
  * Data sources:
- *   - ../tools.json          (108 Korean + English interactive calculator schemas)
+ *   - ../tools.json          (123 KO + 40 EN = 163 interactive calculator schemas)
  *   - ../data/benchmarks.json (Verified December 2026 statutory & FinOps benchmarks)
  *   - ../site.config.json    (Base URL & custom domain resolution)
  *   - Remote HTTPS fallback via HARU_BASE_URL or site.config.json baseUrl
@@ -18,7 +18,7 @@ import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
 
 const SERVER_NAME = 'haru-tools-mcp';
-const SERVER_VERSION = '1.0.0';
+const SERVER_VERSION = '1.4.0';
 const DEFAULT_BASE_URL = 'https://minstar.github.io/haru-tools';
 const SUPPORTED_PROTOCOLS = ['2024-11-05', '2025-03-26', '2025-06-18'];
 
@@ -127,7 +127,7 @@ function normalizeCatalog(raw, baseUrl) {
   }
 
   return {
-    verifiedAt: raw.verifiedAt || '2026-12-29',
+    verifiedAt: raw.verifiedAt || '2026-12-30',
     site: raw.site || '하루도구 (Haru Tools)',
     baseUrl,
     koTools,
@@ -251,6 +251,8 @@ const SLUG_ENGLISH_HINTS = {
   'loan-refinance-break': 'korea mortgage jeonse loan refinancing break even prepayment penalty 1095 days stamp tax injise',
   'ai-plan-vs-api': 'ai flat subscription $20 $100 $200 claude max chatgpt pro cursor vs byok api prompt cache break even',
   'korea-esim-exchange': 'south korea currency exchange incheon airport spread vs myeongdong wowpass wise global atm fee esim roaming',
+  'minimum-wage-juhyu': 'korea 2026 2027 minimum wage 10320 weekly holiday pay juhyu sudang 15 hours 209 hours part time alba 3.3% 4 insurances',
+  'parental-leave-pay': 'korea 2026 2027 parental leave pay 2.5m cap 6+6 dual parent 4.5m bonus post return retention abolished infant parent allowance bumo geupyeo',
   'salary-net-pay': 'korea net salary take home pay 4 social insurances national pension nhis expat 19% flat tax 200k meal shield',
   'severance-pay': 'korea statutory severance pay twejikgeum 3 month average wage ordinary wage floor retirement tax irp',
   'unemployment-benefit': 'korea unemployment benefit job seeker allowance 66000 cap 64192 floor employment insurance days',
@@ -718,7 +720,7 @@ const TOOL_DEFINITIONS = [
   {
     name: 'search_calculators',
     description:
-      'Search Haru Tools (하루도구) interactive calculators (108 Korean + English tools covering Korean finance/tax/100M deposit protection/housing, AI & LLM FinOps, and South Korea inbound travel) by keyword, topic, or language. Returns matching slugs, parameter schemas, baseline results, and URL deep-link templates.',
+      'Search Haru Tools (하루도구) interactive calculators (123 Korean + 40 English = 163 tools covering Korean Cheongyak/housing, retirement & NHIS, finance/tax/100M deposit protection, payroll/minimum wage/parental leave, AI & LLM FinOps, and South Korea inbound travel) by keyword, topic, or language. Returns matching slugs, parameter schemas, baseline results, and URL deep-link templates.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -850,7 +852,7 @@ const RESOURCE_DEFINITIONS = [
   {
     uri: 'haru://llms/ko',
     name: 'Haru Tools Korean Full Directory Index (llms.txt)',
-    description: 'Korean 108-calculator directory index and parameter list across 13 topics.',
+    description: 'Korean 123-calculator directory index and parameter list across 13 topics.',
     mimeType: 'text/plain'
   }
 ];

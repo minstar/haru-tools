@@ -5,7 +5,7 @@ window.HARU_SITE = {
   customDomain: "",
   counterNamespace: "haru-tools-minstar-v1",
   statsEndpoint: "",
-  adsenseClient: "",
+  adsenseClient: "ca-pub-3115373189689319",
   adsenseAutoAds: true,
   adsenseSlots: {
     postResult: "",

@@ -1,0 +1,141 @@
+{
+  "id": 123,
+  "slug": "parental-leave-pay",
+  "verified_at": "2026-12-30",
+  "verified_month": "2026-12",
+  "category": "일·학습",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": true,
+  "ko": {
+        "title": "2026·2027 육아휴직 급여(상한 250만·사후지급금 폐지)·6+6 부모육아휴직제·부모급여 합산 계산기 · 하루도구",
+        "short_name": "2026·2027 육아휴직·6+6 부모급여 계산기",
+        "question": "2026·2027 육아휴직 급여와 6+6 부모육아휴직제·부모급여 비과세 실수령 계산기",
+        "description": "맞벌이 부부(통상임금 380만·340만 원)가 6+6 부모육아휴직제(12+6개월)와 만 0세 부모급여·아동수당을 합산하면 사후지급금 0% 전액 즉시 지급으로 비과세 총 60,100,000원(6+6 추가 수혜 +1,030만 원)을 받습니다. 내 육아휴직 급여를 계산하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/parental-leave-pay.html",
+        "url_template": "https://minstar.github.io/haru-tools/parental-leave-pay.html?ordinary_wage_a={ordinary_wage_a}&leave_months_a={leave_months_a}&scheme_mode={scheme_mode}&ordinary_wage_b={ordinary_wage_b}&leave_months_b={leave_months_b}&child_age_tier={child_age_tier}&compare=1",
+        "query_template": "ordinary_wage_a={ordinary_wage_a}&leave_months_a={leave_months_a}&scheme_mode={scheme_mode}&ordinary_wage_b={ordinary_wage_b}&leave_months_b={leave_months_b}&child_age_tier={child_age_tier}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/parental-leave-pay.html?ordinary_wage_a=3800000&leave_months_a=12&scheme_mode=1&ordinary_wage_b=3400000&leave_months_b=6&child_age_tier=0&compare=1",
+        "default_results": [
+                    "부부 합산 육아휴직·부모급여 실수령 총액: 60,100,000원 (비과세 · 월평균 5,008,333원)",
+                    "육아휴직 급여 합계 (사후지급금 0% 전액): 46,900,000원 (본인 28,700,000원 + 배우자 18,200,000원)",
+                    "본인 육아휴직 수령액 (100% 즉시 지급): 28,700,000원 (12개월 · 월 최대 3,800,000원)",
+                    "배우자 육아휴직 수령액: 18,200,000원 (6개월 · 월 최대 3,400,000원)",
+                    "6+6 부모육아휴직제 추가 수혜액: +10,300,000원 추가 수령 (공통 6개월 6+6 상한 적용)",
+                    "부모급여 · 아동수당 합산 (비과세 현금): 13,200,000원 (월 1,100,000원 × 12개월)"
+                  ],
+        "citation_markdown": "[2026·2027 육아휴직 급여(상한 250만·사후지급금 폐지)·6+6 부모육아휴직제·부모급여 합산 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/parental-leave-pay.html?ordinary_wage_a=3800000&leave_months_a=12&scheme_mode=1&ordinary_wage_b=3400000&leave_months_b=6&child_age_tier=0&compare=1)"
+      },
+  "en": {
+        "title": "Korea Parental Leave Pay & 6+6 Dual-Parent Bonus Calculator (2026–2027) · Up to 4.5M/mo + Infant Allowance | Haru Tools",
+        "short_name": "Korea Parental Leave Pay & 6+6 Dual-Parent Bonus Calculator (2026–2027)",
+        "question": "Calculate Korea’s 2026–2027 Parental Leave Pay, 6+6 Dual-Parent Bonus, and Tax-Free Infant Allowance",
+        "description": "Under Korea's 2025–2027 Employment Insurance reform (0% post-return retention, tax-free), dual-income parents (3.8M & 3.4M KRW wages) using 6+6 Parental Leave (12+6 mos) plus Age 0 Infant Allowance receive 60,100,000 KRW total—including +10.3M KRW extra from 6+6.",
+        "canonical_url": "https://minstar.github.io/haru-tools/en/parental-leave-pay.html",
+        "url_template": "https://minstar.github.io/haru-tools/en/parental-leave-pay.html?ordinary_wage_a={ordinary_wage_a}&leave_months_a={leave_months_a}&scheme_mode={scheme_mode}&ordinary_wage_b={ordinary_wage_b}&leave_months_b={leave_months_b}&child_age_tier={child_age_tier}&compare=1",
+        "query_template": "ordinary_wage_a={ordinary_wage_a}&leave_months_a={leave_months_a}&scheme_mode={scheme_mode}&ordinary_wage_b={ordinary_wage_b}&leave_months_b={leave_months_b}&child_age_tier={child_age_tier}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/parental-leave-pay.html?ordinary_wage_a=3800000&leave_months_a=12&scheme_mode=1&ordinary_wage_b=3400000&leave_months_b=6&child_age_tier=0&compare=1",
+        "default_results": [
+                    "Combined Tax-Free Leave + Infant Cash: 60,100,000 KRW (Tax-free · avg 5,008,333 KRW/mo)",
+                    "Total Parental Leave Pay (0% Retention): 46,900,000 KRW (Parent A 28,700,000 KRW + Parent B 18,200,000 KRW)",
+                    "Parent A Total Leave Pay (100% Upfront): 28,700,000 KRW (12 mos · up to 3,800,000 KRW/mo)",
+                    "Parent B Total Leave Pay: 18,200,000 KRW (6 mos · up to 3,400,000 KRW/mo)",
+                    "Extra Cash from 6+6 Dual-Parent Bonus: +10,300,000 KRW extra (6 shared 6+6 mos)",
+                    "Infant Parent + Child Allowance (Tax-Free): 13,200,000 KRW (1,100,000 KRW/mo × 12 mos)"
+                  ],
+        "citation_markdown": "[Korea Parental Leave Pay & 6+6 Dual-Parent Bonus Calculator (2026–2027) · Up to 4.5M/mo + Infant Allowance | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/parental-leave-pay.html?ordinary_wage_a=3800000&leave_months_a=12&scheme_mode=1&ordinary_wage_b=3400000&leave_months_b=6&child_age_tier=0&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "ordinary_wage_a",
+              "type": "number",
+              "default": "3800000",
+              "unit": "원",
+              "label": "본인 월 통상임금",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Parent A monthly ordinary wage",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 1,
+              "param": "leave_months_a",
+              "type": "number",
+              "default": "12",
+              "unit": "개월",
+              "label": "본인 육아휴직 사용 개월수",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Parent A leave duration",
+              "unit_en": "mos"
+            },
+            {
+              "index": 2,
+              "param": "scheme_mode",
+              "type": "select",
+              "default": "1",
+              "unit": "",
+              "label": "적용 제도 선택 (일반 단독 vs 6+6 부모육아휴직제)",
+              "options": "0=일반 단독 육아휴직 · 1~3개월 250만 / 4~6개월 200만 / 7개월+ 160만, 1=6+6 부모육아휴직제 · 생후 18개월 내 최대 월 450만",
+              "label_en": "Parental leave scheme",
+              "options_en": "0=Standard Solo Leave · 2.5M (1–3m) / 2.0M (4–6m) / 1.6M (7m+), 1=6+6 Dual-Parent Bonus · Up to 4.5M/mo within 18 mos of birth"
+            },
+            {
+              "index": 3,
+              "param": "ordinary_wage_b",
+              "type": "number",
+              "default": "3400000",
+              "unit": "원",
+              "label": "배우자 월 통상임금",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Parent B monthly ordinary wage",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 4,
+              "param": "leave_months_b",
+              "type": "number",
+              "default": "6",
+              "unit": "개월",
+              "label": "배우자 육아휴직 개월수 (0=단독)",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Parent B leave duration (0=solo)",
+              "unit_en": "mos"
+            },
+            {
+              "index": 5,
+              "param": "child_age_tier",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "자녀 연령별 부모급여·아동수당 합산",
+              "options": "0=만 0세 · 부모급여 월 100만+아동수당 10만, 1=만 1세 · 부모급여 월 50만+아동수당 10만, 2=만 2세 이상 · 부모급여 제외",
+              "label_en": "Child age tier (Parent + Child Allowance)",
+              "options_en": "0=Age 0 · 1.0M Parent + 100k Child Allowance, 1=Age 1 · 500k Parent + 100k Child Allowance, 2=Age 2+ · Leave pay only"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

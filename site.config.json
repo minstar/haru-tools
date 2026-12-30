@@ -10,9 +10,9 @@
     "verifiedMonth":  "2026-12",
     "counterNamespace":  "haru-tools-minstar-v1",
     "statsEndpoint":  "",
-    "adsenseClient":  "",
+    "adsenseClient":  "ca-pub-3115373189689319",
     "adsenseAutoAds":  true,
-    "adsensePublisherId":  "",
+    "adsensePublisherId":  "pub-3115373189689319",
     "adsenseSlots":  {
                          "postResult":  "",
                          "midContent":  "",

@@ -1,0 +1,152 @@
+{
+  "id": 122,
+  "slug": "minimum-wage-juhyu",
+  "verified_at": "2026-12-30",
+  "verified_month": "2026-12",
+  "category": "일·학습",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/",
+  "has_english_twin": true,
+  "ko": {
+        "title": "2026·2027 최저임금·주휴수당·209시간 월급 실수령 계산기 · 주 15시간 조건·3.3% vs 4대보험 비교 · 하루도구",
+        "short_name": "2026·2027 최저임금·주휴수당 계산기",
+        "question": "시급과 주간 근로시간으로 주휴수당, 209시간 월급, 4대보험 vs 3.3% 실수령액 계산하기",
+        "description": "2026 최저시급 10,320원으로 주 20시간 근무 시 주휴수당(주 41,280원·월 179,362원)이 붙어 실질 시급 12,384원, 월 세전 1,076,170원·4대보험 실수령 975,602원입니다. 주 15시간 조건과 209시간 월급·3.3% 공제를 바로 계산하세요.",
+        "canonical_url": "https://minstar.github.io/haru-tools/minimum-wage-juhyu.html",
+        "url_template": "https://minstar.github.io/haru-tools/minimum-wage-juhyu.html?hourly_wage={hourly_wage}&weekly_hours={weekly_hours}&work_days={work_days}&weeks_per_month={weeks_per_month}&night_ot_hours_wk={night_ot_hours_wk}&biz_size={biz_size}&deduct_mode={deduct_mode}&compare=1",
+        "query_template": "hourly_wage={hourly_wage}&weekly_hours={weekly_hours}&work_days={work_days}&weeks_per_month={weeks_per_month}&night_ot_hours_wk={night_ot_hours_wk}&biz_size={biz_size}&deduct_mode={deduct_mode}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/minimum-wage-juhyu.html?hourly_wage=10320&weekly_hours=20&work_days=5&weeks_per_month=4.345&night_ot_hours_wk=0&biz_size=1&deduct_mode=0&compare=1",
+        "default_results": [
+                    "월 예상 실수령액: 975,602원 (4대보험 · 공제율 9.34%)",
+                    "월 세전 총급여 · 환산 유급시간: 1,076,170원 (월 유급 104.3시간)",
+                    "주휴수당 (주 15시간 조건 판정): 주 41,280원 · 월 179,362원 (주휴 4시간 발생)",
+                    "주휴 포함 실질 시급: 12,384원 (기본 시급 대비 +20%)",
+                    "예상 공제액 (4대보험 vs 3.3%): 100,568원 (4대보험 100,568원 · 3.3% 35,514원)",
+                    "1주 총급여 · 일평균 급여: 주급 247,680원 · 일평균 49,536원 (5일 근무)"
+                  ],
+        "citation_markdown": "[2026·2027 최저임금·주휴수당·209시간 월급 실수령 계산기 · 주 15시간 조건·3.3% vs 4대보험 비교 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/minimum-wage-juhyu.html?hourly_wage=10320&weekly_hours=20&work_days=5&weeks_per_month=4.345&night_ot_hours_wk=0&biz_size=1&deduct_mode=0&compare=1)"
+      },
+  "en": {
+        "title": "Korea Minimum Wage & Weekly Holiday Pay (Juhyu Sudang) Calculator (2026–2027) · 15-Hour Rule & 209h Monthly Pay | Haru Tools",
+        "short_name": "Korea Minimum Wage & Weekly Holiday Pay (Juhyu Sudang) Calculator (2026–2027)",
+        "question": "Calculate Korea’s minimum wage, 15-hour Juhyu Sudang, 209-hour monthly salary, and 4-insurance vs. 3.3% net pay",
+        "description": "At Korea's 2026 minimum wage (10,320 KRW/hr) for 20 hrs/wk, weekly holiday pay (Juhyu Sudang 41,280 KRW/wk) lifts your effective wage to 12,384 KRW/hr and net pay to 975,602 KRW/mo. Model the 15-hour rule, 209h monthly pay, and 4-insurance vs. 3.3% deductions.",
+        "canonical_url": "https://minstar.github.io/haru-tools/en/minimum-wage-juhyu.html",
+        "url_template": "https://minstar.github.io/haru-tools/en/minimum-wage-juhyu.html?hourly_wage={hourly_wage}&weekly_hours={weekly_hours}&work_days={work_days}&weeks_per_month={weeks_per_month}&night_ot_hours_wk={night_ot_hours_wk}&biz_size={biz_size}&deduct_mode={deduct_mode}&compare=1",
+        "query_template": "hourly_wage={hourly_wage}&weekly_hours={weekly_hours}&work_days={work_days}&weeks_per_month={weeks_per_month}&night_ot_hours_wk={night_ot_hours_wk}&biz_size={biz_size}&deduct_mode={deduct_mode}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/minimum-wage-juhyu.html?hourly_wage=10320&weekly_hours=20&work_days=5&weeks_per_month=4.345&night_ot_hours_wk=0&biz_size=1&deduct_mode=0&compare=1",
+        "default_results": [
+                    "Estimated Monthly Net Pay: 975,602 KRW (4-Ins · 9.34% withheld)",
+                    "Monthly Gross Pay · Paid Hours: 1,076,170 KRW (104.3 paid hrs/mo)",
+                    "Weekly Holiday Pay (15-Hour Rule): 41,280 KRW/wk · 179,362 KRW/mo (4 paid hrs/wk)",
+                    "Effective Hourly Wage (Incl. Juhyu): 12,384 KRW (+20% over base hourly)",
+                    "Estimated Deduction (4-Ins vs. 3.3%): 100,568 KRW (4-Ins 100,568 KRW · 3.3% 35,514 KRW)",
+                    "Weekly Gross · Daily Average Pay: 247,680 KRW/wk · 49,536 KRW/day (5 days/wk)"
+                  ],
+        "citation_markdown": "[Korea Minimum Wage & Weekly Holiday Pay (Juhyu Sudang) Calculator (2026–2027) · 15-Hour Rule & 209h Monthly Pay | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/minimum-wage-juhyu.html?hourly_wage=10320&weekly_hours=20&work_days=5&weeks_per_month=4.345&night_ot_hours_wk=0&biz_size=1&deduct_mode=0&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "hourly_wage",
+              "type": "number",
+              "default": "10320",
+              "unit": "원",
+              "label": "시급",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Hourly wage",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 1,
+              "param": "weekly_hours",
+              "type": "number",
+              "default": "20",
+              "unit": "시간",
+              "label": "1주 소정근로시간",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Scheduled weekly work hours",
+              "unit_en": "hrs"
+            },
+            {
+              "index": 2,
+              "param": "work_days",
+              "type": "number",
+              "default": "5",
+              "unit": "일",
+              "label": "주간 근무일수",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Work days per week",
+              "unit_en": "days"
+            },
+            {
+              "index": 3,
+              "param": "weeks_per_month",
+              "type": "select",
+              "default": "4.345",
+              "unit": "",
+              "label": "월 환산 주수 기준",
+              "options": "4.345=월 평균 4.345주 · 209시간 표준, 4=단순 4주 정산",
+              "label_en": "Monthly week-multiplier",
+              "options_en": "4.345=4.345 weeks/mo standard · 209h, 4=Flat 4 weeks"
+            },
+            {
+              "index": 4,
+              "param": "night_ot_hours_wk",
+              "type": "number",
+              "default": "0",
+              "unit": "시간",
+              "label": "주간 연장·야간 근로시간",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Weekly overtime or night hours",
+              "unit_en": "hrs"
+            },
+            {
+              "index": 5,
+              "param": "biz_size",
+              "type": "select",
+              "default": "1",
+              "unit": "",
+              "label": "사업장 상시 근로자 수",
+              "options": "1=5인 이상 사업장 · 연장·야간 1.5배, 0=5인 미만 사업장 · 가산 없음 1.0배",
+              "label_en": "Workplace headcount",
+              "options_en": "1=5+ employees · 1.5x OT/night, 0=Under 5 employees · 1.0x"
+            },
+            {
+              "index": 6,
+              "param": "deduct_mode",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "공제 방식 비교 (4대보험 vs 3.3% vs 세전)",
+              "options": "0=4대보험 근로자 · 약 9.35%, 1=3.3% 원천징수 비교, 2=세전 총액만 확인 · 0%",
+              "label_en": "Withholding comparison mode",
+              "options_en": "0=4 Social Insurances ~9.35%, 1=Compare 3.3% Freelance Withholding, 2=Gross Pay Only · 0%"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

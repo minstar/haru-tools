@@ -35,7 +35,11 @@
                         "salary-net-pay": "https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary={annual_salary}&sev_included={sev_included}&nontax_monthly={nontax_monthly}&dependents={dependents}&children_u20={children_u20}&pension_rate={pension_rate}&compare=1",
                         "salary-net-pay_en": "https://minstar.github.io/haru-tools/en/salary-net-pay.html?annual_salary={annual_salary}&sev_included={sev_included}&nontax_monthly={nontax_monthly}&dependents={dependents}&children_u20={children_u20}&pension_rate={pension_rate}&compare=1",
                         "severance-pay": "https://minstar.github.io/haru-tools/severance-pay.html?service_days={service_days}&three_mo_wage={three_mo_wage}&three_mo_days={three_mo_days}&annual_bonus={annual_bonus}&unused_leave_pay={unused_leave_pay}&ordinary_daily={ordinary_daily}&compare=1",
-                        "severance-pay_en": "https://minstar.github.io/haru-tools/en/severance-pay.html?service_days={service_days}&three_mo_wage={three_mo_wage}&three_mo_days={three_mo_days}&annual_bonus={annual_bonus}&unused_leave_pay={unused_leave_pay}&ordinary_daily={ordinary_daily}&compare=1"
+                        "severance-pay_en": "https://minstar.github.io/haru-tools/en/severance-pay.html?service_days={service_days}&three_mo_wage={three_mo_wage}&three_mo_days={three_mo_days}&annual_bonus={annual_bonus}&unused_leave_pay={unused_leave_pay}&ordinary_daily={ordinary_daily}&compare=1",
+                        "minimum-wage-juhyu": "https://minstar.github.io/haru-tools/minimum-wage-juhyu.html?hourly_wage={hourly_wage}&weekly_hours={weekly_hours}&work_days={work_days}&weeks_per_month={weeks_per_month}&night_ot_hours_wk={night_ot_hours_wk}&biz_size={biz_size}&deduct_mode={deduct_mode}&compare=1",
+                        "minimum-wage-juhyu_en": "https://minstar.github.io/haru-tools/en/minimum-wage-juhyu.html?hourly_wage={hourly_wage}&weekly_hours={weekly_hours}&work_days={work_days}&weeks_per_month={weeks_per_month}&night_ot_hours_wk={night_ot_hours_wk}&biz_size={biz_size}&deduct_mode={deduct_mode}&compare=1",
+                        "parental-leave-pay": "https://minstar.github.io/haru-tools/parental-leave-pay.html?ordinary_wage_a={ordinary_wage_a}&leave_months_a={leave_months_a}&scheme_mode={scheme_mode}&ordinary_wage_b={ordinary_wage_b}&leave_months_b={leave_months_b}&child_age_tier={child_age_tier}&compare=1",
+                        "parental-leave-pay_en": "https://minstar.github.io/haru-tools/en/parental-leave-pay.html?ordinary_wage_a={ordinary_wage_a}&leave_months_a={leave_months_a}&scheme_mode={scheme_mode}&ordinary_wage_b={ordinary_wage_b}&leave_months_b={leave_months_b}&child_age_tier={child_age_tier}&compare=1"
                       },
           "recommended_calculators": [
                           {
@@ -53,11 +57,11 @@
                           {
                             "slug": "pension-irp-tax",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/pension-irp-tax.json",
-                            "title_ko": "연금저축 600만·IRP 900만·ISA 전환 16.5% 연말정산 세액공제 환급 계산기 · 하루도구",
+                            "title_ko": "2026·2027 연금저축 600만·IRP 900만·ISA 전환 16.5% 연말정산 세액공제 환급 계산기 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/pension-irp-tax.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/pension-irp-tax.html?salary_bracket={salary_bracket}&pension_contrib={pension_contrib}&irp_contrib={irp_contrib}&isa_rollover={isa_rollover}&pension_age_tax={pension_age_tax}&expected_return={expected_return}&compare=1",
                             "sample_deeplink": "https://minstar.github.io/haru-tools/pension-irp-tax.html?salary_bracket=0&pension_contrib=6000000&irp_contrib=3000000&isa_rollover=0&pension_age_tax=5.5&expected_return=5.0&compare=1",
-                            "title_en": "Korea Pension Savings & IRP Tax Credit Calculator · 6M/9M Cap, 16.5% Refund & ISA Rollover | Haru Tools",
+                            "title_en": "2026–2027 Korea Pension Savings & IRP Tax Credit Calculator · 6M/9M Cap, 16.5% Refund & ISA Rollover | Haru Tools",
                             "en_canonical_url": "https://minstar.github.io/haru-tools/en/pension-irp-tax.html",
                             "en_deeplink_template": "https://minstar.github.io/haru-tools/en/pension-irp-tax.html?salary_bracket={salary_bracket}&pension_contrib={pension_contrib}&irp_contrib={irp_contrib}&isa_rollover={isa_rollover}&pension_age_tax={pension_age_tax}&expected_return={expected_return}&compare=1",
                             "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/pension-irp-tax.html?salary_bracket=0&pension_contrib=6000000&irp_contrib=3000000&isa_rollover=0&pension_age_tax=5.5&expected_return=5.0&compare=1"
@@ -153,11 +157,11 @@
                           {
                             "slug": "salary-net-pay",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/salary-net-pay.json",
-                            "title_ko": "2026 연봉 실수령액 계산기 · 4대보험·간이세액·비과세 식대 월급 명세서 · 하루도구",
+                            "title_ko": "2026·2027 연봉 실수령액 계산기 · 4대보험·간이세액·비과세 식대 월급 명세서 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/salary-net-pay.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary={annual_salary}&sev_included={sev_included}&nontax_monthly={nontax_monthly}&dependents={dependents}&children_u20={children_u20}&pension_rate={pension_rate}&compare=1",
                             "sample_deeplink": "https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=4.5&compare=1",
-                            "title_en": "Korea Net Salary & 4-Insurance Take-Home Pay Calculator · 2026 Tax | Haru Tools",
+                            "title_en": "Korea Net Salary & 4-Insurance Take-Home Pay Calculator · 2026–2027 Tax | Haru Tools",
                             "en_canonical_url": "https://minstar.github.io/haru-tools/en/salary-net-pay.html",
                             "en_deeplink_template": "https://minstar.github.io/haru-tools/en/salary-net-pay.html?annual_salary={annual_salary}&sev_included={sev_included}&nontax_monthly={nontax_monthly}&dependents={dependents}&children_u20={children_u20}&pension_rate={pension_rate}&compare=1",
                             "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=4.5&compare=1"
@@ -173,6 +177,30 @@
                             "en_canonical_url": "https://minstar.github.io/haru-tools/en/severance-pay.html",
                             "en_deeplink_template": "https://minstar.github.io/haru-tools/en/severance-pay.html?service_days={service_days}&three_mo_wage={three_mo_wage}&three_mo_days={three_mo_days}&annual_bonus={annual_bonus}&unused_leave_pay={unused_leave_pay}&ordinary_daily={ordinary_daily}&compare=1",
                             "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/severance-pay.html?service_days=1095&three_mo_wage=10500000&three_mo_days=90&annual_bonus=4000000&unused_leave_pay=1200000&ordinary_daily=134000&compare=1"
+                          },
+                          {
+                            "slug": "minimum-wage-juhyu",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/minimum-wage-juhyu.json",
+                            "title_ko": "2026·2027 최저임금·주휴수당·209시간 월급 실수령 계산기 · 주 15시간 조건·3.3% vs 4대보험 비교 · 하루도구",
+                            "canonical_url": "https://minstar.github.io/haru-tools/minimum-wage-juhyu.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/minimum-wage-juhyu.html?hourly_wage={hourly_wage}&weekly_hours={weekly_hours}&work_days={work_days}&weeks_per_month={weeks_per_month}&night_ot_hours_wk={night_ot_hours_wk}&biz_size={biz_size}&deduct_mode={deduct_mode}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/minimum-wage-juhyu.html?hourly_wage=10320&weekly_hours=20&work_days=5&weeks_per_month=4.345&night_ot_hours_wk=0&biz_size=1&deduct_mode=0&compare=1",
+                            "title_en": "Korea Minimum Wage & Weekly Holiday Pay (Juhyu Sudang) Calculator (2026–2027) · 15-Hour Rule & 209h Monthly Pay | Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/minimum-wage-juhyu.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/minimum-wage-juhyu.html?hourly_wage={hourly_wage}&weekly_hours={weekly_hours}&work_days={work_days}&weeks_per_month={weeks_per_month}&night_ot_hours_wk={night_ot_hours_wk}&biz_size={biz_size}&deduct_mode={deduct_mode}&compare=1",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/minimum-wage-juhyu.html?hourly_wage=10320&weekly_hours=20&work_days=5&weeks_per_month=4.345&night_ot_hours_wk=0&biz_size=1&deduct_mode=0&compare=1"
+                          },
+                          {
+                            "slug": "parental-leave-pay",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/parental-leave-pay.json",
+                            "title_ko": "2026·2027 육아휴직 급여(상한 250만·사후지급금 폐지)·6+6 부모육아휴직제·부모급여 합산 계산기 · 하루도구",
+                            "canonical_url": "https://minstar.github.io/haru-tools/parental-leave-pay.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/parental-leave-pay.html?ordinary_wage_a={ordinary_wage_a}&leave_months_a={leave_months_a}&scheme_mode={scheme_mode}&ordinary_wage_b={ordinary_wage_b}&leave_months_b={leave_months_b}&child_age_tier={child_age_tier}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/parental-leave-pay.html?ordinary_wage_a=3800000&leave_months_a=12&scheme_mode=1&ordinary_wage_b=3400000&leave_months_b=6&child_age_tier=0&compare=1",
+                            "title_en": "Korea Parental Leave Pay & 6+6 Dual-Parent Bonus Calculator (2026–2027) · Up to 4.5M/mo + Infant Allowance | Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/parental-leave-pay.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/parental-leave-pay.html?ordinary_wage_a={ordinary_wage_a}&leave_months_a={leave_months_a}&scheme_mode={scheme_mode}&ordinary_wage_b={ordinary_wage_b}&leave_months_b={leave_months_b}&child_age_tier={child_age_tier}&compare=1",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/parental-leave-pay.html?ordinary_wage_a=3800000&leave_months_a=12&scheme_mode=1&ordinary_wage_b=3400000&leave_months_b=6&child_age_tier=0&compare=1"
                           }
                         ]
         },
@@ -521,11 +549,11 @@
                             {
                               "slug": "korea-transit-pass",
                               "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/korea-transit-pass.json",
-                              "title_ko": "서울 교통패스 저울 · 서울 기후동행카드 관광권·티머니 손익분기점 (Climate Card vs T-money)",
+                              "title_ko": "2026·2027 서울 교통패스 저울 · 서울 기후동행카드 관광권·티머니 손익분기점 (Climate Card vs T-money)",
                               "canonical_url": "https://minstar.github.io/haru-tools/korea-transit-pass.html",
                               "deeplink_template": "https://minstar.github.io/haru-tools/korea-transit-pass.html?pass_days={pass_days}&rides_per_day={rides_per_day}&base_fare={base_fare}&card_cost={card_cost}&arex_dir={arex_dir}&excluded_rides={excluded_rides}&compare=1",
                               "sample_deeplink": "https://minstar.github.io/haru-tools/korea-transit-pass.html?pass_days=3&rides_per_day=4&base_fare=1500&card_cost=3000&arex_dir=2&excluded_rides=1&compare=1",
-                              "title_en": "Seoul Climate Card vs. T-money Calculator · Tourist Pass Break-Even & AREX Guide | Haru Tools",
+                              "title_en": "2026–2027 Seoul Climate Card vs. T-money Calculator · Tourist Pass Break-Even & AREX Guide | Haru Tools",
                               "en_canonical_url": "https://minstar.github.io/haru-tools/en/korea-transit-pass.html",
                               "en_deeplink_template": "https://minstar.github.io/haru-tools/en/korea-transit-pass.html?pass_days={pass_days}&rides_per_day={rides_per_day}&base_fare={base_fare}&card_cost={card_cost}&arex_dir={arex_dir}&excluded_rides={excluded_rides}&compare=1",
                               "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/korea-transit-pass.html?pass_days=3&rides_per_day=4&base_fare=1500&card_cost=3000&arex_dir=2&excluded_rides=1&compare=1"
@@ -533,11 +561,11 @@
                             {
                               "slug": "korea-tax-refund",
                               "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/korea-tax-refund.json",
-                              "title_ko": "방한 면세 환급표 · 외국인 관광객 부가세 즉시·사후 환급 계산기 (Korea Tax Refund)",
+                              "title_ko": "2026·2027 방한 면세 환급표 · 외국인 관광객 부가세 즉시·사후 환급 계산기 (Korea Tax Refund)",
                               "canonical_url": "https://minstar.github.io/haru-tools/korea-tax-refund.html",
                               "deeplink_template": "https://minstar.github.io/haru-tools/korea-tax-refund.html?r1={r1}&r2={r2}&r3={r3}&refund_mode={refund_mode}&prior_spent={prior_spent}&compare=1",
                               "sample_deeplink": "https://minstar.github.io/haru-tools/korea-tax-refund.html?r1=85000&r2=240000&r3=12000&refund_mode=0&prior_spent=0&compare=1",
-                              "title_en": "Korea Tourist VAT Tax Refund Calculator · Instant Limit & 2026 Bracket Table | Haru Tools",
+                              "title_en": "Korea Tourist VAT Tax Refund Calculator · Instant Limit & 2026–2027 Bracket Table | Haru Tools",
                               "en_canonical_url": "https://minstar.github.io/haru-tools/en/korea-tax-refund.html",
                               "en_deeplink_template": "https://minstar.github.io/haru-tools/en/korea-tax-refund.html?r1={r1}&r2={r2}&r3={r3}&refund_mode={refund_mode}&prior_spent={prior_spent}&compare=1",
                               "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/korea-tax-refund.html?r1=85000&r2=240000&r3=12000&refund_mode=0&prior_spent=0&compare=1"

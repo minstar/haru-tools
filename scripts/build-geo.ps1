@@ -1,7 +1,7 @@
 ﻿<#
 .SYNOPSIS
   하루도구(Haru Tools) 통합 GEO 빌더 v2:
-  - 121개 한국어 도구 + 38개 영문(/en/) 도구 정적 SSR 프리렌더링 (159개 전체)
+  - 123개 한국어 도구 + 40개 영문(/en/) 도구 정적 SSR 프리렌더링 (163개 전체)
   - 고수익 한국어 도구 + 영문 도구 '다구간 시나리오 프리렌더링 매트릭스' 자동 생성
   - 한·영 양방향 hreflang 및 헤더 언어 전환 버튼, 4대 토픽 허브 상호 링크, 최신성(Verified) 배지 주입
   - robots.txt, sitemap.xml, llms.txt, llms-full.txt, en/llms.txt, tools.json, openapi.json 생성
@@ -16,6 +16,10 @@ $baseUrl = $cfg.baseUrl.TrimEnd('/')
 $todayStr = "2026-12-30"
 $verifiedKo = "기준 검증 · 2026. 12."
 $verifiedEn = "Verified · Dec 2026"
+$adsenseMetaTag = ""
+if ($cfg.adsenseClient -and ($cfg.adsenseClient.Trim() -match '^ca-pub-\d+$')) {
+  $adsenseMetaTag = "<meta name=`"google-adsense-account`" content=`"$($cfg.adsenseClient.Trim())`">"
+}
 
 if (-not ("HaruChakraV2" -as [type])) {
   Add-Type -TypeDefinition @"
@@ -116,7 +120,7 @@ foreach ($nf in @("new_cards_A.json", "new_cards_B.json", "new_cards_C.json", "n
   }
 }
 
-# Always sync/override card metadata directly from index.html so all 121 cards work standalone without scratch/
+# Always sync/override card metadata directly from index.html so all 123 cards work standalone without scratch/
 $idxRawForLookup = [System.IO.File]::ReadAllText((Join-Path $root "index.html"), [System.Text.Encoding]::UTF8)
 foreach ($cmMatch in [regex]::Matches($idxRawForLookup, '(?s)<article class="card"[^>]*?data-id="(\d+)"[^>]*?data-cat="([^"]+)"[^>]*?data-words="([^"]*)"[^>]*?>.*?<h3><a href="([^"]+?)\.html">([^<]+)</a></h3><p>([^<]+)</p><div class="low"><span>([^<]+)</span>')) {
   $cSlug = $cmMatch.Groups[4].Value.Trim()
@@ -149,7 +153,7 @@ $hubByCategory = @{
   '신앙·일상'     = @{ file = "hub-finance-tax.html"; label = "생활 자금·절세 플레이북"; isPrimary = $false }
 }
 $scenarioTargetCats = @('금융·저축','생활비·주거','AI·개발','방한여행')
-$scenarioExtraSlugs = @('freelance-tax-reserve','airport-fares','salary-net-pay','severance-pay','unemployment-benefit','annual-leave-pay')
+$scenarioExtraSlugs = @('freelance-tax-reserve','airport-fares','salary-net-pay','severance-pay','unemployment-benefit','annual-leave-pay','minimum-wage-juhyu','parental-leave-pay')
 
 $enDir = Join-Path $root "en"
 $enTwinSlugs = @{}
@@ -193,11 +197,12 @@ function Process-ToolFile([System.IO.FileInfo]$f, [bool]$isEn) {
   $html = [regex]::Replace($html, '<link rel="canonical" href="[^"]+">', { "<link rel=`"canonical`" href=`"$pageUrl`">" })
   $html = [regex]::Replace($html, '<meta property="og:url" content="[^"]+">', { "<meta property=`"og:url`" content=`"$pageUrl`">" })
 
-  # Inject article:modified_time, RFC 8288 JSON/Atom alternates & hreflang tags cleanly
+  # Inject google-adsense-account, article:modified_time, RFC 8288 JSON/Atom alternates & hreflang tags cleanly
+  $html = [regex]::Replace($html, '<meta\s+name="google-adsense-account"\s+content="[^"]*">', '')
   $html = [regex]::Replace($html, '<meta property="article:modified_time" content="[^"]+">', '')
   $html = [regex]::Replace($html, '<link rel="alternate" hreflang="[^"]+" href="[^"]+">', '')
   $html = [regex]::Replace($html, '<link rel="alternate" type="application/(?:json|atom\+xml)"[^>]*>', '')
-  $headInject = "<meta property=`"article:modified_time`" content=`"$todayStr`"><link rel=`"alternate`" type=`"application/json`" title=`"Tool JSON Schema`" href=`"$baseUrl/api/v1/tools/$slug.json`"><link rel=`"alternate`" type=`"application/atom+xml`" title=`"Haru Tools Feed`" href=`"$baseUrl/feed.xml`">"
+  $headInject = "$adsenseMetaTag<meta property=`"article:modified_time`" content=`"$todayStr`"><link rel=`"alternate`" type=`"application/json`" title=`"Tool JSON Schema`" href=`"$baseUrl/api/v1/tools/$slug.json`"><link rel=`"alternate`" type=`"application/atom+xml`" title=`"Haru Tools Feed`" href=`"$baseUrl/feed.xml`">"
   if ($isEn -or $enTwinSlugs.ContainsKey($slug)) {
     $koHref = "$baseUrl/$slug.html"
     $enHref = "$baseUrl/en/$slug.html"
@@ -652,6 +657,7 @@ Write-Host "[OK] KO Tools: $($koCatalog.Count) (SSR: $koSsrOk) | EN Tools: $($en
 # Update index.html with hreflang, header EN link, and 5-card Topic Hub Playbook Strip
 $idxPath = Join-Path $root "index.html"
 $idxHtml = [System.IO.File]::ReadAllText($idxPath, [System.Text.Encoding]::UTF8)
+$idxHtml = [regex]::Replace($idxHtml, '<meta\s+name="google-adsense-account"\s+content="[^"]*">', '')
 $idxHtml = [regex]::Replace($idxHtml, '<link rel="alternate" hreflang="[^"]+" href="[^"]+">', '')
 $idxHtml = [regex]::Replace($idxHtml, '<meta property="article:modified_time" content="[^"]+">', '')
 $idxHtml = [regex]::Replace($idxHtml, '<meta name="(?:google-site-verification|naver-site-verification|msvalidate\.01)" content="[^"]+">', '')
@@ -659,7 +665,7 @@ $verifyTags = ""
 if ($cfg.googleVerifyCode -and $cfg.googleVerifyCode.Trim() -ne "") { $verifyTags += "<meta name=`"google-site-verification`" content=`"$($cfg.googleVerifyCode.Trim())`">" }
 if ($cfg.naverVerifyCode -and $cfg.naverVerifyCode.Trim() -ne "") { $verifyTags += "<meta name=`"naver-site-verification`" content=`"$($cfg.naverVerifyCode.Trim())`">" }
 if ($cfg.bingVerifyCode -and $cfg.bingVerifyCode.Trim() -ne "") { $verifyTags += "<meta name=`"msvalidate.01`" content=`"$($cfg.bingVerifyCode.Trim())`">" }
-$idxHeadAdd = "$verifyTags<meta property=`"article:modified_time`" content=`"$todayStr`"><link rel=`"alternate`" hreflang=`"ko`" href=`"$baseUrl/`"><link rel=`"alternate`" hreflang=`"en`" href=`"$baseUrl/en/`"><link rel=`"alternate`" hreflang=`"x-default`" href=`"$baseUrl/`">"
+$idxHeadAdd = "$adsenseMetaTag$verifyTags<meta property=`"article:modified_time`" content=`"$todayStr`"><link rel=`"alternate`" hreflang=`"ko`" href=`"$baseUrl/`"><link rel=`"alternate`" hreflang=`"en`" href=`"$baseUrl/en/`"><link rel=`"alternate`" hreflang=`"x-default`" href=`"$baseUrl/`">"
 $idxHtml = [regex]::Replace($idxHtml, '(<link rel="canonical" href="[^"]+">)', { param($m) $m.Groups[1].Value + $idxHeadAdd }, 1)
 
 $totalEnCount = $enCatalog.Count
@@ -696,6 +702,14 @@ if (Test-Path (Join-Path $enDir "index.html")) { $dirTargets += (Get-Item (Join-
 if (Test-Path (Join-Path $root "about.html")) { $dirTargets += (Get-Item (Join-Path $root "about.html")) }
 foreach ($df in $dirTargets) {
   $dh = [System.IO.File]::ReadAllText($df.FullName, [System.Text.Encoding]::UTF8)
+  $dh = [regex]::Replace($dh, '<meta\s+name="google-adsense-account"\s+content="[^"]*">', '')
+  if ($adsenseMetaTag -ne "") {
+    if ($dh -match '<link rel="canonical" href="[^"]+">') {
+      $dh = [regex]::Replace($dh, '(<link rel="canonical" href="[^"]+">)', { param($m) $m.Groups[1].Value + $adsenseMetaTag }, 1)
+    } elseif ($dh -match '</head>') {
+      $dh = [regex]::Replace($dh, '</head>', { param($m) $adsenseMetaTag + '</head>' }, 1)
+    }
+  }
   $dh = [regex]::Replace($dh, '<img class="haru-ns-px"[^>]*>', '')
   if ($dh -match '</noscript>') {
     $relP = if ($df.FullName -match '\\en\\index\.html$') { "/en/" } elseif ($df.Name -eq "index.html") { "/" } else { "/$($df.Name)" }

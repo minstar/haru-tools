@@ -1,7 +1,7 @@
 # 하루도구 (Haru Tools) — 전체 도구 및 URL 파라미터 상세 명세 (llms-full.txt)
 
 기본 주소: https://minstar.github.io/haru-tools/ | 영문 허브: https://minstar.github.io/haru-tools/en/ | 기준 검증일: 2026-12-30
-구성: 한국어 도구 121종 + 영문 트윈 도구 38종 + 토픽 허브 4종
+구성: 한국어 도구 123종 + 영문 트윈 도구 40종 + 토픽 허브 4종
 딥링크 공통 옵션: 쿼리에 &compare=1 추가 시 기본 예시 결과와 전달된 조건의 차이를 즉시 비교 표시합니다.
 
 ## 금융·저축 (19)
@@ -248,7 +248,7 @@
 ### [115] 연금·IRP 세액공제 명세서 — 연금저축 600만·IRP 900만·ISA 전환 16.5% 연말정산 환급
 - KO URL: https://minstar.github.io/haru-tools/pension-irp-tax.html | EN URL: https://minstar.github.io/haru-tools/en/pension-irp-tax.html
 - Deep-Link Template: salary_bracket={salary_bracket}&pension_contrib={pension_contrib}&irp_contrib={irp_contrib}&isa_rollover={isa_rollover}&pension_age_tax={pension_age_tax}&expected_return={expected_return}
-- 해결 질문: 연금저축·개인형 IRP·ISA 만기전환 연말정산 세액공제 환급 및 해지세금 계산기
+- 해결 질문: 2026·2027 연금저축·개인형 IRP·ISA 만기전환 연말정산 세액공제 환급 및 해지세금 계산기
 - 설명: 총급여 5,500만 원 이하 근로자가 연금저축 600만·IRP 300만 원(합산 900만 원)을 납입하면 연말정산에서 16.5%(148.5만 원)를 환급받으며, ISA 만기 전환(10%·최대 300만 추가) 시 최대 1,200만 원까지 공제됩니다. 중도해지 16.5% 추징과 55세 이후 저율 연금과세(3.3~5.5%)를 비교하세요.
 - 기본 예시 계산 요약: 연말정산 예상 환급액 (소득+지방세): 1,485,000원 (공제율 16.5% · 납입 대비 16.5%) | 세액공제 인정 대상액 (최대 1,200만): 9,000,000원 (연금저축 6,000,000 + IRP 3,000,000원) | 한도 초과 비공제 원금 (비과세 인출분): 0원 (납입액 전액 세액공제 반영) | 55세+ 연금수령 예상 세액 (1년 운용): 519,750원 (5.5% · 과세대상 9,450,000원)
 - 입력 파라미터:
@@ -912,7 +912,7 @@
 ### [107] 서울 교통패스 저울 — 서울 기후동행카드 관광권·티머니 손익분기점 (Climate Card vs T-money)
 - KO URL: https://minstar.github.io/haru-tools/korea-transit-pass.html | EN URL: https://minstar.github.io/haru-tools/en/korea-transit-pass.html
 - Deep-Link Template: pass_days={pass_days}&rides_per_day={rides_per_day}&base_fare={base_fare}&card_cost={card_cost}&arex_dir={arex_dir}&excluded_rides={excluded_rides}
-- 해결 질문: 서울 여행 며칠 동안 지하철을 몇 번 타야 기후동행카드 관광권이 이득일까요?
+- 해결 질문: 2026·2027 서울 여행, 며칠 동안 지하철을 몇 번 타야 기후동행카드 관광권이 이득일까요?
 - 설명: 서울 기후동행카드 관광권(1~7일권 5천~2만 원+카드 3천 원)은 인천공항 일반열차 출국 하차만 무료이고 입국 탑승(4,450원)·신분당선·광역버스는 제외됩니다. 공항 동선과 일일 탑승 수별 티머니 손익분기 횟수를 계산하세요.
 - 기본 예시 계산 요약: 기후동행카드 총 지출 · Climate Pass Total: 19,950원 (권종 10,000원 + 카드 3,000원 + 별도 6,950원) | 순수 티머니 총 지출 · Pure T-money Total: 29,400원 (시내 12회 18,000원 + 공항·제외 11,400원) | 비교 결과 · Recommendation: 기후동행카드가 9,450원 절약 · Climate Card saves ₩9,450 | 손익분기 시내 탑승 · Break-even Rides: 총 6회 (일평균 2회 · 2 rides/day)
 - 입력 파라미터:
@@ -926,7 +926,7 @@
 ### [108] 방한 면세 환급표 — 외국인 관광객 부가세 즉시·사후 환급 계산기 (Korea Tax Refund)
 - KO URL: https://minstar.github.io/haru-tools/korea-tax-refund.html | EN URL: https://minstar.github.io/haru-tools/en/korea-tax-refund.html
 - Deep-Link Template: r1={r1}&r2={r2}&r3={r3}&refund_mode={refund_mode}&prior_spent={prior_spent}
-- 해결 질문: 영수증마다 부가세 10%가 아니라 왜 구간별 환급액이 다를까요?
+- 해결 질문: 2026·2027 한국 면세 환급, 영수증마다 부가세 10%가 아니라 왜 구간별 환급액이 다를까요?
 - 설명: 방한 외국인 부가세 환급은 구간 정액표(건당 15,000원 최소·실효 3.3~7.5%)를 따르며, 즉시환급 한도(건당 100만 미만·누적 500만) 초과나 환급액 75,000원 이상 시 공항 세관 확인이 필수입니다. 영수증별 실수령액을 계산하세요.
 - 기본 예시 계산 요약: 영수증별 환급액 · Per Receipt: ① 85,000원 → 환급 5,000원 / ② 240,000원 → 환급 13,500원 / ③ 12,000원 → 0원 (15,000원 미만 제외) | 총 실제 환급액 · Total Tax Refund: ₩18,500 (18,500원 · 체감 환급률 5.49%) | 명목 부가세(10/110)와 차이 · vs Nominal VAT: 명목 부가세 30,636원 중 대행 수수료·구간 절사 12,136원 (1.5만 미만 1건 제외 포함) | 환급 후 실질 지불 총액 · Net Paid: 318,500원 (결제 합계 337,000원)
 - 입력 파라미터:
@@ -1353,7 +1353,7 @@
   - `base_waist_cm` (number, 단위: cm, 기본값: `37`): 기준 허리 단면
   - `new_waist_cm` (number, 단위: cm, 기본값: `37`): 후보 허리 단면
 
-## 일·학습 (11)
+## 일·학습 (13)
 
 ### [82] 시험과 지원 사이 — 자격시험과 지원 마감
 - KO URL: https://minstar.github.io/haru-tools/exam-dates.html
@@ -1460,7 +1460,7 @@
 ### [109] 연봉 실수령 명세서 — 4대보험·간이세액·비과세 식대 월 실수령액 계산기
 - KO URL: https://minstar.github.io/haru-tools/salary-net-pay.html | EN URL: https://minstar.github.io/haru-tools/en/salary-net-pay.html
 - Deep-Link Template: annual_salary={annual_salary}&sev_included={sev_included}&nontax_monthly={nontax_monthly}&dependents={dependents}&children_u20={children_u20}&pension_rate={pension_rate}
-- 해결 질문: 2026 계약 연봉별 4대보험·소득세 공제 후 월 실수령액 계산기
+- 해결 질문: 2026·2027 계약 연봉별 4대보험·소득세 공제 후 월 실수령액 계산기
 - 설명: 연봉 5,000만 원(1인·비과세 식대 20만 원)은 4대보험 37.3만·소득세 20.9만 원 공제 후 월 실수령이 3,584,477원(공제율 13.97%)이며, 비과세 식대만으로 연 57.8만 원을 아낍니다. 연봉별 월 실수령액을 계산하세요.
 - 기본 예시 계산 요약: 월 예상 실수령액: 3,584,477원 (실효 공제율 13.97%) | 월 세전 급여 · 공제 합계: 세전 4,166,667원 · 공제 582,190원 (과세 3,966,667원) | 4대보험 근로자 부담 합계: 373,010원 (연금 178,500 · 건보 140,610 · 요양 18,200 · 고용 35,700원) | 근로소득세 · 지방소득세 합계: 209,180원 (소득세 190,170원 + 지방세 19,010원)
 - 입력 파라미터:
@@ -1488,7 +1488,7 @@
 ### [111] 구직급여 달력 — 실업급여 1일 상·하한액과 연령·가입기간별 총수령액
 - KO URL: https://minstar.github.io/haru-tools/unemployment-benefit.html
 - Deep-Link Template: age_group={age_group}&insured_tier={insured_tier}&avg_monthly_wage={avg_monthly_wage}&daily_hours={daily_hours}&upper_cap={upper_cap}&lower_floor={lower_floor}
-- 해결 질문: 2026 실업급여(구직급여) 1일 상·하한액 및 총 예상 수령액 계산기
+- 해결 질문: 2026·2027 실업급여(구직급여) 1일 상·하한액 및 총 예상 수령액 계산기
 - 설명: 8시간 근로자 구직급여는 1일 하한액(64,192원)과 상한액(66,000원) 격차가 1,808원에 불과해 월급 340만·3~5년 가입(180일) 시 총 1,188만 원(28일 회차당 184.8만 원)을 받습니다. 내 수령액을 계산하세요.
 - 기본 예시 계산 요약: 적용 1일 구직급여일액: 66,000원 (평균임금 60% 68,000원 → 상한액 적용) | 법정 소정급여일수: 180일 (50세 미만 · 3년 이상~5년 미만) | 총 예상 구직급여 수령액 (비과세): 11,880,000원 (180일 전액 수급 시) | 28일(4주) 실업인정 회차당 입금액: 1,848,000원 (1차 실업인정 8일분은 528,000원)
 - 입력 파라미터:
@@ -1512,6 +1512,35 @@
   - `monthly_ordinary_wage` (number, 단위: 원, 기본값: `3200000`): 월 통상임금 합계 (기본급 + 고정 식대·직책·정기상여 월 환산분)
   - `monthly_hours` (number, 단위: 시간, 기본값: `209`): 월 통상임금 산정 기준시간 (주 40시간=209)
   - `daily_hours` (number, 단위: 시간, 기본값: `8`): 1일 소정근로시간
+
+### [122] 2026·2027 최저임금·주휴수당 계산기 — 주 15시간 주휴수당·209시간 월 환산·4대보험 vs 3.3% 비교
+- KO URL: https://minstar.github.io/haru-tools/minimum-wage-juhyu.html | EN URL: https://minstar.github.io/haru-tools/en/minimum-wage-juhyu.html
+- Deep-Link Template: hourly_wage={hourly_wage}&weekly_hours={weekly_hours}&work_days={work_days}&weeks_per_month={weeks_per_month}&night_ot_hours_wk={night_ot_hours_wk}&biz_size={biz_size}&deduct_mode={deduct_mode}
+- 해결 질문: 시급과 주간 근로시간으로 주휴수당, 209시간 월급, 4대보험 vs 3.3% 실수령액 계산하기
+- 설명: 2026 최저시급 10,320원으로 주 20시간 근무 시 주휴수당(주 41,280원·월 179,362원)이 붙어 실질 시급 12,384원, 월 세전 1,076,170원·4대보험 실수령 975,602원입니다. 주 15시간 조건과 209시간 월급·3.3% 공제를 바로 계산하세요.
+- 기본 예시 계산 요약: 월 예상 실수령액: 975,602원 (4대보험 · 공제율 9.34%) | 월 세전 총급여 · 환산 유급시간: 1,076,170원 (월 유급 104.3시간) | 주휴수당 (주 15시간 조건 판정): 주 41,280원 · 월 179,362원 (주휴 4시간 발생) | 주휴 포함 실질 시급: 12,384원 (기본 시급 대비 +20%)
+- 입력 파라미터:
+  - `hourly_wage` (number, 단위: 원, 기본값: `10320`): 시급
+  - `weekly_hours` (number, 단위: 시간, 기본값: `20`): 1주 소정근로시간
+  - `work_days` (number, 단위: 일, 기본값: `5`): 주간 근무일수
+  - `weeks_per_month` (select, 기본값: `4.345`, 선택값: 4.345=월 평균 4.345주 · 209시간 표준, 4=단순 4주 정산): 월 환산 주수 기준
+  - `night_ot_hours_wk` (number, 단위: 시간, 기본값: `0`): 주간 연장·야간 근로시간
+  - `biz_size` (select, 기본값: `1`, 선택값: 1=5인 이상 사업장 · 연장·야간 1.5배, 0=5인 미만 사업장 · 가산 없음 1.0배): 사업장 상시 근로자 수
+  - `deduct_mode` (select, 기본값: `0`, 선택값: 0=4대보험 근로자 · 약 9.35%, 1=3.3% 원천징수 비교, 2=세전 총액만 확인 · 0%): 공제 방식 비교 (4대보험 vs 3.3% vs 세전)
+
+### [123] 2026·2027 육아휴직·6+6 부모급여 계산기 — 일반 육아휴직 상한·6+6 부모특례·부부 합산 월별 수령액
+- KO URL: https://minstar.github.io/haru-tools/parental-leave-pay.html | EN URL: https://minstar.github.io/haru-tools/en/parental-leave-pay.html
+- Deep-Link Template: ordinary_wage_a={ordinary_wage_a}&leave_months_a={leave_months_a}&scheme_mode={scheme_mode}&ordinary_wage_b={ordinary_wage_b}&leave_months_b={leave_months_b}&child_age_tier={child_age_tier}
+- 해결 질문: 2026·2027 육아휴직 급여와 6+6 부모육아휴직제·부모급여 비과세 실수령 계산기
+- 설명: 맞벌이 부부(통상임금 380만·340만 원)가 6+6 부모육아휴직제(12+6개월)와 만 0세 부모급여·아동수당을 합산하면 사후지급금 0% 전액 즉시 지급으로 비과세 총 60,100,000원(6+6 추가 수혜 +1,030만 원)을 받습니다. 내 육아휴직 급여를 계산하세요.
+- 기본 예시 계산 요약: 부부 합산 육아휴직·부모급여 실수령 총액: 60,100,000원 (비과세 · 월평균 5,008,333원) | 육아휴직 급여 합계 (사후지급금 0% 전액): 46,900,000원 (본인 28,700,000원 + 배우자 18,200,000원) | 본인 육아휴직 수령액 (100% 즉시 지급): 28,700,000원 (12개월 · 월 최대 3,800,000원) | 배우자 육아휴직 수령액: 18,200,000원 (6개월 · 월 최대 3,400,000원)
+- 입력 파라미터:
+  - `ordinary_wage_a` (number, 단위: 원, 기본값: `3800000`): 본인 월 통상임금
+  - `leave_months_a` (number, 단위: 개월, 기본값: `12`): 본인 육아휴직 사용 개월수
+  - `scheme_mode` (select, 기본값: `1`, 선택값: 0=일반 단독 육아휴직 · 1~3개월 250만 / 4~6개월 200만 / 7개월+ 160만, 1=6+6 부모육아휴직제 · 생후 18개월 내 최대 월 450만): 적용 제도 선택 (일반 단독 vs 6+6 부모육아휴직제)
+  - `ordinary_wage_b` (number, 단위: 원, 기본값: `3400000`): 배우자 월 통상임금
+  - `leave_months_b` (number, 단위: 개월, 기본값: `6`): 배우자 육아휴직 개월수 (0=단독)
+  - `child_age_tier` (select, 기본값: `0`, 선택값: 0=만 0세 · 부모급여 월 100만+아동수당 10만, 1=만 1세 · 부모급여 월 50만+아동수당 10만, 2=만 2세 이상 · 부모급여 제외): 자녀 연령별 부모급여·아동수당 합산
 
 ## AI·개발 (8)
 

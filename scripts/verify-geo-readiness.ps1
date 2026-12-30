@@ -1,15 +1,15 @@
 ﻿<#
 .SYNOPSIS
-  Haru Tools (하루도구) 159-Tool GEO Readiness Automated Verification Gate
+  Haru Tools (하루도구) 163-Tool GEO Readiness Automated Verification Gate
   Pure Windows PowerShell 5.1 + Node.js stdio JSON-RPC smoke test.
 .DESCRIPTION
-  Verifies all release gates for the 121 KO + 38 EN (159-tool) + 4 Topic Hub GEO release:
-    1. Exact HTML counts (121 KO calculators, 38 EN calculators, 4 Topic Hubs)
-    2. Zero SSR corruption across ALL root & en/ HTML files + index.html card regex match (121)
+  Verifies all release gates for the 123 KO + 40 EN (163-tool) + 4 Topic Hub GEO release:
+    1. Exact HTML counts (123 KO calculators, 40 EN calculators, 4 Topic Hubs)
+    2. Zero SSR corruption across ALL root & en/ HTML files + index.html card regex match (123)
     3. Zero broken internal href links across ALL root & en/ HTML files
     4. Valid JSON-LD (<script type="application/ld+json">) across all calculators, hubs, index.html, en/index.html, advertise.html
-    5. Valid JSON & 121/38 count consistency across tools.json, openapi.json, api/v1/*, .well-known/*, mcp-server/server.json,
-       root-bridge/.well-known/*, XML validation for sitemap.xml & feed.xml, and all 7 root-bridge files
+    5. Valid JSON & 123/40 count consistency across tools.json, openapi.json, api/v1/*, .well-known/*, mcp-server/server.json,
+       root-bridge/.well-known/*, XML validation for sitemap.xml & feed.xml, and 7+ root-bridge files (incl. ads.txt)
     6. Zero illegal ASCII control characters or corrupted patterns in mcp-server/SUBMISSION-KIT.md
     7. Live stdio JSON-RPC smoke test via node against mcp-server/index.mjs
   Exits with code 0 ONLY if all checks pass; exits with code 1 with a clear failure list otherwise.
@@ -17,6 +17,9 @@
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $enDir = Join-Path $root "en"
+$expectedKo = 123
+$expectedEn = 40
+$expectedTotal = $expectedKo + $expectedEn
 $failures = New-Object System.Collections.Generic.List[string]
 
 function Add-Failure {
@@ -44,12 +47,12 @@ function Parse-JsonFile {
   }
 }
 
-Write-Host "=== Haru Tools 159-Tool GEO Readiness Verification ==="
+Write-Host "=== Haru Tools $expectedTotal-Tool GEO Readiness Verification ==="
 Write-Host "Workspace: $root"
 Write-Host ""
 
 # ==============================================================================
-# 1. Exact HTML Counts (121 KO, 38 EN, 4 Hubs)
+# 1. Exact HTML Counts (123 KO, 40 EN, 4 Hubs)
 # ==============================================================================
 $rootHtmlFiles = @(Get-ChildItem -LiteralPath $root -Filter "*.html" -File | Sort-Object Name)
 $enHtmlFiles = if (Test-Path -LiteralPath $enDir -PathType Container) {
@@ -65,16 +68,16 @@ $koCalcFiles = @($rootHtmlFiles | Where-Object {
 $enCalcFiles = @($enHtmlFiles | Where-Object { $_.Name -ne "index.html" })
 $hubFiles = @($rootHtmlFiles | Where-Object { $_.Name -match '^hub-.*\.html$' })
 
-if ($koCalcFiles.Count -ne 121) {
-  Add-Failure "HTML-Counts" "Expected 121 KO calculators, found $($koCalcFiles.Count)"
+if ($koCalcFiles.Count -ne $expectedKo) {
+  Add-Failure "HTML-Counts" "Expected $expectedKo KO calculators, found $($koCalcFiles.Count)"
 }
-if ($enCalcFiles.Count -ne 38) {
-  Add-Failure "HTML-Counts" "Expected 38 EN calculators, found $($enCalcFiles.Count)"
+if ($enCalcFiles.Count -ne $expectedEn) {
+  Add-Failure "HTML-Counts" "Expected $expectedEn EN calculators, found $($enCalcFiles.Count)"
 }
 if ($hubFiles.Count -ne 4) {
   Add-Failure "HTML-Counts" "Expected 4 Topic Hubs (hub-*.html), found $($hubFiles.Count)"
 }
-Write-Host "[1/7] HTML counts: KO=$($koCalcFiles.Count)/121, EN=$($enCalcFiles.Count)/38, Hubs=$($hubFiles.Count)/4"
+Write-Host "[1/7] HTML counts: KO=$($koCalcFiles.Count)/$expectedKo, EN=$($enCalcFiles.Count)/$expectedEn, Hubs=$($hubFiles.Count)/4"
 
 # ==============================================================================
 # 2. Zero SSR Corruption Across ALL Root & en/ HTML Files + index.html Card Check
@@ -108,8 +111,8 @@ if (Test-Path -LiteralPath $indexPath -PathType Leaf) {
   }
   $cardRegex = '(?s)<article class="card"[^>]*?data-id="(\d+)"[^>]*?data-cat="([^"]+)"[^>]*?data-words="([^"]*)"[^>]*?>.*?<h3><a href="([^"]+?)\.html">([^<]+)</a></h3><p>([^<]+)</p><div class="low"><span>([^<]+)</span>'
   $cardMatches = [regex]::Matches($indexHtml, $cardRegex)
-  if ($cardMatches.Count -ne 121) {
-    Add-Failure "SSR-Integrity" "index.html matched $($cardMatches.Count) cards via build-geo.ps1 card regex (expected 121)"
+  if ($cardMatches.Count -ne $expectedKo) {
+    Add-Failure "SSR-Integrity" "index.html matched $($cardMatches.Count) cards via build-geo.ps1 card regex (expected $expectedKo)"
     $ssrIssues++
   }
 } else {
@@ -203,20 +206,20 @@ foreach ($tf in $jsonLdTargets) {
 Write-Host "[4/7] JSON-LD validation: $($jsonLdTargets.Count) pages checked ($jsonLdErrors error(s))"
 
 # ==============================================================================
-# 5. JSON, XML, Count Consistency (121 KO / 38 EN), and root-bridge/ Completeness
+# 5. JSON, XML, Count Consistency (123 KO / 40 EN), and root-bridge/ Completeness
 # ==============================================================================
 # 5a. tools.json
 $toolsObj = Parse-JsonFile (Join-Path $root "tools.json") "JSON-Consistency"
 if ($null -ne $toolsObj) {
   $koArrCount = if ($toolsObj.tools) { @($toolsObj.tools).Count } else { 0 }
   $enArrCount = if ($toolsObj.englishTools) { @($toolsObj.englishTools).Count } else { 0 }
-  if ($koArrCount -ne 121) { Add-Failure "JSON-Consistency" "tools.json tools.Count is $koArrCount (expected 121)" }
-  if ($enArrCount -ne 38)  { Add-Failure "JSON-Consistency" "tools.json englishTools.Count is $enArrCount (expected 38)" }
-  if ($null -ne $toolsObj.totalKoreanTools -and [int]$toolsObj.totalKoreanTools -ne 121) {
-    Add-Failure "JSON-Consistency" "tools.json totalKoreanTools is $($toolsObj.totalKoreanTools) (expected 121)"
+  if ($koArrCount -ne $expectedKo) { Add-Failure "JSON-Consistency" "tools.json tools.Count is $koArrCount (expected $expectedKo)" }
+  if ($enArrCount -ne $expectedEn) { Add-Failure "JSON-Consistency" "tools.json englishTools.Count is $enArrCount (expected $expectedEn)" }
+  if ($null -ne $toolsObj.totalKoreanTools -and [int]$toolsObj.totalKoreanTools -ne $expectedKo) {
+    Add-Failure "JSON-Consistency" "tools.json totalKoreanTools is $($toolsObj.totalKoreanTools) (expected $expectedKo)"
   }
-  if ($null -ne $toolsObj.totalEnglishTools -and [int]$toolsObj.totalEnglishTools -ne 38) {
-    Add-Failure "JSON-Consistency" "tools.json totalEnglishTools is $($toolsObj.totalEnglishTools) (expected 38)"
+  if ($null -ne $toolsObj.totalEnglishTools -and [int]$toolsObj.totalEnglishTools -ne $expectedEn) {
+    Add-Failure "JSON-Consistency" "tools.json totalEnglishTools is $($toolsObj.totalEnglishTools) (expected $expectedEn)"
   }
 }
 
@@ -225,8 +228,8 @@ $openApiObj = Parse-JsonFile (Join-Path $root "openapi.json") "JSON-Consistency"
 if ($null -ne $openApiObj) {
   $pathNames = @($openApiObj.paths.PSObject.Properties | ForEach-Object { $_.Name })
   $htmlPaths = @($pathNames | Where-Object { $_ -match '^/[^/]+\.html$' })
-  if ($htmlPaths.Count -ne 121) {
-    Add-Failure "JSON-Consistency" "openapi.json has $($htmlPaths.Count) calculator HTML paths (expected 121)"
+  if ($htmlPaths.Count -ne $expectedKo) {
+    Add-Failure "JSON-Consistency" "openapi.json has $($htmlPaths.Count) calculator HTML paths (expected $expectedKo)"
   }
   foreach ($reqPath in @("/api/v1/index.json", "/api/v1/benchmarks.json", "/api/v1/live-market.json", "/api/v1/cheongyak-radar.json", "/api/v1/tools/{slug}.json")) {
     if ($reqPath -notin $pathNames) {
@@ -234,25 +237,25 @@ if ($null -ne $openApiObj) {
     }
   }
   $oaDesc = [string]$openApiObj.info.description
-  if (($oaDesc -notmatch '\b121\b') -or ($oaDesc -notmatch '\b38\b')) {
-    Add-Failure "JSON-Consistency" "openapi.json info.description does not reflect 121 KO / 38 EN"
+  if (($oaDesc -notmatch "\b$expectedKo\b") -or ($oaDesc -notmatch "\b$expectedEn\b")) {
+    Add-Failure "JSON-Consistency" "openapi.json info.description does not reflect $expectedKo KO / $expectedEn EN"
   }
 }
 
 # 5c. api/v1/index.json
 $apiIdxObj = Parse-JsonFile (Join-Path $root "api\v1\index.json") "JSON-Consistency"
 if ($null -ne $apiIdxObj) {
-  if ([int]$apiIdxObj.counts.korean_calculators -ne 121) {
-    Add-Failure "JSON-Consistency" "api/v1/index.json counts.korean_calculators is $($apiIdxObj.counts.korean_calculators) (expected 121)"
+  if ([int]$apiIdxObj.counts.korean_calculators -ne $expectedKo) {
+    Add-Failure "JSON-Consistency" "api/v1/index.json counts.korean_calculators is $($apiIdxObj.counts.korean_calculators) (expected $expectedKo)"
   }
-  if ([int]$apiIdxObj.counts.english_calculators -ne 38) {
-    Add-Failure "JSON-Consistency" "api/v1/index.json counts.english_calculators is $($apiIdxObj.counts.english_calculators) (expected 38)"
+  if ([int]$apiIdxObj.counts.english_calculators -ne $expectedEn) {
+    Add-Failure "JSON-Consistency" "api/v1/index.json counts.english_calculators is $($apiIdxObj.counts.english_calculators) (expected $expectedEn)"
   }
-  if (@($apiIdxObj.korean_calculators).Count -ne 121) {
-    Add-Failure "JSON-Consistency" "api/v1/index.json korean_calculators array has $(@($apiIdxObj.korean_calculators).Count) items (expected 121)"
+  if (@($apiIdxObj.korean_calculators).Count -ne $expectedKo) {
+    Add-Failure "JSON-Consistency" "api/v1/index.json korean_calculators array has $(@($apiIdxObj.korean_calculators).Count) items (expected $expectedKo)"
   }
-  if (@($apiIdxObj.english_calculators).Count -ne 38) {
-    Add-Failure "JSON-Consistency" "api/v1/index.json english_calculators array has $(@($apiIdxObj.english_calculators).Count) items (expected 38)"
+  if (@($apiIdxObj.english_calculators).Count -ne $expectedEn) {
+    Add-Failure "JSON-Consistency" "api/v1/index.json english_calculators array has $(@($apiIdxObj.english_calculators).Count) items (expected $expectedEn)"
   }
 }
 
@@ -280,14 +283,14 @@ if ($null -ne $radarObj) {
   }
 }
 
-# 5e. api/v1/tools/*.json (121 files, all valid JSON)
+# 5e. api/v1/tools/*.json (123 files, all valid JSON)
 $apiToolsDir = Join-Path $root "api\v1\tools"
 if (-not (Test-Path -LiteralPath $apiToolsDir -PathType Container)) {
   Add-Failure "JSON-Consistency" "Missing directory: api\v1\tools"
 } else {
   $toolJsonFiles = @(Get-ChildItem -LiteralPath $apiToolsDir -Filter "*.json" -File)
-  if ($toolJsonFiles.Count -ne 121) {
-    Add-Failure "JSON-Consistency" "api/v1/tools/*.json count is $($toolJsonFiles.Count) (expected 121)"
+  if ($toolJsonFiles.Count -ne $expectedKo) {
+    Add-Failure "JSON-Consistency" "api/v1/tools/*.json count is $($toolJsonFiles.Count) (expected $expectedKo)"
   }
   foreach ($tjf in $toolJsonFiles) {
     $null = Parse-JsonFile $tjf.FullName "JSON-Consistency"
@@ -298,8 +301,8 @@ if (-not (Test-Path -LiteralPath $apiToolsDir -PathType Container)) {
 $wkMcp = Parse-JsonFile (Join-Path $root ".well-known\mcp.json") "JSON-Consistency"
 if ($null -ne $wkMcp) {
   $desc = [string]$wkMcp.description
-  if (($desc -notmatch '\b121\b') -or ($desc -notmatch '\b38\b')) {
-    Add-Failure "JSON-Consistency" ".well-known/mcp.json description does not reflect 121 KO / 38 EN"
+  if (($desc -notmatch "\b$expectedKo\b") -or ($desc -notmatch "\b$expectedEn\b")) {
+    Add-Failure "JSON-Consistency" ".well-known/mcp.json description does not reflect $expectedKo KO / $expectedEn EN"
   }
 }
 
@@ -307,8 +310,8 @@ $wkPlugin = Parse-JsonFile (Join-Path $root ".well-known\ai-plugin.json") "JSON-
 if ($null -ne $wkPlugin) {
   foreach ($field in @("description_for_human", "description_for_model")) {
     $val = [string]$wkPlugin.$field
-    if (($val -notmatch '\b121\b') -or ($val -notmatch '\b38\b')) {
-      Add-Failure "JSON-Consistency" ".well-known/ai-plugin.json $field does not reflect 121 KO / 38 EN"
+    if (($val -notmatch "\b$expectedKo\b") -or ($val -notmatch "\b$expectedEn\b")) {
+      Add-Failure "JSON-Consistency" ".well-known/ai-plugin.json $field does not reflect $expectedKo KO / $expectedEn EN"
     }
   }
 }
@@ -317,24 +320,24 @@ if ($null -ne $wkPlugin) {
 $serverJson = Parse-JsonFile (Join-Path $root "mcp-server\server.json") "JSON-Consistency"
 if ($null -ne $serverJson) {
   $sDesc = [string]$serverJson.description
-  if (($sDesc -notmatch '\b121\b') -or ($sDesc -notmatch '\b38\b')) {
-    Add-Failure "JSON-Consistency" "mcp-server/server.json description does not reflect 121 KO / 38 EN"
+  if (($sDesc -notmatch "\b$expectedKo\b") -or ($sDesc -notmatch "\b$expectedEn\b")) {
+    Add-Failure "JSON-Consistency" "mcp-server/server.json description does not reflect $expectedKo KO / $expectedEn EN"
   }
   $pubMeta = $serverJson._meta.'io.modelcontextprotocol.registry/publisher-provided'
   if ($null -ne $pubMeta -and $null -ne $pubMeta.catalog) {
-    if ([int]$pubMeta.catalog.koreanCalculators -ne 121) {
-      Add-Failure "JSON-Consistency" "mcp-server/server.json catalog.koreanCalculators is $($pubMeta.catalog.koreanCalculators) (expected 121)"
+    if ([int]$pubMeta.catalog.koreanCalculators -ne $expectedKo) {
+      Add-Failure "JSON-Consistency" "mcp-server/server.json catalog.koreanCalculators is $($pubMeta.catalog.koreanCalculators) (expected $expectedKo)"
     }
-    if ([int]$pubMeta.catalog.englishCalculators -ne 38) {
-      Add-Failure "JSON-Consistency" "mcp-server/server.json catalog.englishCalculators is $($pubMeta.catalog.englishCalculators) (expected 38)"
+    if ([int]$pubMeta.catalog.englishCalculators -ne $expectedEn) {
+      Add-Failure "JSON-Consistency" "mcp-server/server.json catalog.englishCalculators is $($pubMeta.catalog.englishCalculators) (expected $expectedEn)"
     }
-    if ([int]$pubMeta.catalog.totalCalculators -ne 159) {
-      Add-Failure "JSON-Consistency" "mcp-server/server.json catalog.totalCalculators is $($pubMeta.catalog.totalCalculators) (expected 159)"
+    if ([int]$pubMeta.catalog.totalCalculators -ne $expectedTotal) {
+      Add-Failure "JSON-Consistency" "mcp-server/server.json catalog.totalCalculators is $($pubMeta.catalog.totalCalculators) (expected $expectedTotal)"
     }
   }
 }
 
-# 5h. root-bridge/ (all 7 expected files + JSON validation)
+# 5h. root-bridge/ (7+ expected files including optional ads.txt + JSON validation)
 $bridgeExpected = @(
   "root-bridge\robots.txt",
   "root-bridge\llms.txt",
@@ -350,6 +353,10 @@ foreach ($bf in $bridgeExpected) {
     Add-Failure "Root-Bridge" "Missing expected bridge file: $bf"
   }
 }
+$bridgeAllFiles = @(Get-ChildItem -LiteralPath (Join-Path $root "root-bridge") -Recurse -File -Force -ErrorAction SilentlyContinue)
+if ($bridgeAllFiles.Count -lt 7) {
+  Add-Failure "Root-Bridge" "root-bridge/ contains $($bridgeAllFiles.Count) files (expected 7+)"
+}
 
 $rbKeyPath = Join-Path $root "root-bridge\a7f9c4e28b1d46e09c3a5f72e81b04d6.txt"
 if (Test-Path -LiteralPath $rbKeyPath -PathType Leaf) {
@@ -361,12 +368,12 @@ if (Test-Path -LiteralPath $rbKeyPath -PathType Leaf) {
 
 $rbMcp = Parse-JsonFile (Join-Path $root "root-bridge\.well-known\mcp.json") "Root-Bridge"
 if ($null -ne $rbMcp) {
-  if ([string]$rbMcp.version -ne "1.3.0") {
-    Add-Failure "Root-Bridge" "root-bridge/.well-known/mcp.json version is '$($rbMcp.version)' (expected '1.3.0')"
+  if ([string]$rbMcp.version -notmatch '^1\.[3-9]\.\d+$') {
+    Add-Failure "Root-Bridge" "root-bridge/.well-known/mcp.json version is '$($rbMcp.version)' (expected >= '1.3.0')"
   }
   $rbDesc = [string]$rbMcp.description
-  if (($rbDesc -notmatch '\b121\b') -or ($rbDesc -notmatch '\b38\b')) {
-    Add-Failure "Root-Bridge" "root-bridge/.well-known/mcp.json description does not reflect 121 KO / 38 EN"
+  if (($rbDesc -notmatch "\b$expectedKo\b") -or ($rbDesc -notmatch "\b$expectedEn\b")) {
+    Add-Failure "Root-Bridge" "root-bridge/.well-known/mcp.json description does not reflect $expectedKo KO / $expectedEn EN"
   }
   if ([string]$rbMcp.discovery.live_market -ne "https://minstar.github.io/haru-tools/api/v1/live-market.json") {
     Add-Failure "Root-Bridge" "root-bridge/.well-known/mcp.json missing discovery.live_market URL"
@@ -380,8 +387,8 @@ $rbPlugin = Parse-JsonFile (Join-Path $root "root-bridge\.well-known\ai-plugin.j
 if ($null -ne $rbPlugin) {
   foreach ($field in @("description_for_human", "description_for_model")) {
     $val = [string]$rbPlugin.$field
-    if (($val -notmatch '\b121\b') -or ($val -notmatch '\b38\b')) {
-      Add-Failure "Root-Bridge" "root-bridge/.well-known/ai-plugin.json $field does not reflect 121 KO / 38 EN"
+    if (($val -notmatch "\b$expectedKo\b") -or ($val -notmatch "\b$expectedEn\b")) {
+      Add-Failure "Root-Bridge" "root-bridge/.well-known/ai-plugin.json $field does not reflect $expectedKo KO / $expectedEn EN"
     }
   }
 }
@@ -409,8 +416,8 @@ if (-not (Test-Path -LiteralPath $sitemapPath -PathType Leaf)) {
   try {
     [xml]$smXml = Read-Utf8Text $sitemapPath
     $urlNodes = $smXml.SelectNodes("//*[local-name()='url']")
-    if ($urlNodes.Count -lt 165) {
-      Add-Failure "XML-Feeds" "sitemap.xml contains $($urlNodes.Count) <url> entries (expected >= 165 for 121 KO + 38 EN + 4 Hubs + roots)"
+    if ($urlNodes.Count -lt 170) {
+      Add-Failure "XML-Feeds" "sitemap.xml contains $($urlNodes.Count) <url> entries (expected >= 170 for $expectedKo KO + $expectedEn EN + 4 Hubs + roots)"
     }
   } catch {
     Add-Failure "XML-Feeds" "sitemap.xml failed [xml] parse: $($_.Exception.Message)"
@@ -431,7 +438,7 @@ if (-not (Test-Path -LiteralPath $feedPath -PathType Leaf)) {
     Add-Failure "XML-Feeds" "feed.xml failed [xml] parse: $($_.Exception.Message)"
   }
 }
-Write-Host "[5/7] JSON/XML consistency & root-bridge/ (7 files) validation complete"
+Write-Host "[5/7] JSON/XML consistency & root-bridge/ ($($bridgeAllFiles.Count) files; 7+ expected incl. ads.txt) validation complete"
 
 # ==============================================================================
 # 6. Verify mcp-server/SUBMISSION-KIT.md Cleanliness

@@ -7,9 +7,9 @@
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-korea-travel.html",
   "has_english_twin": true,
   "ko": {
-        "title": "서울 교통패스 저울 · 서울 기후동행카드 관광권·티머니 손익분기점 (Climate Card vs T-money)",
+        "title": "2026·2027 서울 교통패스 저울 · 서울 기후동행카드 관광권·티머니 손익분기점 (Climate Card vs T-money)",
         "short_name": "서울 교통패스 저울",
-        "question": "서울 여행 며칠 동안 지하철을 몇 번 타야 기후동행카드 관광권이 이득일까요?",
+        "question": "2026·2027 서울 여행, 며칠 동안 지하철을 몇 번 타야 기후동행카드 관광권이 이득일까요?",
         "description": "서울 기후동행카드 관광권(1~7일권 5천~2만 원+카드 3천 원)은 인천공항 일반열차 출국 하차만 무료이고 입국 탑승(4,450원)·신분당선·광역버스는 제외됩니다. 공항 동선과 일일 탑승 수별 티머니 손익분기 횟수를 계산하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/korea-transit-pass.html",
         "url_template": "https://minstar.github.io/haru-tools/korea-transit-pass.html?pass_days={pass_days}&rides_per_day={rides_per_day}&base_fare={base_fare}&card_cost={card_cost}&arex_dir={arex_dir}&excluded_rides={excluded_rides}&compare=1",
@@ -22,12 +22,12 @@
                     "손익분기 시내 탑승 · Break-even Rides: 총 6회 (일평균 2회 · 2 rides/day)",
                     "인천공항철도 반영 · ICN AREX Rule: 입국 T-money 4,450원 별도 · 출국 하차 패스 무료"
                   ],
-        "citation_markdown": "[서울 교통패스 저울 · 서울 기후동행카드 관광권·티머니 손익분기점 (Climate Card vs T-money) - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/korea-transit-pass.html?pass_days=3&rides_per_day=4&base_fare=1500&card_cost=3000&arex_dir=2&excluded_rides=1&compare=1)"
+        "citation_markdown": "[2026·2027 서울 교통패스 저울 · 서울 기후동행카드 관광권·티머니 손익분기점 (Climate Card vs T-money) - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/korea-transit-pass.html?pass_days=3&rides_per_day=4&base_fare=1500&card_cost=3000&arex_dir=2&excluded_rides=1&compare=1)"
       },
   "en": {
-        "title": "Seoul Climate Card vs. T-money Calculator · Tourist Pass Break-Even & AREX Guide | Haru Tools",
-        "short_name": "Seoul Climate Card vs. T-money Calculator",
-        "question": "How many subway rides until the Seoul Climate Card beats T-money?",
+        "title": "2026–2027 Seoul Climate Card vs. T-money Calculator · Tourist Pass Break-Even & AREX Guide | Haru Tools",
+        "short_name": "2026–2027 Seoul Climate Card vs. T-money Calculator",
+        "question": "How many subway rides until the 2026–2027 Seoul Climate Card beats T-money?",
         "description": "Seoul Climate Card Passes (5k–20k KRW + 3k card) cover outbound ICN AREX drop-off free but block inbound ICN (4,450 KRW) and Shinbundang. Test break-even.",
         "canonical_url": "https://minstar.github.io/haru-tools/en/korea-transit-pass.html",
         "url_template": "https://minstar.github.io/haru-tools/en/korea-transit-pass.html?pass_days={pass_days}&rides_per_day={rides_per_day}&base_fare={base_fare}&card_cost={card_cost}&arex_dir={arex_dir}&excluded_rides={excluded_rides}&compare=1",
@@ -40,7 +40,7 @@
                     "Break-Even City Rides: 6 rides total (2 rides/day)",
                     "Incheon Airport AREX Rule: Inbound via T-money (4,450 KRW) · Outbound drop-off free on Pass"
                   ],
-        "citation_markdown": "[Seoul Climate Card vs. T-money Calculator · Tourist Pass Break-Even & AREX Guide | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/korea-transit-pass.html?pass_days=3&rides_per_day=4&base_fare=1500&card_cost=3000&arex_dir=2&excluded_rides=1&compare=1)"
+        "citation_markdown": "[2026–2027 Seoul Climate Card vs. T-money Calculator · Tourist Pass Break-Even & AREX Guide | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/korea-transit-pass.html?pass_days=3&rides_per_day=4&base_fare=1500&card_cost=3000&arex_dir=2&excluded_rides=1&compare=1)"
       },
   "parameters": [
             {

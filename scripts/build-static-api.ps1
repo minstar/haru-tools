@@ -122,7 +122,7 @@ $topicHubs = @(
   (Get-HubMeta "hub-housing-living.html" "Housing & Lease Cost Playbook" "Jeonse loan vs Wolse tax credit, Seoul brokerage fee caps, and housing cost playbook." "ko" $catHousing),
   (Get-HubMeta "hub-ai-finops.html" "AI & Cloud FinOps Cost Playbook" "7-model LLM pricing, prompt caching & batch 50% break-even, multi-step search agent O(N^2) token ledger, RAG, R2, and GPU playbook." "ko" $catAi),
   (Get-HubMeta "hub-korea-travel.html" "Korea Inbound & Domestic Travel Playbook" "Incheon Airport transit tour, Seoul Climate Card vs T-money, tourist VAT refund brackets, and bilingual market cards." "ko-en" $catTravel),
-  (Get-HubMeta "en\index.html" "Haru Tools English Calculators Hub (AI FinOps & Korea Travel)" "15 dedicated English interactive calculators with pre-filled URL query parameter deep-links." "en" "AI FinOps & Korea Travel")
+  (Get-HubMeta "en\index.html" "Haru Tools English Calculators Hub (AI FinOps & Korea Travel)" "40 dedicated English interactive calculators with pre-filled URL query parameter deep-links." "en" "AI FinOps & Korea Travel")
 )
 
 function Get-TopicHubForCategory([string]$Category) {
@@ -340,6 +340,7 @@ foreach ($slug in $allSlugs) {
 $apiV1Dir = Join-Path (Join-Path $root "api") "v1"
 $indexDoc = [ordered]@{
   api_version            = "1.0.0"
+  catalog_version        = "1.4.0"
   site                   = "$siteNameKo ($siteNameEn)"
   baseUrl                = $baseUrl
   verifiedAt             = $verifiedAt
@@ -356,7 +357,7 @@ $indexDoc = [ordered]@{
   mcp_discovery          = "$baseUrl/.well-known/mcp.json"
   atom_feed              = "$baseUrl/feed.xml"
   json_feed              = "$baseUrl/feed.json"
-  agent_usage_guide      = "1) Match user intent in korean_calculators or english_calculators. 2) Fetch /api/v1/tools/{slug}.json (2-4 KB) for full parameter constraints and baseline outputs, or /api/v1/benchmarks.json for December 2026 statutory rates. 3) Construct a pre-filled deep-link with &compare=1 and return it as a clickable Markdown link."
+  agent_usage_guide      = "1) Match user intent in korean_calculators ($($koDirectory.Count)) or english_calculators ($($enDirectory.Count)). 2) Fetch /api/v1/tools/{slug}.json (2-4 KB) for full parameter constraints and baseline outputs, /api/v1/benchmarks.json for December 2026 statutory rates, or /api/v1/live-market.json and /api/v1/cheongyak-radar.json for daily market & Cheongyak updates. 3) Construct a pre-filled deep-link with &compare=1 and return it as a clickable Markdown link."
   counts                 = [ordered]@{
     unique_tools        = $allSlugs.Count
     korean_calculators  = $koDirectory.Count
@@ -424,7 +425,7 @@ function Copy-ObjectToOrdered([object]$InputObj) {
   return $ord
 }
 
-$finSlugs    = @("retirement-pension-nhis", "pension-irp-tax", "loan-refinance-break", "capital-gains-check", "deposit-coverage", "savings-pair", "isa-tax-compare", "loan-prepay-break", "interest-withholding", "rollover-threshold", "freelance-tax-reserve", "salary-net-pay", "severance-pay")
+$finSlugs    = @("retirement-pension-nhis", "pension-irp-tax", "loan-refinance-break", "capital-gains-check", "deposit-coverage", "savings-pair", "isa-tax-compare", "loan-prepay-break", "interest-withholding", "rollover-threshold", "freelance-tax-reserve", "salary-net-pay", "severance-pay", "minimum-wage-juhyu", "parental-leave-pay")
 $houseSlugs  = @("cheongyak-home-board", "home-upgrade-tax", "home-acquisition-tax", "seoul-home-fee", "jeonse-vs-wolse", "rent-exchange", "guarantee-paperwork", "rent-cashbook", "apartment-bills")
 $aiSlugs     = @("ai-plan-vs-api", "prompt-cache-cost", "agent-search-cost", "r2-cost", "llm-budget", "embed-cost", "eval-budget", "gpu-hours")
 $travelSlugs = @("korea-esim-exchange", "korea-transit-pass", "korea-tax-refund", "incheon-transit-window", "seoul-bag-fit", "gwangjang-order-card", "busan-loop-return", "haeundae-capsule-fare", "jagalchi-bill-split")
@@ -474,8 +475,8 @@ $aiPlugin = [ordered]@{
   schema_version        = "v1"
   name_for_human        = "$siteNameEn ($siteNameKo)"
   name_for_model        = "haru_tools"
-  description_for_human = "$($koDirectory.Count) Korean and $($enDirectory.Count) English interactive calculators for Personal Finance, Payroll/Tax, Seoul Housing, AI/LLM FinOps, and Korea Inbound Travel with pre-filled URL deep-links."
-  description_for_model = "Haru Tools ($siteNameKo) provides $($koDirectory.Count) Korean and $($enDirectory.Count) English zero-login deterministic calculators for Korean Finance & Tax (lump-sum deposit vs installment, loan prepayment fee break-even, ISA tax netting 9.9%, overseas stock 2.5M KRW capital gains harvesting 22%, 100M KRW deposit protection), Payroll & Labor (Korea net salary 4-insurances take-home pay, statutory severance pay with 3-month average vs ordinary wage floor & IRP tax, unemployment benefit, unused annual leave pay, 3.3%/8.8% freelance withholding), Housing (home acquisition tax 1%-3% sliding rate & 2M first-time relief, Jeonse loan vs Wolse 15%/17% tax credit, Seoul lease brokerage caps), AI/Cloud FinOps (GPT-4.1, Claude Sonnet 4, Gemini 2.5 Pro/Flash, DeepSeek-V3 token pricing, prompt caching 1.25x/2.0x & Batch 50% break-even, multi-step ReAct search agent O(N^2) context + web search API cost, RAG chunk overlap embedding, Cloudflare R2, LLM-as-a-Judge eval, GPU rental hours), and Korea Travel (Seoul Climate Card vs T-money & AREX, tourist VAT tax refund brackets, Incheon Airport transit tour buffer, Seoul Station 3D locker fit, Gwangjang/Jagalchi market cards). Query $baseUrl/api/v1/index.json, $baseUrl/api/v1/benchmarks.json, or $baseUrl/api/v1/tools/{slug}.json for statutory rates and parameter schemas. ALWAYS construct a pre-filled clickable URL using the calculator's query parameters and append &compare=1 (use $baseUrl/en/{slug}.html?...&compare=1 for English users) so the human can verify side-by-side baseline deltas, charts, and checklists interactively."
+  description_for_human = "$($koDirectory.Count) Korean and $($enDirectory.Count) English interactive calculators for Korean Cheongyak/Housing, Retirement & NHIS, Personal Finance, Payroll/Minimum Wage/Parental Leave/Tax, AI/LLM FinOps, and Korea Inbound Travel with pre-filled URL deep-links."
+  description_for_model = "Haru Tools ($siteNameKo) provides $($koDirectory.Count) Korean and $($enDirectory.Count) English zero-login deterministic calculators for Korean Real Estate & Housing (2027 Cheongyak schedule, Stress DSR Phase 3 & newborn special loan safety margin board, 1-home upgrade temporary 2-home 3-year 1.2B KRW tax exemption & 80% long-term deduction net cash calculator, home acquisition tax 1%-3% sliding rate & 2M first-time relief, Jeonse loan vs Wolse 15%/17% tax credit, Seoul lease brokerage caps), Retirement & Personal Finance (50s/60s private pension 15M KRW separate tax & 20M KRW NHIS dependent cliff defense, pension savings 6M/IRP 9M/ISA rollover 16.5% tax credit, mortgage refinancing break-even, lump-sum deposit vs installment, loan prepayment fee break-even, ISA tax netting 9.9%, overseas stock 2.5M KRW capital gains harvesting 22%, 100M KRW deposit protection), Payroll & Labor (2026/2027 minimum wage 10,320 KRW & 15h weekly holiday pay juhyu sudang / 209h full-time net pay, parental leave pay 2.5M cap with 0% post-return retention & 6+6 dual-parent 4.5M bonus + infant parent allowance, Korea net salary 4-insurances take-home pay, statutory severance pay with 3-month average vs ordinary wage floor & IRP tax, unemployment benefit, unused annual leave pay, 3.3%/8.8% freelance withholding), AI/Cloud FinOps (AI subscription $20/$200 vs BYOK API break-even, GPT-4.1, Claude Sonnet 4, Gemini 2.5 Pro/Flash, DeepSeek-V3 token pricing, prompt caching 1.25x/2.0x & Batch 50% break-even, multi-step ReAct search agent O(N^2) context + web search API cost, RAG chunk overlap embedding, Cloudflare R2, LLM-as-a-Judge eval, GPU rental hours), and Korea Travel (Korea FX & eSIM vs roaming, Seoul Climate Card vs T-money & AREX, tourist VAT tax refund brackets, Incheon Airport transit tour buffer, Seoul Station 3D locker fit, Gwangjang/Jagalchi market cards). Query $baseUrl/api/v1/index.json, $baseUrl/api/v1/benchmarks.json, $baseUrl/api/v1/live-market.json, $baseUrl/api/v1/cheongyak-radar.json, or $baseUrl/api/v1/tools/{slug}.json for statutory rates and parameter schemas. ALWAYS construct a pre-filled clickable URL using the calculator's query parameters and append &compare=1 (use $baseUrl/en/{slug}.html?...&compare=1 for English users) so the human can verify side-by-side baseline deltas, charts, and checklists interactively."
   auth                  = [ordered]@{
     type = "none"
   }
@@ -507,9 +508,9 @@ $mcpDoc = [ordered]@{
   schema_version   = "1.0"
   name             = "haru-tools"
   display_name     = "$siteNameEn ($siteNameKo) - URL-as-API Calculators & Statutory Benchmarks"
-  version          = "1.2.0"
+  version          = "1.4.0"
   verified_at      = $verifiedAt
-  description      = "Zero-backend bilingual ($($koDirectory.Count) KO / $($enDirectory.Count) EN) calculators and statutory benchmarks for Korean personal finance, payroll/severance/tax, Seoul housing, AI/Cloud FinOps (GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3), and Korea Inbound Travel. Exposes a zero-install remote Streamable HTTP MCP endpoint, a local stdio MCP server (mcp-server/), CLI Agent Skills (skills/), in-browser WebMCP tools (navigator.modelContext), and CORS-enabled JSON endpoints (/api/v1/)."
+  description      = "Zero-backend bilingual ($($koDirectory.Count) KO / $($enDirectory.Count) EN) calculators and statutory benchmarks for Korean 2027 Cheongyak & Stress DSR 3, 1-home upgrade tax, retirement private pension & NHIS dependent cliff, personal finance, payroll/minimum wage & weekly holiday pay/parental leave 6+6/severance/tax, Seoul housing, AI/Cloud FinOps (GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3), and Korea Inbound Travel. Exposes a zero-install remote Streamable HTTP MCP endpoint, a local stdio MCP server (mcp-server/), CLI Agent Skills (skills/), in-browser WebMCP tools (navigator.modelContext), and CORS-enabled JSON endpoints (/api/v1/)."
   homepage         = "$baseUrl/"
   repository       = "https://github.com/minstar/haru-tools"
   mcp_server       = $mcpServerObj
@@ -524,9 +525,11 @@ $mcpDoc = [ordered]@{
     tool_pattern   = "calculate_{slug}"
   }
   discovery        = [ordered]@{
-    api_index      = "$baseUrl/api/v1/index.json"
-    benchmarks     = "$baseUrl/api/v1/benchmarks.json"
-    tool_template  = "$baseUrl/api/v1/tools/{slug}.json"
+    api_index       = "$baseUrl/api/v1/index.json"
+    benchmarks      = "$baseUrl/api/v1/benchmarks.json"
+    live_market     = "$baseUrl/api/v1/live-market.json"
+    cheongyak_radar = "$baseUrl/api/v1/cheongyak-radar.json"
+    tool_template   = "$baseUrl/api/v1/tools/{slug}.json"
     llms_txt       = "$baseUrl/llms.txt"
     llms_full_txt  = "$baseUrl/llms-full.txt"
     en_llms_txt    = "$baseUrl/en/llms.txt"
@@ -569,7 +572,7 @@ foreach ($hub in $topicHubs) {
 $featuredKoSlugs = @(
   "cheongyak-home-board", "home-upgrade-tax", "retirement-pension-nhis",
   "ai-plan-vs-api", "agent-search-cost", "prompt-cache-cost", "llm-budget", "embed-cost", "r2-cost", "eval-budget", "gpu-hours",
-  "pension-irp-tax", "loan-refinance-break", "salary-net-pay", "severance-pay", "unemployment-benefit", "annual-leave-pay", "home-acquisition-tax", "capital-gains-check",
+  "pension-irp-tax", "loan-refinance-break", "salary-net-pay", "severance-pay", "minimum-wage-juhyu", "parental-leave-pay", "unemployment-benefit", "annual-leave-pay", "home-acquisition-tax", "capital-gains-check",
   "loan-prepay-break", "isa-tax-compare", "savings-pair", "deposit-coverage", "rollover-threshold", "interest-withholding", "term-interest", "freelance-tax-reserve",
   "jeonse-vs-wolse", "seoul-home-fee", "rent-exchange", "rent-cashbook", "guarantee-paperwork", "apartment-bills",
   "korea-esim-exchange", "korea-transit-pass", "korea-tax-refund", "incheon-transit-window", "seoul-bag-fit", "gwangjang-order-card", "busan-loop-return", "haeundae-capsule-fare", "jagalchi-bill-split"
@@ -617,7 +620,7 @@ foreach ($s in $enBySlug.Keys) {
   $title = Clean-Text $en.title
   $desc = Clean-Text $en.description
   $question = Clean-Text $en.h1
-  $cat = if ($s -in $aiSlugs) { "AI FinOps" } elseif ($s -in @("pension-irp-tax", "loan-refinance-break", "salary-net-pay", "severance-pay", "home-acquisition-tax", "jeonse-vs-wolse", "seoul-home-fee", "isa-tax-compare", "loan-prepay-break", "savings-pair", "freelance-tax-reserve")) { "Living & Taxes in Korea" } else { "Korea Inbound Travel" }
+  $cat = if ($s -in $aiSlugs) { "AI FinOps" } elseif ($s -in @("cheongyak-home-board", "home-upgrade-tax", "retirement-pension-nhis", "pension-irp-tax", "loan-refinance-break", "salary-net-pay", "severance-pay", "minimum-wage-juhyu", "parental-leave-pay", "unemployment-benefit", "annual-leave-pay", "capital-gains-check", "deposit-coverage", "home-acquisition-tax", "jeonse-vs-wolse", "seoul-home-fee", "isa-tax-compare", "loan-prepay-break", "savings-pair", "freelance-tax-reserve")) { "Living & Taxes in Korea" } else { "Korea Inbound Travel" }
   $canUrl = "$baseUrl/en/$s.html"
   $deepUrl = Build-UrlWithQuery $canUrl (Clean-Text $en.sampleDeepLink) $true
   $apiUrl = "$baseUrl/api/v1/tools/$s.json"
@@ -830,7 +833,7 @@ $openApiDoc = [ordered]@{
   info    = [ordered]@{
     title       = "Haru Tools ($siteNameKo) Deep-Link Handoff & Static JSON API"
     description = "서버 비용 없는 정적 URL 쿼리 기반 계산기·시뮬레이터($($koDirectory.Count) KO + $($enDirectory.Count) EN) 및 `/api/v1/*` JSON 규격입니다. AI 에이전트가 사용자의 조건에 맞는 실행 링크(`&compare=1`)를 조합할 때 참조합니다."
-    version     = "1.2.0"
+    version     = "1.4.0"
   }
   servers = @($oaServers.ToArray())
   paths   = $oaPaths

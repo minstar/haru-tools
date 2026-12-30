@@ -47,6 +47,7 @@ $byAgent    = ConvertTo-Hashtable $snap.byAgent
 $byBot      = ConvertTo-Hashtable $snap.byBot
 $bySurface  = ConvertTo-Hashtable $snap.bySurface
 $topTools   = ConvertTo-Hashtable $snap.topTools
+$topParams  = ConvertTo-Hashtable $snap.topParams
 
 $kpiMap = @{
   pv_total       = "total_human_pageviews"
@@ -147,9 +148,11 @@ if (([int]$kpis["noscript_bot_crawls"]) -gt 0) {
 
 # Sync flagship high-CPC & age-cohort calculators leaderboard
 $priorityTools = @(
-  @("cheongyak-home-board","ko"),
-  @("home-upgrade-tax","ko"),
-  @("retirement-pension-nhis","ko"),
+  @("cheongyak-home-board","ko"), @("cheongyak-home-board","en"),
+  @("home-upgrade-tax","ko"), @("home-upgrade-tax","en"),
+  @("retirement-pension-nhis","ko"), @("retirement-pension-nhis","en"),
+  @("minimum-wage-juhyu","ko"), @("minimum-wage-juhyu","en"),
+  @("parental-leave-pay","ko"), @("parental-leave-pay","en"),
   @("ai-plan-vs-api","ko"), @("ai-plan-vs-api","en"),
   @("llm-budget","ko"), @("llm-budget","en"),
   @("agent-search-cost","ko"), @("agent-search-cost","en"),
@@ -194,6 +197,7 @@ foreach ($pt in $priorityTools) {
 foreach ($pkName in @(
   "total_cash","annual_income","special_track","gajeom_score",
   "old_sell_price","new_buy_price","nps_monthly","private_pension_yr",
+  "hourly_wage","weekly_hours","ordinary_wage_a","leave_months_a",
   "annual_salary","purchase_price","loan_balance","pension_contrib","irp_contrib",
   "sub_price_usd","tasks_per_day","monthly_reqs","calls","runs","trip_days","cash_budget_krw"
 )) {
@@ -238,7 +242,7 @@ $outDoc = [ordered]@{
   byBot            = $byBot
   bySurface        = $bySurface
   topTools         = $topTools
-  topParams        = $(if ($snap.topParams) { $snap.topParams } else { @{} })
+  topParams        = $topParams
   recentEvents     = @($(if ($snap.recentEvents) { $snap.recentEvents } else { @() }))
   recentBots       = @($(if ($snap.recentBots) { $snap.recentBots } else { @() }))
 }

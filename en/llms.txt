@@ -126,13 +126,13 @@
 - Baseline Output: Lowest Group Total: Private Car · 89,000 KRW | Private Car (Per Person): 29,667 KRW | Limousine Bus (Per Person): 34,000 KRW
 - Query Parameters: `passengers, park_days, daily_park_fee, fuel_toll_rt, bus_fare_ow, taxi_fare_rt, vehicles`
 
-### [Seoul Climate Card vs. T-money Calculator · Tourist Pass Break-Even & AREX Guide | Haru Tools](https://minstar.github.io/haru-tools/en/korea-transit-pass.html)
+### [2026–2027 Seoul Climate Card vs. T-money Calculator · Tourist Pass Break-Even & AREX Guide | Haru Tools](https://minstar.github.io/haru-tools/en/korea-transit-pass.html)
 - Deep-Link Template: `pass_days={pass_days}&rides_per_day={rides_per_day}&base_fare={base_fare}&card_cost={card_cost}&arex_dir={arex_dir}&excluded_rides={excluded_rides}`
 - Solves: Seoul Climate Card Passes (5k–20k KRW + 3k card) cover outbound ICN AREX drop-off free but block inbound ICN (4,450 KRW) and Shinbundang. Test break-even.
 - Baseline Output: Climate Card Total: 19,950 KRW (Pass 10,000 + Card 3,000 + Separate 6,950 KRW) | Pay-as-You-Go T-money Total: 29,400 KRW (12 city rides 18,000 + AREX/Excluded 11,400 KRW) | Best Value: Climate Card saves 9,450 KRW
 - Query Parameters: `pass_days, rides_per_day, base_fare, card_cost, arex_dir, excluded_rides`
 
-### [Korea Tourist VAT Tax Refund Calculator · Instant Limit & 2026 Bracket Table | Haru Tools](https://minstar.github.io/haru-tools/en/korea-tax-refund.html)
+### [Korea Tourist VAT Tax Refund Calculator · Instant Limit & 2026–2027 Bracket Table | Haru Tools](https://minstar.github.io/haru-tools/en/korea-tax-refund.html)
 - Deep-Link Template: `r1={r1}&r2={r2}&r3={r3}&refund_mode={refund_mode}&prior_spent={prior_spent}`
 - Solves: Korea VAT refunds pay 3.3%–7.5% tiers (15k KRW min, not 10%), cap Instant Refund under 1M (5M/trip), and trigger Customs at 75k+ refund. Test your receipts.
 - Baseline Output: Refund per Receipt: #1: 85,000 → 5,000 KRW / #2: 240,000 → 13,500 KRW / #3: 12,000 → 0 KRW (under 15,000 min) | Total Tax Refund: 18,500 KRW (Effective rate 5.49%) | vs. Nominal VAT (10/110): 12,136 KRW agency fee & bracket rounding out of 30,636 KRW VAT (incl. 1 receipt < 15k)
@@ -144,7 +144,7 @@
 - Baseline Output: Total Trip Fees Saved (FX + ATM + Data): 86,250 KRW saved (~$61.61 USD · 75.7% lower fees) | Total Friction Cost (Airport+Roaming → Smart): 114,000 KRW (~$81.43) → 27,750 KRW (~$19.82) | Airport FX + Global ATM Fee Cost: 30,000 KRW (~$21.43 · FX 22,800 + ATM 7,200 KRW)
 - Query Parameters: `trip_days, cash_budget_krw, airport_spread_pct, city_spread_pct, atm_withdrawals, roaming_day_krw, esim_total_krw`
 
-## Living, Renting & Shopping in Korea Calculators (16)
+## Living, Renting & Shopping in Korea Calculators (18)
 
 ### [Korea Lump-Sum Fixed Deposit vs. Monthly Installment Savings Calculator · 13/24 Rule, Parking Yield & 1.4% Tax | Haru Tools](https://minstar.github.io/haru-tools/en/savings-pair.html)
 - Deep-Link Template: `dep_org={dep_org}&sav_org={sav_org}&monthly={monthly}&months={months}&dep_rate={dep_rate}&dep_bonus={dep_bonus}&sav_rate={sav_rate}&sav_bonus={sav_bonus}&wait_rate={wait_rate}&tax_rate={tax_rate}`
@@ -194,7 +194,7 @@
 - Baseline Output: Jeonse Monthly Cash Outflow: 720,833 KRW (Loan 200,000,000 KRW · Guar. 37,500 KRW/mo) | Wolse Monthly Cash Outflow: 950,000 KRW (No tax credit applied) | Cash-Flow Comparison Only: Jeonse spends 229,167 KRW/mo less cash
 - Query Parameters: `jeonse_dep, my_cash, loan_rate, guar_rate, wolse_dep, wolse_rent, opp_rate, tax_credit`
 
-### [Korea Net Salary & 4-Insurance Take-Home Pay Calculator · 2026 Tax | Haru Tools](https://minstar.github.io/haru-tools/en/salary-net-pay.html)
+### [Korea Net Salary & 4-Insurance Take-Home Pay Calculator · 2026–2027 Tax | Haru Tools](https://minstar.github.io/haru-tools/en/salary-net-pay.html)
 - Deep-Link Template: `annual_salary={annual_salary}&sev_included={sev_included}&nontax_monthly={nontax_monthly}&dependents={dependents}&children_u20={children_u20}&pension_rate={pension_rate}`
 - Solves: On a 50M KRW Korean salary (200k non-tax meal), 4 insurances (373k) and tax (209k) leave 3,584,477 KRW/mo net (86.0% take-home). Check your 2026 Korean paycheck.
 - Baseline Output: Estimated Monthly Net Pay: 3,584,477 KRW (13.97% total deduction) | Monthly Gross · Total Deductions: Gross 4,166,667 KRW · Deducted 582,190 KRW (Taxable 3,966,667 KRW) | 4 Major Insurances (Employee Share): 373,010 KRW (Pension 178,500 · NHIS 140,610 · LTC 18,200 · EI 35,700)
@@ -212,7 +212,7 @@
 - Baseline Output: Applied Acquisition Tax Rate: 2% (600M–900M sliding rate) | Base Acquisition Tax (Net of Relief): 15,000,000 KRW (No first-time cut) | Local Education & Rural Special Tax: Edu 1,500,000 KRW · Rural 0 KRW
 - Query Parameters: `purchase_price, house_count, area_over85, first_time, reg_zone, broker_rate`
 
-### [Korea Pension Savings & IRP Tax Credit Calculator · 6M/9M Cap, 16.5% Refund & ISA Rollover | Haru Tools](https://minstar.github.io/haru-tools/en/pension-irp-tax.html)
+### [2026–2027 Korea Pension Savings & IRP Tax Credit Calculator · 6M/9M Cap, 16.5% Refund & ISA Rollover | Haru Tools](https://minstar.github.io/haru-tools/en/pension-irp-tax.html)
 - Deep-Link Template: `salary_bracket={salary_bracket}&pension_contrib={pension_contrib}&irp_contrib={irp_contrib}&isa_rollover={isa_rollover}&pension_age_tax={pension_age_tax}&expected_return={expected_return}`
 - Solves: Contributing 6M KRW to Pension Savings + 3M KRW to IRP returns up to 1,485,000 KRW (16.5% credit ≤55M salary) or 1,584,000 KRW with an ISA rollover. Compare 16.5% early clawback vs 3.3%–5.5% pension tax.
 - Baseline Output: Estimated Year-End Tax Refund: 1,485,000 KRW (16.5% credit · 16.5% of deposit) | Tax-Credit Eligible Base (Max 12M): 9,000,000 KRW (Pension 6,000,000 + IRP 3,000,000) | Excess Non-Credited Contribution: 0 KRW (100% of deposit credited)
@@ -241,3 +241,15 @@
 - Solves: Combining 1.25M/mo Korean National Pension (15M/yr), 14.4M/yr private IRP/Pension Savings (5.5% tax, 0 KRW NHIS), and 6M interest preserves NHIS Dependent status and delivers 2,774,367 KRW/mo net cashflow.
 - Baseline Output: NHIS Dependent Status & Counted Income: Dependent Kept · NHIS Income 15,000,000 KRW (5,000,000 KRW room under 20M cap) | Monthly After-Tax Net Cashflow (Post-NHIS): 2,774,367 KRW/mo (Annual net 33,292,400 KRW · Effective tax+NHIS 6%) | Private Pension Tax (15M Cliff Audit): 792,000 KRW (5.5% separate tax · 600,000 KRW room under 15M cap)
 - Query Parameters: `nps_monthly, private_pension_yr, fin_income_yr, other_income_yr, retiree_age, house_asset_krw`
+
+### [Korea Minimum Wage & Weekly Holiday Pay (Juhyu Sudang) Calculator (2026–2027) · 15-Hour Rule & 209h Monthly Pay | Haru Tools](https://minstar.github.io/haru-tools/en/minimum-wage-juhyu.html)
+- Deep-Link Template: `hourly_wage={hourly_wage}&weekly_hours={weekly_hours}&work_days={work_days}&weeks_per_month={weeks_per_month}&night_ot_hours_wk={night_ot_hours_wk}&biz_size={biz_size}&deduct_mode={deduct_mode}`
+- Solves: At Korea's 2026 minimum wage (10,320 KRW/hr) for 20 hrs/wk, weekly holiday pay (Juhyu Sudang 41,280 KRW/wk) lifts your effective wage to 12,384 KRW/hr and net pay to 975,602 KRW/mo. Model the 15-hour rule, 209h monthly pay, and 4-insurance vs. 3.3% deductions.
+- Baseline Output: Estimated Monthly Net Pay: 975,602 KRW (4-Ins · 9.34% withheld) | Monthly Gross Pay · Paid Hours: 1,076,170 KRW (104.3 paid hrs/mo) | Weekly Holiday Pay (15-Hour Rule): 41,280 KRW/wk · 179,362 KRW/mo (4 paid hrs/wk)
+- Query Parameters: `hourly_wage, weekly_hours, work_days, weeks_per_month, night_ot_hours_wk, biz_size, deduct_mode`
+
+### [Korea Parental Leave Pay & 6+6 Dual-Parent Bonus Calculator (2026–2027) · Up to 4.5M/mo + Infant Allowance | Haru Tools](https://minstar.github.io/haru-tools/en/parental-leave-pay.html)
+- Deep-Link Template: `ordinary_wage_a={ordinary_wage_a}&leave_months_a={leave_months_a}&scheme_mode={scheme_mode}&ordinary_wage_b={ordinary_wage_b}&leave_months_b={leave_months_b}&child_age_tier={child_age_tier}`
+- Solves: Under Korea's 2025–2027 Employment Insurance reform (0% post-return retention, tax-free), dual-income parents (3.8M & 3.4M KRW wages) using 6+6 Parental Leave (12+6 mos) plus Age 0 Infant Allowance receive 60,100,000 KRW total—including +10.3M KRW extra from 6+6.
+- Baseline Output: Combined Tax-Free Leave + Infant Cash: 60,100,000 KRW (Tax-free · avg 5,008,333 KRW/mo) | Total Parental Leave Pay (0% Retention): 46,900,000 KRW (Parent A 28,700,000 KRW + Parent B 18,200,000 KRW) | Parent A Total Leave Pay (100% Upfront): 28,700,000 KRW (12 mos · up to 3,800,000 KRW/mo)
+- Query Parameters: `ordinary_wage_a, leave_months_a, scheme_mode, ordinary_wage_b, leave_months_b, child_age_tier`

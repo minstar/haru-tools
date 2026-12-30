@@ -1,2 +1,1 @@
-# Google AdSense 승인 후 scripts/configure-site.ps1 -Domain "예시도메인.com" -AdSenseClient "ca-pub-0000000000000000" 실행 시 자동 갱신됩니다.
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-3115373189689319, DIRECT, f08c47fec0942fa0
