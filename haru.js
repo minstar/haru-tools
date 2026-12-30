@@ -146,31 +146,31 @@ if($('#cards')){
  }
  const isHub=rawName.startsWith('hub-');
  const isSpecial=rawName==='stats'||rawName==='advertise'||rawName==='about';
- let mountedDirAd=false;
+ let mountedBottomDirAd=false;
 
  if(cfg.adsenseClient && /^ca-pub-\d{10,20}$/.test(cfg.adsenseClient) && !isSpecial){
-   if(!window.__haruAdScript){
+   const slots=cfg.adsenseSlots||{};
+   const hasDirSlot=Boolean(slots.directoryMid||slots.hubMid||slots.hubPreFaq);
+   if((cfg.adsenseAutoAds!==false || hasDirSlot) && !window.__haruAdScript && !document.querySelector('script[src*="adsbygoogle.js"]')){
      window.__haruAdScript=true;
      const ad=document.createElement('script');ad.async=true;ad.crossOrigin='anonymous';ad.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+cfg.adsenseClient;document.head.appendChild(ad);
    }
-   if(cfg.adsenseAutoAds!==false)mountedDirAd=true;
-   const slots=cfg.adsenseSlots||{};
    const mountDirSlot=(slotId,target,where,extraCls='')=>{
-     if(!slotId||!target)return;
+     if(!slotId||!target)return false;
      const wrap=make('aside','',('ad-dir '+extraCls).trim());wrap.setAttribute('aria-label',isEn?'Advertisement':'광고');
      const cap=make('span',isEn?'ADVERTISEMENT':'ADVERTISEMENT · 광고','ad-dir-label');
      const ins=document.createElement('ins');ins.className='adsbygoogle';ins.style.display='block';
      ins.dataset.adClient=cfg.adsenseClient;ins.dataset.adSlot=String(slotId);ins.dataset.adFormat='auto';ins.dataset.fullWidthResponsive='true';
      wrap.append(cap,ins);
      if(where==='before')target.before(wrap); else target.after(wrap);
-     mountedDirAd=true;
      try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch{}
+     return true;
    };
    if(isHub){
      mountDirSlot(slots.hubMid||slots.directoryMid,$('#matrix'),'before');
-     mountDirSlot(slots.hubPreFaq,$('#faq'),'before');
+     if(mountDirSlot(slots.hubPreFaq,$('#faq'),'before'))mountedBottomDirAd=true;
    }else if($('#topics')){
-     mountDirSlot(slots.directoryMid,$('footer'),'before','wrap');
+     if(mountDirSlot(slots.directoryMid,$('footer'),'before','wrap'))mountedBottomDirAd=true;
    }
  }
 
@@ -183,11 +183,11 @@ if($('#cards')){
    if(eaTarget){
      const eaWrap=make('aside','',isHub?'ad-dir compact':'wrap ad-dir compact');
      const eaDiv=document.createElement('div');eaDiv.className='flat';eaDiv.dataset.eaPublisher=String(cfg.ethicalAdsPublisher);eaDiv.dataset.eaType='text';
-     eaWrap.append(eaDiv);eaTarget.before(eaWrap);mountedDirAd=true;
+     eaWrap.append(eaDiv);eaTarget.before(eaWrap);mountedBottomDirAd=true;
    }
  }
 
- if(!mountedDirAd && cfg.sponsorFallback!==false && !isSpecial){
+ if(!mountedBottomDirAd && cfg.sponsorFallback!==false && !isSpecial){
    const spTarget=isHub?($('#faq')||$('.hub-foot-note')):$('footer');
    if(spTarget){
      const catKey=rawName==='hub-ai-finops'?'ai-finops':(rawName==='hub-finance-tax'?'finance-tax':(rawName==='hub-housing-living'?'housing-loan':(rawName==='hub-korea-travel'?'korea-travel':'directory')));

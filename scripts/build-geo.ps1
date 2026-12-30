@@ -699,7 +699,9 @@ $statsEpDir = if ($cfg.statsEndpoint) { ([string]$cfg.statsEndpoint).Trim().Trim
 $counterNsDir = if ($cfg.counterNamespace) { ([string]$cfg.counterNamespace).Trim() } else { "" }
 $dirTargets = @((Get-Item $idxPath)) + @($hubFiles)
 if (Test-Path (Join-Path $enDir "index.html")) { $dirTargets += (Get-Item (Join-Path $enDir "index.html")) }
-if (Test-Path (Join-Path $root "about.html")) { $dirTargets += (Get-Item (Join-Path $root "about.html")) }
+foreach ($extraHtml in @("about.html", "advertise.html", "stats.html")) {
+  if (Test-Path (Join-Path $root $extraHtml)) { $dirTargets += (Get-Item (Join-Path $root $extraHtml)) }
+}
 foreach ($df in $dirTargets) {
   $dh = [System.IO.File]::ReadAllText($df.FullName, [System.Text.Encoding]::UTF8)
   $dh = [regex]::Replace($dh, '<meta\s+name="google-adsense-account"\s+content="[^"]*">', '')

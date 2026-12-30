@@ -282,14 +282,16 @@ function initMonetizationAndAnalytics(toolId){
   }else if(isDarkAgent){
     trackEvent('ai_agent_referral',{agent_source:'dark_app_or_cli_agent',traffic_channel:'dark_agent_deeplink',tool_id:toolId,lang:IS_EN?'en':'ko',deeplink:true,param_count:nonUtmKeys.length,has_compare:sp.get('compare')==='1'});
   }
-  let mountedExternalAd=false;
+  let mountedPreRelAd=false;
   const isDevOrEn=document.body.classList.contains('lab')||IS_EN;
   const postResTarget=$('#results')?.parentElement?.querySelector('.muted')||$('#results');
   const midTarget=$('#scenarios')||$('#reference');
   const preRelTarget=$('.more');
 
   if(cfg.adsenseClient && /^ca-pub-\d{10,20}$/.test(cfg.adsenseClient)){
-    if(!window.__haruAdScript){
+    const slots=cfg.adsenseSlots||{};
+    const hasAnySlot=Boolean(slots.postResult||slots.midContent||slots.preRelated);
+    if((cfg.adsenseAutoAds!==false || hasAnySlot) && !window.__haruAdScript && !document.querySelector('script[src*="adsbygoogle.js"]')){
       window.__haruAdScript=true;
       const adScript=document.createElement('script');
       adScript.async=true;
@@ -297,10 +299,8 @@ function initMonetizationAndAnalytics(toolId){
       adScript.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+cfg.adsenseClient;
       document.head.appendChild(adScript);
     }
-    if(cfg.adsenseAutoAds!==false)mountedExternalAd=true;
-    const slots=cfg.adsenseSlots||{};
     const mountSlot=(slotId,target,where)=>{
-      if(!slotId||!target)return;
+      if(!slotId||!target)return false;
       const wrap=make('aside','','ad-unit');
       wrap.setAttribute('aria-label',IS_EN?'Advertisement':'광고');
       const cap=make('span',I18N.adLabel,'ad-label');
@@ -314,12 +314,12 @@ function initMonetizationAndAnalytics(toolId){
       wrap.append(cap,ins);
       if(where==='after')target.after(wrap);
       else if(where==='before')target.before(wrap);
-      mountedExternalAd=true;
       try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch{}
+      return true;
     };
     mountSlot(slots.postResult,postResTarget,'after');
     mountSlot(slots.midContent,midTarget,'after');
-    mountSlot(slots.preRelated,preRelTarget,'before');
+    if(mountSlot(slots.preRelated,preRelTarget,'before'))mountedPreRelAd=true;
   }
 
   if(cfg.ethicalAdsPublisher && isDevOrEn && preRelTarget){
@@ -338,7 +338,7 @@ function initMonetizationAndAnalytics(toolId){
     eaDiv.dataset.eaType='text';
     eaWrap.append(eaDiv);
     preRelTarget.before(eaWrap);
-    mountedExternalAd=true;
+    mountedPreRelAd=true;
   }
 
   if(cfg.kakaoAdFitUnit && /^DAN-[A-Za-z0-9]+$/.test(cfg.kakaoAdFitUnit) && !IS_EN && preRelTarget){
@@ -360,10 +360,10 @@ function initMonetizationAndAnalytics(toolId){
       kaS.src='https://t1.daumcdn.net/kas/static/ba.min.js';
       document.body.appendChild(kaS);
     }
-    mountedExternalAd=true;
+    mountedPreRelAd=true;
   }
 
-  if(!mountedExternalAd && cfg.sponsorFallback!==false && preRelTarget){
+  if(!mountedPreRelAd && cfg.sponsorFallback!==false && preRelTarget){
     const cl=document.body.classList;
     const vKey=cl.contains('lab')?'ai-finops':(cl.contains('money')?'finance-tax':(cl.contains('home')?'housing-loan':(cl.contains('travel')||cl.contains('transit')?'korea-travel':(cl.contains('desk')?'payroll-career':'general'))));
     const copyMap=IS_EN?{
