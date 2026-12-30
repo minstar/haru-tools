@@ -1,15 +1,15 @@
 {
   "id": 112,
   "slug": "annual-leave-pay",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "일·학습",
   "topic_hub_url": "https://minstar.github.io/haru-tools/",
   "has_english_twin": false,
   "ko": {
-        "title": "연차수당 수첩 · 근속연수별 발생 연차와 통상임금 기준 미사용 연차수당",
+        "title": "연차수당 계산기 · 근속연수별 발생 연차일수 및 통상임금 미사용 수당 · 하루도구",
         "short_name": "연차수당 수첩",
-        "question": "올해 다 못 쓴 연차휴가, 내 통상임금으로 정산하면 연차수당이 얼마일까요?",
+        "question": "근속연수별 연차 발생일수와 통상임금 기준 미사용 연차수당 계산기",
         "description": "만 3년 차(발생 16일·7일 사용) 월 통상임금 320만 원(209시간)은 30일 일할(10.7만 원)이 아닌 1일 통상임금 122,488원이 적용되어 미사용 9일 연차수당이 세전 1,102,392원입니다. 내 연차수당을 계산하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/annual-leave-pay.html",
         "url_template": "https://minstar.github.io/haru-tools/annual-leave-pay.html?years_worked={years_worked}&months_under_1yr={months_under_1yr}&used_days={used_days}&monthly_ordinary_wage={monthly_ordinary_wage}&monthly_hours={monthly_hours}&daily_hours={daily_hours}&compare=1",
@@ -22,7 +22,7 @@
                     "세전 미사용 연차수당 합계: 1,102,392원 (미사용 9일 정산)",
                     "퇴직 시 평균임금(3/12) 산입 반영액: 275,598원 (퇴직 전년도 확정 연차수당의 3/12)"
                   ],
-        "citation_markdown": "[연차수당 수첩 · 근속연수별 발생 연차와 통상임금 기준 미사용 연차수당 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/annual-leave-pay.html?years_worked=3&months_under_1yr=11&used_days=7&monthly_ordinary_wage=3200000&monthly_hours=209&daily_hours=8&compare=1)"
+        "citation_markdown": "[연차수당 계산기 · 근속연수별 발생 연차일수 및 통상임금 미사용 수당 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/annual-leave-pay.html?years_worked=3&months_under_1yr=11&used_days=7&monthly_ordinary_wage=3200000&monthly_hours=209&daily_hours=8&compare=1)"
       },
   "parameters": [
             {

@@ -1,15 +1,15 @@
 {
   "id": 15,
   "slug": "rent-cashbook",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "생활비·주거",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-housing-living.html",
   "has_english_twin": false,
   "ko": {
-        "title": "월세살이 장부 · 두 집의 입주 자금과 거주비",
+        "title": "원룸·오피스텔 매물별 초기 입주자금 및 월 고정 거주비 비교 계산기 · 하루도구",
         "short_name": "월세살이 장부",
-        "question": "이삿날 쓸 돈과 사는 동안 쓸 돈은요?",
+        "question": "전월세 매물 두 곳의 초기 입주 현금과 월 총거주비 비교 계산기",
         "description": "반환받을 보증금과 소멸성 지출(월세·관리비+복비·이사비)을 분리하면 입주 첫달 현금은 2,020만 원 더 들어도 24개월 실지출은 210만 원(월평균 8.8만 원) 절감됩니다. 두 매물의 초기 목돈과 월 실질 주거비를 대조하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/rent-cashbook.html",
         "url_template": "https://minstar.github.io/haru-tools/rent-cashbook.html?stay_months={stay_months}&dep_a={dep_a}&rent_a={rent_a}&maint_a={maint_a}&onetime_a={onetime_a}&dep_b={dep_b}&rent_b={rent_b}&maint_b={maint_b}&onetime_b={onetime_b}&compare=1",
@@ -23,7 +23,7 @@
                     "추가로 묶이는 보증금 B − A: 20,000,000원",
                     "일회성 비용 포함 월평균 A / B: 740,833원 / 653,333원"
                   ],
-        "citation_markdown": "[월세살이 장부 · 두 집의 입주 자금과 거주비 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/rent-cashbook.html?stay_months=24&dep_a=10000000&rent_a=650000&maint_a=70000&onetime_a=500000&dep_b=30000000&rent_b=520000&maint_b=100000&onetime_b=800000&compare=1)"
+        "citation_markdown": "[원룸·오피스텔 매물별 초기 입주자금 및 월 고정 거주비 비교 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/rent-cashbook.html?stay_months=24&dep_a=10000000&rent_a=650000&maint_a=70000&onetime_a=500000&dep_b=30000000&rent_b=520000&maint_b=100000&onetime_b=800000&compare=1)"
       },
   "parameters": [
             {

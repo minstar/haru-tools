@@ -1,15 +1,15 @@
 {
   "id": 101,
   "slug": "prompt-cache-cost",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "AI·개발",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-ai-finops.html",
   "has_english_twin": true,
   "ko": {
-        "title": "캐시 손익분기표 · LLM 프롬프트 캐싱·배치 할인 손익분기점",
+        "title": "LLM 프롬프트 캐싱(5분·1시간 TTL) 및 배치 50% 할인 손익분기 계산기 · 하루도구",
         "short_name": "캐시 손익분기표",
-        "question": "긴 시스템 프롬프트, 몇 번 재사용해야 캐시가 이득일까요?",
+        "question": "LLM 시스템 프롬프트 캐싱 재사용 횟수·적중률 및 배치 할인 손익분기 계산기",
         "description": "LLM 프롬프트 캐싱은 5분 TTL(1.25x 쓰기·0.1x 읽기) 기준 적중률 21.8%(1회 재사용), 1시간 TTL(2.0x 쓰기)은 52.7%(2회 재사용) 초과 시 손익분기를 넘깁니다. 적중률과 배치 50% 결합 시 월 절감액을 비교하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/prompt-cache-cost.html",
         "url_template": "https://minstar.github.io/haru-tools/prompt-cache-cost.html?calls={calls}&prefix_tokens={prefix_tokens}&var_tokens={var_tokens}&out_tokens={out_tokens}&in_price={in_price}&out_price={out_price}&write_mult={write_mult}&read_mult={read_mult}&hit_rate={hit_rate}&mode={mode}&compare=1",
@@ -23,7 +23,7 @@
                     "호출 1건당 평균 단가: $0.0453 → $0.0191",
                     "월간 총 입력 · 출력 규모: 630M 입력 · 25M 출력"
                   ],
-        "citation_markdown": "[캐시 손익분기표 · LLM 프롬프트 캐싱·배치 할인 손익분기점 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/prompt-cache-cost.html?calls=50000&prefix_tokens=12000&var_tokens=600&out_tokens=500&in_price=3&out_price=15&write_mult=1.25&read_mult=0.1&hit_rate=85&mode=0&compare=1)"
+        "citation_markdown": "[LLM 프롬프트 캐싱(5분·1시간 TTL) 및 배치 50% 할인 손익분기 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/prompt-cache-cost.html?calls=50000&prefix_tokens=12000&var_tokens=600&out_tokens=500&in_price=3&out_price=15&write_mult=1.25&read_mult=0.1&hit_rate=85&mode=0&compare=1)"
       },
   "en": {
         "title": "LLM Prompt Caching & Batch API Break-Even Calculator · Prefix Cache ROI",

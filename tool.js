@@ -234,11 +234,17 @@ function emitHaruBeacon(eventType,extra={}){
             keys.push('pv_total','surf_'+surface,'d_pv_'+dayKey,'t_'+lang+'_'+slug);
             if(channel!=='internal_nav')keys.push('ext_total','src_'+sourceName);
             if(lang==='en')keys.push('en_total');
-            if(['web_ai_agent','dark_agent_deeplink','webmcp_inbrowser'].includes(channel))keys.push('ai_total','d_ai_'+dayKey);
+            if(['web_ai_agent','dark_agent_deeplink','webmcp_inbrowser'].includes(channel))keys.push('ai_total','d_ai_'+dayKey,'tai_'+lang+'_'+slug);
             if(channel==='dark_agent_deeplink')keys.push('dark_total');
           }
         }else if(eventType==='deeplink_hydrated'){
           keys.push('deep_total','td_'+lang+'_'+slug);
+          if(paramKeys){
+            for(const pk of String(paramKeys).split(',').filter(Boolean).slice(0,3)){
+              const safePk=pk.replace(/[^a-zA-Z0-9_-]/g,'').slice(0,28);
+              if(safePk)keys.push('pk_'+safePk);
+            }
+          }
         }else if(eventType==='copy_markdown'||eventType==='copy_deeplink'){
           keys.push('copy_total','tc_'+lang+'_'+slug);
         }else if(eventType==='webmcp_execute'){

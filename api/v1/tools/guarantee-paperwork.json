@@ -1,15 +1,15 @@
 {
   "id": 17,
   "slug": "guarantee-paperwork",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "생활비·주거",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-housing-living.html",
   "has_english_twin": false,
   "ko": {
-        "title": "보증 준비 달력 · 전세반환보증 서류 준비 일정",
+        "title": "전세보증금 반환보증(HUG·HF·SGI) 가입 마감일·서류 준비 일정 계산기 · 하루도구",
         "short_name": "보증 준비 달력",
-        "question": "서류를 언제 요청해야 보완할 틈이 날까요?",
+        "question": "전세보증금 반환보증 신청 기한과 필수 서류 준비 역산 계산기",
         "description": "전세보증금반환보증은 계약기간 1/2 경과 전까지 신청해야 하며 서류 유효기간(통상 1개월 이내)과 발급·보완 예비일을 빼면 실제 서류 요청 마감일이 앞당겨집니다. 신규·갱신 및 주택 유형별 안전 요청일과 필수 증빙을 역산하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/guarantee-paperwork.html",
         "url_template": "https://minstar.github.io/haru-tools/guarantee-paperwork.html?apply_type={apply_type}&house_type={house_type}&deadline_date={deadline_date}&request_date={request_date}&prep_days={prep_days}&buffer_days={buffer_days}&deposit_changed={deposit_changed}&compare=1",
@@ -23,7 +23,7 @@
                     "계약 확인: 확정일자 관련 자료와 보증금 지급 증빙 확인",
                     "주택별 확인: 등기사항과 전입 내역"
                   ],
-        "citation_markdown": "[보증 준비 달력 · 전세반환보증 서류 준비 일정 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/guarantee-paperwork.html?apply_type=0&house_type=0&deadline_date=2027-04-20&request_date=2027-04-05&prep_days=5&buffer_days=7&deposit_changed=0&compare=1)"
+        "citation_markdown": "[전세보증금 반환보증(HUG·HF·SGI) 가입 마감일·서류 준비 일정 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/guarantee-paperwork.html?apply_type=0&house_type=0&deadline_date=2027-04-20&request_date=2027-04-05&prep_days=5&buffer_days=7&deposit_changed=0&compare=1)"
       },
   "parameters": [
             {

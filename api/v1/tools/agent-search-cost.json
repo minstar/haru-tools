@@ -1,15 +1,15 @@
 {
   "id": 102,
   "slug": "agent-search-cost",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "AI·개발",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-ai-finops.html",
   "has_english_twin": true,
   "ko": {
-        "title": "에이전트 토큰 장부 · 멀티스텝 검색 에이전트 누적 토큰·검색 API 원가",
+        "title": "멀티스텝 AI 검색 에이전트 누적 토큰(O(N²))·웹검색 API 원가 계산기 · 하루도구",
         "short_name": "에이전트 토큰 장부",
-        "question": "검색을 다섯 번 반복하는 에이전트, 한 작업 원가는 얼마일까요?",
+        "question": "멀티스텝 ReAct 검색 에이전트 누적 컨텍스트 토큰 및 검색 API 단가 계산기",
         "description": "N스텝 검색 에이전트는 입력이 O(N²) 공식(N×sys+N(N+1)/2×obs)으로 누적돼 5스텝 50,500토큰·10스텝 15.6만 토큰(27.4배)으로 뛰며 캐시율·검색 API 요금에 따라 원가 비중이 역전됩니다. 건당 원가를 계산하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/agent-search-cost.html",
         "url_template": "https://minstar.github.io/haru-tools/agent-search-cost.html?runs={runs}&steps={steps}&sys_tokens={sys_tokens}&obs_tokens={obs_tokens}&step_out={step_out}&searches={searches}&in_price={in_price}&out_price={out_price}&cache_hit={cache_hit}&search_fee={search_fee}&compare=1",
@@ -23,7 +23,7 @@
                     "원가 비중 (LLM 토큰 : 검색 API): 74.9% : 25.1%",
                     "멀티턴 캐시로 아낀 월 금액: $592.5 절감"
                   ],
-        "citation_markdown": "[에이전트 토큰 장부 · 멀티스텝 검색 에이전트 누적 토큰·검색 API 원가 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/agent-search-cost.html?runs=10000&steps=5&sys_tokens=3500&obs_tokens=2200&step_out=450&searches=3&in_price=2.5&out_price=10&cache_hit=60&search_fee=10&compare=1)"
+        "citation_markdown": "[멀티스텝 AI 검색 에이전트 누적 토큰(O(N²))·웹검색 API 원가 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/agent-search-cost.html?runs=10000&steps=5&sys_tokens=3500&obs_tokens=2200&step_out=450&searches=3&in_price=2.5&out_price=10&cache_hit=60&search_fee=10&compare=1)"
       },
   "en": {
         "title": "Multi-Step AI Agent & Web Search Cost Calculator · ReAct Loop Token Ledger",

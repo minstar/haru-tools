@@ -1,15 +1,15 @@
 {
   "id": 89,
   "slug": "embed-cost",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "AI·개발",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-ai-finops.html",
   "has_english_twin": true,
   "ko": {
-        "title": "검색 문서 작업실 · 문서 임베딩 견적",
+        "title": "RAG 문서 임베딩 비용 계산기 · 청크 크기·오버랩 토큰 증폭 견적 · 하루도구",
         "short_name": "검색 문서 작업실",
-        "question": "문서를 겹쳐 자르면 얼마나 더 읽게 될까요?",
+        "question": "RAG 문서 청크 오버랩 토큰 증폭률 및 월간 임베딩 비용 계산기",
         "description": "RAG 문서를 슬라이딩 윈도우(예 512토큰·겹침 64토큰)로 자르면 문서당 5청크로 나뉘며 오버랩 중복만으로 총 임베딩 토큰이 11.1%(+256만 토큰) 증폭됩니다. 청크 크기·겹침 비율별 초기 색인과 월간 재색인 비용을 계산하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/embed-cost.html",
         "url_template": "https://minstar.github.io/haru-tools/embed-cost.html?doc_count={doc_count}&doc_tokens={doc_tokens}&chunk_size={chunk_size}&chunk_overlap={chunk_overlap}&price_per_1m={price_per_1m}&monthly_churn_pct={monthly_churn_pct}&compare=1",
@@ -22,7 +22,7 @@
                     "겹침 추가량: 2,560,000토큰",
                     "월 교체 예상: $0.2556"
                   ],
-        "citation_markdown": "[검색 문서 작업실 · 문서 임베딩 견적 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/embed-cost.html?doc_count=10000&doc_tokens=2300&chunk_size=512&chunk_overlap=64&price_per_1m=0.1&monthly_churn_pct=10&compare=1)"
+        "citation_markdown": "[RAG 문서 임베딩 비용 계산기 · 청크 크기·오버랩 토큰 증폭 견적 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/embed-cost.html?doc_count=10000&doc_tokens=2300&chunk_size=512&chunk_overlap=64&price_per_1m=0.1&monthly_churn_pct=10&compare=1)"
       },
   "en": {
         "title": "RAG Document Embedding & Chunk Overlap Cost Calculator",

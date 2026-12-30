@@ -1,15 +1,15 @@
 {
   "id": 110,
   "slug": "severance-pay",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "일·학습",
   "topic_hub_url": "https://minstar.github.io/haru-tools/",
   "has_english_twin": true,
   "ko": {
-        "title": "퇴직금 정산서 · 3개월 평균임금·상여금·통상임금 하한 반영 퇴직금 계산기",
+        "title": "퇴직금 계산기 · 3개월 평균임금·통상임금 하한·퇴직소득세·IRP 과세이연 · 하루도구",
         "short_name": "퇴직금 정산서",
-        "question": "퇴직 전 3개월 급여에 연간 상여금과 연차수당을 더하면 내 퇴직금은 얼마일까요?",
+        "question": "퇴직금(평균임금·상여금·통상임금 하한) 및 퇴직소득세·IRP 수령액 계산기",
         "description": "3개월 급여 1,050만·연 상여 400만·연차 120만 원(3년 근속)은 1일 평균임금(131,111원)보다 통상임금(134,000원)이 높아 하한 보호로 세전 퇴직금이 1,206만 원(+26만 원)이 됩니다. 세후·IRP 퇴직금을 계산하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/severance-pay.html",
         "url_template": "https://minstar.github.io/haru-tools/severance-pay.html?service_days={service_days}&three_mo_wage={three_mo_wage}&three_mo_days={three_mo_days}&annual_bonus={annual_bonus}&unused_leave_pay={unused_leave_pay}&ordinary_daily={ordinary_daily}&compare=1",
@@ -23,7 +23,7 @@
                     "추정 퇴직소득세 · 지방소득세: 186,380원 (실효세율 1.55% · IRP 과세이연 가능)",
                     "일시금 수령 시 세후 추정액: 11,873,620원 (IRP 55세 연금수령 시 세액 30~40% 감면)"
                   ],
-        "citation_markdown": "[퇴직금 정산서 · 3개월 평균임금·상여금·통상임금 하한 반영 퇴직금 계산기 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/severance-pay.html?service_days=1095&three_mo_wage=10500000&three_mo_days=90&annual_bonus=4000000&unused_leave_pay=1200000&ordinary_daily=134000&compare=1)"
+        "citation_markdown": "[퇴직금 계산기 · 3개월 평균임금·통상임금 하한·퇴직소득세·IRP 과세이연 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/severance-pay.html?service_days=1095&three_mo_wage=10500000&three_mo_days=90&annual_bonus=4000000&unused_leave_pay=1200000&ordinary_daily=134000&compare=1)"
       },
   "en": {
         "title": "Korea Severance Pay & 3-Month Average Wage Calculator · Tax & IRP | Haru Tools",

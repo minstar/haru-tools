@@ -1,15 +1,15 @@
 {
   "id": 113,
   "slug": "home-acquisition-tax",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "생활비·주거",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-housing-living.html",
   "has_english_twin": true,
   "ko": {
-        "title": "취득세 명세서 · 주택 매매 취득세(6~9억 사선세율)·생애최초 200만 감면·복비 합산기",
+        "title": "아파트·주택 매매 취득세(6~9억 사선세율)·생애최초 감면·중개보수 합산 계산기 · 하루도구",
         "short_name": "취득세 명세서",
-        "question": "집을 매수할 때 잔금일에 취득세와 중개보수로 현금이 얼마나 필요할까요?",
+        "question": "주택 매매 취득세(1~3% 사선세율·생애최초 200만 감면) 및 복비 합산 계산기",
         "description": "7.5억 주택 매수 시 사선세율 2.0%·지방교육세 포함 세금 1,650만 원과 복비(0.4%·300만 원)로 잔금일 1,950만 원이 필요하며, 12억 이하 생애최초 감면(-220만 원)·85㎡ 초과 농특세·다주택 중과(8·12%)에 따라 달라집니다. 내 매매가를 계산하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/home-acquisition-tax.html",
         "url_template": "https://minstar.github.io/haru-tools/home-acquisition-tax.html?purchase_price={purchase_price}&house_count={house_count}&area_over85={area_over85}&first_time={first_time}&reg_zone={reg_zone}&broker_rate={broker_rate}&compare=1",
@@ -23,7 +23,7 @@
                     "등기·잔금일 세금+복비 총액: 19,500,000원 (세금 16,500,000원 + 복비 3,000,000원)",
                     "중개보수 및 감면 점검: 복비 3,000,000원 (일반과세 VAT 포함 3,300,000원)"
                   ],
-        "citation_markdown": "[취득세 명세서 · 주택 매매 취득세(6~9억 사선세율)·생애최초 200만 감면·복비 합산기 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/home-acquisition-tax.html?purchase_price=750000000&house_count=1&area_over85=0&first_time=0&reg_zone=0&broker_rate=0.4&compare=1)"
+        "citation_markdown": "[아파트·주택 매매 취득세(6~9억 사선세율)·생애최초 감면·중개보수 합산 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/home-acquisition-tax.html?purchase_price=750000000&house_count=1&area_over85=0&first_time=0&reg_zone=0&broker_rate=0.4&compare=1)"
       },
   "en": {
         "title": "Korea Home Acquisition Tax & First-Time Buyer Exemption Calculator · 1%–3% Sliding Rate & Bokbi | Haru Tools",

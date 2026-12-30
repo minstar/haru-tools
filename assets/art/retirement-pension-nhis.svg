@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="은퇴 사적연금 1,500만 원 저율 분리과세 기준선과 건강보험 피부양자 연 2,000만 원 방어 방패를 표현한 일러스트">
+  <!-- Emerald studio backdrop -->
+  <rect x="20" y="22" width="344" height="296" rx="28" fill="#e2f4ed" opacity="0.85"/>
+  <circle cx="84" cy="78" r="42" fill="#c9e9dd" opacity="0.68"/>
+  <circle cx="304" cy="248" r="48" fill="#c9e9dd" opacity="0.58"/>
+
+  <!-- Left Card: Private Pension 1,500만 Separate Tax Cliff -->
+  <g stroke="#142d26" stroke-width="2.2" stroke-linejoin="round">
+    <rect x="34" y="52" width="154" height="232" rx="16" fill="#fafdfc"/>
+    <rect x="34" y="52" width="154" height="38" rx="16" fill="#142d26"/>
+    <rect x="34" y="74" width="154" height="16" fill="#142d26" stroke="none"/>
+  </g>
+  <circle cx="52" cy="71" r="4.5" fill="#a9f0ce"/>
+  <text x="66" y="75" fill="#fafdfc" font-family="ui-monospace,Consolas,monospace" font-size="10.2" font-weight="700">사적연금 1,500만선</text>
+
+  <!-- Danger Cliff Zone (> 1,500만: 16.5%) -->
+  <rect x="48" y="102" width="126" height="46" rx="9" fill="#fbeae5" stroke="#142d26" stroke-width="1.8" stroke-dasharray="4 2.5"/>
+  <text x="111" y="121" text-anchor="middle" fill="#b8432a" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">초과 시 전액 16.5%</text>
+  <text x="111" y="137" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="700">또는 종합소득세 합산</text>
+
+  <!-- Threshold Dashed Red-Gold Line -->
+  <line x1="44" y1="157" x2="178" y2="157" stroke="#e07a5f" stroke-width="2.2" stroke-dasharray="5 3"/>
+
+  <!-- Safe Low-Tax Zone (<= 1,500만: 3.3~5.5% & NHIS 0원) -->
+  <rect x="48" y="166" width="126" height="102" rx="11" fill="#14684f" stroke="#142d26" stroke-width="2"/>
+  <text x="111" y="190" text-anchor="middle" fill="#a9f0ce" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700">연 1,500만 이하</text>
+  <text x="111" y="213" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="15" font-weight="700">3.3~5.5%</text>
+  <rect x="60" y="226" width="102" height="28" rx="8" fill="#fafdfc" stroke="#142d26" stroke-width="1.6"/>
+  <text x="111" y="244" text-anchor="middle" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">건보료 산입 0원</text>
+
+  <!-- Center Connector Arrow -->
+  <path d="M192 168h18" stroke="#14684f" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M204 162l7 6-7 6" stroke="#14684f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Top Right Pill: NHIS Dependent 0 KRW Shield -->
+  <rect x="214" y="54" width="136" height="34" rx="17" fill="#f0b43c" stroke="#142d26" stroke-width="2.1"/>
+  <text x="282" y="75" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="700">피부양자 연 2,000만</text>
+
+  <!-- Right Card: NHIS Dependent Income Assessment Shield -->
+  <rect x="214" y="98" width="136" height="186" rx="16" fill="#ffffff" stroke="#142d26" stroke-width="2.2"/>
+
+  <!-- Emerald Shield Header inside Right Card -->
+  <g transform="translate(256, 110)">
+    <path d="M26 2l22 8v15c0 14-8.5 23-22 28C12.5 48 4 39 4 25V10l22-8Z" fill="#14684f" stroke="#142d26" stroke-width="2"/>
+    <path d="M17 26l6 6 12-13" stroke="#a9f0ce" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Assessment Breakdown Chips -->
+  <rect x="226" y="172" width="112" height="26" rx="7" fill="#e2f4ed" stroke="#142d26" stroke-width="1.5"/>
+  <text x="282" y="189" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">공적연금 100% 산입</text>
+
+  <rect x="226" y="205" width="112" height="26" rx="7" fill="#fff5d6" stroke="#142d26" stroke-width="1.5"/>
+  <text x="282" y="222" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">금융 &gt;1천만 전액합산</text>
+
+  <rect x="226" y="238" width="112" height="32" rx="8" fill="#142d26"/>
+  <text x="282" y="258" text-anchor="middle" fill="#a9f0ce" font-family="ui-monospace,Consolas,monospace" font-size="10.2" font-weight="700">건보료 월 0원 방어</text>
+
+  <!-- Golden Monthly Cashflow Coin Stack -->
+  <g>
+    <ellipse cx="201" cy="280" rx="16" ry="5.5" fill="#f0b43c" stroke="#142d26" stroke-width="1.9"/>
+    <ellipse cx="201" cy="271" rx="16" ry="5.5" fill="#f6c963" stroke="#142d26" stroke-width="1.9"/>
+    <ellipse cx="201" cy="262" rx="16" ry="5.5" fill="#ffe094" stroke="#142d26" stroke-width="1.9"/>
+  </g>
+  <line x1="32" y1="295" x2="352" y2="295" stroke="#142d26" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

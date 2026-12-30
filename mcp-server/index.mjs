@@ -244,6 +244,9 @@ const TOPIC_ALIASES = {
 };
 
 const SLUG_ENGLISH_HINTS = {
+  'cheongyak-home-board': 'korea 2027 apartment subscription cheongyak schedule stress dsr 3 newborn special mortgage gajeom 84 safety margin 30s 40s home buying',
+  'home-upgrade-tax': 'korea 1-home upgrade temporary 2-home 3-year 1.2b tax free 80% long term capital gains acquisition tax net cash calculator',
+  'retirement-pension-nhis': 'korea retirement private pension 15m krw separate tax nhis health insurance dependent 20m cliff calculator 50s 60s',
   'pension-irp-tax': 'korea pension savings irp year end tax credit 6m 9m 12m isa rollover 16.5% 13.2% refund clawback',
   'loan-refinance-break': 'korea mortgage jeonse loan refinancing break even prepayment penalty 1095 days stamp tax injise',
   'ai-plan-vs-api': 'ai flat subscription $20 $100 $200 claude max chatgpt pro cursor vs byok api prompt cache break even',

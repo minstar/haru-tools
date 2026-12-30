@@ -1,0 +1,66 @@
+name: Daily Live Public Data Sync (Cheongyak, Finlife, FX & LLM Pricing)
+
+on:
+  schedule:
+    # Daily at 06:35 KST (21:35 UTC) — refreshes temporal grounding feeds for AI Search Agents
+    - cron: '35 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-live-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sync ApplyHome Cheongyak, Finlife Rates, Live FX & LiteLLM Pricing
+        env:
+          DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+          FINLIFE_API_KEY: ${{ secrets.FINLIFE_API_KEY }}
+        run: |
+          python3 scripts/sync-live-data.py
+
+      - name: Commit updated live JSON feeds & trigger IndexNow if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/live-market.json api/v1/live-market.json data/cheongyak-radar.json api/v1/cheongyak-radar.json || true
+          if git diff --cached --quiet; then
+            echo "No live market changes today."
+            exit 0
+          fi
+          git commit -m "chore(live-data): daily sync cheongyak radar, fx & llm pricing [skip ci]"
+          git pull --rebase origin main
+          git push origin main
+          python3 - <<'PY'
+          import json, pathlib, urllib.request
+          cfg = json.loads(pathlib.Path("site.config.json").read_text(encoding="utf-8"))
+          base = cfg.get("baseUrl", "").rstrip("/")
+          key = cfg.get("indexNowKey", "").strip()
+          if base and key:
+              payload = json.dumps({
+                  "host": "minstar.github.io",
+                  "key": key,
+                  "keyLocation": f"{base}/{key}.txt",
+                  "urlList": [
+                      f"{base}/",
+                      f"{base}/cheongyak-home-board.html",
+                      f"{base}/korea-esim-exchange.html",
+                      f"{base}/en/korea-esim-exchange.html",
+                      f"{base}/llm-budget.html",
+                      f"{base}/en/llm-budget.html",
+                      f"{base}/api/v1/live-market.json",
+                      f"{base}/api/v1/cheongyak-radar.json"
+                  ]
+              }).encode("utf-8")
+              for ep in ("https://api.indexnow.org/indexnow", "https://www.bing.com/indexnow", "https://searchadvisor.naver.com/indexnow"):
+                  try:
+                      req = urllib.request.Request(ep, data=payload, headers={"Content-Type": "application/json; charset=utf-8"}, method="POST")
+                      with urllib.request.urlopen(req, timeout=15) as r:
+                          print(f"[IndexNow] {ep} -> {r.status}")
+                  except Exception as e:
+                      print(f"[IndexNow WARN] {ep}: {e}")
+          PY

@@ -15,6 +15,8 @@
           "isaExcessSeparateTaxPct": 9.9,
           "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
           "deeplink_templates": {
+                        "retirement-pension-nhis": "https://minstar.github.io/haru-tools/retirement-pension-nhis.html?nps_monthly={nps_monthly}&private_pension_yr={private_pension_yr}&fin_income_yr={fin_income_yr}&other_income_yr={other_income_yr}&retiree_age={retiree_age}&house_asset_krw={house_asset_krw}&compare=1",
+                        "retirement-pension-nhis_en": "https://minstar.github.io/haru-tools/en/retirement-pension-nhis.html?nps_monthly={nps_monthly}&private_pension_yr={private_pension_yr}&fin_income_yr={fin_income_yr}&other_income_yr={other_income_yr}&retiree_age={retiree_age}&house_asset_krw={house_asset_krw}&compare=1",
                         "pension-irp-tax": "https://minstar.github.io/haru-tools/pension-irp-tax.html?salary_bracket={salary_bracket}&pension_contrib={pension_contrib}&irp_contrib={irp_contrib}&isa_rollover={isa_rollover}&pension_age_tax={pension_age_tax}&expected_return={expected_return}&compare=1",
                         "pension-irp-tax_en": "https://minstar.github.io/haru-tools/en/pension-irp-tax.html?salary_bracket={salary_bracket}&pension_contrib={pension_contrib}&irp_contrib={irp_contrib}&isa_rollover={isa_rollover}&pension_age_tax={pension_age_tax}&expected_return={expected_return}&compare=1",
                         "loan-refinance-break": "https://minstar.github.io/haru-tools/loan-refinance-break.html?loan_balance={loan_balance}&cur_rate={cur_rate}&new_rate={new_rate}&fee_rate={fee_rate}&fee_days_left={fee_days_left}&free_pct={free_pct}&hold_months={hold_months}&compare=1",
@@ -22,8 +24,11 @@
                         "capital-gains-check": "https://minstar.github.io/haru-tools/capital-gains-check.html?realized_gain={realized_gain}&realized_loss={realized_loss}&unrealized_loss={unrealized_loss}&harvest_pct={harvest_pct}&basic_deduction={basic_deduction}&trade_fee_krw={trade_fee_krw}&compare=1",
                         "deposit-coverage": "https://minstar.github.io/haru-tools/deposit-coverage.html?org_type={org_type}&entity_rel={entity_rel}&prin_a={prin_a}&int_a={int_a}&prin_b={prin_b}&int_b={int_b}&compare=1",
                         "savings-pair": "https://minstar.github.io/haru-tools/savings-pair.html?dep_org={dep_org}&sav_org={sav_org}&monthly={monthly}&months={months}&dep_rate={dep_rate}&dep_bonus={dep_bonus}&sav_rate={sav_rate}&sav_bonus={sav_bonus}&wait_rate={wait_rate}&tax_rate={tax_rate}&compare=1",
+                        "savings-pair_en": "https://minstar.github.io/haru-tools/en/savings-pair.html?dep_org={dep_org}&sav_org={sav_org}&monthly={monthly}&months={months}&dep_rate={dep_rate}&dep_bonus={dep_bonus}&sav_rate={sav_rate}&sav_bonus={sav_bonus}&wait_rate={wait_rate}&tax_rate={tax_rate}&compare=1",
                         "isa-tax-compare": "https://minstar.github.io/haru-tools/isa-tax-compare.html?isa_type={isa_type}&div_gain={div_gain}&etf_loss={etf_loss}&kr_stock_gain={kr_stock_gain}&normal_tax={normal_tax}&isa_excess_tax={isa_excess_tax}&compare=1",
+                        "isa-tax-compare_en": "https://minstar.github.io/haru-tools/en/isa-tax-compare.html?isa_type={isa_type}&div_gain={div_gain}&etf_loss={etf_loss}&kr_stock_gain={kr_stock_gain}&normal_tax={normal_tax}&isa_excess_tax={isa_excess_tax}&compare=1",
                         "loan-prepay-break": "https://minstar.github.io/haru-tools/loan-prepay-break.html?amount={amount}&loan_rate={loan_rate}&fee_rate={fee_rate}&total_days={total_days}&left_days={left_days}&free_pct={free_pct}&hold_months={hold_months}&dep_rate={dep_rate}&tax_rate={tax_rate}&compare=1",
+                        "loan-prepay-break_en": "https://minstar.github.io/haru-tools/en/loan-prepay-break.html?amount={amount}&loan_rate={loan_rate}&fee_rate={fee_rate}&total_days={total_days}&left_days={left_days}&free_pct={free_pct}&hold_months={hold_months}&dep_rate={dep_rate}&tax_rate={tax_rate}&compare=1",
                         "interest-withholding": "https://minstar.github.io/haru-tools/interest-withholding.html?gross_interest={gross_interest}&income_tax_rate={income_tax_rate}&local_tax_ratio={local_tax_ratio}&actual_net_interest={actual_net_interest}&compare=1",
                         "rollover-threshold": "https://minstar.github.io/haru-tools/rollover-threshold.html?principal={principal}&total_days={total_days}&first_days={first_days}&gap_days={gap_days}&single_rate={single_rate}&first_rate={first_rate}&second_rate={second_rate}&tax_rate={tax_rate}&compare=1",
                         "freelance-tax-reserve": "https://minstar.github.io/haru-tools/freelance-tax-reserve.html?income_type={income_type}&gross_pay={gross_pay}&expense_rate={expense_rate}&marginal_rate={marginal_rate}&compare=1",
@@ -34,9 +39,21 @@
                       },
           "recommended_calculators": [
                           {
+                            "slug": "retirement-pension-nhis",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/retirement-pension-nhis.json",
+                            "title_ko": "은퇴 사적연금 1,500만 분리과세 & 건강보험 피부양자(연 2,000만·이자 1,000만 절벽) 계산기 · 하루도구",
+                            "canonical_url": "https://minstar.github.io/haru-tools/retirement-pension-nhis.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/retirement-pension-nhis.html?nps_monthly={nps_monthly}&private_pension_yr={private_pension_yr}&fin_income_yr={fin_income_yr}&other_income_yr={other_income_yr}&retiree_age={retiree_age}&house_asset_krw={house_asset_krw}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/retirement-pension-nhis.html?nps_monthly=1250000&private_pension_yr=14400000&fin_income_yr=6000000&other_income_yr=0&retiree_age=5.5&house_asset_krw=850000000&compare=1",
+                            "title_en": "Korea Retirement Pension 15M Tax Cliff & NHIS Dependent Shield Calculator (20M Income & 10M Interest Rule) | Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/retirement-pension-nhis.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/retirement-pension-nhis.html?nps_monthly={nps_monthly}&private_pension_yr={private_pension_yr}&fin_income_yr={fin_income_yr}&other_income_yr={other_income_yr}&retiree_age={retiree_age}&house_asset_krw={house_asset_krw}&compare=1",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/retirement-pension-nhis.html?nps_monthly=1250000&private_pension_yr=14400000&fin_income_yr=6000000&other_income_yr=0&retiree_age=5.5&house_asset_krw=850000000&compare=1"
+                          },
+                          {
                             "slug": "pension-irp-tax",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/pension-irp-tax.json",
-                            "title_ko": "연금·IRP 세액공제 명세서 · 연금저축 600만·IRP 900만·ISA 만기전환 16.5% 환급 계산기 · 하루도구",
+                            "title_ko": "연금저축 600만·IRP 900만·ISA 전환 16.5% 연말정산 세액공제 환급 계산기 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/pension-irp-tax.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/pension-irp-tax.html?salary_bracket={salary_bracket}&pension_contrib={pension_contrib}&irp_contrib={irp_contrib}&isa_rollover={isa_rollover}&pension_age_tax={pension_age_tax}&expected_return={expected_return}&compare=1",
                             "sample_deeplink": "https://minstar.github.io/haru-tools/pension-irp-tax.html?salary_bracket=0&pension_contrib=6000000&irp_contrib=3000000&isa_rollover=0&pension_age_tax=5.5&expected_return=5.0&compare=1",
@@ -48,7 +65,7 @@
                           {
                             "slug": "loan-refinance-break",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/loan-refinance-break.json",
-                            "title_ko": "대환대출 손익분기표 · 주담대·전세대출 갈아타기 중도상환수수료·인지세 회수 개월 계산기 · 하루도구",
+                            "title_ko": "주담대·전세대출 갈아타기(대환) 중도상환수수료·인지세 손익분기 계산기 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/loan-refinance-break.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/loan-refinance-break.html?loan_balance={loan_balance}&cur_rate={cur_rate}&new_rate={new_rate}&fee_rate={fee_rate}&fee_days_left={fee_days_left}&free_pct={free_pct}&hold_months={hold_months}&compare=1",
                             "sample_deeplink": "https://minstar.github.io/haru-tools/loan-refinance-break.html?loan_balance=300000000&cur_rate=4.7&new_rate=3.85&fee_rate=0.65&fee_days_left=540&free_pct=10&hold_months=24&compare=1",
@@ -60,7 +77,7 @@
                           {
                             "slug": "capital-gains-check",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/capital-gains-check.json",
-                            "title_ko": "해외주식 양도세 저울 · 250만 원 기본공제·연내 손익통산(손절 후 재매수)·22% 절세 계산기",
+                            "title_ko": "해외주식(미국주식) 양도소득세 22%·250만 공제·연말 손익통산 절세 계산기 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/capital-gains-check.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/capital-gains-check.html?realized_gain={realized_gain}&realized_loss={realized_loss}&unrealized_loss={unrealized_loss}&harvest_pct={harvest_pct}&basic_deduction={basic_deduction}&trade_fee_krw={trade_fee_krw}&compare=1",
                             "sample_deeplink": "https://minstar.github.io/haru-tools/capital-gains-check.html?realized_gain=9500000&realized_loss=1000000&unrealized_loss=3500000&harvest_pct=100&basic_deduction=2500000&trade_fee_krw=35000&compare=1"
@@ -68,7 +85,7 @@
                           {
                             "slug": "deposit-coverage",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/deposit-coverage.json",
-                            "title_ko": "예금보호 수첩 · 두 계좌의 예금보호 한도 점검",
+                            "title_ko": "예금자보호 1억 원 한도 · 은행·저축은행·상호금융 법인별 분산 계산기 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/deposit-coverage.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/deposit-coverage.html?org_type={org_type}&entity_rel={entity_rel}&prin_a={prin_a}&int_a={int_a}&prin_b={prin_b}&int_b={int_b}&compare=1",
                             "sample_deeplink": "https://minstar.github.io/haru-tools/deposit-coverage.html?org_type=0&entity_rel=0&prin_a=60000000&int_a=800000&prin_b=45000000&int_b=700000&compare=1"
@@ -76,31 +93,43 @@
                           {
                             "slug": "savings-pair",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/savings-pair.json",
-                            "title_ko": "목돈 나란히 · 같은 목돈으로 예금과 적금 비교",
+                            "title_ko": "예금 vs 적금(+파킹통장 대기이자) 세후 만기 수령액 비교 계산기 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/savings-pair.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/savings-pair.html?dep_org={dep_org}&sav_org={sav_org}&monthly={monthly}&months={months}&dep_rate={dep_rate}&dep_bonus={dep_bonus}&sav_rate={sav_rate}&sav_bonus={sav_bonus}&wait_rate={wait_rate}&tax_rate={tax_rate}&compare=1",
-                            "sample_deeplink": "https://minstar.github.io/haru-tools/savings-pair.html?dep_org=0&sav_org=2&monthly=500000&months=12&dep_rate=3&dep_bonus=0.2&sav_rate=4&sav_bonus=0.5&wait_rate=1&tax_rate=15.4&compare=1"
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/savings-pair.html?dep_org=0&sav_org=2&monthly=500000&months=12&dep_rate=3&dep_bonus=0.2&sav_rate=4&sav_bonus=0.5&wait_rate=1&tax_rate=15.4&compare=1",
+                            "title_en": "Korea Lump-Sum Fixed Deposit vs. Monthly Installment Savings Calculator · 13/24 Rule, Parking Yield & 1.4% Tax | Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/savings-pair.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/savings-pair.html?dep_org={dep_org}&sav_org={sav_org}&monthly={monthly}&months={months}&dep_rate={dep_rate}&dep_bonus={dep_bonus}&sav_rate={sav_rate}&sav_bonus={sav_bonus}&wait_rate={wait_rate}&tax_rate={tax_rate}&compare=1",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/savings-pair.html?dep_org=0&sav_org=2&monthly=500000&months=12&dep_rate=3&dep_bonus=0.2&sav_rate=4&sav_bonus=0.5&wait_rate=1&tax_rate=15.4&compare=1"
                           },
                           {
                             "slug": "isa-tax-compare",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/isa-tax-compare.json",
-                            "title_ko": "절세계좌 명세서 · 일반계좌와 ISA 손익통산·비과세 세후 비교",
+                            "title_ko": "중개형 ISA 손익통산·200만/400만 비과세·9.9% 분리과세 절세 계산기 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/isa-tax-compare.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/isa-tax-compare.html?isa_type={isa_type}&div_gain={div_gain}&etf_loss={etf_loss}&kr_stock_gain={kr_stock_gain}&normal_tax={normal_tax}&isa_excess_tax={isa_excess_tax}&compare=1",
-                            "sample_deeplink": "https://minstar.github.io/haru-tools/isa-tax-compare.html?isa_type=0&div_gain=5500000&etf_loss=1500000&kr_stock_gain=1000000&normal_tax=15.4&isa_excess_tax=9.9&compare=1"
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/isa-tax-compare.html?isa_type=0&div_gain=5500000&etf_loss=1500000&kr_stock_gain=1000000&normal_tax=15.4&isa_excess_tax=9.9&compare=1",
+                            "title_en": "Korea Brokerage ISA vs. Regular Account Tax Calculator · Loss-Offsetting, 2M/4M Tax-Free & 9.9% Separate Tax | Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/isa-tax-compare.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/isa-tax-compare.html?isa_type={isa_type}&div_gain={div_gain}&etf_loss={etf_loss}&kr_stock_gain={kr_stock_gain}&normal_tax={normal_tax}&isa_excess_tax={isa_excess_tax}&compare=1",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/isa-tax-compare.html?isa_type=0&div_gain=5500000&etf_loss=1500000&kr_stock_gain=1000000&normal_tax=15.4&isa_excess_tax=9.9&compare=1"
                           },
                           {
                             "slug": "loan-prepay-break",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/loan-prepay-break.json",
-                            "title_ko": "중도상환 저울 · 대출 중도상환수수료와 예금 운용 손익분기점",
+                            "title_ko": "대출 중도상환수수료 vs 정기예금 세후이자 손익분기점 계산기 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/loan-prepay-break.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/loan-prepay-break.html?amount={amount}&loan_rate={loan_rate}&fee_rate={fee_rate}&total_days={total_days}&left_days={left_days}&free_pct={free_pct}&hold_months={hold_months}&dep_rate={dep_rate}&tax_rate={tax_rate}&compare=1",
-                            "sample_deeplink": "https://minstar.github.io/haru-tools/loan-prepay-break.html?amount=20000000&loan_rate=4.6&fee_rate=0.7&total_days=1095&left_days=540&free_pct=0&hold_months=12&dep_rate=3.3&tax_rate=15.4&compare=1"
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/loan-prepay-break.html?amount=20000000&loan_rate=4.6&fee_rate=0.7&total_days=1095&left_days=540&free_pct=0&hold_months=12&dep_rate=3.3&tax_rate=15.4&compare=1",
+                            "title_en": "Korea Loan Prepayment Penalty vs. Fixed Deposit Break-Even Calculator · 1,095-Day Pro-Rata Fee & 15.4% Tax | Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/loan-prepay-break.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/loan-prepay-break.html?amount={amount}&loan_rate={loan_rate}&fee_rate={fee_rate}&total_days={total_days}&left_days={left_days}&free_pct={free_pct}&hold_months={hold_months}&dep_rate={dep_rate}&tax_rate={tax_rate}&compare=1",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/loan-prepay-break.html?amount=20000000&loan_rate=4.6&fee_rate=0.7&total_days=1095&left_days=540&free_pct=0&hold_months=12&dep_rate=3.3&tax_rate=15.4&compare=1"
                           },
                           {
                             "slug": "interest-withholding",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/interest-withholding.json",
-                            "title_ko": "이자 명세서 · 예금 이자에서 빠지는 두 세금",
+                            "title_ko": "예금 이자소득세 15.4% vs 상호금융 비과세 1.4% 원천징수 계산기 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/interest-withholding.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/interest-withholding.html?gross_interest={gross_interest}&income_tax_rate={income_tax_rate}&local_tax_ratio={local_tax_ratio}&actual_net_interest={actual_net_interest}&compare=1",
                             "sample_deeplink": "https://minstar.github.io/haru-tools/interest-withholding.html?gross_interest=200000&income_tax_rate=14&local_tax_ratio=10&actual_net_interest=169200&compare=1"
@@ -108,7 +137,7 @@
                           {
                             "slug": "rollover-threshold",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/rollover-threshold.json",
-                            "title_ko": "다시 맡길 때 · 단기 예금 재예치 금리 분기점",
+                            "title_ko": "단기 예금 만기 재예치 vs 장기 예금 손익분기 금리 계산기 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/rollover-threshold.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/rollover-threshold.html?principal={principal}&total_days={total_days}&first_days={first_days}&gap_days={gap_days}&single_rate={single_rate}&first_rate={first_rate}&second_rate={second_rate}&tax_rate={tax_rate}&compare=1",
                             "sample_deeplink": "https://minstar.github.io/haru-tools/rollover-threshold.html?principal=10000000&total_days=365&first_days=180&gap_days=2&single_rate=3.2&first_rate=3.5&second_rate=3&tax_rate=15.4&compare=1"
@@ -116,7 +145,7 @@
                           {
                             "slug": "freelance-tax-reserve",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/freelance-tax-reserve.json",
-                            "title_ko": "원천징수 보관함 · 3.3% 사업소득과 8.8% 기타소득 실수령·세금 예비비",
+                            "title_ko": "프리랜서 3.3% 사업소득 vs 8.8% 기타소득 실수령·5월 종합소득세 계산기 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/freelance-tax-reserve.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/freelance-tax-reserve.html?income_type={income_type}&gross_pay={gross_pay}&expense_rate={expense_rate}&marginal_rate={marginal_rate}&compare=1",
                             "sample_deeplink": "https://minstar.github.io/haru-tools/freelance-tax-reserve.html?income_type=0&gross_pay=6000000&expense_rate=60&marginal_rate=16.5&compare=1"
@@ -124,7 +153,7 @@
                           {
                             "slug": "salary-net-pay",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/salary-net-pay.json",
-                            "title_ko": "연봉 실수령 명세서 · 4대보험·간이세액·비과세 식대 월 실수령액 계산기",
+                            "title_ko": "2026 연봉 실수령액 계산기 · 4대보험·간이세액·비과세 식대 월급 명세서 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/salary-net-pay.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary={annual_salary}&sev_included={sev_included}&nontax_monthly={nontax_monthly}&dependents={dependents}&children_u20={children_u20}&pension_rate={pension_rate}&compare=1",
                             "sample_deeplink": "https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=4.5&compare=1",
@@ -136,7 +165,7 @@
                           {
                             "slug": "severance-pay",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/severance-pay.json",
-                            "title_ko": "퇴직금 정산서 · 3개월 평균임금·상여금·통상임금 하한 반영 퇴직금 계산기",
+                            "title_ko": "퇴직금 계산기 · 3개월 평균임금·통상임금 하한·퇴직소득세·IRP 과세이연 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/severance-pay.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/severance-pay.html?service_days={service_days}&three_mo_wage={three_mo_wage}&three_mo_days={three_mo_days}&annual_bonus={annual_bonus}&unused_leave_pay={unused_leave_pay}&ordinary_daily={ordinary_daily}&compare=1",
                             "sample_deeplink": "https://minstar.github.io/haru-tools/severance-pay.html?service_days=1095&three_mo_wage=10500000&three_mo_days=90&annual_bonus=4000000&unused_leave_pay=1200000&ordinary_daily=134000&compare=1",
@@ -182,6 +211,10 @@
                        },
           "topic_hub_url": "https://minstar.github.io/haru-tools/hub-housing-living.html",
           "deeplink_templates": {
+                        "cheongyak-home-board": "https://minstar.github.io/haru-tools/cheongyak-home-board.html?total_cash={total_cash}&annual_income={annual_income}&existing_debt_mo={existing_debt_mo}&special_track={special_track}&gajeom_score={gajeom_score}&bankbook_total={bankbook_total}&loan_rate={loan_rate}&target_region={target_region}&compare=1",
+                        "cheongyak-home-board_en": "https://minstar.github.io/haru-tools/en/cheongyak-home-board.html?total_cash={total_cash}&annual_income={annual_income}&existing_debt_mo={existing_debt_mo}&special_track={special_track}&gajeom_score={gajeom_score}&bankbook_total={bankbook_total}&loan_rate={loan_rate}&target_region={target_region}&compare=1",
+                        "home-upgrade-tax": "https://minstar.github.io/haru-tools/home-upgrade-tax.html?old_buy_price={old_buy_price}&old_sell_price={old_sell_price}&old_loan_bal={old_loan_bal}&hold_years={hold_years}&new_buy_price={new_buy_price}&new_loan_amt={new_loan_amt}&temp_two_home={temp_two_home}&area_over85={area_over85}&compare=1",
+                        "home-upgrade-tax_en": "https://minstar.github.io/haru-tools/en/home-upgrade-tax.html?old_buy_price={old_buy_price}&old_sell_price={old_sell_price}&old_loan_bal={old_loan_bal}&hold_years={hold_years}&new_buy_price={new_buy_price}&new_loan_amt={new_loan_amt}&temp_two_home={temp_two_home}&area_over85={area_over85}&compare=1",
                         "home-acquisition-tax": "https://minstar.github.io/haru-tools/home-acquisition-tax.html?purchase_price={purchase_price}&house_count={house_count}&area_over85={area_over85}&first_time={first_time}&reg_zone={reg_zone}&broker_rate={broker_rate}&compare=1",
                         "home-acquisition-tax_en": "https://minstar.github.io/haru-tools/en/home-acquisition-tax.html?purchase_price={purchase_price}&house_count={house_count}&area_over85={area_over85}&first_time={first_time}&reg_zone={reg_zone}&broker_rate={broker_rate}&compare=1",
                         "seoul-home-fee": "https://minstar.github.io/haru-tools/seoul-home-fee.html?deposit={deposit}&monthly_rent={monthly_rent}&quoted_fee={quoted_fee}&compare=1",
@@ -196,9 +229,33 @@
                       },
           "recommended_calculators": [
                           {
+                            "slug": "cheongyak-home-board",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/cheongyak-home-board.json",
+                            "title_ko": "2027 청약 일정·매수한도·안전마진 보드 · 스트레스 DSR 3단계·신생아특례·청약가점 동시 계산기 · 하루도구",
+                            "canonical_url": "https://minstar.github.io/haru-tools/cheongyak-home-board.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/cheongyak-home-board.html?total_cash={total_cash}&annual_income={annual_income}&existing_debt_mo={existing_debt_mo}&special_track={special_track}&gajeom_score={gajeom_score}&bankbook_total={bankbook_total}&loan_rate={loan_rate}&target_region={target_region}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/cheongyak-home-board.html?total_cash=250000000&annual_income=110000000&existing_debt_mo=0&special_track=1&gajeom_score=46&bankbook_total=18000000&loan_rate=4.1&target_region=0&compare=1",
+                            "title_en": "2027 Korea Apartment Subscription (Cheongyak) Schedule, Stress DSR Stage 3 Limit & Safety Margin Board | Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/cheongyak-home-board.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/cheongyak-home-board.html?total_cash={total_cash}&annual_income={annual_income}&existing_debt_mo={existing_debt_mo}&special_track={special_track}&gajeom_score={gajeom_score}&bankbook_total={bankbook_total}&loan_rate={loan_rate}&target_region={target_region}&compare=1",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/cheongyak-home-board.html?total_cash=250000000&annual_income=110000000&existing_debt_mo=0&special_track=1&gajeom_score=46&bankbook_total=18000000&loan_rate=4.1&target_region=0&compare=1"
+                          },
+                          {
+                            "slug": "home-upgrade-tax",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/home-upgrade-tax.json",
+                            "title_ko": "1주택 상급지 갈아타기 양도세(12억 비과세·장특 80%)·취득세·순현금 계산기 · 하루도구",
+                            "canonical_url": "https://minstar.github.io/haru-tools/home-upgrade-tax.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/home-upgrade-tax.html?old_buy_price={old_buy_price}&old_sell_price={old_sell_price}&old_loan_bal={old_loan_bal}&hold_years={hold_years}&new_buy_price={new_buy_price}&new_loan_amt={new_loan_amt}&temp_two_home={temp_two_home}&area_over85={area_over85}&compare=1",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/home-upgrade-tax.html?old_buy_price=650000000&old_sell_price=1150000000&old_loan_bal=220000000&hold_years=6&new_buy_price=1550000000&new_loan_amt=450000000&temp_two_home=1&area_over85=0&compare=1",
+                            "title_en": "Korea Home Upgrade Tax & Net Cash Calculator · 1.2B 1-Home Exemption, 80% Deduction, Acquisition Tax & Bokbi | Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/home-upgrade-tax.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/home-upgrade-tax.html?old_buy_price={old_buy_price}&old_sell_price={old_sell_price}&old_loan_bal={old_loan_bal}&hold_years={hold_years}&new_buy_price={new_buy_price}&new_loan_amt={new_loan_amt}&temp_two_home={temp_two_home}&area_over85={area_over85}&compare=1",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/home-upgrade-tax.html?old_buy_price=650000000&old_sell_price=1150000000&old_loan_bal=220000000&hold_years=6&new_buy_price=1550000000&new_loan_amt=450000000&temp_two_home=1&area_over85=0&compare=1"
+                          },
+                          {
                             "slug": "home-acquisition-tax",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/home-acquisition-tax.json",
-                            "title_ko": "취득세 명세서 · 주택 매매 취득세(6~9억 사선세율)·생애최초 200만 감면·복비 합산기",
+                            "title_ko": "아파트·주택 매매 취득세(6~9억 사선세율)·생애최초 감면·중개보수 합산 계산기 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/home-acquisition-tax.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/home-acquisition-tax.html?purchase_price={purchase_price}&house_count={house_count}&area_over85={area_over85}&first_time={first_time}&reg_zone={reg_zone}&broker_rate={broker_rate}&compare=1",
                             "sample_deeplink": "https://minstar.github.io/haru-tools/home-acquisition-tax.html?purchase_price=750000000&house_count=1&area_over85=0&first_time=0&reg_zone=0&broker_rate=0.4&compare=1",
@@ -210,7 +267,7 @@
                           {
                             "slug": "seoul-home-fee",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/seoul-home-fee.json",
-                            "title_ko": "서울 복비 수첩 · 서울 주택 임대차 중개보수 상한",
+                            "title_ko": "주택 전월세·임대차 부동산 중개보수(복비) 법정상한 요율 계산기 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/seoul-home-fee.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/seoul-home-fee.html?deposit={deposit}&monthly_rent={monthly_rent}&quoted_fee={quoted_fee}&compare=1",
                             "sample_deeplink": "https://minstar.github.io/haru-tools/seoul-home-fee.html?deposit=10000000&monthly_rent=650000&quoted_fee=300000&compare=1",
@@ -222,7 +279,7 @@
                           {
                             "slug": "jeonse-vs-wolse",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/jeonse-vs-wolse.json",
-                            "title_ko": "전월세 저울 · 전세대출 이자·보증료와 월세·세액공제 월 실부담 비교",
+                            "title_ko": "전세대출(이자·보증료) vs 월세(15·17% 세액공제) 월 실부담 비교 계산기 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/jeonse-vs-wolse.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/jeonse-vs-wolse.html?jeonse_dep={jeonse_dep}&my_cash={my_cash}&loan_rate={loan_rate}&guar_rate={guar_rate}&wolse_dep={wolse_dep}&wolse_rent={wolse_rent}&opp_rate={opp_rate}&tax_credit={tax_credit}&compare=1",
                             "sample_deeplink": "https://minstar.github.io/haru-tools/jeonse-vs-wolse.html?jeonse_dep=300000000&my_cash=100000000&loan_rate=4.1&guar_rate=0.15&wolse_dep=50000000&wolse_rent=950000&opp_rate=3.2&tax_credit=0&compare=1",
@@ -234,7 +291,7 @@
                           {
                             "slug": "rent-exchange",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/rent-exchange.json",
-                            "title_ko": "월세 바꿔보기 · 보증금과 월세의 교환 비율",
+                            "title_ko": "전월세 전환율 계산기 · 보증금 증감액 대비 적정 월세 비교 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/rent-exchange.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/rent-exchange.html?low_deposit={low_deposit}&high_rent={high_rent}&high_deposit={high_deposit}&low_rent={low_rent}&compare_rate={compare_rate}&stay_months={stay_months}&compare=1",
                             "sample_deeplink": "https://minstar.github.io/haru-tools/rent-exchange.html?low_deposit=10000000&high_rent=750000&high_deposit=30000000&low_rent=660000&compare_rate=4&stay_months=24&compare=1",
@@ -246,7 +303,7 @@
                           {
                             "slug": "guarantee-paperwork",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/guarantee-paperwork.json",
-                            "title_ko": "보증 준비 달력 · 전세반환보증 서류 준비 일정",
+                            "title_ko": "전세보증금 반환보증(HUG·HF·SGI) 가입 마감일·서류 준비 일정 계산기 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/guarantee-paperwork.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/guarantee-paperwork.html?apply_type={apply_type}&house_type={house_type}&deadline_date={deadline_date}&request_date={request_date}&prep_days={prep_days}&buffer_days={buffer_days}&deposit_changed={deposit_changed}&compare=1",
                             "sample_deeplink": "https://minstar.github.io/haru-tools/guarantee-paperwork.html?apply_type=0&house_type=0&deadline_date=2027-04-20&request_date=2027-04-05&prep_days=5&buffer_days=7&deposit_changed=0&compare=1"
@@ -254,7 +311,7 @@
                           {
                             "slug": "rent-cashbook",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/rent-cashbook.json",
-                            "title_ko": "월세살이 장부 · 두 집의 입주 자금과 거주비",
+                            "title_ko": "원룸·오피스텔 매물별 초기 입주자금 및 월 고정 거주비 비교 계산기 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/rent-cashbook.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/rent-cashbook.html?stay_months={stay_months}&dep_a={dep_a}&rent_a={rent_a}&maint_a={maint_a}&onetime_a={onetime_a}&dep_b={dep_b}&rent_b={rent_b}&maint_b={maint_b}&onetime_b={onetime_b}&compare=1",
                             "sample_deeplink": "https://minstar.github.io/haru-tools/rent-cashbook.html?stay_months=24&dep_a=10000000&rent_a=650000&maint_a=70000&onetime_a=500000&dep_b=30000000&rent_b=520000&maint_b=100000&onetime_b=800000&compare=1"
@@ -262,7 +319,7 @@
                           {
                             "slug": "apartment-bills",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/apartment-bills.json",
-                            "title_ko": "관리비 두 장 · 아파트 관리비를 같은 면적으로 비교",
+                            "title_ko": "아파트 관리비 전용면적(㎡·평)당 단가 및 고정비 비교 계산기 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/apartment-bills.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/apartment-bills.html?area_a={area_a}&common_a={common_a}&usage_a={usage_a}&area_b={area_b}&common_b={common_b}&usage_b={usage_b}&match_basis={match_basis}&compare=1",
                             "sample_deeplink": "https://minstar.github.io/haru-tools/apartment-bills.html?area_a=84&common_a=108000&usage_a=98000&area_b=59&common_b=83000&usage_b=84000&match_basis=0&compare=1"
@@ -316,7 +373,7 @@
                            {
                              "slug": "ai-plan-vs-api",
                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/ai-plan-vs-api.json",
-                             "title_ko": "구독 대 API 손익분기표 · AI 코딩·검색 에이전트 월 정액($20·$200) vs API 종량제(BYOK) 비교기 · 하루도구",
+                             "title_ko": "AI 월 정액 구독(·) vs 프롬프트 캐시 API 종량제 손익분기 계산기 · 하루도구",
                              "canonical_url": "https://minstar.github.io/haru-tools/ai-plan-vs-api.html",
                              "deeplink_template": "https://minstar.github.io/haru-tools/ai-plan-vs-api.html?sub_price_usd={sub_price_usd}&active_days={active_days}&tasks_per_day={tasks_per_day}&in_tokens_task={in_tokens_task}&out_tokens_task={out_tokens_task}&in_rate={in_rate}&out_rate={out_rate}&cache_hit_pct={cache_hit_pct}&compare=1",
                              "sample_deeplink": "https://minstar.github.io/haru-tools/ai-plan-vs-api.html?sub_price_usd=200&active_days=22&tasks_per_day=18&in_tokens_task=65000&out_tokens_task=4500&in_rate=3.0&out_rate=15.0&cache_hit_pct=75&compare=1",
@@ -328,7 +385,7 @@
                            {
                              "slug": "prompt-cache-cost",
                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/prompt-cache-cost.json",
-                             "title_ko": "캐시 손익분기표 · LLM 프롬프트 캐싱·배치 할인 손익분기점",
+                             "title_ko": "LLM 프롬프트 캐싱(5분·1시간 TTL) 및 배치 50% 할인 손익분기 계산기 · 하루도구",
                              "canonical_url": "https://minstar.github.io/haru-tools/prompt-cache-cost.html",
                              "deeplink_template": "https://minstar.github.io/haru-tools/prompt-cache-cost.html?calls={calls}&prefix_tokens={prefix_tokens}&var_tokens={var_tokens}&out_tokens={out_tokens}&in_price={in_price}&out_price={out_price}&write_mult={write_mult}&read_mult={read_mult}&hit_rate={hit_rate}&mode={mode}&compare=1",
                              "sample_deeplink": "https://minstar.github.io/haru-tools/prompt-cache-cost.html?calls=50000&prefix_tokens=12000&var_tokens=600&out_tokens=500&in_price=3&out_price=15&write_mult=1.25&read_mult=0.1&hit_rate=85&mode=0&compare=1",
@@ -340,7 +397,7 @@
                            {
                              "slug": "agent-search-cost",
                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/agent-search-cost.json",
-                             "title_ko": "에이전트 토큰 장부 · 멀티스텝 검색 에이전트 누적 토큰·검색 API 원가",
+                             "title_ko": "멀티스텝 AI 검색 에이전트 누적 토큰(O(N²))·웹검색 API 원가 계산기 · 하루도구",
                              "canonical_url": "https://minstar.github.io/haru-tools/agent-search-cost.html",
                              "deeplink_template": "https://minstar.github.io/haru-tools/agent-search-cost.html?runs={runs}&steps={steps}&sys_tokens={sys_tokens}&obs_tokens={obs_tokens}&step_out={step_out}&searches={searches}&in_price={in_price}&out_price={out_price}&cache_hit={cache_hit}&search_fee={search_fee}&compare=1",
                              "sample_deeplink": "https://minstar.github.io/haru-tools/agent-search-cost.html?runs=10000&steps=5&sys_tokens=3500&obs_tokens=2200&step_out=450&searches=3&in_price=2.5&out_price=10&cache_hit=60&search_fee=10&compare=1",
@@ -352,7 +409,7 @@
                            {
                              "slug": "r2-cost",
                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/r2-cost.json",
-                             "title_ko": "저장소 청구서 · R2 표준 저장 요금 분해",
+                             "title_ko": "Cloudflare R2 스토리지·Class A/B 요청 요금 계산기 (이그레스 무료) · 하루도구",
                              "canonical_url": "https://minstar.github.io/haru-tools/r2-cost.html",
                              "deeplink_template": "https://minstar.github.io/haru-tools/r2-cost.html?peak_gb_first={peak_gb_first}&first_days={first_days}&peak_gb_rest={peak_gb_rest}&ops_class_a={ops_class_a}&ops_class_b={ops_class_b}&rate_gb_month={rate_gb_month}&rate_class_a={rate_class_a}&rate_class_b={rate_class_b}&compare=1",
                              "sample_deeplink": "https://minstar.github.io/haru-tools/r2-cost.html?peak_gb_first=80&first_days=10&peak_gb_rest=170&ops_class_a=1300000&ops_class_b=12000000&rate_gb_month=0.015&rate_class_a=4.5&rate_class_b=0.36&compare=1",
@@ -364,7 +421,7 @@
                            {
                              "slug": "llm-budget",
                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/llm-budget.json",
-                             "title_ko": "일곱 모델 견적서 · GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek API 요금 계산기",
+                             "title_ko": "LLM API 토큰 비용 계산기 · GPT-4.1·Claude 4·Gemini 2.5·DeepSeek 7종 비교 · 하루도구",
                              "canonical_url": "https://minstar.github.io/haru-tools/llm-budget.html",
                              "deeplink_template": "https://minstar.github.io/haru-tools/llm-budget.html?monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}&compare=1",
                              "sample_deeplink": "https://minstar.github.io/haru-tools/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=GPT-4.1%2C%202.0%2C%208.0&model_b=GPT-4.1%20mini%2C%200.4%2C%201.6&model_c=Claude%20Sonnet%204%2C%203.0%2C%2015.0&model_d=Claude%20Haiku%203.5%2C%200.8%2C%204.0&model_e=Gemini%202.5%20Pro%2C%201.25%2C%2010.0&model_f=Gemini%202.5%20Flash%2C%200.15%2C%200.6&model_g=DeepSeek-V3%2C%200.27%2C%201.1&compare=1",
@@ -376,7 +433,7 @@
                            {
                              "slug": "embed-cost",
                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/embed-cost.json",
-                             "title_ko": "검색 문서 작업실 · 문서 임베딩 견적",
+                             "title_ko": "RAG 문서 임베딩 비용 계산기 · 청크 크기·오버랩 토큰 증폭 견적 · 하루도구",
                              "canonical_url": "https://minstar.github.io/haru-tools/embed-cost.html",
                              "deeplink_template": "https://minstar.github.io/haru-tools/embed-cost.html?doc_count={doc_count}&doc_tokens={doc_tokens}&chunk_size={chunk_size}&chunk_overlap={chunk_overlap}&price_per_1m={price_per_1m}&monthly_churn_pct={monthly_churn_pct}&compare=1",
                              "sample_deeplink": "https://minstar.github.io/haru-tools/embed-cost.html?doc_count=10000&doc_tokens=2300&chunk_size=512&chunk_overlap=64&price_per_1m=0.1&monthly_churn_pct=10&compare=1",
@@ -388,7 +445,7 @@
                            {
                              "slug": "eval-budget",
                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/eval-budget.json",
-                             "title_ko": "평가 예산표 · 벤치마크 반복 예산",
+                             "title_ko": "LLM 벤치마크·LLM-as-a-Judge 반복 평가(Pass@k) 토큰 예산 계산기 · 하루도구",
                              "canonical_url": "https://minstar.github.io/haru-tools/eval-budget.html",
                              "deeplink_template": "https://minstar.github.io/haru-tools/eval-budget.html?tasks={tasks}&repeats={repeats}&gen_in_tokens={gen_in_tokens}&gen_out_tokens={gen_out_tokens}&gen_in_rate={gen_in_rate}&gen_out_rate={gen_out_rate}&judge_in_tokens={judge_in_tokens}&judge_out_tokens={judge_out_tokens}&judge_in_rate={judge_in_rate}&judge_out_rate={judge_out_rate}&compare=1",
                              "sample_deeplink": "https://minstar.github.io/haru-tools/eval-budget.html?tasks=200&repeats=3&gen_in_tokens=5000&gen_out_tokens=1200&gen_in_rate=2&gen_out_rate=8&judge_in_tokens=7000&judge_out_tokens=200&judge_in_rate=1&judge_out_rate=4&compare=1",
@@ -400,7 +457,7 @@
                            {
                              "slug": "gpu-hours",
                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/gpu-hours.json",
-                             "title_ko": "GPU 대여 시계 · GPU 대여 가능 시간",
+                             "title_ko": "클라우드 GPU 대여 비용·학습 가용시간 계산기 (콜드스타트 차감) · 하루도구",
                              "canonical_url": "https://minstar.github.io/haru-tools/gpu-hours.html",
                              "deeplink_template": "https://minstar.github.io/haru-tools/gpu-hours.html?budget_usd={budget_usd}&gpu_count={gpu_count}&price_per_sec={price_per_sec}&setup_min={setup_min}&job_runs={job_runs}&compare=1",
                              "sample_deeplink": "https://minstar.github.io/haru-tools/gpu-hours.html?budget_usd=150&gpu_count=4&price_per_sec=0.0009&setup_min=18&job_runs=3&compare=1",

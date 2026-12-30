@@ -1,15 +1,15 @@
 {
   "id": 115,
   "slug": "pension-irp-tax",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "금융·저축",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
   "has_english_twin": true,
   "ko": {
-        "title": "연금·IRP 세액공제 명세서 · 연금저축 600만·IRP 900만·ISA 만기전환 16.5% 환급 계산기 · 하루도구",
+        "title": "연금저축 600만·IRP 900만·ISA 전환 16.5% 연말정산 세액공제 환급 계산기 · 하루도구",
         "short_name": "연금·IRP 세액공제 명세서",
-        "question": "연금저축과 IRP에 넣은 돈, 연말정산에서 얼마를 돌려받고 해지하면 얼마나 떼일까요?",
+        "question": "연금저축·개인형 IRP·ISA 만기전환 연말정산 세액공제 환급 및 해지세금 계산기",
         "description": "총급여 5,500만 원 이하 근로자가 연금저축 600만·IRP 300만 원(합산 900만 원)을 납입하면 연말정산에서 16.5%(148.5만 원)를 환급받으며, ISA 만기 전환(10%·최대 300만 추가) 시 최대 1,200만 원까지 공제됩니다. 중도해지 16.5% 추징과 55세 이후 저율 연금과세(3.3~5.5%)를 비교하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/pension-irp-tax.html",
         "url_template": "https://minstar.github.io/haru-tools/pension-irp-tax.html?salary_bracket={salary_bracket}&pension_contrib={pension_contrib}&irp_contrib={irp_contrib}&isa_rollover={isa_rollover}&pension_age_tax={pension_age_tax}&expected_return={expected_return}&compare=1",
@@ -23,7 +23,7 @@
                     "중도해지 기타소득세 추징 (16.5%): 1,559,250원 (연금수령 대비 세금 1,039,500원 불리)",
                     "환급+운용 1년 실질 순손익 비교: 연금수령 +1,415,250원 · 중도해지 +375,750원"
                   ],
-        "citation_markdown": "[연금·IRP 세액공제 명세서 · 연금저축 600만·IRP 900만·ISA 만기전환 16.5% 환급 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/pension-irp-tax.html?salary_bracket=0&pension_contrib=6000000&irp_contrib=3000000&isa_rollover=0&pension_age_tax=5.5&expected_return=5.0&compare=1)"
+        "citation_markdown": "[연금저축 600만·IRP 900만·ISA 전환 16.5% 연말정산 세액공제 환급 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/pension-irp-tax.html?salary_bracket=0&pension_contrib=6000000&irp_contrib=3000000&isa_rollover=0&pension_age_tax=5.5&expected_return=5.0&compare=1)"
       },
   "en": {
         "title": "Korea Pension Savings & IRP Tax Credit Calculator · 6M/9M Cap, 16.5% Refund & ISA Rollover | Haru Tools",

@@ -1,15 +1,15 @@
 {
   "id": 25,
   "slug": "seoul-transfer-cost",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "생활비·주거",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-housing-living.html",
   "has_english_twin": true,
   "ko": {
-        "title": "서울 출근표 · 서울 환승 통근비와 출근일 비교",
+        "title": "서울·수도권 대중교통 환승 통근비 및 재택·출근일수별 교통비 계산기 · 하루도구",
         "short_name": "서울 출근표",
-        "question": "주 이틀 재택하면 환승비가 얼마나 줄까요?",
+        "question": "수도권 출퇴근 환승 교통비와 출근일수별 월 통근 지출 계산기",
         "description": "수도권 환승(10km 초과 5km당 +100원) 17km 통근비는 월 20일 7만 원에서 12일 출근 시 4.2만 원으로 줄어 기후동행카드(6.2만/5.5만 원)·K-패스(15회 이상 20~30% 환급) 유불리가 역전됩니다. 내 출근일수를 비교하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/seoul-transfer-cost.html",
         "url_template": "https://minstar.github.io/haru-tools/seoul-transfer-cost.html?card_type={card_type}&max_base_fare={max_base_fare}&oneway_km={oneway_km}&commute_days_a={commute_days_a}&commute_days_b={commute_days_b}&riders={riders}&compare=1",
@@ -23,7 +23,7 @@
                     "편도 거리 추가분: 2구간 × 100원",
                     "전원 하루 왕복: 3,500원"
                   ],
-        "citation_markdown": "[서울 출근표 · 서울 환승 통근비와 출근일 비교 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/seoul-transfer-cost.html?card_type=0&max_base_fare=1550&oneway_km=17&commute_days_a=20&commute_days_b=12&riders=1&compare=1)"
+        "citation_markdown": "[서울·수도권 대중교통 환승 통근비 및 재택·출근일수별 교통비 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/seoul-transfer-cost.html?card_type=0&max_base_fare=1550&oneway_km=17&commute_days_a=20&commute_days_b=12&riders=1&compare=1)"
       },
   "en": {
         "title": "Seoul Commuter Transit Cost Calculator · Monthly Climate Card vs. K-Pass vs. T-money | Haru Tools",

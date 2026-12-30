@@ -63,7 +63,7 @@
 ### [National Museum of Korea Late Entry & Hours Planner · Wed/Sat Night Opening | Haru Tools](https://minstar.github.io/haru-tools/en/museum-last-entry.html)
 - Deep-Link Template: `visit_date={visit_date}&arr_time={arr_time}&prep_min={prep_min}&per_gallery_min={per_gallery_min}&rest_move_min={rest_move_min}`
 - Solves: National Museum of Korea closes at 17:30 (17:00 cutoff) vs. 21:00 Wed/Sat. Test your arrival time for net viewing minutes and priority galleries.
-- Baseline Output: Usable Gallery Viewing Time: 70 min | Last Permanent Hall Entry: 17:00 | Margin Before Last Entry: 65 min before cutoff
+- Baseline Output: Usable Gallery Viewing Time: 280 min | Last Permanent Hall Entry: 20:30 | Margin Before Last Entry: 275 min before cutoff
 - Query Parameters: `visit_date, arr_time, prep_min, per_gallery_min, rest_move_min`
 
 ### [Seoul Station Luggage Locker Size & Fee Checker · 3D Suitcase Fit vs. Flat Storage | Haru Tools](https://minstar.github.io/haru-tools/en/seoul-bag-fit.html)
@@ -105,7 +105,7 @@
 ### [Korea Templestay Departure Countdown & Packing Checklist · Etiquette & Gear | Haru Tools](https://minstar.github.io/haru-tools/en/temple-stay-packing.html)
 - Deep-Link Template: `checkin_date={checkin_date}&checkin_time={checkin_time}&travel_min={travel_min}&buffer_min={buffer_min}&nights={nights}&towel_policy={towel_policy}`
 - Solves: Korean Templestays supply Suryeonbok uniforms (15:00 check-in) yet require Dharma-hall socks, toiletries, and rural trail buffers. Plan departure and gear.
-- Baseline Output: Target Departure Time: 2026-12-29 12:15 | Program Span: 1 night, 2 days · Check-out 2026-12-30 | Core Essentials: Booking voucher, slip-on walking shoes, modest base tee, tumbler, seasonal layer
+- Baseline Output: Target Departure Time: 2026-12-30 12:15 | Program Span: 1 night, 2 days · Check-out 2026-12-31 | Core Essentials: Booking voucher, slip-on walking shoes, modest base tee, tumbler, seasonal layer
 - Query Parameters: `checkin_date, checkin_time, travel_min, buffer_min, nights, towel_policy`
 
 ### [Gyeongbokgung Palace Last Admission & Arrival Calculator · Seasonal Hours & Guard Ceremony | Haru Tools](https://minstar.github.io/haru-tools/en/palace-arrival.html)
@@ -144,7 +144,13 @@
 - Baseline Output: Total Trip Fees Saved (FX + ATM + Data): 86,250 KRW saved (~$61.61 USD · 75.7% lower fees) | Total Friction Cost (Airport+Roaming → Smart): 114,000 KRW (~$81.43) → 27,750 KRW (~$19.82) | Airport FX + Global ATM Fee Cost: 30,000 KRW (~$21.43 · FX 22,800 + ATM 7,200 KRW)
 - Query Parameters: `trip_days, cash_budget_krw, airport_spread_pct, city_spread_pct, atm_withdrawals, roaming_day_krw, esim_total_krw`
 
-## Living, Renting & Shopping in Korea Calculators (10)
+## Living, Renting & Shopping in Korea Calculators (16)
+
+### [Korea Lump-Sum Fixed Deposit vs. Monthly Installment Savings Calculator · 13/24 Rule, Parking Yield & 1.4% Tax | Haru Tools](https://minstar.github.io/haru-tools/en/savings-pair.html)
+- Deep-Link Template: `dep_org={dep_org}&sav_org={sav_org}&monthly={monthly}&months={months}&dep_rate={dep_rate}&dep_bonus={dep_bonus}&sav_rate={sav_rate}&sav_bonus={sav_bonus}&wait_rate={wait_rate}&tax_rate={tax_rate}`
+- Solves: A 12-month Korean installment savings plan (Jeokgeum) earns interest on only 13/24 (54.17%) of starting principal—needing 1.85x a fixed deposit rate with 0% idle yield. Compare lump-sum deposit vs. installment + parking-account yield across 15.4% and 1.4% Credit Union tax.
+- Baseline Output: Identical Starting Lump Sum: 6,000,000 KRW | Commercial Bank Deposit (Base → Bonus): 6,152,280 KRW → 6,162,432 KRW | Credit Union (Shinhyup) Savings (Base → Bonus): 6,133,245 KRW → 6,146,993 KRW
+- Query Parameters: `dep_org, sav_org, monthly, months, dep_rate, dep_bonus, sav_rate, sav_bonus, wait_rate, tax_rate`
 
 ### [Seoul Real Estate Brokerage Fee (Bokbi) Cap Calculator · Jeonse & Wolse Rates | Haru Tools](https://minstar.github.io/haru-tools/en/seoul-home-fee.html)
 - Deep-Link Template: `deposit={deposit}&monthly_rent={monthly_rent}&quoted_fee={quoted_fee}`
@@ -169,6 +175,18 @@
 - Solves: Korea taxes full CIF over $150 ($200 US); UNI-PASS refunds duty on returns, yet two-way shipping stays sunk. Compare landed KRW cost vs. net return loss.
 - Baseline Output: Keep Item (Total Landed Cost): 311,000 KRW | Return Item (Net Sunk Outlay): 84,000 KRW | Vs. Korea Domestic Retail: Overseas is 29,000 KRW cheaper
 - Query Parameters: `foreign_price, fx_rate, ship_fee, duty_tax_fee, return_ship_fee, expected_refund, domestic_price`
+
+### [Korea Loan Prepayment Penalty vs. Fixed Deposit Break-Even Calculator · 1,095-Day Pro-Rata Fee & 15.4% Tax | Haru Tools](https://minstar.github.io/haru-tools/en/loan-prepay-break.html)
+- Deep-Link Template: `amount={amount}&loan_rate={loan_rate}&fee_rate={fee_rate}&total_days={total_days}&left_days={left_days}&free_pct={free_pct}&hold_months={hold_months}&dep_rate={dep_rate}&tax_rate={tax_rate}`
+- Solves: A pro-rata Korean loan prepayment penalty (0.7% with 540 of 1,095 days left = 69,041 KRW on 20M KRW) breaks even in just 28 days, and 15.4% deposit tax means a 4.6% loan beats any fixed deposit below 5.44% pre-tax. Compare net gains with your annual exempt quota.
+- Baseline Output: Estimated Prepayment Penalty: 69,041 KRW (Fee-eligible principal 20,000,000 KRW) | Loan Interest Saved Over Horizon: 920,000 KRW (12 mos) | Net Interest Saved After Penalty: 850,959 KRW
+- Query Parameters: `amount, loan_rate, fee_rate, total_days, left_days, free_pct, hold_months, dep_rate, tax_rate`
+
+### [Korea Brokerage ISA vs. Regular Account Tax Calculator · Loss-Offsetting, 2M/4M Tax-Free & 9.9% Separate Tax | Haru Tools](https://minstar.github.io/haru-tools/en/isa-tax-compare.html)
+- Deep-Link Template: `isa_type={isa_type}&div_gain={div_gain}&etf_loss={etf_loss}&kr_stock_gain={kr_stock_gain}&normal_tax={normal_tax}&isa_excess_tax={isa_excess_tax}`
+- Solves: In a regular Korean brokerage account, a 1.5M KRW ETF loss cannot offset 5.5M KRW dividends—taxing the full 5.5M at 15.4% (847,000 KRW). A Brokerage ISA nets losses first, exempts 2M–4M KRW, and taxes excess at 9.9% (198,000 KRW), cutting tax by 76.6% (649,000 KRW).
+- Baseline Output: Total Pre-Tax Account Net Gain: 5,000,000 KRW (incl. 1,000,000 KRW KR stock gain) | Regular Account Tax (No Loss-Offsetting): 847,000 KRW | ISA Netted Taxable Base: 4,000,000 KRW → 2,000,000 KRW after exemption
+- Query Parameters: `isa_type, div_gain, etf_loss, kr_stock_gain, normal_tax, isa_excess_tax`
 
 ### [Korea Jeonse Loan vs. Wolse Rent Calculator · Guarantee Fee & Tax Credit | Haru Tools](https://minstar.github.io/haru-tools/en/jeonse-vs-wolse.html)
 - Deep-Link Template: `jeonse_dep={jeonse_dep}&my_cash={my_cash}&loan_rate={loan_rate}&guar_rate={guar_rate}&wolse_dep={wolse_dep}&wolse_rent={wolse_rent}&opp_rate={opp_rate}&tax_credit={tax_credit}`
@@ -205,3 +223,21 @@
 - Solves: Refinancing a 300M KRW Korean loan from 4.70% to 3.85% (10% exempt, 540 days left) costs 865k prepayment fee + 75k stamp tax (940k), breaking even in 4 mos 13 days and saving 4.16M net over 24 mos.
 - Baseline Output: Total One-Time Switching Cost: 940,479 KRW (Prepay fee 865,479 + Stamp tax 75,000) | Monthly Interest Reduction: 212,500 KRW/mo saved (1,175,000 → 962,500 · −0.85%p) | Break-Even Recovery Period: 4 mos 13 days (~135 days · recovered within 24 mos)
 - Query Parameters: `loan_balance, cur_rate, new_rate, fee_rate, fee_days_left, free_pct, hold_months`
+
+### [2027 Korea Apartment Subscription (Cheongyak) Schedule, Stress DSR Stage 3 Limit & Safety Margin Board | Haru Tools](https://minstar.github.io/haru-tools/en/cheongyak-home-board.html)
+- Deep-Link Template: `total_cash={total_cash}&annual_income={annual_income}&existing_debt_mo={existing_debt_mo}&special_track={special_track}&gajeom_score={gajeom_score}&bankbook_total={bankbook_total}&loan_rate={loan_rate}&target_region={target_region}`
+- Solves: With 250M KRW cash, 110M income, and Korea's 400M Newborn Didimdol loan, your safe max presale price after 85.5M closing reserves is 862.7M KRW. Match Stress DSR Stage 3 limits, 84-pt Cheongyak score, and 2027 Seoul/Gyeonggi safety margins.
+- Baseline Output: Safe Max Affordable Presale Price: 862,745,098 KRW (862.7M · Newborn LTV 80% cap) | Est. Max Mortgage (Stress DSR Stage 3): 698,196,078 KRW (Policy 400M @ 2.45% + Bank 298.2M · Stress 5.6%) | Upfront Cash Reserve (Options, Interest & Tax): 85,450,980 KRW (deducted from 250,000,000 KRW liquid equity)
+- Query Parameters: `total_cash, annual_income, existing_debt_mo, special_track, gajeom_score, bankbook_total, loan_rate, target_region`
+
+### [Korea Home Upgrade Tax & Net Cash Calculator · 1.2B 1-Home Exemption, 80% Deduction, Acquisition Tax & Bokbi | Haru Tools](https://minstar.github.io/haru-tools/en/home-upgrade-tax.html)
+- Deep-Link Template: `old_buy_price={old_buy_price}&old_sell_price={old_sell_price}&old_loan_bal={old_loan_bal}&hold_years={hold_years}&new_buy_price={new_buy_price}&new_loan_amt={new_loan_amt}&temp_two_home={temp_two_home}&area_over85={area_over85}`
+- Solves: Selling a 1.15B KRW Korean home (tax-free 1-home exemption, 220M loan payoff) to buy a 1.55B upgrade (450M new loan) incurs 51.15M acquisition tax + 16.6M dual Bokbi—requiring 237.75M net cash on closing day.
+- Baseline Output: Extra Net Cash Needed to Upgrade: 237,750,000 KRW (Old net 924,250,000 KRW · New loan 450,000,000 KRW) | Capital Gains Tax on Old Home (Incl. Local Tax): 0 KRW (1-home exemption ≤1.2B KRW · Gain 500,000,000 KRW) | New Home Acquisition & Surtaxes: 51,150,000 KRW (Effective 3.3% · Base 46,500,000 + Edu 4,650,000 KRW)
+- Query Parameters: `old_buy_price, old_sell_price, old_loan_bal, hold_years, new_buy_price, new_loan_amt, temp_two_home, area_over85`
+
+### [Korea Retirement Pension 15M Tax Cliff & NHIS Dependent Shield Calculator (20M Income & 10M Interest Rule) | Haru Tools](https://minstar.github.io/haru-tools/en/retirement-pension-nhis.html)
+- Deep-Link Template: `nps_monthly={nps_monthly}&private_pension_yr={private_pension_yr}&fin_income_yr={fin_income_yr}&other_income_yr={other_income_yr}&retiree_age={retiree_age}&house_asset_krw={house_asset_krw}`
+- Solves: Combining 1.25M/mo Korean National Pension (15M/yr), 14.4M/yr private IRP/Pension Savings (5.5% tax, 0 KRW NHIS), and 6M interest preserves NHIS Dependent status and delivers 2,774,367 KRW/mo net cashflow.
+- Baseline Output: NHIS Dependent Status & Counted Income: Dependent Kept · NHIS Income 15,000,000 KRW (5,000,000 KRW room under 20M cap) | Monthly After-Tax Net Cashflow (Post-NHIS): 2,774,367 KRW/mo (Annual net 33,292,400 KRW · Effective tax+NHIS 6%) | Private Pension Tax (15M Cliff Audit): 792,000 KRW (5.5% separate tax · 600,000 KRW room under 15M cap)
+- Query Parameters: `nps_monthly, private_pension_yr, fin_income_yr, other_income_yr, retiree_age, house_asset_krw`

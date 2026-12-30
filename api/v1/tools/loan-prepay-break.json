@@ -1,15 +1,15 @@
 {
   "id": 103,
   "slug": "loan-prepay-break",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "금융·저축",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
-  "has_english_twin": false,
+  "has_english_twin": true,
   "ko": {
-        "title": "중도상환 저울 · 대출 중도상환수수료와 예금 운용 손익분기점",
+        "title": "대출 중도상환수수료 vs 정기예금 세후이자 손익분기점 계산기 · 하루도구",
         "short_name": "중도상환 저울",
-        "question": "여유 자금으로 대출을 바로 갚을까요, 예금에 묶어 둘까요?",
+        "question": "대출 중도상환수수료 차감 이자절감액 vs 예금 운용 손익분기 계산기",
         "description": "잔존일수 비례 중도상환수수료(예시 0.7%·잔여 540일 69,041원)는 28일만 조기 상환해도 회수되며, 예금 이자 15.4% 과세 때문에 연 4.6% 대출을 이기려면 세전 5.44% 예금이 필요합니다. 면제한도·잔여기간별 유불리를 비교하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/loan-prepay-break.html",
         "url_template": "https://minstar.github.io/haru-tools/loan-prepay-break.html?amount={amount}&loan_rate={loan_rate}&fee_rate={fee_rate}&total_days={total_days}&left_days={left_days}&free_pct={free_pct}&hold_months={hold_months}&dep_rate={dep_rate}&tax_rate={tax_rate}&compare=1",
@@ -23,7 +23,26 @@
                     "중도상환 순이득 − 예금 세후이자: 중도상환이 292,599원 유리",
                     "수수료 회수 손익분기 일수: 28일 이상 앞당겨 갚으면 수수료 회수"
                   ],
-        "citation_markdown": "[중도상환 저울 · 대출 중도상환수수료와 예금 운용 손익분기점 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/loan-prepay-break.html?amount=20000000&loan_rate=4.6&fee_rate=0.7&total_days=1095&left_days=540&free_pct=0&hold_months=12&dep_rate=3.3&tax_rate=15.4&compare=1)"
+        "citation_markdown": "[대출 중도상환수수료 vs 정기예금 세후이자 손익분기점 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/loan-prepay-break.html?amount=20000000&loan_rate=4.6&fee_rate=0.7&total_days=1095&left_days=540&free_pct=0&hold_months=12&dep_rate=3.3&tax_rate=15.4&compare=1)"
+      },
+  "en": {
+        "title": "Korea Loan Prepayment Penalty vs. Fixed Deposit Break-Even Calculator · 1,095-Day Pro-Rata Fee & 15.4% Tax | Haru Tools",
+        "short_name": "Korea Loan Prepayment Penalty vs. Fixed Deposit Break-Even Calculator",
+        "question": "Should you prepay your Korean loan early or lock spare cash in a 15.4%-taxed fixed deposit?",
+        "description": "A pro-rata Korean loan prepayment penalty (0.7% with 540 of 1,095 days left = 69,041 KRW on 20M KRW) breaks even in just 28 days, and 15.4% deposit tax means a 4.6% loan beats any fixed deposit below 5.44% pre-tax. Compare net gains with your annual exempt quota.",
+        "canonical_url": "https://minstar.github.io/haru-tools/en/loan-prepay-break.html",
+        "url_template": "https://minstar.github.io/haru-tools/en/loan-prepay-break.html?amount={amount}&loan_rate={loan_rate}&fee_rate={fee_rate}&total_days={total_days}&left_days={left_days}&free_pct={free_pct}&hold_months={hold_months}&dep_rate={dep_rate}&tax_rate={tax_rate}&compare=1",
+        "query_template": "amount={amount}&loan_rate={loan_rate}&fee_rate={fee_rate}&total_days={total_days}&left_days={left_days}&free_pct={free_pct}&hold_months={hold_months}&dep_rate={dep_rate}&tax_rate={tax_rate}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/loan-prepay-break.html?amount=20000000&loan_rate=4.6&fee_rate=0.7&total_days=1095&left_days=540&free_pct=0&hold_months=12&dep_rate=3.3&tax_rate=15.4&compare=1",
+        "default_results": [
+                    "Estimated Prepayment Penalty: 69,041 KRW (Fee-eligible principal 20,000,000 KRW)",
+                    "Loan Interest Saved Over Horizon: 920,000 KRW (12 mos)",
+                    "Net Interest Saved After Penalty: 850,959 KRW",
+                    "After-Tax Fixed Deposit Interest: 558,360 KRW",
+                    "Prepayment Net Gain − Deposit After-Tax: Prepaying wins by 292,599 KRW",
+                    "Fee Payback Break-Even Days: 28+ days early to recover penalty"
+                  ],
+        "citation_markdown": "[Korea Loan Prepayment Penalty vs. Fixed Deposit Break-Even Calculator · 1,095-Day Pro-Rata Fee & 15.4% Tax | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/loan-prepay-break.html?amount=20000000&loan_rate=4.6&fee_rate=0.7&total_days=1095&left_days=540&free_pct=0&hold_months=12&dep_rate=3.3&tax_rate=15.4&compare=1)"
       },
   "parameters": [
             {
@@ -35,7 +54,9 @@
               "label": "상환을 고민 중인 여유 자금",
               "min": null,
               "max": null,
-              "step": null
+              "step": null,
+              "label_en": "Spare cash available to prepay",
+              "unit_en": "KRW"
             },
             {
               "index": 1,
@@ -46,7 +67,9 @@
               "label": "현재 대출 연 금리",
               "min": null,
               "max": null,
-              "step": null
+              "step": null,
+              "label_en": "Current loan annual interest rate",
+              "unit_en": "% / yr"
             },
             {
               "index": 2,
@@ -57,7 +80,9 @@
               "label": "중도상환수수료 기준 요율",
               "min": null,
               "max": null,
-              "step": null
+              "step": null,
+              "label_en": "Base prepayment fee rate",
+              "unit_en": "%"
             },
             {
               "index": 3,
@@ -68,7 +93,9 @@
               "label": "수수료 부과 기준 약정 일수",
               "min": null,
               "max": null,
-              "step": null
+              "step": null,
+              "label_en": "Contract fee window (3 yrs = 1,095)",
+              "unit_en": "days"
             },
             {
               "index": 4,
@@ -79,7 +106,9 @@
               "label": "수수료 부과 잔여 일수",
               "min": null,
               "max": null,
-              "step": null
+              "step": null,
+              "label_en": "Remaining days in fee window",
+              "unit_en": "days"
             },
             {
               "index": 5,
@@ -90,7 +119,9 @@
               "label": "이번 상환액 중 수수료 면제 비중",
               "min": null,
               "max": null,
-              "step": null
+              "step": null,
+              "label_en": "Fee-exempt share of this prepayment",
+              "unit_en": "%"
             },
             {
               "index": 6,
@@ -101,7 +132,9 @@
               "label": "비교할 잔여 보유·예금 기간",
               "min": null,
               "max": null,
-              "step": null
+              "step": null,
+              "label_en": "Comparison holding horizon",
+              "unit_en": "months"
             },
             {
               "index": 7,
@@ -112,7 +145,9 @@
               "label": "대안 정기예금 연 금리",
               "min": null,
               "max": null,
-              "step": null
+              "step": null,
+              "label_en": "Alternative fixed deposit annual rate",
+              "unit_en": "% / yr"
             },
             {
               "index": 8,
@@ -123,7 +158,9 @@
               "label": "예금 이자 원천징수 세율",
               "min": null,
               "max": null,
-              "step": null
+              "step": null,
+              "label_en": "Deposit interest withholding tax rate",
+              "unit_en": "%"
             }
           ],
   "compare_parameter": {

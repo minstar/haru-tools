@@ -1,15 +1,15 @@
 {
   "id": 12,
   "slug": "deposit-coverage",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "금융·저축",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
   "has_english_twin": false,
   "ko": {
-        "title": "예금보호 수첩 · 두 계좌의 예금보호 한도 점검",
+        "title": "예금자보호 1억 원 한도 · 은행·저축은행·상호금융 법인별 분산 계산기 · 하루도구",
         "short_name": "예금보호 수첩",
-        "question": "지점이 두 곳이면 보호 한도도 따로일까요?",
+        "question": "2026 예금자보호 1억 원 한도(원금+이자) 금융사 법인별 점검 계산기",
         "description": "예금자보호 한도는 원금·이자 합산 법인당 1억 원이라 동일 은행·조합 본·지점 두 계좌(예 1억 650만 원)는 650만 원이 초과되지만, 독립 법인 조합으로 나누면 전액 보호됩니다. 내 두 계좌의 법인 합산 초과액을 확인하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/deposit-coverage.html",
         "url_template": "https://minstar.github.io/haru-tools/deposit-coverage.html?org_type={org_type}&entity_rel={entity_rel}&prin_a={prin_a}&int_a={int_a}&prin_b={prin_b}&int_b={int_b}&compare=1",
@@ -22,7 +22,7 @@
                     "선택 조건에서 한도 초과: 6,500,000원",
                     "보호 제도 문의처: 예금보험공사"
                   ],
-        "citation_markdown": "[예금보호 수첩 · 두 계좌의 예금보호 한도 점검 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/deposit-coverage.html?org_type=0&entity_rel=0&prin_a=60000000&int_a=800000&prin_b=45000000&int_b=700000&compare=1)"
+        "citation_markdown": "[예금자보호 1억 원 한도 · 은행·저축은행·상호금융 법인별 분산 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/deposit-coverage.html?org_type=0&entity_rel=0&prin_a=60000000&int_a=800000&prin_b=45000000&int_b=700000&compare=1)"
       },
   "parameters": [
             {

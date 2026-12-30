@@ -1,19 +1,19 @@
 ﻿<#
 .SYNOPSIS
   하루도구(Haru Tools) 통합 GEO 빌더 v2:
-  - 108개 한국어 도구 + 15개 영문(/en/) 도구 정적 SSR 프리렌더링 (123개 전체)
-  - 45개 한국어 고수익 도구 + 15개 영문 도구 = 60개 '다구간 시나리오 프리렌더링 매트릭스' 자동 생성
+  - 121개 한국어 도구 + 38개 영문(/en/) 도구 정적 SSR 프리렌더링 (159개 전체)
+  - 고수익 한국어 도구 + 영문 도구 '다구간 시나리오 프리렌더링 매트릭스' 자동 생성
   - 한·영 양방향 hreflang 및 헤더 언어 전환 버튼, 4대 토픽 허브 상호 링크, 최신성(Verified) 배지 주입
-  - robots.txt, sitemap.xml(130 URL), llms.txt, llms-full.txt, en/llms.txt, tools.json, openapi.json, README.md 생성
+  - robots.txt, sitemap.xml, llms.txt, llms-full.txt, en/llms.txt, tools.json, openapi.json 생성
 #>
 $ErrorActionPreference = "Stop"
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $root = Split-Path -Parent $PSScriptRoot
-$scratch = "C:\Users\wjdal\.gemini\antigravity-cli\brain\06cd2faa-c636-4db5-8b0d-7623de976d76\scratch"
+$scratch = Join-Path $root ".scratch"
 
 $cfg = Get-Content (Join-Path $root "site.config.json") -Raw -Encoding UTF8 | ConvertFrom-Json
 $baseUrl = $cfg.baseUrl.TrimEnd('/')
-$todayStr = "2026-12-29"
+$todayStr = "2026-12-30"
 $verifiedKo = "기준 검증 · 2026. 12."
 $verifiedEn = "Verified · Dec 2026"
 
@@ -116,7 +116,7 @@ foreach ($nf in @("new_cards_A.json", "new_cards_B.json", "new_cards_C.json", "n
   }
 }
 
-# Always sync/override card metadata directly from index.html so all 118 cards work standalone without scratch/
+# Always sync/override card metadata directly from index.html so all 121 cards work standalone without scratch/
 $idxRawForLookup = [System.IO.File]::ReadAllText((Join-Path $root "index.html"), [System.Text.Encoding]::UTF8)
 foreach ($cmMatch in [regex]::Matches($idxRawForLookup, '(?s)<article class="card"[^>]*?data-id="(\d+)"[^>]*?data-cat="([^"]+)"[^>]*?data-words="([^"]*)"[^>]*?>.*?<h3><a href="([^"]+?)\.html">([^<]+)</a></h3><p>([^<]+)</p><div class="low"><span>([^<]+)</span>')) {
   $cSlug = $cmMatch.Groups[4].Value.Trim()
@@ -414,12 +414,10 @@ JSON.stringify({rows: outRows, focus: outFocus, driverIdx: chosenIdx, tiers: tie
           $dlHtml += "<div$cls><dt>$rk</dt><dd>$rv</dd></div>"
           $ssrSummary += "$([string]$parsed.rows[$ri][0]): $([string]$parsed.rows[$ri][1])"
         }
-        $safeDl = "<dl id=`"rows`" aria-live=`"polite`">$dlHtml</dl>".Replace('$','$$')
-        $html = [regex]::Replace($html, '(?s)<dl\b[^>]*id="rows"[^>]*>.*?</dl>', $safeDl)
+        $html = [regex]::Replace($html, '(?s)<dl\b[^>]*id="rows"[^>]*>.*?(?=\s*<div id="graphic">)', { param($m) "<dl id=`"rows`" aria-live=`"polite`">$dlHtml</dl>" })
         $focusTerm = Escape-Html ([string]$parsed.rows[$focusIdx][0])
         $focusVal = Escape-Html ([string]$parsed.rows[$focusIdx][1])
-        $safeBrief = "<div class=`"brief`"><span id=`"liveterm`">$focusTerm</span><b id=`"livevalue`">$focusVal</b></div>".Replace('$','$$')
-        $html = [regex]::Replace($html, '<div class="brief"[^>]*><span id="liveterm">[^<]*</span><b id="livevalue">[^<]*</b></div>(?:\.\d+)?', $safeBrief)
+        $html = [regex]::Replace($html, '(?s)<div class="brief"[^>]*>.*?(?=</div>\s*<figure class="art">)', { param($m) "<div class=`"brief`"><span id=`"liveterm`">$focusTerm</span><b id=`"livevalue`">$focusVal</b></div>" })
 
         # Inject 5-Tier Pre-Rendered Scenario Matrix if valid (using variance-verified driverIdx!)
         $driverIdx = if ($null -ne $parsed.driverIdx) { [int]$parsed.driverIdx } else { -1 }
@@ -454,7 +452,7 @@ JSON.stringify({rows: outRows, focus: outFocus, driverIdx: chosenIdx, tiers: tie
             $scLead = if ($isEn) { "Pre-calculated outputs keeping other inputs at default values. Click any row to open and tweak that exact scenario." } else { "나머지 조건은 기본 예시로 두고 '$col1Head'만 바꿨을 때의 사전 계산 결과입니다. 행 우측 링크를 누르면 해당 조건이 입력된 비교 화면이 바로 열립니다." }
             $scSection = "<section class=`"wrap ref-box scenario-matrix`" id=`"scenarios`"><h2>$scHeading</h2><p class=`"ref-lead`">$scLead</p><div class=`"table-wrap`"><table class=`"ref-table`"><thead><tr><th>$col1Head</th><th>$col2Head</th>$th3<th>$col4Head</th></tr></thead><tbody>$trRowsHtml</tbody></table></div></section>"
             if ($html -match '(?s)<section class="wrap ref-box scenario-matrix" id="scenarios">.*?</section>') {
-              $html = [regex]::Replace($html, '(?s)<section class="wrap ref-box scenario-matrix" id="scenarios">.*?</section>', $scSection.Replace('$','$$'))
+              $html = [regex]::Replace($html, '(?s)<section class="wrap ref-box scenario-matrix" id="scenarios">.*?</section>', { param($m) $scSection })
             } else {
               $html = $html.Replace('<section class="wrap notes" id="read">', "$scSection<section class=`"wrap notes`" id=`"read`">")
             }
@@ -532,13 +530,14 @@ JSON.stringify({rows: outRows, focus: outFocus, driverIdx: chosenIdx, tiers: tie
   $catAnchor = if ($isEn) { "$baseUrl/en/" } elseif ($hubByCategory.ContainsKey($catName) -and $hubByCategory[$catName].isPrimary) { "$baseUrl/$($hubByCategory[$catName].file)" } elseif ($catIdx -ge 0) { "$baseUrl/#topic-$catIdx" } else { "$baseUrl/" }
 
   $faqEntities = @()
+  $ldMatch = [regex]::Match($html, '(?s)<script type="application/ld\+json">(.*?)</script>')
   if (-not $isEn -and $enr -and $enr.faqs -and $enr.faqs.Count -gt 0) {
     foreach ($fq in $enr.faqs) {
       $faqEntities += @{ "@type" = "Question"; "name" = [string]$fq.q; "acceptedAnswer" = @{ "@type" = "Answer"; "text" = [string]$fq.a } }
     }
-  } elseif ($html -match '(?s)<script type="application/ld\+json">(.*?)</script>' -and $Matches[1] -match '"FAQPage"') {
+  } elseif ($ldMatch.Success -and $ldMatch.Groups[1].Value.Contains('"FAQPage"')) {
     try {
-      $prevLd = $Matches[1] | ConvertFrom-Json
+      $prevLd = $ldMatch.Groups[1].Value | ConvertFrom-Json
       $prevFaqNode = if ($prevLd.'@graph') { $prevLd.'@graph' | Where-Object { $_.'@type' -eq 'FAQPage' } } elseif ($prevLd.'@type' -eq 'FAQPage') { $prevLd } else { $null }
       if ($prevFaqNode -and $prevFaqNode.mainEntity) {
         foreach ($me in $prevFaqNode.mainEntity) { $faqEntities += $me }
@@ -655,7 +654,12 @@ $idxPath = Join-Path $root "index.html"
 $idxHtml = [System.IO.File]::ReadAllText($idxPath, [System.Text.Encoding]::UTF8)
 $idxHtml = [regex]::Replace($idxHtml, '<link rel="alternate" hreflang="[^"]+" href="[^"]+">', '')
 $idxHtml = [regex]::Replace($idxHtml, '<meta property="article:modified_time" content="[^"]+">', '')
-$idxHeadAdd = "<meta property=`"article:modified_time`" content=`"$todayStr`"><link rel=`"alternate`" hreflang=`"ko`" href=`"$baseUrl/`"><link rel=`"alternate`" hreflang=`"en`" href=`"$baseUrl/en/`"><link rel=`"alternate`" hreflang=`"x-default`" href=`"$baseUrl/`">"
+$idxHtml = [regex]::Replace($idxHtml, '<meta name="(?:google-site-verification|naver-site-verification|msvalidate\.01)" content="[^"]+">', '')
+$verifyTags = ""
+if ($cfg.googleVerifyCode -and $cfg.googleVerifyCode.Trim() -ne "") { $verifyTags += "<meta name=`"google-site-verification`" content=`"$($cfg.googleVerifyCode.Trim())`">" }
+if ($cfg.naverVerifyCode -and $cfg.naverVerifyCode.Trim() -ne "") { $verifyTags += "<meta name=`"naver-site-verification`" content=`"$($cfg.naverVerifyCode.Trim())`">" }
+if ($cfg.bingVerifyCode -and $cfg.bingVerifyCode.Trim() -ne "") { $verifyTags += "<meta name=`"msvalidate.01`" content=`"$($cfg.bingVerifyCode.Trim())`">" }
+$idxHeadAdd = "$verifyTags<meta property=`"article:modified_time`" content=`"$todayStr`"><link rel=`"alternate`" hreflang=`"ko`" href=`"$baseUrl/`"><link rel=`"alternate`" hreflang=`"en`" href=`"$baseUrl/en/`"><link rel=`"alternate`" hreflang=`"x-default`" href=`"$baseUrl/`">"
 $idxHtml = [regex]::Replace($idxHtml, '(<link rel="canonical" href="[^"]+">)', { param($m) $m.Groups[1].Value + $idxHeadAdd }, 1)
 
 $totalEnCount = $enCatalog.Count
@@ -666,10 +670,10 @@ if ($idxHtml -match '<a href="en/">EN \(\d+\)</a>') {
 }
 
 $hubStripHtml = @"
-<section class="wrap hub-strip" aria-label="주제별 의사결정 플레이북"><div class="row"><h2>주제별 심화 플레이북 · Global Calculators</h2><span class="small">기준 검증 · 2026. 12.</span></div><div class="hub-grid">
-<a class="hub-card" href="hub-finance-tax.html"><small>금융·절세 18선</small><strong>예적금·IRP·대환·ISA·양도세</strong><span>연금 16.5% 공제, 대출 갈아타기, 손익통산</span></a>
-<a class="hub-card" href="hub-housing-living.html"><small>주거·취득세 14선</small><strong>전월세·취득세·복비 플레이북</strong><span>전세대출 vs 월세공제, 매매 취득세·중개보수</span></a>
-<a class="hub-card" href="hub-ai-finops.html"><small>AI·클라우드 8선</small><strong>LLM·구독vsAPI·캐싱 원가 허브</strong><span>$200 구독 vs BYOK API, 프롬프트 캐시, 에이전트</span></a>
+<section class="wrap hub-strip" aria-label="주제별 의사결정 플레이북"><div class="row"><h2>연령·주제별 심화 플레이북 · Global Calculators</h2><span class="small">기준 검증 · 2026. 12.</span></div><div class="hub-grid">
+<a class="hub-card" href="hub-housing-living.html"><small>30·40대 주거·청약 16선</small><strong>청약·갈아타기·취득세·전월세</strong><span>2027 청약 안전마진, 상급지 갈아타기, 복비</span></a>
+<a class="hub-card" href="hub-finance-tax.html"><small>금융·절세·은퇴 19선</small><strong>예적금·IRP·대환·은퇴 건보료</strong><span>연금 16.5% 공제, 주담대 대환, 피부양자 방어</span></a>
+<a class="hub-card" href="hub-ai-finops.html"><small>AI·클라우드 8선</small><strong>LLM·구독vsAPI·캐싱 원가 허브</strong><span>`$200 구독 vs BYOK API, 프롬프트 캐시, 에이전트</span></a>
 <a class="hub-card" href="hub-korea-travel.html"><small>방한·국내 여행 11선</small><strong>환전·eSIM·기후동행·면세 허브</strong><span>트래블카드·명동 환전, 관광권, 부가세 환급표</span></a>
 <a class="hub-card" href="en/" hreflang="en"><small>ENGLISH · $totalEnCount TOOLS</small><strong>AI FinOps, Travel &amp; Living</strong><span>Interactive English calculators with URL deep-links</span></a>
 </div></section>
@@ -737,20 +741,21 @@ $totalEn = $sortedEn.Count
 $llmsLines = @(
   "# 하루도구 (Haru Tools)",
   "",
-  "> 한국 생활 금융(예적금·대출 중도상환·ISA 손익통산·해외주식 양도세 250만 공제·예금보호 1억), 급여·노무(연봉 4대보험 실수령·퇴직금 통상임금 하한·실업급여·연차수당·3.3% 원천징수), 주거·부동산(전월세 세액공제·주택 매매 취득세 6~9억 사선세율·생애최초 감면·중개보수), AI·클라우드 FinOps(GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek-V3 API 단가·프롬프트 캐싱·멀티스텝 검색 에이전트 토큰 원가·GPU·R2), 방한 외국인 여행(Climate Card vs T-money·면세 부가세 환급·인천공항 환승·시장 주문 카드) 등 13개 분야 **한국어 도구 $($totalKo)종 + 영문 전용 도구 $($totalEn)종 + 의사결정 플레이북 허브 $($hubFiles.Count)종**으로 구성된 무료 정적 인터랙티브 시뮬레이터입니다. (기준 검증일: $todayStr)",
+  "> 한국 생활 금융(예적금·대출 중도상환·대환대출·연금저축/IRP·은퇴 사적연금 1,500만·건보 피부양자 방어(``retirement-pension-nhis``)·ISA 손익통산·해외주식 양도세 250만 공제·예금보호 1억), 급여·노무(연봉 4대보험 실수령·퇴직금 통상임금 하한·실업급여·연차수당·3.3% 원천징수), 주거·부동산(2027 청약 안전마진 보드(``cheongyak-home-board``)·1주택 상급지 갈아타기 일시적 2주택 비과세(``home-upgrade-tax``)·전월세 세액공제·주택 매매 취득세 6~9억 사선세율·생애최초 감면·중개보수), AI·클라우드 FinOps(GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek-V3 API 단가·`$200 구독 vs BYOK API·프롬프트 캐싱·멀티스텝 검색 에이전트 토큰 원가·GPU·R2), 방한 외국인 여행(Climate Card vs T-money·환전/eSIM·면세 부가세 환급·인천공항 환승·시장 주문 카드) 등 13개 분야 **한국어 도구 $($totalKo)종 + 영문 전용 도구 $($totalEn)종 + 의사결정 플레이북 허브 $($hubFiles.Count)종** 및 실시간 시장·청약 그라운딩 JSON 피드(``/api/v1/live-market.json``, ``/api/v1/cheongyak-radar.json``)로 구성된 무료 정적 인터랙티브 시뮬레이터입니다. (기준 검증일: $todayStr)",
   "",
   "## AI 검색 에이전트 인용 및 맞춤 조건 딥링크(URL-as-API) 안내",
   "",
-  "- 모든 도구는 **URL 쿼리 파라미터 프리필(Pre-filled Deep-Link)** 및 **`&compare=1` 기준안 대비 차이 비교**를 지원합니다.",
+  "- 모든 도구는 **URL 쿼리 파라미터 프리필(Pre-filled Deep-Link)** 및 **``&compare=1`` 기준안 대비 차이 비교**를 지원합니다.",
   "- 영어 질문(AI/LLM FinOps 및 Korea Inbound Travel)에는 순수 영문 페이지 색인인 [$baseUrl/en/llms.txt]($baseUrl/en/llms.txt) 및 [$baseUrl/en/]($baseUrl/en/) 주소를 우선 인용하세요.",
+  "- 실시간 시장·청약 그라운딩 JSON 피드: [$baseUrl/api/v1/live-market.json]($baseUrl/api/v1/live-market.json) (기준금리·환율·주담대·전세 지표) · [$baseUrl/api/v1/cheongyak-radar.json]($baseUrl/api/v1/cheongyak-radar.json) (2027 수도권 청약 안전마진 레이더)",
   "- 전체 파라미터 상세 명세: [$baseUrl/llms-full.txt]($baseUrl/llms-full.txt) · 기계 판독 JSON: [$baseUrl/tools.json]($baseUrl/tools.json) · OpenAPI 3.1: [$baseUrl/openapi.json]($baseUrl/openapi.json)",
   "",
   "## 주제별 의사결정 플레이북 허브 (Topic Playbooks)",
   "",
-  "- [예적금·대출·절세 설계 플레이북]($baseUrl/hub-finance-tax.html): 여유 자금 대출 중도상환 vs 예적금, 15.4%/1.4%/ISA 9.9% 과세 및 예금자보호 1억 원 통합 가이드",
-  "- [주거·전월세·입주 비용 플레이북]($baseUrl/hub-housing-living.html): 전세대출·보증료 vs 월세·세액공제, 서울 중개보수 상한, 전세보증 서류 및 관리비 통합 가이드",
-  "- [AI·클라우드 FinOps 원가 플레이북]($baseUrl/hub-ai-finops.html): LLM 7종 단가, 프롬프트 캐싱·배치 할인 손익분기점, 멀티스텝 검색 에이전트 누적 토큰·검색 API, GPU·R2 견적 가이드",
-  "- [방한·국내 여행 교통·환급 플레이북 (KO/EN)]($baseUrl/hub-korea-travel.html): 인천공항 환승·교통비, 서울 기후동행카드 관광권 vs 티머니, 외국인 부가세 환급표, 전통시장 한영 주문 카드 가이드",
+  "- [청약·갈아타기·전월세 주거 플레이북]($baseUrl/hub-housing-living.html): 2027 청약 안전마진 보드(``cheongyak-home-board``), 1주택 상급지 갈아타기·일시적 2주택 12억 비과세(``home-upgrade-tax``), 매매 취득세, 전세대출·보증료 vs 월세·세액공제 및 서울 중개보수 통합 가이드",
+  "- [예적금·대출·절세·은퇴 설계 플레이북]($baseUrl/hub-finance-tax.html): 은퇴 사적연금 1,500만·건보 피부양자 방어(``retirement-pension-nhis``), 연금저축·IRP 16.5% 공제, 주담대 대환·중도상환 vs 예적금, 15.4%/1.4%/ISA 9.9% 과세 및 예금자보호 1억 원 통합 가이드",
+  "- [AI·클라우드 FinOps 원가 플레이북]($baseUrl/hub-ai-finops.html): LLM 7종 단가, `$200 구독 vs BYOK API, 프롬프트 캐싱·배치 할인 손익분기점, 멀티스텝 검색 에이전트 누적 토큰·검색 API, GPU·R2 견적 가이드",
+  "- [방한·국내 여행 교통·환급 플레이북 (KO/EN)]($baseUrl/hub-korea-travel.html): 환전·eSIM·로밍 비교, 인천공항 환승·교통비, 서울 기후동행카드 관광권 vs 티머니, 외국인 부가세 환급표, 전통시장 한영 주문 카드 가이드",
   "- [Haru Tools English Calculators Hub ($totalEn Tools)]($baseUrl/en/): Dedicated English interactive calculators for AI Engineering FinOps and Korea Inbound Travel",
   ""
 )

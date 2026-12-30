@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="2027 청약 일정 레이더와 내 매수가능 분양가 한도 게이지, 단지별 안전마진·영향력 스코어카드를 한눈에 보여주는 일러스트">
+  <!-- Soft Emerald Architectural Backdrop -->
+  <circle cx="192" cy="170" r="142" fill="#e8f4ef" opacity="0.92"/>
+  <rect x="28" y="30" width="328" height="278" rx="22" fill="#fbfdfc" stroke="#162925" stroke-width="2" stroke-dasharray="5 5" opacity="0.48"/>
+  <path d="M52 92h280M52 152h280M52 212h280" stroke="#15654e" stroke-width="1" opacity="0.14"/>
+
+  <!-- Left Panel: 2027 Cheongyak Radar Scope & Apartment Towers -->
+  <g transform="translate(42, 48)">
+    <circle cx="64" cy="64" r="54" fill="#fbfdfc" stroke="#162925" stroke-width="2.2"/>
+    <circle cx="64" cy="64" r="36" stroke="#15654e" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.65"/>
+    <circle cx="64" cy="64" r="18" stroke="#15654e" stroke-width="1.4" opacity="0.45"/>
+    <path d="M64 64L103 27A54 54 0 0 1 118 64H64Z" fill="#15654e" opacity="0.22"/>
+    <line x1="64" y1="64" x2="103" y2="27" stroke="#15654e" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Traffic-light Complex Blips on Radar -->
+    <circle cx="88" cy="44" r="6" fill="#15654e" stroke="#fbfdfc" stroke-width="1.8"/>
+    <circle cx="45" cy="48" r="5.5" fill="#e2b659" stroke="#162925" stroke-width="1.5"/>
+    <circle cx="82" cy="86" r="5" fill="#c94f38" stroke="#fbfdfc" stroke-width="1.5"/>
+    <circle cx="64" cy="64" r="3.5" fill="#162925"/>
+  </g>
+
+  <!-- Modern Apartment Skyline Silhouette (Left-Center) -->
+  <g stroke="#162925" stroke-width="2.2" stroke-linejoin="round">
+    <rect x="48" y="176" width="38" height="94" rx="4" fill="#e8f4ef"/>
+    <rect x="82" y="152" width="44" height="118" rx="4" fill="#fbfdfc"/>
+    <rect x="122" y="166" width="36" height="104" rx="4" fill="#cfe8de"/>
+    <!-- Roof accents -->
+    <path d="M82 162h44" stroke="#15654e" stroke-width="3"/>
+    <!-- Windows -->
+    <path d="M58 192h18M58 208h18M58 224h18M93 176h22M93 192h22M93 208h22M93 224h22M132 184h16M132 200h16M132 216h16" stroke="#15654e" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Policy Mortgage / Newborn Special Shield Badge -->
+  <g transform="translate(132, 118)">
+    <path d="M24 3l20 7v15c0 14-8 23-20 28-12-5-20-14-20-28V10l20-7Z" fill="#15654e" stroke="#162925" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M15 28l6 6 12-13" stroke="#fbfdfc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Right Panel: Unified 3040 Affordability & Safety Margin Scorecard Board -->
+  <g stroke="#162925" stroke-width="2.2" stroke-linejoin="round">
+    <rect x="184" y="46" width="156" height="212" rx="16" fill="#fbfdfc"/>
+    <rect x="184" y="46" width="156" height="36" rx="16" fill="#15654e"/>
+    <rect x="184" y="66" width="156" height="16" fill="#15654e" stroke="none"/>
+    <line x1="184" y1="82" x2="340" y2="82"/>
+  </g>
+  <!-- Header Status Dots (Green / Amber / Coral) -->
+  <circle cx="204" cy="64" r="5" fill="#7be0b8"/>
+  <circle cx="220" cy="64" r="5" fill="#e2b659"/>
+  <circle cx="236" cy="64" r="5" fill="#f28f79"/>
+  <line x1="254" y1="64" x2="322" y2="64" stroke="#fbfdfc" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Safety Margin & Max Budget Bar Chart Box -->
+  <rect x="200" y="96" width="124" height="82" rx="10" fill="#e8f4ef" stroke="#162925" stroke-width="1.8"/>
+  <!-- Market Price Baseline Dashed Line -->
+  <line x1="210" y1="114" x2="314" y2="114" stroke="#c94f38" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <!-- 3 Candidate Complex Bars (Sale Price + Safety Margin Hatched Top) -->
+  <rect x="216" y="132" width="20" height="36" rx="3" fill="#15654e" stroke="#162925" stroke-width="1.6"/>
+  <rect x="216" y="116" width="20" height="16" rx="2" fill="#e2b659" stroke="#162925" stroke-width="1.4"/>
+
+  <rect x="252" y="126" width="20" height="42" rx="3" fill="#15654e" stroke="#162925" stroke-width="1.6"/>
+  <rect x="252" y="110" width="20" height="16" rx="2" fill="#e2b659" stroke="#162925" stroke-width="1.4"/>
+
+  <rect x="288" y="138" width="20" height="30" rx="3" fill="#7fc3ab" stroke="#162925" stroke-width="1.6"/>
+  <rect x="288" y="122" width="20" height="16" rx="2" fill="#e2b659" stroke="#162925" stroke-width="1.4"/>
+
+  <!-- Impact Score Progress Rows (Location 91/100, Equity ROE, DSR Burden) -->
+  <rect x="200" y="192" width="90" height="11" rx="5.5" fill="#15654e" stroke="#162925" stroke-width="1.5"/>
+  <rect x="296" y="192" width="28" height="11" rx="5.5" fill="#e2b659" stroke="#162925" stroke-width="1.5"/>
+  <rect x="200" y="212" width="108" height="11" rx="5.5" fill="#7fc3ab" stroke="#162925" stroke-width="1.5"/>
+  <rect x="200" y="232" width="74" height="11" rx="5.5" fill="#e2b659" stroke="#162925" stroke-width="1.5"/>
+
+  <!-- Foreground Base Line & Home Key + Winning Stamp -->
+  <path d="M36 286h312" stroke="#162925" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Brass Winning Key -->
+  <g transform="translate(182, 262)">
+    <circle cx="15" cy="15" r="12" fill="#e2b659" stroke="#162925" stroke-width="2.2"/>
+    <circle cx="15" cy="15" r="4" fill="#fbfdfc" stroke="#162925" stroke-width="1.8"/>
+    <path d="M27 15h46M58 15v9M68 15v6" stroke="#162925" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Official Subscription Seal Stamp -->
+  <circle cx="304" cy="270" r="19" fill="#c94f38" stroke="#162925" stroke-width="2.2"/>
+  <circle cx="304" cy="270" r="12.5" stroke="#fbfdfc" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <path d="M298 270l4 4 9-9" stroke="#fbfdfc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

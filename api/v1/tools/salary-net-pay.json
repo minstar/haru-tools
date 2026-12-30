@@ -1,15 +1,15 @@
 {
   "id": 109,
   "slug": "salary-net-pay",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "일·학습",
   "topic_hub_url": "https://minstar.github.io/haru-tools/",
   "has_english_twin": true,
   "ko": {
-        "title": "연봉 실수령 명세서 · 4대보험·간이세액·비과세 식대 월 실수령액 계산기",
+        "title": "2026 연봉 실수령액 계산기 · 4대보험·간이세액·비과세 식대 월급 명세서 · 하루도구",
         "short_name": "연봉 실수령 명세서",
-        "question": "계약 연봉에서 4대보험과 간이세액을 떼면 매달 통장에 얼마가 찍힐까요?",
+        "question": "2026 계약 연봉별 4대보험·소득세 공제 후 월 실수령액 계산기",
         "description": "연봉 5,000만 원(1인·비과세 식대 20만 원)은 4대보험 37.3만·소득세 20.9만 원 공제 후 월 실수령이 3,584,477원(공제율 13.97%)이며, 비과세 식대만으로 연 57.8만 원을 아낍니다. 연봉별 월 실수령액을 계산하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/salary-net-pay.html",
         "url_template": "https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary={annual_salary}&sev_included={sev_included}&nontax_monthly={nontax_monthly}&dependents={dependents}&children_u20={children_u20}&pension_rate={pension_rate}&compare=1",
@@ -23,7 +23,7 @@
                     "연간 예상 실수령 총액 (12개월): 43,013,724원",
                     "비과세 급여 월 공제 절감 효과: 월 48,180원 실수령 증가 (연 578,160원 절감)"
                   ],
-        "citation_markdown": "[연봉 실수령 명세서 · 4대보험·간이세액·비과세 식대 월 실수령액 계산기 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=4.5&compare=1)"
+        "citation_markdown": "[2026 연봉 실수령액 계산기 · 4대보험·간이세액·비과세 식대 월급 명세서 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=4.5&compare=1)"
       },
   "en": {
         "title": "Korea Net Salary & 4-Insurance Take-Home Pay Calculator · 2026 Tax | Haru Tools",

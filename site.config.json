@@ -4,6 +4,8 @@
     "baseUrl":  "https://minstar.github.io/haru-tools",
     "customDomain":  "",
     "indexNowKey":  "a7f9c4e28b1d46e09c3a5f72e81b04d6",
+    "googleVerifyCode":  "",
+    "naverVerifyCode":  "",
     "bingVerifyCode":  "",
     "verifiedMonth":  "2026-12",
     "counterNamespace":  "haru-tools-minstar-v1",
@@ -23,5 +25,5 @@
     "kakaoAdFitUnit":  "",
     "sponsorFallback":  true,
     "gaMeasurementId":  "",
-    "updatedAt":  "2026-12-29"
+    "updatedAt":  "2026-12-30"
 }

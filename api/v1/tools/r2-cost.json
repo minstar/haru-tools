@@ -1,15 +1,15 @@
 {
   "id": 91,
   "slug": "r2-cost",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "AI·개발",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-ai-finops.html",
   "has_english_twin": true,
   "ko": {
-        "title": "저장소 청구서 · R2 표준 저장 요금 분해",
+        "title": "Cloudflare R2 스토리지·Class A/B 요청 요금 계산기 (이그레스 무료) · 하루도구",
         "short_name": "저장소 청구서",
-        "question": "저장량은 그대로인데 요금이 왜 늘었을까요?",
+        "question": "Cloudflare R2 평균 피크 용량 및 Class A·B 오퍼레이션 월 청구액 계산기",
         "description": "Cloudflare R2(전송료 $0, 무료 10GB·Class A 100만·B 1,000만 회)는 초과 요청이 100만 회 묶음 올림($4.50/$0.36)으로 과금돼 저장량이 그대로여도 요청 한도 돌파 시 요금이 계단식으로 뜁니다. 월 청구액을 분해하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/r2-cost.html",
         "url_template": "https://minstar.github.io/haru-tools/r2-cost.html?peak_gb_first={peak_gb_first}&first_days={first_days}&peak_gb_rest={peak_gb_rest}&ops_class_a={ops_class_a}&ops_class_b={ops_class_b}&rate_gb_month={rate_gb_month}&rate_class_a={rate_class_a}&rate_class_b={rate_class_b}&compare=1",
@@ -22,7 +22,7 @@
                     "A 과금 묶음: 1 × 100만 회",
                     "B 과금 묶음: 2 × 100만 회"
                   ],
-        "citation_markdown": "[저장소 청구서 · R2 표준 저장 요금 분해 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/r2-cost.html?peak_gb_first=80&first_days=10&peak_gb_rest=170&ops_class_a=1300000&ops_class_b=12000000&rate_gb_month=0.015&rate_class_a=4.5&rate_class_b=0.36&compare=1)"
+        "citation_markdown": "[Cloudflare R2 스토리지·Class A/B 요청 요금 계산기 (이그레스 무료) · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/r2-cost.html?peak_gb_first=80&first_days=10&peak_gb_rest=170&ops_class_a=1300000&ops_class_b=12000000&rate_gb_month=0.015&rate_class_a=4.5&rate_class_b=0.36&compare=1)"
       },
   "en": {
         "title": "Cloudflare R2 Storage & Class A/B Operations Cost Calculator",

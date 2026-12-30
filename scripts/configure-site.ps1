@@ -22,6 +22,8 @@ param(
   [AllowEmptyString()][string]$GaMeasurementId = "",
   [AllowEmptyString()][string]$StatsEndpoint = "",
   [AllowEmptyString()][string]$CounterNamespace = "",
+  [AllowEmptyString()][string]$GoogleVerifyCode = "",
+  [AllowEmptyString()][string]$NaverVerifyCode = "",
   [AllowEmptyString()][string]$BingVerifyCode = "",
   [AllowEmptyString()][string]$IndexNowKey = ""
 )
@@ -38,7 +40,9 @@ foreach ($prop in @(
   @('adsenseAutoAds', $true),
   @('ethicalAdsPublisher', ''),
   @('kakaoAdFitUnit', ''),
-  @('sponsorFallback', $true)
+  @('sponsorFallback', $true),
+  @('googleVerifyCode', ''),
+  @('naverVerifyCode', '')
 )) {
   if (-not $cfg.PSObject.Properties[$prop[0]]) {
     $cfg | Add-Member -NotePropertyName $prop[0] -NotePropertyValue $prop[1]
@@ -77,6 +81,8 @@ if ($ClearAdSense) {
   }
 }
 
+if ($PSBoundParameters.ContainsKey('GoogleVerifyCode')) { $cfg.googleVerifyCode = $GoogleVerifyCode.Trim() }
+if ($PSBoundParameters.ContainsKey('NaverVerifyCode')) { $cfg.naverVerifyCode = $NaverVerifyCode.Trim() }
 if ($PSBoundParameters.ContainsKey('BingVerifyCode') -and $BingVerifyCode.Trim() -ne "") {
   $cfg.bingVerifyCode = $BingVerifyCode.Trim()
   $bingXml = "<?xml version=`"1.0`"?>`n<users>`n`t<user>$($cfg.bingVerifyCode)</user>`n</users>`n"

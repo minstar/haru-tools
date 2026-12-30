@@ -1,7 +1,7 @@
 {
   "id": 31,
   "slug": "sunrise-departure",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "겨울·가족여행",
   "topic_hub_url": "https://minstar.github.io/haru-tools/",
@@ -16,11 +16,11 @@
         "query_template": "sunrise_date={sunrise_date}&sunrise_time={sunrise_time}&drive_min={drive_min}&park_wait_min={park_wait_min}&walk_min={walk_min}&prep_min={prep_min}&traffic_buffer_min={traffic_buffer_min}",
         "sample_deeplink": "https://minstar.github.io/haru-tools/sunrise-departure.html?sunrise_date=today%2B0&sunrise_time=07%3A35&drive_min=165&park_wait_min=25&walk_min=20&prep_min=15&traffic_buffer_min=30&compare=1",
         "default_results": [
-                    "정체까지 고려한 출발: 2026-12-29 03:20",
-                    "추가 정체가 없을 때: 2026-12-29 03:50",
-                    "주차장 대기열 도착 목표: 2026-12-29 06:35",
-                    "걷기 시작: 2026-12-29 07:00",
-                    "관측지 도착: 2026-12-29 07:20"
+                    "정체까지 고려한 출발: 2026-12-30 03:20",
+                    "추가 정체가 없을 때: 2026-12-30 03:50",
+                    "주차장 대기열 도착 목표: 2026-12-30 06:35",
+                    "걷기 시작: 2026-12-30 07:00",
+                    "관측지 도착: 2026-12-30 07:20"
                   ],
         "citation_markdown": "[첫빛 출발표 · 해돋이 출발 시각 역산 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/sunrise-departure.html?sunrise_date=today%2B0&sunrise_time=07%3A35&drive_min=165&park_wait_min=25&walk_min=20&prep_min=15&traffic_buffer_min=30&compare=1)"
       },

@@ -15,15 +15,37 @@ starState();
 window.addEventListener('pageshow',()=>{stars=new Set(get('saved').split(',').filter(Boolean));starState();if($('#cards'))filter()});
 window.addEventListener('storage',()=>{stars=new Set(get('saved').split(',').filter(Boolean));starState();if($('#cards'))filter()});
 function simplify(s){return s.toLowerCase().normalize('NFC').replace(/[^a-z가-힣0-9]/g,'')}
+const AGE_LABELS={'age:3040':'30·40대 내집마련·청약·레버리지','age:20s':'20대 첫월급·전월세 독립·이직','age:4050':'40·50대 상급지 갈아타기·대환·절세','age:5060':'50·60대+ 은퇴·퇴직금·연금·건보료','age:ai':'AI·개발자 FinOps'};
 let scope='all';
+function matchesScope(a){
+ if(scope==='all')return true;
+ if(scope==='star')return stars.has(a.dataset.id);
+ if(scope.startsWith('age:'))return (a.dataset.age||'').split(',').includes(scope.slice(4));
+ return scope===a.dataset.cat;
+}
 function filter(){
- let keys=$('#finder').value.trim().split(/\s+/).filter(Boolean).map(simplify),n=0;
- for(const a of $$('.card')){let show=(scope==='all'||(scope==='star'?stars.has(a.dataset.id):scope===a.dataset.cat))&&keys.every(k=>simplify(a.textContent+' '+a.dataset.words).includes(k));a.hidden=!show;if(show)n++}
- $('#count').textContent=n;$('#zero').hidden=!!n;$('#clear').hidden=!$('#finder').value;$$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(scope===b.dataset.filter)));$('#category').value=scope;$('#subtitle').textContent=scope==='star'?'저장한 도구':scope==='all'?'모든 도구':scope
+ let keys=$('#finder').value.trim().split(/\s+/).filter(Boolean).map(simplify),nPrimary=0,nEveryday=0;
+ const primaryCards=$$('#cards .card'),everydayCards=$$('#everydayCards .card');
+ for(const a of primaryCards){let show=matchesScope(a)&&keys.every(k=>simplify(a.textContent+' '+a.dataset.words).includes(k));a.hidden=!show;if(show)nPrimary++}
+ for(const a of everydayCards){let show=matchesScope(a)&&keys.every(k=>simplify(a.textContent+' '+a.dataset.words).includes(k));a.hidden=!show;if(show)nEveryday++}
+ const drawer=$('#everydayDrawer'),drawerCnt=$('#everydayCount');
+ if(drawer){
+   if(drawerCnt)drawerCnt.textContent=nEveryday;
+   if(nEveryday===0){drawer.hidden=true;}
+   else{
+     drawer.hidden=false;
+     if(keys.length>0||scope==='star'||(!scope.startsWith('age:')&&scope!=='all'&&nPrimary===0))drawer.open=true;
+     else if(keys.length===0&&scope==='all'&&drawer.dataset.userToggled!=='1')drawer.open=false;
+   }
+ }
+ const totalShown=(keys.length>0||scope==='star'||(nPrimary===0&&nEveryday>0))?(nPrimary+nEveryday):nPrimary;
+ $('#count').textContent=totalShown;$('#zero').hidden=!!(nPrimary+nEveryday);$('#clear').hidden=!$('#finder').value;$$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(scope===b.dataset.filter)));if($('#category')&&Array.from($('#category').options).some(o=>o.value===scope))$('#category').value=scope;$('#subtitle').textContent=scope==='star'?'저장한 도구':scope==='all'?(drawer?'연령대별 핵심 의사결정 계산기':'모든 도구'):(AGE_LABELS[scope]||scope)
 }
 if($('#cards')){
- const pick=k=>{scope=k;filter()};
- for(const b of $$('[data-filter]'))b.onclick=()=>{pick(b.dataset.filter);if(b.dataset.filter==='star')$('#topics').scrollIntoView({block:'start'})};
+ const drawerEl=$('#everydayDrawer');
+ if(drawerEl){drawerEl.querySelector('summary')?.addEventListener('click',()=>{drawerEl.dataset.userToggled='1';});}
+ const pick=k=>{scope=k;if(drawerEl&&k==='all')drawerEl.dataset.userToggled='0';filter()};
+ for(const b of $$('[data-filter]'))b.onclick=()=>{pick(b.dataset.filter);if(b.dataset.filter==='star'||b.classList.contains('age-tab'))$('#topics').scrollIntoView({block:'start'})};
  $('#category').onchange=e=>pick(e.target.value);
  $('#finder').oninput=filter;$('#finder').onkeydown=e=>{if(e.key==='Enter'){$('#topics').scrollIntoView({block:'start'});$('#cards .card:not([hidden]) a')?.focus({preventScroll:true})}};
  $('#clear').onclick=()=>{$('#finder').value='';filter();$('#finder').focus()};

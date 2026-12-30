@@ -1,15 +1,15 @@
 {
   "id": 6,
   "slug": "installment-months",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "금융·저축",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
   "has_english_twin": false,
   "ko": {
-        "title": "적금 한 칸 · 적금 한 회차의 이자와 만기액",
+        "title": "정액적금 회차별 부리 이자·예금 환산금리·세후 만기액 계산기 · 하루도구",
         "short_name": "적금 한 칸",
-        "question": "첫 달에 넣은 돈은 이자가 몇 배일까요?",
+        "question": "정액적금 회차별 적수 이자와 세후 만기 수령액 계산기",
         "description": "12개월 정액적금은 첫 회차(12개월 부리)와 마지막 회차(1개월) 이자가 12배 차이 나 총 이자 적수가 78개월(예금의 54.17%)에 그치며 기간이 길수록 예금 환산율이 낮아집니다. 회차별 이자와 세후 만기액을 확인하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/installment-months.html",
         "url_template": "https://minstar.github.io/haru-tools/installment-months.html?monthly={monthly}&months={months}&annual_rate={annual_rate}&tax_rate={tax_rate}&target_round={target_round}&compare=1",
@@ -23,7 +23,7 @@
                     "6회차의 세전 이자: 7,000원",
                     "첫 회와 마지막 회 이자: 12,000원 · 1,000원"
                   ],
-        "citation_markdown": "[적금 한 칸 · 적금 한 회차의 이자와 만기액 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/installment-months.html?monthly=300000&months=12&annual_rate=4&tax_rate=15.4&target_round=6&compare=1)"
+        "citation_markdown": "[정액적금 회차별 부리 이자·예금 환산금리·세후 만기액 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/installment-months.html?monthly=300000&months=12&annual_rate=4&tax_rate=15.4&target_round=6&compare=1)"
       },
   "parameters": [
             {

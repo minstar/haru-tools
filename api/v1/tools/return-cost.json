@@ -1,15 +1,15 @@
 {
   "id": 80,
   "slug": "return-cost",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "계절·쇼핑",
   "topic_hub_url": "https://minstar.github.io/haru-tools/",
   "has_english_twin": true,
   "ko": {
-        "title": "직구 반품표 · 해외 구매와 반품 비용",
+        "title": "해외직구 면세한도(·) 관부가세 및 국제 반품 실비용 계산기 · 하루도구",
         "short_name": "직구 반품표",
-        "question": "직구한 옷을 돌려보내면 얼마가 들까요?",
+        "question": "해외직구 관부가세와 국제 반품 배송비·환불 실익 비교 계산기",
         "description": "환율과 환급 범위를 따로 넣어 해외 구매를 유지할 때와 돌려보낼 때 남는 비용을 비교합니다.",
         "canonical_url": "https://minstar.github.io/haru-tools/return-cost.html",
         "url_template": "https://minstar.github.io/haru-tools/return-cost.html?foreign_price={foreign_price}&fx_rate={fx_rate}&ship_fee={ship_fee}&duty_tax_fee={duty_tax_fee}&return_ship_fee={return_ship_fee}&expected_refund={expected_refund}&domestic_price={domestic_price}&compare=1",
@@ -21,7 +21,7 @@
                     "국내가와 비교: 해외가 29,000원 낮아요",
                     "반품 전 확인: 회수비가 환급액에서 이미 빠졌는지 확인하세요."
                   ],
-        "citation_markdown": "[직구 반품표 · 해외 구매와 반품 비용 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/return-cost.html?foreign_price=190&fx_rate=1400&ship_fee=19000&duty_tax_fee=26000&return_ship_fee=39000&expected_refund=266000&domestic_price=340000&compare=1)"
+        "citation_markdown": "[해외직구 면세한도(·) 관부가세 및 국제 반품 실비용 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/return-cost.html?foreign_price=190&fx_rate=1400&ship_fee=19000&duty_tax_fee=26000&return_ship_fee=39000&expected_refund=266000&domestic_price=340000&compare=1)"
       },
   "en": {
         "title": "Korea Cross-Border Shopping Customs & Return Cost Calculator · $150/$200 Duty Rule | Haru Tools",

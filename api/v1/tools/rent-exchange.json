@@ -1,15 +1,15 @@
 {
   "id": 18,
   "slug": "rent-exchange",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "생활비·주거",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-housing-living.html",
   "has_english_twin": true,
   "ko": {
-        "title": "월세 바꿔보기 · 보증금과 월세의 교환 비율",
+        "title": "전월세 전환율 계산기 · 보증금 증감액 대비 적정 월세 비교 · 하루도구",
         "short_name": "월세 바꿔보기",
-        "question": "보증금 천만 원을 더 내면 월세는요?",
+        "question": "보증금-월세 상호 전환 금액 및 실효 전월세 전환율 계산기",
         "description": "보증금 2,000만 원 증액 시 월세가 9만 원 줄면 내재 전월세전환율은 연 5.4%로 기준금리(4.0%)보다 1.4%p 유리하지만, 내 예금·대출 금리와 월세 감액 폭에 따라 유불리가 역전됩니다. 적정 월세와 2년 절감액을 계산하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/rent-exchange.html",
         "url_template": "https://minstar.github.io/haru-tools/rent-exchange.html?low_deposit={low_deposit}&high_rent={high_rent}&high_deposit={high_deposit}&low_rent={low_rent}&compare_rate={compare_rate}&stay_months={stay_months}&compare=1",
@@ -23,7 +23,7 @@
                     "기준 연이율에 해당하는 월세: 683,333원",
                     "기간 중 월세 감소 합계: 2,160,000원"
                   ],
-        "citation_markdown": "[월세 바꿔보기 · 보증금과 월세의 교환 비율 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/rent-exchange.html?low_deposit=10000000&high_rent=750000&high_deposit=30000000&low_rent=660000&compare_rate=4&stay_months=24&compare=1)"
+        "citation_markdown": "[전월세 전환율 계산기 · 보증금 증감액 대비 적정 월세 비교 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/rent-exchange.html?low_deposit=10000000&high_rent=750000&high_deposit=30000000&low_rent=660000&compare_rate=4&stay_months=24&compare=1)"
       },
   "en": {
         "title": "Korea Jeonse-to-Wolse Deposit Conversion Rate Calculator · Fair Rent Split | Haru Tools",

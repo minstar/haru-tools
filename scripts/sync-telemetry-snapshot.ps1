@@ -145,8 +145,11 @@ if (([int]$kpis["noscript_bot_crawls"]) -gt 0) {
   $bySurface["noscript_pixel"] = [Math]::Max(([int]$bySurface["noscript_pixel"]), ([int]$kpis["noscript_bot_crawls"]))
 }
 
-# Sync flagship high-CPC calculators leaderboard
+# Sync flagship high-CPC & age-cohort calculators leaderboard
 $priorityTools = @(
+  @("cheongyak-home-board","ko"),
+  @("home-upgrade-tax","ko"),
+  @("retirement-pension-nhis","ko"),
   @("ai-plan-vs-api","ko"), @("ai-plan-vs-api","en"),
   @("llm-budget","ko"), @("llm-budget","en"),
   @("agent-search-cost","ko"), @("agent-search-cost","en"),
@@ -160,24 +163,43 @@ $priorityTools = @(
   @("korea-esim-exchange","ko"), @("korea-esim-exchange","en"),
   @("korea-transit-pass","ko"), @("korea-transit-pass","en"),
   @("korea-tax-refund","ko"), @("korea-tax-refund","en"),
-  @("isa-tax-compare","ko"), @("jeonse-vs-wolse","ko"), @("loan-prepay-break","ko"), @("savings-pair","ko")
+  @("isa-tax-compare","ko"), @("isa-tax-compare","en"),
+  @("jeonse-vs-wolse","ko"), @("jeonse-vs-wolse","en"),
+  @("seoul-home-fee","ko"), @("seoul-home-fee","en"),
+  @("loan-prepay-break","ko"), @("loan-prepay-break","en"),
+  @("savings-pair","ko"), @("savings-pair","en"),
+  @("deposit-coverage","ko"), @("freelance-tax-reserve","ko"), @("rent-exchange","ko")
 )
 foreach ($pt in $priorityTools) {
   $sl = $pt[0]; $lg = $pt[1]
   $vw = Get-Abacus "t_${lg}_${sl}"
+  $aiVw = Get-Abacus "tai_${lg}_${sl}"
   $dl = Get-Abacus "td_${lg}_${sl}"
   $cp = Get-Abacus "tc_${lg}_${sl}"
-  if ($vw -gt 0 -or $dl -gt 0 -or $cp -gt 0) {
+  if ($vw -gt 0 -or $aiVw -gt 0 -or $dl -gt 0 -or $cp -gt 0) {
     $tk = "$sl|$lg"
     $prevT = if ($topTools.ContainsKey($tk)) { $topTools[$tk] } else { $null }
     $topTools[$tk] = [ordered]@{
       slug      = $sl
       lang      = $lg
       views     = [Math]::Max($vw, $(if ($prevT) { [int]$prevT.views } else { 0 }))
-      ai_views  = $(if ($prevT) { [int]$prevT.ai_views } else { 0 })
+      ai_views  = [Math]::Max($aiVw, $(if ($prevT) { [int]$prevT.ai_views } else { 0 }))
       deeplinks = [Math]::Max($dl, $(if ($prevT) { [int]$prevT.deeplinks } else { 0 }))
       copies    = [Math]::Max($cp, $(if ($prevT) { [int]$prevT.copies } else { 0 }))
     }
+  }
+}
+
+# Sync top pre-filled deep-link parameter keys
+foreach ($pkName in @(
+  "total_cash","annual_income","special_track","gajeom_score",
+  "old_sell_price","new_buy_price","nps_monthly","private_pension_yr",
+  "annual_salary","purchase_price","loan_balance","pension_contrib","irp_contrib",
+  "sub_price_usd","tasks_per_day","monthly_reqs","calls","runs","trip_days","cash_budget_krw"
+)) {
+  $pkCnt = Get-Abacus "pk_$pkName"
+  if ($pkCnt -gt 0 -and $pkCnt -gt ([int]$topParams[$pkName])) {
+    $topParams[$pkName] = $pkCnt
   }
 }
 

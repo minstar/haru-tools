@@ -1,15 +1,15 @@
 {
   "id": 3,
   "slug": "term-interest",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "금융·저축",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
   "has_english_twin": false,
   "ko": {
-        "title": "예금 시간표 · 저축은행 예금 기간별 이자표",
+        "title": "정기예금 6·12·24개월 단리·월이자·월복리 실수령 이자 계산기 · 하루도구",
         "short_name": "예금 시간표",
-        "question": "첫 6개월에 받을 이자는 얼마일까요?",
+        "question": "정기예금 기간별 만기단리·월이자·월복리 실수령 비교 계산기",
         "description": "6·12·24개월 정기예금은 만기단리·월이자지급·월복리((1+r/12)^n−1)에 따라 첫 6개월 현금수령액과 귀속연도 이자 합산액(연 2,000만 원 종합과세 기준)이 달라집니다. 내 원금·기간별 실수령 흐름을 비교하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/term-interest.html",
         "url_template": "https://minstar.github.io/haru-tools/term-interest.html?principal={principal}&rate_6m={rate_6m}&rate_12m={rate_12m}&rate_24m={rate_24m}&payout_mode={payout_mode}&compare=1",
@@ -22,7 +22,7 @@
                     "지급 방식: 매월 지급",
                     "첫 6개월 수령 이자 · 상품 순: 140,000원 / 155,000원 / 160,000원"
                   ],
-        "citation_markdown": "[예금 시간표 · 저축은행 예금 기간별 이자표 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/term-interest.html?principal=10000000&rate_6m=2.8&rate_12m=3.1&rate_24m=3.2&payout_mode=1&compare=1)"
+        "citation_markdown": "[정기예금 6·12·24개월 단리·월이자·월복리 실수령 이자 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/term-interest.html?principal=10000000&rate_6m=2.8&rate_12m=3.1&rate_24m=3.2&payout_mode=1&compare=1)"
       },
   "parameters": [
             {

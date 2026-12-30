@@ -349,6 +349,8 @@ $indexDoc = [ordered]@{
   en_llms_txt            = "$baseUrl/en/llms.txt"
   openapi_json           = "$baseUrl/openapi.json"
   benchmarks_endpoint    = "$baseUrl/api/v1/benchmarks.json"
+  live_market_endpoint   = "$baseUrl/api/v1/live-market.json"
+  cheongyak_radar        = "$baseUrl/api/v1/cheongyak-radar.json"
   tool_endpoint_template = "$baseUrl/api/v1/tools/{slug}.json"
   ai_plugin_manifest     = "$baseUrl/.well-known/ai-plugin.json"
   mcp_discovery          = "$baseUrl/.well-known/mcp.json"
@@ -422,8 +424,8 @@ function Copy-ObjectToOrdered([object]$InputObj) {
   return $ord
 }
 
-$finSlugs    = @("pension-irp-tax", "loan-refinance-break", "capital-gains-check", "deposit-coverage", "savings-pair", "isa-tax-compare", "loan-prepay-break", "interest-withholding", "rollover-threshold", "freelance-tax-reserve", "salary-net-pay", "severance-pay")
-$houseSlugs  = @("home-acquisition-tax", "seoul-home-fee", "jeonse-vs-wolse", "rent-exchange", "guarantee-paperwork", "rent-cashbook", "apartment-bills")
+$finSlugs    = @("retirement-pension-nhis", "pension-irp-tax", "loan-refinance-break", "capital-gains-check", "deposit-coverage", "savings-pair", "isa-tax-compare", "loan-prepay-break", "interest-withholding", "rollover-threshold", "freelance-tax-reserve", "salary-net-pay", "severance-pay")
+$houseSlugs  = @("cheongyak-home-board", "home-upgrade-tax", "home-acquisition-tax", "seoul-home-fee", "jeonse-vs-wolse", "rent-exchange", "guarantee-paperwork", "rent-cashbook", "apartment-bills")
 $aiSlugs     = @("ai-plan-vs-api", "prompt-cache-cost", "agent-search-cost", "r2-cost", "llm-budget", "embed-cost", "eval-budget", "gpu-hours")
 $travelSlugs = @("korea-esim-exchange", "korea-transit-pass", "korea-tax-refund", "incheon-transit-window", "seoul-bag-fit", "gwangjang-order-card", "busan-loop-return", "haeundae-capsule-fare", "jagalchi-bill-split")
 
@@ -565,6 +567,7 @@ foreach ($hub in $topicHubs) {
 
 # 6b. Add Top High-CPC Korean Calculators & Flagship English Twins
 $featuredKoSlugs = @(
+  "cheongyak-home-board", "home-upgrade-tax", "retirement-pension-nhis",
   "ai-plan-vs-api", "agent-search-cost", "prompt-cache-cost", "llm-budget", "embed-cost", "r2-cost", "eval-budget", "gpu-hours",
   "pension-irp-tax", "loan-refinance-break", "salary-net-pay", "severance-pay", "unemployment-benefit", "annual-leave-pay", "home-acquisition-tax", "capital-gains-check",
   "loan-prepay-break", "isa-tax-compare", "savings-pair", "deposit-coverage", "rollover-threshold", "interest-withholding", "term-interest", "freelance-tax-reserve",
@@ -757,6 +760,20 @@ $oaPaths = [ordered]@{
       operationId = "getVerifiedStatutoryAndLlmBenchmarks"
       summary     = "Retrieve verified $verifiedMonth Korean tax/finance/housing/travel brackets and LLM API pricing constants"
       responses   = [ordered]@{ "200" = [ordered]@{ description = "JSON statutory thresholds and recommended calculator deep-link templates" } }
+    }
+  }
+  "/api/v1/cheongyak-radar.json" = [ordered]@{
+    get = [ordered]@{
+      operationId = "getKoreaCheongyakRadarSchedule"
+      summary     = "Retrieve 2027 Seoul/Metro apartment subscription (Cheongyak) schedule, price-cap flags, estimated sale prices, and nearby market benchmarks"
+      responses   = [ordered]@{ "200" = [ordered]@{ description = "Daily-synced Korean Cheongyak radar JSON compatible with cheongyak-home-board.html" } }
+    }
+  }
+  "/api/v1/live-market.json" = [ordered]@{
+    get = [ordered]@{
+      operationId = "getDailyLiveMarketRatesAndLlmPricing"
+      summary     = "Retrieve daily-synced FX exchange rates (USD/JPY/EUR/CNY to KRW), Korean bank deposit/mortgage benchmarks, and commercial LLM API token pricing"
+      responses   = [ordered]@{ "200" = [ordered]@{ description = "Daily live market snapshot updated via GitHub Actions" } }
     }
   }
   "/api/v1/tools/{slug}.json" = [ordered]@{

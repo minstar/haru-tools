@@ -1,15 +1,15 @@
 {
   "id": 117,
   "slug": "ai-plan-vs-api",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "AI·개발",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-ai-finops.html",
   "has_english_twin": true,
   "ko": {
-        "title": "구독 대 API 손익분기표 · AI 코딩·검색 에이전트 월 정액($20·$200) vs API 종량제(BYOK) 비교기 · 하루도구",
+        "title": "AI 월 정액 구독(·) vs 프롬프트 캐시 API 종량제 손익분기 계산기 · 하루도구",
         "short_name": "구독 대 API 손익분기표",
-        "question": "월 $20·$200 AI 정액 구독과 캐시 적용 API, 하루 몇 건부터 구독이 이득일까요?",
+        "question": "AI 코딩·검색 에이전트 월 정액(·) vs 캐시 적용 API 손익분기 계산기",
         "description": "하루 18건(건당 6.5만 입력·4,500 출력) Sonnet 4 에이전트는 캐시 75% 적용 시 월 API 요금이 $51.83에 그쳐 $200 정액 구독보다 월 $148.17(약 20.7만 원) 저렴하며 하루 70건부터 역전됩니다. 손익분기를 계산하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/ai-plan-vs-api.html",
         "url_template": "https://minstar.github.io/haru-tools/ai-plan-vs-api.html?sub_price_usd={sub_price_usd}&active_days={active_days}&tasks_per_day={tasks_per_day}&in_tokens_task={in_tokens_task}&out_tokens_task={out_tokens_task}&in_rate={in_rate}&out_rate={out_rate}&cache_hit_pct={cache_hit_pct}&compare=1",
@@ -23,7 +23,7 @@
                     "프롬프트 캐시(0.1배 읽기) 월 절감액: $52.12 절감 (입력 단가 67.5% 인하 효과)",
                     "월간 총 소비 토큰 (입력 + 출력): 27.52M 토큰 (입력 25.74M + 출력 1.78M · 월 396건)"
                   ],
-        "citation_markdown": "[구독 대 API 손익분기표 · AI 코딩·검색 에이전트 월 정액($20·$200) vs API 종량제(BYOK) 비교기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/ai-plan-vs-api.html?sub_price_usd=200&active_days=22&tasks_per_day=18&in_tokens_task=65000&out_tokens_task=4500&in_rate=3.0&out_rate=15.0&cache_hit_pct=75&compare=1)"
+        "citation_markdown": "[AI 월 정액 구독(·) vs 프롬프트 캐시 API 종량제 손익분기 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/ai-plan-vs-api.html?sub_price_usd=200&active_days=22&tasks_per_day=18&in_tokens_task=65000&out_tokens_task=4500&in_rate=3.0&out_rate=15.0&cache_hit_pct=75&compare=1)"
       },
   "en": {
         "title": "AI Agent Subscription ($20/$200) vs. BYOK API Cost Calculator · Claude Max, ChatGPT Pro & Cursor Break-Even | Haru Tools",

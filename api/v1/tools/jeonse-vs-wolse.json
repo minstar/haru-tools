@@ -1,15 +1,15 @@
 {
   "id": 105,
   "slug": "jeonse-vs-wolse",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "생활비·주거",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-housing-living.html",
   "has_english_twin": true,
   "ko": {
-        "title": "전월세 저울 · 전세대출 이자·보증료와 월세·세액공제 월 실부담 비교",
+        "title": "전세대출(이자·보증료) vs 월세(15·17% 세액공제) 월 실부담 비교 계산기 · 하루도구",
         "short_name": "전월세 저울",
-        "question": "전세대출 이자와 보증료를 더하면 월세보다 얼마나 아낄까요?",
+        "question": "전세대출 이자·반환보증료 vs 월세 세액공제 반영 월 실부담 비교 계산기",
         "description": "자기자본 1억 기준 3억 전세(대출 4.1%·보증료 0.15%)는 묶인 돈의 세후 예금 기회비용을 합치면 월 실질 부담이 94.6만 원(손익분기 월세 83.4만 원)이며, 월세 세액공제(15%·17%) 적용 시 손익분기가 역전됩니다. 내 조건을 비교하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/jeonse-vs-wolse.html",
         "url_template": "https://minstar.github.io/haru-tools/jeonse-vs-wolse.html?jeonse_dep={jeonse_dep}&my_cash={my_cash}&loan_rate={loan_rate}&guar_rate={guar_rate}&wolse_dep={wolse_dep}&wolse_rent={wolse_rent}&opp_rate={opp_rate}&tax_credit={tax_credit}&compare=1",
@@ -23,7 +23,7 @@
                     "기회비용 반영 최종 판정: 월 116,367원 전세가 유리 (2년 2,792,800원)",
                     "동일 실질 부담 손익분기 월세: 월 833,633원 이하일 때 월세 유리"
                   ],
-        "citation_markdown": "[전월세 저울 · 전세대출 이자·보증료와 월세·세액공제 월 실부담 비교 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/jeonse-vs-wolse.html?jeonse_dep=300000000&my_cash=100000000&loan_rate=4.1&guar_rate=0.15&wolse_dep=50000000&wolse_rent=950000&opp_rate=3.2&tax_credit=0&compare=1)"
+        "citation_markdown": "[전세대출(이자·보증료) vs 월세(15·17% 세액공제) 월 실부담 비교 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/jeonse-vs-wolse.html?jeonse_dep=300000000&my_cash=100000000&loan_rate=4.1&guar_rate=0.15&wolse_dep=50000000&wolse_rent=950000&opp_rate=3.2&tax_credit=0&compare=1)"
       },
   "en": {
         "title": "Korea Jeonse Loan vs. Wolse Rent Calculator · Guarantee Fee & Tax Credit | Haru Tools",

@@ -1,15 +1,15 @@
 {
   "id": 13,
   "slug": "rollover-threshold",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "금융·저축",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
   "has_english_twin": false,
   "ko": {
-        "title": "다시 맡길 때 · 단기 예금 재예치 금리 분기점",
+        "title": "단기 예금 만기 재예치 vs 장기 예금 손익분기 금리 계산기 · 하루도구",
         "short_name": "다시 맡길 때",
-        "question": "두 번째 예금은 몇 퍼센트여야 같아질까요?",
+        "question": "단기 정기예금 만기 후 재예치 손익분기 금리 계산기",
         "description": "1년 단일 예금(3.2%) 대신 180일 특판(3.5%) 후 재예치하면 세후 복리 효과로 2회차 금리가 연 2.90%(공백 2일 기준)만 넘어도 유리하지만, 무이자 공백일이 길어지면 역전됩니다. 내 갈아타기 분기점 금리를 계산하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/rollover-threshold.html",
         "url_template": "https://minstar.github.io/haru-tools/rollover-threshold.html?principal={principal}&total_days={total_days}&first_days={first_days}&gap_days={gap_days}&single_rate={single_rate}&first_rate={first_rate}&second_rate={second_rate}&tax_rate={tax_rate}&compare=1",
@@ -23,7 +23,7 @@
                     "재예치 세후액: 10,275,128원",
                     "재예치 − 단일 예금: 4,408원"
                   ],
-        "citation_markdown": "[다시 맡길 때 · 단기 예금 재예치 금리 분기점 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/rollover-threshold.html?principal=10000000&total_days=365&first_days=180&gap_days=2&single_rate=3.2&first_rate=3.5&second_rate=3&tax_rate=15.4&compare=1)"
+        "citation_markdown": "[단기 예금 만기 재예치 vs 장기 예금 손익분기 금리 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/rollover-threshold.html?principal=10000000&total_days=365&first_days=180&gap_days=2&single_rate=3.2&first_rate=3.5&second_rate=3&tax_rate=15.4&compare=1)"
       },
   "parameters": [
             {

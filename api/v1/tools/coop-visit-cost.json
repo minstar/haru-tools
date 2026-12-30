@@ -1,15 +1,15 @@
 {
   "id": 4,
   "slug": "coop-visit-cost",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "금융·저축",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
   "has_english_twin": false,
   "ko": {
-        "title": "신협 가는 길 · 신협 두 곳의 방문비와 이자 차이",
+        "title": "신협·새마을금고 원거리 특판 예금 금리차 vs 방문 교통비 손익분기 계산기 · 하루도구",
         "short_name": "신협 가는 길",
-        "question": "버스비를 빼면 이자가 얼마나 더 남을까요?",
+        "question": "신협·상호금융 지점 방문 특판 예금 교통비 차감 순이자 계산기",
         "description": "원금 500만 원·12개월 기준 금리가 0.15%p 높아도 왕복 교통비(2회 1.4만 원)를 빼면 -6,500원 손해이며 최소 0.28%p 격차가 필요합니다. 내 예치 원금·방문 횟수별 원거리 특판 손익분기 금리차를 계산하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/coop-visit-cost.html",
         "url_template": "https://minstar.github.io/haru-tools/coop-visit-cost.html?principal={principal}&months={months}&near_rate={near_rate}&far_rate={far_rate}&near_trip_cost={near_trip_cost}&far_trip_cost={far_trip_cost}&visits={visits}&eligibility={eligibility}&compare=1",
@@ -22,7 +22,7 @@
                     "비용을 상쇄하는 연이율 차: 0.28%p",
                     "가입 조건: 계산 전제만 비교 · 조합 문의 필요"
                   ],
-        "citation_markdown": "[신협 가는 길 · 신협 두 곳의 방문비와 이자 차이 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/coop-visit-cost.html?principal=5000000&months=12&near_rate=3&far_rate=3.15&near_trip_cost=3000&far_trip_cost=10000&visits=2&eligibility=1&compare=1)"
+        "citation_markdown": "[신협·새마을금고 원거리 특판 예금 금리차 vs 방문 교통비 손익분기 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/coop-visit-cost.html?principal=5000000&months=12&near_rate=3&far_rate=3.15&near_trip_cost=3000&far_trip_cost=10000&visits=2&eligibility=1&compare=1)"
       },
   "parameters": [
             {

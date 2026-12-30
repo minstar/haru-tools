@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       full_push:
-        description: 'Submit all 140 sitemap URLs to IndexNow instead of git diff only'
+        description: 'Submit all 167+ sitemap URLs & AI discovery endpoints to IndexNow instead of git diff only'
         required: false
         default: 'false'
 
@@ -33,7 +33,7 @@ jobs:
           api_idx = json.loads((root / "api" / "v1" / "index.json").read_text(encoding="utf-8"))
           sm = ET.fromstring((root / "sitemap.xml").read_text(encoding="utf-8"))
           urls = [el.text for el in sm.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-          assert len(urls) >= 135, f"Expected >=135 URLs in sitemap.xml, got {len(urls)}"
+          assert len(urls) >= 165, f"Expected >=165 URLs in sitemap.xml, got {len(urls)}"
 
           html_files = [p for p in list(root.glob("*.html")) + list((root / "en").glob("*.html")) if not p.name.startswith("google") and p.name != "stats.html"]
           for p in html_files:
@@ -92,12 +92,28 @@ jobs:
           event_name = os.environ.get("EVENT_NAME", "")
           full_push = os.environ.get("FULL_PUSH", "false").lower() == "true"
 
-          target_urls = all_urls
+          ai_discovery_urls = [
+              f"{base_url}/llms.txt",
+              f"{base_url}/llms-full.txt",
+              f"{base_url}/en/llms.txt",
+              f"{base_url}/api/v1/index.json",
+              f"{base_url}/api/v1/benchmarks.json",
+              f"{base_url}/api/v1/live-market.json",
+              f"{base_url}/api/v1/cheongyak-radar.json",
+              f"{base_url}/openapi.json",
+              f"{base_url}/.well-known/mcp.json",
+              f"{base_url}/.well-known/ai-plugin.json",
+          ]
+          full_urls = list(dict.fromkeys(all_urls + ai_discovery_urls))
+
+          target_urls = full_urls
           if event_name == "push" and not full_push:
               try:
                   diff_out = subprocess.check_output(["git", "diff", "--name-only", "HEAD~1", "HEAD"], text=True)
                   changed = [line.strip() for line in diff_out.splitlines() if line.strip()]
-                  if not any(c in ("site.config.json", "CNAME", "tool.js", "tool.css", "sitemap.xml") for c in changed):
+                  core_changed = any(c in ("site.config.json", "CNAME", "tool.js", "tool.css", "sitemap.xml") for c in changed)
+                  non_html_changed = any(not c.endswith(".html") for c in changed)
+                  if not core_changed:
                       mapped = set()
                       for c in changed:
                           if c == "index.html":
@@ -106,11 +122,13 @@ jobs:
                               mapped.add(f"{base_url}/en/")
                           elif c.endswith(".html") and not c.startswith("google") and c != "stats.html":
                               mapped.add(f"{base_url}/{c}")
+                      if non_html_changed:
+                          mapped.update(ai_discovery_urls)
                       if mapped:
                           mapped.add(f"{base_url}/")
                           target_urls = sorted(mapped)
               except Exception:
-                  target_urls = all_urls
+                  target_urls = full_urls
 
           # IndexNow Spec Option 2: keyLocation inside directory prefix authorizes all URLs sharing that prefix!
           payload = json.dumps({

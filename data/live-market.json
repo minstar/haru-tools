@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "verifiedDate": "2026-12-30",
+  "pipeline": "zero-cloudflare-github-actions-daily",
+  "publicApiConnected": {
+    "applyHomeDataGoKr": false,
+    "fssFinlife": false,
+    "openExchangeRates": true,
+    "liteLlmPricingRegistry": true
+  },
+  "fx": {
+    "source": "open.er-api.com",
+    "updatedAt": "2026-12-30T00:43:33Z",
+    "usd_krw": 1331.34,
+    "jpy100_krw": 818.38,
+    "eur_krw": 1418,
+    "cny_krw": 199.24
+  },
+  "koreaFinanceRates": {
+    "updatedAt": "2026-12-29",
+    "bank_deposit_top_pct": 3.45,
+    "savings_bank_deposit_top_pct": 3.85,
+    "bank_mortgage_min_pct": 3.95,
+    "stress_dsr_phase": 3,
+    "stress_dsr_capital_add_pct": 1.5,
+    "newborn_special_didimdol_min_pct": 1.8,
+    "newborn_special_didimdol_max_krw": 400000000
+  },
+  "llmModels": [
+    {
+      "id": "gpt-4.1",
+      "name": "GPT-4.1",
+      "input_usd_per_1m": 2,
+      "output_usd_per_1m": 8,
+      "cache_read_usd_per_1m": 0.5
+    },
+    {
+      "id": "gpt-4.1-mini",
+      "name": "GPT-4.1 mini",
+      "input_usd_per_1m": 0.4,
+      "output_usd_per_1m": 1.6,
+      "cache_read_usd_per_1m": 0.1
+    },
+    {
+      "id": "gemini/gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro",
+      "input_usd_per_1m": 1.25,
+      "output_usd_per_1m": 10,
+      "cache_read_usd_per_1m": 0.125
+    },
+    {
+      "id": "gemini/gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash",
+      "input_usd_per_1m": 0.3,
+      "output_usd_per_1m": 2.5,
+      "cache_read_usd_per_1m": 0.03
+    },
+    {
+      "id": "deepseek/deepseek-chat",
+      "name": "DeepSeek-V3",
+      "input_usd_per_1m": 0.28,
+      "output_usd_per_1m": 0.42,
+      "cache_read_usd_per_1m": 0.028
+    }
+  ],
+  "liveApplyHomeCount": 0
+}

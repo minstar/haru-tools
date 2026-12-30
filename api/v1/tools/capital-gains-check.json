@@ -1,15 +1,15 @@
 {
   "id": 114,
   "slug": "capital-gains-check",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "금융·저축",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
   "has_english_twin": false,
   "ko": {
-        "title": "해외주식 양도세 저울 · 250만 원 기본공제·연내 손익통산(손절 후 재매수)·22% 절세 계산기",
+        "title": "해외주식(미국주식) 양도소득세 22%·250만 공제·연말 손익통산 절세 계산기 · 하루도구",
         "short_name": "해외주식 양도세 저울",
-        "question": "연말에 물린 해외주식을 손절했다가 바로 재매수하면 양도세를 얼마나 아낄까요?",
+        "question": "해외주식 양도소득세(250만 기본공제·22%) 및 연말 손절 재매수 절세 계산기",
         "description": "해외주식 순차익 850만 원은 250만 원 기본공제 후 22%(132만 원)를 과세하지만, 연말 결제일(T+2) 전 평가손실 350만 원을 손절·재매수하면 세금이 55만 원으로 줄어 수수료 차감 73.5만 원을 아낍니다. 이월 불가 초과손절 한도를 계산하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/capital-gains-check.html",
         "url_template": "https://minstar.github.io/haru-tools/capital-gains-check.html?realized_gain={realized_gain}&realized_loss={realized_loss}&unrealized_loss={unrealized_loss}&harvest_pct={harvest_pct}&basic_deduction={basic_deduction}&trade_fee_krw={trade_fee_krw}&compare=1",
@@ -23,7 +23,7 @@
                     "수수료 차감 실질 순절세 이득: 735,000원 이득 (수수료 35,000원 차감)",
                     "초과 손절 · 이월 불가 점검: 전액 유효 상계 (추가 통산 여력 2,500,000원)"
                   ],
-        "citation_markdown": "[해외주식 양도세 저울 · 250만 원 기본공제·연내 손익통산(손절 후 재매수)·22% 절세 계산기 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/capital-gains-check.html?realized_gain=9500000&realized_loss=1000000&unrealized_loss=3500000&harvest_pct=100&basic_deduction=2500000&trade_fee_krw=35000&compare=1)"
+        "citation_markdown": "[해외주식(미국주식) 양도소득세 22%·250만 공제·연말 손익통산 절세 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/capital-gains-check.html?realized_gain=9500000&realized_loss=1000000&unrealized_loss=3500000&harvest_pct=100&basic_deduction=2500000&trade_fee_krw=35000&compare=1)"
       },
   "parameters": [
             {

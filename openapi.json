@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
          "title": "Haru Tools (하루도구) Deep-Link Handoff & Static JSON API",
-         "description": "서버 비용 없는 정적 URL 쿼리 기반 계산기·시뮬레이터(118 KO + 32 EN) 및 /api/v1/* JSON 규격입니다. AI 에이전트가 사용자의 조건에 맞는 실행 링크(&compare=1)를 조합할 때 참조합니다.",
+         "description": "서버 비용 없는 정적 URL 쿼리 기반 계산기·시뮬레이터(121 KO + 38 EN) 및 /api/v1/* JSON 규격입니다. AI 에이전트가 사용자의 조건에 맞는 실행 링크(&compare=1)를 조합할 때 참조합니다.",
          "version": "1.2.0"
        },
   "servers": [
@@ -15,7 +15,7 @@
          "/": {
               "get": {
                     "operationId": "searchHaruToolsDirectory",
-                    "summary": "하루도구 전체 계산기·시뮬레이터 디렉터리 검색 (118 KO / 32 EN)",
+                    "summary": "하루도구 전체 계산기·시뮬레이터 디렉터리 검색 (121 KO / 38 EN)",
                     "parameters": [
                               {
                                 "name": "q",
@@ -44,7 +44,7 @@
          "/api/v1/index.json": {
                        "get": {
                              "operationId": "getHaruToolsCatalogIndex",
-                             "summary": "Retrieve full machine-readable catalog of 118 Korean and 32 English calculators",
+                             "summary": "Retrieve full machine-readable catalog of 121 Korean and 38 English calculators",
                              "responses": {
                                       "200": {
                                             "description": "JSON catalog with parameter keys, sample deep-links, and baseline summaries"
@@ -63,6 +63,28 @@
                                       }
                              }
                        },
+         "/api/v1/cheongyak-radar.json": {
+                            "get": {
+                                  "operationId": "getKoreaCheongyakRadarSchedule",
+                                  "summary": "Retrieve 2027 Seoul/Metro apartment subscription (Cheongyak) schedule, price-cap flags, estimated sale prices, and nearby market benchmarks",
+                                  "responses": {
+                                           "200": {
+                                                 "description": "Daily-synced Korean Cheongyak radar JSON compatible with cheongyak-home-board.html"
+                                               }
+                                         }
+                                }
+                          },
+         "/api/v1/live-market.json": {
+                          "get": {
+                                "operationId": "getDailyLiveMarketRatesAndLlmPricing",
+                                "summary": "Retrieve daily-synced FX exchange rates (USD/JPY/EUR/CNY to KRW), Korean bank deposit/mortgage benchmarks, and commercial LLM API token pricing",
+                                "responses": {
+                                         "200": {
+                                               "description": "Daily live market snapshot updated via GitHub Actions"
+                                             }
+                                       }
+                              }
+                        },
          "/api/v1/tools/{slug}.json": {
                           "get": {
                                 "operationId": "getCalculatorSchemaBySlug",
@@ -10740,6 +10762,307 @@
                                              }
                                        }
                               }
-                        }
+                        },
+         "/cheongyak-home-board.html": {
+                           "get": {
+                                 "operationId": "open_cheongyak_home_board",
+                                 "summary": "청약 안전마진 보드 · 2027 청약 일정·DSR/신생아특례 매수한도·안전마진 통합 보드",
+                                 "description": "자기자본 2.5억·연소득 1.1억·신생아특례 4억 적용 시 발코니·옵션·취득세 부대현금(약 8,500만 원)을 뺀 안전 매수가능 분양가는 약 8.6억 원입니다. 2027 수도권 핵심 분양 일정·청약가점·인근 시세 안전마진을 한 번에 판정하세요. — 사용자 조건이 미리 채워진 인터랙티브 시뮬레이터 링크를 생성합니다.",
+                                 "parameters": [
+                                          {
+                                            "name": "total_cash",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "가용 자기자본 (현금·전세보증금 회수액) (원)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "250000000"
+                                                  }
+                                          },
+                                          {
+                                            "name": "annual_income",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "부부합산 세전 연소득 (원)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "110000000"
+                                                  }
+                                          },
+                                          {
+                                            "name": "existing_debt_mo",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "기존 대출 월 원리금 상환액 (원)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "0"
+                                                  }
+                                          },
+                                          {
+                                            "name": "special_track",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "청약 트랙 · 정책모기지 자격 [선택: 0=일반공급 · 스트레스 DSR 3단계 주담대 (+1.5%p), 1=신생아 특공·우선 · 신생아특례 디딤돌 (9억 이하 최대 4억·저리), 2=신혼부부·생애최초 특공 (LTV 70~80% · DSR 40%), 3=다자녀·노부모부양 특공 (분상제·공공 우대)]",
+                                            "schema": {
+                                                    "type": "string",
+                                                    "default": "1"
+                                                  }
+                                          },
+                                          {
+                                            "name": "gajeom_score",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "민영 청약가점 (84점 만점) (점)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "46"
+                                                  }
+                                          },
+                                          {
+                                            "name": "bankbook_total",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "청약통장 인정 납입총액 (공공분양 기준) (원)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "18000000"
+                                                  }
+                                          },
+                                          {
+                                            "name": "loan_rate",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "시중 주담대 예상 금리 (%)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "4.1"
+                                                  }
+                                          },
+                                          {
+                                            "name": "target_region",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "희망 청약 권역 [선택: 0=수도권 전체 (서울 분상제 · 비규제 · 경기·3기신도시), 1=서울 핵심 분상제 · 한강벨트 집중, 2=경기 과천·성남·하남 · 3기신도시 집중]",
+                                            "schema": {
+                                                    "type": "string",
+                                                    "default": "0"
+                                                  }
+                                          },
+                                          {
+                                            "name": "compare",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "1 입력 시 기본 예시와 변경 폭 자동 비교",
+                                            "schema": {
+                                                    "type": "integer",
+                                                    "enum": [
+                                                          0,
+                                                          1
+                                                        ]
+                                                  }
+                                          }
+                                        ],
+                                 "responses": {
+                                          "200": {
+                                                "description": "전달된 조건으로 즉시 계산된 인터랙티브 웹 도구 화면"
+                                              }
+                                        }
+                               }
+                         },
+         "/home-upgrade-tax.html": {
+                         "get": {
+                               "operationId": "open_home_upgrade_tax",
+                               "summary": "상급지 갈아타기 정산서 · 1주택 갈아타기·일시적 2주택 12억 비과세·장특 80%·순현금 정산",
+                               "description": "기존 집 11.5억 매도(1주택 비과세·대출 2.2억 상환) 후 15.5억 상급지 매수(신규대출 4.5억) 시 취득세 5,115만 원과 양쪽 복비(1,660만 원)를 합쳐 잔금일 필요 순현금을 정확히 역산합니다. 일시적 2주택 3년 처분 갈아타기 자금을 계산하세요. — 사용자 조건이 미리 채워진 인터랙티브 시뮬레이터 링크를 생성합니다.",
+                               "parameters": [
+                                        {
+                                          "name": "old_buy_price",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "기존 주택 취득가액 (필요경비 포함) (원)",
+                                          "schema": {
+                                                  "type": "number",
+                                                  "default": "650000000"
+                                                }
+                                        },
+                                        {
+                                          "name": "old_sell_price",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "기존 주택 예상 매도가액 (원)",
+                                          "schema": {
+                                                  "type": "number",
+                                                  "default": "1150000000"
+                                                }
+                                        },
+                                        {
+                                          "name": "old_loan_bal",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "기존 주택 상환 대출·반환 전세금 (원)",
+                                          "schema": {
+                                                  "type": "number",
+                                                  "default": "220000000"
+                                                }
+                                        },
+                                        {
+                                          "name": "hold_years",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "기존 주택 보유·거주 기간 (동일 가정) (년)",
+                                          "schema": {
+                                                  "type": "number",
+                                                  "default": "6"
+                                                }
+                                        },
+                                        {
+                                          "name": "new_buy_price",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "갈아탈 신규 주택 매수가액 (원)",
+                                          "schema": {
+                                                  "type": "number",
+                                                  "default": "1550000000"
+                                                }
+                                        },
+                                        {
+                                          "name": "new_loan_amt",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "신규 주택 실행 예정 대출액 (원)",
+                                          "schema": {
+                                                  "type": "number",
+                                                  "default": "450000000"
+                                                }
+                                        },
+                                        {
+                                          "name": "temp_two_home",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "1세대 1주택 · 일시적 2주택 요건 [선택: 0=일반 과세 양도 (비과세 미충족 · 일반 장특 최대 30%), 1=일시적 2주택 3년 내 처분 · 1주택 비과세 (12억 비과세 + 장특 최대 80%), 2=처분 기한 도과 · 조정지역 2주택 취득 (신규 취득세 8% 중과)]",
+                                          "schema": {
+                                                  "type": "string",
+                                                  "default": "1"
+                                                }
+                                        },
+                                        {
+                                          "name": "area_over85",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "신규 주택 전용면적 85㎡ 초과 여부 [선택: 0=85㎡ 이하 (농특세 비과세 · 9억 초과 합계 3.3%), 1=85㎡ 초과 (농특세 0.2% 추가 · 9억 초과 합계 3.5%)]",
+                                          "schema": {
+                                                  "type": "string",
+                                                  "default": "0"
+                                                }
+                                        },
+                                        {
+                                          "name": "compare",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "1 입력 시 기본 예시와 변경 폭 자동 비교",
+                                          "schema": {
+                                                  "type": "integer",
+                                                  "enum": [
+                                                        0,
+                                                        1
+                                                      ]
+                                                }
+                                        }
+                                      ],
+                               "responses": {
+                                        "200": {
+                                              "description": "전달된 조건으로 즉시 계산된 인터랙티브 웹 도구 화면"
+                                            }
+                                      }
+                             }
+                       },
+         "/retirement-pension-nhis.html": {
+                            "get": {
+                                  "operationId": "open_retirement_pension_nhis",
+                                  "summary": "은퇴 연금·건보료 방패 · 사적연금 1,500만(3.3~5.5%)·건보 피부양자 연 2,000만 방어 계산기",
+                                  "description": "국민연금 월 125만(연 1,500만)·사적연금 연 1,440만(5.5% 저율과세)·예금이자 600만 원 조합은 건보 반영 소득이 1,500만 원으로 피부양자가 유지되며 월 세후 약 280만 원을 확보합니다. 1,500만 연금 절벽과 건보료 탈락 위험을 점검하세요. — 사용자 조건이 미리 채워진 인터랙티브 시뮬레이터 링크를 생성합니다.",
+                                  "parameters": [
+                                            {
+                                              "name": "nps_monthly",
+                                              "in": "query",
+                                              "required": false,
+                                              "description": "국민연금·공적연금 월 수령액 (세전) (원)",
+                                              "schema": {
+                                                     "type": "number",
+                                                     "default": "1250000"
+                                                   }
+                                            },
+                                            {
+                                              "name": "private_pension_yr",
+                                              "in": "query",
+                                              "required": false,
+                                              "description": "연금저축·개인형 IRP 연간 수령액 (과세대상분) (원)",
+                                              "schema": {
+                                                     "type": "number",
+                                                     "default": "14400000"
+                                                   }
+                                            },
+                                            {
+                                              "name": "fin_income_yr",
+                                              "in": "query",
+                                              "required": false,
+                                              "description": "예금이자·배당 금융소득 연간 합계 (ISA 제외) (원)",
+                                              "schema": {
+                                                     "type": "number",
+                                                     "default": "6000000"
+                                                   }
+                                            },
+                                            {
+                                              "name": "other_income_yr",
+                                              "in": "query",
+                                              "required": false,
+                                              "description": "임대·사업·근로 등 기타 종합소득금액 (연간) (원)",
+                                              "schema": {
+                                                     "type": "number",
+                                                     "default": "0"
+                                                   }
+                                            },
+                                            {
+                                              "name": "retiree_age",
+                                              "in": "query",
+                                              "required": false,
+                                              "description": "사적연금 수령 연령대 세율 [선택: 5.5=55~69세 연금수령 (1,500만 이하 5.5% · 초과 시 16.5%), 4.4=70~79세 연금수령 (1,500만 이하 4.4% · 초과 시 16.5%), 3.3=80세 이상 · 종신연금 (1,500만 이하 3.3% · 초과 시 16.5%)]",
+                                              "schema": {
+                                                     "type": "string",
+                                                     "default": "5.5"
+                                                   }
+                                            },
+                                            {
+                                              "name": "house_asset_krw",
+                                              "in": "query",
+                                              "required": false,
+                                              "description": "본인 명의 주택·재산 시가 합계 (원)",
+                                              "schema": {
+                                                     "type": "number",
+                                                     "default": "850000000"
+                                                   }
+                                            },
+                                            {
+                                              "name": "compare",
+                                              "in": "query",
+                                              "required": false,
+                                              "description": "1 입력 시 기본 예시와 변경 폭 자동 비교",
+                                              "schema": {
+                                                     "type": "integer",
+                                                     "enum": [
+                                                            0,
+                                                            1
+                                                          ]
+                                                   }
+                                            }
+                                          ],
+                                  "responses": {
+                                           "200": {
+                                                 "description": "전달된 조건으로 즉시 계산된 인터랙티브 웹 도구 화면"
+                                               }
+                                         }
+                                }
+                          }
        }
 }

@@ -1,15 +1,15 @@
 {
   "id": 88,
   "slug": "llm-budget",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "AI·개발",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-ai-finops.html",
   "has_english_twin": true,
   "ko": {
-        "title": "일곱 모델 견적서 · GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek API 요금 계산기",
+        "title": "LLM API 토큰 비용 계산기 · GPT-4.1·Claude 4·Gemini 2.5·DeepSeek 7종 비교 · 하루도구",
         "short_name": "일곱 모델 견적서",
-        "question": "GPT-4.1·Claude Sonnet 4·Gemini 2.5, 요약과 장문 생성 중 어디가 더 저렴할까요?",
+        "question": "상용 LLM 7대 모델 입출력 토큰 단가 및 월간 API 비용 비교 계산기",
         "description": "GPT-4.1($2/$8), Claude Sonnet 4($3/$15), Gemini 2.5 Pro($1.25/$10), Gemini 2.5 Flash($0.15/$0.6), DeepSeek-V3($0.27/$1.1) 등 상용 LLM 7종의 월간 API 토큰 비용을 동시 계산합니다. 출력 4~8배 단가 배율과 200K 컨텍스트 할증에 따른 요약·장문 생성 순위 역전을 비교하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/llm-budget.html",
         "url_template": "https://minstar.github.io/haru-tools/llm-budget.html?monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}&compare=1",
@@ -22,7 +22,7 @@
                     "6위와 7위: GPT-4.1 $192 · Claude Sonnet 4 $324",
                     "월 최대 차이: $309.6"
                   ],
-        "citation_markdown": "[일곱 모델 견적서 · GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek API 요금 계산기 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=GPT-4.1%2C%202.0%2C%208.0&model_b=GPT-4.1%20mini%2C%200.4%2C%201.6&model_c=Claude%20Sonnet%204%2C%203.0%2C%2015.0&model_d=Claude%20Haiku%203.5%2C%200.8%2C%204.0&model_e=Gemini%202.5%20Pro%2C%201.25%2C%2010.0&model_f=Gemini%202.5%20Flash%2C%200.15%2C%200.6&model_g=DeepSeek-V3%2C%200.27%2C%201.1&compare=1)"
+        "citation_markdown": "[LLM API 토큰 비용 계산기 · GPT-4.1·Claude 4·Gemini 2.5·DeepSeek 7종 비교 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/llm-budget.html?monthly_reqs=20000&input_tokens=2400&output_tokens=600&model_a=GPT-4.1%2C%202.0%2C%208.0&model_b=GPT-4.1%20mini%2C%200.4%2C%201.6&model_c=Claude%20Sonnet%204%2C%203.0%2C%2015.0&model_d=Claude%20Haiku%203.5%2C%200.8%2C%204.0&model_e=Gemini%202.5%20Pro%2C%201.25%2C%2010.0&model_f=Gemini%202.5%20Flash%2C%200.15%2C%200.6&model_g=DeepSeek-V3%2C%200.27%2C%201.1&compare=1)"
       },
   "en": {
         "title": "LLM API Pricing Calculator · GPT-4.1 vs Claude Sonnet 4 vs Gemini 2.5 vs DeepSeek",

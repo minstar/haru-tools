@@ -1,7 +1,7 @@
 {
   "id": 99,
   "slug": "park-check",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "취미·야외",
   "topic_hub_url": "https://minstar.github.io/haru-tools/",
@@ -17,7 +17,7 @@
         "sample_deeplink": "https://minstar.github.io/haru-tools/park-check.html?hike_date=today%2B0&checked_date=today%2B0&checked_time=08%3A00&trail_status=2&booking_status=2&transit_status=2&compare=1",
         "default_results": [
                     "먼저 볼 항목: 탐방로 통제 공지",
-                    "확인 기록: 2026-12-29 08:00",
+                    "확인 기록: 2026-12-30 08:00",
                     "확인일부터 산행까지: 0일",
                     "미확인 수: 3건"
                   ],

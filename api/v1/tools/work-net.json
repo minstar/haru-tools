@@ -1,15 +1,15 @@
 {
   "id": 85,
   "slug": "work-net",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "일·학습",
   "topic_hub_url": "https://minstar.github.io/haru-tools/",
   "has_english_twin": false,
   "ko": {
-        "title": "출근의 값 · 통근을 포함한 일자리 비교",
+        "title": "이직 처우 비교 계산기 · 통근시간·교통비 차감 실질 시급 비교 · 하루도구",
         "short_name": "출근의 값",
-        "question": "집을 나서 돌아올 때까지 얼마가 남을까요?",
+        "question": "두 직장의 연봉·통근시간·교통비를 반영한 실질 시급 비교 계산기",
         "description": "하루 근무 시간이 다른 두 일자리에서 출퇴근에 쓴 시간과 비용을 뺀 뒤 비교해요.",
         "canonical_url": "https://minstar.github.io/haru-tools/work-net.html",
         "url_template": "https://minstar.github.io/haru-tools/work-net.html?daily_pay_a={daily_pay_a}&work_hours_a={work_hours_a}&commute_min_a={commute_min_a}&daily_cost_a={daily_cost_a}&days_per_week_a={days_per_week_a}&daily_pay_b={daily_pay_b}&work_hours_b={work_hours_b}&commute_min_b={commute_min_b}&daily_cost_b={daily_cost_b}&days_per_week_b={days_per_week_b}&compare=1",
@@ -21,7 +21,7 @@
                     "주간 잔액 A · B: 490,000원 · 334,000원",
                     "주간 투입 시간 A · B: 43.3시간 · 22시간"
                   ],
-        "citation_markdown": "[출근의 값 · 통근을 포함한 일자리 비교 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/work-net.html?daily_pay_a=110000&work_hours_a=7&commute_min_a=100&daily_cost_a=12000&days_per_week_a=5&daily_pay_b=90000&work_hours_b=5&commute_min_b=30&daily_cost_b=6500&days_per_week_b=4&compare=1)"
+        "citation_markdown": "[이직 처우 비교 계산기 · 통근시간·교통비 차감 실질 시급 비교 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/work-net.html?daily_pay_a=110000&work_hours_a=7&commute_min_a=100&daily_cost_a=12000&days_per_week_a=5&daily_pay_b=90000&work_hours_b=5&commute_min_b=30&daily_cost_b=6500&days_per_week_b=4&compare=1)"
       },
   "parameters": [
             {

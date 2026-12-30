@@ -1,15 +1,15 @@
 {
   "id": 116,
   "slug": "loan-refinance-break",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "금융·저축",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
   "has_english_twin": true,
   "ko": {
-        "title": "대환대출 손익분기표 · 주담대·전세대출 갈아타기 중도상환수수료·인지세 회수 개월 계산기 · 하루도구",
+        "title": "주담대·전세대출 갈아타기(대환) 중도상환수수료·인지세 손익분기 계산기 · 하루도구",
         "short_name": "대환대출 손익분기표",
-        "question": "중도상환수수료와 인지세를 내고 대출을 갈아타면 몇 개월 만에 본전을 뽑을까요?",
+        "question": "주택담보·전세대출 갈아타기(대환) 중도상환수수료·인지세 회수기간 계산기",
         "description": "3억 원 주담대(연 4.7%→3.85%) 갈아타기 시 면제 10%·잔여 540일 기준 중도상환수수료 86.5만 원과 인지세 7.5만 원(총 94만 원)이 들지만, 월 21.25만 원 이자 절감으로 4개월 13일이면 본전을 회수하고 24개월 동안 416만 원을 순절감합니다.",
         "canonical_url": "https://minstar.github.io/haru-tools/loan-refinance-break.html",
         "url_template": "https://minstar.github.io/haru-tools/loan-refinance-break.html?loan_balance={loan_balance}&cur_rate={cur_rate}&new_rate={new_rate}&fee_rate={fee_rate}&fee_days_left={fee_days_left}&free_pct={free_pct}&hold_months={hold_months}&compare=1",
@@ -23,7 +23,7 @@
                     "손익분기 신규 상한금리 (최소 인하폭): 연 4.54% 미만 (최소 0.16%p 이상 인하 필요)",
                     "인지세 구간 · 수수료 면제원금: 1억 초과~10억 이하 (차주 50%분 75,000원) · 면제 30,000,000원"
                   ],
-        "citation_markdown": "[대환대출 손익분기표 · 주담대·전세대출 갈아타기 중도상환수수료·인지세 회수 개월 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/loan-refinance-break.html?loan_balance=300000000&cur_rate=4.7&new_rate=3.85&fee_rate=0.65&fee_days_left=540&free_pct=10&hold_months=24&compare=1)"
+        "citation_markdown": "[주담대·전세대출 갈아타기(대환) 중도상환수수료·인지세 손익분기 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/loan-refinance-break.html?loan_balance=300000000&cur_rate=4.7&new_rate=3.85&fee_rate=0.65&fee_days_left=540&free_pct=10&hold_months=24&compare=1)"
       },
   "en": {
         "title": "Korea Mortgage & Jeonse Loan Refinancing Break-Even Calculator · Prepayment Fee & Stamp Tax | Haru Tools",

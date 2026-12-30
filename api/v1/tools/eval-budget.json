@@ -1,15 +1,15 @@
 {
   "id": 92,
   "slug": "eval-budget",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "AI·개발",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-ai-finops.html",
   "has_english_twin": true,
   "ko": {
-        "title": "평가 예산표 · 벤치마크 반복 예산",
+        "title": "LLM 벤치마크·LLM-as-a-Judge 반복 평가(Pass@k) 토큰 예산 계산기 · 하루도구",
         "short_name": "평가 예산표",
-        "question": "판정까지 세 번 돌리면 예산이 맞을까요?",
+        "question": "LLM 후보 생성 및 Judge 채점 반복 평가(Pass@k) 토큰 비용 계산기",
         "description": "LLM-as-a-Judge 벤치마크는 N문항×K회 반복 시 후보 생성과 채점 Judge 호출(총 2NK회, 200건×3회=$16.44)이 동시에 불어나며 후보 출력이 길수록 판정 입력비도 연쇄 상승합니다. 1회·K회·2K회 평가 예산을 산출하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/eval-budget.html",
         "url_template": "https://minstar.github.io/haru-tools/eval-budget.html?tasks={tasks}&repeats={repeats}&gen_in_tokens={gen_in_tokens}&gen_out_tokens={gen_out_tokens}&gen_in_rate={gen_in_rate}&gen_out_rate={gen_out_rate}&judge_in_tokens={judge_in_tokens}&judge_out_tokens={judge_out_tokens}&judge_in_rate={judge_in_rate}&judge_out_rate={judge_out_rate}&compare=1",
@@ -23,7 +23,7 @@
                     "계획 중 판정: $4.68",
                     "호출 수: 1,200회"
                   ],
-        "citation_markdown": "[평가 예산표 · 벤치마크 반복 예산 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/eval-budget.html?tasks=200&repeats=3&gen_in_tokens=5000&gen_out_tokens=1200&gen_in_rate=2&gen_out_rate=8&judge_in_tokens=7000&judge_out_tokens=200&judge_in_rate=1&judge_out_rate=4&compare=1)"
+        "citation_markdown": "[LLM 벤치마크·LLM-as-a-Judge 반복 평가(Pass@k) 토큰 예산 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/eval-budget.html?tasks=200&repeats=3&gen_in_tokens=5000&gen_out_tokens=1200&gen_in_rate=2&gen_out_rate=8&judge_in_tokens=7000&judge_out_tokens=200&judge_in_rate=1&judge_out_rate=4&compare=1)"
       },
   "en": {
         "title": "LLM-as-a-Judge Evaluation & Benchmark Cost Calculator",

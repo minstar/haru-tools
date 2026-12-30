@@ -1,15 +1,15 @@
 {
   "id": 90,
   "slug": "gpu-hours",
-  "verified_at": "2026-12-29",
+  "verified_at": "2026-12-30",
   "verified_month": "2026-12",
   "category": "AI·개발",
   "topic_hub_url": "https://minstar.github.io/haru-tools/hub-ai-finops.html",
   "has_english_twin": true,
   "ko": {
-        "title": "GPU 대여 시계 · GPU 대여 가능 시간",
+        "title": "클라우드 GPU 대여 비용·학습 가용시간 계산기 (콜드스타트 차감) · 하루도구",
         "short_name": "GPU 대여 시계",
-        "question": "준비 시간을 빼면 몇 시간 학습할 수 있죠?",
+        "question": "클라우드 멀티 GPU 초당 과금 예산 대비 순수 학습 가용시간 계산기",
         "description": "초당 과금 멀티 GPU(예 4장×$0.0009/초, 예산 $150)는 총 11.57시간 중 회당 18분 콜드스타트·가중치 로드 3회만으로 $11.66이 빠져 순수 학습이 회당 213분(42.7 GPU·시간)으로 줄어듭니다. 실학습 가능 시간을 역산하세요.",
         "canonical_url": "https://minstar.github.io/haru-tools/gpu-hours.html",
         "url_template": "https://minstar.github.io/haru-tools/gpu-hours.html?budget_usd={budget_usd}&gpu_count={gpu_count}&price_per_sec={price_per_sec}&setup_min={setup_min}&job_runs={job_runs}&compare=1",
@@ -22,7 +22,7 @@
                     "실제 연산량 상한: 42.7 GPU·시간",
                     "예산 판정: 준비를 뺀 시간을 작업 수로 나눴어요."
                   ],
-        "citation_markdown": "[GPU 대여 시계 · GPU 대여 가능 시간 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/gpu-hours.html?budget_usd=150&gpu_count=4&price_per_sec=0.0009&setup_min=18&job_runs=3&compare=1)"
+        "citation_markdown": "[클라우드 GPU 대여 비용·학습 가용시간 계산기 (콜드스타트 차감) · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/gpu-hours.html?budget_usd=150&gpu_count=4&price_per_sec=0.0009&setup_min=18&job_runs=3&compare=1)"
       },
   "en": {
         "title": "Cloud GPU Training Hours & Cold-Start Overhead Calculator",
