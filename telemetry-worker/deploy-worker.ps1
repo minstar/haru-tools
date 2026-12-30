@@ -97,6 +97,9 @@ try {
     if (-not $isAuthenticated) {
       Write-Host "브라우저에서 Cloudflare 무료 계정 로그인 및 Allow(승인)를 눌러 주세요..."
       Invoke-Wrangler @("login")
+      if ($LASTEXITCODE -ne 0) {
+        throw "Cloudflare OAuth 로그인이 완료되지 않았습니다 (exit code $LASTEXITCODE)."
+      }
     } else {
       Write-Host $who.Trim()
     }

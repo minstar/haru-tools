@@ -17,8 +17,12 @@ $todayStr = "2026-12-30"
 $verifiedKo = "기준 검증 · 2026. 12."
 $verifiedEn = "Verified · Dec 2026"
 $adsenseMetaTag = ""
+$adsenseAutoScriptTag = ""
 if ($cfg.adsenseClient -and ($cfg.adsenseClient.Trim() -match '^ca-pub-\d+$')) {
   $adsenseMetaTag = "<meta name=`"google-adsense-account`" content=`"$($cfg.adsenseClient.Trim())`">"
+  if ($cfg.adsenseAutoAds -ne $false) {
+    $adsenseAutoScriptTag = "<script async src=`"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=$($cfg.adsenseClient.Trim())`" crossorigin=`"anonymous`"></script>"
+  }
 }
 
 if (-not ("HaruChakraV2" -as [type])) {
@@ -197,12 +201,13 @@ function Process-ToolFile([System.IO.FileInfo]$f, [bool]$isEn) {
   $html = [regex]::Replace($html, '<link rel="canonical" href="[^"]+">', { "<link rel=`"canonical`" href=`"$pageUrl`">" })
   $html = [regex]::Replace($html, '<meta property="og:url" content="[^"]+">', { "<meta property=`"og:url`" content=`"$pageUrl`">" })
 
-  # Inject google-adsense-account, article:modified_time, RFC 8288 JSON/Atom alternates & hreflang tags cleanly
+  # Inject google-adsense-account, static Auto Ads script, article:modified_time, RFC 8288 JSON/Atom alternates & hreflang tags cleanly
   $html = [regex]::Replace($html, '<meta\s+name="google-adsense-account"\s+content="[^"]*">', '')
+  $html = [regex]::Replace($html, '<script\s+async\s+src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js\?client=[^"]+"[^>]*>\s*</script>', '')
   $html = [regex]::Replace($html, '<meta property="article:modified_time" content="[^"]+">', '')
   $html = [regex]::Replace($html, '<link rel="alternate" hreflang="[^"]+" href="[^"]+">', '')
   $html = [regex]::Replace($html, '<link rel="alternate" type="application/(?:json|atom\+xml)"[^>]*>', '')
-  $headInject = "$adsenseMetaTag<meta property=`"article:modified_time`" content=`"$todayStr`"><link rel=`"alternate`" type=`"application/json`" title=`"Tool JSON Schema`" href=`"$baseUrl/api/v1/tools/$slug.json`"><link rel=`"alternate`" type=`"application/atom+xml`" title=`"Haru Tools Feed`" href=`"$baseUrl/feed.xml`">"
+  $headInject = "$adsenseMetaTag$adsenseAutoScriptTag<meta property=`"article:modified_time`" content=`"$todayStr`"><link rel=`"alternate`" type=`"application/json`" title=`"Tool JSON Schema`" href=`"$baseUrl/api/v1/tools/$slug.json`"><link rel=`"alternate`" type=`"application/atom+xml`" title=`"Haru Tools Feed`" href=`"$baseUrl/feed.xml`">"
   if ($isEn -or $enTwinSlugs.ContainsKey($slug)) {
     $koHref = "$baseUrl/$slug.html"
     $enHref = "$baseUrl/en/$slug.html"
@@ -658,6 +663,7 @@ Write-Host "[OK] KO Tools: $($koCatalog.Count) (SSR: $koSsrOk) | EN Tools: $($en
 $idxPath = Join-Path $root "index.html"
 $idxHtml = [System.IO.File]::ReadAllText($idxPath, [System.Text.Encoding]::UTF8)
 $idxHtml = [regex]::Replace($idxHtml, '<meta\s+name="google-adsense-account"\s+content="[^"]*">', '')
+$idxHtml = [regex]::Replace($idxHtml, '<script\s+async\s+src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js\?client=[^"]+"[^>]*>\s*</script>', '')
 $idxHtml = [regex]::Replace($idxHtml, '<link rel="alternate" hreflang="[^"]+" href="[^"]+">', '')
 $idxHtml = [regex]::Replace($idxHtml, '<meta property="article:modified_time" content="[^"]+">', '')
 $idxHtml = [regex]::Replace($idxHtml, '<meta name="(?:google-site-verification|naver-site-verification|msvalidate\.01)" content="[^"]+">', '')
@@ -705,11 +711,13 @@ foreach ($extraHtml in @("about.html", "advertise.html", "stats.html")) {
 foreach ($df in $dirTargets) {
   $dh = [System.IO.File]::ReadAllText($df.FullName, [System.Text.Encoding]::UTF8)
   $dh = [regex]::Replace($dh, '<meta\s+name="google-adsense-account"\s+content="[^"]*">', '')
-  if ($adsenseMetaTag -ne "") {
+  $dh = [regex]::Replace($dh, '<script\s+async\s+src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js\?client=[^"]+"[^>]*>\s*</script>', '')
+  $dirHeadTags = if ($df.Name -in @("about.html", "advertise.html", "stats.html")) { $adsenseMetaTag } else { "$adsenseMetaTag$adsenseAutoScriptTag" }
+  if ($dirHeadTags -ne "") {
     if ($dh -match '<link rel="canonical" href="[^"]+">') {
-      $dh = [regex]::Replace($dh, '(<link rel="canonical" href="[^"]+">)', { param($m) $m.Groups[1].Value + $adsenseMetaTag }, 1)
+      $dh = [regex]::Replace($dh, '(<link rel="canonical" href="[^"]+">)', { param($m) $m.Groups[1].Value + $dirHeadTags }, 1)
     } elseif ($dh -match '</head>') {
-      $dh = [regex]::Replace($dh, '</head>', { param($m) $adsenseMetaTag + '</head>' }, 1)
+      $dh = [regex]::Replace($dh, '</head>', { param($m) $dirHeadTags + '</head>' }, 1)
     }
   }
   $dh = [regex]::Replace($dh, '<img class="haru-ns-px"[^>]*>', '')
