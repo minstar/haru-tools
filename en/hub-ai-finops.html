@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI &amp; Cloud FinOps Architecture Playbook · LLM Tokens, Prompt Caching, Voice Realtime, Agents, GPU &amp; R2 Cost Guide | Haru Tools</title>
-<meta name="description" content="4-step AI &amp; Cloud FinOps decision playbook across 9 zero-server calculators: 7-model LLM pricing, $20/$200 subscription vs. BYOK API, prompt caching &amp; 50% batch ROI, Realtime Voice vs. STT+LLM+TTS &amp; thinking tokens, multi-step ReAct agents, RAG embeddings, LLM-as-a-Judge evals, GPU hours &amp; Cloudflare R2.">
+<title>AI &amp; Cloud FinOps Architecture Playbook · 12 Calculators for VRAM Self-Hosting, RL GRPO, Agent Over-Reflection, Caching, Voice &amp; R2 | Haru Tools</title>
+<meta name="description" content="4-step AI &amp; Cloud FinOps decision playbook across 12 zero-server calculators: LLM VRAM &amp; GPU self-hosting break-even, RL post-training (GRPO) GPU cost, AI agent over-reflection waste, 7-model LLM pricing, $20/$200 subscription vs. BYOK API, prompt caching &amp; 50% batch ROI, Realtime Voice vs. STT+LLM+TTS &amp; thinking tokens, multi-step ReAct agents, RAG embeddings, LLM-as-a-Judge evals, GPU hours &amp; Cloudflare R2.">
 <link rel="canonical" href="https://minstar.github.io/haru-tools/en/hub-ai-finops.html"><meta name="google-adsense-account" content="ca-pub-3115373189689319"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3115373189689319" crossorigin="anonymous"></script>
 <link rel="alternate" hreflang="ko" href="https://minstar.github.io/haru-tools/hub-ai-finops.html">
 <link rel="alternate" hreflang="en" href="https://minstar.github.io/haru-tools/en/hub-ai-finops.html">
@@ -12,12 +12,12 @@
 <meta name="theme-color" content="#4b32a8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="article:modified_time" content="2026-12-30">
-<meta property="og:title" content="AI &amp; Cloud FinOps Architecture Playbook · LLM Tokens, Caching, Voice Realtime, Agents, GPU &amp; R2 Guide">
+<meta property="og:title" content="AI &amp; Cloud FinOps Architecture Playbook · 12 Calculators for VRAM Self-Hosting, RL GRPO, Agents, Caching &amp; GPU Guide">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:url" content="https://minstar.github.io/haru-tools/en/hub-ai-finops.html">
-<meta property="og:description" content="Audit LLM token pricing, $20/$200 plans vs. BYOK API, prompt caching TTLs, Realtime Voice vs. hidden thinking tokens, multi-step agent loops, RAG embeddings, evals, GPUs, and R2 storage in 4 structured steps.">
+<meta property="og:description" content="Audit LLM VRAM self-hosting vs. API break-even, RL GRPO post-training GPU budgets, agent over-reflection waste, prompt caching TTLs, Realtime Voice vs. thinking tokens, RAG embeddings, evals &amp; R2 across 12 interactive calculators.">
 <meta property="og:image" content="https://minstar.github.io/haru-tools/cover.webp">
 <link rel="icon" type="image/svg+xml" href="../mark.svg">
 <link rel="stylesheet" href="../haru.css">
@@ -30,8 +30,8 @@
       "@type": "CollectionPage",
       "@id": "https://minstar.github.io/haru-tools/en/hub-ai-finops.html#webpage",
       "url": "https://minstar.github.io/haru-tools/en/hub-ai-finops.html",
-      "name": "AI & Cloud FinOps Architecture Playbook · LLM Tokens, Prompt Caching, Voice Realtime, Agents, GPU & R2 Cost Guide",
-      "description": "4-step engineering playbook connecting 9 interactive AI & Cloud FinOps unit-economics calculators covering frontier LLM API tiers, flat subscriptions vs. BYOK API, prompt caching and 50% batch discounts, Realtime Voice vs. STT+LLM+TTS & hidden thinking tokens, multi-step search agents, RAG chunk overlap, eval budgets, cloud GPU hours, and Cloudflare R2.",
+      "name": "AI & Cloud FinOps Architecture Playbook · 12 Calculators for VRAM Self-Hosting, RL GRPO, Agent Over-Reflection, Caching, Voice & R2",
+      "description": "4-step engineering playbook connecting 12 interactive AI & Cloud FinOps unit-economics calculators covering LLM VRAM & GPU self-hosting break-even, RL post-training GRPO GPU budgets, agent over-reflection token waste, frontier LLM API tiers, flat subscriptions vs. BYOK API, prompt caching and 50% batch discounts, Realtime Voice vs. STT+LLM+TTS & hidden thinking tokens, multi-step search agents, RAG chunk overlap, eval budgets, cloud GPU hours, and Cloudflare R2.",
       "inLanguage": "en-US",
       "dateModified": "2026-12-30",
       "isPartOf": {
@@ -46,8 +46,8 @@
     {
       "@type": "ItemList",
       "@id": "https://minstar.github.io/haru-tools/en/hub-ai-finops.html#tool-list",
-      "name": "9 AI & Cloud FinOps Unit-Economics Calculators",
-      "numberOfItems": 9,
+      "name": "12 AI & Cloud FinOps Unit-Economics Calculators",
+      "numberOfItems": 12,
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "itemListElement": [
         {
@@ -112,6 +112,27 @@
           "name": "Cloudflare R2 Storage & Class A/B Operations Invoice Calculator",
           "description": "Break down daily-peak GB-month storage, free-tier deductions, and per-million rounded Class A PUT/LIST and Class B GET charges.",
           "url": "https://minstar.github.io/haru-tools/en/r2-cost.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "LLM VRAM & GPU Self-Hosting vs. API Break-Even Calculator",
+          "description": "Calculate Dense and MoE weight + KV-cache VRAM requirements across quantization tiers and find the monthly token threshold where H100/B200 self-hosting beats commercial APIs.",
+          "url": "https://minstar.github.io/haru-tools/en/vram-selfhost-breakeven.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "RL Post-Training (GRPO/RLVR) Rollout & H100 GPU Cost Calculator",
+          "description": "Model GRPO group rollout generation, sandbox tool-wait idle GPU burn, replay buffer reuse, and LoRA vs. full fine-tuning cluster spend on H100 nodes.",
+          "url": "https://minstar.github.io/haru-tools/en/rl-posttraining-cost.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "AI Agent Over-Reflection Token & Redundant Search Waste Calculator",
+          "description": "Quantify monthly token and search-API waste burned on unnecessary reflection turns after an agent confirms the answer, plus early-stopping savings.",
+          "url": "https://minstar.github.io/haru-tools/en/agent-overreflection-waste.html"
         }
       ]
     },
@@ -192,8 +213,8 @@
   </div>
 
   <section class="hub-hero" aria-labelledby="hub-title">
-    <div class="hub-kicker"><span>AI · CLOUD FINOPS PLAYBOOK</span> 9 Unit-Economics Calculators Unified Guide</div>
-    <h1 id="hub-title">AI &amp; Cloud FinOps Architecture Playbook: LLM Tokens, Prompt Caching, Voice Realtime, Agents, GPU &amp; R2 Cost Guide</h1>
+    <div class="hub-kicker"><span>AI · CLOUD FINOPS PLAYBOOK</span> 12 Unit-Economics Calculators Unified Guide</div>
+    <h1 id="hub-title">AI &amp; Cloud FinOps Architecture Playbook: VRAM Self-Hosting, RL GRPO, Agent Over-Reflection, Caching, Voice &amp; R2 Guide</h1>
     <p class="hub-lead">Production AI margins rarely break on headline per-million token list prices—they break on multipliers engineers forget to model together. Walk through four structured checkpoints: <strong>(1) Model-tier &amp; $20/$200 subscription vs. BYOK API screening</strong>, <strong>(2) Prompt-caching TTL &amp; 50% Batch stacking</strong>, <strong>(3) Multi-step ReAct loops, Realtime Voice audio replay &amp; hidden Thinking tokens</strong>, and <strong>(4) RAG chunk overlap, Cloudflare R2 Class A/B rounding, LLM-as-a-Judge CI evals &amp; GPU cold-start overhead</strong>.</p>
 
     <div class="hub-metrics" aria-label="Core AI FinOps benchmarks">
@@ -221,7 +242,7 @@
 
     <nav class="hub-jumps" aria-label="Playbook section jumps">
       <a class="jump-link accent" href="#playbook">1. 4-Step FinOps Decision Flow</a>
-      <a class="jump-link" href="#matrix">2. 9-Tool Master Deep-Link Matrix</a>
+      <a class="jump-link" href="#matrix">2. 12-Tool Master Deep-Link Matrix</a>
       <a class="jump-link" href="#thresholds">3. Architecture Cost-Leak Guardrails</a>
       <a class="jump-link" href="#faq">4. Compositional FinOps FAQ</a>
       <a class="jump-link" href="hub-korea-tax-finance.html">Korea Tax &amp; Finance Hub</a>
@@ -276,6 +297,7 @@
         <div class="step-links">
           <a class="tool-pill" href="voice-reasoning-cost.html">Voice Realtime vs. Reasoning &rarr;</a>
           <a class="tool-pill" href="agent-search-cost.html">Agent Token &amp; Search Ledger &rarr;</a>
+          <a class="tool-pill" href="agent-overreflection-waste.html">Agent Over-Reflection Waste &rarr;</a>
           <a class="tool-pill" href="voice-reasoning-cost.html?monthly_sessions=10000&amp;minutes_per_session=6&amp;turns_per_session=15&amp;llm_out_rate_1m=15&amp;thinking_mult=12&amp;compare=1#tool">12x Deep-Reasoning Voice Audit</a>
         </div>
       </article>
@@ -289,6 +311,8 @@
         <p>Model the operational layer before launch: chunk overlap amplification (+11.1% at 512/64) and monthly corpus churn, Cloudflare R2 Class A PUT charges ($4.50/1M rounded per million), CI LLM-as-a-Judge repeated runs (k trials), and multi-GPU per-second burn lost to container spin-up and checkpoint uploads.</p>
         <div class="step-threshold"><strong>Rule of Thumb:</strong> Bundle small RAG metadata objects into Parquet/JSONL to stay near R2’s 1M free Class A tier, and keep multi-GPU setup overhead below <strong>10%</strong> of job runtime.</div>
         <div class="step-links">
+          <a class="tool-pill" href="vram-selfhost-breakeven.html">LLM VRAM &amp; Self-Host B/E &rarr;</a>
+          <a class="tool-pill" href="rl-posttraining-cost.html">RL Post-Training (GRPO) &rarr;</a>
           <a class="tool-pill" href="embed-cost.html">RAG Embedding &amp; Overlap</a>
           <a class="tool-pill" href="r2-cost.html">Cloudflare R2 Bill</a>
           <a class="tool-pill" href="eval-budget.html">LLM Eval &amp; Judge Budget</a>
@@ -301,13 +325,13 @@
   <section class="hub-section" id="matrix" aria-labelledby="sec-matrix">
     <div class="sec-head">
       <span class="sec-eyebrow">Master Scenario &amp; Deep-Link Matrix</span>
-      <h2 id="sec-matrix">All 9 AI &amp; Cloud FinOps Calculators: Verified Baselines &amp; One-Click Scenarios</h2>
+      <h2 id="sec-matrix">All 12 AI &amp; Cloud FinOps Calculators: Verified Baselines &amp; One-Click Scenarios</h2>
       <p>Every deep-link includes <code>&amp;compare=1#tool</code> so your browser immediately compares the custom workload side-by-side against the calculator’s baseline.</p>
     </div>
 
     <div class="hub-table-wrap">
       <table class="hub-table">
-        <caption>9 AI &amp; Cloud FinOps Interactive Calculators &amp; Pre-Filled Production Scenarios <span>100% client-side · Zero data transmitted</span></caption>
+        <caption>12 AI &amp; Cloud FinOps Interactive Calculators &amp; Pre-Filled Production Scenarios <span>100% client-side · Zero data transmitted</span></caption>
         <thead>
           <tr>
             <th scope="col" class="hub-tool-cell">Calculator · Core Role</th>
@@ -317,6 +341,48 @@
           </tr>
         </thead>
         <tbody>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="vram-selfhost-breakeven.html">LLM VRAM &amp; Self-Host Break-Even</a>
+              <span class="tool-sub">MoE Weights + KV-Cache VRAM &amp; Dedicated GPU vs. API</span>
+            </td>
+            <td class="hub-trap-cell">Under-sizing GPU count by ignoring concurrent KV-cache VRAM at 32K–64K context, or renting 24/7 H100/B200 nodes below the monthly token break-even volume vs. API</td>
+            <td class="hub-bench-cell">Quantized weights (FP8/INT4) + concurrent KV-cache sizing &rarr; <span class="bench-num">Required GPU Count &amp; Monthly Token Break-Even</span> vs. API</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="vram-selfhost-breakeven.html?model_params_b=70&amp;active_params_b=70&amp;context_len=32768&amp;concurrent_seqs=16&amp;monthly_tokens_m=2000&amp;compare=1#tool"><span>70B Dense · 32K Context · 2B Tokens/mo</span><code>compare=1</code></a>
+                <a class="dl-chip" href="vram-selfhost-breakeven.html?model_params_b=671&amp;active_params_b=37&amp;context_len=65536&amp;concurrent_seqs=32&amp;monthly_tokens_m=8000&amp;compare=1#tool"><span>MoE 671B (37B Active) · 64K Fleet Audit</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="rl-posttraining-cost.html">RL Post-Training (GRPO) Cost</a>
+              <span class="tool-sub">GRPO Group Rollouts · Tool-Wait Idle · Replay · PEFT</span>
+            </td>
+            <td class="hub-trap-cell">Budgeting only forward/backward FLOPs while missing G-way rollout token generation and synchronous sandbox/tool-wait idle burn across H100 clusters</td>
+            <td class="hub-bench-cell">Separates rollout compute, tool-wait idle GPU dollars, replay reuse (K&times;) &amp; LoRA vs. Full FT &rarr; <span class="bench-num">Total Run Cost &amp; Idle Share %</span></td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="rl-posttraining-cost.html?train_prompts=10000&amp;group_rollouts_g=16&amp;tokens_per_rollout=4096&amp;tool_wait_sec=2.5&amp;replay_reuse_k=2&amp;h100_count=8&amp;gpu_rate_hr=3.2&amp;compare=1#tool"><span>8&times; H100 GRPO · 10k Prompts (G=16)</span><code>compare=1</code></a>
+                <a class="dl-chip" href="rl-posttraining-cost.html?train_prompts=25000&amp;group_rollouts_g=8&amp;tokens_per_rollout=2048&amp;tool_wait_sec=0.5&amp;replay_reuse_k=4&amp;h100_count=16&amp;gpu_rate_hr=3.0&amp;compare=1#tool"><span>16&times; H100 · 4&times; Replay Reuse Budget</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="agent-overreflection-waste.html">Agent Over-Reflection Waste</a>
+              <span class="tool-sub">Post-Confirmation Extra Turns &amp; Redundant Search Tax</span>
+            </td>
+            <td class="hub-trap-cell">Agents continuing 2–5 extra self-reflection turns and duplicate search calls after already finding the correct answer—silently bloating monthly token &amp; search spend</td>
+            <td class="hub-bench-cell">Models over-reflection incidence % &times; wasted context turns + redundant search calls &rarr; <span class="bench-num">Monthly Waste &amp; Early-Stopping Savings</span></td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="agent-overreflection-waste.html?monthly_queries=100000&amp;confirm_turn=2&amp;extra_waste_turns=3&amp;overreflect_pct=45&amp;tokens_per_turn=2500&amp;in_rate_1m=3&amp;out_rate_1m=15&amp;search_cpi_1k=10&amp;compare=1#tool"><span>100k Queries · 45% Over-Reflection (+3 Turns)</span><code>compare=1</code></a>
+                <a class="dl-chip" href="agent-overreflection-waste.html?monthly_queries=250000&amp;confirm_turn=3&amp;extra_waste_turns=4&amp;overreflect_pct=35&amp;tokens_per_turn=3000&amp;in_rate_1m=2.5&amp;out_rate_1m=10&amp;search_cpi_1k=10&amp;compare=1#tool"><span>250k Deep-Research Queries · Early-Stop ROI</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
           <tr>
             <td class="hub-tool-cell">
               <a class="tool-name" href="voice-reasoning-cost.html">Voice Realtime vs. Reasoning</a>

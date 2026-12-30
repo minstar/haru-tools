@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="Korea F-2-7 points visa scorecard showing 119 points breakdown, age 40 cliff drop alert, and F-5 permanent residency GNI income threshold">
+  <!-- Studio Indigo Backdrop -->
+  <rect x="18" y="22" width="348" height="296" rx="26" fill="#eceeff" opacity="0.9"/>
+  <circle cx="88" cy="84" r="46" fill="#d9ddff" opacity="0.72"/>
+  <circle cx="302" cy="248" r="50" fill="#dfe3ff" opacity="0.68"/>
+  <path d="M40 94h304M40 168h304M40 242h304" stroke="#3b439c" stroke-width="1" opacity="0.12"/>
+
+  <!-- Left Card: F-2-7 Points Scorecard -->
+  <g transform="translate(34, 40)">
+    <rect x="0" y="0" width="204" height="252" rx="16" fill="#fafaff" stroke="#1e2246" stroke-width="2.2"/>
+    <rect x="0" y="0" width="204" height="38" rx="16" fill="#1e2246"/>
+    <rect x="0" y="22" width="204" height="16" fill="#1e2246"/>
+    <text x="14" y="24" fill="#fafaff" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="800">F-2-7 SCORECARD</text>
+    <rect x="134" y="10" width="58" height="18" rx="6" fill="#1f9d78"/>
+    <text x="163" y="22" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="800">119 PTS</text>
+
+    <!-- Category Score Bars -->
+    <text x="14" y="58" fill="#1e2246" font-family="ui-monospace,Consolas,monospace" font-size="8.2" font-weight="700">INCOME 62M</text>
+    <text x="190" y="58" text-anchor="end" fill="#3b439c" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="800">50 / 60</text>
+    <rect x="14" y="63" width="176" height="9" rx="4.5" fill="#e2e5ff"/>
+    <rect x="14" y="63" width="146" height="9" rx="4.5" fill="#3b439c"/>
+
+    <text x="14" y="88" fill="#1e2246" font-family="ui-monospace,Consolas,monospace" font-size="8.2" font-weight="700">AGE 32</text>
+    <text x="190" y="88" text-anchor="end" fill="#3b439c" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="800">23 / 25</text>
+    <rect x="14" y="93" width="176" height="9" rx="4.5" fill="#e2e5ff"/>
+    <rect x="14" y="93" width="160" height="9" rx="4.5" fill="#5b65c9"/>
+
+    <text x="14" y="118" fill="#1e2246" font-family="ui-monospace,Consolas,monospace" font-size="8.2" font-weight="700">MASTER DEGREE</text>
+    <text x="190" y="118" text-anchor="end" fill="#3b439c" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="800">19 / 25</text>
+    <rect x="14" y="123" width="176" height="9" rx="4.5" fill="#e2e5ff"/>
+    <rect x="14" y="123" width="132" height="9" rx="4.5" fill="#5b65c9"/>
+
+    <text x="14" y="148" fill="#1e2246" font-family="ui-monospace,Consolas,monospace" font-size="8.2" font-weight="700">TOPIK 4 + KIIP</text>
+    <text x="190" y="148" text-anchor="end" fill="#1f9d78" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="800">25 + 2</text>
+    <rect x="14" y="153" width="176" height="9" rx="4.5" fill="#e2e5ff"/>
+    <rect x="14" y="153" width="118" height="9" rx="4.5" fill="#1f9d78"/>
+
+    <!-- Pass Threshold Ruler (80 Pass / 100 3-5yr) -->
+    <line x1="14" y1="178" x2="190" y2="178" stroke="#1e2246" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.45"/>
+    <rect x="14" y="188" width="176" height="14" rx="7" fill="#e2e5ff" stroke="#1e2246" stroke-width="1.2"/>
+    <rect x="14" y="188" width="142" height="14" rx="7" fill="#1f9d78"/>
+    <line x1="108" y1="184" x2="108" y2="206" stroke="#d96b52" stroke-width="2"/>
+    <text x="108" y="216" text-anchor="middle" fill="#b3432a" font-family="ui-monospace,Consolas,monospace" font-size="7.5" font-weight="800">80 PASS</text>
+    <text x="188" y="216" text-anchor="end" fill="#1f9d78" font-family="ui-monospace,Consolas,monospace" font-size="7.8" font-weight="800">+39 MARGIN</text>
+
+    <!-- Bottom Validity Pill -->
+    <rect x="14" y="222" width="176" height="20" rx="6" fill="#e6f7f1" stroke="#1f9d78" stroke-width="1.2"/>
+    <text x="102" y="235" text-anchor="middle" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="8.4" font-weight="800">VALIDITY TIER: 3-5 YEARS</text>
+  </g>
+
+  <!-- Right Panel: Age Cliff & F-5 GNI Tracker -->
+  <g transform="translate(248, 40)">
+    <rect x="0" y="0" width="102" height="252" rx="16" fill="#1e2246" stroke="#1e2246" stroke-width="2.2"/>
+    <text x="51" y="23" text-anchor="middle" fill="#ffd78c" font-family="ui-monospace,Consolas,monospace" font-size="8.6" font-weight="800">CLIFF &amp; F-5</text>
+
+    <!-- Age Cliff Steps -->
+    <rect x="10" y="34" width="82" height="92" rx="10" fill="#2b3166" stroke="#5b65c9" stroke-width="1.4"/>
+    <text x="51" y="49" text-anchor="middle" fill="#d9ddff" font-family="ui-monospace,Consolas,monospace" font-size="7.6" font-weight="800">AGE CLIFFS</text>
+    <text x="16" y="66" fill="#7be0b8" font-family="ui-monospace,Consolas,monospace" font-size="7.8" font-weight="700">AGE 35</text>
+    <text x="86" y="66" text-anchor="end" fill="#ffd78c" font-family="ui-monospace,Consolas,monospace" font-size="8.2" font-weight="800">-3 PTS</text>
+    <rect x="14" y="74" width="74" height="20" rx="5" fill="#e06f4e"/>
+    <text x="20" y="87" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="7.8" font-weight="800">AGE 40</text>
+    <text x="82" y="87" text-anchor="end" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="800">-8 PTS</text>
+    <text x="16" y="109" fill="#d9ddff" font-family="ui-monospace,Consolas,monospace" font-size="7.6" font-weight="700">AGE 45/51</text>
+    <text x="86" y="109" text-anchor="end" fill="#f7b955" font-family="ui-monospace,Consolas,monospace" font-size="7.8" font-weight="800">-4/-5</text>
+
+    <!-- F-5 Permanent Residency GNI Tracker -->
+    <rect x="10" y="136" width="82" height="62" rx="10" fill="#2b3166" stroke="#7be0b8" stroke-width="1.4"/>
+    <text x="51" y="151" text-anchor="middle" fill="#7be0b8" font-family="ui-monospace,Consolas,monospace" font-size="7.6" font-weight="800">F-5 PR GNI</text>
+    <text x="51" y="170" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="800">1.24x</text>
+    <text x="51" y="187" text-anchor="middle" fill="#d9ddff" font-family="ui-monospace,Consolas,monospace" font-size="7.2" font-weight="700">1x OK · 2x 100M</text>
+
+    <!-- Pass Badge -->
+    <rect x="10" y="208" width="82" height="32" rx="8" fill="#1f9d78"/>
+    <text x="51" y="222" text-anchor="middle" fill="#d9f9ec" font-family="ui-monospace,Consolas,monospace" font-size="7.4" font-weight="700">POST-35 SCORE</text>
+    <text x="51" y="234" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="800">116 PTS SAFE</text>
+  </g>
+
+  <!-- Grounded Baseline -->
+  <line x1="32" y1="304" x2="352" y2="304" stroke="#1e2246" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

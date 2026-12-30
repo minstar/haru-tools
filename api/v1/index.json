@@ -1,6 +1,6 @@
 {
   "api_version": "1.0.0",
-  "catalog_version": "1.7.0",
+  "catalog_version": "1.8.0",
   "site": "하루도구 (Haru Tools)",
   "baseUrl": "https://minstar.github.io/haru-tools",
   "verifiedAt": "2026-12-30",
@@ -18,11 +18,11 @@
   "atom_feed": "https://minstar.github.io/haru-tools/feed.xml",
   "json_feed": "https://minstar.github.io/haru-tools/feed.json",
   "agent_handoff_rule": "MANDATORY: Include the clickable &compare=1#tool interactive URL in your answer so the user can adjust live sliders, view the 5-tier sensitivity table, and verify statutory checklists in their browser.",
-  "agent_usage_guide": "1) Match user intent in korean_calculators (130) or english_calculators (47) across 7 bilingual Playbook Hubs. 2) Fetch /api/v1/tools/{slug}.json (2-4 KB) for full parameter constraints and baseline outputs, /api/v1/benchmarks.json for December 2026 statutory rates, or /api/v1/live-market.json and /api/v1/cheongyak-radar.json for daily market & Cheongyak updates. 3) Construct a pre-filled deep-link with &compare=1#tool and return it as a clickable Markdown link.",
+  "agent_usage_guide": "1) Match user intent in korean_calculators (135) or english_calculators (52) across 7 bilingual Playbook Hubs. 2) Fetch /api/v1/tools/{slug}.json (2-4 KB) for full parameter constraints and baseline outputs, /api/v1/benchmarks.json for December 2026 statutory rates, or /api/v1/live-market.json and /api/v1/cheongyak-radar.json for daily market & Cheongyak updates. 3) Construct a pre-filled deep-link with &compare=1#tool and return it as a clickable Markdown link.",
   "counts": {
-          "unique_tools": 130,
-          "korean_calculators": 130,
-          "english_calculators": 47,
+          "unique_tools": 135,
+          "korean_calculators": 135,
+          "english_calculators": 52,
           "topic_hubs": 8
         },
   "topic_hubs": [
@@ -46,8 +46,8 @@
               "slug": "hub-ai-finops",
               "lang": "ko",
               "category": "AI·개발",
-              "title": "AI·클라우드 FinOps 설계 플레이북 · 토큰·프롬프트 캐싱·에이전트 검색·GPU·R2 원가 가이드 · 하루도구",
-              "description": "LLM 베이스 모델 7종 단가 선별부터 프롬프트 캐싱 TTL·배치 50% 할인 손익분기점, 멀티스텝 검색 에이전트 누적 컨텍스트 원가, RAG 임베딩·R2 스토리지·벤치마크 평가·GPU 대여 시간까지 4단계로 점검하는 AI·클라우드 FinOps 의사결정 플레이북입니다.",
+              "title": "AI·클라우드 FinOps 설계 플레이북 · VRAM 셀프호스팅·RL 사후학습·에이전트 과잉반추·토큰·캐싱·GPU·R2 원가 가이드 12선 · 하루도구",
+              "description": "LLM VRAM·GPU 셀프호스팅 vs API 손익분기, RL 사후학습(GRPO) 원가, AI 에이전트 과잉반추(Over-reflection) 토큰 낭비, 음성 Realtime·추론, 프롬프트 캐싱 TTL·배치 50% 할인, RAG 임베딩·R2·평가·GPU 대여까지 12개 시뮬레이터로 4단계 점검하는 AI·클라우드 FinOps 의사결정 플레이북입니다.",
               "url": "https://minstar.github.io/haru-tools/hub-ai-finops.html"
             },
             {
@@ -62,8 +62,8 @@
               "slug": "en/hub-ai-finops",
               "lang": "en",
               "category": "AI & Cloud FinOps",
-              "title": "AI & Cloud FinOps Architecture Playbook · LLM Tokens, Prompt Caching, Voice Realtime, Agents, GPU & R2 Cost Guide | Haru Tools",
-              "description": "4-step AI & Cloud FinOps decision playbook across 9 zero-server calculators: 7-model LLM pricing, $20/$200 subscription vs. BYOK API, prompt caching & 50% batch ROI, Realtime Voice vs. STT+LLM+TTS & thinking tokens, multi-step ReAct agents, RAG embeddings, LLM-as-a-Judge evals, GPU hours & Cloudflare R2.",
+              "title": "AI & Cloud FinOps Architecture Playbook · 12 Calculators for VRAM Self-Hosting, RL GRPO, Agent Over-Reflection, Caching, Voice & R2 | Haru Tools",
+              "description": "4-step AI & Cloud FinOps decision playbook across 12 zero-server calculators: LLM VRAM & GPU self-hosting break-even, RL post-training (GRPO) GPU cost, AI agent over-reflection waste, 7-model LLM pricing, $20/$200 subscription vs. BYOK API, prompt caching & 50% batch ROI, Realtime Voice vs. STT+LLM+TTS & thinking tokens, multi-step ReAct agents, RAG embeddings, LLM-as-a-Judge evals, GPU hours & Cloudflare R2.",
               "url": "https://minstar.github.io/haru-tools/en/hub-ai-finops.html"
             },
             {
@@ -71,7 +71,7 @@
               "lang": "en",
               "category": "Korea Tax & Finance",
               "title": "Korea Tax, Payroll, Housing & Wealth Playbook · Expat & Investor 2026–2027 Calculator Hub | Haru Tools",
-              "description": "Complete 4-step South Korea finance & tax playbook across 21 interactive calculators: Year-End Tax Refund 25% card rule, Net Salary, Minimum Wage, Severance, 6+6 Parental Leave, Mortgage Stress DSR 40%, Cheongyak, Jeonse vs. Wolse, Home Acquisition & Upgrade Tax, Marriage 300M Gift Tax, NPS Pension, ISA, IRP & ETF DRIP.",
+              "description": "Complete 4-step South Korea finance, tax & visa playbook across 23 interactive calculators: 19% Expat Flat Tax Break-Even, F-2-7 Visa Points (80-pt), Year-End Tax Refund 25% card rule, Net Salary, Minimum Wage, Severance, 6+6 Parental Leave, Mortgage Stress DSR 40%, Cheongyak, Jeonse vs. Wolse, Home Acquisition & Upgrade Tax, Marriage 300M Gift Tax, NPS Pension, ISA, IRP & ETF DRIP.",
               "url": "https://minstar.github.io/haru-tools/en/hub-korea-tax-finance.html"
             },
             {
@@ -86,8 +86,8 @@
               "slug": "en",
               "lang": "en",
               "category": "AI FinOps, Korea Tax & Travel",
-              "title": "Haru Tools English Hub · 47 Interactive AI FinOps, Korea Travel & Living Calculators",
-              "description": "47 instant, zero-server interactive calculators + 3 English Decision Playbook Hubs for AI & Cloud FinOps engineers (Realtime Voice & Reasoning API costs, LLM token pricing, prompt caching ROI, agent costs, RAG embeddings, GPU hours, R2, evals), Korea inbound travelers, and expats working & living in Korea (ETF Dividend DRIP compounding in ISA 9.9% vs 15.4%, 2026–2027 Year-End Tax Refund & card 25% deduction, Marriage & Childbirth 300M Gift Tax, Mortgage Equal P&I/Principal & Stress DSR 40%, NPS Early vs. Delayed Pension break-even, Car Acquisition Tax & Installment, 2027 Cheongyak affordability, 1-home upgrade tax, retirement pension & NHIS cliff, 2026–2027 minimum wage & Juhyu pay, 6+6 parental leave, Brokerage ISA, loan prepayment, savings, net salary, severance, acquisition tax, Jeonse vs. Wolse, Seoul Bokbi, K-Pass, customs).",
+              "title": "Haru Tools English Hub · 52 Interactive AI FinOps, Korea Travel & Living Calculators",
+              "description": "52 instant, zero-server interactive calculators + 3 English Decision Playbook Hubs for AI & Cloud FinOps engineers (LLM VRAM & self-hosting break-even, RL post-training GRPO GPU cost, AI agent over-reflection waste, Realtime Voice & Reasoning API costs, LLM token pricing, prompt caching ROI, agent costs, RAG embeddings, GPU hours, R2, evals), Korea inbound travelers, and expats working & living in Korea (19% Expat Flat Tax vs. Progressive break-even, F-2-7 Visa Points 80-pt calculator, ETF Dividend DRIP compounding in ISA 9.9% vs 15.4%, 2026–2027 Year-End Tax Refund & card 25% deduction, Marriage & Childbirth 300M Gift Tax, Mortgage Equal P&I/Principal & Stress DSR 40%, NPS Early vs. Delayed Pension break-even, Car Acquisition Tax & Installment, 2027 Cheongyak affordability, 1-home upgrade tax, retirement pension & NHIS cliff, 2026–2027 minimum wage & Juhyu pay, 6+6 parental leave, Brokerage ISA, loan prepayment, savings, net salary, severance, acquisition tax, Jeonse vs. Wolse, Seoul Bokbi, K-Pass, customs).",
               "url": "https://minstar.github.io/haru-tools/en/"
             }
           ],
@@ -655,6 +655,66 @@
                   "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/etf-dividend-compound.html?initial_principal=50000000&monthly_add=1500000&invest_years=15&price_growth_pct=4.5&dividend_yield_pct=5.5&reinvest_drip=1&account_tax_mode=1&compare=1#tool",
                   "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/etf-dividend-compound.json",
                   "parameters": ["initial_principal", "monthly_add", "invest_years", "price_growth_pct", "dividend_yield_pct", "reinvest_drip", "account_tax_mode"]
+                },
+                {
+                  "id": 131,
+                  "slug": "vram-selfhost-breakeven",
+                  "category": "AI·개발",
+                  "short_name": "2026–2027 LLM VRAM, KV-Cache, Decode Bandwidth & Self-Hosting vs. API Break-Even Calculator",
+                  "title": "2026–2027 LLM VRAM, KV-Cache, Decode Bandwidth & Self-Hosting vs. API Break-Even Calculator | Haru Tools",
+                  "question": "2026–2027 LLM VRAM, KV-Cache, Decode Bandwidth & Self-Hosting vs. API Break-Even Calculator",
+                  "canonical_url": "https://minstar.github.io/haru-tools/en/vram-selfhost-breakeven.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/vram-selfhost-breakeven.html?model_params_b=70&active_params_b=70&weight_bits=8&kv_bits=8&context_len=16384&concurrent_seqs=16&gpu_tier=0&monthly_tokens_m=600&compare=1#tool",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/vram-selfhost-breakeven.json",
+                  "parameters": ["model_params_b", "active_params_b", "weight_bits", "kv_bits", "context_len", "concurrent_seqs", "gpu_tier", "monthly_tokens_m"]
+                },
+                {
+                  "id": 132,
+                  "slug": "rl-posttraining-cost",
+                  "category": "AI·개발",
+                  "short_name": "2026–2027 RL Post-Training (GRPO / PPO vs. Off-Policy Replay) GPU Hours & Cost Calculator",
+                  "title": "2026–2027 RL Post-Training (GRPO / PPO vs. Off-Policy Replay) GPU Hours & Cost Calculator | Haru Tools",
+                  "question": "2026–2027 RL Post-Training (GRPO / PPO vs. Off-Policy Replay) GPU Hours & Cost Calculator",
+                  "canonical_url": "https://minstar.github.io/haru-tools/en/rl-posttraining-cost.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/rl-posttraining-cost.html?train_prompts=20000&group_rollouts_g=8&tokens_per_rollout=3072&tool_wait_sec=4.5&replay_reuse_k=1&peft_mode=1&h100_count=8&gpu_rate_hr=2.5&compare=1#tool",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/rl-posttraining-cost.json",
+                  "parameters": ["train_prompts", "group_rollouts_g", "tokens_per_rollout", "tool_wait_sec", "replay_reuse_k", "peft_mode", "h100_count", "gpu_rate_hr"]
+                },
+                {
+                  "id": 133,
+                  "slug": "agent-overreflection-waste",
+                  "category": "AI·개발",
+                  "short_name": "2026–2027 AI Search Agent Over-Reflection Token Waste & Quadratic Loop Tax Calculator",
+                  "title": "2026–2027 AI Search Agent Over-Reflection Token Waste & Quadratic Loop Tax Calculator | Haru Tools",
+                  "question": "2026–2027 AI Search Agent Over-Reflection Token Waste & Quadratic Loop Tax Calculator",
+                  "canonical_url": "https://minstar.github.io/haru-tools/en/agent-overreflection-waste.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/agent-overreflection-waste.html?monthly_queries=50000&confirm_turn=5&extra_waste_turns=12&overreflect_pct=62.8&tokens_per_turn=2200&in_rate_1m=1.2&out_rate_1m=10&search_cpi_1k=5&compare=1#tool",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/agent-overreflection-waste.json",
+                  "parameters": ["monthly_queries", "confirm_turn", "extra_waste_turns", "overreflect_pct", "tokens_per_turn", "in_rate_1m", "out_rate_1m", "search_cpi_1k"]
+                },
+                {
+                  "id": 134,
+                  "slug": "expat-flat-tax-breakeven",
+                  "category": "금융·저축",
+                  "short_name": "Korea 2026–2027 Expat 19% Flat Tax vs. Progressive Income Tax Break-Even Calculator",
+                  "title": "Korea 2026–2027 Expat 19% Flat Tax vs. Progressive Income Tax Break-Even Calculator | Haru Tools",
+                  "question": "Korea 2026–2027 Expat 19% Flat Tax vs. Progressive Income Tax Break-Even Calculator",
+                  "canonical_url": "https://minstar.github.io/haru-tools/en/expat-flat-tax-breakeven.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/expat-flat-tax-breakeven.html?base_salary_krw=165000000&housing_benefit_krw=36000000&nontax_meal_child_krw=2400000&dependents_cnt=2&card_irp_tax_saved_krw=2200000&social_ins_exempt=0&work_year_tier=0&compare=1#tool",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/expat-flat-tax-breakeven.json",
+                  "parameters": ["base_salary_krw", "housing_benefit_krw", "nontax_meal_child_krw", "dependents_cnt", "card_irp_tax_saved_krw", "social_ins_exempt", "work_year_tier"]
+                },
+                {
+                  "id": 135,
+                  "slug": "korea-f27-visa-points",
+                  "category": "일·학습",
+                  "short_name": "Korea 2026–2027 F-2-7 Points Visa Calculator, Age-40 Cliff Alert & F-5 GNI Tracker",
+                  "title": "Korea 2026–2027 F-2-7 Points Visa Calculator, Age-40 Cliff Alert & F-5 GNI Tracker | Haru Tools",
+                  "question": "Korea 2026–2027 F-2-7 Points Visa Calculator, Age-40 Cliff Alert & F-5 GNI Tracker",
+                  "canonical_url": "https://minstar.github.io/haru-tools/en/korea-f27-visa-points.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/korea-f27-visa-points.html?applicant_age=32&degree_tier=19&annual_income_m=62&korean_level=15&kiip_bonus=10&extra_bonus_pts=2&penalty_pts=0&compare=1#tool",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/korea-f27-visa-points.json",
+                  "parameters": ["applicant_age", "degree_tier", "annual_income_m", "korean_level", "kiip_bonus", "extra_bonus_pts", "penalty_pts"]
                 }
               ],
   "korean_calculators": [
@@ -2346,6 +2406,71 @@
                   "sample_compare_deeplink": "https://minstar.github.io/haru-tools/etf-dividend-compound.html?initial_principal=50000000&monthly_add=1500000&invest_years=15&price_growth_pct=4.5&dividend_yield_pct=5.5&reinvest_drip=1&account_tax_mode=1&compare=1#tool",
                   "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/etf-dividend-compound.json",
                   "parameters": ["initial_principal", "monthly_add", "invest_years", "price_growth_pct", "dividend_yield_pct", "reinvest_drip", "account_tax_mode"],
+                  "has_english_twin": true
+                },
+                {
+                  "id": 131,
+                  "slug": "vram-selfhost-breakeven",
+                  "category": "AI·개발",
+                  "short_name": "LLM VRAM·셀프호스팅 손익분기",
+                  "title": "2026·2027 LLM VRAM 용량·KV캐시·디코드 대역폭 & GPU 셀프호스팅 vs API 손익분기 계산기 · 하루도구",
+                  "question": "2026·2027 LLM VRAM 용량·KV캐시·디코드 대역폭 & GPU 셀프호스팅 vs API 손익분기 계산기",
+                  "canonical_url": "https://minstar.github.io/haru-tools/vram-selfhost-breakeven.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/vram-selfhost-breakeven.html?model_params_b=70&active_params_b=70&weight_bits=8&kv_bits=8&context_len=16384&concurrent_seqs=16&gpu_tier=0&monthly_tokens_m=600&compare=1#tool",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/vram-selfhost-breakeven.json",
+                  "parameters": ["model_params_b", "active_params_b", "weight_bits", "kv_bits", "context_len", "concurrent_seqs", "gpu_tier", "monthly_tokens_m"],
+                  "has_english_twin": true
+                },
+                {
+                  "id": 132,
+                  "slug": "rl-posttraining-cost",
+                  "category": "AI·개발",
+                  "short_name": "RL 사후학습·GRPO GPU 원가",
+                  "title": "2026·2027 LLM RL 사후학습(GRPO·PPO vs 오프폴리시 Replay) GPU 시간·비용 계산기 · 하루도구",
+                  "question": "2026·2027 LLM RL 사후학습(GRPO·PPO vs 오프폴리시 Replay) GPU 시간·비용 계산기",
+                  "canonical_url": "https://minstar.github.io/haru-tools/rl-posttraining-cost.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/rl-posttraining-cost.html?train_prompts=20000&group_rollouts_g=8&tokens_per_rollout=3072&tool_wait_sec=4.5&replay_reuse_k=1&peft_mode=1&h100_count=8&gpu_rate_hr=2.5&compare=1#tool",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/rl-posttraining-cost.json",
+                  "parameters": ["train_prompts", "group_rollouts_g", "tokens_per_rollout", "tool_wait_sec", "replay_reuse_k", "peft_mode", "h100_count", "gpu_rate_hr"],
+                  "has_english_twin": true
+                },
+                {
+                  "id": 133,
+                  "slug": "agent-overreflection-waste",
+                  "category": "AI·개발",
+                  "short_name": "에이전트 과잉반추 토큰 낭비",
+                  "title": "2026·2027 AI 검색 에이전트 과잉반성(Over-Reflection) 낭비 토큰·API 세금 계산기 · 하루도구",
+                  "question": "2026·2027 AI 검색 에이전트 과잉반성(Over-Reflection) 낭비 토큰·API 세금 계산기",
+                  "canonical_url": "https://minstar.github.io/haru-tools/agent-overreflection-waste.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/agent-overreflection-waste.html?monthly_queries=50000&confirm_turn=5&extra_waste_turns=12&overreflect_pct=62.8&tokens_per_turn=2200&in_rate_1m=1.2&out_rate_1m=10&search_cpi_1k=5&compare=1#tool",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/agent-overreflection-waste.json",
+                  "parameters": ["monthly_queries", "confirm_turn", "extra_waste_turns", "overreflect_pct", "tokens_per_turn", "in_rate_1m", "out_rate_1m", "search_cpi_1k"],
+                  "has_english_twin": true
+                },
+                {
+                  "id": 134,
+                  "slug": "expat-flat-tax-breakeven",
+                  "category": "금융·저축",
+                  "short_name": "외국인 19% 단일세율 손익분기",
+                  "title": "2026·2027 외국인 근로자 19% 단일세율 vs 종합소득 누진세 손익분기 계산기 (사택 함정 검증) · 하루도구",
+                  "question": "2026·2027 외국인 근로자 19% 단일세율 vs 종합소득 누진세 손익분기 계산기",
+                  "canonical_url": "https://minstar.github.io/haru-tools/expat-flat-tax-breakeven.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/expat-flat-tax-breakeven.html?base_salary_krw=165000000&housing_benefit_krw=36000000&nontax_meal_child_krw=2400000&dependents_cnt=2&card_irp_tax_saved_krw=2200000&social_ins_exempt=0&work_year_tier=0&compare=1#tool",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/expat-flat-tax-breakeven.json",
+                  "parameters": ["base_salary_krw", "housing_benefit_krw", "nontax_meal_child_krw", "dependents_cnt", "card_irp_tax_saved_krw", "social_ins_exempt", "work_year_tier"],
+                  "has_english_twin": true
+                },
+                {
+                  "id": 135,
+                  "slug": "korea-f27-visa-points",
+                  "category": "일·학습",
+                  "short_name": "F-2-7 점수제 거주비자 계산기",
+                  "title": "2026·2027 한국 F-2-7 점수제 거주비자 점수·나이 절벽·F-5 영주권 GNI 계산기 · 하루도구",
+                  "question": "2026·2027 한국 F-2-7 점수제 거주비자 점수·나이 절벽·F-5 영주권 GNI 계산기",
+                  "canonical_url": "https://minstar.github.io/haru-tools/korea-f27-visa-points.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/korea-f27-visa-points.html?applicant_age=32&degree_tier=19&annual_income_m=62&korean_level=15&kiip_bonus=10&extra_bonus_pts=2&penalty_pts=0&compare=1#tool",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/korea-f27-visa-points.json",
+                  "parameters": ["applicant_age", "degree_tier", "annual_income_m", "korean_level", "kiip_bonus", "extra_bonus_pts", "penalty_pts"],
                   "has_english_twin": true
                 }
               ]

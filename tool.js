@@ -547,8 +547,9 @@ const NEXT_CHAINS={
   {slug:'agent-search-cost',en:true,ko:'멀티스텝 검색 에이전트 누적 토큰·API 원가',enTxt:'Model Multi-Step ReAct Agent & Search API Cost',map:()=>({})}
  ],
  90:[
+  {slug:'vram-selfhost-breakeven',en:true,ko:'LLM VRAM·KV캐시 산정 & GPU 셀프호스팅 vs API 손익분기',enTxt:'Size LLM VRAM & Check GPU Self-Hosting vs. API Break-Even',map:()=>({})},
+  {slug:'rl-posttraining-cost',en:true,ko:'RL 사후학습(GRPO) 그룹 롤아웃·툴 대기 H100 원가',enTxt:'Model RL Post-Training (GRPO) Rollout & H100 GPU Cost',map:()=>({})},
   {slug:'llm-budget',en:true,ko:'자체 GPU 서빙 vs 상용 LLM API 7종 월간 예산',enTxt:'Compare Self-Hosted GPU vs. 7 Commercial LLM APIs',map:()=>({})},
-  {slug:'ai-plan-vs-api',en:true,ko:'$20/$200 AI 월 구독 vs 캐싱 BYOK API 손익분기',enTxt:'Compare $20/$200 Flat Plan vs. Cached BYOK API',map:()=>({})},
   {slug:'eval-budget',en:true,ko:'파인튜닝 후 LLM-as-a-Judge 반복 벤치마크 예산',enTxt:'Estimate Post-Training LLM-as-a-Judge Eval Budget',map:()=>({})}
  ],
  91:[
@@ -597,9 +598,38 @@ const NEXT_CHAINS={
   {slug:'savings-pair',en:true,ko:'할부 선수금 목돈 예치 vs 적금+파킹통장 세후 비교',enTxt:'Compare Lump-Sum Deposit vs. Installment Savings',map:()=>({})}
  ],
  129:[
+  {slug:'vram-selfhost-breakeven',en:true,ko:'LLM VRAM·KV캐시 산정 & GPU 셀프호스팅 vs API 손익분기',enTxt:'Size LLM VRAM & GPU Self-Hosting vs. API Break-Even',map:()=>({})},
+  {slug:'agent-overreflection-waste',en:true,ko:'AI 에이전트 과잉반추(Over-reflection) 월간 토큰 낭비 정산',enTxt:'Audit AI Agent Over-Reflection Token & Search Waste',map:()=>({})},
   {slug:'llm-budget',en:true,ko:'GPT-4.1·Claude·Gemini 모델별 월간 텍스트 API 예산',enTxt:'Compare 7 Commercial Text LLM API Monthly Budgets',map:()=>({})},
-  {slug:'ai-plan-vs-api',en:true,ko:'$20/$200 AI 월 구독 vs 캐싱 BYOK API 손익분기',enTxt:'Compare $20/$200 Flat Plan vs. Cached BYOK API',map:()=>({})},
   {slug:'agent-search-cost',en:true,ko:'멀티스텝 검색 에이전트 누적 토큰·API 원가',enTxt:'Model Multi-Step ReAct Agent & Search API Cost',map:()=>({})}
+ ],
+ 131:[
+  {slug:'rl-posttraining-cost',en:true,ko:'RL 사후학습(GRPO) 그룹 롤아웃·툴 대기 H100 원가',enTxt:'Model RL Post-Training (GRPO) Rollout & H100 GPU Cost',map:()=>({})},
+  {slug:'gpu-hours',en:true,ko:'멀티 GPU 초당 과금·컨테이너 콜드스타트 학습 시간 역산',enTxt:'Calculate Multi-GPU Per-Second Budget & Cold-Start Overhead',map:()=>({})},
+  {slug:'agent-overreflection-waste',en:true,ko:'AI 에이전트 과잉반추 중복 추론·검색 API 낭비 정산',enTxt:'Quantify AI Agent Over-Reflection Token & Search Waste',map:()=>({})},
+  {slug:'voice-reasoning-cost',en:true,ko:'AI 음성 Realtime API vs STT·LLM·TTS & 숨은 추론 원가',enTxt:'Compare Realtime Voice API vs. Modular STT+LLM+TTS & Reasoning',map:()=>({})}
+ ],
+ 132:[
+  {slug:'vram-selfhost-breakeven',en:true,ko:'학습 완료 모델 VRAM·KV캐시 & GPU 셀프호스팅 손익분기',enTxt:'Size Trained Model VRAM & Self-Hosting vs. API Break-Even',map:()=>({})},
+  {slug:'gpu-hours',en:true,ko:'멀티 GPU 초당 과금·셋업 유휴시간 제외 순수 학습 시간',enTxt:'Check Cloud Multi-GPU Hours & Cold-Start Setup Overhead',map:()=>({})},
+  {slug:'agent-overreflection-waste',en:true,ko:'사후학습 에이전트 과잉반추(Over-reflection) 토큰 낭비 점검',enTxt:'Audit Post-Trained Agent Over-Reflection Token Waste',map:()=>({})},
+  {slug:'eval-budget',en:true,ko:'RL 사후학습 검증용 LLM-as-a-Judge 반복 평가 예산',enTxt:'Estimate Post-Training LLM-as-a-Judge Benchmark Eval Budget',map:()=>({})}
+ ],
+ 133:[
+  {slug:'agent-search-cost',en:true,ko:'멀티스텝 검색 에이전트 누적 O(N²) 토큰·검색 API 장부',enTxt:'Model Full Multi-Step ReAct Agent Token & Search Cost',map:()=>({})},
+  {slug:'prompt-cache-cost',en:true,ko:'반복 컨텍스트 프롬프트 캐싱 TTL·배치 50% 절감 손익분기',enTxt:'Cut Repeated Turn Spend with Prompt Caching & 50% Batch',map:()=>({})},
+  {slug:'voice-reasoning-cost',en:true,ko:'음성 Realtime API & 숨은 추론 Thinking 토큰 배율 원가',enTxt:'Audit Voice Realtime & Hidden Reasoning Thinking Token Tax',map:()=>({})},
+  {slug:'vram-selfhost-breakeven',en:true,ko:'고빈도 에이전트 트래픽 GPU 셀프호스팅 vs API 손익분기',enTxt:'Check GPU Self-Hosting vs. API Break-Even for Heavy Agent Traffic',map:()=>({})}
+ ],
+ 134:[
+  {slug:'year-end-tax-refund',en:true,ko:'일반 누진세율 선택 시 연말정산 카드 25%·IRP 환급액 계산',enTxt:'Estimate Korea Year-End Tax Refund Under Progressive Rates',map:(v,fs)=>{const s=Number((fs||[]).find(f=>f.dataset.param==='base_salary_krw')?.value??v(0));return s>0?{annual_salary:s}:{};}},
+  {slug:'salary-net-pay',en:true,ko:'이 연봉의 4대보험·간이세액 월 실수령액 명세서',enTxt:'Check Monthly Net Take-Home Pay & 4-Insurances Breakdown',map:(v,fs)=>{const s=Number((fs||[]).find(f=>f.dataset.param==='base_salary_krw')?.value??v(0));return s>0?{annual_salary:s}:{};}},
+  {slug:'korea-f27-visa-points',en:true,ko:'이 연봉 기준 한국 F-2-7 점수제 거주비자(80점) 점수 점검',enTxt:'Score Korea F-2-7 Resident Visa Points with This Annual Income',map:(v,fs)=>{const s=Number((fs||[]).find(f=>f.dataset.param==='base_salary_krw')?.value??v(0));return s>0?{annual_income_m:Math.round(s/1000000)}:{};}}
+ ],
+ 135:[
+  {slug:'expat-flat-tax-breakeven',en:true,ko:'이 연소득으로 외국인 19% 단일세율 vs 누진세율 손익분기 비교',enTxt:'Compare Korea 19% Expat Flat Tax vs. Progressive at This Income',map:(v,fs)=>{const incM=Number((fs||[]).find(f=>f.dataset.param==='annual_income_m')?.value??v(2));return incM>0?{base_salary_krw:incM*1000000}:{};}},
+  {slug:'salary-net-pay',en:true,ko:'이 연소득의 한국 4대보험·월 실수령액 명세서 확인',enTxt:'Check Korea Monthly Net Salary & 4-Insurances at This Income',map:(v,fs)=>{const incM=Number((fs||[]).find(f=>f.dataset.param==='annual_income_m')?.value??v(2));return incM>0?{annual_salary:incM*1000000}:{};}},
+  {slug:'cheongyak-home-board',en:true,ko:'거주비자 취득 후 2027 청약 매수한도·DSR 자금 보드 점검',enTxt:'Check 2027 Korea Housing Affordability & Stress DSR Board',map:(v,fs)=>{const incM=Number((fs||[]).find(f=>f.dataset.param==='annual_income_m')?.value??v(2));return incM>0?{annual_income:incM*1000000}:{};}}
  ],
  130:[
   {slug:'isa-tax-compare',en:true,ko:'중개형 ISA 9.9% 손익통산·비과세 절세액 비교',enTxt:'Compare Brokerage ISA 9.9% Tax-Loss Netting',map:()=>({})},
@@ -608,10 +638,12 @@ const NEXT_CHAINS={
  ],
  109:[
   {slug:'year-end-tax-refund',en:true,ko:'이 연봉으로 연말정산 카드 25% 환급액 계산',enTxt:'Check Korea Year-End Tax Refund with this salary',map:v=>({annual_salary:v(0)})},
-  {slug:'mortgage-dsr-schedule',en:true,ko:'이 소득으로 주담대 DSR 40% 한도·월 상환액',enTxt:'Check Mortgage Stress DSR 40% limit with this income',map:v=>({annual_income:v(0)})},
-  {slug:'pension-irp-tax',en:true,ko:'연금저축·IRP 16.5% 세액공제 환급액 비교',enTxt:'Compare Pension / IRP 16.5% tax credit refund',map:v=>({annual_salary:v(0)})}
+  {slug:'expat-flat-tax-breakeven',en:true,ko:'외국인 근로자 19% 단일세율 vs 누진세율 손익분기',enTxt:'Check Korea Expat 19% Flat Tax vs. Progressive Break-Even',map:v=>({base_salary_krw:v(0)})},
+  {slug:'korea-f27-visa-points',en:true,ko:'이 연봉 기준 F-2-7 점수제 거주비자(80점) 점수 계산',enTxt:'Score Korea F-2-7 Resident Visa Points with this salary',map:v=>({annual_income_m:Math.round(v(0)/1000000)})},
+  {slug:'mortgage-dsr-schedule',en:true,ko:'이 소득으로 주담대 DSR 40% 한도·월 상환액',enTxt:'Check Mortgage Stress DSR 40% limit with this income',map:v=>({annual_income:v(0)})}
  ],
  124:[
+  {slug:'expat-flat-tax-breakeven',en:true,ko:'외국인 근로자 19% 단일세율 vs 일반 누진세율 손익분기',enTxt:'Compare Korea Expat 19% Flat Tax vs. Progressive Deductions',map:v=>({base_salary_krw:v(0)})},
   {slug:'pension-irp-tax',en:true,ko:'연금·IRP 900만·ISA 전환 추가 세액공제 계산',enTxt:'Optimize IRP 9M + ISA 3M rollover tax credit',map:v=>({annual_salary:v(0)})},
   {slug:'salary-net-pay',en:true,ko:'이 총급여의 4대보험·월 실수령액 명세서',enTxt:'Check monthly net salary & 4-insurances breakdown',map:v=>({annual_salary:v(0)})},
   {slug:'jeonse-vs-wolse',en:true,ko:'월세 세액공제 17%·15% vs 전세대출 실부담',enTxt:'Compare Jeonse loan vs. Wolse monthly rent tax credit',map:()=>({})}
@@ -682,7 +714,13 @@ const NEXT_CHAINS={
   {slug:'prompt-cache-cost',en:true,ko:'프롬프트 캐시 적중률별 API 절감액 검증',enTxt:'Verify exact prompt caching TTL break-even rate',map:()=>({})},
   {slug:'agent-search-cost',en:true,ko:'멀티스텝 코딩·검색 에이전트 1회 실행 원가',enTxt:'Estimate multi-step agent loop token & search cost',map:()=>({})}
  ],
+ 101:[
+  {slug:'agent-overreflection-waste',en:true,ko:'에이전트 과잉반추(Over-reflection) 중복 턴 토큰 낭비 정산',enTxt:'Audit AI Agent Over-Reflection Token & Search Waste',map:()=>({})},
+  {slug:'agent-search-cost',en:true,ko:'멀티스텝 검색 에이전트 누적 토큰·검색 API 원가',enTxt:'Model Multi-Step ReAct Agent Token & Search Cost',map:()=>({})},
+  {slug:'vram-selfhost-breakeven',en:true,ko:'고빈도 트래픽 LLM VRAM·GPU 셀프호스팅 vs API 손익분기',enTxt:'Compare GPU Self-Hosting vs. Commercial API Break-Even',map:()=>({})}
+ ],
  102:[
+  {slug:'agent-overreflection-waste',en:true,ko:'정답 확정 후 과잉반추(Over-reflection) 중복 턴·검색 낭비',enTxt:'Audit Post-Confirmation Over-Reflection Token & Search Waste',map:()=>({})},
   {slug:'llm-budget',en:true,ko:'베이스 모델별 월간 LLM API 토큰 예산 비교',enTxt:'Compare base LLM API monthly token budgets',map:()=>({})},
   {slug:'ai-plan-vs-api',en:true,ko:'$200 월 정액 구독 vs BYOK API 손익분기점',enTxt:'Compare $200 flat subscription vs. BYOK API',map:()=>({})}
  ],

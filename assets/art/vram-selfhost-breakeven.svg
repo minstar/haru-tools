@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="LLM VRAM weights, KV-cache memory sizing, decode bandwidth throughput, and self-host GPU vs API break-even illustration">
+  <!-- Studio Violet Backdrop -->
+  <rect x="18" y="22" width="348" height="296" rx="26" fill="#eeeaff" opacity="0.88"/>
+  <circle cx="88" cy="84" r="46" fill="#dcd3ff" opacity="0.72"/>
+  <circle cx="302" cy="250" r="50" fill="#e1d9ff" opacity="0.68"/>
+  <path d="M40 94h304M40 168h304M40 242h304" stroke="#5335b2" stroke-width="1" opacity="0.12"/>
+
+  <!-- Left Card: GPU VRAM Memory Stack (2x H100 80GB) -->
+  <g transform="translate(34, 40)">
+    <rect x="0" y="0" width="166" height="252" rx="16" fill="#1b1538" stroke="#1b1538" stroke-width="2.2"/>
+    <rect x="12" y="12" width="84" height="19" rx="6" fill="#5335b2"/>
+    <text x="54" y="25" text-anchor="middle" fill="#fbfaff" font-family="ui-monospace,Consolas,monospace" font-size="9.2" font-weight="800">VRAM 119 GB</text>
+    <text x="154" y="25" text-anchor="end" fill="#7be0b8" font-family="ui-monospace,Consolas,monospace" font-size="9.2" font-weight="800">2x H100</text>
+
+    <!-- VRAM Capacity Frame (160 GB total / 147.2 GB usable) -->
+    <rect x="14" y="42" width="138" height="148" rx="10" fill="#282050" stroke="#7866d6" stroke-width="1.5"/>
+    <!-- 92% Usable Dashed Line -->
+    <line x1="16" y1="54" x2="150" y2="54" stroke="#f7b955" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <text x="146" y="51" text-anchor="end" fill="#f7b955" font-family="ui-monospace,Consolas,monospace" font-size="7.5" font-weight="700">147 GB USABLE</text>
+
+    <!-- Overhead Layer (7.1 GB) -->
+    <rect x="22" y="74" width="122" height="14" rx="4" fill="#6b5ea8"/>
+    <text x="28" y="84" fill="#fbfaff" font-family="ui-monospace,Consolas,monospace" font-size="7.5" font-weight="700">CUDA / ACT</text>
+    <text x="138" y="84" text-anchor="end" fill="#dcd3ff" font-family="ui-monospace,Consolas,monospace" font-size="7.5" font-weight="800">7.1 GB</text>
+
+    <!-- KV-Cache Layer (41.9 GB) -->
+    <rect x="22" y="92" width="122" height="36" rx="5" fill="#f7b955"/>
+    <text x="28" y="108" fill="#1b1538" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="800">FP8 KV-CACHE</text>
+    <text x="28" y="121" fill="#3a2909" font-family="ui-monospace,Consolas,monospace" font-size="7.5" font-weight="700">16K x 16 SEQS</text>
+    <text x="138" y="114" text-anchor="end" fill="#1b1538" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="800">41.9G</text>
+
+    <!-- Model Weights Layer (70.0 GB) -->
+    <rect x="22" y="132" width="122" height="50" rx="6" fill="#5335b2" stroke="#9e8bf2" stroke-width="1.2"/>
+    <text x="28" y="152" fill="#fbfaff" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="800">70B WEIGHTS</text>
+    <text x="28" y="167" fill="#dcd3ff" font-family="ui-monospace,Consolas,monospace" font-size="7.8" font-weight="700">FP8 / 1.0 B/P</text>
+    <text x="138" y="161" text-anchor="end" fill="#7be0b8" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="800">70 GB</text>
+
+    <!-- Throughput Strip -->
+    <rect x="14" y="200" width="138" height="40" rx="9" fill="#322763"/>
+    <text x="22" y="216" fill="#dcd3ff" font-family="ui-monospace,Consolas,monospace" font-size="7.8" font-weight="700">DECODE BW SPEED</text>
+    <text x="22" y="232" fill="#7be0b8" font-family="ui-monospace,Consolas,monospace" font-size="10.2" font-weight="800">60 tok/s</text>
+    <text x="144" y="232" text-anchor="end" fill="#ffd78c" font-family="ui-monospace,Consolas,monospace" font-size="9.2" font-weight="800">441 agg/s</text>
+  </g>
+
+  <!-- Right Card: Self-Host vs API Break-Even Chart -->
+  <g transform="translate(212, 40)">
+    <rect x="0" y="0" width="138" height="252" rx="16" fill="#fbfaff" stroke="#1b1538" stroke-width="2.2"/>
+    <rect x="0" y="0" width="138" height="36" rx="16" fill="#5335b2" stroke="#1b1538" stroke-width="2.2"/>
+    <rect x="1" y="20" width="136" height="16" fill="#5335b2"/>
+    <line x1="0" y1="36" x2="138" y2="36" stroke="#1b1538" stroke-width="2"/>
+    <text x="69" y="23" text-anchor="middle" fill="#fbfaff" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="800">API vs SELF-HOST</text>
+
+    <!-- Mini Crossover Graph -->
+    <line x1="18" y1="128" x2="124" y2="128" stroke="#1b1538" stroke-width="1.6"/>
+    <line x1="18" y1="54" x2="18" y2="128" stroke="#1b1538" stroke-width="1.6"/>
+    <!-- Flat GPU Cost Line ($3,504) -->
+    <line x1="18" y1="86" x2="122" y2="86" stroke="#5335b2" stroke-width="2.4"/>
+    <!-- Linear API Cost Line -->
+    <line x1="18" y1="126" x2="120" y2="56" stroke="#1f9d78" stroke-width="2.4"/>
+    <!-- Break-Even Intersection Dot (1.46B) -->
+    <circle cx="76" cy="86" r="5" fill="#f7b955" stroke="#1b1538" stroke-width="1.8"/>
+    <text x="76" y="75" text-anchor="middle" fill="#1b1538" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="800">1.46B B/E</text>
+    <text x="22" y="140" fill="#1b1538" font-family="ui-monospace,Consolas,monospace" font-size="7.5" font-weight="700">0</text>
+    <text x="76" y="140" text-anchor="middle" fill="#5335b2" font-family="ui-monospace,Consolas,monospace" font-size="7.5" font-weight="800">1.46B</text>
+    <text x="124" y="140" text-anchor="end" fill="#1f9d78" font-family="ui-monospace,Consolas,monospace" font-size="7.5" font-weight="700">2.5B</text>
+
+    <!-- Cost Comparison Pills -->
+    <rect x="12" y="150" width="114" height="24" rx="7" fill="#eeeaff" stroke="#5335b2" stroke-width="1.3"/>
+    <text x="18" y="165" fill="#1b1538" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="800">2x H100</text>
+    <text x="120" y="165" text-anchor="end" fill="#5335b2" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="800">$3,504/m</text>
+
+    <rect x="12" y="180" width="114" height="24" rx="7" fill="#e6f7f1" stroke="#1f9d78" stroke-width="1.3"/>
+    <text x="18" y="195" fill="#1b1538" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="800">API 600M</text>
+    <text x="120" y="195" text-anchor="end" fill="#1f9d78" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="800">$1,440/m</text>
+
+    <!-- Verdict Badge -->
+    <rect x="12" y="212" width="114" height="28" rx="8" fill="#1f9d78" stroke="#1b1538" stroke-width="1.7"/>
+    <text x="69" y="230" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="800">API SAVES $2,064</text>
+  </g>
+
+  <!-- Grounded Baseline -->
+  <line x1="32" y1="304" x2="352" y2="304" stroke="#1b1538" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

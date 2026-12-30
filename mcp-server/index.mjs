@@ -6,7 +6,7 @@
  * built-in Node.js modules (node:fs, node:path, node:readline, node:url).
  *
  * Data sources:
- *   - ../tools.json          (130 KO + 47 EN = 177 interactive calculator schemas + 7 bilingual Playbook Hubs)
+ *   - ../tools.json          (135 KO + 52 EN = 187 interactive calculator schemas + 7 bilingual Playbook Hubs)
  *   - ../data/benchmarks.json (Verified December 2026 statutory & FinOps benchmarks)
  *   - ../site.config.json    (Base URL & custom domain resolution)
  *   - Remote HTTPS fallback via HARU_BASE_URL or site.config.json baseUrl
@@ -18,7 +18,7 @@ import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
 
 const SERVER_NAME = 'haru-tools-mcp';
-const SERVER_VERSION = '1.7.0';
+const SERVER_VERSION = '1.8.0';
 const DEFAULT_BASE_URL = 'https://minstar.github.io/haru-tools';
 const SUPPORTED_PROTOCOLS = ['2024-11-05', '2025-03-26', '2025-06-18'];
 
@@ -244,6 +244,11 @@ const TOPIC_ALIASES = {
 };
 
 const SLUG_ENGLISH_HINTS = {
+  'vram-selfhost-breakeven': 'llm vram calculator gpu self hosting vs api break even h100 b200 a100 l40s fp8 int4 awq gguf kv cache context length concurrent sequences moe deepseek qwen llama open weights finops',
+  'rl-posttraining-cost': 'rl post training cost calculator grpo rlvr ppo dpo group rollouts tool wait idle latency replay buffer reuse lora qlora full fine tuning h100 cluster gpu budget finops',
+  'agent-overreflection-waste': 'ai agent over reflection waste calculator overthinking extra reasoning turns redundant web search api calls early stopping token savings finops',
+  'expat-flat-tax-breakeven': 'korea 2026 2027 expat 19% flat tax vs progressive income tax break even foreign worker 20.9% local surtax 20 year rule company housing benefit non taxable meal dependents irp deduction',
+  'korea-f27-visa-points': 'korea 2026 2027 f-2-7 visa points calculator points based resident visa 80 points threshold age degree annual income gni topik korean level kiip bonus penalty stay duration 1 to 5 years expat immigration',
   'voice-reasoning-cost': 'ai realtime voice api reasoning model cost o3 o4-mini claude extended thinking gpt-4o realtime audio token per minute tts stt live api finops',
   'etf-dividend-compound': 'korea 2026 2027 etf dividend drip compound growth calculator isa 9.9% pension irp 15.4% regular brokerage schd jepi s&p500 nasdaq100 monthly dividend tax drag',
   'year-end-tax-refund': 'korea 2026 2027 year end tax refund credit card 15% debit card cash receipt 30% 25% salary threshold traditional market transit 40% golden ratio hometax irp',
@@ -638,6 +643,8 @@ async function handleGetVerifiedBenchmarks(args = {}) {
         '8.8% temporary lecture/advisory other income deducts 60% statutory expenses; if annual net other income <= 3M KRW (gross <= 7.5M KRW), taxpayers choose between 8.8% final separate tax or May comprehensive filing.'
       ],
       calculators: {
+        expatFlatTaxBreakeven: linkFor('expat-flat-tax-breakeven'),
+        koreaF27VisaPoints: linkFor('korea-f27-visa-points'),
         etfDividendCompound: linkFor('etf-dividend-compound'),
         yearEndTaxRefund: linkFor('year-end-tax-refund'),
         giftTaxMarriage: linkFor('gift-tax-marriage'),
@@ -682,6 +689,9 @@ async function handleGetVerifiedBenchmarks(args = {}) {
         'Cloudflare R2 charges $0.015/GB-month after 10 GB free tier (30-day daily peak average), $4.50/1M Class A ops (1M free), $0.36/1M Class B ops (10M free), and $0 egress.'
       ],
       calculators: {
+        vramSelfhostBreakeven: linkFor('vram-selfhost-breakeven'),
+        rlPosttrainingCost: linkFor('rl-posttraining-cost'),
+        agentOverreflectionWaste: linkFor('agent-overreflection-waste'),
         voiceReasoningCost: linkFor('voice-reasoning-cost'),
         promptCacheAndBatchRoi: linkFor('prompt-cache-cost'),
         multiStepAgentTokenLedger: linkFor('agent-search-cost'),
@@ -742,7 +752,7 @@ const TOOL_DEFINITIONS = [
   {
     name: 'search_calculators',
     description:
-      'Search Haru Tools (하루도구) interactive calculators (130 Korean + 47 English = 177 tools + 7 bilingual Playbook Hubs covering Korean Tax/Year-End Refund/Gift Tax/ETF Dividend Compounding/Mortgage DSR, Cheongyak/housing, retirement & NHIS, NPS pension, car tax, finance/100M deposit protection, payroll/minimum wage/parental leave, AI & LLM/Voice/Reasoning FinOps, and South Korea inbound travel) by keyword, topic, or language. Returns matching slugs, parameter schemas, baseline results, and URL deep-link templates (&compare=1#tool).',
+      'Search Haru Tools (하루도구) interactive calculators (135 Korean + 52 English = 187 tools + 7 bilingual Playbook Hubs covering Global AI Infra FinOps [LLM VRAM self-hosting, RL GRPO post-training, agent over-reflection waste, Realtime Voice/Reasoning], Korea Expat 19% Flat Tax & F-2-7 Visa Points, Korean Tax/Year-End Refund/Gift Tax/ETF Dividend Compounding/Mortgage DSR, Cheongyak/housing, retirement & NHIS, NPS pension, car tax, finance/100M deposit protection, payroll/minimum wage/parental leave, and South Korea inbound travel) by keyword, topic, or language. Returns matching slugs, parameter schemas, baseline results, and URL deep-link templates (&compare=1#tool).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -874,7 +884,7 @@ const RESOURCE_DEFINITIONS = [
   {
     uri: 'haru://llms/ko',
     name: 'Haru Tools Korean Full Directory Index (llms.txt)',
-    description: 'Korean 130-calculator directory index and parameter list across 13 topics + 7 bilingual Playbook Hubs.',
+    description: 'Korean 135-calculator directory index and parameter list across 13 topics + 7 bilingual Playbook Hubs.',
     mimeType: 'text/plain'
   }
 ];

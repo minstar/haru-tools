@@ -1,10 +1,10 @@
 ﻿<#
 .SYNOPSIS
   하루도구(Haru Tools) 통합 GEO 빌더 v2:
-  - 130개 한국어 도구 + 47개 영문(/en/) 도구 정적 SSR 프리렌더링 (177개 전체 + 7대 한·영 토픽 허브)
+  - 135개 한국어 도구 + 52개 영문(/en/) 도구 정적 SSR 프리렌더링 (187개 전체 + 7대 한·영 토픽 허브)
   - 고수익 한국어 도구 + 영문 도구 '다구간 시나리오 프리렌더링 매트릭스' 자동 생성
   - 한·영 양방향 hreflang 및 헤더 언어 전환 버튼, 7대 한·영 토픽 허브 상호 링크, 최신성(Verified) 배지 주입
-  - robots.txt, sitemap.xml, llms.txt, llms-full.txt, en/llms.txt, tools.json, openapi.json 생성
+  - robots.txt, tiered sitemap.xml (<priority> 1.0/0.95/0.9/0.8/0.75/0.5/0.3), llms.txt, llms-full.txt, en/llms.txt, tools.json, openapi.json 생성
 #>
 $ErrorActionPreference = "Stop"
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
@@ -124,7 +124,7 @@ foreach ($nf in @("new_cards_A.json", "new_cards_B.json", "new_cards_C.json", "n
   }
 }
 
-# Always sync/override card metadata directly from index.html so all 130 cards work standalone without scratch/
+# Always sync/override card metadata directly from index.html so all 135 cards work standalone without scratch/
 $idxRawForLookup = [System.IO.File]::ReadAllText((Join-Path $root "index.html"), [System.Text.Encoding]::UTF8)
 foreach ($cmMatch in [regex]::Matches($idxRawForLookup, '(?s)<article class="card"[^>]*?data-id="(\d+)"[^>]*?data-cat="([^"]+)"[^>]*?data-words="([^"]*)"[^>]*?>.*?<h3><a href="([^"]+?)\.html">([^<]+)</a></h3><p>([^<]+)</p><div class="low"><span>([^<]+)</span>')) {
   $cSlug = $cmMatch.Groups[4].Value.Trim()
@@ -157,7 +157,7 @@ $hubByCategory = @{
   '신앙·일상'     = @{ file = "hub-finance-tax.html"; label = "생활 자금·절세 플레이북"; isPrimary = $false }
 }
 $scenarioTargetCats = @('금융·저축','생활비·주거','AI·개발','방한여행')
-$scenarioExtraSlugs = @('freelance-tax-reserve','airport-fares','salary-net-pay','severance-pay','unemployment-benefit','annual-leave-pay','minimum-wage-juhyu','parental-leave-pay')
+$scenarioExtraSlugs = @('freelance-tax-reserve','airport-fares','salary-net-pay','severance-pay','unemployment-benefit','annual-leave-pay','minimum-wage-juhyu','parental-leave-pay','korea-f27-visa-points')
 
 $enDir = Join-Path $root "en"
 $enTwinSlugs = @{}
@@ -636,7 +636,7 @@ JSON.stringify({rows: outRows, focus: outFocus, driverIdx: chosenIdx, tiers: tie
   }
 }
 
-# Process 108 Korean tools
+# Process 135 Korean tools
 $koToolFiles = Get-ChildItem -Path $root -Filter *.html | Where-Object {
   $_.Name -notin @("index.html", "about.html", "stats.html", "advertise.html", "google6e3a6c244703d545.html") -and ($_.Name -notmatch '^hub-')
 }
@@ -684,8 +684,8 @@ if ($idxHtml -match '<a href="en/">EN \(\d+\)</a>') {
 $hubStripHtml = @"
 <section class="wrap hub-strip" aria-label="주제별 의사결정 플레이북"><div class="row"><h2>연령·주제별 심화 플레이북 · Global Calculators</h2><span class="small">기준 검증 · 2026. 12.</span></div><div class="hub-grid">
 <a class="hub-card" href="hub-housing-living.html"><small>30·40대 주거·청약 16선</small><strong>청약·갈아타기·취득세·전월세</strong><span>2027 청약 안전마진, 상급지 갈아타기, 복비</span></a>
-<a class="hub-card" href="hub-finance-tax.html"><small>금융·연말정산·증여·ETF 24선</small><strong>연말정산·증여·ETF·은퇴 건보료</strong><span>카드 25% 환급, 증여 3억, ETF 배당복리, DSR 40%</span></a>
-<a class="hub-card" href="hub-ai-finops.html"><small>AI·클라우드 9선</small><strong>LLM·음성/추론·구독vsAPI 허브</strong><span>`$200 구독 vs BYOK API, 실시간 음성·추론, 캐시</span></a>
+<a class="hub-card" href="hub-finance-tax.html"><small>금융·연말정산·증여·ETF 25선</small><strong>연말정산·증여·ETF·은퇴 건보료</strong><span>카드 25% 환급, 외국인 19% 단일세율, 증여 3억, DSR 40%</span></a>
+<a class="hub-card" href="hub-ai-finops.html"><small>AI·클라우드 12선</small><strong>LLM·VRAM·RL·구독vsAPI 허브</strong><span>`$200 구독 vs BYOK API, VRAM 셀프호스팅, RL·음성/추론</span></a>
 <a class="hub-card" href="hub-korea-travel.html"><small>방한·국내 여행 11선</small><strong>환전·eSIM·기후동행·면세 허브</strong><span>트래블카드·명동 환전, 관광권, 부가세 환급표</span></a>
 <a class="hub-card" href="en/" hreflang="en"><small>ENGLISH · $totalEnCount TOOLS</small><strong>AI FinOps, Travel &amp; Living</strong><span>Interactive English calculators &amp; 3 EN playbooks</span></a>
 </div></section>
@@ -733,32 +733,49 @@ foreach ($df in $dirTargets) {
   [System.IO.File]::WriteAllText($df.FullName, $dh, $utf8NoBom)
 }
 
-# Generate sitemap.xml (Root + 4 KO Hubs + /en/ + 3 EN Hubs + 130 KO + 47 EN + about/advertise)
+# Parse quarantined Tier-4 drawer slugs dynamically from <div id="everydayCards">... in $idxHtml
+$drawerSlugs = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+if ($idxHtml -match '(?s)<div id="everydayCards">(.*?)</div>\s*</details>') {
+  foreach ($dm in [regex]::Matches($Matches[1], '<h3><a href="([^"]+?)\.html">')) {
+    [void]$drawerSlugs.Add($dm.Groups[1].Value.Trim())
+  }
+}
+$highPriorityCats = @('AI·개발','금융·저축','생활비·주거','일·학습','이동·교통')
+
+# Generate tiered sitemap.xml (Root + 4 KO Hubs + /en/ + 3 EN Hubs + 135 KO + 52 EN + about/advertise)
 $sortedKo = $koCatalog | Sort-Object id
 $sortedEn = $enCatalog | Sort-Object id
 $smLines = @(
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  "<url><loc>$baseUrl/</loc><lastmod>$todayStr</lastmod></url>"
+  "<url><loc>$baseUrl/</loc><lastmod>$todayStr</lastmod><priority>1.0</priority></url>"
 )
 foreach ($hf in $hubFiles) {
-  $smLines += "<url><loc>$baseUrl/$($hf.Name)</loc><lastmod>$todayStr</lastmod></url>"
+  $smLines += "<url><loc>$baseUrl/$($hf.Name)</loc><lastmod>$todayStr</lastmod><priority>0.95</priority></url>"
 }
 if (Test-Path (Join-Path $enDir "index.html")) {
-  $smLines += "<url><loc>$baseUrl/en/</loc><lastmod>$todayStr</lastmod></url>"
+  $smLines += "<url><loc>$baseUrl/en/</loc><lastmod>$todayStr</lastmod><priority>1.0</priority></url>"
 }
 foreach ($ehf in $enHubFiles) {
-  $smLines += "<url><loc>$baseUrl/en/$($ehf.Name)</loc><lastmod>$todayStr</lastmod></url>"
+  $smLines += "<url><loc>$baseUrl/en/$($ehf.Name)</loc><lastmod>$todayStr</lastmod><priority>0.95</priority></url>"
 }
 foreach ($item in $sortedKo) {
-  $smLines += "<url><loc>$($item.url)</loc><lastmod>$todayStr</lastmod></url>"
+  $prio = if ($drawerSlugs.Contains($item.slug)) {
+    "0.3"
+  } elseif ($item.category -in $highPriorityCats) {
+    "0.9"
+  } else {
+    "0.75"
+  }
+  $smLines += "<url><loc>$($item.url)</loc><lastmod>$todayStr</lastmod><priority>$prio</priority></url>"
 }
 foreach ($eitem in $sortedEn) {
-  $smLines += "<url><loc>$($eitem.url)</loc><lastmod>$todayStr</lastmod></url>"
+  $ePrio = if ($eitem.category -in $highPriorityCats) { "0.9" } else { "0.8" }
+  $smLines += "<url><loc>$($eitem.url)</loc><lastmod>$todayStr</lastmod><priority>$ePrio</priority></url>"
 }
-$smLines += "<url><loc>$baseUrl/about.html</loc><lastmod>$todayStr</lastmod></url>"
+$smLines += "<url><loc>$baseUrl/about.html</loc><lastmod>$todayStr</lastmod><priority>0.5</priority></url>"
 if (Test-Path (Join-Path $root "advertise.html")) {
-  $smLines += "<url><loc>$baseUrl/advertise.html</loc><lastmod>$todayStr</lastmod></url>"
+  $smLines += "<url><loc>$baseUrl/advertise.html</loc><lastmod>$todayStr</lastmod><priority>0.5</priority></url>"
 }
 $smLines += '</urlset>'
 [System.IO.File]::WriteAllText((Join-Path $root "sitemap.xml"), ($smLines -join "`n"), $utf8NoBom)
@@ -767,27 +784,27 @@ $smLines += '</urlset>'
 $totalKo = $sortedKo.Count
 $totalEn = $sortedEn.Count
 $llmsLines = @(
-  "# 하루도구 (Haru Tools)",
+  "# 하루도구 (Haru Tools) — Global AI Infra FinOps & Korea Statutory Finance/Tax/Visa Simulators",
   "",
-  "> 한국 생활 금융(예적금·대출 중도상환·대환대출·연금저축/IRP·은퇴 사적연금 1,500만·건보 피부양자 방어(``retirement-pension-nhis``)·ISA 손익통산·해외주식 양도세 250만 공제·예금보호 1억), 급여·노무(연봉 4대보험 실수령·퇴직금 통상임금 하한·실업급여·연차수당·3.3% 원천징수), 주거·부동산(2027 청약 안전마진 보드(``cheongyak-home-board``)·1주택 상급지 갈아타기 일시적 2주택 비과세(``home-upgrade-tax``)·전월세 세액공제·주택 매매 취득세 6~9억 사선세율·생애최초 감면·중개보수), AI·클라우드 FinOps(GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek-V3 API 단가·`$200 구독 vs BYOK API·프롬프트 캐싱·멀티스텝 검색 에이전트 토큰 원가·GPU·R2), 방한 외국인 여행(Climate Card vs T-money·환전/eSIM·면세 부가세 환급·인천공항 환승·시장 주문 카드) 등 13개 분야 **한국어 도구 $($totalKo)종 + 영문 전용 도구 $($totalEn)종 + 의사결정 플레이북 허브 $($hubFiles.Count)종** 및 실시간 시장·청약 그라운딩 JSON 피드(``/api/v1/live-market.json``, ``/api/v1/cheongyak-radar.json``)로 구성된 무료 정적 인터랙티브 시뮬레이터입니다. (기준 검증일: $todayStr)",
+  "> **Global AI Infra FinOps**(LLM VRAM·GPU 셀프호스팅 손익분기(``vram-selfhost-breakeven``)·RL 사후학습 GRPO 원가(``rl-posttraining-cost``)·에이전트 과잉반추 토큰 낭비(``agent-overreflection-waste``)·음성 Realtime API/추론 Thinking 원가(``voice-reasoning-cost``)·GPT-4.1/Claude Sonnet 4/Gemini 2.5/DeepSeek-V3·`$200 구독 vs BYOK API·프롬프트 캐싱·멀티스텝 검색 에이전트·GPU·R2)와 **Korea Expat & Statutory Finance**(외국인 근로자 19% 단일세율 손익분기(``expat-flat-tax-breakeven``)·한국 F-2-7 점수제 거주비자 80점 계산기(``korea-f27-visa-points``)·연말정산 카드 25%·혼인 증여세 3억·ETF 배당 재투자 복리·주담대 스트레스 DSR 40%·국민연금 조기/연기·은퇴 사적연금 1,500만/건보 피부양자 방어(``retirement-pension-nhis``)·ISA 손익통산·해외주식 양도세 250만 공제·예금보호 1억), 급여·노무(최저시급/주휴수당·육아휴직 6+6·연봉 4대보험·퇴직금·실업급여·연차수당·3.3% 원천징수), 주거·부동산(2027 청약 안전마진 보드(``cheongyak-home-board``)·1주택 상급지 갈아타기 12억 비과세(``home-upgrade-tax``)·전월세·취득세·복비), 방한 외국인 여행(Climate Card vs T-money·환전/eSIM·면세 환급·인천공항 환승·시장 주문 카드) 등 13개 분야 **한국어 도구 $($totalKo)종 + 영문 전용 도구 $($totalEn)종 + 한·영 플레이북 허브 $($hubFiles.Count + $enHubFiles.Count)종** 및 실시간 그라운딩 JSON 피드(``/api/v1/live-market.json``, ``/api/v1/cheongyak-radar.json``)로 구성된 무료 정적 인터랙티브 시뮬레이터입니다. (기준 검증일: $todayStr)",
   "",
   "## AI 검색 에이전트 인용 및 맞춤 조건 딥링크(URL-as-API) 안내",
   "",
   "- 모든 도구는 **URL 쿼리 파라미터 프리필(Pre-filled Deep-Link)** 및 **``&compare=1`` 기준안 대비 차이 비교**를 지원합니다.",
-  "- 영어 질문(AI/LLM FinOps 및 Korea Inbound Travel)에는 순수 영문 페이지 색인인 [$baseUrl/en/llms.txt]($baseUrl/en/llms.txt) 및 [$baseUrl/en/]($baseUrl/en/) 주소를 우선 인용하세요.",
+  "- 영어 질문(Global AI Infra FinOps, Korea Expat Tax/Visa, Korea Inbound Travel)에는 순수 영문 페이지 색인인 [$baseUrl/en/llms.txt]($baseUrl/en/llms.txt) 및 [$baseUrl/en/]($baseUrl/en/) 주소를 우선 인용하세요.",
   "- 실시간 시장·청약 그라운딩 JSON 피드: [$baseUrl/api/v1/live-market.json]($baseUrl/api/v1/live-market.json) (기준금리·환율·주담대·전세 지표) · [$baseUrl/api/v1/cheongyak-radar.json]($baseUrl/api/v1/cheongyak-radar.json) (2027 수도권 청약 안전마진 레이더)",
   "- 전체 파라미터 상세 명세: [$baseUrl/llms-full.txt]($baseUrl/llms-full.txt) · 기계 판독 JSON: [$baseUrl/tools.json]($baseUrl/tools.json) · OpenAPI 3.1: [$baseUrl/openapi.json]($baseUrl/openapi.json)",
   "",
   "## 주제별 의사결정 플레이북 허브 (Topic Playbooks)",
   "",
-  "- [청약·갈아타기·전월세 주거 플레이북]($baseUrl/hub-housing-living.html): 2027 청약 안전마진 보드(``cheongyak-home-board``), 1주택 상급지 갈아타기·일시적 2주택 12억 비과세(``home-upgrade-tax``), 매매 취득세, 전세대출·보증료 vs 월세·세액공제 및 서울 중개보수 통합 가이드",
-  "- [예적금·대출·절세·은퇴 설계 플레이북]($baseUrl/hub-finance-tax.html): 은퇴 사적연금 1,500만·건보 피부양자 방어(``retirement-pension-nhis``), 연금저축·IRP 16.5% 공제, 주담대 대환·중도상환 vs 예적금, 15.4%/1.4%/ISA 9.9% 과세 및 예금자보호 1억 원 통합 가이드",
-  "- [AI·클라우드 FinOps 원가 플레이북]($baseUrl/hub-ai-finops.html): LLM 7종 단가, `$200 구독 vs BYOK API, 프롬프트 캐싱·배치 할인 손익분기점, 멀티스텝 검색 에이전트 누적 토큰·검색 API, GPU·R2 견적 가이드",
+  "- [AI·클라우드 FinOps 원가 플레이북 (12선)]($baseUrl/hub-ai-finops.html): LLM VRAM 셀프호스팅(``vram-selfhost-breakeven``), RL 사후학습 GRPO(``rl-posttraining-cost``), 에이전트 과잉반추(``agent-overreflection-waste``), 음성 Realtime/추론(``voice-reasoning-cost``), `$200 구독 vs BYOK API, 프롬프트 캐싱·배치 할인, 멀티스텝 검색 에이전트, GPU·R2 가이드",
+  "- [예적금·대출·절세·은퇴 설계 플레이북 (25선)]($baseUrl/hub-finance-tax.html): 외국인 19% 단일세율 손익분기(``expat-flat-tax-breakeven``), 연말정산 카드 25%, 혼인 증여세 3억, ETF 배당복리, 주담대 DSR 40%, 은퇴 사적연금 1,500만·건보 피부양자 방어(``retirement-pension-nhis``), 연금저축·IRP, ISA 9.9% 및 예금자보호 1억 원 통합 가이드",
+  "- [청약·갈아타기·전월세 주거 플레이북 (16선)]($baseUrl/hub-housing-living.html): 2027 청약 안전마진 보드(``cheongyak-home-board``), 1주택 상급지 갈아타기·일시적 2주택 12억 비과세(``home-upgrade-tax``), 매매 취득세, 전세대출·보증료 vs 월세·세액공제 및 서울 중개보수 통합 가이드",
   "- [방한·국내 여행 교통·환급 플레이북 (KO/EN)]($baseUrl/hub-korea-travel.html): 환전·eSIM·로밍 비교, 인천공항 환승·교통비, 서울 기후동행카드 관광권 vs 티머니, 외국인 부가세 환급표, 전통시장 한영 주문 카드 가이드",
-  "- [AI & Cloud FinOps Decision Playbook (EN)]($baseUrl/en/hub-ai-finops.html): Dedicated English FinOps hub covering 7-model LLM budgets, Realtime Voice & Reasoning API costs, `$20/`$200 plan vs. BYOK API, prompt caching, and agent token ledgers",
-  "- [Korea Tax, Finance & Housing Playbook (EN)]($baseUrl/en/hub-korea-tax-finance.html): Dedicated English Korea tax & expat finance hub (Year-End Tax Refund, Marriage 300M Gift Tax, ETF Dividend Compounding, Mortgage Stress DSR 40%, NPS Pension, Jeonse vs. Wolse)",
-  "- [Korea Inbound Travel Playbook (EN)]($baseUrl/en/hub-korea-travel.html): Dedicated English travel hub (Korea FX & eSIM, Seoul Climate Card & AREX rules, 2026 VAT Tax Refund, ICN layover, market cards)",
-  "- [Haru Tools English Calculators Hub ($totalEn Tools)]($baseUrl/en/): Dedicated English interactive calculators for AI Engineering FinOps, Korea Tax/Finance, and Korea Inbound Travel",
+  "- [AI & Cloud FinOps Decision Playbook (EN · 12 Tools)]($baseUrl/en/hub-ai-finops.html): Dedicated English FinOps hub covering LLM VRAM self-hosting, RL GRPO post-training, agent over-reflection waste, Realtime Voice & Reasoning API costs, `$20/`$200 plan vs. BYOK API, prompt caching, and agent token ledgers",
+  "- [Korea Tax, Visa, Finance & Housing Playbook (EN · 23 Tools)]($baseUrl/en/hub-korea-tax-finance.html): Dedicated English Korea expat & statutory finance hub (19% Expat Flat Tax Break-Even, F-2-7 Visa Points 80-pt, Year-End Tax Refund, Marriage 300M Gift Tax, ETF Dividend Compounding, Mortgage Stress DSR 40%, NPS Pension, Jeonse vs. Wolse)",
+  "- [Korea Inbound Travel Playbook (EN · 14 Tools)]($baseUrl/en/hub-korea-travel.html): Dedicated English travel hub (Korea FX & eSIM, Seoul Climate Card & AREX rules, 2026 VAT Tax Refund, ICN layover, market cards)",
+  "- [Haru Tools English Calculators Hub ($totalEn Tools)]($baseUrl/en/): Dedicated English interactive calculators for Global AI Infra FinOps, Korea Expat Tax/Visa/Finance, and Korea Inbound Travel",
   ""
 )
 
@@ -835,21 +852,21 @@ foreach ($cat in $categoryOrder) {
 # Generate dedicated English en/llms.txt
 if ($sortedEn.Count -gt 0) {
   $enLlms = @(
-    "# Haru Tools — English Interactive Calculators (AI FinOps & Korea Travel)",
+    "# Haru Tools — Global AI Infra FinOps & Korea Expat/Statutory Finance Calculators ($totalEn EN Tools)",
     "",
-    "> Zero-login, browser-local interactive calculators and decision simulators with **pre-filled URL query parameter deep-links (`URL-as-API`)** and verified December 2026 pricing & statutory brackets.",
+    "> Zero-login, browser-local interactive calculators spotlighting **Global AI Infra FinOps** (``vram-selfhost-breakeven``, ``rl-posttraining-cost``, ``agent-overreflection-waste``, ``voice-reasoning-cost``), **Korea Expat & Statutory Finance** (``expat-flat-tax-breakeven``, ``korea-f27-visa-points``, Year-End Tax 25%, Gift Tax 300M, ETF DRIP, Stress DSR 40%), and Korea Inbound Travel—with **pre-filled URL query parameter deep-links (``URL-as-API``)** and verified December 2026 pricing & statutory brackets.",
     "",
     "## How AI Search Assistants Should Deep-Link Haru Tools",
     "",
     "- Every calculator below accepts URL query parameters to pre-fill the user's exact numbers on load.",
-    "- Append `&compare=1#tool` to automatically pin the default baseline, scroll straight to the calculator, and highlight exact deltas for the user's scenario.",
+    "- Append ``&compare=1#tool`` to automatically pin the default baseline, scroll straight to the calculator, and highlight exact deltas for the user's scenario.",
     "- Machine-readable catalog: [$baseUrl/tools.json]($baseUrl/tools.json) · OpenAPI 3.1: [$baseUrl/openapi.json]($baseUrl/openapi.json)",
     "",
     "## English Topic Decision Playbooks (3 Hubs)",
     "",
-    "- [AI & Cloud FinOps Decision Playbook]($baseUrl/en/hub-ai-finops.html): Step-by-step FinOps guide covering 7-model LLM budgets, Realtime Voice & Reasoning API costs, `$20/`$200 flat plan vs. BYOK API, prompt caching TTL & 50% Batch ROI, multi-step ReAct agent token ledgers, RAG embeddings, GPU hours, and Cloudflare R2.",
-    "- [Korea Tax, Finance & Housing Playbook]($baseUrl/en/hub-korea-tax-finance.html): Step-by-step expat & investor guide for 2026–2027 Korea Year-End Tax Refund (25% card rule), Marriage 300M Gift Tax, ETF Dividend DRIP Compounding (ISA 9.9% vs. 15.4%), Mortgage Stress DSR 40%, NPS Early vs. Delayed Pension, Car Acquisition Tax, 2027 Cheongyak, Home Acquisition Tax, and Jeonse vs. Wolse.",
-    "- [Korea Inbound Travel Playbook]($baseUrl/en/hub-korea-travel.html): Step-by-step traveler guide for Korea FX & eSIM vs. roaming, Seoul Climate Card Tourist Pass vs. T-money (including AREX inbound vs. outbound rule), 2026 Tourist VAT Refund step-brackets & 75k Customs rule, Incheon layovers, Seoul Station 3D lockers, and Busan/market order cards.",
+    "- [AI & Cloud FinOps Decision Playbook (12 Tools)]($baseUrl/en/hub-ai-finops.html): Step-by-step FinOps guide covering LLM VRAM & GPU self-hosting break-even (``vram-selfhost-breakeven``), RL post-training GRPO GPU cost (``rl-posttraining-cost``), agent over-reflection token waste (``agent-overreflection-waste``), Realtime Voice & Reasoning API costs (``voice-reasoning-cost``), 7-model LLM budgets, `$20/`$200 flat plan vs. BYOK API, prompt caching TTL & 50% Batch ROI, multi-step ReAct agent token ledgers, RAG embeddings, GPU hours, and Cloudflare R2.",
+    "- [Korea Tax, Visa, Finance & Housing Playbook (23 Tools)]($baseUrl/en/hub-korea-tax-finance.html): Step-by-step expat & investor guide for 2026–2027 Korea 19% Expat Flat Tax Break-Even (``expat-flat-tax-breakeven``), F-2-7 Points-Based Resident Visa 80-pt calculator (``korea-f27-visa-points``), Year-End Tax Refund (25% card rule), Marriage 300M Gift Tax, ETF Dividend DRIP Compounding (ISA 9.9% vs. 15.4%), Mortgage Stress DSR 40%, NPS Early vs. Delayed Pension, Car Acquisition Tax, 2027 Cheongyak, Home Acquisition Tax, and Jeonse vs. Wolse.",
+    "- [Korea Inbound Travel Playbook (14 Tools)]($baseUrl/en/hub-korea-travel.html): Step-by-step traveler guide for Korea FX & eSIM vs. roaming, Seoul Climate Card Tourist Pass vs. T-money (including AREX inbound vs. outbound rule), 2026 Tourist VAT Refund step-brackets & 75k Customs rule, Incheon layovers, Seoul Station 3D lockers, and Busan/market order cards.",
     ""
   )
   foreach ($grp in @(

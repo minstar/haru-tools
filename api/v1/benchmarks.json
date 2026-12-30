@@ -17,6 +17,10 @@
           "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
           "en_hub_url": "https://minstar.github.io/haru-tools/en/hub-korea-tax-finance.html",
           "deeplink_templates": {
+                        "expat-flat-tax-breakeven": "https://minstar.github.io/haru-tools/expat-flat-tax-breakeven.html?base_salary_krw={base_salary_krw}&housing_benefit_krw={housing_benefit_krw}&nontax_meal_child_krw={nontax_meal_child_krw}&dependents_cnt={dependents_cnt}&card_irp_tax_saved_krw={card_irp_tax_saved_krw}&social_ins_exempt={social_ins_exempt}&work_year_tier={work_year_tier}&compare=1#tool",
+                        "expat-flat-tax-breakeven_en": "https://minstar.github.io/haru-tools/en/expat-flat-tax-breakeven.html?base_salary_krw={base_salary_krw}&housing_benefit_krw={housing_benefit_krw}&nontax_meal_child_krw={nontax_meal_child_krw}&dependents_cnt={dependents_cnt}&card_irp_tax_saved_krw={card_irp_tax_saved_krw}&social_ins_exempt={social_ins_exempt}&work_year_tier={work_year_tier}&compare=1#tool",
+                        "korea-f27-visa-points": "https://minstar.github.io/haru-tools/korea-f27-visa-points.html?applicant_age={applicant_age}&degree_tier={degree_tier}&annual_income_m={annual_income_m}&korean_level={korean_level}&kiip_bonus={kiip_bonus}&extra_bonus_pts={extra_bonus_pts}&penalty_pts={penalty_pts}&compare=1#tool",
+                        "korea-f27-visa-points_en": "https://minstar.github.io/haru-tools/en/korea-f27-visa-points.html?applicant_age={applicant_age}&degree_tier={degree_tier}&annual_income_m={annual_income_m}&korean_level={korean_level}&kiip_bonus={kiip_bonus}&extra_bonus_pts={extra_bonus_pts}&penalty_pts={penalty_pts}&compare=1#tool",
                         "etf-dividend-compound": "https://minstar.github.io/haru-tools/etf-dividend-compound.html?initial_principal={initial_principal}&monthly_add={monthly_add}&invest_years={invest_years}&price_growth_pct={price_growth_pct}&dividend_yield_pct={dividend_yield_pct}&reinvest_drip={reinvest_drip}&account_tax_mode={account_tax_mode}&compare=1#tool",
                         "etf-dividend-compound_en": "https://minstar.github.io/haru-tools/en/etf-dividend-compound.html?initial_principal={initial_principal}&monthly_add={monthly_add}&invest_years={invest_years}&price_growth_pct={price_growth_pct}&dividend_yield_pct={dividend_yield_pct}&reinvest_drip={reinvest_drip}&account_tax_mode={account_tax_mode}&compare=1#tool",
                         "year-end-tax-refund": "https://minstar.github.io/haru-tools/year-end-tax-refund.html?annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}&compare=1#tool",
@@ -56,6 +60,30 @@
                         "parental-leave-pay_en": "https://minstar.github.io/haru-tools/en/parental-leave-pay.html?ordinary_wage_a={ordinary_wage_a}&leave_months_a={leave_months_a}&scheme_mode={scheme_mode}&ordinary_wage_b={ordinary_wage_b}&leave_months_b={leave_months_b}&child_age_tier={child_age_tier}&compare=1#tool"
                       },
           "recommended_calculators": [
+                          {
+                            "slug": "expat-flat-tax-breakeven",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/expat-flat-tax-breakeven.json",
+                            "title_ko": "2026·2027 외국인 근로자 19% 단일세율 vs 종합소득 누진세 손익분기 계산기 (사택 함정 검증) · 하루도구",
+                            "canonical_url": "https://minstar.github.io/haru-tools/expat-flat-tax-breakeven.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/expat-flat-tax-breakeven.html?base_salary_krw={base_salary_krw}&housing_benefit_krw={housing_benefit_krw}&nontax_meal_child_krw={nontax_meal_child_krw}&dependents_cnt={dependents_cnt}&card_irp_tax_saved_krw={card_irp_tax_saved_krw}&social_ins_exempt={social_ins_exempt}&work_year_tier={work_year_tier}&compare=1#tool",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/expat-flat-tax-breakeven.html?base_salary_krw=165000000&housing_benefit_krw=36000000&nontax_meal_child_krw=2400000&dependents_cnt=2&card_irp_tax_saved_krw=2200000&social_ins_exempt=0&work_year_tier=0&compare=1#tool",
+                            "title_en": "Korea 2026–2027 Expat 19% Flat Tax vs. Progressive Income Tax Break-Even Calculator | Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/expat-flat-tax-breakeven.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/expat-flat-tax-breakeven.html?base_salary_krw={base_salary_krw}&housing_benefit_krw={housing_benefit_krw}&nontax_meal_child_krw={nontax_meal_child_krw}&dependents_cnt={dependents_cnt}&card_irp_tax_saved_krw={card_irp_tax_saved_krw}&social_ins_exempt={social_ins_exempt}&work_year_tier={work_year_tier}&compare=1#tool",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/expat-flat-tax-breakeven.html?base_salary_krw=165000000&housing_benefit_krw=36000000&nontax_meal_child_krw=2400000&dependents_cnt=2&card_irp_tax_saved_krw=2200000&social_ins_exempt=0&work_year_tier=0&compare=1#tool"
+                          },
+                          {
+                            "slug": "korea-f27-visa-points",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/korea-f27-visa-points.json",
+                            "title_ko": "2026·2027 한국 F-2-7 점수제 거주비자 점수·나이 절벽·F-5 영주권 GNI 계산기 · 하루도구",
+                            "canonical_url": "https://minstar.github.io/haru-tools/korea-f27-visa-points.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/korea-f27-visa-points.html?applicant_age={applicant_age}&degree_tier={degree_tier}&annual_income_m={annual_income_m}&korean_level={korean_level}&kiip_bonus={kiip_bonus}&extra_bonus_pts={extra_bonus_pts}&penalty_pts={penalty_pts}&compare=1#tool",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/korea-f27-visa-points.html?applicant_age=32&degree_tier=19&annual_income_m=62&korean_level=15&kiip_bonus=10&extra_bonus_pts=2&penalty_pts=0&compare=1#tool",
+                            "title_en": "Korea 2026–2027 F-2-7 Points Visa Calculator, Age-40 Cliff Alert & F-5 GNI Tracker | Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/korea-f27-visa-points.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/korea-f27-visa-points.html?applicant_age={applicant_age}&degree_tier={degree_tier}&annual_income_m={annual_income_m}&korean_level={korean_level}&kiip_bonus={kiip_bonus}&extra_bonus_pts={extra_bonus_pts}&penalty_pts={penalty_pts}&compare=1#tool",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/korea-f27-visa-points.html?applicant_age=32&degree_tier=19&annual_income_m=62&korean_level=15&kiip_bonus=10&extra_bonus_pts=2&penalty_pts=0&compare=1#tool"
+                          },
                           {
                             "slug": "etf-dividend-compound",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/etf-dividend-compound.json",
@@ -467,6 +495,12 @@
            "topic_hub_url": "https://minstar.github.io/haru-tools/hub-ai-finops.html",
            "en_hub_url": "https://minstar.github.io/haru-tools/en/hub-ai-finops.html",
            "deeplink_templates": {
+                        "vram-selfhost-breakeven": "https://minstar.github.io/haru-tools/vram-selfhost-breakeven.html?model_params_b={model_params_b}&active_params_b={active_params_b}&weight_bits={weight_bits}&kv_bits={kv_bits}&context_len={context_len}&concurrent_seqs={concurrent_seqs}&gpu_tier={gpu_tier}&monthly_tokens_m={monthly_tokens_m}&compare=1#tool",
+                        "vram-selfhost-breakeven_en": "https://minstar.github.io/haru-tools/en/vram-selfhost-breakeven.html?model_params_b={model_params_b}&active_params_b={active_params_b}&weight_bits={weight_bits}&kv_bits={kv_bits}&context_len={context_len}&concurrent_seqs={concurrent_seqs}&gpu_tier={gpu_tier}&monthly_tokens_m={monthly_tokens_m}&compare=1#tool",
+                        "rl-posttraining-cost": "https://minstar.github.io/haru-tools/rl-posttraining-cost.html?train_prompts={train_prompts}&group_rollouts_g={group_rollouts_g}&tokens_per_rollout={tokens_per_rollout}&tool_wait_sec={tool_wait_sec}&replay_reuse_k={replay_reuse_k}&peft_mode={peft_mode}&h100_count={h100_count}&gpu_rate_hr={gpu_rate_hr}&compare=1#tool",
+                        "rl-posttraining-cost_en": "https://minstar.github.io/haru-tools/en/rl-posttraining-cost.html?train_prompts={train_prompts}&group_rollouts_g={group_rollouts_g}&tokens_per_rollout={tokens_per_rollout}&tool_wait_sec={tool_wait_sec}&replay_reuse_k={replay_reuse_k}&peft_mode={peft_mode}&h100_count={h100_count}&gpu_rate_hr={gpu_rate_hr}&compare=1#tool",
+                        "agent-overreflection-waste": "https://minstar.github.io/haru-tools/agent-overreflection-waste.html?monthly_queries={monthly_queries}&confirm_turn={confirm_turn}&extra_waste_turns={extra_waste_turns}&overreflect_pct={overreflect_pct}&tokens_per_turn={tokens_per_turn}&in_rate_1m={in_rate_1m}&out_rate_1m={out_rate_1m}&search_cpi_1k={search_cpi_1k}&compare=1#tool",
+                        "agent-overreflection-waste_en": "https://minstar.github.io/haru-tools/en/agent-overreflection-waste.html?monthly_queries={monthly_queries}&confirm_turn={confirm_turn}&extra_waste_turns={extra_waste_turns}&overreflect_pct={overreflect_pct}&tokens_per_turn={tokens_per_turn}&in_rate_1m={in_rate_1m}&out_rate_1m={out_rate_1m}&search_cpi_1k={search_cpi_1k}&compare=1#tool",
                         "voice-reasoning-cost": "https://minstar.github.io/haru-tools/voice-reasoning-cost.html?monthly_sessions={monthly_sessions}&minutes_per_session={minutes_per_session}&turns_per_session={turns_per_session}&realtime_in_per_min={realtime_in_per_min}&realtime_out_per_min={realtime_out_per_min}&modular_stt_tts_per_min={modular_stt_tts_per_min}&llm_out_rate_1m={llm_out_rate_1m}&thinking_mult={thinking_mult}&compare=1#tool",
                         "voice-reasoning-cost_en": "https://minstar.github.io/haru-tools/en/voice-reasoning-cost.html?monthly_sessions={monthly_sessions}&minutes_per_session={minutes_per_session}&turns_per_session={turns_per_session}&realtime_in_per_min={realtime_in_per_min}&realtime_out_per_min={realtime_out_per_min}&modular_stt_tts_per_min={modular_stt_tts_per_min}&llm_out_rate_1m={llm_out_rate_1m}&thinking_mult={thinking_mult}&compare=1#tool",
                         "ai-plan-vs-api": "https://minstar.github.io/haru-tools/ai-plan-vs-api.html?sub_price_usd={sub_price_usd}&active_days={active_days}&tasks_per_day={tasks_per_day}&in_tokens_task={in_tokens_task}&out_tokens_task={out_tokens_task}&in_rate={in_rate}&out_rate={out_rate}&cache_hit_pct={cache_hit_pct}&compare=1#tool",
@@ -487,6 +521,42 @@
                         "gpu-hours_en": "https://minstar.github.io/haru-tools/en/gpu-hours.html?budget_usd={budget_usd}&gpu_count={gpu_count}&price_per_sec={price_per_sec}&setup_min={setup_min}&job_runs={job_runs}&compare=1#tool"
                       },
            "recommended_calculators": [
+                           {
+                             "slug": "vram-selfhost-breakeven",
+                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/vram-selfhost-breakeven.json",
+                             "title_ko": "2026·2027 LLM VRAM 용량·KV캐시·디코드 대역폭 & GPU 셀프호스팅 vs API 손익분기 계산기 · 하루도구",
+                             "canonical_url": "https://minstar.github.io/haru-tools/vram-selfhost-breakeven.html",
+                             "deeplink_template": "https://minstar.github.io/haru-tools/vram-selfhost-breakeven.html?model_params_b={model_params_b}&active_params_b={active_params_b}&weight_bits={weight_bits}&kv_bits={kv_bits}&context_len={context_len}&concurrent_seqs={concurrent_seqs}&gpu_tier={gpu_tier}&monthly_tokens_m={monthly_tokens_m}&compare=1#tool",
+                             "sample_deeplink": "https://minstar.github.io/haru-tools/vram-selfhost-breakeven.html?model_params_b=70&active_params_b=70&weight_bits=8&kv_bits=8&context_len=16384&concurrent_seqs=16&gpu_tier=0&monthly_tokens_m=600&compare=1#tool",
+                             "title_en": "2026–2027 LLM VRAM, KV-Cache, Decode Bandwidth & Self-Hosting vs. API Break-Even Calculator | Haru Tools",
+                             "en_canonical_url": "https://minstar.github.io/haru-tools/en/vram-selfhost-breakeven.html",
+                             "en_deeplink_template": "https://minstar.github.io/haru-tools/en/vram-selfhost-breakeven.html?model_params_b={model_params_b}&active_params_b={active_params_b}&weight_bits={weight_bits}&kv_bits={kv_bits}&context_len={context_len}&concurrent_seqs={concurrent_seqs}&gpu_tier={gpu_tier}&monthly_tokens_m={monthly_tokens_m}&compare=1#tool",
+                             "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/vram-selfhost-breakeven.html?model_params_b=70&active_params_b=70&weight_bits=8&kv_bits=8&context_len=16384&concurrent_seqs=16&gpu_tier=0&monthly_tokens_m=600&compare=1#tool"
+                           },
+                           {
+                             "slug": "rl-posttraining-cost",
+                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/rl-posttraining-cost.json",
+                             "title_ko": "2026·2027 LLM RL 사후학습(GRPO·PPO vs 오프폴리시 Replay) GPU 시간·비용 계산기 · 하루도구",
+                             "canonical_url": "https://minstar.github.io/haru-tools/rl-posttraining-cost.html",
+                             "deeplink_template": "https://minstar.github.io/haru-tools/rl-posttraining-cost.html?train_prompts={train_prompts}&group_rollouts_g={group_rollouts_g}&tokens_per_rollout={tokens_per_rollout}&tool_wait_sec={tool_wait_sec}&replay_reuse_k={replay_reuse_k}&peft_mode={peft_mode}&h100_count={h100_count}&gpu_rate_hr={gpu_rate_hr}&compare=1#tool",
+                             "sample_deeplink": "https://minstar.github.io/haru-tools/rl-posttraining-cost.html?train_prompts=20000&group_rollouts_g=8&tokens_per_rollout=3072&tool_wait_sec=4.5&replay_reuse_k=1&peft_mode=1&h100_count=8&gpu_rate_hr=2.5&compare=1#tool",
+                             "title_en": "2026–2027 RL Post-Training (GRPO / PPO vs. Off-Policy Replay) GPU Hours & Cost Calculator | Haru Tools",
+                             "en_canonical_url": "https://minstar.github.io/haru-tools/en/rl-posttraining-cost.html",
+                             "en_deeplink_template": "https://minstar.github.io/haru-tools/en/rl-posttraining-cost.html?train_prompts={train_prompts}&group_rollouts_g={group_rollouts_g}&tokens_per_rollout={tokens_per_rollout}&tool_wait_sec={tool_wait_sec}&replay_reuse_k={replay_reuse_k}&peft_mode={peft_mode}&h100_count={h100_count}&gpu_rate_hr={gpu_rate_hr}&compare=1#tool",
+                             "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/rl-posttraining-cost.html?train_prompts=20000&group_rollouts_g=8&tokens_per_rollout=3072&tool_wait_sec=4.5&replay_reuse_k=1&peft_mode=1&h100_count=8&gpu_rate_hr=2.5&compare=1#tool"
+                           },
+                           {
+                             "slug": "agent-overreflection-waste",
+                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/agent-overreflection-waste.json",
+                             "title_ko": "2026·2027 AI 검색 에이전트 과잉반성(Over-Reflection) 낭비 토큰·API 세금 계산기 · 하루도구",
+                             "canonical_url": "https://minstar.github.io/haru-tools/agent-overreflection-waste.html",
+                             "deeplink_template": "https://minstar.github.io/haru-tools/agent-overreflection-waste.html?monthly_queries={monthly_queries}&confirm_turn={confirm_turn}&extra_waste_turns={extra_waste_turns}&overreflect_pct={overreflect_pct}&tokens_per_turn={tokens_per_turn}&in_rate_1m={in_rate_1m}&out_rate_1m={out_rate_1m}&search_cpi_1k={search_cpi_1k}&compare=1#tool",
+                             "sample_deeplink": "https://minstar.github.io/haru-tools/agent-overreflection-waste.html?monthly_queries=50000&confirm_turn=5&extra_waste_turns=12&overreflect_pct=62.8&tokens_per_turn=2200&in_rate_1m=1.2&out_rate_1m=10&search_cpi_1k=5&compare=1#tool",
+                             "title_en": "2026–2027 AI Search Agent Over-Reflection Token Waste & Quadratic Loop Tax Calculator | Haru Tools",
+                             "en_canonical_url": "https://minstar.github.io/haru-tools/en/agent-overreflection-waste.html",
+                             "en_deeplink_template": "https://minstar.github.io/haru-tools/en/agent-overreflection-waste.html?monthly_queries={monthly_queries}&confirm_turn={confirm_turn}&extra_waste_turns={extra_waste_turns}&overreflect_pct={overreflect_pct}&tokens_per_turn={tokens_per_turn}&in_rate_1m={in_rate_1m}&out_rate_1m={out_rate_1m}&search_cpi_1k={search_cpi_1k}&compare=1#tool",
+                             "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/agent-overreflection-waste.html?monthly_queries=50000&confirm_turn=5&extra_waste_turns=12&overreflect_pct=62.8&tokens_per_turn=2200&in_rate_1m=1.2&out_rate_1m=10&search_cpi_1k=5&compare=1#tool"
+                           },
                            {
                              "slug": "voice-reasoning-cost",
                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/voice-reasoning-cost.json",

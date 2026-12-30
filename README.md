@@ -1,8 +1,8 @@
 # 하루도구 (Haru Tools)
 
-[도구 130개 둘러보기](https://minstar.github.io/haru-tools/) · [영문 도구 47개(EN)](https://minstar.github.io/haru-tools/en/) · [원격 MCP 엔드포인트](https://haru-tools-telemetry.minstar-haru.workers.dev/mcp) · [에이전트·방문자 통계 대시보드](https://minstar.github.io/haru-tools/stats.html) · [광고·스폰서 미디어킷](https://minstar.github.io/haru-tools/advertise.html) · [운영 및 개인정보·쿠키 안내](https://minstar.github.io/haru-tools/about.html) · [AI 에이전트 색인(llms.txt)](https://minstar.github.io/haru-tools/llms.txt) · [사이트맵](https://minstar.github.io/haru-tools/sitemap.xml)
+[도구 135개 둘러보기](https://minstar.github.io/haru-tools/) · [영문 도구 52개(EN)](https://minstar.github.io/haru-tools/en/) · [원격 MCP 엔드포인트](https://haru-tools-telemetry.minstar-haru.workers.dev/mcp) · [에이전트·방문자 통계 대시보드](https://minstar.github.io/haru-tools/stats.html) · [광고·스폰서 미디어킷](https://minstar.github.io/haru-tools/advertise.html) · [운영 및 개인정보·쿠키 안내](https://minstar.github.io/haru-tools/about.html) · [AI 에이전트 색인(llms.txt)](https://minstar.github.io/haru-tools/llms.txt) · [사이트맵](https://minstar.github.io/haru-tools/sitemap.xml)
 
-2026·2027 연말정산 카드 25% 환급·혼인·출산 증여세 3억 공제·ETF 배당 재투자 복리·주담대 스트레스 DSR 40%·국민연금 조기/연기 손익분기·자동차 취등록세/할부, 2027 청약 안전마진·상급지 갈아타기·은퇴연금·건보료, 금융·저축·연금·대환대출, 주거·취득세, 최저시급·주휴수당·육아휴직·연봉·퇴직금·실업급여, AI·개발 비용(음성 Realtime API vs STT·LLM·TTS·추론 Thinking 원가·GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek·$200 구독 vs API), 방한 여행(환전·eSIM·기후동행·면세) 등 13개 주제를 **한국어 130개 + 영문 47개 인터랙티브 시뮬레이터 페이지(총 177종) + 한·영 7대 플레이북 허브(한 4 · 영 3)**로 구성한 정적 웹 프로젝트입니다. 모든 도구는 개인 입력 수치를 서버로 전송하지 않고 브라우저에서 즉시 계산하며, **URL 쿼리 파라미터 프리필(Deep-Link)**과 **정적 기준표·초기 결과 프리렌더링(SSR)**을 지원해 사람과 AI 검색 에이전트 모두 정확하게 탐색하고 활용할 수 있습니다.
+2026·2027 AI 인프라 FinOps(LLM VRAM 셀프호스팅 손익분기·RL 사후학습 GRPO 원가·에이전트 과잉반추 토큰 낭비·음성 Realtime API vs STT·LLM·TTS·추론 Thinking 원가·GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek·$200 구독 vs API)부터 외국인 근로자 19% 단일세율 손익분기·한국 F-2-7 점수제 거주비자(80점)·연말정산 카드 25% 환급·혼인·출산 증여세 3억 공제·ETF 배당 재투자 복리·주담대 스트레스 DSR 40%·국민연금 조기/연기 손익분기·자동차 취등록세/할부, 2027 청약 안전마진·상급지 갈아타기·은퇴연금·건보료, 금융·저축·연금·대환대출, 주거·취득세, 최저시급·주휴수당·육아휴직·연봉·퇴직금·실업급여, 방한 여행(환전·eSIM·기후동행·면세) 등 13개 주제를 **한국어 135개 + 영문 52개 인터랙티브 시뮬레이터 페이지(총 187종) + 한·영 7대 플레이북 허브(한 4 · 영 3)**로 구성한 정적 웹 프로젝트입니다. 모든 도구는 개인 입력 수치를 서버로 전송하지 않고 브라우저에서 즉시 계산하며, **URL 쿼리 파라미터 프리필(Deep-Link)**과 **정적 기준표·초기 결과 프리렌더링(SSR)**을 지원해 사람과 AI 검색 에이전트 모두 정확하게 탐색하고 활용할 수 있습니다.
 
 ## GitHub Pages + 커스텀 도메인 + Google AdSense 원클릭 설정 (초기 비용 0원)
 
@@ -18,14 +18,14 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configure-site.ps1 -Domain "�
 
 ## 주제별 의사결정 플레이북 & 영문 시뮬레이터 (7 Bilingual Search Agent GEO Hubs)
 
-- [예적금·대출·절세·ETF·은퇴 플레이북 (24선)](https://minstar.github.io/haru-tools/hub-finance-tax.html)
+- [예적금·대출·절세·ETF·은퇴 플레이북 (25선)](https://minstar.github.io/haru-tools/hub-finance-tax.html)
 - [청약·갈아타기·전월세 주거 플레이북 (16선)](https://minstar.github.io/haru-tools/hub-housing-living.html)
-- [AI·클라우드 FinOps 원가 플레이북 (9선)](https://minstar.github.io/haru-tools/hub-ai-finops.html)
+- [AI·클라우드 FinOps 원가 플레이북 (12선)](https://minstar.github.io/haru-tools/hub-ai-finops.html)
 - [방한·국내 여행 교통·환급 플레이북 (11선)](https://minstar.github.io/haru-tools/hub-korea-travel.html)
-- [AI & Cloud FinOps Decision Playbook (EN · 9 Tools)](https://minstar.github.io/haru-tools/en/hub-ai-finops.html)
-- [Korea Tax, Finance & Housing Playbook (EN · 24 Tools)](https://minstar.github.io/haru-tools/en/hub-korea-tax-finance.html)
+- [AI & Cloud FinOps Decision Playbook (EN · 12 Tools)](https://minstar.github.io/haru-tools/en/hub-ai-finops.html)
+- [Korea Tax, Visa, Finance & Housing Playbook (EN · 23 Tools)](https://minstar.github.io/haru-tools/en/hub-korea-tax-finance.html)
 - [Korea Inbound Travel Playbook (EN · 14 Tools)](https://minstar.github.io/haru-tools/en/hub-korea-travel.html)
-- [English Calculators Hub — AI FinOps, Korea Travel, Payroll & Living (47 Tools)](https://minstar.github.io/haru-tools/en/) · [en/llms.txt](https://minstar.github.io/haru-tools/en/llms.txt)
+- [English Calculators Hub — AI FinOps, Korea Travel, Payroll & Living (52 Tools)](https://minstar.github.io/haru-tools/en/) · [en/llms.txt](https://minstar.github.io/haru-tools/en/llms.txt)
 
 ## AI 에이전트·개발자 연동 생태계 (Zero-Cost Agentic Discovery)
 
@@ -37,9 +37,9 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configure-site.ps1 -Domain "�
 - **무의존성 로컬 Stdio MCP 서버**: `node mcp-server/index.mjs` ([mcp-server/README.md](mcp-server/README.md) 및 [SUBMISSION-KIT.md](mcp-server/SUBMISSION-KIT.md))
 - **에이전트 유입 분석 플레이북**: [docs/AGENT-ACQUISITION-PLAYBOOK.md](docs/AGENT-ACQUISITION-PLAYBOOK.md)
 
-## 분야별 바로가기 (130편)
+## 분야별 바로가기 (135편)
 
-### 금융·저축 (24)
+### 금융·저축 (25)
 
 - [목돈 나란히 · 같은 목돈으로 예금과 적금 비교](https://minstar.github.io/haru-tools/savings-pair.html)
 - [응모 달력 · 은행 행사 참여 일정 점검](https://minstar.github.io/haru-tools/promo-window.html)
@@ -65,6 +65,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configure-site.ps1 -Domain "�
 - [증여세·혼인 3억 공제 · 혼인·출산 1억 추가공제·양가 3억·10년 합산·세대생략·3% 신고공제 계산기](https://minstar.github.io/haru-tools/gift-tax-marriage.html)
 - [국민연금 조기 vs 연기 · 조기수령(-30%) vs 연기수령(+36%) 누적 수령액 손익분기 역전 나이 계산기](https://minstar.github.io/haru-tools/nps-early-delayed.html)
 - [ETF 배당 재투자·ISA 복리 · 월배당·지수 ETF 배당 재투자(DRIP) 일반 15.4% vs ISA·연금 과세이연 복리 계산기](https://minstar.github.io/haru-tools/etf-dividend-compound.html)
+- [외국인 19% 단일세율 손익분기 · 외국인 근로자 19% 단일세율(20.9%) vs 종합소득 누진세율·사택 비과세·공제 비교 계산기](https://minstar.github.io/haru-tools/expat-flat-tax-breakeven.html)
 
 ### 생활비·주거 (16)
 
@@ -165,7 +166,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configure-site.ps1 -Domain "�
 - [직구 반품표 · 해외 구매와 반품 비용](https://minstar.github.io/haru-tools/return-cost.html)
 - [바짓단 수첩 · 겨울 바지 실측 수첩](https://minstar.github.io/haru-tools/winter-pants.html)
 
-### 일·학습 (13)
+### 일·학습 (14)
 
 - [시험과 지원 사이 · 자격시험과 지원 마감](https://minstar.github.io/haru-tools/exam-dates.html)
 - [저녁 수업길 · 퇴근 후 수업 도착표](https://minstar.github.io/haru-tools/after-work.html)
@@ -180,8 +181,9 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configure-site.ps1 -Domain "�
 - [연차수당 수첩 · 근속연수별 발생 연차와 통상임금 기준 미사용 연차수당](https://minstar.github.io/haru-tools/annual-leave-pay.html)
 - [최저시급·주휴수당 명세서 · 2026·2027 최저시급(10,320원)·주 15시간 주휴수당·월 209시간·4대보험 vs 3.3% 실수령](https://minstar.github.io/haru-tools/minimum-wage-juhyu.html)
 - [육아휴직급여·6+6 맞돌봄 계산기 · 월 250만 상한·사후지급금 폐지(100% 즉시지급)·6+6 최대 450만·부모급여 합산](https://minstar.github.io/haru-tools/parental-leave-pay.html)
+- [F-2-7 점수제 거주비자 계산기 · 나이·학력·연소득(GNI)·TOPIK·KIIP 가점 80점 합격선 & 체류기간 판정기](https://minstar.github.io/haru-tools/korea-f27-visa-points.html)
 
-### AI·개발 (9)
+### AI·개발 (12)
 
 - [일곱 모델 견적서 · GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek API 요금 계산기](https://minstar.github.io/haru-tools/llm-budget.html)
 - [검색 문서 작업실 · 문서 임베딩 견적](https://minstar.github.io/haru-tools/embed-cost.html)
@@ -192,6 +194,9 @@ powershell -ExecutionPolicy Bypass -File .\scripts\configure-site.ps1 -Domain "�
 - [에이전트 토큰 장부 · 멀티스텝 검색 에이전트 누적 토큰·검색 API 원가](https://minstar.github.io/haru-tools/agent-search-cost.html)
 - [구독 대 API 손익분기표 · AI 코딩·검색 에이전트 월 정액($20·$200) vs API 종량제(BYOK) 비교기](https://minstar.github.io/haru-tools/ai-plan-vs-api.html)
 - [AI 음성 Realtime·추론 원가 · 음성 Realtime API vs STT·LLM·TTS & 숨은 추론 Thinking 토큰 원가 계산기](https://minstar.github.io/haru-tools/voice-reasoning-cost.html)
+- [LLM VRAM·셀프호스팅 손익분기 · 오픈웨이트 MoE 가중치·KV캐시 VRAM 산정 & H100/B200 셀프호스팅 vs API 손익분기](https://minstar.github.io/haru-tools/vram-selfhost-breakeven.html)
+- [RL 사후학습·GRPO GPU 원가 · 그룹 롤아웃·툴 대기 유휴시간·Replay 재사용·LoRA/Full FT H100 클러스터 원가](https://minstar.github.io/haru-tools/rl-posttraining-cost.html)
+- [에이전트 과잉반추 토큰 낭비 · 정답 확정 후 추가 반추 턴·중복 검색 API 월간 토큰 누수 및 조기종료 절감액](https://minstar.github.io/haru-tools/agent-overreflection-waste.html)
 
 ### 이동·교통 (5)
 

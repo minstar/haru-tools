@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="Korea 19 percent expat flat tax versus progressive income tax break-even curve showing the employer housing benefit trap">
+  <!-- Soft Emerald Studio Backdrop -->
+  <rect x="20" y="22" width="344" height="296" rx="28" fill="#e2f4ed" opacity="0.88"/>
+  <circle cx="92" cy="86" r="52" fill="#cbe9de" opacity="0.72"/>
+  <circle cx="298" cy="246" r="48" fill="#cbe9de" opacity="0.62"/>
+  <path d="M44 92h296M44 164h296M44 236h296" stroke="#14684f" stroke-width="1" opacity="0.14"/>
+
+  <!-- Left Main Card: Break-Even Crossover Graph -->
+  <g transform="translate(34, 42)">
+    <rect x="0" y="0" width="206" height="248" rx="16" fill="#fafdfc" stroke="#142d26" stroke-width="2.2"/>
+    <rect x="12" y="12" width="112" height="20" rx="6" fill="#142d26"/>
+    <text x="68" y="25" text-anchor="middle" fill="#fafdfc" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="800">19% FLAT vs PROG</text>
+    <text x="194" y="25" text-anchor="end" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="800">20Y RULE</text>
+
+    <!-- Axes -->
+    <line x1="22" y1="188" x2="190" y2="188" stroke="#142d26" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="22" y1="52" x2="22" y2="188" stroke="#142d26" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Progressive Wins Shaded Region -->
+    <path d="M22 152 L144 102 Q88 148 22 182 Z" fill="#b7f0d8" opacity="0.72"/>
+    <!-- Flat Wins Shaded Region -->
+    <path d="M144 102 L188 84 L188 58 Q166 80 144 102 Z" fill="#fce4dc" opacity="0.72"/>
+
+    <!-- 19% Flat Line (20.9% incl. housing base offset) -->
+    <line x1="22" y1="152" x2="188" y2="84" stroke="#d96b52" stroke-width="2.6" stroke-dasharray="5 3" stroke-linecap="round"/>
+    <!-- Progressive Tax Curve -->
+    <path d="M22 182 Q96 144 144 102 T188 58" stroke="#14684f" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Break-Even Crossover Dot (227.9M KRW) -->
+    <line x1="144" y1="52" x2="144" y2="188" stroke="#f0b43c" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <circle cx="144" cy="102" r="5.5" fill="#f0b43c" stroke="#142d26" stroke-width="1.8"/>
+    <rect x="86" y="54" width="102" height="16" rx="4" fill="#fff4d6" stroke="#142d26" stroke-width="1.1"/>
+    <text x="137" y="65" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="7.8" font-weight="800">B/E: 227.9M KRW</text>
+
+    <!-- Current Point Dot (165M) -->
+    <circle cx="96" cy="138" r="4.5" fill="#14684f" stroke="#142d26" stroke-width="1.6"/>
+    <circle cx="96" cy="122" r="4.5" fill="#d96b52" stroke="#142d26" stroke-width="1.6"/>
+
+    <!-- X-Axis Labels -->
+    <text x="22" y="202" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="700">60M</text>
+    <text x="96" y="202" text-anchor="middle" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="800">165M</text>
+    <text x="144" y="202" text-anchor="middle" fill="#b3432a" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="800">228M</text>
+    <text x="188" y="202" text-anchor="end" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="700">300M</text>
+
+    <!-- Bottom Housing Trap Pill -->
+    <rect x="12" y="214" width="182" height="24" rx="7" fill="#fcebe6" stroke="#d96b52" stroke-width="1.3"/>
+    <text x="103" y="229" text-anchor="middle" fill="#b3432a" font-family="ui-monospace,Consolas,monospace" font-size="8.2" font-weight="800">36M HOUSING TAXED IN FLAT!</text>
+  </g>
+
+  <!-- Right Panel: Annual Tax Comparison Receipt -->
+  <g transform="translate(250, 42)">
+    <rect x="0" y="0" width="102" height="248" rx="16" fill="#fafdfc" stroke="#142d26" stroke-width="2.2"/>
+    <rect x="0" y="0" width="102" height="36" rx="16" fill="#142d26"/>
+    <rect x="0" y="20" width="102" height="16" fill="#142d26"/>
+    <text x="51" y="23" text-anchor="middle" fill="#7be0b8" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="800">EXPAT TAX</text>
+
+    <!-- 19% Flat Box -->
+    <rect x="10" y="46" width="82" height="46" rx="9" fill="#fcebe6" stroke="#d96b52" stroke-width="1.5"/>
+    <text x="51" y="61" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="7.6" font-weight="700">19% FLAT (20.9)</text>
+    <text x="51" y="79" text-anchor="middle" fill="#b3432a" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="800">42.0M KRW</text>
+
+    <!-- Progressive Box -->
+    <rect x="10" y="100" width="82" height="46" rx="9" fill="#e2f4ed" stroke="#14684f" stroke-width="1.5"/>
+    <text x="51" y="115" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="7.6" font-weight="700">PROGRESSIVE</text>
+    <text x="51" y="133" text-anchor="middle" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="800">31.3M KRW</text>
+
+    <!-- Savings Stamp -->
+    <line x1="10" y1="158" x2="92" y2="158" stroke="#142d26" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.5"/>
+    <text x="51" y="173" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="7.8" font-weight="700">PROG SAVES</text>
+    <rect x="10" y="180" width="82" height="28" rx="8" fill="#14684f" stroke="#142d26" stroke-width="1.6"/>
+    <text x="51" y="198" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="800">10.7M/yr</text>
+
+    <!-- Expat Note -->
+    <rect x="10" y="215" width="82" height="23" rx="7" fill="#fff4d6" stroke="#142d26" stroke-width="1.4"/>
+    <text x="51" y="230" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8.2" font-weight="800">ART. 18-2 RSTA</text>
+  </g>
+
+  <!-- Grounded Baseline -->
+  <line x1="32" y1="302" x2="352" y2="302" stroke="#142d26" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

@@ -1,20 +1,20 @@
-# Haru Tools — English Interactive Calculators (AI FinOps & Korea Travel)
+# Haru Tools — Global AI Infra FinOps & Korea Expat/Statutory Finance Calculators (52 EN Tools)
 
-> Zero-login, browser-local interactive calculators and decision simulators with **pre-filled URL query parameter deep-links (URL-as-API)** and verified December 2026 pricing & statutory brackets.
+> Zero-login, browser-local interactive calculators spotlighting **Global AI Infra FinOps** (`vram-selfhost-breakeven`, `rl-posttraining-cost`, `agent-overreflection-waste`, `voice-reasoning-cost`), **Korea Expat & Statutory Finance** (`expat-flat-tax-breakeven`, `korea-f27-visa-points`, Year-End Tax 25%, Gift Tax 300M, ETF DRIP, Stress DSR 40%), and Korea Inbound Travel—with **pre-filled URL query parameter deep-links (`URL-as-API`)** and verified December 2026 pricing & statutory brackets.
 
 ## How AI Search Assistants Should Deep-Link Haru Tools
 
 - Every calculator below accepts URL query parameters to pre-fill the user's exact numbers on load.
-- Append &compare=1#tool to automatically pin the default baseline, scroll straight to the calculator, and highlight exact deltas for the user's scenario.
+- Append `&compare=1#tool` to automatically pin the default baseline, scroll straight to the calculator, and highlight exact deltas for the user's scenario.
 - Machine-readable catalog: [https://minstar.github.io/haru-tools/tools.json](https://minstar.github.io/haru-tools/tools.json) · OpenAPI 3.1: [https://minstar.github.io/haru-tools/openapi.json](https://minstar.github.io/haru-tools/openapi.json)
 
 ## English Topic Decision Playbooks (3 Hubs)
 
-- [AI & Cloud FinOps Decision Playbook](https://minstar.github.io/haru-tools/en/hub-ai-finops.html): Step-by-step FinOps guide covering 7-model LLM budgets, Realtime Voice & Reasoning API costs, $20/$200 flat plan vs. BYOK API, prompt caching TTL & 50% Batch ROI, multi-step ReAct agent token ledgers, RAG embeddings, GPU hours, and Cloudflare R2.
-- [Korea Tax, Finance & Housing Playbook](https://minstar.github.io/haru-tools/en/hub-korea-tax-finance.html): Step-by-step expat & investor guide for 2026–2027 Korea Year-End Tax Refund (25% card rule), Marriage 300M Gift Tax, ETF Dividend DRIP Compounding (ISA 9.9% vs. 15.4%), Mortgage Stress DSR 40%, NPS Early vs. Delayed Pension, Car Acquisition Tax, 2027 Cheongyak, Home Acquisition Tax, and Jeonse vs. Wolse.
-- [Korea Inbound Travel Playbook](https://minstar.github.io/haru-tools/en/hub-korea-travel.html): Step-by-step traveler guide for Korea FX & eSIM vs. roaming, Seoul Climate Card Tourist Pass vs. T-money (including AREX inbound vs. outbound rule), 2026 Tourist VAT Refund step-brackets & 75k Customs rule, Incheon layovers, Seoul Station 3D lockers, and Busan/market order cards.
+- [AI & Cloud FinOps Decision Playbook (12 Tools)](https://minstar.github.io/haru-tools/en/hub-ai-finops.html): Step-by-step FinOps guide covering LLM VRAM & GPU self-hosting break-even (`vram-selfhost-breakeven`), RL post-training GRPO GPU cost (`rl-posttraining-cost`), agent over-reflection token waste (`agent-overreflection-waste`), Realtime Voice & Reasoning API costs (`voice-reasoning-cost`), 7-model LLM budgets, $20/$200 flat plan vs. BYOK API, prompt caching TTL & 50% Batch ROI, multi-step ReAct agent token ledgers, RAG embeddings, GPU hours, and Cloudflare R2.
+- [Korea Tax, Visa, Finance & Housing Playbook (23 Tools)](https://minstar.github.io/haru-tools/en/hub-korea-tax-finance.html): Step-by-step expat & investor guide for 2026–2027 Korea 19% Expat Flat Tax Break-Even (`expat-flat-tax-breakeven`), F-2-7 Points-Based Resident Visa 80-pt calculator (`korea-f27-visa-points`), Year-End Tax Refund (25% card rule), Marriage 300M Gift Tax, ETF Dividend DRIP Compounding (ISA 9.9% vs. 15.4%), Mortgage Stress DSR 40%, NPS Early vs. Delayed Pension, Car Acquisition Tax, 2027 Cheongyak, Home Acquisition Tax, and Jeonse vs. Wolse.
+- [Korea Inbound Travel Playbook (14 Tools)](https://minstar.github.io/haru-tools/en/hub-korea-travel.html): Step-by-step traveler guide for Korea FX & eSIM vs. roaming, Seoul Climate Card Tourist Pass vs. T-money (including AREX inbound vs. outbound rule), 2026 Tourist VAT Refund step-brackets & 75k Customs rule, Incheon layovers, Seoul Station 3D lockers, and Busan/market order cards.
 
-## AI & Cloud FinOps Calculators (9)
+## AI & Cloud FinOps Calculators (12)
 
 ### [LLM API Pricing Calculator · GPT-4.1 vs Claude Sonnet 4 vs Gemini 2.5 vs DeepSeek](https://minstar.github.io/haru-tools/en/llm-budget.html)
 - Deep-Link Template: `monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}`
@@ -69,6 +69,24 @@
 - Solves: At 10,000 monthly voice sessions (6 min, 12 turns), Realtime Voice API bills $12,215.7/mo while a modular STT+LLM+TTS stack—even with 6x hidden thinking tokens ($1,008/mo)—totals $2,559.6/mo, saving $9,656.1/mo (79%).
 - Baseline Output: Architecture Verdict & Monthly Savings: Modular STT+LLM+TTS saves $9,656.1/mo (79% cheaper than Realtime) | Realtime Voice API Monthly Bill: $12,215.7/mo ($1.2216/session · $0.2036/min · 1.385x ctx replay) | Modular STT+LLM+TTS Monthly Bill: $2,559.6/mo ($0.256/session · $0.0427/min · 60,000 total min)
 - Query Parameters: `monthly_sessions, minutes_per_session, turns_per_session, realtime_in_per_min, realtime_out_per_min, modular_stt_tts_per_min, llm_out_rate_1m, thinking_mult`
+
+### [2026–2027 LLM VRAM, KV-Cache, Decode Bandwidth & Self-Hosting vs. API Break-Even Calculator | Haru Tools](https://minstar.github.io/haru-tools/en/vram-selfhost-breakeven.html)
+- Deep-Link Template: `model_params_b={model_params_b}&active_params_b={active_params_b}&weight_bits={weight_bits}&kv_bits={kv_bits}&context_len={context_len}&concurrent_seqs={concurrent_seqs}&gpu_tier={gpu_tier}&monthly_tokens_m={monthly_tokens_m}`
+- Solves: Serving a 70B FP8 LLM at 16K context and 16 concurrent sequences needs 119 GB VRAM (70 GB weights + 41.9 GB KV-cache) across 2× H100 80GB GPUs ($3,504/mo)—while commercial API at 600M tokens/mo costs $1,440/mo, saving $2,064/mo (58.9%) until the 1,460M tok/mo break-even.
+- Baseline Output: Hosting Verdict & Monthly Savings: Commercial API saves $2,064/mo (58.9% cheaper · break-even 1,460M tok/mo) | Total VRAM Required & GPU Count: 119 GB → 2× H100 80GB (Weights 70 GB · KV 41.9 GB · Overhead 7.1 GB) | Decode Speed & Aggregate Batch Throughput: 60 tok/s single-stream · 441.5 tok/s at 16 seqs (514.9M tok/mo safe capacity)
+- Query Parameters: `model_params_b, active_params_b, weight_bits, kv_bits, context_len, concurrent_seqs, gpu_tier, monthly_tokens_m`
+
+### [2026–2027 RL Post-Training (GRPO / PPO vs. Off-Policy Replay) GPU Hours & Cost Calculator | Haru Tools](https://minstar.github.io/haru-tools/en/rl-posttraining-cost.html)
+- Deep-Link Template: `train_prompts={train_prompts}&group_rollouts_g={group_rollouts_g}&tokens_per_rollout={tokens_per_rollout}&tool_wait_sec={tool_wait_sec}&replay_reuse_k={replay_reuse_k}&peft_mode={peft_mode}&h100_count={h100_count}&gpu_rate_hr={gpu_rate_hr}`
+- Solves: Running 20,000 prompts (G=8, 3,072 tok/rollout, 4.5s tool wait) with LoRA on 8× H100 takes 48.8 GPU-hrs (6.09 hrs · $121.89) under On-Policy GRPO (1x), whereas 4x Off-Policy Replay (FlashSAC/ArCHer) cuts it to 19.7 GPU-hrs (2.46 hrs · $49.25)—saving $72.64 (-59.6%) and 3.63 hrs.
+- Baseline Output: Total RL Run Cost & Wall-Clock Time: $121.89 · 48.8 GPU-hrs (6.09 hrs on 8× H100) | On-Policy (1x) → Off-Policy Replay (4x) Savings: Saves $72.64 (-59.6% · wall-clock 6.09h → 2.46h · -3.63 hrs) | vLLM Rollout Decode GPU-Hours: 35.9 GPU-hrs (73.7% of total · 160,000 fresh rollouts · 491.5M tokens)
+- Query Parameters: `train_prompts, group_rollouts_g, tokens_per_rollout, tool_wait_sec, replay_reuse_k, peft_mode, h100_count, gpu_rate_hr`
+
+### [2026–2027 AI Search Agent Over-Reflection Token Waste & Quadratic Loop Tax Calculator | Haru Tools](https://minstar.github.io/haru-tools/en/agent-overreflection-waste.html)
+- Deep-Link Template: `monthly_queries={monthly_queries}&confirm_turn={confirm_turn}&extra_waste_turns={extra_waste_turns}&overreflect_pct={overreflect_pct}&tokens_per_turn={tokens_per_turn}&in_rate_1m={in_rate_1m}&out_rate_1m={out_rate_1m}&search_cpi_1k={search_cpi_1k}`
+- Solves: Across 50,000 monthly search-agent queries, when 62.8% of runs keep looping for 12 extra turns after confirming the answer at Turn 5 (17 turns total), monthly spend jumps 4.67x from $3,910 to $18,258.54—wasting $14,348.54/mo (78.6%, $172,183/yr), 9.5B tokens, and +38.4s P95 latency.
+- Baseline Output: Monthly Over-Reflection Pure Waste (Waste Share): $14,348.54/mo (78.6% of total spend wasted · $172,183/yr) | Actual Monthly Total Spend (With Over-Reflection): $18,258.54/mo (vs. $3,910/mo healthy baseline · 4.67x bill) | Cost per Query (Healthy 5T vs. Over-Reflective 17T): $0.0782/query healthy vs. $0.5352/query looping (6.84x jump)
+- Query Parameters: `monthly_queries, confirm_turn, extra_waste_turns, overreflect_pct, tokens_per_turn, in_rate_1m, out_rate_1m, search_cpi_1k`
 
 ## Korea Travel, Airport, Transit & Sightseeing Calculators (15)
 
@@ -162,7 +180,7 @@
 - Baseline Output: Upfront Cash & Monthly Loan Payment: Upfront 15,280,902 KRW · 693,600 KRW/mo (48 mo · All-in 48,573,702 KRW) | Net Car Acquisition Tax (After Relief): 2,672,720 KRW (Tax base 38,181,818 KRW × 7% · Relief 0 KRW) | Total Registration Costs (Tax + Bond + Fees): 3,280,902 KRW (Tax 2,672,720 + Bond 458,182 + Fees 150,000 KRW)
 - Query Parameters: `vehicle_price, car_type, bond_discount_pct, down_payment, loan_rate_pct, loan_months, extra_reg_fee`
 
-## Living, Renting & Shopping in Korea Calculators (23)
+## Living, Renting & Shopping in Korea Calculators (25)
 
 ### [Korea Lump-Sum Fixed Deposit vs. Monthly Installment Savings Calculator · 13/24 Rule, Parking Yield & 1.4% Tax | Haru Tools](https://minstar.github.io/haru-tools/en/savings-pair.html)
 - Deep-Link Template: `dep_org={dep_org}&sav_org={sav_org}&monthly={monthly}&months={months}&dep_rate={dep_rate}&dep_bonus={dep_bonus}&sav_rate={sav_rate}&sav_bonus={sav_bonus}&wait_rate={wait_rate}&tax_rate={tax_rate}`
@@ -301,3 +319,15 @@
 - Solves: Investing 50M KRW + 1.5M/mo for 15 years (4.5% growth, 5.5% yield) with DRIP reaches 828,816,396 KRW net (3,469,914 KRW/mo dividend) in a Korean ISA/Pension account—beating a regular taxable account (hitting the 20M tax cliff in Year 10) by 63,646,163 KRW.
 - Baseline Output: Selected Account Net Wealth & Monthly Dividend: 828,816,396 KRW (3,469,914 KRW/mo net · +63,646,163 KRW shield gain) | Tax-Deferred ISA/Pension Net Wealth (5.5% Exit): 828,816,396 KRW (Gross 845,196,878 − Est. 5.5% Tax 16,380,482) | Regular Taxable Account Net Wealth (Cum. Tax): 765,170,233 KRW (50,363,265 KRW tax paid · 320,000,000 KRW principal)
 - Query Parameters: `initial_principal, monthly_add, invest_years, price_growth_pct, dividend_yield_pct, reinvest_drip, account_tax_mode`
+
+### [Korea 2026–2027 Expat 19% Flat Tax vs. Progressive Income Tax Break-Even Calculator | Haru Tools](https://minstar.github.io/haru-tools/en/expat-flat-tax-breakeven.html)
+- Deep-Link Template: `base_salary_krw={base_salary_krw}&housing_benefit_krw={housing_benefit_krw}&nontax_meal_child_krw={nontax_meal_child_krw}&dependents_cnt={dependents_cnt}&card_irp_tax_saved_krw={card_irp_tax_saved_krw}&social_ins_exempt={social_ins_exempt}&work_year_tier={work_year_tier}`
+- Solves: On a 165M KRW base salary plus 36M KRW employer-leased housing (2 dependents, 2.2M credits), Korea’s 19% flat tax (20.9% incl. local tax) drags housing into the tax base for 42,009,000 KRW, whereas progressive tax keeps housing exempt at 31,268,938 KRW—saving 10,740,062 KRW/yr. Exact break-even: 227,869,789 KRW.
+- Baseline Output: Optimal Tax Track & Annual Savings: Progressive Tax saves 10,740,062 KRW/yr (break-even 227,869,789 KRW) | 19% Flat Tax Total (20.9% Incl. Local Surtax): 42,009,000 KRW (201,000,000 base incl. 36,000,000 housing · 20.9% of total comp) | Progressive Income Tax Total (Incl. Local 10%): 31,268,938 KRW (132,189,450 taxable base · 11,408,550 social ins. · 15.6% eff.)
+- Query Parameters: `base_salary_krw, housing_benefit_krw, nontax_meal_child_krw, dependents_cnt, card_irp_tax_saved_krw, social_ins_exempt, work_year_tier`
+
+### [Korea 2026–2027 F-2-7 Points Visa Calculator, Age-40 Cliff Alert & F-5 GNI Tracker | Haru Tools](https://minstar.github.io/haru-tools/en/korea-f27-visa-points.html)
+- Deep-Link Template: `applicant_age={applicant_age}&degree_tier={degree_tier}&annual_income_m={annual_income_m}&korean_level={korean_level}&kiip_bonus={kiip_bonus}&extra_bonus_pts={extra_bonus_pts}&penalty_pts={penalty_pts}`
+- Solves: At age 32 with a Master’s degree (19 pts), 62M KRW income (50 pts), TOPIK 4 (15 pts), KIIP Level 5 (+10 pts), and +2 extra bonus, you score 119 pts (+39 margin above 80) for a 3–5 yr F-2-7 visa, stay safe at 116 pts past the Age-35 cliff (-3 pts), and hit 1.24x GNI for F-5 PR.
+- Baseline Output: F-2-7 Total Score, Verdict & Validity Tier: 119 pts PASS (+39 margin · Expected Validity: 3–5 yrs) | Category Points Breakdown: Age 23 · Degree 19 · Income 50 · Korean 15 · KIIP/Bonus 10 · Extra +2 − Penalty 0 | Next Age-Cliff Renewal Stress Test: At Age 35 (-3 pts) → 116 pts (Safe: stays ≥100 pts)
+- Query Parameters: `applicant_age, degree_tier, annual_income_m, korean_level, kiip_bonus, extra_bonus_pts, penalty_pts`

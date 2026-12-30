@@ -107,6 +107,11 @@ async function fetchOriginJson(relPath) {
 }
 
 const SLUG_SEARCH_HINTS = {
+  'vram-selfhost-breakeven': 'llm vram calculator gpu self hosting vs api break even h100 b200 a100 l40s fp8 int4 awq gguf kv cache context length concurrent sequences moe deepseek qwen llama open weights finops LLM VRAM 셀프호스팅 GPU 손익분기',
+  'rl-posttraining-cost': 'rl post training cost calculator grpo rlvr ppo dpo group rollouts tool wait idle latency replay buffer reuse lora qlora full fine tuning h100 cluster gpu budget finops RL 사후학습 GRPO 롤아웃 툴 대기 H100 원가',
+  'agent-overreflection-waste': 'ai agent over reflection waste calculator overthinking extra reasoning turns redundant web search api calls early stopping token savings finops 에이전트 과잉반추 중복 추론 검색 API 토큰 낭비 조기종료',
+  'expat-flat-tax-breakeven': 'korea 2026 2027 expat 19% flat tax vs progressive income tax break even foreign worker 20.9% local surtax 20 year rule company housing benefit non taxable meal dependents irp deduction 외국인 근로자 19% 단일세율 누진세율 사택 비과세 손익분기',
+  'korea-f27-visa-points': 'korea 2026 2027 f-2-7 visa points calculator points based resident visa 80 points threshold age degree annual income gni topik korean level kiip bonus penalty stay duration 1 to 5 years F-2-7 점수제 거주비자 80점 합격선 사회통합프로그램',
   'voice-reasoning-cost': 'ai realtime voice api reasoning model cost o3 o4-mini claude extended thinking gpt-4o realtime audio token per minute tts stt live api finops 음성 AI 실시간 API 추론 모델 토큰 원가',
   'etf-dividend-compound': 'korea 2026 2027 etf dividend drip compound growth calculator isa 9.9% pension irp 15.4% regular brokerage schd jepi s&p500 nasdaq100 monthly dividend tax drag 배당 재투자 복리 ETF ISA 절세 연금저축',
   'gift-tax-marriage': 'korea 2026 2027 gift tax calculator marriage childbirth deduction 100m 150m 300m couple parent child 50m minor 20m spouse 600m 10 year aggregation generation skipping 30% 3% self filing 증여세 혼인 출산 3억 공제 10년 합산 세대생략 신고세액공제',
@@ -128,11 +133,11 @@ const SLUG_SEARCH_HINTS = {
 const MCP_TOOLS = [
   {
     name: 'search_calculators',
-    description: 'Search 130 KO + 47 EN (177) interactive calculators + 7 bilingual Playbook Hubs across Korean Year-End Tax Refund, Gift Tax Marriage 300M, ETF Dividend DRIP Compounding (ISA 9.9% vs 15.4%), & Mortgage Stress DSR (card 25% deduction golden ratio, marriage/childbirth 300M gift tax deduction & 10-year aggregation, Equal P&I vs Equal Principal vs Graduated mortgage), NPS Early (-30%) vs Delayed (+36%) Pension break-even & Car Acquisition Tax/Installment (EV/multi-child relief & auto loan), Korean Cheongyak & Housing (2027 Cheongyak safety margin & Stress DSR 3, 1-home upgrade tax, acquisition tax, Jeonse vs Wolse, brokerage fee), Retirement & Personal Finance (private pension 15M & NHIS dependent cliff, pension/IRP tax credit, refinancing, ISA, overseas stock capital gains), Korean Payroll & Labor (2026/2027 minimum wage & weekly holiday pay, parental leave pay & 6+6 dual parent, net salary, severance, unemployment, annual leave), AI/LLM FinOps (Realtime Voice & Reasoning API cost, GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3, $20/$200 plan vs BYOK API, prompt caching, multi-step agent search cost), and Korea Inbound Travel (FX & eSIM vs roaming, Climate Card vs T-money, VAT refund).',
+    description: 'Search 135 KO + 52 EN (187) interactive calculators + 7 bilingual Playbook Hubs across Global AI/LLM Infra FinOps (LLM VRAM & GPU self-hosting break-even, RL post-training GRPO rollout & tool-wait cost, AI agent over-reflection token waste, Realtime Voice & Reasoning API cost, GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3, $20/$200 plan vs BYOK API, prompt caching, multi-step agent search cost), Korea Expat Tax & Visa (19% Expat Flat Tax 20.9% vs progressive break-even, F-2-7 Visa Points 80-pt calculator), Korean Year-End Tax Refund, Gift Tax Marriage 300M, ETF Dividend DRIP Compounding (ISA 9.9% vs 15.4%), & Mortgage Stress DSR, NPS Early (-30%) vs Delayed (+36%) Pension & Car Acquisition Tax/Installment, Korean Cheongyak & Housing (2027 Cheongyak safety margin & Stress DSR 3, 1-home upgrade tax, acquisition tax, Jeonse vs Wolse, brokerage fee), Retirement & Personal Finance, Korean Payroll & Labor (minimum wage & Juhyu, 6+6 parental leave, net salary, severance), and Korea Inbound Travel (FX & eSIM vs roaming, Climate Card vs T-money, VAT refund).',
     inputSchema: {
       type: 'object',
       properties: {
-        query: { type: 'string', description: 'Keyword in English or Korean (e.g. "voice ai", "etf dividend", "gift tax", "nps pension", "car tax", "cheongyak", "minimum wage", "parental leave", "retirement nhis", "gpt-4.1", "prompt cache", "salary", "climate card", "음성 AI", "배당 복리", "증여세", "국민연금", "자동차 취등록세", "청약", "주휴수당", "육아휴직", "취득세")' },
+        query: { type: 'string', description: 'Keyword in English or Korean (e.g. "vram selfhost", "rl grpo", "overreflection", "expat flat tax", "f27 visa", "voice ai", "etf dividend", "gift tax", "nps pension", "cheongyak", "prompt cache", "climate card", "VRAM", "사후학습", "과잉반추", "단일세율", "F-2-7", "증여세", "국민연금", "청약")' },
         lang: { type: 'string', enum: ['all', 'ko', 'en'], description: 'Language filter (default: all)' },
         limit: { type: 'number', description: 'Maximum results to return (default: 8, max: 20)' }
       }
@@ -144,7 +149,7 @@ const MCP_TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        slug: { type: 'string', description: 'Calculator slug (e.g. "voice-reasoning-cost", "etf-dividend-compound", "gift-tax-marriage", "nps-early-delayed", "car-tax-installment", "year-end-tax-refund", "mortgage-dsr-schedule", "cheongyak-home-board", "home-upgrade-tax", "retirement-pension-nhis", "llm-budget", "agent-search-cost", "salary-net-pay", "korea-transit-pass")' }
+        slug: { type: 'string', description: 'Calculator slug (e.g. "vram-selfhost-breakeven", "rl-posttraining-cost", "agent-overreflection-waste", "expat-flat-tax-breakeven", "korea-f27-visa-points", "voice-reasoning-cost", "etf-dividend-compound", "gift-tax-marriage", "year-end-tax-refund", "mortgage-dsr-schedule", "cheongyak-home-board", "llm-budget", "agent-search-cost", "salary-net-pay", "korea-transit-pass")' }
       },
       required: ['slug']
     }
@@ -155,7 +160,7 @@ const MCP_TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        slug: { type: 'string', description: 'Calculator slug (e.g. "voice-reasoning-cost", "etf-dividend-compound", "gift-tax-marriage", "nps-early-delayed", "car-tax-installment", "year-end-tax-refund", "mortgage-dsr-schedule", "cheongyak-home-board", "llm-budget", "salary-net-pay", "korea-tax-refund")' },
+        slug: { type: 'string', description: 'Calculator slug (e.g. "vram-selfhost-breakeven", "rl-posttraining-cost", "agent-overreflection-waste", "expat-flat-tax-breakeven", "korea-f27-visa-points", "voice-reasoning-cost", "etf-dividend-compound", "gift-tax-marriage", "year-end-tax-refund", "mortgage-dsr-schedule", "cheongyak-home-board", "llm-budget", "salary-net-pay", "korea-tax-refund")' },
         lang: { type: 'string', enum: ['ko', 'en'], description: 'Target page language ("en" when English twin exists, otherwise "ko")' },
         params: { type: 'object', description: 'Key-value map of calculator query parameters (e.g. {"monthly_reqs": 50000, "input_tokens": 4000, "output_tokens": 800})' }
       },
@@ -181,8 +186,8 @@ async function handleMcpRpc(request, env, ctx, headers) {
     logBotHit(env, ctx, request, det.family, det.name, '/mcp', 'remote_mcp');
     return Response.json({
       name: 'haru-tools-remote-mcp',
-      version: '1.7.0',
-      catalog: '130 KO + 47 EN (177)',
+      version: '1.8.0',
+      catalog: '135 KO + 52 EN (187)',
       playbooks: '7 bilingual Playbook Hubs (4 KO + 3 EN)',
       transport: 'streamable-http',
       protocolVersions: ['2025-03-26', '2024-11-05'],
@@ -217,7 +222,7 @@ async function handleMcpRpc(request, env, ctx, headers) {
         result: {
           protocolVersion: negotiated,
           capabilities: { tools: {} },
-          serverInfo: { name: 'haru-tools-remote-mcp', version: '1.7.0' },
+          serverInfo: { name: 'haru-tools-remote-mcp', version: '1.8.0' },
           instructions: AGENT_HANDOFF_RULE
         }
       };
@@ -598,8 +603,8 @@ export default {
     // Root health & service discovery manifest on *.workers.dev
     return Response.json({
       service: 'haru-tools-telemetry-and-mcp-gateway',
-      version: '1.7.0',
-      catalog: '130 KO + 47 EN (177)',
+      version: '1.8.0',
+      catalog: '135 KO + 52 EN (187)',
       playbooks: '7 bilingual Playbook Hubs (4 KO + 3 EN)',
       status: 'healthy',
       endpoints: [
