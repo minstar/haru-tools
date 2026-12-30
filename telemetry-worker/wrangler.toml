@@ -10,4 +10,4 @@ ALLOWED_ORIGIN = "*"
 [[d1_databases]]
 binding = "DB"
 database_name = "haru-stats-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "f3b49a3e-258c-47fa-9eb1-c3bf33e6a739"

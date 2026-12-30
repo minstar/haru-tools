@@ -145,6 +145,14 @@ try {
     Write-Host "[4/4] Cloudflare Worker를 배포합니다..."
     $depRes = Invoke-Wrangler @("deploy") -CaptureOutput
     $depOut = $depRes.Output
+    if ($depRes.ExitCode -ne 0 -and $depOut -match 'Could not automatically register') {
+      $pkgPath = Join-Path $workerDir "package.json"
+      $fallbackPkg = "{`n  `"name`": `"minstar-haru-kr`",`n  `"version`": `"1.4.0`",`n  `"private`": true`n}`n"
+      [System.IO.File]::WriteAllText($pkgPath, $fallbackPkg, $utf8NoBom)
+      Write-Host "[RETRY] 기본 subdomain이 사용 중이어서 minstar-haru-kr로 재시도합니다..."
+      $depRes = Invoke-Wrangler @("deploy") -CaptureOutput
+      $depOut = $depRes.Output
+    }
     Write-Host $depOut
     if ($depRes.ExitCode -ne 0) {
       throw "Wrangler deploy failed with exit code $($depRes.ExitCode)"
