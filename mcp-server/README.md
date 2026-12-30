@@ -146,4 +146,4 @@ Returns verified **December 2026** statutory and pricing ground-truth thresholds
 
 ## 5. Directory & Registry Submission Kit
 
-See [`SUBMISSION-KIT.md`](./SUBMISSION-KIT.md) (regenerated anytime via `powershell -ExecutionPolicy Bypass -File .\scripts\setup-launch-kit.ps1`) for copy-paste listing payloads for `mcp.so`, `smithery.ai`, `glama.ai`, `awesome-mcp-servers`, `skills.sh`, `llmstxt.site`, GitHub repository topics, and IndexNow / Search Console verification checklists.
+See [`SUBMISSION-KIT.md`](./SUBMISSION-KIT.md) (regenerated anytime via `powershell -ExecutionPolicy Bypass -File .\scripts\setup-launch-kit.ps1`) for automated Official MCP Registry (`registry.modelcontextprotocol.io` via GitHub OIDC), `glama.ai`, `mcpservers.org` (free tier), `awesome-mcp-servers`, `skills.sh`, `directory.llmstxt.cloud`, GitHub repository topics, and IndexNow / Search Console verification checklists.

@@ -1,0 +1,64 @@
+name: Publish to Official MCP Registry
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+  push:
+    branches:
+      - main
+    paths:
+      - "mcp-server/server.json"
+      - ".github/workflows/publish-mcp-registry.yml"
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish-mcp-registry:
+    runs-on: ubuntu-latest
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+
+          curl --fail --location --silent --show-error --output "/tmp/${archive}" "${base_url}/${archive}"
+          curl --fail --location --silent --show-error --output "/tmp/${archive}.sigstore.json" "${base_url}/${archive}.sigstore.json"
+          cosign verify-blob \
+            --bundle "/tmp/${archive}.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "/tmp/${archive}"
+          tar xzf "/tmp/${archive}" -C /tmp mcp-publisher
+          chmod +x /tmp/mcp-publisher
+          rm -f "/tmp/${archive}" "/tmp/${archive}.sigstore.json"
+
+      - name: Authenticate via GitHub OIDC
+        working-directory: mcp-server
+        run: /tmp/mcp-publisher login github-oidc
+
+      - name: Publish server.json to Official MCP Registry
+        working-directory: mcp-server
+        run: /tmp/mcp-publisher publish --skip-existing
+
+      - name: Verify live listing in Official MCP Registry
+        run: |
+          set -euo pipefail
+          resp="$(curl --fail --silent --show-error "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.minstar/haru-tools")"
+          echo "$resp" | head -c 800
+          echo ""
+          echo "$resp" | grep -q "io.github.minstar/haru-tools"

@@ -56,26 +56,18 @@ npx skills add minstar/haru-tools --skill korea-travel-calculator
 
 ---
 
-## 3. MCP Server Registries (`mcp.so`, `smithery.ai`, `glama.ai`, `awesome-mcp-servers`)
+## 3. $0 Free MCP Server Registries (Official MCP Registry, `glama.ai`, `mcpservers.org`, `awesome-mcp-servers`)
 
-### A. `mcp.so` Submission (`https://mcp.so/submit`)
-- **Server Name**: `Haru Tools MCP (haru-tools-mcp)`
-- **Remote Streamable-HTTP MCP URL (Zero-Install)**: `https://haru-tools-telemetry.minstar-haru.workers.dev/mcp`
-- **Repository URL**: `https://github.com/minstar/haru-tools/tree/main/mcp-server`
-- **Homepage / Live Demo URL**: `https://minstar.github.io/haru-tools/en/`
-- **Category**: `Finance & FinOps / Travel / Developer Tools`
-- **Tagline**:
+> Note: Paid directories (`mcp.so`) and deprecated/404 endpoints (`smithery.ai/new`, shut down after the Arcade merger) are intentionally excluded. All registries below are **100% free ($0)**.
+
+### A. Official MCP Registry (`https://registry.modelcontextprotocol.io` — Automated via GitHub OIDC)
+- **Registry Namespace**: `io.github.minstar/haru-tools`
+- **Automated CI Workflow**: `.github/workflows/publish-mcp-registry.yml` (authenticates via `mcp-publisher login github-oidc` with `id-token: write`, zero secrets, publishes `mcp-server/server.json` automatically on push).
+- **Live Remote Streamable-HTTP MCP Endpoint (Zero-Install)**: `https://haru-tools-telemetry.minstar-haru.workers.dev/mcp`
+- **Downstream Auto-Ingestion**: PulseMCP, VS Code / GitHub Copilot MCP Gallery, and Cursor MCP indexers automatically sync listings from `registry.modelcontextprotocol.io`.
+- **Verification Query**:
   ```text
-  Zero-install Remote Streamable-HTTP & zero-dependency Stdio MCP server for 128 Korean + 45 English (173) interactive calculators, verified 2026-2027 FinOps & Korea benchmarks, and validated pre-filled deep-links.
-  ```
-- **Description**:
-  ```markdown
-  `haru-tools-mcp` offers both a **live zero-install Remote Streamable-HTTP MCP endpoint** (`https://haru-tools-telemetry.minstar-haru.workers.dev/mcp`) and a pure Node.js (`>=18`, zero `npm install` dependencies) local stdio MCP server for Haru Tools (하루도구).
-
-  It exposes read-only tools and resources across 173 calculators (128 KO + 45 EN):
-  1. `search_calculators` — Search 128 Korean + 45 English calculators across Korean Tax/Housing/Retirement/Auto/Payroll (`year-end-tax-refund`, `gift-tax-marriage`, `mortgage-dsr-schedule`, `nps-early-delayed`, `car-tax-installment`, `cheongyak-home-board`, `home-upgrade-tax`, `retirement-pension-nhis`, `minimum-wage-juhyu`, `parental-leave-pay`), AI/LLM FinOps (7-model token budget, $20/$200 Plan vs. BYOK API, Prompt Caching & Batch ROI, Multi-Step ReAct Agent token ledger, RAG chunk overlap, Eval Judge pass@k, Cloud GPU hours, Cloudflare R2), and Korea Inbound Travel (FX & eSIM vs. roaming, Seoul Climate Card vs. T-money & AREX rules, Tourist VAT Refund 2026 brackets, Incheon Transit Tour, Seoul Station 3D Locker Fit, Gwangjang & Jagalchi Market Hangul vendor cards).
-  2. `build_prefilled_deeplink` (stdio) / `build_prefilled_calculator_link` & `get_calculator_schema` (remote HTTP) — Validates parameter keys, numeric ranges, and select options against `tools.json` and outputs a ready-to-click Markdown deep-link (`?param=value&compare=1`) with a pinned baseline comparison preview.
-  3. `get_verified_benchmarks` — Returns verified December 2026 statutory brackets and cloud/LLM pricing benchmarks paired with live interactive simulator URLs.
+  https://registry.modelcontextprotocol.io/v0/servers?search=io.github.minstar/haru-tools
   ```
 - **Remote Streamable-HTTP MCP Config JSON (Recommended — Zero-Install)**:
   ```json
@@ -103,41 +95,36 @@ npx skills add minstar/haru-tools --skill korea-travel-calculator
   }
   ```
 
-### B. `smithery.ai` Submission (`https://smithery.ai/new`)
-- **Live Remote Streamable-HTTP URL (Instant Connect)**: `https://haru-tools-telemetry.minstar-haru.workers.dev/mcp`
-- **GitHub Repo**: `minstar/haru-tools`
-- **Base Directory**: `mcp-server`
-- **Optional `smithery.yaml` Reference Snippet**:
-  ```yaml
-  startCommand:
-    type: stdio
-    configSchema:
-      type: object
-      properties:
-        haruBaseUrl:
-          type: string
-          default: "https://minstar.github.io/haru-tools"
-          description: "Base URL for Haru Tools interactive calculator deep-links and remote catalog fallback."
-    commandFunction: |-
-      (config) => ({
-        command: 'node',
-        args: ['index.mjs'],
-        env: { HARU_BASE_URL: config.haruBaseUrl || 'https://minstar.github.io/haru-tools' }
-      })
-  ```
-
-### C. `glama.ai` MCP Directory (`https://glama.ai/mcp/servers`)
+### B. `glama.ai` MCP Directory (`https://glama.ai/mcp/servers` — Submitted)
 - **Remote Streamable-HTTP Endpoint**: `https://haru-tools-telemetry.minstar-haru.workers.dev/mcp`
 - **Repository URL**: `https://github.com/minstar/haru-tools`
 - **Entrypoint**: `mcp-server/index.mjs`
 - **License**: `MIT`
 - **Security & Runtime Profile**: Live read-only Remote Streamable-HTTP MCP endpoint on Cloudflare Workers (`https://haru-tools-telemetry.minstar-haru.workers.dev/mcp`) + zero external npm dependencies local stdio server (`node:fs`, `node:path`, `node:readline`, `node:url` only); strictly read-only (`readOnlyHint: true`, no file writes, no arbitrary shell execution, optional HTTPS GET fallback to `https://minstar.github.io/haru-tools` only when local JSON files are absent).
 
-### D. `awesome-mcp-servers` Pull Request Bullet (`punkpeye/awesome-mcp-servers`)
-Paste under **Finance & Fintech** or **Travel & Transportation**:
-```markdown
-- [minstar/haru-tools](https://github.com/minstar/haru-tools/tree/main/mcp-server) 📇 ☁️ 🏠 - Remote Streamable-HTTP (`https://haru-tools-telemetry.minstar-haru.workers.dev/mcp`) & zero-dependency Node.js stdio MCP server searching 128 Korean + 45 English (173) interactive calculators (AI/LLM FinOps, Korea Inbound Travel, Korean Tax/Gift/Mortgage/NPS/Car/Housing/Payroll), returning verified 2026–2027 statutory/pricing benchmarks and validated pre-filled URL deep-links (`?param=value&compare=1`).
-```
+### C. `mcpservers.org` Free Community Tier (`https://mcpservers.org/submit`) & `awesome-mcp-servers` PR
+- **Server Name**: `Haru Tools MCP (haru-tools-mcp)`
+- **Remote Streamable-HTTP MCP URL**: `https://haru-tools-telemetry.minstar-haru.workers.dev/mcp`
+- **Repository URL**: `https://github.com/minstar/haru-tools/tree/main/mcp-server`
+- **Homepage / Live Demo URL**: `https://minstar.github.io/haru-tools/en/`
+- **Category**: `Finance & FinOps / Travel / Developer Tools`
+- **Tagline**:
+  ```text
+  Zero-install Remote Streamable-HTTP & zero-dependency Stdio MCP server for 128 Korean + 45 English (173) interactive calculators, verified 2026-2027 FinOps & Korea benchmarks, and validated pre-filled deep-links.
+  ```
+- **Description**:
+  ```markdown
+  `haru-tools-mcp` offers both a **live zero-install Remote Streamable-HTTP MCP endpoint** (`https://haru-tools-telemetry.minstar-haru.workers.dev/mcp`) and a pure Node.js (`>=18`, zero `npm install` dependencies) local stdio MCP server for Haru Tools (하루도구).
+
+  It exposes read-only tools and resources across 173 calculators (128 KO + 45 EN):
+  1. `search_calculators` — Search 128 Korean + 45 English calculators across Korean Tax/Housing/Retirement/Auto/Payroll (`year-end-tax-refund`, `gift-tax-marriage`, `mortgage-dsr-schedule`, `nps-early-delayed`, `car-tax-installment`, `cheongyak-home-board`, `home-upgrade-tax`, `retirement-pension-nhis`, `minimum-wage-juhyu`, `parental-leave-pay`), AI/LLM FinOps (7-model token budget, $20/$200 Plan vs. BYOK API, Prompt Caching & Batch ROI, Multi-Step ReAct Agent token ledger, RAG chunk overlap, Eval Judge pass@k, Cloud GPU hours, Cloudflare R2), and Korea Inbound Travel (FX & eSIM vs. roaming, Seoul Climate Card vs. T-money & AREX rules, Tourist VAT Refund 2026 brackets, Incheon Transit Tour, Seoul Station 3D Locker Fit, Gwangjang & Jagalchi Market Hangul vendor cards).
+  2. `build_prefilled_deeplink` (stdio) / `build_prefilled_calculator_link` & `get_calculator_schema` (remote HTTP) — Validates parameter keys, numeric ranges, and select options against `tools.json` and outputs a ready-to-click Markdown deep-link (`?param=value&compare=1`) with a pinned baseline comparison preview.
+  3. `get_verified_benchmarks` — Returns verified December 2026 statutory brackets and cloud/LLM pricing benchmarks paired with live interactive simulator URLs.
+  ```
+- **`awesome-mcp-servers` Pull Request Bullet (`punkpeye/awesome-mcp-servers`)**:
+  ```markdown
+  - [minstar/haru-tools](https://github.com/minstar/haru-tools/tree/main/mcp-server) 📇 ☁️ 🏠 - Remote Streamable-HTTP (`https://haru-tools-telemetry.minstar-haru.workers.dev/mcp`) & zero-dependency Node.js stdio MCP server searching 128 Korean + 45 English (173) interactive calculators (AI/LLM FinOps, Korea Inbound Travel, Korean Tax/Gift/Mortgage/NPS/Car/Housing/Payroll), returning verified 2026–2027 statutory/pricing benchmarks and validated pre-filled URL deep-links (`?param=value&compare=1`).
+  ```
 
 ---
 
