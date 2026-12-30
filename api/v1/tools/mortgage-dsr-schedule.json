@@ -1,0 +1,156 @@
+{
+  "id": 125,
+  "slug": "mortgage-dsr-schedule",
+  "verified_at": "2026-12-30",
+  "verified_month": "2026-12",
+  "category": "금융·저축",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
+  "has_english_twin": true,
+  "ko": {
+        "title": "2026·2027 주택담보대출 계산기 · 원리금균등·원금균등·체증식 월 상환액 & 스트레스 DSR 40% 한도 · 하루도구",
+        "short_name": "주담대 상환액·DSR 40%",
+        "question": "2026·2027 주택담보대출 3종 상환액 비교 & 스트레스 DSR 40% 한도 계산기",
+        "description": "4억 원 주택담보대출(연 4.15%·30년)은 원리금균등 월 1,944,413원(총이자 2.99억), 원금균등 첫 달 2,494,444원(총이자 2.49억·5,029만 원 절감), 체증식 첫 달 1,389,489원이며, 연소득 8,500만 원·수도권 스트레스 DSR +1.50%p 기준 최대 한도는 4억 9,084만 원(DSR 32.6%)입니다.",
+        "canonical_url": "https://minstar.github.io/haru-tools/mortgage-dsr-schedule.html",
+        "url_template": "https://minstar.github.io/haru-tools/mortgage-dsr-schedule.html?loan_amount={loan_amount}&annual_rate={annual_rate}&loan_years={loan_years}&grace_months={grace_months}&annual_income={annual_income}&stress_add_rate={stress_add_rate}&other_debt_annual={other_debt_annual}&compare=1",
+        "query_template": "loan_amount={loan_amount}&annual_rate={annual_rate}&loan_years={loan_years}&grace_months={grace_months}&annual_income={annual_income}&stress_add_rate={stress_add_rate}&other_debt_annual={other_debt_annual}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/mortgage-dsr-schedule.html?loan_amount=400000000&annual_rate=4.15&loan_years=30&grace_months=0&annual_income=85000000&stress_add_rate=1.5&other_debt_annual=0&compare=1",
+        "default_results": [
+                    "원리금균등 월 상환액 · 스트레스 DSR: 1,944,413원/월 · 스트레스 DSR 32.6% (40% 이내 통과)",
+                    "원리금균등 총 이자 · 총 상환액: 총 이자 299,988,785원 · 원리금 합계 699,988,785원",
+                    "원금균등 첫 달~막달 · 총 이자: 첫 달 2,494,444원 → 막달 1,114,954원 (총 이자 249,691,667원)",
+                    "체증식 첫 달~막달 · 총 이자: 첫 달 1,389,489원 → 막달 2,223,730원 (총 이자 332,461,111원)",
+                    "스트레스 DSR 40% 최대 대출 한도: 490,845,056원 (가산 +1.5%p 적용 · 여유 +90,845,056원)",
+                    "원금균등 선택 시 총 이자 절감액: 원리금균등 대비 50,297,118원 절감 (체증식 대비 82,769,444원 절감)"
+                  ],
+        "citation_markdown": "[2026·2027 주택담보대출 계산기 · 원리금균등·원금균등·체증식 월 상환액 & 스트레스 DSR 40% 한도 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/mortgage-dsr-schedule.html?loan_amount=400000000&annual_rate=4.15&loan_years=30&grace_months=0&annual_income=85000000&stress_add_rate=1.5&other_debt_annual=0&compare=1)"
+      },
+  "en": {
+        "title": "Korea 2026–2027 Mortgage Calculator · Equal P&I vs. Equal Principal & Stress DSR 40% Limit | Haru Tools",
+        "short_name": "Korea 2026–2027 Mortgage Calculator",
+        "question": "Korea 2026–2027 Mortgage Calculator · Equal P&I vs. Equal Principal & Stress DSR 40% Limit",
+        "description": "On a 400M KRW Korean mortgage (4.15%, 30yr), Equal P&I costs 1,944,413 KRW/mo (299.99M interest), Equal Principal cuts total interest by 50.3M KRW (249.69M), Graduated starts at 1,389,489 KRW/mo, and Stress DSR (+1.50%p) caps borrowing at 490.85M KRW on 85M income.",
+        "canonical_url": "https://minstar.github.io/haru-tools/en/mortgage-dsr-schedule.html",
+        "url_template": "https://minstar.github.io/haru-tools/en/mortgage-dsr-schedule.html?loan_amount={loan_amount}&annual_rate={annual_rate}&loan_years={loan_years}&grace_months={grace_months}&annual_income={annual_income}&stress_add_rate={stress_add_rate}&other_debt_annual={other_debt_annual}&compare=1",
+        "query_template": "loan_amount={loan_amount}&annual_rate={annual_rate}&loan_years={loan_years}&grace_months={grace_months}&annual_income={annual_income}&stress_add_rate={stress_add_rate}&other_debt_annual={other_debt_annual}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/mortgage-dsr-schedule.html?loan_amount=400000000&annual_rate=4.15&loan_years=30&grace_months=0&annual_income=85000000&stress_add_rate=1.5&other_debt_annual=0&compare=1",
+        "default_results": [
+                    "Equal P&I Monthly Payment · Stress DSR: 1,944,413 KRW/mo · Stress DSR 32.6% (Within 40% cap)",
+                    "Equal P&I Total Interest · Total Repaid: Interest 299,988,785 KRW · Total 699,988,785 KRW",
+                    "Equal Principal (1st → Last · Interest): 1st 2,494,444 → Last 1,114,954 KRW (Int 249,691,667 KRW)",
+                    "Graduated Plan (1st → Last · Interest): 1st 1,389,489 → Last 2,223,730 KRW (Int 332,461,111 KRW)",
+                    "Stress DSR 40% Max Loan Ceiling: 490,845,056 KRW (+1.5%p stress · +90,845,056 KRW headroom)",
+                    "Total Interest Saved with Equal Principal: Saves 50,297,118 KRW vs. P&I (82,769,444 KRW vs. Graduated)"
+                  ],
+        "citation_markdown": "[Korea 2026–2027 Mortgage Calculator · Equal P&I vs. Equal Principal & Stress DSR 40% Limit | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/mortgage-dsr-schedule.html?loan_amount=400000000&annual_rate=4.15&loan_years=30&grace_months=0&annual_income=85000000&stress_add_rate=1.5&other_debt_annual=0&compare=1)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "loan_amount",
+              "type": "number",
+              "default": "400000000",
+              "unit": "원",
+              "label": "대출 원금",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Mortgage loan principal",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 1,
+              "param": "annual_rate",
+              "type": "number",
+              "default": "4.15",
+              "unit": "%",
+              "label": "대출 연 금리",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Annual mortgage interest rate",
+              "unit_en": "%"
+            },
+            {
+              "index": 2,
+              "param": "loan_years",
+              "type": "number",
+              "default": "30",
+              "unit": "년",
+              "label": "대출 만기",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Mortgage loan maturity",
+              "unit_en": "yrs"
+            },
+            {
+              "index": 3,
+              "param": "grace_months",
+              "type": "number",
+              "default": "0",
+              "unit": "개월",
+              "label": "거치 기간 (이자만 납부)",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Interest-only grace period",
+              "unit_en": "mo"
+            },
+            {
+              "index": 4,
+              "param": "annual_income",
+              "type": "number",
+              "default": "85000000",
+              "unit": "원",
+              "label": "연 소득 (DSR 40% 판정용)",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Annual gross income (for DSR 40% test)",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 5,
+              "param": "stress_add_rate",
+              "type": "select",
+              "default": "1.5",
+              "unit": "",
+              "label": "스트레스 DSR 가산금리",
+              "options": "1.5=수도권 3단계 (+1.50%p), 0.75=비수도권·혼합형 (+0.75%p), 0=미적용·정책모기지 (0%p)",
+              "label_en": "Stress DSR rate add-on",
+              "options_en": "1.5=Seoul Metro Stage 3 (+1.50%p), 0.75=Non-Metro / Hybrid (+0.75%p), 0=Exempt / Policy Mortgage (0%p)"
+            },
+            {
+              "index": 6,
+              "param": "other_debt_annual",
+              "type": "number",
+              "default": "0",
+              "unit": "원",
+              "label": "기존 타 대출 연간 원리금 합계 (신용대출·자동차할부·전세대출 이자 등)",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Existing other annual debt payments (credit lines, auto loans, etc.)",
+              "unit_en": "KRW"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

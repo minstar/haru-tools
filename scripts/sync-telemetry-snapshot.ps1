@@ -148,6 +148,8 @@ if (([int]$kpis["noscript_bot_crawls"]) -gt 0) {
 
 # Sync flagship high-CPC & age-cohort calculators leaderboard
 $priorityTools = @(
+  @("year-end-tax-refund","ko"), @("year-end-tax-refund","en"),
+  @("mortgage-dsr-schedule","ko"), @("mortgage-dsr-schedule","en"),
   @("cheongyak-home-board","ko"), @("cheongyak-home-board","en"),
   @("home-upgrade-tax","ko"), @("home-upgrade-tax","en"),
   @("retirement-pension-nhis","ko"), @("retirement-pension-nhis","en"),
@@ -195,6 +197,7 @@ foreach ($pt in $priorityTools) {
 
 # Sync top pre-filled deep-link parameter keys
 foreach ($pkName in @(
+  "loan_amount","annual_rate","credit_spend","debit_cash_spend",
   "total_cash","annual_income","special_track","gajeom_score",
   "old_sell_price","new_buy_price","nps_monthly","private_pension_yr",
   "hourly_wage","weekly_hours","ordinary_wage_a","leave_months_a",
@@ -229,9 +232,77 @@ if ($env:GH_TRAFFIC_TOKEN) {
   } catch {}
 }
 
+$modeStr = "zero_cloudflare_abacus_rollup"
+$recentEventsOut = @($(if ($snap.recentEvents) { $snap.recentEvents } else { @() }))
+$recentBotsOut   = @($(if ($snap.recentBots) { $snap.recentBots } else { @() }))
+
+# Merge live Cloudflare Worker D1 summary when statsEndpoint is configured
+$statsEp = if ($cfg.statsEndpoint) { ([string]$cfg.statsEndpoint).Trim().TrimEnd('/') } else { "" }
+if ($statsEp -match '^https?://') {
+  try {
+    $d1 = Invoke-RestMethod -Uri "$statsEp/api/stats/summary" -TimeoutSec 10
+    if ($d1 -and $d1.ok -and $d1.kpis) {
+      $modeStr = "hybrid_cloudflare_d1_and_abacus"
+      foreach ($kp in $d1.kpis.PSObject.Properties) {
+        $dv = [int]$kp.Value
+        if ($dv -gt ([int]$kpis[$kp.Name])) { $kpis[$kp.Name] = $dv }
+      }
+      foreach ($dh in @($d1.dailyHuman)) {
+        if (-not $dh.day) { continue }
+        $prevD = if ($dailyHuman.ContainsKey($dh.day)) { $dailyHuman[$dh.day] } else { $null }
+        $dailyHuman[$dh.day] = [ordered]@{
+          day          = [string]$dh.day
+          human_views  = [Math]::Max([int]$dh.human_views, $(if ($prevD) { [int]$prevD.human_views } else { 0 }))
+          ai_referrals = [Math]::Max([int]$dh.ai_referrals, $(if ($prevD) { [int]$prevD.ai_referrals } else { 0 }))
+          deeplinks    = [Math]::Max([int]$dh.deeplinks, $(if ($prevD) { [int]$prevD.deeplinks } else { 0 }))
+        }
+      }
+      foreach ($db in @($d1.dailyBots)) {
+        if (-not $db.day) { continue }
+        if ([int]$db.bot_crawls -gt ([int]$dailyBots[$db.day])) { $dailyBots[$db.day] = [int]$db.bot_crawls }
+      }
+      foreach ($ba in @($d1.byAgent)) {
+        if (-not $ba.source_name) { continue }
+        $ak = "$($ba.source_name)|$($ba.channel)"
+        if ([int]$ba.cnt -gt ([int]$byAgent[$ak])) { $byAgent[$ak] = [int]$ba.cnt }
+      }
+      foreach ($bb in @($d1.byBot)) {
+        if (-not $bb.bot_name) { continue }
+        $bk = "$($bb.bot_name)|$($bb.bot_family)"
+        if ([int]$bb.cnt -gt ([int]$byBot[$bk])) { $byBot[$bk] = [int]$bb.cnt }
+      }
+      foreach ($bs in @($d1.bySurface)) {
+        if (-not $bs.surface_type) { continue }
+        if ([int]$bs.cnt -gt ([int]$bySurface[$bs.surface_type])) { $bySurface[$bs.surface_type] = [int]$bs.cnt }
+      }
+      foreach ($tt in @($d1.topTools)) {
+        if (-not $tt.slug) { continue }
+        $tk = "$($tt.slug)|$($tt.lang)"
+        $prevT = if ($topTools.ContainsKey($tk)) { $topTools[$tk] } else { $null }
+        $topTools[$tk] = [ordered]@{
+          slug      = [string]$tt.slug
+          lang      = [string]$tt.lang
+          views     = [Math]::Max([int]$tt.views, $(if ($prevT) { [int]$prevT.views } else { 0 }))
+          ai_views  = [Math]::Max([int]$tt.ai_views, $(if ($prevT) { [int]$prevT.ai_views } else { 0 }))
+          deeplinks = [Math]::Max([int]$tt.deeplinks, $(if ($prevT) { [int]$prevT.deeplinks } else { 0 }))
+          copies    = [Math]::Max([int]$tt.copies, $(if ($prevT) { [int]$prevT.copies } else { 0 }))
+        }
+      }
+      if ($d1.recentEvents -and @($d1.recentEvents).Count -gt 0) {
+        $recentEventsOut = @(@($d1.recentEvents) | Select-Object -First 25)
+      }
+      if ($d1.recentBots -and @($d1.recentBots).Count -gt 0) {
+        $recentBotsOut = @(@($d1.recentBots) | Select-Object -First 25)
+      }
+    }
+  } catch {
+    Write-Host "[WARN] Cloudflare D1 summary sync skipped: $($_.Exception.Message)"
+  }
+}
+
 $outDoc = [ordered]@{
   schema_version   = "1.1"
-  mode             = "zero_cloudflare_abacus_rollup"
+  mode             = $modeStr
   updatedAt        = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
   counterNamespace = $ns
   githubTraffic    = $ghTraffic
@@ -243,8 +314,8 @@ $outDoc = [ordered]@{
   bySurface        = $bySurface
   topTools         = $topTools
   topParams        = $topParams
-  recentEvents     = @($(if ($snap.recentEvents) { $snap.recentEvents } else { @() }))
-  recentBots       = @($(if ($snap.recentBots) { $snap.recentBots } else { @() }))
+  recentEvents     = $recentEventsOut
+  recentBots       = $recentBotsOut
 }
 [System.IO.File]::WriteAllText($snapPath, (($outDoc | ConvertTo-Json -Depth 10) + "`n"), $utf8NoBom)
-Write-Host "[OK] Synced Zero-Cloudflare Abacus counters into api/v1/telemetry-snapshot.json (bot_total=$($kpis['total_bot_crawls']), pv_total=$($kpis['total_human_pageviews']))"
+Write-Host "[OK] Synced telemetry ($modeStr) into api/v1/telemetry-snapshot.json (bot_total=$($kpis['total_bot_crawls']), pv_total=$($kpis['total_human_pageviews']))"

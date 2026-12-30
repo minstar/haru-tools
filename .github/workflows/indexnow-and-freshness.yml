@@ -45,8 +45,8 @@ jobs:
           # Seasonal Watchdog Report -> GitHub Step Summary
           month = datetime.datetime.now(datetime.timezone.utc).month
           seasonal_focus = {
-              1: ("연말정산·절세 피크", ["jeonse-vs-wolse.html", "isa-tax-compare.html", "savings-pair.html", "hub-finance-tax.html"]),
-              2: ("연말정산·신학기 주거 피크", ["jeonse-vs-wolse.html", "seoul-home-fee.html", "hub-housing-living.html"]),
+              1: ("연말정산·연봉·주담대 피크", ["year-end-tax-refund.html", "en/year-end-tax-refund.html", "salary-net-pay.html", "mortgage-dsr-schedule.html", "pension-irp-tax.html", "hub-finance-tax.html"]),
+              2: ("연말정산·신학기 주거·청약 피크", ["year-end-tax-refund.html", "cheongyak-home-board.html", "mortgage-dsr-schedule.html", "jeonse-vs-wolse.html", "hub-housing-living.html"]),
               3: ("봄 이사철·방한 관광 성수기", ["seoul-home-fee.html", "korea-transit-pass.html", "en/korea-transit-pass.html", "hub-korea-travel.html"]),
               4: ("방한 관광·중간고사 학습", ["korea-tax-refund.html", "en/korea-tax-refund.html", "incheon-transit-window.html"]),
               5: ("5월 종합소득세 신고 피크", ["freelance-tax-reserve.html", "isa-tax-compare.html", "interest-withholding.html"]),
@@ -56,7 +56,7 @@ jobs:
               9: ("가을 방한 관광·이사 성수기", ["en/korea-transit-pass.html", "en/gwangjang-order-card.html", "seoul-home-fee.html"]),
               10: ("가을 축제·산행·방한 여행", ["en/palace-arrival.html", "en/museum-last-entry.html", "park-check.html"]),
               11: ("연말 절세(ISA)·겨울 난방/패딩", ["isa-tax-compare.html", "energy-bill-plan.html", "loan-prepay-break.html"]),
-              12: ("연말 대출 상환·새해 예적금·AI FinOps", ["loan-prepay-break.html", "savings-pair.html", "hub-ai-finops.html"]),
+              12: ("연말정산 사전점검·대출·새해 예적금·AI FinOps", ["year-end-tax-refund.html", "mortgage-dsr-schedule.html", "pension-irp-tax.html", "cheongyak-home-board.html", "hub-ai-finops.html"]),
           }[month]
 
           summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
@@ -134,7 +134,7 @@ jobs:
           payload = json.dumps({
               "host": parsed_host,
               "key": key,
-              "keyLocation": f"{base_url}/{key}.txt",
+              "keyLocation": f"https://{parsed_host}/{key}.txt",
               "urlList": target_urls
           }).encode("utf-8")
 

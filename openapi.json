@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
          "title": "Haru Tools (하루도구) Deep-Link Handoff & Static JSON API",
-         "description": "서버 비용 없는 정적 URL 쿼리 기반 계산기·시뮬레이터(123 KO + 40 EN) 및 /api/v1/* JSON 규격입니다. AI 에이전트가 사용자의 조건에 맞는 실행 링크(&compare=1)를 조합할 때 참조합니다.",
+         "description": "서버 비용 없는 정적 URL 쿼리 기반 계산기·시뮬레이터(125 KO + 42 EN) 및 /api/v1/* JSON 규격입니다. AI 에이전트가 사용자의 조건에 맞는 실행 링크(&compare=1)를 조합할 때 참조합니다.",
          "version": "1.4.0"
        },
   "servers": [
@@ -19,7 +19,7 @@
          "/": {
               "get": {
                     "operationId": "searchHaruToolsDirectory",
-                    "summary": "하루도구 전체 계산기·시뮬레이터 디렉터리 검색 (123 KO / 40 EN)",
+                    "summary": "하루도구 전체 계산기·시뮬레이터 디렉터리 검색 (125 KO / 42 EN)",
                     "parameters": [
                               {
                                 "name": "q",
@@ -48,7 +48,7 @@
          "/api/v1/index.json": {
                        "get": {
                              "operationId": "getHaruToolsCatalogIndex",
-                             "summary": "Retrieve full machine-readable catalog of 123 Korean and 40 English calculators",
+                             "summary": "Retrieve full machine-readable catalog of 125 Korean and 42 English calculators",
                              "responses": {
                                       "200": {
                                             "description": "JSON catalog with parameter keys, sample deep-links, and baseline summaries"
@@ -11251,6 +11251,190 @@
                                              }
                                        }
                               }
-                        }
+                        },
+         "/year-end-tax-refund.html": {
+                          "get": {
+                                "operationId": "open_year_end_tax_refund",
+                                "summary": "연말정산 카드 25% 환급액 · 25% 문턱 황금비율·추가한도·IRP 합산 환급 계산",
+                                "description": "총급여 5,500만 원 근로자가 신용카드 1,800만·체크카드 600만·전통시장/교통 240만 원과 연금·IRP 600만 원을 지출하면 총 1,550,588원(카드 560,588 + IRP 990,000원)을 환급받으며, 25% 초과분만 체크카드로 옮겨도 92,813원을 더 돌려받습니다. — 사용자 조건이 미리 채워진 인터랙티브 시뮬레이터 링크를 생성합니다.",
+                                "parameters": [
+                                          {
+                                            "name": "annual_salary",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "총급여액 (세전 연봉 − 비과세) (원)",
+                                            "schema": {
+                                                   "type": "number",
+                                                   "default": "55000000"
+                                                 }
+                                          },
+                                          {
+                                            "name": "credit_spend",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "연간 신용카드 사용액 (15%) (원)",
+                                            "schema": {
+                                                   "type": "number",
+                                                   "default": "18000000"
+                                                 }
+                                          },
+                                          {
+                                            "name": "debit_cash_spend",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "연간 체크카드·현금영수증 사용액 (30%) (원)",
+                                            "schema": {
+                                                   "type": "number",
+                                                   "default": "6000000"
+                                                 }
+                                          },
+                                          {
+                                            "name": "market_transit_spend",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "연간 전통시장·대중교통·문화 사용액 (40% 추가한도) (원)",
+                                            "schema": {
+                                                   "type": "number",
+                                                   "default": "2400000"
+                                                 }
+                                          },
+                                          {
+                                            "name": "pension_irp_paid",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "연간 연금저축·IRP 납입액 (세액공제 합산) (원)",
+                                            "schema": {
+                                                   "type": "number",
+                                                   "default": "6000000"
+                                                 }
+                                          },
+                                          {
+                                            "name": "marginal_tax_bracket",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "적용 한계세율 구간 [선택: 0=총급여 기준 자동 추정, 1=16.5% (과표 1,400~5,000만), 2=26.4% (과표 5,000~8,800만), 3=38.5% (과표 8,800만~1.5억)]",
+                                            "schema": {
+                                                   "type": "string",
+                                                   "default": "0"
+                                                 }
+                                          },
+                                          {
+                                            "name": "compare",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "1 입력 시 기본 예시와 변경 폭 자동 비교",
+                                            "schema": {
+                                                   "type": "integer",
+                                                   "enum": [
+                                                          0,
+                                                          1
+                                                        ]
+                                                 }
+                                          }
+                                        ],
+                                "responses": {
+                                         "200": {
+                                               "description": "전달된 조건으로 즉시 계산된 인터랙티브 웹 도구 화면"
+                                             }
+                                       }
+                              }
+                        },
+         "/mortgage-dsr-schedule.html": {
+                           "get": {
+                                 "operationId": "open_mortgage_dsr_schedule",
+                                 "summary": "주담대 상환액·DSR 40% · 3가지 상환방식 총이자 비교 & 스트레스 DSR 40% 판정",
+                                 "description": "4억 원 주택담보대출(연 4.15%·30년)은 원리금균등 월 1,944,413원(총이자 2.99억), 원금균등 첫 달 2,494,444원(총이자 2.49억·5,029만 원 절감), 체증식 첫 달 1,389,489원이며, 연소득 8,500만 원·수도권 스트레스 DSR +1.50%p 기준 최대 한도는 4억 9,084만 원(DSR 32.6%)입니다. — 사용자 조건이 미리 채워진 인터랙티브 시뮬레이터 링크를 생성합니다.",
+                                 "parameters": [
+                                           {
+                                             "name": "loan_amount",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "대출 원금 (원)",
+                                             "schema": {
+                                                    "type": "number",
+                                                    "default": "400000000"
+                                                  }
+                                           },
+                                           {
+                                             "name": "annual_rate",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "대출 연 금리 (%)",
+                                             "schema": {
+                                                    "type": "number",
+                                                    "default": "4.15"
+                                                  }
+                                           },
+                                           {
+                                             "name": "loan_years",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "대출 만기 (년)",
+                                             "schema": {
+                                                    "type": "number",
+                                                    "default": "30"
+                                                  }
+                                           },
+                                           {
+                                             "name": "grace_months",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "거치 기간 (이자만 납부) (개월)",
+                                             "schema": {
+                                                    "type": "number",
+                                                    "default": "0"
+                                                  }
+                                           },
+                                           {
+                                             "name": "annual_income",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "연 소득 (DSR 40% 판정용) (원)",
+                                             "schema": {
+                                                    "type": "number",
+                                                    "default": "85000000"
+                                                  }
+                                           },
+                                           {
+                                             "name": "stress_add_rate",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "스트레스 DSR 가산금리 [선택: 1.5=수도권 3단계 (+1.50%p), 0.75=비수도권·혼합형 (+0.75%p), 0=미적용·정책모기지 (0%p)]",
+                                             "schema": {
+                                                    "type": "string",
+                                                    "default": "1.5"
+                                                  }
+                                           },
+                                           {
+                                             "name": "other_debt_annual",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "기존 타 대출 연간 원리금 합계 (신용대출·자동차할부·전세대출 이자 등) (원)",
+                                             "schema": {
+                                                    "type": "number",
+                                                    "default": "0"
+                                                  }
+                                           },
+                                           {
+                                             "name": "compare",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "1 입력 시 기본 예시와 변경 폭 자동 비교",
+                                             "schema": {
+                                                    "type": "integer",
+                                                    "enum": [
+                                                           0,
+                                                           1
+                                                         ]
+                                                  }
+                                           }
+                                         ],
+                                 "responses": {
+                                          "200": {
+                                                "description": "전달된 조건으로 즉시 계산된 인터랙티브 웹 도구 화면"
+                                              }
+                                        }
+                               }
+                         }
        }
 }

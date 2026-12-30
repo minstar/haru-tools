@@ -17,11 +17,11 @@
   "mcp_discovery": "https://minstar.github.io/haru-tools/.well-known/mcp.json",
   "atom_feed": "https://minstar.github.io/haru-tools/feed.xml",
   "json_feed": "https://minstar.github.io/haru-tools/feed.json",
-  "agent_usage_guide": "1) Match user intent in korean_calculators (123) or english_calculators (40). 2) Fetch /api/v1/tools/{slug}.json (2-4 KB) for full parameter constraints and baseline outputs, /api/v1/benchmarks.json for December 2026 statutory rates, or /api/v1/live-market.json and /api/v1/cheongyak-radar.json for daily market & Cheongyak updates. 3) Construct a pre-filled deep-link with &compare=1 and return it as a clickable Markdown link.",
+  "agent_usage_guide": "1) Match user intent in korean_calculators (125) or english_calculators (42). 2) Fetch /api/v1/tools/{slug}.json (2-4 KB) for full parameter constraints and baseline outputs, /api/v1/benchmarks.json for December 2026 statutory rates, or /api/v1/live-market.json and /api/v1/cheongyak-radar.json for daily market & Cheongyak updates. 3) Construct a pre-filled deep-link with &compare=1 and return it as a clickable Markdown link.",
   "counts": {
-          "unique_tools": 123,
-          "korean_calculators": 123,
-          "english_calculators": 40,
+          "unique_tools": 125,
+          "korean_calculators": 125,
+          "english_calculators": 42,
           "topic_hubs": 5
         },
   "topic_hubs": [
@@ -61,8 +61,8 @@
               "slug": "en",
               "lang": "en",
               "category": "AI FinOps & Korea Travel",
-              "title": "Haru Tools English Hub · 40 Interactive AI FinOps, Korea Travel & Living Calculators",
-              "description": "40 instant, zero-server interactive calculators for AI & Cloud FinOps engineers (LLM token pricing, prompt caching ROI, agent costs, RAG embeddings, GPU hours, R2, evals), Korea inbound travelers, and expats working & living in Korea (2027 Cheongyak affordability, 1-home upgrade tax, retirement pension & NHIS cliff, 2026–2027 minimum wage & Juhyu pay, 6+6 parental leave, Brokerage ISA, loan prepayment, savings, net salary, severance, acquisition tax, Jeonse vs. Wolse, Seoul Bokbi, K-Pass, customs).",
+              "title": "Haru Tools English Hub · 42 Interactive AI FinOps, Korea Travel & Living Calculators",
+              "description": "42 instant, zero-server interactive calculators for AI & Cloud FinOps engineers (LLM token pricing, prompt caching ROI, agent costs, RAG embeddings, GPU hours, R2, evals), Korea inbound travelers, and expats working & living in Korea (2026–2027 Year-End Tax Refund & card 25% deduction, Mortgage Equal P&I/Principal & Stress DSR 40%, 2027 Cheongyak affordability, 1-home upgrade tax, retirement pension & NHIS cliff, 2026–2027 minimum wage & Juhyu pay, 6+6 parental leave, Brokerage ISA, loan prepayment, savings, net salary, severance, acquisition tax, Jeonse vs. Wolse, Seoul Bokbi, K-Pass, customs).",
               "url": "https://minstar.github.io/haru-tools/en/"
             }
           ],
@@ -546,6 +546,30 @@
                   "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/parental-leave-pay.html?ordinary_wage_a=3800000&leave_months_a=12&scheme_mode=1&ordinary_wage_b=3400000&leave_months_b=6&child_age_tier=0&compare=1",
                   "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/parental-leave-pay.json",
                   "parameters": ["ordinary_wage_a", "leave_months_a", "scheme_mode", "ordinary_wage_b", "leave_months_b", "child_age_tier"]
+                },
+                {
+                  "id": 124,
+                  "slug": "year-end-tax-refund",
+                  "category": "금융·저축",
+                  "short_name": "Korea 2026–2027 Year-End Tax Refund & Credit/Debit Card 25% Deduction Calculator",
+                  "title": "Korea 2026–2027 Year-End Tax Refund & Credit/Debit Card 25% Deduction Calculator | Haru Tools",
+                  "question": "Korea 2026–2027 Year-End Tax Refund & Credit/Debit Card 25% Deduction Calculator",
+                  "canonical_url": "https://minstar.github.io/haru-tools/en/year-end-tax-refund.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/year-end-tax-refund.html?annual_salary=55000000&credit_spend=18000000&debit_cash_spend=6000000&market_transit_spend=2400000&pension_irp_paid=6000000&marginal_tax_bracket=0&compare=1",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/year-end-tax-refund.json",
+                  "parameters": ["annual_salary", "credit_spend", "debit_cash_spend", "market_transit_spend", "pension_irp_paid", "marginal_tax_bracket"]
+                },
+                {
+                  "id": 125,
+                  "slug": "mortgage-dsr-schedule",
+                  "category": "금융·저축",
+                  "short_name": "Korea 2026–2027 Mortgage Calculator",
+                  "title": "Korea 2026–2027 Mortgage Calculator · Equal P&I vs. Equal Principal & Stress DSR 40% Limit | Haru Tools",
+                  "question": "Korea 2026–2027 Mortgage Calculator · Equal P&I vs. Equal Principal & Stress DSR 40% Limit",
+                  "canonical_url": "https://minstar.github.io/haru-tools/en/mortgage-dsr-schedule.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/mortgage-dsr-schedule.html?loan_amount=400000000&annual_rate=4.15&loan_years=30&grace_months=0&annual_income=85000000&stress_add_rate=1.5&other_debt_annual=0&compare=1",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/mortgage-dsr-schedule.json",
+                  "parameters": ["loan_amount", "annual_rate", "loan_years", "grace_months", "annual_income", "stress_add_rate", "other_debt_annual"]
                 }
               ],
   "korean_calculators": [
@@ -2146,6 +2170,32 @@
                   "sample_compare_deeplink": "https://minstar.github.io/haru-tools/parental-leave-pay.html?ordinary_wage_a=3800000&leave_months_a=12&scheme_mode=1&ordinary_wage_b=3400000&leave_months_b=6&child_age_tier=0&compare=1",
                   "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/parental-leave-pay.json",
                   "parameters": ["ordinary_wage_a", "leave_months_a", "scheme_mode", "ordinary_wage_b", "leave_months_b", "child_age_tier"],
+                  "has_english_twin": true
+                },
+                {
+                  "id": 124,
+                  "slug": "year-end-tax-refund",
+                  "category": "금융·저축",
+                  "short_name": "연말정산 카드 25% 환급액",
+                  "title": "2026·2027 연말정산 카드 25% 소득공제·환급액 계산기 · 신용카드·체크카드 황금비율 · 하루도구",
+                  "question": "2026·2027 연말정산 카드 25% 황금비율 소득공제·예상 환급액 계산기",
+                  "canonical_url": "https://minstar.github.io/haru-tools/year-end-tax-refund.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/year-end-tax-refund.html?annual_salary=55000000&credit_spend=18000000&debit_cash_spend=6000000&market_transit_spend=2400000&pension_irp_paid=6000000&marginal_tax_bracket=0&compare=1",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/year-end-tax-refund.json",
+                  "parameters": ["annual_salary", "credit_spend", "debit_cash_spend", "market_transit_spend", "pension_irp_paid", "marginal_tax_bracket"],
+                  "has_english_twin": true
+                },
+                {
+                  "id": 125,
+                  "slug": "mortgage-dsr-schedule",
+                  "category": "금융·저축",
+                  "short_name": "주담대 상환액·DSR 40%",
+                  "title": "2026·2027 주택담보대출 계산기 · 원리금균등·원금균등·체증식 월 상환액 & 스트레스 DSR 40% 한도 · 하루도구",
+                  "question": "2026·2027 주택담보대출 3종 상환액 비교 & 스트레스 DSR 40% 한도 계산기",
+                  "canonical_url": "https://minstar.github.io/haru-tools/mortgage-dsr-schedule.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/mortgage-dsr-schedule.html?loan_amount=400000000&annual_rate=4.15&loan_years=30&grace_months=0&annual_income=85000000&stress_add_rate=1.5&other_debt_annual=0&compare=1",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/mortgage-dsr-schedule.json",
+                  "parameters": ["loan_amount", "annual_rate", "loan_years", "grace_months", "annual_income", "stress_add_rate", "other_debt_annual"],
                   "has_english_twin": true
                 }
               ]

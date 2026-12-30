@@ -144,7 +144,7 @@
 - Baseline Output: Total Trip Fees Saved (FX + ATM + Data): 86,250 KRW saved (~$61.61 USD · 75.7% lower fees) | Total Friction Cost (Airport+Roaming → Smart): 114,000 KRW (~$81.43) → 27,750 KRW (~$19.82) | Airport FX + Global ATM Fee Cost: 30,000 KRW (~$21.43 · FX 22,800 + ATM 7,200 KRW)
 - Query Parameters: `trip_days, cash_budget_krw, airport_spread_pct, city_spread_pct, atm_withdrawals, roaming_day_krw, esim_total_krw`
 
-## Living, Renting & Shopping in Korea Calculators (18)
+## Living, Renting & Shopping in Korea Calculators (20)
 
 ### [Korea Lump-Sum Fixed Deposit vs. Monthly Installment Savings Calculator · 13/24 Rule, Parking Yield & 1.4% Tax | Haru Tools](https://minstar.github.io/haru-tools/en/savings-pair.html)
 - Deep-Link Template: `dep_org={dep_org}&sav_org={sav_org}&monthly={monthly}&months={months}&dep_rate={dep_rate}&dep_bonus={dep_bonus}&sav_rate={sav_rate}&sav_bonus={sav_bonus}&wait_rate={wait_rate}&tax_rate={tax_rate}`
@@ -253,3 +253,15 @@
 - Solves: Under Korea's 2025–2027 Employment Insurance reform (0% post-return retention, tax-free), dual-income parents (3.8M & 3.4M KRW wages) using 6+6 Parental Leave (12+6 mos) plus Age 0 Infant Allowance receive 60,100,000 KRW total—including +10.3M KRW extra from 6+6.
 - Baseline Output: Combined Tax-Free Leave + Infant Cash: 60,100,000 KRW (Tax-free · avg 5,008,333 KRW/mo) | Total Parental Leave Pay (0% Retention): 46,900,000 KRW (Parent A 28,700,000 KRW + Parent B 18,200,000 KRW) | Parent A Total Leave Pay (100% Upfront): 28,700,000 KRW (12 mos · up to 3,800,000 KRW/mo)
 - Query Parameters: `ordinary_wage_a, leave_months_a, scheme_mode, ordinary_wage_b, leave_months_b, child_age_tier`
+
+### [Korea 2026–2027 Year-End Tax Refund & Credit/Debit Card 25% Deduction Calculator | Haru Tools](https://minstar.github.io/haru-tools/en/year-end-tax-refund.html)
+- Deep-Link Template: `annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}`
+- Solves: On a 55M KRW Korean salary with 18M credit, 6M debit, 2.4M transit/market spend, and 6M IRP deposit, your estimated year-end tax refund totals 1,550,588 KRW (560,588 card + 990,000 IRP). Optimize the 25% credit/debit golden ratio.
+- Baseline Output: Estimated Total Year-End Tax Refund: 1,550,588 KRW (Card 560,588 + Pension/IRP 990,000) | 25% Minimum Spend Threshold: 13,750,000 KRW (Total 26,400,000 KRW · 12,650,000 KRW deductible) | Eligible Card Income Deduction: 3,397,500 KRW (Base 3,000,000 / 3M cap + Extra 397,500)
+- Query Parameters: `annual_salary, credit_spend, debit_cash_spend, market_transit_spend, pension_irp_paid, marginal_tax_bracket`
+
+### [Korea 2026–2027 Mortgage Calculator · Equal P&I vs. Equal Principal & Stress DSR 40% Limit | Haru Tools](https://minstar.github.io/haru-tools/en/mortgage-dsr-schedule.html)
+- Deep-Link Template: `loan_amount={loan_amount}&annual_rate={annual_rate}&loan_years={loan_years}&grace_months={grace_months}&annual_income={annual_income}&stress_add_rate={stress_add_rate}&other_debt_annual={other_debt_annual}`
+- Solves: On a 400M KRW Korean mortgage (4.15%, 30yr), Equal P&I costs 1,944,413 KRW/mo (299.99M interest), Equal Principal cuts total interest by 50.3M KRW (249.69M), Graduated starts at 1,389,489 KRW/mo, and Stress DSR (+1.50%p) caps borrowing at 490.85M KRW on 85M income.
+- Baseline Output: Equal P&I Monthly Payment · Stress DSR: 1,944,413 KRW/mo · Stress DSR 32.6% (Within 40% cap) | Equal P&I Total Interest · Total Repaid: Interest 299,988,785 KRW · Total 699,988,785 KRW | Equal Principal (1st → Last · Interest): 1st 2,494,444 → Last 1,114,954 KRW (Int 249,691,667 KRW)
+- Query Parameters: `loan_amount, annual_rate, loan_years, grace_months, annual_income, stress_add_rate, other_debt_annual`

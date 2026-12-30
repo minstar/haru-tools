@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="총급여 25% 카드 소득공제 기준선, 신용카드 15%·체크카드 30%·전통시장 40% 공제율 비교 및 연말정산 환급 영수증 일러스트">
+  <!-- Soft Emerald Studio Backdrop -->
+  <rect x="24" y="26" width="336" height="284" rx="28" fill="#e2f4ed" opacity="0.88"/>
+  <circle cx="96" cy="96" r="54" fill="#cbe9de" opacity="0.72"/>
+  <circle cx="294" cy="242" r="50" fill="#cbe9de" opacity="0.58"/>
+  <path d="M48 92h288M48 164h288M48 236h288" stroke="#14684f" stroke-width="1" opacity="0.14"/>
+
+  <!-- Top-Left: 25% Salary Spend Threshold Bar Card -->
+  <g transform="translate(38, 42)">
+    <rect x="0" y="0" width="144" height="120" rx="16" fill="#fafdfc" stroke="#142d26" stroke-width="2.2"/>
+    <text x="14" y="22" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700">25% THRESHOLD</text>
+    <!-- Progress Track -->
+    <rect x="14" y="42" width="116" height="18" rx="6" fill="#e2f4ed" stroke="#142d26" stroke-width="1.6"/>
+    <!-- 0-25% Credit Fill -->
+    <rect x="14" y="42" width="56" height="18" rx="6" fill="#f0b43c"/>
+    <!-- 25%+ Active Deduction Fill -->
+    <rect x="70" y="42" width="60" height="18" rx="4" fill="#14684f"/>
+    <!-- 25% Cutline Marker -->
+    <line x1="70" y1="33" x2="70" y2="68" stroke="#142d26" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="70" cy="33" r="3.5" fill="#d96b52" stroke="#142d26" stroke-width="1.4"/>
+    <text x="14" y="81" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">CREDIT</text>
+    <text x="74" y="81" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">DEDUCT ON</text>
+    <!-- Status Pill -->
+    <rect x="14" y="90" width="116" height="20" rx="10" fill="#14684f"/>
+    <text x="72" y="103" text-anchor="middle" fill="#fafdfc" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">25%+ GOLDEN RATIO</text>
+  </g>
+
+  <!-- Bottom-Left: 15% vs 30% vs 40% Deduction Tiers -->
+  <g transform="translate(38, 174)">
+    <rect x="0" y="0" width="144" height="106" rx="14" fill="#ffffff" stroke="#142d26" stroke-width="2.2"/>
+    <text x="14" y="21" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">DEDUCTION RATES</text>
+
+    <!-- Credit 15% -->
+    <text x="14" y="42" fill="#d96b52" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">CR 15%</text>
+    <rect x="58" y="33" width="72" height="10" rx="5" fill="#fcebe6" stroke="#142d26" stroke-width="1.3"/>
+    <rect x="58" y="33" width="27" height="10" rx="5" fill="#d96b52"/>
+
+    <!-- Debit / Cash 30% -->
+    <text x="14" y="64" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">DB 30%</text>
+    <rect x="58" y="55" width="72" height="10" rx="5" fill="#e2f4ed" stroke="#142d26" stroke-width="1.3"/>
+    <rect x="58" y="55" width="54" height="10" rx="5" fill="#14684f"/>
+
+    <!-- Market / Transit 40% -->
+    <text x="14" y="86" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">MK 40%</text>
+    <rect x="58" y="77" width="72" height="10" rx="5" fill="#fff6db" stroke="#142d26" stroke-width="1.3"/>
+    <rect x="58" y="77" width="72" height="10" rx="5" fill="#f0b43c"/>
+  </g>
+
+  <!-- Connector Arrow -->
+  <path d="M184 114h12" stroke="#14684f" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 3"/>
+  <path d="M192 109l6 5-6 5" stroke="#14684f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right Panel: Year-End Tax Refund Receipt -->
+  <g transform="translate(200, 42)">
+    <!-- Receipt Card with Subtle Zig-Zag Bottom -->
+    <path d="M16 0h114a16 16 0 0 1 16 16v212l-10 8-11-8-11 8-11-8-11 8-11-8-11 8-11-8-11 8-11-8-11 8-11-8-10 8-5-4V16A16 16 0 0 1 16 0Z" fill="#fafdfc" stroke="#142d26" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Dark Receipt Header -->
+    <rect x="0" y="0" width="146" height="38" rx="16" fill="#142d26"/>
+    <rect x="0" y="22" width="146" height="16" fill="#142d26"/>
+    <circle cx="18" cy="19" r="4.5" fill="#7be0b8"/>
+    <text x="30" y="23" fill="#fafdfc" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700">TAX · RECEIPT</text>
+
+    <!-- Line Items -->
+    <text x="14" y="59" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">BASIC CAP</text>
+    <text x="132" y="59" text-anchor="end" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">3.00M</text>
+    <rect x="14" y="66" width="118" height="7" rx="3.5" fill="#cbe9de"/>
+    <rect x="14" y="66" width="96" height="7" rx="3.5" fill="#14684f"/>
+
+    <text x="14" y="92" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">EXTRA +40%</text>
+    <text x="132" y="92" text-anchor="end" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">+0.40M</text>
+    <rect x="14" y="99" width="118" height="7" rx="3.5" fill="#fff6db"/>
+    <rect x="14" y="99" width="54" height="7" rx="3.5" fill="#f0b43c"/>
+
+    <text x="14" y="125" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">IRP 16.5%</text>
+    <text x="132" y="125" text-anchor="end" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700">+0.99M</text>
+    <rect x="14" y="132" width="118" height="7" rx="3.5" fill="#cbe9de"/>
+    <rect x="14" y="132" width="78" height="7" rx="3.5" fill="#14684f" opacity="0.72"/>
+
+    <!-- Dashed Receipt Perforation -->
+    <line x1="14" y1="154" x2="132" y2="154" stroke="#142d26" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.5"/>
+
+    <!-- Total Refund Stamp Box -->
+    <rect x="14" y="166" width="118" height="44" rx="10" fill="#14684f" stroke="#142d26" stroke-width="1.8"/>
+    <text x="73" y="182" text-anchor="middle" fill="#b7f0d8" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">EST. TAX REFUND</text>
+    <text x="73" y="200" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="12" font-weight="700">+1,550,588</text>
+  </g>
+
+  <!-- Brass Coin Stack Accent -->
+  <g>
+    <ellipse cx="190" cy="282" rx="16" ry="5.5" fill="#f0b43c" stroke="#142d26" stroke-width="2"/>
+    <ellipse cx="190" cy="274" rx="16" ry="5.5" fill="#f7cb68" stroke="#142d26" stroke-width="2"/>
+    <ellipse cx="190" cy="266" rx="16" ry="5.5" fill="#ffe196" stroke="#142d26" stroke-width="2"/>
+  </g>
+
+  <!-- Grounded Baseline -->
+  <line x1="34" y1="296" x2="350" y2="296" stroke="#142d26" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

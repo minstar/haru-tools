@@ -122,7 +122,7 @@ $topicHubs = @(
   (Get-HubMeta "hub-housing-living.html" "Housing & Lease Cost Playbook" "Jeonse loan vs Wolse tax credit, Seoul brokerage fee caps, and housing cost playbook." "ko" $catHousing),
   (Get-HubMeta "hub-ai-finops.html" "AI & Cloud FinOps Cost Playbook" "7-model LLM pricing, prompt caching & batch 50% break-even, multi-step search agent O(N^2) token ledger, RAG, R2, and GPU playbook." "ko" $catAi),
   (Get-HubMeta "hub-korea-travel.html" "Korea Inbound & Domestic Travel Playbook" "Incheon Airport transit tour, Seoul Climate Card vs T-money, tourist VAT refund brackets, and bilingual market cards." "ko-en" $catTravel),
-  (Get-HubMeta "en\index.html" "Haru Tools English Calculators Hub (AI FinOps & Korea Travel)" "40 dedicated English interactive calculators with pre-filled URL query parameter deep-links." "en" "AI FinOps & Korea Travel")
+  (Get-HubMeta "en\index.html" "Haru Tools English Calculators Hub (AI FinOps & Korea Travel)" "42 dedicated English interactive calculators with pre-filled URL query parameter deep-links." "en" "AI FinOps & Korea Travel")
 )
 
 function Get-TopicHubForCategory([string]$Category) {
@@ -572,6 +572,7 @@ foreach ($hub in $topicHubs) {
 $featuredKoSlugs = @(
   "cheongyak-home-board", "home-upgrade-tax", "retirement-pension-nhis",
   "ai-plan-vs-api", "agent-search-cost", "prompt-cache-cost", "llm-budget", "embed-cost", "r2-cost", "eval-budget", "gpu-hours",
+  "year-end-tax-refund", "mortgage-dsr-schedule",
   "pension-irp-tax", "loan-refinance-break", "salary-net-pay", "severance-pay", "minimum-wage-juhyu", "parental-leave-pay", "unemployment-benefit", "annual-leave-pay", "home-acquisition-tax", "capital-gains-check",
   "loan-prepay-break", "isa-tax-compare", "savings-pair", "deposit-coverage", "rollover-threshold", "interest-withholding", "term-interest", "freelance-tax-reserve",
   "jeonse-vs-wolse", "seoul-home-fee", "rent-exchange", "rent-cashbook", "guarantee-paperwork", "apartment-bills",
@@ -620,7 +621,7 @@ foreach ($s in $enBySlug.Keys) {
   $title = Clean-Text $en.title
   $desc = Clean-Text $en.description
   $question = Clean-Text $en.h1
-  $cat = if ($s -in $aiSlugs) { "AI FinOps" } elseif ($s -in @("cheongyak-home-board", "home-upgrade-tax", "retirement-pension-nhis", "pension-irp-tax", "loan-refinance-break", "salary-net-pay", "severance-pay", "minimum-wage-juhyu", "parental-leave-pay", "unemployment-benefit", "annual-leave-pay", "capital-gains-check", "deposit-coverage", "home-acquisition-tax", "jeonse-vs-wolse", "seoul-home-fee", "isa-tax-compare", "loan-prepay-break", "savings-pair", "freelance-tax-reserve")) { "Living & Taxes in Korea" } else { "Korea Inbound Travel" }
+  $cat = if ($s -in $aiSlugs) { "AI FinOps" } elseif ($s -in @("year-end-tax-refund", "mortgage-dsr-schedule", "cheongyak-home-board", "home-upgrade-tax", "retirement-pension-nhis", "pension-irp-tax", "loan-refinance-break", "salary-net-pay", "severance-pay", "minimum-wage-juhyu", "parental-leave-pay", "unemployment-benefit", "annual-leave-pay", "capital-gains-check", "deposit-coverage", "home-acquisition-tax", "jeonse-vs-wolse", "seoul-home-fee", "isa-tax-compare", "loan-prepay-break", "savings-pair", "freelance-tax-reserve")) { "Living & Taxes in Korea" } else { "Korea Inbound Travel" }
   $canUrl = "$baseUrl/en/$s.html"
   $deepUrl = Build-UrlWithQuery $canUrl (Clean-Text $en.sampleDeepLink) $true
   $apiUrl = "$baseUrl/api/v1/tools/$s.json"

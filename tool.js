@@ -535,6 +535,133 @@ function registerWebMcpTool(id,fields,form,getContent){
  }catch{}
 }
 
+const NEXT_CHAINS={
+ 109:[
+  {slug:'year-end-tax-refund',en:true,ko:'이 연봉으로 연말정산 카드 25% 환급액 계산',enTxt:'Check Korea Year-End Tax Refund with this salary',map:v=>({annual_salary:v(0)})},
+  {slug:'mortgage-dsr-schedule',en:true,ko:'이 소득으로 주담대 DSR 40% 한도·월 상환액',enTxt:'Check Mortgage Stress DSR 40% limit with this income',map:v=>({annual_income:v(0)})},
+  {slug:'pension-irp-tax',en:true,ko:'연금저축·IRP 16.5% 세액공제 환급액 비교',enTxt:'Compare Pension / IRP 16.5% tax credit refund',map:v=>({annual_salary:v(0)})}
+ ],
+ 124:[
+  {slug:'pension-irp-tax',en:true,ko:'연금·IRP 900만·ISA 전환 추가 세액공제 계산',enTxt:'Optimize IRP 9M + ISA 3M rollover tax credit',map:v=>({annual_salary:v(0)})},
+  {slug:'salary-net-pay',en:true,ko:'이 총급여의 4대보험·월 실수령액 명세서',enTxt:'Check monthly net salary & 4-insurances breakdown',map:v=>({annual_salary:v(0)})},
+  {slug:'jeonse-vs-wolse',en:true,ko:'월세 세액공제 17%·15% vs 전세대출 실부담',enTxt:'Compare Jeonse loan vs. Wolse monthly rent tax credit',map:()=>({})}
+ ],
+ 125:[
+  {slug:'cheongyak-home-board',en:true,ko:'이 소득으로 2027 청약 매수가능 분양가 보드',enTxt:'Check 2027 Cheongyak affordability & safety margin',map:v=>({annual_income:v(4)})},
+  {slug:'loan-refinance-break',en:true,ko:'기존 주담대 갈아타기(대환) 손익분기 개월',enTxt:'Check mortgage refinancing break-even months',map:v=>({loan_balance:v(0),old_rate:v(1)})},
+  {slug:'loan-prepay-break',en:true,ko:'여유자금 중도상환 vs 정기예금 세후 수익 비교',enTxt:'Compare loan prepayment vs. time deposit after-tax',map:()=>({})}
+ ],
+ 115:[
+  {slug:'year-end-tax-refund',en:true,ko:'연말정산 카드 25% 소득공제·환급액 합산 계산',enTxt:'Combine with 25% card deduction Year-End Tax Refund',map:v=>({annual_salary:v(0)})},
+  {slug:'isa-tax-compare',en:true,ko:'중개형 ISA 9.9% 손익통산 절세액 비교',enTxt:'Compare Brokerage ISA 9.9% tax-loss netting',map:()=>({})},
+  {slug:'retirement-pension-nhis',en:true,ko:'은퇴 후 사적연금 1,500만·건보 피부양자 방어',enTxt:'Check retirement 15M pension & NHIS dependent cliff',map:()=>({})}
+ ],
+ 119:[
+  {slug:'mortgage-dsr-schedule',en:true,ko:'원리금균등·원금균등·체증식 월 상환액 비교',enTxt:'Compare Equal P&I vs. Equal Principal mortgage schedule',map:v=>({annual_income:v(1)})},
+  {slug:'home-acquisition-tax',en:true,ko:'분양가·매매가별 취득세·생애최초 200만 감면',enTxt:'Calculate Korea home acquisition tax & first-time relief',map:()=>({})},
+  {slug:'home-upgrade-tax',en:true,ko:'1주택 상급지 갈아타기 비과세·순현금 정산',enTxt:'Model 1-home upgrade 1.2B tax exemption & net cash',map:()=>({})}
+ ],
+ 120:[
+  {slug:'mortgage-dsr-schedule',en:true,ko:'신규 주담대 월 상환액·스트레스 DSR 40% 점검',enTxt:'Check new mortgage payment & Stress DSR 40% cap',map:v=>({loan_amount:v(5)})},
+  {slug:'home-acquisition-tax',en:true,ko:'매매 취득세 6~9억 사선세율·복비 상세 계산',enTxt:'Detailed Korea home acquisition tax & brokerage cap',map:v=>({home_price:v(4)})},
+  {slug:'loan-refinance-break',en:true,ko:'대환대출 중도상환수수료·인지세 손익분기',enTxt:'Check mortgage refinancing break-even months',map:()=>({})}
+ ],
+ 113:[
+  {slug:'mortgage-dsr-schedule',en:true,ko:'이 매수가 기준 주담대 월 상환액·DSR 계산',enTxt:'Check monthly mortgage payment & Stress DSR 40%',map:()=>({})},
+  {slug:'home-upgrade-tax',en:true,ko:'1주택 갈아타기 일시적 2주택 12억 비과세 정산',enTxt:'Calculate 1-home upgrade net cash & 1.2B exemption',map:()=>({})},
+  {slug:'cheongyak-home-board',en:true,ko:'2027 수도권 청약 안전마진·매수한도 보드',enTxt:'Check 2027 Cheongyak affordability & safety margin',map:()=>({})}
+ ],
+ 116:[
+  {slug:'mortgage-dsr-schedule',en:true,ko:'갈아탄 금리 기준 원리금균등 vs 원금균등 총이자',enTxt:'Compare Equal P&I vs. Equal Principal at new rate',map:v=>({loan_amount:v(0),annual_rate:v(2)})},
+  {slug:'loan-prepay-break',en:true,ko:'중도상환수수료 vs 정기예금 세후 수익 저울',enTxt:'Compare loan prepayment vs. savings interest',map:()=>({})}
+ ],
+ 105:[
+  {slug:'seoul-home-fee',en:true,ko:'서울 전월세 법정 중개보수(복비) 상한 검증',enTxt:'Verify Seoul Jeonse/Wolse legal brokerage fee cap',map:()=>({})},
+  {slug:'year-end-tax-refund',en:true,ko:'연말정산 카드 25% 공제·환급액 함께 계산',enTxt:'Calculate Korea Year-End Tax Refund & card 25% rule',map:()=>({})}
+ ],
+ 104:[
+  {slug:'pension-irp-tax',en:true,ko:'ISA 만기 연금전환 300만 추가 세액공제 계산',enTxt:'Calculate ISA-to-IRP 3M KRW extra tax credit',map:()=>({})},
+  {slug:'savings-pair',en:true,ko:'목돈 정기예금 vs 적금+파킹통장 세후 이자 비교',enTxt:'Compare lump-sum deposit vs. installment savings',map:()=>({})}
+ ],
+ 121:[
+  {slug:'pension-irp-tax',en:true,ko:'은퇴 전 연금저축·IRP 16.5% 세액공제 최적화',enTxt:'Optimize pre-retirement Pension & IRP tax credits',map:()=>({})},
+  {slug:'isa-tax-compare',en:true,ko:'중개형 ISA 9.9% 분리과세로 건보료 방어',enTxt:'Use Brokerage ISA 9.9% to shield NHIS income',map:()=>({})}
+ ],
+ 110:[
+  {slug:'salary-net-pay',en:true,ko:'연봉 4대보험·월 실수령액 명세서 확인',enTxt:'Check monthly net salary & 4-insurances',map:()=>({})},
+  {slug:'unemployment-benefit',en:true,ko:'퇴직 후 실업급여(구직급여) 일액·총액 계산',enTxt:'Estimate Korea unemployment benefit & duration',map:()=>({})}
+ ],
+ 122:[
+  {slug:'salary-net-pay',en:true,ko:'연봉제 전환 시 4대보험·간이세액 월 실수령액',enTxt:'Check full-time annual salary net take-home pay',map:()=>({})},
+  {slug:'annual-leave-pay',en:true,ko:'미사용 연차수당·통상임금 계산기',enTxt:'Calculate unused Korean annual leave payout',map:()=>({})}
+ ],
+ 123:[
+  {slug:'salary-net-pay',en:true,ko:'복직 후 부부 연봉 4대보험 실수령액 계산',enTxt:'Check post-leave net salary & 4-insurances',map:()=>({})},
+  {slug:'year-end-tax-refund',en:true,ko:'연말정산 카드 25%·부양가족 공제 환급액',enTxt:'Check Year-End Tax Refund & card 25% threshold',map:()=>({})}
+ ],
+ 88:[
+  {slug:'prompt-cache-cost',en:true,ko:'프롬프트 캐싱 90% 할인·배치 50% 손익분기',enTxt:'Check Prompt Caching TTL & 50% Batch break-even',map:()=>({})},
+  {slug:'ai-plan-vs-api',en:true,ko:'$20/$200 AI 월 구독 vs 캐싱 BYOK API 손익분기',enTxt:'Compare $20/$200 Flat Plan vs. Cached BYOK API',map:()=>({})},
+  {slug:'agent-search-cost',en:true,ko:'멀티스텝 검색 에이전트 누적 토큰·API 원가',enTxt:'Model multi-step ReAct agent & search API cost',map:()=>({})}
+ ],
+ 101:[
+  {slug:'ai-plan-vs-api',en:true,ko:'캐싱 적용 후 $20/$200 구독 vs BYOK API 비교',enTxt:'Compare cached BYOK API vs. $20/$200 flat plan',map:()=>({})},
+  {slug:'llm-budget',en:true,ko:'GPT-4.1·Claude·Gemini 모델별 월간 토큰 예산',enTxt:'Compare GPT-4.1, Claude & Gemini monthly API bills',map:()=>({})}
+ ],
+ 117:[
+  {slug:'prompt-cache-cost',en:true,ko:'프롬프트 캐시 적중률별 API 절감액 검증',enTxt:'Verify exact prompt caching TTL break-even rate',map:()=>({})},
+  {slug:'agent-search-cost',en:true,ko:'멀티스텝 코딩·검색 에이전트 1회 실행 원가',enTxt:'Estimate multi-step agent loop token & search cost',map:()=>({})}
+ ],
+ 102:[
+  {slug:'llm-budget',en:true,ko:'베이스 모델별 월간 LLM API 토큰 예산 비교',enTxt:'Compare base LLM API monthly token budgets',map:()=>({})},
+  {slug:'ai-plan-vs-api',en:true,ko:'$200 월 정액 구독 vs BYOK API 손익분기점',enTxt:'Compare $200 flat subscription vs. BYOK API',map:()=>({})}
+ ],
+ 118:[
+  {slug:'korea-transit-pass',en:true,ko:'이 일정으로 서울 기후동행카드 vs 티머니 비교',enTxt:'Compare Seoul Climate Card vs. T-money for this trip',map:v=>({trip_days:v(0)})},
+  {slug:'korea-tax-refund',en:true,ko:'방한 쇼핑 부가세 즉시·사후 면세 환급액 계산',enTxt:'Calculate Korea Tourist VAT Tax Refund brackets',map:()=>({})}
+ ],
+ 50:[
+  {slug:'korea-esim-exchange',en:true,ko:'인천공항 환전 vs 명동·트래블카드 + eSIM 절약액',enTxt:'Calculate Korea FX spread & eSIM vs. roaming savings',map:()=>({})},
+  {slug:'korea-tax-refund',en:true,ko:'외국인 면세 부가세 환급표 & 7.5만 세관 기준',enTxt:'Check Korea Tourist VAT Refund & 75k KRW rule',map:()=>({})}
+ ],
+ 48:[
+  {slug:'korea-esim-exchange',en:true,ko:'명동 환전·WOWPASS vs 공항 환전·로밍 절약액',enTxt:'Compare Airport FX & roaming vs. Myeongdong + eSIM',map:()=>({})},
+  {slug:'korea-transit-pass',en:true,ko:'서울 기후동행카드 관광권 vs 티머니 손익분기',enTxt:'Check Seoul Climate Card vs. T-money break-even',map:()=>({})}
+ ]
+};
+
+function mountLiveMarketBar(){
+ const cl=document.body.classList;
+ const isFin=cl.contains('money')||cl.contains('home');
+ const isTrv=cl.contains('travel');
+ const isLab=cl.contains('lab');
+ const grid=$('#tool .workgrid');
+ if(!grid||(!isFin&&!isTrv&&!isLab)||$('#liveMarketBar'))return;
+ fetch((IS_EN?'../':'')+'api/v1/live-market.json',{cache:'default'}).then(r=>r.ok?r.json():null).then(d=>{
+   if(!d||$('#liveMarketBar'))return;
+   const bar=make('div','','live-mkt');
+   bar.id='liveMarketBar';
+   bar.setAttribute('aria-label',IS_EN?'Daily live benchmark feed':'매일 자동 갱신 기준 지표');
+   const dt=d.verifiedDate||'2026-12-30';
+   bar.append(make('span',IS_EN?('Live Feed · '+dt):('자동 갱신 · '+dt),'lm-dot'));
+   const addItem=(k,v)=>{const sp=make('span','','lm-item');sp.append(k+' ',make('strong',v));bar.append(sp);};
+   if(isLab && Array.isArray(d.llmModels) && d.llmModels.length){
+     d.llmModels.slice(0,3).forEach(m=>addItem(m.name,'$'+m.input_usd_per_1m+'/$'+m.output_usd_per_1m));
+   }else if(isTrv && d.fx){
+     addItem('USD/KRW',u.n(d.fx.usd_krw,1)+(IS_EN?' KRW':'원'));
+     addItem('JPY100',u.n(d.fx.jpy100_krw,1)+(IS_EN?' KRW':'원'));
+     addItem('EUR/KRW',u.n(d.fx.eur_krw,0)+(IS_EN?' KRW':'원'));
+   }else if(isFin){
+     if(d.koreaFinanceRates){
+       addItem(IS_EN?'KR Mortgage':'주담대 최저',d.koreaFinanceRates.bank_mortgage_min_pct+'%~');
+       addItem(IS_EN?'Bank Deposit':'정기예금 최고',d.koreaFinanceRates.bank_deposit_top_pct+'%');
+     }
+     if(d.fx)addItem('USD/KRW',u.n(d.fx.usd_krw,1)+(IS_EN?' KRW':'원'));
+   }
+   if(bar.children.length>1)grid.before(bar);
+ }).catch(()=>{});
+}
+
 function enhance(config) {
  const {id,presets=[],mode,focus=0,params=[]}=config;
  const form=$('#inputs'),fields=$$('#inputs input,#inputs select'),lines=$('#rows'),state=$('#state');
@@ -548,8 +675,23 @@ function enhance(config) {
 
  const content=()=>Array.from(lines.querySelectorAll('div')).filter(el=>el.querySelector('dt')&&el.querySelector('dd')).map(el=>[el.querySelector('dt').textContent,el.querySelector('dd').textContent]);
 
- /* Add Deep-Link Copy & Markdown Table Copy (Viral Backlink Loop) inside #results .actions */
+ /* Add 1-Tap Native Share, Deep-Link Copy & Markdown Table Copy (Viral Backlink Loop) inside #results .actions */
  const actionsBox=$('#results .actions');
+ if(actionsBox && typeof navigator.share==='function' && !$('#nativeShare')){
+   const shBtn=make('button',IS_EN?'Share':'카톡·공유','pill');
+   shBtn.id='nativeShare';shBtn.type='button';
+   shBtn.onclick=async()=>{
+     const url=buildDeepLinkUrl(fields);
+     const topRow=content()[0];
+     const summary=($('h1')?.textContent||document.title)+(topRow?' — '+topRow[0]+': '+topRow[1]:'');
+     try{
+       await navigator.share({title:document.title,text:summary,url});
+       trackEvent('copy_deeplink',{tool_id:id,lang:IS_EN?'en':'ko',method:'web_share'});
+       emitHaruBeacon('copy_deeplink',{tool_id:id,param_keys:'web_share'});
+     }catch{}
+   };
+   actionsBox.append(shBtn);
+ }
  if(actionsBox && !$('#shareLink')){
    const dlBtn=make('button',I18N.shareLinkBtn,'pill');
    dlBtn.id='shareLink';dlBtn.type='button';dlBtn.title=I18N.shareLinkTitle;
@@ -572,6 +714,44 @@ function enhance(config) {
  }
 
  const v=i=>Number(fields[i]?.value??0);
+ mountLiveMarketBar();
+ const updateNextChain=(ok)=>{
+   const items=NEXT_CHAINS[id];
+   const rightCol=$('#results')?.parentElement;
+   if(!items||!items.length||!rightCol)return;
+   const usable=items.filter(it=>!IS_EN||it.en);
+   if(!usable.length)return;
+   let box=$('#nextChain');
+   if(!box){
+     box=make('aside','','next-chain');
+     box.id='nextChain';
+     box.setAttribute('aria-label',IS_EN?'Continue with your numbers':'이어서 계산하기');
+     const hd=make('div','','nc-head');
+     hd.append(make('strong',IS_EN?'Continue with your numbers':'이 조건 그대로 이어서 계산'),make('span','&compare=1'));
+     const list=make('div','','nc-links');
+     box.append(hd,list);
+     const mutedNote=rightCol.querySelector('.muted');
+     if(mutedNote)mutedNote.after(box); else rightCol.append(box);
+   }
+   const list=box.querySelector('.nc-links');
+   list.replaceChildren(...usable.map(it=>{
+     const q=new URLSearchParams();
+     if(ok && typeof it.map==='function'){
+       try{
+         const mapped=it.map(v,fields)||{};
+         for(const [mk,mv] of Object.entries(mapped)){
+           if(mv!==''&&mv!==null&&mv!==undefined&&!Number.isNaN(mv)&&Number(mv)>0)q.set(mk,String(Math.round(Number(mv)*100)/100));
+         }
+       }catch{}
+     }
+     q.set('compare','1');
+     const a=make('a','');
+     a.href=it.slug+'.html?'+q.toString()+'#tool';
+     a.append(make('span',IS_EN?it.enTxt:it.ko),make('small',IS_EN?'Open →':'바로 계산 →'));
+     a.onclick=()=>emitHaruBeacon('next_chain_click',{tool_id:id,param_keys:it.slug});
+     return a;
+   }));
+ };
  const draw=(items,title)=>{
    let max=Math.max(...items.map(t=>t[1])); if(!(max>0)||!items.every(t=>Number.isFinite(t[1])&&t[1]>=0))return;
    const g=$('#graphic');g.append(make('h3',title));
@@ -642,7 +822,8 @@ function enhance(config) {
    if(briefBox)briefBox.hidden=false;
    if(!daily||IS_EN)state.textContent=fromDeepLink?I18N.deepLinkState:sample<0?I18N.myCond:sample===0?I18N.initPreset:(presets[sample-1]?.[0]||'')+I18N.presetSuffix;
    chart();
-  }else{if(lookup)lookup.textContent=I18N.checkState;if(watch)watch.textContent=I18N.checkDetail;if($('#graphic'))$('#graphic').replaceChildren()}
+   updateNextChain(true);
+  }else{if(lookup)lookup.textContent=I18N.checkState;if(watch)watch.textContent=I18N.checkDetail;if($('#graphic'))$('#graphic').replaceChildren();updateNextChain(false);}
   if(before&&snap){
     const current=$('#compared');current.replaceChildren();
     for(const [a,b] of result){let prev=before.find(t=>t[0]===a);if(prev&&prev[1]!==b)current.append(make('p',a+'   '+prev[1]+'  →  '+b))}

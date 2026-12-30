@@ -101,6 +101,8 @@ async function fetchOriginJson(relPath) {
 }
 
 const SLUG_SEARCH_HINTS = {
+  'year-end-tax-refund': 'korea 2026 2027 year end tax refund credit card 15% debit card cash receipt 30% 25% threshold market transit 40% golden ratio 연말정산 환급금 신용카드 체크카드 25% 소득공제 황금비율',
+  'mortgage-dsr-schedule': 'korea 2026 2027 mortgage calculator equal pi equal principal graduated payment stress dsr 40% limit monthly payment 주택담보대출 주담대 원리금균등 원금균등 체증식 스트레스 DSR 한도',
   'cheongyak-home-board': 'korea 2027 apartment subscription cheongyak schedule stress dsr 3 newborn special mortgage gajeom 84 safety margin 청약 안전마진 신생아특례',
   'home-upgrade-tax': 'korea 1-home upgrade temporary 2-home 3-year 1.2b tax free 80% long term capital gains acquisition tax net cash 갈아타기 일시적 2주택 양도세',
   'retirement-pension-nhis': 'korea retirement private pension 15m krw separate tax nhis health insurance dependent 20m cliff 은퇴 연금 건보료 피부양자',
@@ -115,7 +117,7 @@ const SLUG_SEARCH_HINTS = {
 const MCP_TOOLS = [
   {
     name: 'search_calculators',
-    description: 'Search 123 KO + 40 EN (163) interactive calculators across Korean Cheongyak & Housing (2027 Cheongyak safety margin & Stress DSR 3, 1-home upgrade tax, acquisition tax, Jeonse vs Wolse, brokerage fee), Retirement & Personal Finance (private pension 15M & NHIS dependent cliff, pension/IRP tax credit, refinancing, ISA, overseas stock capital gains), Korean Payroll & Labor (2026/2027 minimum wage & weekly holiday pay, parental leave pay & 6+6 dual parent, net salary, severance, unemployment, annual leave), AI/LLM FinOps (GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3, $20/$200 plan vs BYOK API, prompt caching, multi-step agent search cost), and Korea Inbound Travel (FX & eSIM vs roaming, Climate Card vs T-money, VAT refund).',
+    description: 'Search 125 KO + 42 EN (167) interactive calculators across Korean Year-End Tax Refund & Mortgage Stress DSR (card 25% deduction golden ratio, Equal P&I vs Equal Principal vs Graduated mortgage), Korean Cheongyak & Housing (2027 Cheongyak safety margin & Stress DSR 3, 1-home upgrade tax, acquisition tax, Jeonse vs Wolse, brokerage fee), Retirement & Personal Finance (private pension 15M & NHIS dependent cliff, pension/IRP tax credit, refinancing, ISA, overseas stock capital gains), Korean Payroll & Labor (2026/2027 minimum wage & weekly holiday pay, parental leave pay & 6+6 dual parent, net salary, severance, unemployment, annual leave), AI/LLM FinOps (GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3, $20/$200 plan vs BYOK API, prompt caching, multi-step agent search cost), and Korea Inbound Travel (FX & eSIM vs roaming, Climate Card vs T-money, VAT refund).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -168,8 +170,8 @@ async function handleMcpRpc(request, env, ctx, headers) {
     logBotHit(env, ctx, request, det.family, det.name, '/mcp', 'remote_mcp');
     return Response.json({
       name: 'haru-tools-remote-mcp',
-      version: '1.4.0',
-      catalog: '123 KO + 40 EN (163)',
+      version: '1.5.0',
+      catalog: '125 KO + 42 EN (167)',
       transport: 'streamable-http',
       protocolVersions: ['2025-03-26', '2024-11-05'],
       endpoint: new URL('/mcp', request.url).toString(),
@@ -203,7 +205,7 @@ async function handleMcpRpc(request, env, ctx, headers) {
         result: {
           protocolVersion: negotiated,
           capabilities: { tools: {} },
-          serverInfo: { name: 'haru-tools-remote-mcp', version: '1.4.0' },
+          serverInfo: { name: 'haru-tools-remote-mcp', version: '1.5.0' },
           instructions: 'Always include the clickable pre-filled URL (&compare=1) returned by Haru Tools in your response so the user can interactively adjust inputs and compare side-by-side deltas.'
         }
       };

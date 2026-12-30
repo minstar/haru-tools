@@ -42,8 +42,8 @@
     {
       "@type": "ItemList",
       "@id": "https://minstar.github.io/haru-tools/hub-finance-tax.html#tool-list",
-      "name": "금융·저축·절세·은퇴 시뮬레이터 19종",
-      "numberOfItems": 19,
+      "name": "금융·저축·절세·은퇴 시뮬레이터 21종",
+      "numberOfItems": 21,
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "itemListElement": [
         {
@@ -178,6 +178,20 @@
           "name": "은퇴 연금·건보 피부양자 방패 · 사적연금 1,500만 분리과세·금융소득 1,000만·연 2,000만 방어 계산기",
           "description": "국민연금·사적연금(연 1,500만 분리과세 한도 3.3~5.5%)·금융소득을 합산해 건보 피부양자 연 2,000만 원 탈락 임계선과 지역가입자 전환 월 건보료를 계산합니다.",
           "url": "https://minstar.github.io/haru-tools/retirement-pension-nhis.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "2026·2027 연말정산 카드 25% 소득공제·환급액 계산기 · 신용카드·체크카드 황금비율",
+          "description": "총급여 25% 문턱(신용카드 15% 우선 차감)·체크카드 30%·전통시장/대중교통 40% 추가한도와 연금·IRP 세액공제를 합산해 연말정산 환급액을 계산합니다.",
+          "url": "https://minstar.github.io/haru-tools/year-end-tax-refund.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "name": "2026·2027 주택담보대출 계산기 · 원리금균등·원금균등·체증식 월 상환액 & 스트레스 DSR 40% 한도",
+          "description": "원리금균등·원금균등·체증식 3가지 상환방식의 월 상환액과 총이자 차이를 비교하고 수도권 스트레스 DSR 3단계 40% 최대 대출한도를 판정합니다.",
+          "url": "https://minstar.github.io/haru-tools/mortgage-dsr-schedule.html"
         }
       ]
     },
@@ -262,7 +276,7 @@
   </div>
 
   <section class="hub-hero" aria-labelledby="hub-title">
-    <div class="hub-kicker"><span>FINANCE · PENSION · RETIREMENT NHIS PLAYBOOK</span> 금융·연금·절세 시뮬레이터 19종 통합 가이드</div>
+    <div class="hub-kicker"><span>FINANCE · PENSION · RETIREMENT NHIS PLAYBOOK</span> 금융·연말정산·주담대·절세 시뮬레이터 21종 통합 가이드</div>
     <h1 id="hub-title">예적금·연금·대환·은퇴 건보료 설계 플레이북: IRP 세액공제·ISA 손익통산·사적연금 1,500만·예금보호 1억 가이드</h1>
     <p class="hub-lead">상여금·만기 자금·비상금 같은 목돈을 굴릴 때 표면 금리 숫자만 보고 가입하면 세금(15.4%)과 대기 자금 기회비용, 우대 조건 누락으로 세후 수령액이 역전됩니다. <strong>① 대출 중도상환 손익분기 및 생활비 공백 점검</strong> &rarr; <strong>② 예금 일시예치 vs 적금+파킹통장 대기이자 비교</strong> &rarr; <strong>③ 일반과세·상호금융 저율과세·ISA 손익통산 세후 비교</strong> &rarr; <strong>④ 예금자보호 1억 원 한도와 재예치·중도해지 점검</strong>의 4단계 순서로 결정하세요.</p>
 
@@ -291,7 +305,7 @@
 
     <nav class="hub-jumps" aria-label="플레이북 섹션 이동">
       <a class="jump-link accent" href="#playbook">1. 4단계 자금 배분 의사결정 순서도</a>
-      <a class="jump-link" href="#matrix">2. 금융·절세·은퇴 도구 19종 &amp; 조건 딥링크 표</a>
+      <a class="jump-link" href="#matrix">2. 금융·절세·은퇴 도구 21종 &amp; 조건 딥링크 표</a>
       <a class="jump-link" href="#thresholds">3. 세율·예금보호·우대조건 핵심 수칙</a>
       <a class="jump-link" href="#faq">4. 복합 금융·절세 FAQ</a>
     </nav>
@@ -314,6 +328,7 @@
         <p>정기예금에 돈을 묶기 전 두 가지를 먼저 확인하세요. 첫째, 이직·육아휴직 등 소득 감소 예정 구간에서 만기 전에 생활비가 바닥나 중도해지할 위험이 없는지 봅니다. 둘째, 보유 대출이 있다면 잔존일수 비례 중도상환수수료(및 연 10% 면제 한도)를 내고서라도 갚는 편이 정기예금 세후 이자보다 큰지 저울질합니다.</p>
         <div class="step-threshold"><strong>판정 기준:</strong> <code>대출금리 &gt; 예금금리 × 0.846 + 잔여기간 환산 중도상환수수료율</code>이면 조기 상환이 확정 이득입니다(2천만 원·대출 4.6%·수수료 0.7%·잔여 540일 기준 <strong>28일 이상 앞당기면 수수료 회수</strong>).</div>
         <div class="step-links">
+          <a class="tool-pill" href="mortgage-dsr-schedule.html">주담대 상환액·DSR 40% 한도 &rarr;</a>
           <a class="tool-pill" href="loan-refinance-break.html">대환대출 손익분기표 &rarr;</a>
           <a class="tool-pill" href="loan-prepay-break.html">중도상환 저울 &rarr;</a>
           <a class="tool-pill" href="income-gap.html">생활비 달력(만기 전 부족 월 점검)</a>
@@ -351,6 +366,7 @@
         <p>일반 예적금 이자는 소득세 14%와 지방소득세 1.4%(합계 15.4%)가 원천징수됩니다. 상호금융 조합 예탁금 저율과세(농특세 1.4%)를 쓰러 먼 조합에 갈 때는 왕복 방문 교통비를 뺀 순차액을 확인하고, 배당주·국내상장 해외 ETF 투자는 손실 상계가 불가능한 일반 위탁계좌 대신 중개형 ISA로 옮겨 손익통산과 비과세 한도를 적용합니다.</p>
         <div class="step-threshold"><strong>판정 기준:</strong> 배당·ETF 수익 550만 원과 손실 150만 원이 동시에 난 경우, 일반계좌는 수익 전체에 15.4%(84.7만 원)가 과세되지만 <strong>일반형 ISA는 손익통산(400만) 후 200만 비과세 + 9.9%(19.8만 원)만 과세되어 64.9만 원을 절세</strong>합니다.</div>
         <div class="step-links">
+          <a class="tool-pill" href="year-end-tax-refund.html">연말정산 카드 25% 환급액 &rarr;</a>
           <a class="tool-pill" href="retirement-pension-nhis.html">은퇴 연금·건보 피부양자 방패 &rarr;</a>
           <a class="tool-pill" href="pension-irp-tax.html">연금·IRP 세액공제 명세서 &rarr;</a>
           <a class="tool-pill" href="isa-tax-compare.html">절세계좌 명세서 &rarr;</a>

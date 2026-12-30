@@ -684,7 +684,7 @@ if ($idxHtml -match '<a href="en/">EN \(\d+\)</a>') {
 $hubStripHtml = @"
 <section class="wrap hub-strip" aria-label="주제별 의사결정 플레이북"><div class="row"><h2>연령·주제별 심화 플레이북 · Global Calculators</h2><span class="small">기준 검증 · 2026. 12.</span></div><div class="hub-grid">
 <a class="hub-card" href="hub-housing-living.html"><small>30·40대 주거·청약 16선</small><strong>청약·갈아타기·취득세·전월세</strong><span>2027 청약 안전마진, 상급지 갈아타기, 복비</span></a>
-<a class="hub-card" href="hub-finance-tax.html"><small>금융·절세·은퇴 19선</small><strong>예적금·IRP·대환·은퇴 건보료</strong><span>연금 16.5% 공제, 주담대 대환, 피부양자 방어</span></a>
+<a class="hub-card" href="hub-finance-tax.html"><small>금융·연말정산·주담대 21선</small><strong>연말정산·주담대·IRP·은퇴 건보료</strong><span>카드 25% 환급, DSR 40%, 연금 16.5%, 대환</span></a>
 <a class="hub-card" href="hub-ai-finops.html"><small>AI·클라우드 8선</small><strong>LLM·구독vsAPI·캐싱 원가 허브</strong><span>`$200 구독 vs BYOK API, 프롬프트 캐시, 에이전트</span></a>
 <a class="hub-card" href="hub-korea-travel.html"><small>방한·국내 여행 11선</small><strong>환전·eSIM·기후동행·면세 허브</strong><span>트래블카드·명동 환전, 관광권, 부가세 환급표</span></a>
 <a class="hub-card" href="en/" hreflang="en"><small>ENGLISH · $totalEnCount TOOLS</small><strong>AI FinOps, Travel &amp; Living</strong><span>Interactive English calculators with URL deep-links</span></a>

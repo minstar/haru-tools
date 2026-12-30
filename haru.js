@@ -213,7 +213,7 @@ if($('#cards')){
      }else{
        left.append(
          make('span',isEn?'DIRECT CATEGORY SPONSORSHIP · MEDIA KIT':'카테고리 스폰서 배너 · 실시간 미디어킷','sp-tag'),
-         make('strong',isEn?'Reach high-intent users & AI-referred sessions across 163 interactive calculators':'163개 인터랙티브 계산기 & 4대 플레이북 허브의 고관여 의사결정 사용자에게 도달하세요'),
+         make('strong',isEn?'Reach high-intent users & AI-referred sessions across 167 interactive calculators':'167개 인터랙티브 계산기 & 4대 플레이북 허브의 고관여 의사결정 사용자에게 도달하세요'),
          make('span',isEn?'Zero-cookie contextual sponsorship · Live verified traffic & AI agent telemetry':'쿠키 무사용 문맥 광고 · 실시간 검증된 에이전트·방문자 DB 지표를 투명하게 공개합니다')
        );
        btn.textContent=isEn?'Advertise · Live Media Kit →':'광고·스폰서 미디어킷 →';

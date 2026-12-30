@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="주택담보대출 원리금균등·원금균등·체증식 3종 상환 곡선과 스트레스 DSR 40% 한도 게이지 일러스트">
+  <!-- Soft Emerald Studio Backdrop -->
+  <rect x="24" y="26" width="336" height="284" rx="28" fill="#e2f4ed" opacity="0.88"/>
+  <circle cx="94" cy="96" r="52" fill="#cbe9de" opacity="0.72"/>
+  <circle cx="296" cy="240" r="50" fill="#cbe9de" opacity="0.58"/>
+  <path d="M48 92h288M48 164h288M48 236h288" stroke="#14684f" stroke-width="1" opacity="0.14"/>
+
+  <!-- Top-Left: Home + Stress DSR 40% Gauge Card -->
+  <g transform="translate(38, 42)">
+    <rect x="0" y="0" width="138" height="148" rx="16" fill="#fafdfc" stroke="#142d26" stroke-width="2.2"/>
+    <!-- Mini House Icon -->
+    <g transform="translate(49, 12)">
+      <path d="M2 18L20 4l18 14" stroke="#142d26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7 15v16h26V15" fill="#fff6db" stroke="#142d26" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="16" y="21" width="8" height="10" rx="1.5" fill="#14684f"/>
+    </g>
+    <text x="69" y="57" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">STRESS DSR 40%</text>
+
+    <!-- Semicircle DSR Gauge (0-40% Emerald, 40%+ Coral) -->
+    <path d="M23 108 A46 46 0 0 1 88 66" stroke="#14684f" stroke-width="9" stroke-linecap="round"/>
+    <path d="M94 69 A46 46 0 0 1 115 108" stroke="#d96b52" stroke-width="9" stroke-linecap="round"/>
+    <!-- 40% Cutline Tick -->
+    <line x1="91" y1="57" x2="87" y2="73" stroke="#142d26" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Active Needle (~32.6%) -->
+    <line x1="69" y1="108" x2="77" y2="72" stroke="#142d26" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="69" cy="108" r="5.5" fill="#f0b43c" stroke="#142d26" stroke-width="2"/>
+
+    <!-- Pass Pill -->
+    <rect x="17" y="120" width="104" height="19" rx="9.5" fill="#14684f"/>
+    <text x="69" y="133" text-anchor="middle" fill="#fafdfc" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">32.6% · PASS</text>
+  </g>
+
+  <!-- Bottom-Left: Stress Rate Add-On Card -->
+  <g transform="translate(38, 200)">
+    <rect x="0" y="0" width="138" height="80" rx="14" fill="#ffffff" stroke="#142d26" stroke-width="2.2"/>
+    <text x="14" y="21" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">STRESS ADD-ON</text>
+    <rect x="14" y="30" width="110" height="22" rx="7" fill="#fff6db" stroke="#142d26" stroke-width="1.5"/>
+    <text x="69" y="45" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700">4.15% + 1.50%p</text>
+    <text x="14" y="68" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">CAP: 490.8M KRW</text>
+  </g>
+
+  <!-- Connecting Dashed Arrow -->
+  <path d="M178 122h11" stroke="#14684f" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 3"/>
+  <path d="M185 117l6 5-6 5" stroke="#14684f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right Panel: 3-Method Mortgage Repayment Curve Board -->
+  <g transform="translate(192, 42)">
+    <rect x="0" y="0" width="154" height="238" rx="16" fill="#fafdfc" stroke="#142d26" stroke-width="2.4"/>
+    <!-- Dark Header -->
+    <rect x="0" y="0" width="154" height="38" rx="16" fill="#142d26"/>
+    <rect x="0" y="22" width="154" height="16" fill="#142d26"/>
+    <circle cx="18" cy="19" r="4.5" fill="#7be0b8"/>
+    <text x="30" y="23" fill="#fafdfc" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700">30YR · CURVES</text>
+
+    <!-- Chart Frame -->
+    <rect x="14" y="50" width="126" height="96" rx="10" fill="#ffffff" stroke="#142d26" stroke-width="1.6"/>
+    <!-- Subtle Grid -->
+    <line x1="22" y1="74" x2="132" y2="74" stroke="#cbe9de" stroke-width="1"/>
+    <line x1="22" y1="98" x2="132" y2="98" stroke="#cbe9de" stroke-width="1"/>
+    <line x1="22" y1="122" x2="132" y2="122" stroke="#cbe9de" stroke-width="1"/>
+
+    <!-- Curve 1: Equal Principal (원금균등 - starts high, drops steadily -> lowest total interest) -->
+    <path d="M24 64 L130 128" stroke="#14684f" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="24" cy="64" r="3.5" fill="#14684f"/>
+    <circle cx="130" cy="128" r="3.5" fill="#14684f"/>
+
+    <!-- Curve 2: Equal P&I (원리금균등 - flat steady line) -->
+    <path d="M24 96 L130 96" stroke="#f0b43c" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="24" cy="96" r="3.5" fill="#f0b43c" stroke="#142d26" stroke-width="1"/>
+    <circle cx="130" cy="96" r="3.5" fill="#f0b43c" stroke="#142d26" stroke-width="1"/>
+
+    <!-- Curve 3: Graduated (체증식 - starts low, ramps up over 30yr) -->
+    <path d="M24 126 L130 74" stroke="#d96b52" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="5 3"/>
+    <circle cx="24" cy="126" r="3.5" fill="#d96b52"/>
+    <circle cx="130" cy="74" r="3.5" fill="#d96b52"/>
+
+    <!-- Legend Rows -->
+    <g transform="translate(14, 158)">
+      <rect x="0" y="0" width="126" height="20" rx="6" fill="#e2f4ed"/>
+      <circle cx="11" cy="10" r="4" fill="#14684f"/>
+      <text x="21" y="13.5" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">EP · LOWEST INT</text>
+
+      <rect x="0" y="25" width="126" height="20" rx="6" fill="#fff6db"/>
+      <circle cx="11" cy="35" r="4" fill="#f0b43c" stroke="#142d26" stroke-width="1"/>
+      <text x="21" y="38.5" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">P&amp;I · FLAT PAY</text>
+
+      <rect x="0" y="50" width="126" height="20" rx="6" fill="#fcebe6"/>
+      <circle cx="11" cy="60" r="4" fill="#d96b52"/>
+      <text x="21" y="63.5" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">GRAD · LOW 1ST</text>
+    </g>
+  </g>
+
+  <!-- Grounded Baseline -->
+  <line x1="34" y1="296" x2="350" y2="296" stroke="#142d26" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

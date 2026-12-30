@@ -1,127 +1,167 @@
 {
-  "schema_version": "1.1",
-  "mode": "zero_cloudflare_abacus_rollup",
-  "updatedAt": "2026-12-30T06:50:35Z",
-  "counterNamespace": "haru-tools-minstar-v1",
-  "githubTraffic": {
-    "views14d": 40,
-    "uniqueVisitors14d": 3,
-    "clones14d": 46,
-    "uniqueCloners14d": 29
-  },
-  "kpis": {
-    "en_pageviews": 2,
-    "viral_copies": 0,
-    "external_human_visits": 14,
-    "webmcp_calls": 0,
-    "deeplink_hydrations": 0,
-    "headless_browser_visits": 3,
-    "total_bot_crawls": 3,
-    "total_human_pageviews": 16,
-    "ai_referred_human_visits": 0,
-    "dark_agent_visits": 0,
-    "noscript_bot_crawls": 0
-  },
-  "dailyHuman": {
-    "2026-12-25": {
-      "day": "2026-12-25",
-      "human_views": 0,
-      "ai_referrals": 0,
-      "deeplinks": 0
-    },
-    "2026-12-24": {
-      "day": "2026-12-24",
-      "human_views": 0,
-      "ai_referrals": 0,
-      "deeplinks": 0
-    },
-    "2026-12-29": {
-      "day": "2026-12-29",
-      "human_views": 10,
-      "ai_referrals": 0,
-      "deeplinks": 0
-    },
-    "2026-12-27": {
-      "day": "2026-12-27",
-      "human_views": 0,
-      "ai_referrals": 0,
-      "deeplinks": 0
-    },
-    "2026-12-26": {
-      "day": "2026-12-26",
-      "human_views": 0,
-      "ai_referrals": 0,
-      "deeplinks": 0
-    },
-    "2026-12-30": {
-      "day": "2026-12-30",
-      "human_views": 4,
-      "ai_referrals": 0,
-      "deeplinks": 0
-    },
-    "2026-12-28": {
-      "day": "2026-12-28",
-      "human_views": 0,
-      "ai_referrals": 0,
-      "deeplinks": 0
-    },
-    "2026-12-23": {
-      "day": "2026-12-23",
-      "human_views": 0,
-      "ai_referrals": 0,
-      "deeplinks": 0
-    }
-  },
-  "dailyBots": {
-    "2026-12-30": 1,
-    "2026-12-29": 2
-  },
-  "byAgent": {
-    "direct|direct": 11
-  },
-  "byBot": {
-    "Headless-Agent-Browser|headless": 3
-  },
-  "bySurface": {
-    "en_tool": 2,
-    "ko_tool": 4,
-    "ko_directory": 11
-  },
-  "topTools": {
-    "jeonse-vs-wolse|en": {
-      "slug": "jeonse-vs-wolse",
-      "lang": "en",
-      "views": 2,
-      "ai_views": 0,
-      "deeplinks": 0,
-      "copies": 0
-    },
-    "home-upgrade-tax|en": {
-      "slug": "home-upgrade-tax",
-      "lang": "en",
-      "views": 2,
-      "ai_views": 0,
-      "deeplinks": 0,
-      "copies": 0
-    },
-    "loan-prepay-break|en": {
-      "slug": "loan-prepay-break",
-      "lang": "en",
-      "views": 2,
-      "ai_views": 0,
-      "deeplinks": 0,
-      "copies": 0
-    },
-    "prompt-cache-cost|ko": {
-      "slug": "prompt-cache-cost",
-      "lang": "ko",
-      "views": 1,
-      "ai_views": 0,
-      "deeplinks": 0,
-      "copies": 0
-    }
-  },
-  "topParams": {},
-  "recentEvents": [],
-  "recentBots": []
+    "schema_version":  "1.1",
+    "mode":  "hybrid_cloudflare_d1_and_abacus",
+    "updatedAt":  "2026-12-30T08:30:35Z",
+    "counterNamespace":  "haru-tools-minstar-v1",
+    "githubTraffic":  {
+                          "views14d":  40,
+                          "uniqueVisitors14d":  3,
+                          "clones14d":  46,
+                          "uniqueCloners14d":  29
+                      },
+    "kpis":  {
+                 "total_human_pageviews":  16,
+                 "ai_referred_human_visits":  0,
+                 "en_pageviews":  2,
+                 "external_human_visits":  15,
+                 "webmcp_calls":  0,
+                 "deeplink_hydrations":  0,
+                 "viral_copies":  0,
+                 "headless_browser_visits":  3,
+                 "dark_agent_visits":  0,
+                 "total_bot_crawls":  4,
+                 "noscript_bot_crawls":  0
+             },
+    "dailyHuman":  {
+                       "2026-12-30":  {
+                                          "day":  "2026-12-30",
+                                          "human_views":  4,
+                                          "ai_referrals":  0,
+                                          "deeplinks":  0
+                                      },
+                       "2026-12-24":  {
+                                          "day":  "2026-12-24",
+                                          "human_views":  0,
+                                          "ai_referrals":  0,
+                                          "deeplinks":  0
+                                      },
+                       "2026-12-29":  {
+                                          "day":  "2026-12-29",
+                                          "human_views":  10,
+                                          "ai_referrals":  0,
+                                          "deeplinks":  0
+                                      },
+                       "2026-12-28":  {
+                                          "day":  "2026-12-28",
+                                          "human_views":  0,
+                                          "ai_referrals":  0,
+                                          "deeplinks":  0
+                                      },
+                       "2026-12-23":  {
+                                          "day":  "2026-12-23",
+                                          "human_views":  0,
+                                          "ai_referrals":  0,
+                                          "deeplinks":  0
+                                      },
+                       "2026-12-27":  {
+                                          "day":  "2026-12-27",
+                                          "human_views":  0,
+                                          "ai_referrals":  0,
+                                          "deeplinks":  0
+                                      },
+                       "2026-12-25":  {
+                                          "day":  "2026-12-25",
+                                          "human_views":  0,
+                                          "ai_referrals":  0,
+                                          "deeplinks":  0
+                                      },
+                       "2026-12-26":  {
+                                          "day":  "2026-12-26",
+                                          "human_views":  0,
+                                          "ai_referrals":  0,
+                                          "deeplinks":  0
+                                      }
+                   },
+    "dailyBots":  {
+                      "2026-12-29":  2,
+                      "2026-12-30":  2
+                  },
+    "byAgent":  {
+                    "direct|direct":  12
+                },
+    "byBot":  {
+                  "Headless-Agent-Browser|headless":  3,
+                  "MCP:Remote-MCP-Client|mcp_remote":  1
+              },
+    "bySurface":  {
+                      "en_tool":  3,
+                      "ko_directory":  14,
+                      "remote_mcp":  1,
+                      "ko_tool":  4,
+                      "en_directory":  1
+                  },
+    "topTools":  {
+                     "jeonse-vs-wolse|en":  {
+                                                "slug":  "jeonse-vs-wolse",
+                                                "lang":  "en",
+                                                "views":  2,
+                                                "ai_views":  0,
+                                                "deeplinks":  0,
+                                                "copies":  0
+                                            },
+                     "prompt-cache-cost|ko":  {
+                                                  "slug":  "prompt-cache-cost",
+                                                  "lang":  "ko",
+                                                  "views":  1,
+                                                  "ai_views":  0,
+                                                  "deeplinks":  0,
+                                                  "copies":  0
+                                              },
+                     "salary-net-pay|en":  {
+                                               "slug":  "salary-net-pay",
+                                               "lang":  "en",
+                                               "views":  2,
+                                               "ai_views":  0,
+                                               "deeplinks":  0,
+                                               "copies":  0
+                                           },
+                     "rent-exchange|ko":  {
+                                              "slug":  "rent-exchange",
+                                              "lang":  "ko",
+                                              "views":  2,
+                                              "ai_views":  0,
+                                              "deeplinks":  0,
+                                              "copies":  0
+                                          },
+                     "home-upgrade-tax|en":  {
+                                                 "slug":  "home-upgrade-tax",
+                                                 "lang":  "en",
+                                                 "views":  2,
+                                                 "ai_views":  0,
+                                                 "deeplinks":  0,
+                                                 "copies":  0
+                                             },
+                     "llm-budget|en":  {
+                                           "slug":  "llm-budget",
+                                           "lang":  "en",
+                                           "views":  2,
+                                           "ai_views":  0,
+                                           "deeplinks":  0,
+                                           "copies":  0
+                                       },
+                     "loan-prepay-break|en":  {
+                                                  "slug":  "loan-prepay-break",
+                                                  "lang":  "en",
+                                                  "views":  2,
+                                                  "ai_views":  0,
+                                                  "deeplinks":  0,
+                                                  "copies":  0
+                                              }
+                 },
+    "topParams":  {
+
+                  },
+    "recentEvents":  [
+
+                     ],
+    "recentBots":  [
+                       {
+                           "ts":  "2026-12-30T07:53:32.780Z",
+                           "bot_name":  "MCP:Remote-MCP-Client",
+                           "bot_family":  "mcp_remote",
+                           "path":  "/mcptools/list",
+                           "surface_type":  "remote_mcp",
+                           "country":  "KR"
+                       }
+                   ]
 }
