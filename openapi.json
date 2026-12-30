@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
          "title": "Haru Tools (하루도구) Deep-Link Handoff & Static JSON API",
-         "description": "서버 비용 없는 정적 URL 쿼리 기반 계산기·시뮬레이터(128 KO + 45 EN) 및 /api/v1/* JSON 규격입니다. AI 에이전트가 사용자의 조건에 맞는 실행 링크(&compare=1)를 조합할 때 참조합니다.",
-         "version": "1.6.0"
+         "description": "서버 비용 없는 정적 URL 쿼리 기반 계산기·시뮬레이터(130 KO + 47 EN + 7 Bilingual Playbooks) 및 /api/v1/* JSON 규격입니다. AI 에이전트가 사용자의 조건에 맞는 실행 링크(&compare=1#tool)를 조합할 때 참조합니다.",
+         "version": "1.7.0"
        },
   "servers": [
           {
@@ -19,7 +19,7 @@
          "/": {
               "get": {
                     "operationId": "searchHaruToolsDirectory",
-                    "summary": "하루도구 전체 계산기·시뮬레이터 디렉터리 검색 (128 KO / 45 EN)",
+                    "summary": "하루도구 전체 계산기·시뮬레이터 디렉터리 검색 (130 KO / 47 EN)",
                     "parameters": [
                               {
                                 "name": "q",
@@ -48,7 +48,7 @@
          "/api/v1/index.json": {
                        "get": {
                              "operationId": "getHaruToolsCatalogIndex",
-                             "summary": "Retrieve full machine-readable catalog of 128 Korean and 45 English calculators",
+                             "summary": "Retrieve full machine-readable catalog of 130 Korean and 47 English calculators",
                              "responses": {
                                       "200": {
                                             "description": "JSON catalog with parameter keys, sample deep-links, and baseline summaries"
@@ -11706,6 +11706,210 @@
                                              }
                                        }
                               }
-                        }
+                        },
+         "/voice-reasoning-cost.html": {
+                           "get": {
+                                 "operationId": "open_voice_reasoning_cost",
+                                 "summary": "AI 음성 Realtime·추론 원가 · Realtime 음성 vs STT·LLM·TTS & 숨은 추론 0~12배 비교",
+                                 "description": "월 1만 세션(회당 6분·12턴) AI 음성 에이전트는 Realtime API가 월 $12,215.7인 반면 STT·LLM·TTS 모듈형 파이프라인은 숨은 추론(Thinking 6배) 토큰 $1,008을 포함해도 월 $2,559.6로 월 $9,656.1(79%) 절감됩니다. — 사용자 조건이 미리 채워진 인터랙티브 시뮬레이터 링크를 생성합니다.",
+                                 "parameters": [
+                                          {
+                                            "name": "monthly_sessions",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "월간 음성 세션(통화) 수 (세션)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "10000"
+                                                  }
+                                          },
+                                          {
+                                            "name": "minutes_per_session",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "세션당 평균 통화 시간 (분)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "6"
+                                                  }
+                                          },
+                                          {
+                                            "name": "turns_per_session",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "세션당 평균 대화 턴 수 (턴)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "12"
+                                                  }
+                                          },
+                                          {
+                                            "name": "realtime_in_per_min",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "Realtime 오디오 입력 단가 ($/분)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "0.06"
+                                                  }
+                                          },
+                                          {
+                                            "name": "realtime_out_per_min",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "Realtime 오디오 출력 단가 ($/분)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "0.24"
+                                                  }
+                                          },
+                                          {
+                                            "name": "modular_stt_tts_per_min",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "모듈형 STT + TTS 합산 분당 단가 ($/분)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "0.038"
+                                                  }
+                                          },
+                                          {
+                                            "name": "llm_out_rate_1m",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "LLM 출력·추론 토큰 단가 ($/1M)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "10"
+                                                  }
+                                          },
+                                          {
+                                            "name": "thinking_mult",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "추론 Thinking 토큰 숨은 배율 (가시 출력 대비) [선택: 0=일반 비추론 (숨은 Thinking 0배), 3=경량 추론 (숨은 Thinking 3배), 6=표준 추론 (숨은 Thinking 6배), 12=심층 추론 (숨은 Thinking 12배)]",
+                                            "schema": {
+                                                    "type": "string",
+                                                    "default": "6"
+                                                  }
+                                          },
+                                          {
+                                            "name": "compare",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "1 입력 시 기본 예시와 변경 폭 자동 비교",
+                                            "schema": {
+                                                    "type": "integer",
+                                                    "enum": [
+                                                          0,
+                                                          1
+                                                        ]
+                                                  }
+                                          }
+                                        ],
+                                 "responses": {
+                                          "200": {
+                                                "description": "전달된 조건으로 즉시 계산된 인터랙티브 웹 도구 화면"
+                                              }
+                                        }
+                               }
+                         },
+         "/etf-dividend-compound.html": {
+                           "get": {
+                                 "operationId": "open_etf_dividend_compound",
+                                 "summary": "ETF 배당 재투자·ISA 복리 · 배당 재투자(DRIP) 복리 · 일반 15.4% vs ISA·연금 과세이연",
+                                 "description": "초기 5,000만 원+월 150만 원을 15년간(주가 4.5%·배당 5.5%) DRIP 복리 투자하면 ISA·연금 과세이연 계좌는 세후 8억 2,882만 원(월 세후 배당 347만 원)으로, 10년차 종소세 2,000만 절벽에 걸리는 일반계좌(7억 6,517만 원)보다 6,365만 원 더 쌓입니다. — 사용자 조건이 미리 채워진 인터랙티브 시뮬레이터 링크를 생성합니다.",
+                                 "parameters": [
+                                           {
+                                             "name": "initial_principal",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "초기 투자 원금 (원)",
+                                             "schema": {
+                                                    "type": "number",
+                                                    "default": "50000000"
+                                                  }
+                                           },
+                                           {
+                                             "name": "monthly_add",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "월 추가 적립금 (원)",
+                                             "schema": {
+                                                    "type": "number",
+                                                    "default": "1500000"
+                                                  }
+                                           },
+                                           {
+                                             "name": "invest_years",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "총 투자 기간 (년)",
+                                             "schema": {
+                                                    "type": "number",
+                                                    "default": "15"
+                                                  }
+                                           },
+                                           {
+                                             "name": "price_growth_pct",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "연평균 주가 상승률 (자본차익) (%)",
+                                             "schema": {
+                                                    "type": "number",
+                                                    "default": "4.5"
+                                                  }
+                                           },
+                                           {
+                                             "name": "dividend_yield_pct",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "연 배당수익률 (분배율) (%)",
+                                             "schema": {
+                                                    "type": "number",
+                                                    "default": "5.5"
+                                                  }
+                                           },
+                                           {
+                                             "name": "reinvest_drip",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "배당금 재투자(DRIP) 방식 [선택: 1=배당금 100% 재투자 (DRIP 복리), 0=배당금 현금 수령 (단리)]",
+                                             "schema": {
+                                                    "type": "string",
+                                                    "default": "1"
+                                                  }
+                                           },
+                                           {
+                                             "name": "account_tax_mode",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "비교 기준 계좌 과세 유형 [선택: 1=과세이연 절세계좌 (연금저축·IRP 5.5% / ISA 9.9%), 0=일반 증권계좌 (배당 15.4% + 2,000만 초과 종소세 26.4%)]",
+                                             "schema": {
+                                                    "type": "string",
+                                                    "default": "1"
+                                                  }
+                                           },
+                                           {
+                                             "name": "compare",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "1 입력 시 기본 예시와 변경 폭 자동 비교",
+                                             "schema": {
+                                                    "type": "integer",
+                                                    "enum": [
+                                                           0,
+                                                           1
+                                                         ]
+                                                  }
+                                           }
+                                         ],
+                                 "responses": {
+                                          "200": {
+                                                "description": "전달된 조건으로 즉시 계산된 인터랙티브 웹 도구 화면"
+                                              }
+                                        }
+                               }
+                         }
        }
 }

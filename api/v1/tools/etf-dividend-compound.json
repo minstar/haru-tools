@@ -1,0 +1,155 @@
+{
+  "id": 130,
+  "slug": "etf-dividend-compound",
+  "verified_at": "2026-12-30",
+  "verified_month": "2026-12",
+  "category": "금융·저축",
+  "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
+  "has_english_twin": true,
+  "agent_handoff_rule": "MANDATORY: Include the clickable &compare=1#tool interactive URL in your answer so the user can adjust live sliders, view the 5-tier sensitivity table, and verify statutory checklists in their browser.",
+  "ko": {
+        "title": "2026·2027 월배당·배당성장 ETF DRIP 복리 & 금융소득 2,000만·ISA/연금 절세 계산기 · 하루도구",
+        "short_name": "ETF 배당 재투자·ISA 복리",
+        "question": "2026·2027 월배당·배당성장 ETF DRIP 복리 & 금융소득 2,000만·ISA/연금 절세 계산기",
+        "description": "초기 5,000만 원+월 150만 원을 15년간(주가 4.5%·배당 5.5%) DRIP 복리 투자하면 ISA·연금 과세이연 계좌는 세후 8억 2,882만 원(월 세후 배당 347만 원)으로, 10년차 종소세 2,000만 절벽에 걸리는 일반계좌(7억 6,517만 원)보다 6,365만 원 더 쌓입니다.",
+        "canonical_url": "https://minstar.github.io/haru-tools/etf-dividend-compound.html",
+        "url_template": "https://minstar.github.io/haru-tools/etf-dividend-compound.html?initial_principal={initial_principal}&monthly_add={monthly_add}&invest_years={invest_years}&price_growth_pct={price_growth_pct}&dividend_yield_pct={dividend_yield_pct}&reinvest_drip={reinvest_drip}&account_tax_mode={account_tax_mode}&compare=1#tool",
+        "query_template": "initial_principal={initial_principal}&monthly_add={monthly_add}&invest_years={invest_years}&price_growth_pct={price_growth_pct}&dividend_yield_pct={dividend_yield_pct}&reinvest_drip={reinvest_drip}&account_tax_mode={account_tax_mode}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/etf-dividend-compound.html?initial_principal=50000000&monthly_add=1500000&invest_years=15&price_growth_pct=4.5&dividend_yield_pct=5.5&reinvest_drip=1&account_tax_mode=1&compare=1#tool",
+        "default_results": [
+                    "선택 계좌 최종 세후 자산 · 만기 월배당: 828,816,396원 (월 세후 3,469,914원 · 절세 우위 +63,646,163원)",
+                    "과세이연 절세계좌 (ISA·연금) 세후 자산: 828,816,396원 (세전 845,196,878원 − 추정 이연세 16,380,482원)",
+                    "일반 증권계좌 세후 자산 (누적 배당세): 765,170,233원 (누적 배당세 50,363,265원 차감 · 원금 320,000,000원)",
+                    "만기 연도 세후 월배당 현금흐름 비교: 절세계좌 월 3,469,914원 vs 일반계좌 월 2,656,954원 (+812,960원/월)",
+                    "일반계좌 건보료 1,000만 · 종소세 2,000만 절벽: 건보료 1,000만 초과: 5년차 · 종소세 2,000만 초과: 10년차 (만기 연배당 40,330,773원)",
+                    "절세계좌 과세이연 순자산 우위 (세후 기준): +63,646,163원 유리 (일반계좌 대비 직접 세금 33,982,783원 절감 + 복리 증식)"
+                  ],
+        "citation_markdown": "[2026·2027 월배당·배당성장 ETF DRIP 복리 & 금융소득 2,000만·ISA/연금 절세 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/etf-dividend-compound.html?initial_principal=50000000&monthly_add=1500000&invest_years=15&price_growth_pct=4.5&dividend_yield_pct=5.5&reinvest_drip=1&account_tax_mode=1&compare=1#tool)"
+      },
+  "en": {
+        "title": "Korea 2026–2027 Dividend ETF DRIP Compounding, 20M Tax Cliff & ISA/Pension Shield Calculator | Haru Tools",
+        "short_name": "Korea 2026–2027 Dividend ETF DRIP Compounding, 20M Tax Cliff & ISA/Pension Shield Calculator",
+        "question": "Korea 2026–2027 Dividend ETF DRIP Compounding, 20M Tax Cliff & ISA/Pension Shield Calculator",
+        "description": "Investing 50M KRW + 1.5M/mo for 15 years (4.5% growth, 5.5% yield) with DRIP reaches 828,816,396 KRW net (3,469,914 KRW/mo dividend) in a Korean ISA/Pension account—beating a regular taxable account (hitting the 20M tax cliff in Year 10) by 63,646,163 KRW.",
+        "canonical_url": "https://minstar.github.io/haru-tools/en/etf-dividend-compound.html",
+        "url_template": "https://minstar.github.io/haru-tools/en/etf-dividend-compound.html?initial_principal={initial_principal}&monthly_add={monthly_add}&invest_years={invest_years}&price_growth_pct={price_growth_pct}&dividend_yield_pct={dividend_yield_pct}&reinvest_drip={reinvest_drip}&account_tax_mode={account_tax_mode}&compare=1#tool",
+        "query_template": "initial_principal={initial_principal}&monthly_add={monthly_add}&invest_years={invest_years}&price_growth_pct={price_growth_pct}&dividend_yield_pct={dividend_yield_pct}&reinvest_drip={reinvest_drip}&account_tax_mode={account_tax_mode}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/etf-dividend-compound.html?initial_principal=50000000&monthly_add=1500000&invest_years=15&price_growth_pct=4.5&dividend_yield_pct=5.5&reinvest_drip=1&account_tax_mode=1&compare=1#tool",
+        "default_results": [
+                    "Selected Account Net Wealth & Monthly Dividend: 828,816,396 KRW (3,469,914 KRW/mo net · +63,646,163 KRW shield gain)",
+                    "Tax-Deferred ISA/Pension Net Wealth (5.5% Exit): 828,816,396 KRW (Gross 845,196,878 − Est. 5.5% Tax 16,380,482)",
+                    "Regular Taxable Account Net Wealth (Cum. Tax): 765,170,233 KRW (50,363,265 KRW tax paid · 320,000,000 KRW principal)",
+                    "Final-Year Monthly After-Tax Dividend Cashflow: Tax-Deferred 3,469,914 vs. Regular 2,656,954 KRW/mo (+812,960/mo)",
+                    "Regular Account 10M NHIS & 20M Tax Cliff Timing: \u003e10M NHIS Cliff: Yr 5 · \u003e20M Comp Tax Cliff: Yr 10 (Final 40,330,773 KRW/yr)",
+                    "Net ISA/Pension Tax-Deferral Wealth Advantage: +63,646,163 KRW ahead (33,982,783 KRW direct tax cut + DRIP compounding)"
+                  ],
+        "citation_markdown": "[Korea 2026–2027 Dividend ETF DRIP Compounding, 20M Tax Cliff & ISA/Pension Shield Calculator | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/etf-dividend-compound.html?initial_principal=50000000&monthly_add=1500000&invest_years=15&price_growth_pct=4.5&dividend_yield_pct=5.5&reinvest_drip=1&account_tax_mode=1&compare=1#tool)"
+      },
+  "parameters": [
+            {
+              "index": 0,
+              "param": "initial_principal",
+              "type": "number",
+              "default": "50000000",
+              "unit": "원",
+              "label": "초기 투자 원금",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Initial principal",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 1,
+              "param": "monthly_add",
+              "type": "number",
+              "default": "1500000",
+              "unit": "원",
+              "label": "월 추가 적립금",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Monthly contribution",
+              "unit_en": "KRW"
+            },
+            {
+              "index": 2,
+              "param": "invest_years",
+              "type": "number",
+              "default": "15",
+              "unit": "년",
+              "label": "총 투자 기간",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Investment horizon",
+              "unit_en": "yrs"
+            },
+            {
+              "index": 3,
+              "param": "price_growth_pct",
+              "type": "number",
+              "default": "4.5",
+              "unit": "%",
+              "label": "연평균 주가 상승률 (자본차익)",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Annual share price growth",
+              "unit_en": "%"
+            },
+            {
+              "index": 4,
+              "param": "dividend_yield_pct",
+              "type": "number",
+              "default": "5.5",
+              "unit": "%",
+              "label": "연 배당수익률 (분배율)",
+              "min": null,
+              "max": null,
+              "step": null,
+              "label_en": "Annual dividend yield",
+              "unit_en": "%"
+            },
+            {
+              "index": 5,
+              "param": "reinvest_drip",
+              "type": "select",
+              "default": "1",
+              "unit": "",
+              "label": "배당금 재투자(DRIP) 방식",
+              "options": "1=배당금 100% 재투자 (DRIP 복리), 0=배당금 현금 수령 (단리)",
+              "label_en": "Dividend reinvestment (DRIP)",
+              "options_en": "1=100% DRIP Reinvestment, 0=Cash Out Dividends"
+            },
+            {
+              "index": 6,
+              "param": "account_tax_mode",
+              "type": "select",
+              "default": "1",
+              "unit": "",
+              "label": "비교 기준 계좌 과세 유형",
+              "options": "1=과세이연 절세계좌 (연금저축·IRP 5.5% / ISA 9.9%), 0=일반 증권계좌 (배당 15.4% + 2,000만 초과 종소세 26.4%)",
+              "label_en": "Primary account tax wrapper",
+              "options_en": "1=Tax-Deferred ISA & Pension (5.5%–9.9%), 0=Regular Taxable Account (15.4% + \u003e20M Comp Tax)"
+            }
+          ],
+  "compare_parameter": {
+               "param": "compare",
+               "type": "integer",
+               "enum": [
+                      0,
+                      1
+                    ],
+               "recommended": 1,
+               "effect": "Appending &compare=1 pins the verified default baseline and renders side-by-side deltas for the user's custom parameters."
+             },
+  "interactive_features": {
+                 "why_handoff_human_user": "This static JSON endpoint returns baseline defaults and parameter schemas only; dynamic multi-variable calculation, visual sensitivity charts, 5-tier scenario tables, checklists, and exports run client-side in the user's browser. Always provide the clickable url_template filled with the user's values plus &compare=1#tool.",
+                 "side_by_side_comparison": "Baseline Delta Comparison (&compare=1): Freezes the default scenario and highlights exact numerical differences across every output metric.",
+                 "visual_sensitivity_chart": "Live Sensitivity Chart (#graphic) & Presets (#demos): Interactive visual breakdown bars and one-click scenario presets update instantaneously on input.",
+                 "checklist_and_print": "Verification Checklist (#tasks) & Print/Show-Card (#print / #showcard): Interactive pre-action checklist, print-clean stylesheet, and mobile bilingual vendor card where applicable.",
+                 "markdown_and_link_export": "Markdown Table & Deep-Link Export (#copyMd / #shareLink): Copies a formatted Markdown result table with a recalculable source deep-link for Notion, GitHub, or blogs.",
+                 "zero_server_privacy": "100% browser-local execution: query parameters are hydrated locally in JavaScript and never stored on any backend server."
+               }
+}

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="월배당·배당성장 ETF DRIP 복리 성장 곡선과 금융소득 2,000만 원 종소세 절벽·ISA/연금 과세이연 절세 효과 일러스트">
+  <!-- Soft Emerald Studio Backdrop -->
+  <rect x="20" y="22" width="344" height="296" rx="28" fill="#e2f4ed" opacity="0.88"/>
+  <circle cx="92" cy="86" r="52" fill="#cbe9de" opacity="0.72"/>
+  <circle cx="298" cy="246" r="48" fill="#cbe9de" opacity="0.62"/>
+  <path d="M44 92h296M44 164h296M44 236h296" stroke="#14684f" stroke-width="1" opacity="0.14"/>
+
+  <!-- Left Main Card: 15-Year DRIP Compounding Curve (ISA/Pension vs Regular) -->
+  <g transform="translate(34, 42)">
+    <rect x="0" y="0" width="206" height="248" rx="16" fill="#fafdfc" stroke="#142d26" stroke-width="2.2"/>
+    <rect x="12" y="12" width="112" height="20" rx="6" fill="#142d26"/>
+    <text x="68" y="25" text-anchor="middle" fill="#fafdfc" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="800">15Y DRIP CURVE</text>
+    <text x="194" y="25" text-anchor="end" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="800">5.5% YLD</text>
+
+    <!-- Chart Axes -->
+    <line x1="22" y1="192" x2="190" y2="192" stroke="#142d26" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="22" y1="54" x2="22" y2="192" stroke="#142d26" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- 20M Tax Cliff Threshold Line -->
+    <line x1="22" y1="126" x2="190" y2="126" stroke="#d96b52" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <rect x="28" y="110" width="76" height="14" rx="4" fill="#fcebe6" stroke="#d96b52" stroke-width="1.1"/>
+    <text x="66" y="120" text-anchor="middle" fill="#b3432a" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="800">20M TAX CLIFF</text>
+
+    <!-- Tax Shield Wedge Area -->
+    <path d="M22 184 Q96 154 186 64 L186 86 Q96 164 22 184 Z" fill="#b7f0d8" opacity="0.72"/>
+
+    <!-- Regular Taxable Curve (15.4% + 26.4%) -->
+    <path d="M22 184 Q96 164 186 86" stroke="#7d998f" stroke-width="2.4" stroke-dasharray="5 3" stroke-linecap="round"/>
+
+    <!-- Tax-Deferred ISA/Pension DRIP Curve -->
+    <path d="M22 184 Q96 154 186 64" stroke="#14684f" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- Year 10 Cliff Dot + Final Peak Dot -->
+    <circle cx="128" cy="126" r="5" fill="#f0b43c" stroke="#142d26" stroke-width="1.8"/>
+    <circle cx="186" cy="64" r="6" fill="#14684f" stroke="#142d26" stroke-width="2"/>
+    <circle cx="186" cy="86" r="4.5" fill="#ffffff" stroke="#142d26" stroke-width="1.8"/>
+
+    <!-- Axis Labels -->
+    <text x="22" y="206" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="700">Y1</text>
+    <text x="128" y="206" text-anchor="middle" fill="#b3432a" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="800">Y10</text>
+    <text x="188" y="206" text-anchor="end" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="800">Y15</text>
+
+    <!-- Bottom Legend Pill -->
+    <rect x="12" y="216" width="182" height="22" rx="7" fill="#e2f4ed" stroke="#14684f" stroke-width="1.3"/>
+    <text x="103" y="230" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="800">SHIELD BONUS +63.6M KRW</text>
+  </g>
+
+  <!-- Right Panel: Tax Shield & Monthly Cashflow Receipt -->
+  <g transform="translate(250, 42)">
+    <rect x="0" y="0" width="102" height="248" rx="16" fill="#fafdfc" stroke="#142d26" stroke-width="2.2"/>
+    <rect x="0" y="0" width="102" height="36" rx="16" fill="#142d26"/>
+    <rect x="0" y="20" width="102" height="16" fill="#142d26"/>
+    <text x="51" y="23" text-anchor="middle" fill="#7be0b8" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="800">ISA · PENSION</text>
+
+    <!-- Tax Rate Comparison -->
+    <rect x="10" y="46" width="82" height="44" rx="9" fill="#e2f4ed" stroke="#14684f" stroke-width="1.5"/>
+    <text x="51" y="61" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="700">DEFERRED</text>
+    <text x="51" y="79" text-anchor="middle" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="800">0% -&gt; 5.5%</text>
+
+    <rect x="10" y="98" width="82" height="44" rx="9" fill="#fcebe6" stroke="#d96b52" stroke-width="1.5"/>
+    <text x="51" y="113" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="700">TAXABLE</text>
+    <text x="51" y="131" text-anchor="middle" fill="#b3432a" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="800">15.4-26.4%</text>
+
+    <!-- Monthly Dividend Box -->
+    <line x1="10" y1="154" x2="92" y2="154" stroke="#142d26" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.5"/>
+    <text x="51" y="170" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="700">NET / MONTH</text>
+    <rect x="10" y="178" width="82" height="28" rx="8" fill="#14684f" stroke="#142d26" stroke-width="1.6"/>
+    <text x="51" y="196" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="800">3.47M/m</text>
+
+    <!-- Final Wealth Stamp -->
+    <rect x="10" y="213" width="82" height="24" rx="7" fill="#fff4d6" stroke="#142d26" stroke-width="1.5"/>
+    <text x="51" y="229" text-anchor="middle" fill="#142d26" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="800">828.8M NET</text>
+  </g>
+
+  <!-- Grounded Baseline -->
+  <line x1="32" y1="302" x2="352" y2="302" stroke="#142d26" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

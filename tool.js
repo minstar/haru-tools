@@ -284,7 +284,7 @@ function initMonetizationAndAnalytics(toolId){
   }
   let mountedPreRelAd=false;
   const isDevOrEn=document.body.classList.contains('lab')||IS_EN;
-  const postResTarget=$('#tool .workgrid')||$('#results')?.parentElement?.querySelector('.muted')||$('#results');
+  const postResTarget=$('#nextChain')||$('#results')?.parentElement?.querySelector('.muted')||$('#results');
   const midTarget=$('#scenarios')||$('#reference');
   const preRelTarget=$('.more');
 
@@ -595,6 +595,16 @@ const NEXT_CHAINS={
   {slug:'loan-prepay-break',en:true,ko:'이 자동차 할부원금 조기상환 vs 정기예금 세후 수익',enTxt:'Compare Prepaying This Car Loan vs. Fixed Deposit',map:(v,fs)=>{const byP=k=>Number((fs||[]).find(f=>f.dataset.param===k)?.value??0);return {amount:Math.max(0,byP('vehicle_price')-byP('down_payment')),loan_rate:byP('loan_rate_pct')};}},
   {slug:'year-end-tax-refund',en:true,ko:'신차·중고차(10%) 카드 결제 연말정산 환급 확인',enTxt:'Check Year-End Tax Refund & Card Deduction Impact',map:()=>({})},
   {slug:'savings-pair',en:true,ko:'할부 선수금 목돈 예치 vs 적금+파킹통장 세후 비교',enTxt:'Compare Lump-Sum Deposit vs. Installment Savings',map:()=>({})}
+ ],
+ 129:[
+  {slug:'llm-budget',en:true,ko:'GPT-4.1·Claude·Gemini 모델별 월간 텍스트 API 예산',enTxt:'Compare 7 Commercial Text LLM API Monthly Budgets',map:()=>({})},
+  {slug:'ai-plan-vs-api',en:true,ko:'$20/$200 AI 월 구독 vs 캐싱 BYOK API 손익분기',enTxt:'Compare $20/$200 Flat Plan vs. Cached BYOK API',map:()=>({})},
+  {slug:'agent-search-cost',en:true,ko:'멀티스텝 검색 에이전트 누적 토큰·API 원가',enTxt:'Model Multi-Step ReAct Agent & Search API Cost',map:()=>({})}
+ ],
+ 130:[
+  {slug:'isa-tax-compare',en:true,ko:'중개형 ISA 9.9% 손익통산·비과세 절세액 비교',enTxt:'Compare Brokerage ISA 9.9% Tax-Loss Netting',map:()=>({})},
+  {slug:'pension-irp-tax',en:true,ko:'연금저축·IRP 16.5% 세액공제 환급액 계산',enTxt:'Calculate Pension / IRP 16.5% Tax Credit Refund',map:()=>({})},
+  {slug:'retirement-pension-nhis',en:true,ko:'은퇴 배당·사적연금 1,500만·건보 피부양자(연 2,000만) 방어',enTxt:'Check Retirement 15M Pension & NHIS 20M Dependent Cliff',map:()=>({})}
  ],
  109:[
   {slug:'year-end-tax-refund',en:true,ko:'이 연봉으로 연말정산 카드 25% 환급액 계산',enTxt:'Check Korea Year-End Tax Refund with this salary',map:v=>({annual_salary:v(0)})},
@@ -984,6 +994,7 @@ function enhance(config) {
        banner.id='deeplinkBanner';
        $('#results').prepend(banner);
      }
+     if(!location.hash){try{$('#tool')?.scrollIntoView({block:'start'});}catch{}}
      const hydratedKeys=fields.map((f,i)=>f.dataset.param||('f'+i)).filter((k,i)=>sp.has(k)||sp.has('f'+i)||sp.has('p'+i));
      const channel=detectAgentSource()?'web_ai_agent':(!document.referrer&&hydratedCount>=2?'dark_agent_deeplink':'shared_deeplink');
      trackEvent('deeplink_hydrated',{tool_id:id,lang:IS_EN?'en':'ko',param_count:hydratedCount,has_compare:sp.get('compare')==='1',traffic_channel:channel,param_keys:hydratedKeys.slice(0,6).join(',')});

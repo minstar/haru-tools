@@ -1,14 +1,14 @@
 ﻿<#
 .SYNOPSIS
-  Haru Tools (하루도구) 173-Tool GEO Readiness Automated Verification Gate
+  Haru Tools (하루도구) 177-Tool GEO Readiness Automated Verification Gate
   Pure Windows PowerShell 5.1 + Node.js stdio JSON-RPC smoke test.
 .DESCRIPTION
-  Verifies all release gates for the 128 KO + 45 EN (173-tool) + 4 Topic Hub GEO release:
-    1. Exact HTML counts (128 KO calculators, 45 EN calculators, 4 Topic Hubs)
-    2. Zero SSR corruption across ALL root & en/ HTML files + index.html card regex match (128)
+  Verifies all release gates for the 130 KO + 47 EN (177-tool) + 7 Bilingual Topic Hubs (4 KO + 3 EN) GEO release:
+    1. Exact HTML counts (130 KO calculators, 47 EN calculators, 4 KO Topic Hubs, 3 EN Topic Hubs)
+    2. Zero SSR corruption across ALL root & en/ HTML files + index.html card regex match (130)
     3. Zero broken internal href links across ALL root & en/ HTML files
-    4. Valid JSON-LD (<script type="application/ld+json">) across all calculators, hubs, index.html, en/index.html, advertise.html
-    5. Valid JSON & 128/45 count consistency across tools.json, openapi.json, api/v1/*, .well-known/*, mcp-server/server.json,
+    4. Valid JSON-LD (<script type="application/ld+json">) across all calculators, KO & EN hubs, index.html, en/index.html, advertise.html
+    5. Valid JSON & 130/47 count consistency across tools.json, openapi.json, api/v1/*, .well-known/*, mcp-server/server.json,
        root-bridge/.well-known/*, XML validation for sitemap.xml & feed.xml, and 7+ root-bridge files (incl. ads.txt)
     6. Zero illegal ASCII control characters or corrupted patterns in mcp-server/SUBMISSION-KIT.md
     7. Live stdio JSON-RPC smoke test via node against mcp-server/index.mjs
@@ -17,8 +17,8 @@
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $enDir = Join-Path $root "en"
-$expectedKo = 128
-$expectedEn = 45
+$expectedKo = 130
+$expectedEn = 47
 $expectedTotal = $expectedKo + $expectedEn
 $failures = New-Object System.Collections.Generic.List[string]
 
@@ -52,7 +52,7 @@ Write-Host "Workspace: $root"
 Write-Host ""
 
 # ==============================================================================
-# 1. Exact HTML Counts (128 KO, 45 EN, 4 Hubs)
+# 1. Exact HTML Counts (130 KO, 47 EN, 4 KO Hubs, 3 EN Hubs)
 # ==============================================================================
 $rootHtmlFiles = @(Get-ChildItem -LiteralPath $root -Filter "*.html" -File | Sort-Object Name)
 $enHtmlFiles = if (Test-Path -LiteralPath $enDir -PathType Container) {
@@ -65,8 +65,9 @@ $koExcluded = @("index.html", "about.html", "stats.html", "advertise.html")
 $koCalcFiles = @($rootHtmlFiles | Where-Object {
   ($_.Name -notin $koExcluded) -and ($_.Name -notmatch '^google.*\.html$') -and ($_.Name -notmatch '^hub-')
 })
-$enCalcFiles = @($enHtmlFiles | Where-Object { $_.Name -ne "index.html" })
+$enCalcFiles = @($enHtmlFiles | Where-Object { ($_.Name -ne "index.html") -and ($_.Name -notmatch '^hub-') })
 $hubFiles = @($rootHtmlFiles | Where-Object { $_.Name -match '^hub-.*\.html$' })
+$enHubFiles = @($enHtmlFiles | Where-Object { $_.Name -match '^hub-.*\.html$' })
 
 if ($koCalcFiles.Count -ne $expectedKo) {
   Add-Failure "HTML-Counts" "Expected $expectedKo KO calculators, found $($koCalcFiles.Count)"
@@ -75,9 +76,12 @@ if ($enCalcFiles.Count -ne $expectedEn) {
   Add-Failure "HTML-Counts" "Expected $expectedEn EN calculators, found $($enCalcFiles.Count)"
 }
 if ($hubFiles.Count -ne 4) {
-  Add-Failure "HTML-Counts" "Expected 4 Topic Hubs (hub-*.html), found $($hubFiles.Count)"
+  Add-Failure "HTML-Counts" "Expected 4 KO Topic Hubs (hub-*.html), found $($hubFiles.Count)"
 }
-Write-Host "[1/7] HTML counts: KO=$($koCalcFiles.Count)/$expectedKo, EN=$($enCalcFiles.Count)/$expectedEn, Hubs=$($hubFiles.Count)/4"
+if ($enHubFiles.Count -ne 3) {
+  Add-Failure "HTML-Counts" "Expected 3 EN Topic Hubs (en/hub-*.html), found $($enHubFiles.Count)"
+}
+Write-Host "[1/7] HTML counts: KO=$($koCalcFiles.Count)/$expectedKo, EN=$($enCalcFiles.Count)/$expectedEn, KO-Hubs=$($hubFiles.Count)/4, EN-Hubs=$($enHubFiles.Count)/3"
 
 # ==============================================================================
 # 2. Zero SSR Corruption Across ALL Root & en/ HTML Files + index.html Card Check
@@ -172,6 +176,7 @@ $jsonLdTargets = New-Object System.Collections.Generic.List[System.IO.FileInfo]
 foreach ($f in $koCalcFiles) { [void]$jsonLdTargets.Add($f) }
 foreach ($f in $enCalcFiles) { [void]$jsonLdTargets.Add($f) }
 foreach ($f in $hubFiles)    { [void]$jsonLdTargets.Add($f) }
+foreach ($f in $enHubFiles)  { [void]$jsonLdTargets.Add($f) }
 foreach ($extra in @("index.html", "en\index.html", "advertise.html")) {
   $ep = Join-Path $root $extra
   if (Test-Path -LiteralPath $ep -PathType Leaf) {
@@ -206,7 +211,7 @@ foreach ($tf in $jsonLdTargets) {
 Write-Host "[4/7] JSON-LD validation: $($jsonLdTargets.Count) pages checked ($jsonLdErrors error(s))"
 
 # ==============================================================================
-# 5. JSON, XML, Count Consistency (128 KO / 45 EN), and root-bridge/ Completeness
+# 5. JSON, XML, Count Consistency (130 KO / 47 EN), and root-bridge/ Completeness
 # ==============================================================================
 # 5a. tools.json
 $toolsObj = Parse-JsonFile (Join-Path $root "tools.json") "JSON-Consistency"
@@ -283,7 +288,7 @@ if ($null -ne $radarObj) {
   }
 }
 
-# 5e. api/v1/tools/*.json (128 files, all valid JSON)
+# 5e. api/v1/tools/*.json (130 files, all valid JSON)
 $apiToolsDir = Join-Path $root "api\v1\tools"
 if (-not (Test-Path -LiteralPath $apiToolsDir -PathType Container)) {
   Add-Failure "JSON-Consistency" "Missing directory: api\v1\tools"
@@ -416,8 +421,8 @@ if (-not (Test-Path -LiteralPath $sitemapPath -PathType Leaf)) {
   try {
     [xml]$smXml = Read-Utf8Text $sitemapPath
     $urlNodes = $smXml.SelectNodes("//*[local-name()='url']")
-    if ($urlNodes.Count -lt 175) {
-      Add-Failure "XML-Feeds" "sitemap.xml contains $($urlNodes.Count) <url> entries (expected >= 175 for $expectedKo KO + $expectedEn EN + 4 Hubs + roots = 181 URLs)"
+    if ($urlNodes.Count -lt 180) {
+      Add-Failure "XML-Feeds" "sitemap.xml contains $($urlNodes.Count) <url> entries (expected >= 180 for $expectedKo KO + $expectedEn EN + 4 KO Hubs + 3 EN Hubs + roots = 188 URLs)"
     }
   } catch {
     Add-Failure "XML-Feeds" "sitemap.xml failed [xml] parse: $($_.Exception.Message)"

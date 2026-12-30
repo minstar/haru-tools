@@ -94,7 +94,7 @@ if($('#cards')){
  const rawName=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'')||'index';
  const surface=rawName.startsWith('hub-')?'hub':(isEn?'en_directory':(rawName==='about'?'about':'ko_directory'));
  if(rawName!=='stats'){
-   const slugVal=isEn&&rawName==='index'?'en/index':rawName;
+   const slugVal=isEn&&rawName==='index'?'en/index':(isEn?'en/'+rawName:rawName);
    const pKeys=[...sp.keys()].slice(0,6).join(',');
    const payload={
      ts:new Date().toISOString(),event_type:botMatch?'bot_crawl':'pageview',slug:slugVal,
@@ -174,7 +174,7 @@ if($('#cards')){
      mountDirSlot(slots.hubMid||slots.directoryMid,$('#matrix'),'before');
      if(mountDirSlot(slots.hubPreFaq,$('#faq'),'before'))mountedBottomDirAd=true;
    }else if($('#topics')){
-     if(mountDirSlot(slots.directoryMid,$('footer'),'before','wrap'))mountedBottomDirAd=true;
+     mountDirSlot(slots.directoryMid,$('#topics'),'before','wrap');
    }
  }
 
@@ -194,7 +194,7 @@ if($('#cards')){
  if(!mountedBottomDirAd && cfg.sponsorFallback!==false && !isSpecial){
    const spTarget=isHub?($('#faq')||$('.hub-foot-note')):$('footer');
    if(spTarget){
-     const catKey=rawName==='hub-ai-finops'?'ai-finops':(rawName==='hub-finance-tax'?'finance-tax':(rawName==='hub-housing-living'?'housing-loan':(rawName==='hub-korea-travel'?'korea-travel':'directory')));
+     const catKey=rawName==='hub-ai-finops'?'ai-finops':((rawName==='hub-finance-tax'||rawName==='hub-korea-tax-finance')?'finance-tax':(rawName==='hub-housing-living'?'housing-loan':(rawName==='hub-korea-travel'?'korea-travel':'directory')));
      const pMap=cfg.partnerCampaigns||{};
      const camp=pMap[catKey]||pMap.default;
      const campUrl=camp?(isEn?(camp.urlEn||camp.url):camp.url):'';
@@ -213,7 +213,7 @@ if($('#cards')){
      }else{
        left.append(
          make('span',isEn?'DIRECT CATEGORY SPONSORSHIP · MEDIA KIT':'카테고리 스폰서 배너 · 실시간 미디어킷','sp-tag'),
-         make('strong',isEn?'Reach high-intent users & AI-referred sessions across 173 interactive calculators':'173개 인터랙티브 계산기 & 4대 플레이북 허브의 고관여 의사결정 사용자에게 도달하세요'),
+         make('strong',isEn?'Reach high-intent users & AI-referred sessions across 177 interactive calculators & 7 bilingual playbooks':'177개 인터랙티브 계산기 & 7대 한·영 플레이북 허브의 고관여 의사결정 사용자에게 도달하세요'),
          make('span',isEn?'Zero-cookie contextual sponsorship · Live verified traffic & AI agent telemetry':'쿠키 무사용 문맥 광고 · 실시간 검증된 에이전트·방문자 DB 지표를 투명하게 공개합니다')
        );
        btn.textContent=isEn?'Advertise · Live Media Kit →':'광고·스폰서 미디어킷 →';

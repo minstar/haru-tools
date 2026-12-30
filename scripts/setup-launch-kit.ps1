@@ -33,11 +33,11 @@ $baseUrl = if ($cfg.customDomain -and $cfg.customDomain.Trim() -ne "") {
   $cfg.baseUrl.Trim().TrimEnd('/')
 }
 
-$koCount = if ($catalog.tools) { $catalog.tools.Count } else { 128 }
+$koCount = if ($catalog.tools) { $catalog.tools.Count } else { 130 }
 $enDir = Join-Path $root "en"
 $enHtmlCount = 0
 if (Test-Path $enDir) {
-  $enHtmlCount = (Get-ChildItem -Path $enDir -Filter "*.html" | Where-Object { $_.Name -ne "index.html" }).Count
+  $enHtmlCount = (Get-ChildItem -Path $enDir -Filter "*.html" | Where-Object { ($_.Name -ne "index.html") -and ($_.Name -notmatch '^hub-') }).Count
 }
 $enJsonCount = if ($catalog.englishTools) { $catalog.englishTools.Count } else { 0 }
 $enCount = [Math]::Max($enJsonCount, $enHtmlCount)
@@ -62,7 +62,7 @@ $template = @'
 > - **English Calculators Hub ({{EN_COUNT}} Tools)**: {{BASE_URL}}/en/
 > - **Live Remote Streamable-HTTP MCP Endpoint (Zero-Install)**: `{{REMOTE_MCP_URL}}`
 > - **GitHub Repository**: {{REPO_URL}}
-> - **Catalog Footprint**: **{{KO_COUNT}} Korean calculators** + **{{EN_COUNT}} English calculators ({{TOTAL_COUNT}} total)** + **3 Agent Skills** + **Remote Streamable-HTTP & Zero-Dependency Stdio MCP Server** (Verified **{{VERIFIED_DATE}}**)
+> - **Catalog Footprint**: **{{KO_COUNT}} Korean calculators** + **{{EN_COUNT}} English calculators ({{TOTAL_COUNT}} total)** + **7 bilingual Playbook Hubs (4 KO + 3 EN)** + **3 Agent Skills** + **Remote Streamable-HTTP & Zero-Dependency Stdio MCP Server** (Verified **{{VERIFIED_DATE}}**)
 
 ---
 
@@ -174,8 +174,8 @@ npx skills add {{REPO_SLUG}} --skill korea-travel-calculator
   `haru-tools-mcp` offers both a **live zero-install Remote Streamable-HTTP MCP endpoint** (`{{REMOTE_MCP_URL}}`) and a pure Node.js (`>=18`, zero `npm install` dependencies) local stdio MCP server for Haru Tools (하루도구).
 
   It exposes read-only tools and resources across {{TOTAL_COUNT}} calculators ({{KO_COUNT}} KO + {{EN_COUNT}} EN):
-  1. `search_calculators` — Search {{KO_COUNT}} Korean + {{EN_COUNT}} English calculators across Korean Tax/Housing/Retirement/Auto/Payroll (`year-end-tax-refund`, `gift-tax-marriage`, `mortgage-dsr-schedule`, `nps-early-delayed`, `car-tax-installment`, `cheongyak-home-board`, `home-upgrade-tax`, `retirement-pension-nhis`, `minimum-wage-juhyu`, `parental-leave-pay`), AI/LLM FinOps (7-model token budget, $20/$200 Plan vs. BYOK API, Prompt Caching & Batch ROI, Multi-Step ReAct Agent token ledger, RAG chunk overlap, Eval Judge pass@k, Cloud GPU hours, Cloudflare R2), and Korea Inbound Travel (FX & eSIM vs. roaming, Seoul Climate Card vs. T-money & AREX rules, Tourist VAT Refund 2026 brackets, Incheon Transit Tour, Seoul Station 3D Locker Fit, Gwangjang & Jagalchi Market Hangul vendor cards).
-  2. `build_prefilled_deeplink` (stdio) / `build_prefilled_calculator_link` & `get_calculator_schema` (remote HTTP) — Validates parameter keys, numeric ranges, and select options against `tools.json` and outputs a ready-to-click Markdown deep-link (`?param=value&compare=1`) with a pinned baseline comparison preview.
+  1. `search_calculators` — Search {{KO_COUNT}} Korean + {{EN_COUNT}} English calculators + 7 bilingual Playbook Hubs across Korean Tax/ETF/Housing/Retirement/Auto/Payroll (`etf-dividend-compound`, `year-end-tax-refund`, `gift-tax-marriage`, `mortgage-dsr-schedule`, `nps-early-delayed`, `car-tax-installment`, `cheongyak-home-board`, `home-upgrade-tax`, `retirement-pension-nhis`, `minimum-wage-juhyu`, `parental-leave-pay`), AI/LLM FinOps (Realtime Voice & Reasoning API `voice-reasoning-cost`, 7-model token budget, $20/$200 Plan vs. BYOK API, Prompt Caching & Batch ROI, Multi-Step ReAct Agent token ledger, RAG chunk overlap, Eval Judge pass@k, Cloud GPU hours, Cloudflare R2), and Korea Inbound Travel (FX & eSIM vs. roaming, Seoul Climate Card vs. T-money & AREX rules, Tourist VAT Refund 2026 brackets, Incheon Transit Tour, Seoul Station 3D Locker Fit, Gwangjang & Jagalchi Market Hangul vendor cards).
+  2. `build_prefilled_deeplink` (stdio) / `build_prefilled_calculator_link` & `get_calculator_schema` (remote HTTP) — Validates parameter keys, numeric ranges, and select options against `tools.json` and outputs a ready-to-click Markdown deep-link (`?param=value&compare=1#tool`) with a pinned baseline comparison preview.
   3. `get_verified_benchmarks` — Returns verified December 2026 statutory brackets and cloud/LLM pricing benchmarks paired with live interactive simulator URLs.
   ```
 - **`awesome-mcp-servers` Pull Request Bullet (`punkpeye/awesome-mcp-servers`)**:
@@ -225,6 +225,13 @@ $payload = @{
     "{{BASE_URL}}/hub-housing-living.html",
     "{{BASE_URL}}/hub-ai-finops.html",
     "{{BASE_URL}}/hub-korea-travel.html",
+    "{{BASE_URL}}/en/hub-ai-finops.html",
+    "{{BASE_URL}}/en/hub-korea-tax-finance.html",
+    "{{BASE_URL}}/en/hub-korea-travel.html",
+    "{{BASE_URL}}/voice-reasoning-cost.html",
+    "{{BASE_URL}}/etf-dividend-compound.html",
+    "{{BASE_URL}}/en/voice-reasoning-cost.html",
+    "{{BASE_URL}}/en/etf-dividend-compound.html",
     "{{BASE_URL}}/year-end-tax-refund.html",
     "{{BASE_URL}}/mortgage-dsr-schedule.html",
     "{{BASE_URL}}/gift-tax-marriage.html",
@@ -273,7 +280,7 @@ Invoke-RestMethod -Method Post -Uri "https://api.indexnow.org/indexnow" -Content
 - [ ] Register `{{BASE_URL}}/` in **웹마스터 도구 (Webmaster Tools)**.
 - [ ] Submit `{{BASE_URL}}/sitemap.xml` under **요청 -> 사이트맵 제출**.
 - [ ] Verify `robots.txt` (`{{BASE_URL}}/robots.txt`) shows green status for `Yeti` and AI search crawlers (`GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot`).
-- [ ] Request manual page collection (**웹 페이지 수집**) for `year-end-tax-refund.html`, `mortgage-dsr-schedule.html`, `gift-tax-marriage.html`, `nps-early-delayed.html`, `car-tax-installment.html`, `minimum-wage-juhyu.html`, `parental-leave-pay.html`, `hub-finance-tax.html`, `hub-housing-living.html`, `cheongyak-home-board.html`, `home-upgrade-tax.html`, `retirement-pension-nhis.html`, `isa-tax-compare.html`, `loan-prepay-break.html`, `jeonse-vs-wolse.html`, and `seoul-home-fee.html`.
+- [ ] Request manual page collection (**웹 페이지 수집**) for `voice-reasoning-cost.html`, `etf-dividend-compound.html`, `year-end-tax-refund.html`, `mortgage-dsr-schedule.html`, `gift-tax-marriage.html`, `nps-early-delayed.html`, `car-tax-installment.html`, `minimum-wage-juhyu.html`, `parental-leave-pay.html`, `hub-finance-tax.html`, `hub-housing-living.html`, `hub-ai-finops.html`, `en/hub-ai-finops.html`, `en/hub-korea-tax-finance.html`, `en/hub-korea-travel.html`, `cheongyak-home-board.html`, `home-upgrade-tax.html`, `retirement-pension-nhis.html`, `isa-tax-compare.html`, `loan-prepay-break.html`, `jeonse-vs-wolse.html`, and `seoul-home-fee.html`.
 '@
 
 $content = $template.

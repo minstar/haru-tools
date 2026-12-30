@@ -11,6 +11,13 @@ Allow: /
 User-agent: AdsBot-Google
 Allow: /
 
+# Bing & Naver Search Crawlers
+User-agent: Bingbot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
 # AI Search & Grounding Agents
 User-agent: OAI-SearchBot
 Allow: /
@@ -42,7 +49,20 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-User-agent: Bingbot
+User-agent: Meta-ExternalAgent
 Allow: /
 
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+Sitemap: https://minstar.github.io/sitemap.xml
 Sitemap: https://minstar.github.io/haru-tools/sitemap.xml

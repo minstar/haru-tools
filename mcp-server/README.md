@@ -1,6 +1,6 @@
 # Haru Tools MCP Server (`haru-tools-mcp`)
 
-Live **Remote Streamable-HTTP MCP** (`https://haru-tools-telemetry.minstar-haru.workers.dev/mcp`) and zero-dependency local **stdio MCP** server for **[Haru Tools (하루도구)](https://minstar.github.io/haru-tools/)** — giving Claude Desktop, Claude Code, Cursor, Windsurf, Cline, and Antigravity direct access to **173 interactive calculators (128 Korean + 45 English)**, **verified December 2026 statutory & FinOps benchmarks**, and **validated pre-filled URL-as-API deep-links (`?param=value&compare=1`)**.
+Live **Remote Streamable-HTTP MCP** (`https://haru-tools-telemetry.minstar-haru.workers.dev/mcp`) and zero-dependency local **stdio MCP** server for **[Haru Tools (하루도구)](https://minstar.github.io/haru-tools/)** — giving Claude Desktop, Claude Code, Cursor, Windsurf, Cline, and Antigravity direct access to **177 interactive calculators (130 Korean + 47 English) + 7 bilingual Playbook Hubs (4 KO + 3 EN)**, **verified December 2026 statutory & FinOps benchmarks**, and **validated pre-filled URL-as-API deep-links (`?param=value&compare=1#tool`)**.
 
 ## Why Remote HTTP + Zero-Dependency Stdio?
 
@@ -112,13 +112,13 @@ npx skills add minstar/haru-tools --skill korea-travel-calculator
 ## 3. Exposed MCP Tools
 
 ### 1) `search_calculators`
-Searches all **173 interactive calculators** (**128 Korean** + **45 English** `/en/*`) by keyword, domain/topic alias (`"ai"`, `"finops"`, `"korea-travel"`, `"finance"`, `"housing"`, `"tax"`, `"work"`), and language (`"en"`, `"ko"`, `"all"`).
-- **Returns**: Matching `slug`, `lang`, `title`, `category`, `urlTemplate`, `sampleDeepLink`, `defaultResults`, and full parameter definitions (`param`, `type`, `default`, `unit`, `options`).
+Searches all **177 interactive calculators** (**130 Korean** + **47 English** `/en/*`) + **7 bilingual Playbook Hubs** by keyword, domain/topic alias (`"ai"`, `"finops"`, `"korea-travel"`, `"finance"`, `"housing"`, `"tax"`, `"work"`), and language (`"en"`, `"ko"`, `"all"`).
+- **Returns**: Matching `slug`, `lang`, `title`, `category`, `urlTemplate`, `sampleDeepLink`, `interactive_url_with_anchor`, `citation_cta_markdown`, `defaultResults`, and full parameter definitions (`param`, `type`, `default`, `unit`, `options`).
 
 ### 2) `build_prefilled_deeplink` *(Remote HTTP: `build_prefilled_calculator_link` + `get_calculator_schema`)*
-Validates parameter names, numeric ranges, and `select` option codes against `tools.json` and constructs a ready-to-click Markdown deep-link (`?param=value&compare=1`).
+Validates parameter names, numeric ranges, and `select` option codes against `tools.json` and constructs a ready-to-click Markdown deep-link (`?param=value&compare=1#tool`).
 - **Inputs**:
-  - `slug` *(required)*: e.g., `"year-end-tax-refund"`, `"gift-tax-marriage"`, `"mortgage-dsr-schedule"`, `"nps-early-delayed"`, `"car-tax-installment"`, `"prompt-cache-cost"`, `"agent-search-cost"`, `"korea-transit-pass"`, `"korea-tax-refund"`, `"isa-tax-compare"`, `"seoul-home-fee"`, `"jeonse-vs-wolse"`
+  - `slug` *(required)*: e.g., `"voice-reasoning-cost"`, `"etf-dividend-compound"`, `"year-end-tax-refund"`, `"gift-tax-marriage"`, `"mortgage-dsr-schedule"`, `"nps-early-delayed"`, `"car-tax-installment"`, `"prompt-cache-cost"`, `"agent-search-cost"`, `"korea-transit-pass"`, `"korea-tax-refund"`, `"isa-tax-compare"`, `"seoul-home-fee"`, `"jeonse-vs-wolse"`
   - `lang`: `"en"` or `"ko"` (automatically falls back to `"ko"` with a notice if a calculator is Korean-only)
   - `params`: key-value object of user inputs (e.g., `{"pass_days": 5, "rides_per_day": 5, "arex_dir": 2}`)
   - `compare`: `true` *(default)* — appends `&compare=1` to pin the baseline snapshot on page load
@@ -140,7 +140,7 @@ Returns verified **December 2026** statutory and pricing ground-truth thresholds
 | `haru://benchmarks/2026` | `application/json` | Raw verified December 2026 benchmarks (`data/benchmarks.json`) |
 | `haru://catalog/summary` | `application/json` | Compact catalog of Korean & English calculators and categories |
 | `haru://llms/en` | `text/plain` | English LLM index (`en/llms.txt`) |
-| `haru://llms/ko` | `text/plain` | Korean 128-tool LLM index (`llms.txt`) |
+| `haru://llms/ko` | `text/plain` | Korean 130-tool LLM index (`llms.txt`) |
 
 ---
 
