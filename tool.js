@@ -284,7 +284,7 @@ function initMonetizationAndAnalytics(toolId){
   }
   let mountedPreRelAd=false;
   const isDevOrEn=document.body.classList.contains('lab')||IS_EN;
-  const postResTarget=$('#results')?.parentElement?.querySelector('.muted')||$('#results');
+  const postResTarget=$('#tool .workgrid')||$('#results')?.parentElement?.querySelector('.muted')||$('#results');
   const midTarget=$('#scenarios')||$('#reference');
   const preRelTarget=$('.more');
 
@@ -299,9 +299,9 @@ function initMonetizationAndAnalytics(toolId){
       adScript.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+cfg.adsenseClient;
       document.head.appendChild(adScript);
     }
-    const mountSlot=(slotId,target,where)=>{
+    const mountSlot=(slotId,target,where,extraCls='')=>{
       if(!slotId||!target)return false;
-      const wrap=make('aside','','ad-unit');
+      const wrap=make('aside','',('ad-unit '+extraCls).trim());
       wrap.setAttribute('aria-label',IS_EN?'Advertisement':'광고');
       const cap=make('span',I18N.adLabel,'ad-label');
       const ins=document.createElement('ins');
@@ -312,14 +312,18 @@ function initMonetizationAndAnalytics(toolId){
       ins.dataset.adFormat='auto';
       ins.dataset.fullWidthResponsive='true';
       wrap.append(cap,ins);
+      if(typeof MutationObserver==='function'){
+        const syncSt=()=>{const st=ins.getAttribute('data-ad-status');wrap.classList.toggle('is-filled',st==='filled');wrap.classList.toggle('is-unfilled',st==='unfilled');};
+        new MutationObserver(syncSt).observe(ins,{attributes:true,attributeFilter:['data-ad-status']});
+      }
       if(where==='after')target.after(wrap);
       else if(where==='before')target.before(wrap);
       try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch{}
       return true;
     };
     mountSlot(slots.postResult,postResTarget,'after');
-    mountSlot(slots.midContent,midTarget,'after');
-    if(mountSlot(slots.preRelated,preRelTarget,'before'))mountedPreRelAd=true;
+    mountSlot(slots.midContent,midTarget,'after','wrap');
+    if(mountSlot(slots.preRelated,preRelTarget,'before','wrap'))mountedPreRelAd=true;
   }
 
   if(cfg.ethicalAdsPublisher && isDevOrEn && preRelTarget){
@@ -381,17 +385,31 @@ function initMonetizationAndAnalytics(toolId){
       'payroll-career':['급여 · 퇴직금 · 세무 카테고리 스폰서 지면','연봉 실수령·퇴직금·실업급여·3.3% 세금을 정산 중인 직장인·프리랜서 타깃 지면','쿠키 무사용 문맥 타깃 · 실시간 통계 DB 기반 미디어킷 보기'],
       'general':['하루도구 카테고리 스폰서 · 제휴 안내','계산 직후 의사결정 순간에 노출되는 비침습 네이티브 파트너 지면입니다','쿠키 무사용 문맥 타깃 · 실시간 통계 DB 기반 미디어킷 보기']
     };
-    const [tagTxt,titleTxt,subTxt]=copyMap[vKey]||copyMap.general;
-    const spBox=make('aside','','sponsor-slot');
-    spBox.setAttribute('aria-label',IS_EN?'Sponsorship information':'스폰서 제휴 안내');
+    const pMap=cfg.partnerCampaigns||{};
+    const camp=pMap[vKey]||pMap.default;
+    const campUrl=camp?(IS_EN?(camp.urlEn||camp.url):camp.url):'';
+    const [tagTxt,titleTxt,subTxt]=campUrl?[
+      IS_EN?(camp.tagEn||camp.tag||'FEATURED PARTNER · SPONSORED'):(camp.tag||'공식 파트너 · 제휴 안내'),
+      IS_EN?(camp.titleEn||camp.title):camp.title,
+      IS_EN?(camp.subEn||camp.sub||''):(camp.sub||'')
+    ]:(copyMap[vKey]||copyMap.general);
+    const spBox=make('aside','','sponsor-slot wrap');
+    spBox.setAttribute('aria-label',campUrl?(IS_EN?'Partner recommendation':'파트너 제휴 안내'):(IS_EN?'Sponsorship information':'스폰서 제휴 안내'));
     const meta=make('div','','sp-meta');
     meta.append(make('span',tagTxt,'sp-tag'),make('strong',titleTxt,'sp-title'),make('span',subTxt,'sp-sub'));
-    const cta=make('a',IS_EN?'Advertise · Media Kit →':'광고·스폰서 문의 →','sp-cta');
-    cta.href=(IS_EN?'../advertise.html?lang=en&cat=':'advertise.html?cat=')+vKey;
+    const cta=make('a',campUrl?(IS_EN?(camp.ctaEn||camp.cta||'Learn more →'):(camp.cta||'자세히 보기 →')):(IS_EN?'Advertise · Media Kit →':'광고·스폰서 문의 →'),'sp-cta');
+    if(campUrl){
+      cta.href=campUrl;
+      cta.target='_blank';
+      cta.rel='sponsored noopener noreferrer';
+    }else{
+      cta.href=(IS_EN?'../advertise.html?lang=en&cat=':'advertise.html?cat=')+vKey;
+    }
     cta.onclick=()=>{
+      emitHaruBeacon(campUrl?'partner_click':'sponsor_click',{tool_id:toolId,param_keys:vKey});
       const ns=(cfg.counterNamespace||'').trim();
       if(ns && location.protocol!=='file:' && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname)){
-        hitAbacus(ns,['sponsor_click_total','sp_'+vKey]);
+        hitAbacus(ns,campUrl?['partner_click_total','pc_'+vKey]:['sponsor_click_total','sp_'+vKey]);
       }
     };
     spBox.append(meta,cta);

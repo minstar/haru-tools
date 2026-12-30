@@ -41,6 +41,7 @@ foreach ($prop in @(
   @('ethicalAdsPublisher', ''),
   @('kakaoAdFitUnit', ''),
   @('sponsorFallback', $true),
+  @('partnerCampaigns', ([PSCustomObject]@{})),
   @('googleVerifyCode', ''),
   @('naverVerifyCode', '')
 )) {
@@ -117,6 +118,8 @@ $cfg.updatedAt = (Get-Date).ToString("yyyy-MM-dd")
 
 $autoBool = if ($cfg.adsenseAutoAds) { "true" } else { "false" }
 $sponBool = if ($cfg.sponsorFallback) { "true" } else { "false" }
+$partnerJson = if ($null -ne $cfg.partnerCampaigns) { $cfg.partnerCampaigns | ConvertTo-Json -Depth 5 -Compress } else { "{}" }
+if ([string]::IsNullOrWhiteSpace($partnerJson) -or $partnerJson -eq "null") { $partnerJson = "{}" }
 $siteJs = @"
 /* Auto-generated from site.config.json via scripts/configure-site.ps1 */
 window.HARU_SITE = {
@@ -138,6 +141,7 @@ window.HARU_SITE = {
   ethicalAdsPublisher: "$($cfg.ethicalAdsPublisher)",
   kakaoAdFitUnit: "$($cfg.kakaoAdFitUnit)",
   sponsorFallback: $sponBool,
+  partnerCampaigns: $partnerJson,
   gaMeasurementId: "$($cfg.gaMeasurementId)"
 };
 "@

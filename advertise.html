@@ -181,8 +181,11 @@
         <p data-en>Verify our real-time visitor, AI referral, and crawler metrics openly on <code>stats.html</code>, then open a sponsorship inquiry specifying your target vertical (KO, EN, or Global) and campaign duration.</p>
       </div>
       <div class="cta-btns">
-        <a class="cta-primary" id="btnSponsorIssue" href="https://github.com/minstar/haru-tools/issues/new?title=%5BSponsorship%20Inquiry%5D%20Category%20Partner&amp;body=Target%20Category%20(AI%20FinOps%20%2F%20Finance%20%2F%20Korea%20Travel%20%2F%20Housing)%3A%20%0ATarget%20Language%20(KO%20%2F%20EN%20%2F%20Both)%3A%20%0AProduct%20URL%3A%20%0AContact%20Email%3A%20" target="_blank" rel="noopener noreferrer">
-          <span data-ko>스폰서·제휴 문의 등록하기 →</span><span data-en>Open Sponsorship Inquiry →</span>
+        <a class="cta-primary" id="btnSponsorEmail" href="mailto:wjdalsquf@gmail.com?subject=%5BHaru%20Tools%20Sponsorship%5D%20Category%20Partner%20Inquiry&amp;body=Target%20Category%20(AI%20FinOps%20%2F%20Finance%20%2F%20Korea%20Travel%20%2F%20Housing)%3A%20%0ATarget%20Language%20(KO%20%2F%20EN%20%2F%20Both)%3A%20%0ACompany%20%2F%20Product%20URL%3A%20%0ACampaign%20Period%3A%20">
+          <span data-ko>이메일로 바로 스폰서 문의 →</span><span data-en>Email Sponsorship Inquiry →</span>
+        </a>
+        <a class="cta-sec" id="btnSponsorIssue" href="https://github.com/minstar/haru-tools/issues/new?title=%5BSponsorship%20Inquiry%5D%20Category%20Partner&amp;body=Target%20Category%20(AI%20FinOps%20%2F%20Finance%20%2F%20Korea%20Travel%20%2F%20Housing)%3A%20%0ATarget%20Language%20(KO%20%2F%20EN%20%2F%20Both)%3A%20%0AProduct%20URL%3A%20%0AContact%20Email%3A%20" target="_blank" rel="noopener noreferrer">
+          <span data-ko>GitHub 이슈로 문의</span><span data-en>GitHub Inquiry</span>
         </a>
         <a class="cta-sec" href="stats.html">
           <span data-ko>실시간 통계 DB 열기</span><span data-en>View Live Traffic DB</span>
@@ -213,6 +216,12 @@
   if(cat){
     const card=document.querySelector('.v-card[data-cat="'+cat+'"]');
     if(card){card.classList.add('active');setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'center'}),150);}
+    const em=document.getElementById('btnSponsorEmail');
+    if(em){
+      const subj=encodeURIComponent('[Haru Tools Sponsorship] '+cat+' Category Partner Inquiry');
+      const body=encodeURIComponent('Target Category: '+cat+'\nTarget Language (KO / EN / Both): \nCompany / Product URL: \nCampaign Period: \n');
+      em.href='mailto:wjdalsquf@gmail.com?subject='+subj+'&body='+body;
+    }
   }
 
   // Hydrate live verified metrics from tools.json, telemetry-snapshot.json, and Abacus

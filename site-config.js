@@ -9,7 +9,7 @@ window.HARU_SITE = {
   adsenseAutoAds: true,
   adsenseSlots: {
     postResult: "4346586768",
-    midContent: "",
+    midContent: "4346586768",
     preRelated: "",
     directoryMid: "4346586768",
     hubMid: "",
@@ -18,5 +18,6 @@ window.HARU_SITE = {
   ethicalAdsPublisher: "",
   kakaoAdFitUnit: "",
   sponsorFallback: true,
+  partnerCampaigns: {},
   gaMeasurementId: ""
 };

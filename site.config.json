@@ -15,7 +15,7 @@
     "adsensePublisherId":  "pub-3115373189689319",
     "adsenseSlots":  {
                          "postResult":  "4346586768",
-                         "midContent":  "",
+                         "midContent":  "4346586768",
                          "preRelated":  "",
                          "directoryMid":  "4346586768",
                          "hubMid":  "",
@@ -25,5 +25,8 @@
     "kakaoAdFitUnit":  "",
     "sponsorFallback":  true,
     "gaMeasurementId":  "",
-    "updatedAt":  "2026-12-30"
+    "updatedAt":  "2026-12-30",
+    "partnerCampaigns":  {
+
+                         }
 }
