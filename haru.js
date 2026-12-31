@@ -94,6 +94,38 @@ if($('#cards')){
  };
  renderRecentStrip();
  window.addEventListener('pageshow',renderRecentStrip);
+
+ /* Monthly Seasonal Tool Rotation onto .trend-strip (Korean Directory) */
+ (function mountSeasonalStrip(){
+   const isEnDir=(document.documentElement.lang||'ko').toLowerCase().startsWith('en');
+   const strip=$('.trend-strip');
+   if(isEnDir||!strip||strip.dataset.seasonalMounted==='1')return;
+   strip.dataset.seasonalMounted='1';
+   const m=new Date(Date.now()+32400000).getUTCMonth()+1;
+   const SEASONAL={
+     1:[['hangang-sled-family','한강 눈썰매장 가족'],['sunrise-departure','해돋이 출발 시각'],['year-end-tax-refund','연말정산 카드 25%']],
+     2:[['moving-receipts','이사 비용 정산표'],['seoul-home-fee','서울 복비 상한'],['asan-bath-compare','온천 가족탕 비교']],
+     3:[['seoul-class-commute','통학·통근 시간'],['seokchon-loop','석촌호수 산책'],['exam-dates','자격시험 일정표']],
+     4:[['easter-dates','부활절·봄 일정'],['palace-arrival','고궁 관람 도착'],['weekend-ballpark','야구장 주말 예산']],
+     5:[['freelance-tax-reserve','3.3% 5월 종소세'],['sole-vs-corp-tax','개인 vs 1인 법인'],['child-museum-sessions','어린이박물관 회차']],
+     6:[['cooling-load','에어컨 냉방 전기료'],['energy-bill-plan','누진세 전기요금'],['banpo-fountain-wait','반포 분수 대기']],
+     7:[['airport-fares','인천공항 버스·주차'],['korea-esim-exchange','환전·eSIM 절약'],['haeundae-capsule-fare','해운대 캡슐열차']],
+     8:[['cooling-load','에어컨 냉방 전기료'],['forest-room-split','휴양림 객실 분담'],['jagalchi-bill-split','자갈치시장 정산']],
+     9:[['gift-tax-marriage','추석·혼인 증여세'],['rail-day','명절 기차 이동'],['seorak-turnaround','설악산 단풍 회차']],
+     10:[['seorak-turnaround','설악산 단풍 회차'],['festival-stages','가을 축제 동선'],['pension-irp-tax','연금·IRP 세액공제']],
+     11:[['pension-irp-tax','연말 IRP 900만 절세'],['coat-length','겨울 코트 기장'],['winter-pants','방한 바지 사이즈']],
+     12:[['hangang-sled-family','한강 눈썰매장 가족'],['snow-plan-swap','눈 오는 날 일정'],['sunrise-departure','해돋이 출발 시각']]
+   };
+   const existing=new Set(Array.from(strip.querySelectorAll('a')).map(a=>(a.getAttribute('href')||'').replace(/\.html.*$/,'')));
+   const picks=(SEASONAL[m]||[]).filter(([slug])=>!existing.has(slug)).slice(0,3);
+   if(!picks.length)return;
+   strip.append(make('span',m+'월 시즌','tr-season'));
+   picks.forEach(([slug,label])=>{
+     const a=make('a',label,'seasonal-pick');
+     a.href=slug+'.html';
+     strip.append(a);
+   });
+ })();
 }
 
 /* Analytics, AI Agent Referrer Attribution, Beacon Telemetry & Directory AdSense Loader */
@@ -156,7 +188,7 @@ if($('#cards')){
    }
  }
  const rawName=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'')||'index';
- const surface=rawName.startsWith('hub-')?'hub':(isEn?'en_directory':(rawName==='about'?'about':'ko_directory'));
+ const surface=rawName.startsWith('hub-')?'hub':(rawName.startsWith('table-')?'lookup_table':(isEn?'en_directory':(rawName==='about'?'about':'ko_directory')));
  const slugVal=isEn&&rawName==='index'?'en/index':(isEn?'en/'+rawName:rawName);
  const isLocal=location.protocol==='file:'||/^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
  const sendDirBeacon=(evType,pKeysOverride)=>{
@@ -217,7 +249,7 @@ if($('#cards')){
    window.gtag('js',new Date());window.gtag('config',cfg.gaMeasurementId,{anonymize_ip:true});
    if(agent)window.gtag('event','ai_agent_referral',{agent_source:agent,page:surface});
  }
- const isHub=rawName.startsWith('hub-');
+ const isHub=rawName.startsWith('hub-')||rawName.startsWith('table-');
  const isSpecial=rawName==='stats'||rawName==='advertise'||rawName==='about';
  const isAdSenseCrawler=/Mediapartners-Google|AdsBot-Google/i.test(ua);
  const allowAdSense=(!botMatch && !isWebdriver) || isAdSenseCrawler;
@@ -225,6 +257,7 @@ if($('#cards')){
 
  if(cfg.adsenseClient && /^ca-pub-\d{10,20}$/.test(cfg.adsenseClient) && !isSpecial && allowAdSense){
    const slots=cfg.adsenseSlots||{};
+   const formats=cfg.adsenseFormats||{};
    const hasDirSlot=Boolean(slots.directoryMid||slots.hubMid||slots.hubPreFaq);
    if((cfg.adsenseAutoAds!==false || hasDirSlot) && !window.__haruAdScript && !document.querySelector('script[src*="adsbygoogle.js"]')){
      window.__haruAdScript=true;
@@ -254,10 +287,18 @@ if($('#cards')){
      if(!slotId||!target)return false;
      const lazy=Boolean(opts.lazy);
      const slotName=opts.name||'dir_slot';
+     const fmt=(opts.format||'auto').toLowerCase();
      const wrap=make('aside','',('ad-dir '+extraCls).trim());wrap.setAttribute('aria-label',isEn?'Advertisement':'광고');
      const cap=make('span',isEn?'ADVERTISEMENT':'ADVERTISEMENT · 광고','ad-dir-label');
      const ins=document.createElement('ins');ins.className='adsbygoogle';ins.style.display='block';
-     ins.dataset.adClient=cfg.adsenseClient;ins.dataset.adSlot=String(slotId);ins.dataset.adFormat='auto';ins.dataset.fullWidthResponsive='true';
+     ins.dataset.adClient=cfg.adsenseClient;ins.dataset.adSlot=String(slotId);
+     if(fmt==='in-article'){
+       ins.dataset.adLayout='in-article';ins.dataset.adFormat='fluid';ins.style.textAlign='center';
+     }else if(fmt==='autorelaxed'){
+       ins.dataset.adFormat='autorelaxed';
+     }else{
+       ins.dataset.adFormat=fmt||'auto';ins.dataset.fullWidthResponsive='true';
+     }
      wrap.append(cap,ins);
      if(typeof MutationObserver==='function'){
        const syncSt=()=>{
@@ -304,15 +345,15 @@ if($('#cards')){
      return true;
    };
    if(isHub){
-     mountDirSlot(slots.hubMid||slots.directoryMid,$('#matrix'),'before','',{lazy:false,name:'hubMid'});
-     if(mountDirSlot(slots.hubPreFaq||slots.directoryMid,$('#faq'),'before','',{lazy:true,name:'hubPreFaq'}))mountedBottomDirAd=true;
+     mountDirSlot(slots.hubMid||slots.directoryMid,$('#matrix'),'before','',{lazy:false,name:'hubMid',format:formats.hubMid||formats.directoryMid});
+     if(mountDirSlot(slots.hubPreFaq||slots.directoryMid,$('#faq'),'before','',{lazy:true,name:'hubPreFaq',format:formats.hubPreFaq||formats.directoryMid}))mountedBottomDirAd=true;
    }else if($('#topics')){
-     mountDirSlot(slots.directoryMid,$('#topics'),'before','wrap',{lazy:false,name:'directoryMid'});
-     if(mountDirSlot(slots.directoryMid,$('footer'),'before','wrap',{lazy:true,name:'directoryBottom'}))mountedBottomDirAd=true;
+     mountDirSlot(slots.directoryMid,$('#topics'),'before','wrap',{lazy:false,name:'directoryMid',format:formats.directoryMid});
+     if(mountDirSlot(slots.directoryMid,$('footer'),'before','wrap',{lazy:true,name:'directoryBottom',format:formats.directoryMid}))mountedBottomDirAd=true;
    }
  }
 
- if(cfg.ethicalAdsPublisher && (isEn || rawName==='hub-ai-finops' || rawName==='hub-korea-travel') && !isSpecial){
+ if(cfg.ethicalAdsPublisher && (isEn || rawName==='hub-ai-finops' || rawName==='table-llm-pricing' || rawName==='hub-korea-travel') && !isSpecial){
    if(!window.__haruEaScript){
      window.__haruEaScript=true;
      const ea=document.createElement('script');ea.async=true;ea.src='https://media.ethicalads.io/media/client/ethicalads.min.js';document.head.appendChild(ea);
@@ -325,13 +366,13 @@ if($('#cards')){
    }
  }
 
- if(!mountedBottomDirAd && cfg.sponsorFallback!==false && !isSpecial){
-   const spTarget=isHub?($('#faq')||$('.hub-foot-note')):$('footer');
-   if(spTarget){
-     const catKey=rawName==='hub-ai-finops'?'ai-finops':((rawName==='hub-finance-tax'||rawName==='hub-korea-tax-finance')?'finance-tax':(rawName==='hub-housing-living'?'housing-loan':(rawName==='hub-korea-travel'?'korea-travel':'directory')));
-     const pMap=cfg.partnerCampaigns||{};
-     const camp=pMap[catKey]||pMap.default;
-     const campUrl=camp?(isEn?(camp.urlEn||camp.url):camp.url):'';
+ if(!isSpecial){
+   const spTarget=isHub?($('#faq')||$('.hub-foot-note')||$('footer')):$('footer');
+   const catKey=(rawName==='hub-ai-finops'||rawName==='table-llm-pricing')?'ai-finops':((rawName==='hub-finance-tax'||rawName==='hub-korea-tax-finance'||rawName==='table-salary-net-pay'||rawName==='table-sole-vs-corp')?'finance-tax':((rawName==='hub-housing-living'||rawName==='table-home-acquisition-tax')?'housing-loan':(rawName==='hub-korea-travel'?'korea-travel':'directory')));
+   const pMap=cfg.partnerCampaigns||{};
+   const camp=pMap[catKey]||pMap.default;
+   const campUrl=camp?(isEn?(camp.urlEn||camp.url):camp.url):'';
+   if(spTarget && (campUrl || (!mountedBottomDirAd && cfg.sponsorFallback!==false))){
      const box=make('aside','',isHub?'sponsor-dir':'wrap sponsor-dir');
      box.setAttribute('aria-label',campUrl?(isEn?'Partner recommendation':'파트너 제휴 안내'):(isEn?'Sponsorship information':'스폰서 제휴 안내'));
      const left=make('div','');
@@ -347,7 +388,7 @@ if($('#cards')){
      }else{
        left.append(
          make('span',isEn?'DIRECT CATEGORY SPONSORSHIP · MEDIA KIT':'카테고리 스폰서 배너 · 실시간 미디어킷','sp-tag'),
-         make('strong',isEn?'Reach high-intent users & AI-referred sessions across 187 interactive calculators & 7 bilingual playbooks':'187개 인터랙티브 계산기 & 7대 한·영 플레이북 허브의 고관여 의사결정 사용자에게 도달하세요'),
+         make('strong',isEn?'Reach high-intent users & AI-referred sessions across 191 interactive calculators, 7 playbooks & 8 master tables':'191개 인터랙티브 계산기 · 7대 플레이북 · 8종 마스터 조회표의 고관여 사용자에게 도달하세요'),
          make('span',isEn?'Zero-cookie contextual sponsorship · Live verified traffic & AI agent telemetry':'쿠키 무사용 문맥 광고 · 실시간 검증된 에이전트·방문자 DB 지표를 투명하게 공개합니다')
        );
        btn.textContent=isEn?'Advertise · Live Media Kit →':'광고·스폰서 미디어킷 →';

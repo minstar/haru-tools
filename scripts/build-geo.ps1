@@ -162,7 +162,7 @@ $scenarioExtraSlugs = @('freelance-tax-reserve','airport-fares','salary-net-pay'
 $enDir = Join-Path $root "en"
 $enTwinSlugs = @{}
 if (Test-Path $enDir) {
-  Get-ChildItem -Path $enDir -Filter *.html | Where-Object { ($_.Name -ne "index.html") -and ($_.Name -notmatch '^hub-') } | ForEach-Object {
+  Get-ChildItem -Path $enDir -Filter *.html | Where-Object { ($_.Name -ne "index.html") -and ($_.Name -notmatch '^hub-') -and ($_.Name -notmatch '^table-') } | ForEach-Object {
     $enTwinSlugs[$_.BaseName] = $true
   }
 }
@@ -201,13 +201,15 @@ function Process-ToolFile([System.IO.FileInfo]$f, [bool]$isEn) {
   $html = [regex]::Replace($html, '<link rel="canonical" href="[^"]+">', { "<link rel=`"canonical`" href=`"$pageUrl`">" })
   $html = [regex]::Replace($html, '<meta property="og:url" content="[^"]+">', { "<meta property=`"og:url`" content=`"$pageUrl`">" })
 
-  # Inject google-adsense-account, static Auto Ads script, article:modified_time, RFC 8288 JSON/Atom alternates & hreflang tags cleanly
+  # Inject google-adsense-account, static Auto Ads script (omitted on body.senior & body.quiet timer pages for AdSense click-safety), article:modified_time, RFC 8288 JSON/Atom alternates & hreflang tags cleanly
   $html = [regex]::Replace($html, '<meta\s+name="google-adsense-account"\s+content="[^"]*">', '')
   $html = [regex]::Replace($html, '<script\s+async\s+src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js\?client=[^"]+"[^>]*>\s*</script>', '')
   $html = [regex]::Replace($html, '<meta property="article:modified_time" content="[^"]+">', '')
   $html = [regex]::Replace($html, '<link rel="alternate" hreflang="[^"]+" href="[^"]+">', '')
   $html = [regex]::Replace($html, '<link rel="alternate" type="application/(?:json|atom\+xml)"[^>]*>', '')
-  $headInject = "$adsenseMetaTag$adsenseAutoScriptTag<meta property=`"article:modified_time`" content=`"$todayStr`"><link rel=`"alternate`" type=`"application/json`" title=`"Tool JSON Schema`" href=`"$baseUrl/api/v1/tools/$slug.json`"><link rel=`"alternate`" type=`"application/atom+xml`" title=`"Haru Tools Feed`" href=`"$baseUrl/feed.xml`">"
+  $isAdRestricted = ($html -match '<body\b[^>]*class="[^"]*\bsenior\b') -or (($html -match '<body\b[^>]*class="[^"]*\bquiet\b') -and ($html -match 'id="timer"'))
+  $toolAdScript = if ($isAdRestricted) { "" } else { $adsenseAutoScriptTag }
+  $headInject = "$adsenseMetaTag$toolAdScript<meta property=`"article:modified_time`" content=`"$todayStr`"><link rel=`"alternate`" type=`"application/json`" title=`"Tool JSON Schema`" href=`"$baseUrl/api/v1/tools/$slug.json`"><link rel=`"alternate`" type=`"application/atom+xml`" title=`"Haru Tools Feed`" href=`"$baseUrl/feed.xml`">"
   if ($isEn -or $enTwinSlugs.ContainsKey($slug)) {
     $koHref = "$baseUrl/$slug.html"
     $enHref = "$baseUrl/en/$slug.html"
@@ -636,19 +638,19 @@ JSON.stringify({rows: outRows, focus: outFocus, driverIdx: chosenIdx, tiers: tie
   }
 }
 
-# Process 135 Korean tools
+# Process Korean tools (excluding hubs, master lookup tables, and info pages)
 $koToolFiles = Get-ChildItem -Path $root -Filter *.html | Where-Object {
-  $_.Name -notin @("index.html", "about.html", "stats.html", "advertise.html", "google6e3a6c244703d545.html") -and ($_.Name -notmatch '^hub-')
+  $_.Name -notin @("index.html", "about.html", "stats.html", "advertise.html", "google6e3a6c244703d545.html") -and ($_.Name -notmatch '^hub-') -and ($_.Name -notmatch '^table-')
 }
 $koCatalog = @()
 foreach ($f in ($koToolFiles | Sort-Object Name)) {
   $koCatalog += Process-ToolFile -f $f -isEn $false
 }
 
-# Process English calculator tools in /en/ (excluding index.html and hub-*.html)
+# Process English calculator tools in /en/ (excluding index.html, hub-*.html, and table-*.html)
 $enCatalog = @()
 if (Test-Path $enDir) {
-  $enToolFiles = Get-ChildItem -Path $enDir -Filter *.html | Where-Object { ($_.Name -ne "index.html") -and ($_.Name -notmatch '^hub-') }
+  $enToolFiles = Get-ChildItem -Path $enDir -Filter *.html | Where-Object { ($_.Name -ne "index.html") -and ($_.Name -notmatch '^hub-') -and ($_.Name -notmatch '^table-') }
   foreach ($ef in ($enToolFiles | Sort-Object Name)) {
     $enCatalog += Process-ToolFile -f $ef -isEn $true
   }
@@ -688,7 +690,7 @@ $hubStripHtml = @"
 <a class="hub-card" href="hub-ai-finops.html"><small>AI·클라우드 13선</small><strong>MCP·VRAM·RL·구독vsAPI 허브</strong><span>`$200 구독 vs BYOK API, MCP 스키마 토큰, VRAM 셀프호스팅, RL</span></a>
 <a class="hub-card" href="hub-korea-travel.html"><small>방한·국내 여행 11선</small><strong>환전·eSIM·기후동행·면세 허브</strong><span>트래블카드·명동 환전, 관광권, 부가세 환급표</span></a>
 <a class="hub-card" href="en/" hreflang="en"><small>ENGLISH · $totalEnCount TOOLS</small><strong>AI FinOps, Travel &amp; Living</strong><span>Interactive English calculators &amp; 3 EN playbooks</span></a>
-</div></section>
+</div><div class="lookup-strip" aria-label="2026·2027 마스터 기준표 바로가기"><span class="lk-badge">📊 2026–2027 마스터 조회표</span><a href="table-salary-net-pay.html">연봉 실수령액표 (2,400만~2억)</a><a href="table-sole-vs-corp.html">개인 vs 1인 법인 세금표</a><a href="table-home-acquisition-tax.html">아파트 취득세·복비 조견표</a><a href="table-llm-pricing.html">LLM 단가·MCP·VRAM 표</a></div></section>
 "@
 if ($idxHtml -match '(?s)<section class="wrap hub-strip".*?</section>') {
   $idxHtml = [regex]::Replace($idxHtml, '(?s)<section class="wrap hub-strip".*?</section>', { $hubStripHtml })
@@ -697,14 +699,16 @@ if ($idxHtml -match '(?s)<section class="wrap hub-strip".*?</section>') {
 }
 [System.IO.File]::WriteAllText($idxPath, $idxHtml, $utf8NoBom)
 
-# Collect KO & EN Hub files
+# Collect KO & EN Hub files and Master Lookup Table files
 $hubFiles = @(Get-ChildItem -Path $root -Filter "hub-*.html" | Sort-Object Name)
 $enHubFiles = @(Get-ChildItem -Path $enDir -Filter "hub-*.html" -ErrorAction SilentlyContinue | Sort-Object Name)
+$tableFiles = @(Get-ChildItem -Path $root -Filter "table-*.html" | Sort-Object Name)
+$enTableFiles = @(Get-ChildItem -Path $enDir -Filter "table-*.html" -ErrorAction SilentlyContinue | Sort-Object Name)
 
-# Inject idempotent <noscript> fallback pixel into directory, about, and hub HTML files too
+# Inject idempotent <noscript> fallback pixel into directory, about, hub, and master lookup table HTML files too
 $statsEpDir = if ($cfg.statsEndpoint) { ([string]$cfg.statsEndpoint).Trim().TrimEnd('/') } else { "" }
 $counterNsDir = if ($cfg.counterNamespace) { ([string]$cfg.counterNamespace).Trim() } else { "" }
-$dirTargets = @((Get-Item $idxPath)) + @($hubFiles) + @($enHubFiles)
+$dirTargets = @((Get-Item $idxPath)) + @($hubFiles) + @($enHubFiles) + @($tableFiles) + @($enTableFiles)
 if (Test-Path (Join-Path $enDir "index.html")) { $dirTargets += (Get-Item (Join-Path $enDir "index.html")) }
 foreach ($extraHtml in @("about.html", "advertise.html", "stats.html")) {
   if (Test-Path (Join-Path $root $extraHtml)) { $dirTargets += (Get-Item (Join-Path $root $extraHtml)) }
@@ -753,11 +757,17 @@ $smLines = @(
 foreach ($hf in $hubFiles) {
   $smLines += "<url><loc>$baseUrl/$($hf.Name)</loc><lastmod>$todayStr</lastmod><priority>0.95</priority></url>"
 }
+foreach ($tf in $tableFiles) {
+  $smLines += "<url><loc>$baseUrl/$($tf.Name)</loc><lastmod>$todayStr</lastmod><priority>0.95</priority></url>"
+}
 if (Test-Path (Join-Path $enDir "index.html")) {
   $smLines += "<url><loc>$baseUrl/en/</loc><lastmod>$todayStr</lastmod><priority>1.0</priority></url>"
 }
 foreach ($ehf in $enHubFiles) {
   $smLines += "<url><loc>$baseUrl/en/$($ehf.Name)</loc><lastmod>$todayStr</lastmod><priority>0.95</priority></url>"
+}
+foreach ($etf in $enTableFiles) {
+  $smLines += "<url><loc>$baseUrl/en/$($etf.Name)</loc><lastmod>$todayStr</lastmod><priority>0.95</priority></url>"
 }
 foreach ($item in $sortedKo) {
   $prio = if ($drawerSlugs.Contains($item.slug)) {
@@ -805,6 +815,13 @@ $llmsLines = @(
   "- [Korea Tax, Visa, Finance & Housing Playbook (EN · 23 Tools)]($baseUrl/en/hub-korea-tax-finance.html): Dedicated English Korea expat & statutory finance hub (19% Expat Flat Tax Break-Even, F-2-7 Visa Points 80-pt, Year-End Tax Refund, Marriage 300M Gift Tax, ETF Dividend Compounding, Mortgage Stress DSR 40%, NPS Pension, Jeonse vs. Wolse)",
   "- [Korea Inbound Travel Playbook (EN · 14 Tools)]($baseUrl/en/hub-korea-travel.html): Dedicated English travel hub (Korea FX & eSIM, Seoul Climate Card & AREX rules, 2026 VAT Tax Refund, ICN layover, market cards)",
   "- [Haru Tools English Calculators Hub ($totalEn Tools)]($baseUrl/en/): Dedicated English interactive calculators for Global AI Infra FinOps, Korea Expat Tax/Visa/Finance, and Korea Inbound Travel",
+  "",
+  "## 2026·2027 마스터 조회표 (Pre-Rendered Lookup Tables)",
+  "",
+  "- [2026·2027 연봉 실수령액표 (2,400만~2억 · 34구간)]($baseUrl/table-salary-net-pay.html) · [EN]($baseUrl/en/table-salary-net-pay.html): 4대보험·간이세액표 기반 월 실수령액 전체 구간 및 행별 딥링크",
+  "- [2026·2027 개인사업자 vs 1인 법인 세금·건보료 비교표 (3,000만~5억 · 24구간)]($baseUrl/table-sole-vs-corp.html) · [EN]($baseUrl/en/table-sole-vs-corp.html): 8,400만 실질 전환 권장선·유보금·배당 2,000만 절벽 전체 비교표",
+  "- [2026·2027 주택·아파트 취득세·복비 조견표 (2억~30억 · 25구간)]($baseUrl/table-home-acquisition-tax.html) · [EN]($baseUrl/en/table-home-acquisition-tax.html): 6~9억 사선세율·85㎡ 농특세·12억 생애최초 감면·법정 복비 상한표",
+  "- [2026·2027 LLM API 단가·MCP 컨텍스트 세금·GPU VRAM 손익분기 마스터표]($baseUrl/table-llm-pricing.html) · [EN]($baseUrl/en/table-llm-pricing.html): 8종 모델 100M 청구액·MCP 10~208툴 defer_loading 절감·8B~405B VRAM 표",
   ""
 )
 
@@ -867,6 +884,13 @@ if ($sortedEn.Count -gt 0) {
     "- [AI & Cloud FinOps Decision Playbook (12 Tools)]($baseUrl/en/hub-ai-finops.html): Step-by-step FinOps guide covering LLM VRAM & GPU self-hosting break-even (``vram-selfhost-breakeven``), RL post-training GRPO GPU cost (``rl-posttraining-cost``), agent over-reflection token waste (``agent-overreflection-waste``), Realtime Voice & Reasoning API costs (``voice-reasoning-cost``), 7-model LLM budgets, `$20/`$200 flat plan vs. BYOK API, prompt caching TTL & 50% Batch ROI, multi-step ReAct agent token ledgers, RAG embeddings, GPU hours, and Cloudflare R2.",
     "- [Korea Tax, Visa, Finance & Housing Playbook (23 Tools)]($baseUrl/en/hub-korea-tax-finance.html): Step-by-step expat & investor guide for 2026–2027 Korea 19% Expat Flat Tax Break-Even (``expat-flat-tax-breakeven``), F-2-7 Points-Based Resident Visa 80-pt calculator (``korea-f27-visa-points``), Year-End Tax Refund (25% card rule), Marriage 300M Gift Tax, ETF Dividend DRIP Compounding (ISA 9.9% vs. 15.4%), Mortgage Stress DSR 40%, NPS Early vs. Delayed Pension, Car Acquisition Tax, 2027 Cheongyak, Home Acquisition Tax, and Jeonse vs. Wolse.",
     "- [Korea Inbound Travel Playbook (14 Tools)]($baseUrl/en/hub-korea-travel.html): Step-by-step traveler guide for Korea FX & eSIM vs. roaming, Seoul Climate Card Tourist Pass vs. T-money (including AREX inbound vs. outbound rule), 2026 Tourist VAT Refund step-brackets & 75k Customs rule, Incheon layovers, Seoul Station 3D lockers, and Busan/market order cards.",
+    "",
+    "## 2026–2027 Master Lookup Tables (Pre-Rendered Reference Datasets)",
+    "",
+    "- [2026–2027 Korea Salary Net Pay Table (₩24M–₩200M · 34 Brackets)]($baseUrl/en/table-salary-net-pay.html): Full monthly net take-home pay, 4-insurances & income tax table with per-row calculator deep-links.",
+    "- [2026–2027 Korea Sole Proprietorship vs. 1-Person Corp Tax Table (₩30M–₩500M · 24 Tiers)]($baseUrl/en/table-sole-vs-corp.html): Annual tax + NHIS burden, ₩84M practical incorporation line, CEO cash & retained earnings.",
+    "- [2026–2027 Korea Home Acquisition Tax & Brokerage Cap Table (₩200M–₩3B · 25 Tiers)]($baseUrl/en/table-home-acquisition-tax.html): ₩600M–₩900M sliding scale, >85㎡ surtax, ₩1.2B first-time relief & statutory brokerage caps.",
+    "- [2026–2027 LLM API Pricing, MCP Context Tax & GPU VRAM Break-Even Table]($baseUrl/en/table-llm-pricing.html): 8 frontier LLM 100M-token bills, MCP 10–208 tool defer_loading savings & 8B–405B/MoE GPU break-even matrix.",
     ""
   )
   foreach ($grp in @(
@@ -902,6 +926,7 @@ $toolsJsonObj = @{
   totalKoreanTools = $totalKo
   totalEnglishTools = $totalEn
   topicHubs = @($hubFiles | ForEach-Object { "$baseUrl/$($_.Name)" }) + @($enHubFiles | ForEach-Object { "$baseUrl/en/$($_.Name)" })
+  masterTables = @($tableFiles | ForEach-Object { "$baseUrl/$($_.Name)" }) + @($enTableFiles | ForEach-Object { "$baseUrl/en/$($_.Name)" })
   tools = $sortedKo
   englishTools = $sortedEn
 }

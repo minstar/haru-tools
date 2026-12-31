@@ -15,6 +15,14 @@ window.HARU_SITE = {
     hubMid: "4346586768",
     hubPreFaq: "4346586768"
   },
+  adsenseFormats: {
+    postResult: "auto",
+    midContent: "auto",
+    preRelated: "auto",
+    directoryMid: "auto",
+    hubMid: "auto",
+    hubPreFaq: "auto"
+  },
   ethicalAdsPublisher: "",
   kakaoAdFitUnit: "",
   sponsorFallback: false,

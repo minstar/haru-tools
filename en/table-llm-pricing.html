@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026–2027 LLM API Pricing, MCP Context Tax &amp; GPU VRAM Break-Even Master Table | Haru Tools</title>
+<meta name="description" content="Master AI FinOps reference comparing GPT-4.1, Claude Sonnet/Opus 4.5, Gemini 2.5 Pro/Flash &amp; DeepSeek-V3 100M-token bills (standard, 75% cached, 50% batch), MCP 10–208 tool schema context bloat vs. defer_loading (84 tools saves $4,497/mo), and 8B–405B/MoE GPU VRAM self-hosting break-even tables.">
+<link rel="canonical" href="https://minstar.github.io/haru-tools/en/table-llm-pricing.html"><meta name="google-adsense-account" content="ca-pub-3115373189689319"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3115373189689319" crossorigin="anonymous"></script>
+
+
+<link rel="alternate" hreflang="ko" href="https://minstar.github.io/haru-tools/table-llm-pricing.html">
+<link rel="alternate" hreflang="en" href="https://minstar.github.io/haru-tools/en/table-llm-pricing.html">
+<link rel="alternate" hreflang="x-default" href="https://minstar.github.io/haru-tools/en/table-llm-pricing.html">
+<meta name="theme-color" content="#4b32a8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="article:modified_time" content="2026-12-31">
+<meta property="og:title" content="2026–2027 LLM API Pricing, MCP Context Tax &amp; GPU VRAM Break-Even Master Table | Haru Tools">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://minstar.github.io/haru-tools/en/table-llm-pricing.html">
+<meta property="og:description" content="Master AI FinOps reference comparing GPT-4.1, Claude Sonnet/Opus 4.5, Gemini 2.5 Pro/Flash &amp; DeepSeek-V3 100M-token bills (standard, 75% cached, 50% batch), MCP 10–208 tool schema context bloat vs. defer_loading (84 tools saves $4,497/mo), and 8B–405B/MoE GPU VRAM self-hosting break-even tables.">
+<meta property="og:image" content="https://minstar.github.io/haru-tools/cover.webp">
+<link rel="icon" type="image/svg+xml" href="../mark.svg">
+<link rel="stylesheet" href="../haru.css">
+<link rel="stylesheet" href="../hub.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://minstar.github.io/haru-tools/en/table-llm-pricing.html#webpage","url":"https://minstar.github.io/haru-tools/en/table-llm-pricing.html","name":"2026–2027 LLM API Pricing, MCP Context Tax & GPU VRAM Break-Even Master Table | Haru Tools","description":"Master AI FinOps reference comparing GPT-4.1, Claude Sonnet/Opus 4.5, Gemini 2.5 Pro/Flash & DeepSeek-V3 100M-token bills (standard, 75% cached, 50% batch), MCP 10–208 tool schema context bloat vs. defer_loading (84 tools saves $4,497/mo), and 8B–405B/MoE GPU VRAM self-hosting break-even tables.","inLanguage":"en-US","dateModified":"2026-12-31","isPartOf":{"@type":"WebSite","name":"Haru Tools","url":"https://minstar.github.io/haru-tools/en/"},"mainEntity":{"@id":"https://minstar.github.io/haru-tools/en/table-llm-pricing.html#dataset"}},{"@type":"Dataset","@id":"https://minstar.github.io/haru-tools/en/table-llm-pricing.html#dataset","name":"2026–2027 LLM API Pricing, MCP Tool Schema Context Tax & GPU VRAM Break-Even Master Table","description":"Master AI FinOps reference comparing GPT-4.1, Claude Sonnet/Opus 4.5, Gemini 2.5 Pro/Flash & DeepSeek-V3 100M-token bills (standard, 75% cached, 50% batch), MCP 10–208 tool schema context bloat vs. defer_loading (84 tools saves $4,497/mo), and 8B–405B/MoE GPU VRAM self-hosting break-even tables.","url":"https://minstar.github.io/haru-tools/en/table-llm-pricing.html","inLanguage":"en-US","dateModified":"2026-12-31","license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"creator":{"@type":"Person","name":"Minbyul Jeong"},"variableMeasured":["LLM API Input/Output/Cache Rates per 1M","100M Token Monthly Bill","MCP Eager vs defer_loading Monthly Cost","Open-Weight Total VRAM & GPU Count","Self-Hosting vs API Monthly Token Break-Even"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Haru Tools","item":"https://minstar.github.io/haru-tools/en/"},{"@type":"ListItem","position":2,"name":"AI & Cloud FinOps Playbook","item":"https://minstar.github.io/haru-tools/en/hub-ai-finops.html"},{"@type":"ListItem","position":3,"name":"LLM Pricing, MCP & VRAM Table","item":"https://minstar.github.io/haru-tools/en/table-llm-pricing.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which LLM API is cheapest for 100M monthly tokens (80M input / 20M output) with 75% caching?","acceptedAnswer":{"@type":"Answer","text":"With 75% input caching, DeepSeek-V3 ($16/mo) and Gemini 2.5 Flash ($58/mo) lead the value tier, while GPT-4.1 ($230/mo), Gemini 2.5 Pro ($233/mo), and Claude Sonnet 4.5 ($324/mo) lead the frontier coding and reasoning tier."}},{"@type":"Question","name":"At how many MCP tools does dynamic tool search (defer_loading) become cheaper than eager loading?","acceptedAnswer":{"@type":"Answer","text":"At 320 tokens/tool, Top-5 dynamic loading, and 55% prompt cache hit rate, dynamic tool search beats eager loading past 12 connected MCP tools. At 84 tools across 6 servers, it saves $4,497/mo (86.7%)."}},{"@type":"Question","name":"When does self-hosting a 70B FP8 LLM on H100 GPUs beat commercial LLM APIs?","acceptedAnswer":{"@type":"Answer","text":"Serving 70B FP8 at 16K context and batch 16 needs 119 GB VRAM (2× H100 80GB at $3,504/mo), setting the break-even threshold against a $2.40/1M blended API at 1,460M tokens/month."}}]}]}</script>
+</head>
+<body class="hub-ai">
+<a class="skip" href="#main">Skip to main content</a>
+<header id="top">
+  <div class="bar wrap">
+    <a class="logo" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="11" fill="#1749cd"/><path d="M8 14h20M13 9h10" stroke="white" stroke-width="2.8" stroke-linecap="round"/><circle cx="18" cy="23" r="5.7" fill="#ffc945"/></svg>Haru Tools<span class="brandEn">English Hub</span></a>
+    <nav class="tools" aria-label="Primary navigation">
+      <button id="bigger" aria-pressed="false">Large text</button>
+      <a href="llm-budget.html">7-Model LLM Budget</a>
+      <a href="../table-llm-pricing.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../about.html" class="hide">About</a>
+    </nav>
+  </div>
+</header>
+<noscript>All pre-computed 2026–2027 lookup rows and reference formulas below are readable without JavaScript.<img class="haru-ns-px" src="https://haru-tools-telemetry.minstar-haru.workers.dev/api/stats/pixel.gif?p=%2Fen%2Ftable-llm-pricing.html" alt="" width="1" height="1" style="display:none"></noscript>
+
+<main id="main" class="hub-main">
+  <div class="hub-top">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="./">Haru Tools</a> &rsaquo; <a href="hub-ai-finops.html">AI &amp; Cloud FinOps Playbook</a> &rsaquo; <span>LLM Pricing, MCP &amp; VRAM Table</span>
+    </nav>
+    <div class="hub-badges">
+      <span class="fresh-badge"><i aria-hidden="true"></i>Verified · Dec 2026</span>
+      <a class="en-pill" href="../table-llm-pricing.html" hreflang="ko" lang="ko">KO · 한국어 마스터 조회표 &rarr;</a>
+    </div>
+  </div>
+
+  <section class="hub-hero" aria-labelledby="hub-title">
+    <div class="hub-kicker"><span>MASTER FINOPS TABLE · API · MCP · VRAM</span> Live pricing feed (2026-12-31) + MCP defer_loading + H100/H200/4090 inference physics</div>
+    <h1 id="hub-title">2026–2027 LLM API Pricing, MCP Schema Context Tax &amp;amp; GPU VRAM Break-Even Table</h1>
+    <p class="hub-lead">Three deterministic AI engineering lookup tables on one page: <strong>(1) 8 Frontier &amp; Open-Weight LLM API 100M-token monthly bills</strong> (standard, 75% cached, 50% batch), <strong>(2) MCP 10–208 tool schema context bloat vs. dynamic <code>defer_loading</code> savings</strong>, and <strong>(3) 8B–405B &amp; MoE VRAM sizing + GPU self-hosting vs. API break-even thresholds</strong>.</p>
+    <div class="hub-metrics" aria-label="Key verified benchmarks">
+      <div class="metric-card"><span>Claude Sonnet 4.5 (100M)</span><strong>$540 → $324/mo</strong><small>80M in / 20M out · -40% with 75% cache hit rate</small></div>
+      <div class="metric-card"><span>MCP 84-Tool defer_loading</span><strong>Saves $4,497/mo</strong><small>26,880 → 2,200 tok/turn (-86.7% · $53,968/yr)</small></div>
+      <div class="metric-card"><span>70B FP8 (2× H100) Break-Even</span><strong>1,460M tok/mo</strong><small>119.0 GB VRAM · $3,504/mo 24/7</small></div>
+      <div class="metric-card"><span>8B INT4 (1× RTX 4090)</span><strong>411M tok/mo</strong><small>13.5 GB VRAM · $329/mo 24/7</small></div>
+    </div>
+    <nav class="hub-jumps" aria-label="Section navigation">
+      <a class="jump-link accent" href="#matrix">1. 8-Model LLM API 100M-Token Table</a>
+      <a class="jump-link" href="#mcp-table">2. MCP 10–208 Tool Context Tax Table</a>
+      <a class="jump-link" href="#vram-table">3. 8B–405B VRAM &amp; GPU Break-Even Table</a>
+      <a class="jump-link" href="#faq">4. AI FinOps FAQ</a>
+    </nav>
+  </section>
+
+  <section class="hub-section" id="matrix" aria-labelledby="sec-matrix">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Part 1 · Frontier LLM API Pricing Matrix</span>
+      <h2 id="sec-matrix">2026–2027 LLM API Rates &amp; 100M Monthly Token Bill Comparison</h2>
+      <p>100M monthly tokens = 80M input + 20M output (standard 4:1 RAG / coding-agent shape). 75% Cached applies each provider’s cache-read rate to 75% of input tokens.</p>
+    </div>
+    <div class="tbl-filter">
+      <input id="tblSearch" type="search" placeholder="Filter model, MCP tools, or GPU (e.g. Claude, GPT-4.1, 84 Tools, H200, 70B)..." aria-label="Filter AI FinOps tables" autocomplete="off">
+      <span id="tblCount" class="tf-cnt">24 / 24 rows shown</span>
+    </div>
+    <div class="hub-table-wrap">
+      <table class="hub-table lookup-tbl">
+        <caption>2026–2027 LLM API Rates per 1M Tokens &amp; 100M Monthly Bills<span>Verified Dec 2026 official API rates</span></caption>
+        <thead>
+          <tr><th>Model (Provider)</th><th>Input / 1M</th><th>Output / 1M</th><th>Cache Read / 1M</th><th>Standard 100M</th><th>75% Cached</th><th>50% Batch</th><th>Live Tool</th></tr>
+        </thead>
+        <tbody>
+<tr>
+<td><strong>GPT-4.1</strong><br><small class="tool-sub">OpenAI · 1M ctx · Coding &amp; tool-use workhorse</small></td>
+<td>$2.00</td>
+<td>$8.00</td>
+<td>$0.500</td>
+<td><strong>$320</strong></td>
+<td><strong style="color:var(--tone)">$230</strong></td>
+<td>$160</td>
+<td><a class="dl-chip" href="prompt-cache-cost.html?compare=1#tool">Cache ROI &rarr;</a></td>
+</tr>
+<tr>
+<td><strong>GPT-4.1 mini</strong><br><small class="tool-sub">OpenAI · High-volume routing &amp; extraction</small></td>
+<td>$0.40</td>
+<td>$1.60</td>
+<td>$0.100</td>
+<td><strong>$64</strong></td>
+<td><strong style="color:var(--tone)">$46</strong></td>
+<td>$32</td>
+<td><a class="dl-chip" href="prompt-cache-cost.html?compare=1#tool">Cache ROI &rarr;</a></td>
+</tr>
+<tr>
+<td><strong>Claude Sonnet 4.5</strong><br><small class="tool-sub">Anthropic · 90% cache read · Agentic coding flagship</small></td>
+<td>$3.00</td>
+<td>$15.00</td>
+<td>$0.300</td>
+<td><strong>$540</strong></td>
+<td><strong style="color:var(--tone)">$378</strong></td>
+<td>$270</td>
+<td><a class="dl-chip" href="prompt-cache-cost.html?compare=1#tool">Cache ROI &rarr;</a></td>
+</tr>
+<tr>
+<td><strong>Claude Opus 4.5</strong><br><small class="tool-sub">Anthropic · Frontier architecture &amp; deep reasoning</small></td>
+<td>$5.00</td>
+<td>$25.00</td>
+<td>$0.500</td>
+<td><strong>$900</strong></td>
+<td><strong style="color:var(--tone)">$630</strong></td>
+<td>$450</td>
+<td><a class="dl-chip" href="prompt-cache-cost.html?compare=1#tool">Cache ROI &rarr;</a></td>
+</tr>
+<tr>
+<td><strong>Claude Haiku 3.5</strong><br><small class="tool-sub">Anthropic · Low-latency sub-agents &amp; triage</small></td>
+<td>$0.80</td>
+<td>$4.00</td>
+<td>$0.080</td>
+<td><strong>$144</strong></td>
+<td><strong style="color:var(--tone)">$101</strong></td>
+<td>$72</td>
+<td><a class="dl-chip" href="prompt-cache-cost.html?compare=1#tool">Cache ROI &rarr;</a></td>
+</tr>
+<tr>
+<td><strong>Gemini 2.5 Pro</strong><br><small class="tool-sub">Google · Long-context reasoning · 90% cache</small></td>
+<td>$1.25</td>
+<td>$10.00</td>
+<td>$0.125</td>
+<td><strong>$300</strong></td>
+<td><strong style="color:var(--tone)">$233</strong></td>
+<td>$150</td>
+<td><a class="dl-chip" href="prompt-cache-cost.html?compare=1#tool">Cache ROI &rarr;</a></td>
+</tr>
+<tr>
+<td><strong>Gemini 2.5 Flash</strong><br><small class="tool-sub">Google · Ultra-low-cost multimodal scale</small></td>
+<td>$0.30</td>
+<td>$2.50</td>
+<td>$0.030</td>
+<td><strong>$74</strong></td>
+<td><strong style="color:var(--tone)">$58</strong></td>
+<td>$37</td>
+<td><a class="dl-chip" href="prompt-cache-cost.html?compare=1#tool">Cache ROI &rarr;</a></td>
+</tr>
+<tr>
+<td><strong>DeepSeek-V3</strong><br><small class="tool-sub">DeepSeek · Open-weight MoE cost floor benchmark</small></td>
+<td>$0.28</td>
+<td>$0.42</td>
+<td>$0.028</td>
+<td><strong>$31</strong></td>
+<td><strong style="color:var(--tone)">$16</strong></td>
+<td>$15</td>
+<td><a class="dl-chip" href="prompt-cache-cost.html?compare=1#tool">Cache ROI &rarr;</a></td>
+</tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="hub-section" id="mcp-table" aria-labelledby="sec-mcp">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Part 2 · MCP Context Tax vs. defer_loading</span>
+      <h2 id="sec-mcp">MCP Tool Schema Context Bloat vs. Dynamic Tool Search (Top-5) Table</h2>
+      <p>Baseline: 15,000 sessions/mo × 8 turns × 320 tok/tool × 55% cache hit × $3.00/1M input (600-token meta search tool cached; dynamic Top-5 billed at full uncached input rate).</p>
+    </div>
+    <div class="hub-table-wrap">
+      <table class="hub-table lookup-tbl">
+        <caption>Monthly MCP Tool Schema Tax (10 to 208 Connected Tools)<span>Dynamic tool search beats eager loading immediately past 12 connected tools</span></caption>
+        <thead>
+          <tr><th>MCP Server · Tool Scale</th><th>Schema Tokens / Turn (Eager &rarr; Dynamic)</th><th>Eager Monthly Cost</th><th>Dynamic Monthly Cost</th><th>Monthly Savings</th><th>Live Tool</th></tr>
+        </thead>
+        <tbody>
+<tr>
+<td><strong>1 Server · 10 Tools</strong></td>
+<td>3,200 tok &rarr; <strong>2,200 tok</strong></td>
+<td>$618/mo</td>
+<td>$692/mo</td>
+<td><span class="tool-sub">Eager cheaper</span></td>
+<td><a class="dl-chip" href="mcp-context-bloat-cost.html?monthly_sessions=15000&turns_per_session=8&mcp_servers=1&tools_per_server=10&tokens_per_tool=320&active_top_k=5&cache_hit_pct=55&in_rate_1m=3&compare=1#tool">Simulate &rarr;</a></td>
+</tr>
+<tr>
+<td><strong>2 Servers · 20 Tools</strong></td>
+<td>6,400 tok &rarr; <strong>2,200 tok</strong></td>
+<td>$1,236/mo</td>
+<td>$692/mo</td>
+<td><strong style="color:var(--tone)">$544/mo (-44.0%)</strong></td>
+<td><a class="dl-chip" href="mcp-context-bloat-cost.html?monthly_sessions=15000&turns_per_session=8&mcp_servers=2&tools_per_server=10&tokens_per_tool=320&active_top_k=5&cache_hit_pct=55&in_rate_1m=3&compare=1#tool">Simulate &rarr;</a></td>
+</tr>
+<tr>
+<td><strong>4 Servers · 40 Tools</strong></td>
+<td>12,800 tok &rarr; <strong>2,200 tok</strong></td>
+<td>$2,471/mo</td>
+<td>$692/mo</td>
+<td><strong style="color:var(--tone)">$1,779/mo (-72.0%)</strong></td>
+<td><a class="dl-chip" href="mcp-context-bloat-cost.html?monthly_sessions=15000&turns_per_session=8&mcp_servers=4&tools_per_server=10&tokens_per_tool=320&active_top_k=5&cache_hit_pct=55&in_rate_1m=3&compare=1#tool">Simulate &rarr;</a></td>
+</tr>
+<tr>
+<td><strong>5 Servers · 60 Tools</strong></td>
+<td>19,200 tok &rarr; <strong>2,200 tok</strong></td>
+<td>$3,707/mo</td>
+<td>$692/mo</td>
+<td><strong style="color:var(--tone)">$3,015/mo (-81.3%)</strong></td>
+<td><a class="dl-chip" href="mcp-context-bloat-cost.html?monthly_sessions=15000&turns_per_session=8&mcp_servers=5&tools_per_server=12&tokens_per_tool=320&active_top_k=5&cache_hit_pct=55&in_rate_1m=3&compare=1#tool">Simulate &rarr;</a></td>
+</tr>
+<tr>
+<td><strong>6 Servers · 84 Tools (Baseline)</strong></td>
+<td>26,880 tok &rarr; <strong>2,200 tok</strong></td>
+<td>$5,189/mo</td>
+<td>$692/mo</td>
+<td><strong style="color:var(--tone)">$4,497/mo (-86.7%)</strong></td>
+<td><a class="dl-chip" href="mcp-context-bloat-cost.html?monthly_sessions=15000&turns_per_session=8&mcp_servers=6&tools_per_server=14&tokens_per_tool=320&active_top_k=5&cache_hit_pct=55&in_rate_1m=3&compare=1#tool">Simulate &rarr;</a></td>
+</tr>
+<tr>
+<td><strong>10 Servers · 120 Tools</strong></td>
+<td>38,400 tok &rarr; <strong>2,200 tok</strong></td>
+<td>$7,413/mo</td>
+<td>$692/mo</td>
+<td><strong style="color:var(--tone)">$6,721/mo (-90.7%)</strong></td>
+<td><a class="dl-chip" href="mcp-context-bloat-cost.html?monthly_sessions=15000&turns_per_session=8&mcp_servers=10&tools_per_server=12&tokens_per_tool=320&active_top_k=5&cache_hit_pct=55&in_rate_1m=3&compare=1#tool">Simulate &rarr;</a></td>
+</tr>
+<tr>
+<td><strong>12 Servers · 168 Tools</strong></td>
+<td>53,760 tok &rarr; <strong>2,200 tok</strong></td>
+<td>$10,378/mo</td>
+<td>$692/mo</td>
+<td><strong style="color:var(--tone)">$9,687/mo (-93.3%)</strong></td>
+<td><a class="dl-chip" href="mcp-context-bloat-cost.html?monthly_sessions=15000&turns_per_session=8&mcp_servers=12&tools_per_server=14&tokens_per_tool=320&active_top_k=5&cache_hit_pct=55&in_rate_1m=3&compare=1#tool">Simulate &rarr;</a></td>
+</tr>
+<tr>
+<td><strong>16 Servers · 208 Tools</strong></td>
+<td>66,560 tok &rarr; <strong>2,200 tok</strong></td>
+<td>$12,849/mo</td>
+<td>$692/mo</td>
+<td><strong style="color:var(--tone)">$12,158/mo (-94.6%)</strong></td>
+<td><a class="dl-chip" href="mcp-context-bloat-cost.html?monthly_sessions=15000&turns_per_session=8&mcp_servers=16&tools_per_server=13&tokens_per_tool=320&active_top_k=5&cache_hit_pct=55&in_rate_1m=3&compare=1#tool">Simulate &rarr;</a></td>
+</tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="hub-section" id="vram-table" aria-labelledby="sec-vram">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Part 3 · Open-Weight LLM VRAM &amp; Self-Hosting Break-Even</span>
+      <h2 id="sec-vram">Open-Weight LLM VRAM, HBM Decode Speed &amp; GPU vs. API Break-Even Table</h2>
+      <p>Baseline: 92% usable VRAM cap, 65% effective HBM bandwidth, 730 hrs/mo 24/7 cluster vs. blended API benchmark ($3.50/1M ≥100B, $2.40/1M 40–99B, $0.80/1M &lt;40B).</p>
+    </div>
+    <div class="hub-table-wrap">
+      <table class="hub-table lookup-tbl">
+        <caption>8B–405B &amp; MoE GPU Sizing and Monthly Token Break-Even Matrix<span>MoE uses total weights for VRAM and active parameters for HBM decode bandwidth</span></caption>
+        <thead>
+          <tr><th>Model Size &amp; Quant</th><th>Total VRAM</th><th>Min GPU Cluster</th><th>1-Stream / Batch TPS</th><th>24/7 GPU Cost</th><th>API Break-Even</th><th>Live Tool</th></tr>
+        </thead>
+        <tbody>
+<tr>
+<td><strong>8B Dense · INT4</strong><br><small class="tool-sub">16K ctx · 8 batch</small></td>
+<td><strong>13.5 GB</strong><br><small class="tool-sub">W 4 + KV 7.1 GB</small></td>
+<td>1× RTX 4090 24GB</td>
+<td>124.2 / <strong>555 tok/s</strong></td>
+<td>$329/mo</td>
+<td><strong style="color:var(--tone)">411M tok/mo</strong></td>
+<td><a class="dl-chip" href="vram-selfhost-breakeven.html?model_params_b=8&active_params_b=8&weight_bits=4&kv_bits=8&context_len=16384&concurrent_seqs=8&gpu_tier=3&monthly_tokens_m=500&compare=1#tool">Size GPU &rarr;</a></td>
+</tr>
+<tr>
+<td><strong>14B Dense · FP8</strong><br><small class="tool-sub">16K ctx · 8 batch</small></td>
+<td><strong>26.0 GB</strong><br><small class="tool-sub">W 14 + KV 9.4 GB</small></td>
+<td>2× RTX 4090 24GB</td>
+<td>86.5 / <strong>387 tok/s</strong></td>
+<td>$657/mo</td>
+<td><strong style="color:var(--tone)">821M tok/mo</strong></td>
+<td><a class="dl-chip" href="vram-selfhost-breakeven.html?model_params_b=14&active_params_b=14&weight_bits=8&kv_bits=8&context_len=16384&concurrent_seqs=8&gpu_tier=3&monthly_tokens_m=500&compare=1#tool">Size GPU &rarr;</a></td>
+</tr>
+<tr>
+<td><strong>32B Dense · FP8</strong><br><small class="tool-sub">16K ctx · 16 batch</small></td>
+<td><strong>64.4 GB</strong><br><small class="tool-sub">W 32 + KV 28.4 GB</small></td>
+<td>1× H100 80GB</td>
+<td>64.5 / <strong>475 tok/s</strong></td>
+<td>$1,752/mo</td>
+<td><strong style="color:var(--tone)">2,190M tok/mo</strong></td>
+<td><a class="dl-chip" href="vram-selfhost-breakeven.html?model_params_b=32&active_params_b=32&weight_bits=8&kv_bits=8&context_len=16384&concurrent_seqs=16&gpu_tier=0&monthly_tokens_m=600&compare=1#tool">Size GPU &rarr;</a></td>
+</tr>
+<tr>
+<td><strong>70B Dense · INT4</strong><br><small class="tool-sub">16K ctx · 16 batch</small></td>
+<td><strong>85.0 GB</strong><br><small class="tool-sub">W 39 + KV 41.9 GB</small></td>
+<td>2× H100 80GB</td>
+<td>105.9 / <strong>780 tok/s</strong></td>
+<td>$3,504/mo</td>
+<td><strong style="color:var(--tone)">1,460M tok/mo</strong></td>
+<td><a class="dl-chip" href="vram-selfhost-breakeven.html?model_params_b=70&active_params_b=70&weight_bits=4&kv_bits=8&context_len=16384&concurrent_seqs=16&gpu_tier=0&monthly_tokens_m=600&compare=1#tool">Size GPU &rarr;</a></td>
+</tr>
+<tr>
+<td><strong>70B Dense · FP8 (Baseline)</strong><br><small class="tool-sub">16K ctx · 16 batch</small></td>
+<td><strong>119.0 GB</strong><br><small class="tool-sub">W 70 + KV 41.9 GB</small></td>
+<td>2× H100 80GB</td>
+<td>60.0 / <strong>441 tok/s</strong></td>
+<td>$3,504/mo</td>
+<td><strong style="color:var(--tone)">1,460M tok/mo</strong></td>
+<td><a class="dl-chip" href="vram-selfhost-breakeven.html?model_params_b=70&active_params_b=70&weight_bits=8&kv_bits=8&context_len=16384&concurrent_seqs=16&gpu_tier=0&monthly_tokens_m=600&compare=1#tool">Size GPU &rarr;</a></td>
+</tr>
+<tr>
+<td><strong>120B Dense · FP8</strong><br><small class="tool-sub">16K ctx · 16 batch</small></td>
+<td><strong>186.0 GB</strong><br><small class="tool-sub">W 120 + KV 54.9 GB</small></td>
+<td>2× H200 141GB</td>
+<td>50.6 / <strong>372 tok/s</strong></td>
+<td>$4,964/mo</td>
+<td><strong style="color:var(--tone)">1,418M tok/mo</strong></td>
+<td><a class="dl-chip" href="vram-selfhost-breakeven.html?model_params_b=120&active_params_b=120&weight_bits=8&kv_bits=8&context_len=16384&concurrent_seqs=16&gpu_tier=1&monthly_tokens_m=1500&compare=1#tool">Size GPU &rarr;</a></td>
+</tr>
+<tr>
+<td><strong>250B MoE (25B Active) · FP8</strong><br><small class="tool-sub">32K ctx · 32 batch</small></td>
+<td><strong>588.6 GB</strong><br><small class="tool-sub">W 250 + KV 317.1 GB</small></td>
+<td>5× H200 141GB</td>
+<td>446.9 / <strong>5,419 tok/s</strong></td>
+<td>$12,410/mo</td>
+<td><strong style="color:var(--tone)">3,546M tok/mo</strong></td>
+<td><a class="dl-chip" href="vram-selfhost-breakeven.html?model_params_b=250&active_params_b=25&weight_bits=8&kv_bits=8&context_len=32768&concurrent_seqs=32&gpu_tier=1&monthly_tokens_m=4500&compare=1#tool">Size GPU &rarr;</a></td>
+</tr>
+<tr>
+<td><strong>405B Dense · FP8</strong><br><small class="tool-sub">16K ctx · 16 batch</small></td>
+<td><strong>539.8 GB</strong><br><small class="tool-sub">W 405 + KV 100.9 GB</small></td>
+<td>5× H200 141GB</td>
+<td>37.9 / <strong>279 tok/s</strong></td>
+<td>$12,410/mo</td>
+<td><strong style="color:var(--tone)">3,546M tok/mo</strong></td>
+<td><a class="dl-chip" href="vram-selfhost-breakeven.html?model_params_b=405&active_params_b=405&weight_bits=8&kv_bits=8&context_len=16384&concurrent_seqs=16&gpu_tier=1&monthly_tokens_m=3000&compare=1#tool">Size GPU &rarr;</a></td>
+</tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="hub-section" id="thresholds" aria-labelledby="sec-thresholds">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Formula & Audit Notes</span>
+      <h2 id="sec-thresholds">Two Highest-ROI AI Infrastructure FinOps Levers</h2>
+    </div>
+    <div class="hub-grid-2">
+      <div class="rule-box"><h3>Commercial APIs: Stack Prefix Caching + MCP defer_loading</h3><ul class="rule-list"><li><strong>90% Cache Read Discount:</strong> Keep system instructions and static reference context pinned at the prompt prefix to hit break-even in 2 calls (<a href="prompt-cache-cost.html">Prompt Cache ROI Calculator</a>).</li><li><strong>The 12-Tool MCP Threshold:</strong> Past 12 connected MCP tools, eager schema injection leaks thousands of dollars monthly even at 55% cache hit rates—switch to <code>defer_loading</code> Top-K discovery.</li><li><strong>$200 Subscription vs. BYOK API:</strong> Coding teams can check daily task break-even in <a href="ai-plan-vs-api.html">AI Plan ($20/$200) vs. BYOK API</a>.</li></ul></div>
+      <div class="rule-box"><h3>Self-Hosting: KV-Cache Quantization &amp; Sparse MoE Throughput</h3><ul class="rule-list"><li><strong>KV-Cache Drives GPU Count:</strong> A 70B FP8 model has 70 GB of weights, yet 16K context × 16 concurrent sequences adds 41.9 GB of KV-cache—forcing 2× H100 ($3,504/mo).</li><li><strong>Validate Volume Before Renting 24/7 GPUs:</strong> Below 1.46B tokens/mo on 70B FP8, commercial APIs beat 2× H100; above 3.55B tokens/mo, sparse 250B MoE (25B active) on 5× H200 dominates unit economics.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="hub-section" id="faq" aria-labelledby="sec-faq">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Frequently Asked Questions</span>
+      <h2 id="sec-faq">LLM Pricing, MCP Bloat &amp; VRAM Break-Even FAQ</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open><summary>Which LLM API is cheapest for 100M monthly tokens (80M input / 20M output) with 75% caching?</summary><div class="faq-body">With 75% input caching, <strong>DeepSeek-V3 ($16/mo)</strong> and <strong>Gemini 2.5 Flash ($58/mo)</strong> lead the budget tier, while <strong>GPT-4.1 ($230/mo)</strong>, <strong>Gemini 2.5 Pro ($233/mo)</strong>, and <strong>Claude Sonnet 4.5 ($324/mo)</strong> lead the frontier tier. Customize input/output ratios in the <a href="llm-budget.html">7-Model LLM Budget Calculator</a>.</div></details>
+      <details class="faq-item" open><summary>At how many MCP tools does dynamic tool search (defer_loading) become cheaper than eager loading?</summary><div class="faq-body">At 320 tokens/tool, Top-5 dynamic loading, and 55% prompt cache hit rate, dynamic tool search beats eager loading past <strong>12 connected MCP tools</strong>. At 84 tools across 6 servers, it saves <strong>$4,497/mo (86.7%)</strong>.</div></details>
+      <details class="faq-item" open><summary>When does self-hosting a 70B FP8 LLM on H100 GPUs beat commercial LLM APIs?</summary><div class="faq-body">Serving 70B FP8 at 16K context and batch 16 needs 119 GB VRAM (2× H100 80GB at $3,504/mo), putting the exact break-even threshold against a $2.40/1M blended API at <strong>1,460M tokens/month</strong>.</div></details>
+    </div>
+  </section>
+
+  <aside class="hub-foot-note" aria-label="Verification and disclaimer">
+    <p><strong>Verification &amp; Disclaimer (Updated 2026-12-31):</strong> Commercial API rates reflect verified Dec 2026 pricing and <code>api/v1/live-market.json</code> (2026-12-31). GPU cluster costs use market reference rates (H100 $2.40/hr, H200 $3.40/hr, RTX 4090 $0.45/hr) excluding DevOps overhead.</p>
+    <div class="hub-foot-links">
+      <a href="llm-budget.html">7-Model LLM API Budget Estimator</a>
+      <a href="mcp-context-bloat-cost.html">MCP Context Bloat vs. Tool Search Calculator</a>
+      <a href="vram-selfhost-breakeven.html">LLM VRAM &amp; GPU Self-Hosting Break-Even</a>
+      <a href="hub-ai-finops.html">AI &amp; Cloud FinOps Playbook</a>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div class="wrap author">
+    <span><strong>Haru Tools</strong> Minbyul Jeong</span>
+    <nav aria-label="Footer links">
+      <a href="../about.html">Editorial Standards</a>
+      <a href="../about.html#privacy">Privacy & Cookies</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="https://github.com/minstar/haru-tools/issues" rel="noopener noreferrer">Report an Issue</a>
+      <a href="../sitemap.xml">Sitemap</a>
+    </nav>
+  </div>
+</footer>
+<div role="status" id="status" hidden></div>
+<script src="../site-config.js"></script>
+<script src="../haru.js"></script>
+<script>
+(function(){
+  const inp=document.getElementById('tblSearch');
+  const cnt=document.getElementById('tblCount');
+  if(!inp)return;
+  const rows=Array.from(document.querySelectorAll('table.lookup-tbl tbody tr'));
+  const total=rows.length;
+  const isEn=(document.documentElement.lang||'ko').toLowerCase().startsWith('en');
+  const update=()=>{
+    const q=inp.value.trim().toLowerCase();
+    let shown=0;
+    for(const tr of rows){
+      const match=!q||tr.textContent.toLowerCase().includes(q);
+      tr.hidden=!match;
+      if(match)shown++;
+    }
+    if(cnt)cnt.textContent=isEn?(shown+' / '+total+' rows shown'):(shown+' / '+total+'개 구간 표시 중');
+  };
+  inp.addEventListener('input',update);
+  update();
+})();
+</script>
+</body>
+</html>

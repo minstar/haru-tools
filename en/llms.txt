@@ -14,6 +14,13 @@
 - [Korea Tax, Visa, Finance & Housing Playbook (23 Tools)](https://minstar.github.io/haru-tools/en/hub-korea-tax-finance.html): Step-by-step expat & investor guide for 2026–2027 Korea 19% Expat Flat Tax Break-Even (`expat-flat-tax-breakeven`), F-2-7 Points-Based Resident Visa 80-pt calculator (`korea-f27-visa-points`), Year-End Tax Refund (25% card rule), Marriage 300M Gift Tax, ETF Dividend DRIP Compounding (ISA 9.9% vs. 15.4%), Mortgage Stress DSR 40%, NPS Early vs. Delayed Pension, Car Acquisition Tax, 2027 Cheongyak, Home Acquisition Tax, and Jeonse vs. Wolse.
 - [Korea Inbound Travel Playbook (14 Tools)](https://minstar.github.io/haru-tools/en/hub-korea-travel.html): Step-by-step traveler guide for Korea FX & eSIM vs. roaming, Seoul Climate Card Tourist Pass vs. T-money (including AREX inbound vs. outbound rule), 2026 Tourist VAT Refund step-brackets & 75k Customs rule, Incheon layovers, Seoul Station 3D lockers, and Busan/market order cards.
 
+## 2026–2027 Master Lookup Tables (Pre-Rendered Reference Datasets)
+
+- [2026–2027 Korea Salary Net Pay Table (₩24M–₩200M · 34 Brackets)](https://minstar.github.io/haru-tools/en/table-salary-net-pay.html): Full monthly net take-home pay, 4-insurances & income tax table with per-row calculator deep-links.
+- [2026–2027 Korea Sole Proprietorship vs. 1-Person Corp Tax Table (₩30M–₩500M · 24 Tiers)](https://minstar.github.io/haru-tools/en/table-sole-vs-corp.html): Annual tax + NHIS burden, ₩84M practical incorporation line, CEO cash & retained earnings.
+- [2026–2027 Korea Home Acquisition Tax & Brokerage Cap Table (₩200M–₩3B · 25 Tiers)](https://minstar.github.io/haru-tools/en/table-home-acquisition-tax.html): ₩600M–₩900M sliding scale, >85㎡ surtax, ₩1.2B first-time relief & statutory brokerage caps.
+- [2026–2027 LLM API Pricing, MCP Context Tax & GPU VRAM Break-Even Table](https://minstar.github.io/haru-tools/en/table-llm-pricing.html): 8 frontier LLM 100M-token bills, MCP 10–208 tool defer_loading savings & 8B–405B/MoE GPU break-even matrix.
+
 ## AI & Cloud FinOps Calculators (13)
 
 ### [LLM API Pricing Calculator · GPT-4.1 vs Claude Sonnet 4 vs Gemini 2.5 vs DeepSeek](https://minstar.github.io/haru-tools/en/llm-budget.html)

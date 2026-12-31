@@ -54,6 +54,14 @@ foreach ($sp in @('postResult','midContent','preRelated','directoryMid','hubMid'
     $cfg.adsenseSlots | Add-Member -NotePropertyName $sp -NotePropertyValue ''
   }
 }
+if (-not $cfg.PSObject.Properties['adsenseFormats'] -or $null -eq $cfg.adsenseFormats) {
+  $cfg | Add-Member -NotePropertyName 'adsenseFormats' -NotePropertyValue ([PSCustomObject]@{}) -Force
+}
+foreach ($fp in @('postResult','midContent','preRelated','directoryMid','hubMid','hubPreFaq')) {
+  if (-not $cfg.adsenseFormats.PSObject.Properties[$fp]) {
+    $cfg.adsenseFormats | Add-Member -NotePropertyName $fp -NotePropertyValue 'auto'
+  }
+}
 
 if ($Domain -ne "") {
   $cleanDomain = ($Domain -replace '^https?://', '').TrimEnd('/')
@@ -137,6 +145,14 @@ window.HARU_SITE = {
     directoryMid: "$($cfg.adsenseSlots.directoryMid)",
     hubMid: "$($cfg.adsenseSlots.hubMid)",
     hubPreFaq: "$($cfg.adsenseSlots.hubPreFaq)"
+  },
+  adsenseFormats: {
+    postResult: "$($cfg.adsenseFormats.postResult)",
+    midContent: "$($cfg.adsenseFormats.midContent)",
+    preRelated: "$($cfg.adsenseFormats.preRelated)",
+    directoryMid: "$($cfg.adsenseFormats.directoryMid)",
+    hubMid: "$($cfg.adsenseFormats.hubMid)",
+    hubPreFaq: "$($cfg.adsenseFormats.hubPreFaq)"
   },
   ethicalAdsPublisher: "$($cfg.ethicalAdsPublisher)",
   kakaoAdFitUnit: "$($cfg.kakaoAdFitUnit)",

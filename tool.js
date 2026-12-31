@@ -1,6 +1,8 @@
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const IS_EN=(document.documentElement.lang||'ko').toLowerCase().startsWith('en');
+const IS_EMBED=new URLSearchParams(location.search).get('embed')==='1';
+if(IS_EMBED){document.documentElement.classList.add('is-embed');document.body?.classList.add('is-embed');}
 const I18N=IS_EN?{
   fontNormal:'Normal text',fontLarge:'Large text',
   starOn:'Remove saved tool',starOff:'Save tool',saved:'Saved',save:'Save',
@@ -17,6 +19,10 @@ const I18N=IS_EN?{
   copiedMd:'Copied Markdown table with source link.',
   csvBtn:'Export CSV',csvTitle:'Download inputs and computed results as an Excel-ready UTF-8 CSV with deep-link',
   toastCsv:'Downloaded CSV scenario report.',
+  pngBtn:'Save Card PNG',pngTitle:'Download a 1080×1080 shareable summary card image (PNG) locally in your browser',
+  toastPng:'Saved 1080×1080 PNG summary card.',
+  embedBtn:'Embed Widget',embedTitle:'Copy free responsive iframe embed code for blogs, Notion, or WordPress',
+  toastEmbed:'Copied responsive iframe embed code.',
   mdColItem:'Metric',mdColVal:'Result',mdFooterPrefix:'Calculated with Haru Tools — Live interactive scenario: ',
   deepLinkState:'Pre-filled via link',presetSuffix:' · Preset',myCond:'My inputs',initPreset:'Default',
   checkState:'Check inputs',checkDetail:'Review input values',
@@ -42,6 +48,10 @@ const I18N=IS_EN?{
   copiedMd:'마크다운 표와 조건 링크를 복사했습니다.',
   csvBtn:'CSV 저장',csvTitle:'현재 입력 조건과 계산 결과를 엑셀에서 바로 열리는 UTF-8 CSV 파일로 저장합니다',
   toastCsv:'계산 결과 CSV 파일을 저장했습니다.',
+  pngBtn:'카드 저장(PNG)',pngTitle:'카카오톡·블로그·인스타에 바로 공유할 1080×1080 요약 카드 이미지를 브라우저에서 즉시 저장합니다',
+  toastPng:'1080×1080 결과 요약 카드(PNG)를 저장했습니다.',
+  embedBtn:'위젯 퍼가기',embedTitle:'블로그·티스토리·워드프레스에 바로 삽입하는 무료 반응형 위젯 HTML 코드를 복사합니다',
+  toastEmbed:'무료 위젯 퍼가기(iframe) 코드를 복사했습니다.',
   mdColItem:'항목',mdColVal:'계산 결과',mdFooterPrefix:'계산 출처 및 조건 바꿔 다시 계산하기: ',
   deepLinkState:'링크 맞춤 조건',presetSuffix:' · 예시',myCond:'내 조건',initPreset:'처음 예시',
   checkState:'입력 점검',checkDetail:'조건을 확인해 주세요',
@@ -282,7 +292,7 @@ function emitHaruBeacon(eventType,extra={}){
               if(safePk)keys.push('pk_'+safePk);
             }
           }
-        }else if(eventType==='copy_markdown'||eventType==='copy_deeplink'){
+        }else if(eventType==='copy_markdown'||eventType==='copy_deeplink'||eventType==='copy_embed'||eventType==='export_png'){
           keys.push('copy_total','tc_'+lang+'_'+slug);
         }else if(eventType==='webmcp_execute'){
           keys.push('webmcp_total');
@@ -325,20 +335,24 @@ function initMonetizationAndAnalytics(toolId){
   }else if(isDarkAgent){
     trackEvent('ai_agent_referral',{agent_source:'dark_app_or_cli_agent',traffic_channel:'dark_agent_deeplink',tool_id:toolId,lang:IS_EN?'en':'ko',deeplink:true,param_count:nonUtmKeys.length,has_compare:sp.get('compare')==='1'});
   }
+  if(IS_EMBED)return;
   let mountedPreRelAd=false;
   const isDevOrEn=document.body.classList.contains('lab')||IS_EN;
-  const postResTarget=$('#nextChain')||$('#results')?.parentElement?.querySelector('.muted')||$('#results');
+  const isSenior=document.body.classList.contains('senior');
+  const isQuiet=document.body.classList.contains('quiet')&&Boolean($('#timer'));
+  const postResTarget=$('#comparison')||$('#results');
   const midTarget=$('#scenarios')||$('#reference');
   const preRelTarget=$('.more');
 
   const trafficCtx=classifyTrafficContext();
   const isAdSenseCrawler=/Mediapartners-Google|AdsBot-Google/i.test(navigator.userAgent||'');
-  const allowAdSense=(!trafficCtx.isBotUa && !trafficCtx.isWebdriver) || isAdSenseCrawler;
+  const allowAdSense=!isSenior && ((!trafficCtx.isBotUa && !trafficCtx.isWebdriver) || isAdSenseCrawler);
 
   if(cfg.adsenseClient && /^ca-pub-\d{10,20}$/.test(cfg.adsenseClient) && allowAdSense){
     const slots=cfg.adsenseSlots||{};
-    const hasAnySlot=Boolean(slots.postResult||slots.midContent||slots.preRelated);
-    if((cfg.adsenseAutoAds!==false || hasAnySlot) && !window.__haruAdScript && !document.querySelector('script[src*="adsbygoogle.js"]')){
+    const formats=cfg.adsenseFormats||{};
+    const hasAnySlot=isQuiet?Boolean(slots.preRelated):Boolean(slots.postResult||slots.midContent||slots.preRelated);
+    if(((!isQuiet && cfg.adsenseAutoAds!==false) || hasAnySlot) && !window.__haruAdScript && !document.querySelector('script[src*="adsbygoogle.js"]')){
       window.__haruAdScript=true;
       const adScript=document.createElement('script');
       adScript.async=true;
@@ -371,6 +385,7 @@ function initMonetizationAndAnalytics(toolId){
       const fullWidth=opts.fullWidth!==false;
       const lazy=Boolean(opts.lazy);
       const slotName=opts.name||'slot';
+      const fmt=(opts.format||'auto').toLowerCase();
       const wrap=make('aside','',('ad-unit '+extraCls).trim());
       wrap.setAttribute('aria-label',IS_EN?'Advertisement':'광고');
       const cap=make('span',I18N.adLabel,'ad-label');
@@ -379,8 +394,16 @@ function initMonetizationAndAnalytics(toolId){
       ins.style.display='block';
       ins.dataset.adClient=cfg.adsenseClient;
       ins.dataset.adSlot=String(slotId);
-      ins.dataset.adFormat='auto';
-      ins.dataset.fullWidthResponsive=fullWidth?'true':'false';
+      if(fmt==='in-article'){
+        ins.dataset.adLayout='in-article';
+        ins.dataset.adFormat='fluid';
+        ins.style.textAlign='center';
+      }else if(fmt==='autorelaxed'){
+        ins.dataset.adFormat='autorelaxed';
+      }else{
+        ins.dataset.adFormat=fmt||'auto';
+        ins.dataset.fullWidthResponsive=fullWidth?'true':'false';
+      }
       wrap.append(cap,ins);
       if(typeof MutationObserver==='function'){
         const syncSt=()=>{
@@ -428,12 +451,16 @@ function initMonetizationAndAnalytics(toolId){
       }
       return true;
     };
-    mountSlot(slots.postResult,postResTarget,'after','',{fullWidth:false,lazy:false,name:'postResult'});
-    const hasMidAd=mountSlot(slots.midContent,midTarget,'after','wrap',{fullWidth:true,lazy:false,name:'midContent'});
-    if(mountSlot(slots.preRelated,preRelTarget,'before','wrap',{fullWidth:true,lazy:hasMidAd,name:'preRelated'}))mountedPreRelAd=true;
+    if(isQuiet){
+      if(mountSlot(slots.preRelated,preRelTarget,'before','wrap ad-safe-gap',{fullWidth:true,lazy:true,name:'preRelated',format:formats.preRelated}))mountedPreRelAd=true;
+    }else{
+      mountSlot(slots.postResult,postResTarget,'after','',{fullWidth:false,lazy:false,name:'postResult',format:formats.postResult});
+      const hasMidAd=mountSlot(slots.midContent,midTarget,'after','wrap',{fullWidth:true,lazy:false,name:'midContent',format:formats.midContent});
+      if(mountSlot(slots.preRelated,preRelTarget,'before','wrap',{fullWidth:true,lazy:hasMidAd,name:'preRelated',format:formats.preRelated}))mountedPreRelAd=true;
+    }
   }
 
-  if(cfg.ethicalAdsPublisher && isDevOrEn && preRelTarget){
+  if(!isSenior && cfg.ethicalAdsPublisher && isDevOrEn && preRelTarget){
     if(!window.__haruEaScript){
       window.__haruEaScript=true;
       const ea=document.createElement('script');
@@ -452,7 +479,7 @@ function initMonetizationAndAnalytics(toolId){
     mountedPreRelAd=true;
   }
 
-  if(cfg.kakaoAdFitUnit && /^DAN-[A-Za-z0-9]+$/.test(cfg.kakaoAdFitUnit) && !IS_EN && preRelTarget){
+  if(!isSenior && cfg.kakaoAdFitUnit && /^DAN-[A-Za-z0-9]+$/.test(cfg.kakaoAdFitUnit) && !IS_EN && preRelTarget){
     const kaWrap=make('aside','','ad-unit compact');
     kaWrap.setAttribute('aria-label','광고');
     kaWrap.append(make('span',I18N.adLabel,'ad-label'));
@@ -474,9 +501,39 @@ function initMonetizationAndAnalytics(toolId){
     mountedPreRelAd=true;
   }
 
-  if(!mountedPreRelAd && cfg.sponsorFallback!==false && preRelTarget){
-    const cl=document.body.classList;
-    const vKey=toolId===128?'finance-tax':(cl.contains('lab')?'ai-finops':(cl.contains('money')?'finance-tax':(cl.contains('home')?'housing-loan':(cl.contains('travel')||cl.contains('transit')?'korea-travel':(cl.contains('desk')?'payroll-career':'general')))));
+  const cl=document.body.classList;
+  const vKey=toolId===128?'finance-tax':(cl.contains('lab')?'ai-finops':(cl.contains('money')?'finance-tax':(cl.contains('home')?'housing-loan':(cl.contains('travel')||cl.contains('transit')?'korea-travel':(cl.contains('desk')?'payroll-career':'general')))));
+  const pMap=cfg.partnerCampaigns||{};
+  const camp=pMap[vKey]||pMap.default;
+  const campUrl=camp?(IS_EN?(camp.urlEn||camp.url):camp.url):'';
+
+  if(campUrl && !isSenior){
+    const partnerBox=make('aside','','sponsor-slot verdict-partner');
+    partnerBox.id='partnerCard';
+    partnerBox.setAttribute('aria-label',IS_EN?'Partner recommendation':'파트너 제휴 안내');
+    const pMeta=make('div','','sp-meta');
+    pMeta.append(
+      make('span',IS_EN?(camp.tagEn||camp.tag||'FEATURED PARTNER · SPONSORED'):(camp.tag||'공식 파트너 · 제휴 안내'),'sp-tag'),
+      make('strong',IS_EN?(camp.titleEn||camp.title):camp.title,'sp-title'),
+      make('span',IS_EN?(camp.subEn||camp.sub||''):(camp.sub||''),'sp-sub')
+    );
+    const pCta=make('a',IS_EN?(camp.ctaEn||camp.cta||'Learn more →'):(camp.cta||'자세히 보기 →'),'sp-cta');
+    pCta.href=campUrl;
+    pCta.target='_blank';
+    pCta.rel='sponsored noopener noreferrer';
+    pCta.onclick=()=>{
+      emitHaruBeacon('partner_click',{tool_id:toolId,param_keys:vKey});
+      const ns=(cfg.counterNamespace||'').trim();
+      if(ns && location.protocol!=='file:' && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname)){
+        hitAbacus(ns,['partner_click_total','pc_'+vKey]);
+      }
+    };
+    partnerBox.append(pMeta,pCta);
+    if(postResTarget)postResTarget.after(partnerBox);
+    else if(preRelTarget)preRelTarget.before(partnerBox);
+  }
+
+  if(!campUrl && !mountedPreRelAd && cfg.sponsorFallback!==false && !isSenior && preRelTarget){
     const copyMap=IS_EN?{
       'ai-finops':['SPONSOR THIS AI FINOPS CALCULATOR','Reach AI engineers comparing GPT-4.1, Claude, Prompt Caching, Agents & Cloud GPU/R2 budgets','Zero-cookie contextual placement · View live traffic DB & media kit'],
       'finance-tax':['SPONSOR THIS KOREA FINANCE CALCULATOR','Reach high-intent expats & investors modeling Korean tax, ISA, pension & banking','Zero-cookie contextual placement · View live traffic DB & media kit'],
@@ -492,31 +549,18 @@ function initMonetizationAndAnalytics(toolId){
       'payroll-career':['급여 · 퇴직금 · 세무 카테고리 스폰서 지면','연봉 실수령·퇴직금·실업급여·3.3% 세금을 정산 중인 직장인·프리랜서 타깃 지면','쿠키 무사용 문맥 타깃 · 실시간 통계 DB 기반 미디어킷 보기'],
       'general':['하루도구 카테고리 스폰서 · 제휴 안내','계산 직후 의사결정 순간에 노출되는 비침습 네이티브 파트너 지면입니다','쿠키 무사용 문맥 타깃 · 실시간 통계 DB 기반 미디어킷 보기']
     };
-    const pMap=cfg.partnerCampaigns||{};
-    const camp=pMap[vKey]||pMap.default;
-    const campUrl=camp?(IS_EN?(camp.urlEn||camp.url):camp.url):'';
-    const [tagTxt,titleTxt,subTxt]=campUrl?[
-      IS_EN?(camp.tagEn||camp.tag||'FEATURED PARTNER · SPONSORED'):(camp.tag||'공식 파트너 · 제휴 안내'),
-      IS_EN?(camp.titleEn||camp.title):camp.title,
-      IS_EN?(camp.subEn||camp.sub||''):(camp.sub||'')
-    ]:(copyMap[vKey]||copyMap.general);
+    const [tagTxt,titleTxt,subTxt]=(copyMap[vKey]||copyMap.general);
     const spBox=make('aside','','sponsor-slot wrap');
-    spBox.setAttribute('aria-label',campUrl?(IS_EN?'Partner recommendation':'파트너 제휴 안내'):(IS_EN?'Sponsorship information':'스폰서 제휴 안내'));
+    spBox.setAttribute('aria-label',IS_EN?'Sponsorship information':'스폰서 제휴 안내');
     const meta=make('div','','sp-meta');
     meta.append(make('span',tagTxt,'sp-tag'),make('strong',titleTxt,'sp-title'),make('span',subTxt,'sp-sub'));
-    const cta=make('a',campUrl?(IS_EN?(camp.ctaEn||camp.cta||'Learn more →'):(camp.cta||'자세히 보기 →')):(IS_EN?'Advertise · Media Kit →':'광고·스폰서 문의 →'),'sp-cta');
-    if(campUrl){
-      cta.href=campUrl;
-      cta.target='_blank';
-      cta.rel='sponsored noopener noreferrer';
-    }else{
-      cta.href=(IS_EN?'../advertise.html?lang=en&cat=':'advertise.html?cat=')+vKey;
-    }
+    const cta=make('a',IS_EN?'Advertise · Media Kit →':'광고·스폰서 문의 →','sp-cta');
+    cta.href=(IS_EN?'../advertise.html?lang=en&cat=':'advertise.html?cat=')+vKey;
     cta.onclick=()=>{
-      emitHaruBeacon(campUrl?'partner_click':'sponsor_click',{tool_id:toolId,param_keys:vKey});
+      emitHaruBeacon('sponsor_click',{tool_id:toolId,param_keys:vKey});
       const ns=(cfg.counterNamespace||'').trim();
       if(ns && location.protocol!=='file:' && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname)){
-        hitAbacus(ns,campUrl?['partner_click_total','pc_'+vKey]:['sponsor_click_total','sp_'+vKey]);
+        hitAbacus(ns,['sponsor_click_total','sp_'+vKey]);
       }
     };
     spBox.append(meta,cta);
@@ -592,6 +636,150 @@ function buildCsvReport(fields,resultPairs){
  });
  for(const [k,val] of resultPairs){out.push([IS_EN?'Result':'계산 결과',k,val]);}
  return '\uFEFF'+out.map(r=>r.map(q).join(',')).join('\r\n')+'\r\n';
+}
+
+function buildEmbedSnippet(fields){
+ const fullUrl=buildDeepLinkUrl(fields);
+ const sep=fullUrl.includes('?')?'&':'?';
+ const embedUrl=fullUrl+sep+'embed=1';
+ const liveUrl=fullUrl+sep+'compare=1#tool';
+ const rawTitle=($('h1')?.textContent||document.title||'Haru Tools').trim();
+ const safeTitle=rawTitle.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const siteName=IS_EN?'Haru Tools':'하루도구';
+ const credit=IS_EN
+   ?('Powered by <a href="'+liveUrl+'" target="_blank" rel="noopener">'+safeTitle+' — '+siteName+'</a>')
+   :('무료 계산기 출처: <a href="'+liveUrl+'" target="_blank" rel="noopener">'+safeTitle+' — '+siteName+' (조건 바꿔 전체 보기)</a>');
+ return '<iframe src="'+embedUrl+'" title="'+safeTitle+'" width="100%" height="720" loading="lazy" style="border:1px solid #dbe1e9;border-radius:16px;background:#fff;max-width:100%" referrerpolicy="no-referrer-when-downgrade"></iframe>\n<p style="font-size:13px;margin:8px 0 0;color:#506079">'+credit+'</p>';
+}
+
+function renderResultCardPng(fields,resultPairs,focusIdx){
+ if(!resultPairs||!resultPairs.length)return;
+ const W=1080,H=1080;
+ const canvas=document.createElement('canvas');
+ canvas.width=W;canvas.height=H;
+ const ctx=canvas.getContext('2d');
+ if(!ctx)return;
+ const cs=getComputedStyle(document.documentElement);
+ const accent=(cs.getPropertyValue('--accent')||'').trim()||'#15654e';
+ const ink=(cs.getPropertyValue('--ink')||'').trim()||'#142b27';
+ const shade=(cs.getPropertyValue('--shade')||'').trim()||'#edf4f1';
+ const paper=(cs.getPropertyValue('--paper')||'').trim()||'#f8fafc';
+ const fontSans='"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif';
+ const rr=(x,y,w,h,r)=>{
+   ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+   ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+ };
+ const trunc=(str,maxW)=>{
+   let s=String(str??'').replace(/\s+/g,' ').trim();
+   if(ctx.measureText(s).width<=maxW)return s;
+   while(s.length>1 && ctx.measureText(s+'…').width>maxW)s=s.slice(0,-1);
+   return s+'…';
+ };
+ const wrapLines=(str,maxW,maxLines)=>{
+   const chars=Array.from(String(str??'').replace(/\s+/g,' ').trim());
+   const lines=[];let cur='';
+   for(const ch of chars){
+     if(ctx.measureText(cur+ch).width>maxW && cur){
+       lines.push(cur.trim());cur=ch===' '?'':ch;
+       if(lines.length===maxLines-1)break;
+     }else{cur+=ch;}
+   }
+   const consumed=lines.join('').length+cur.length;
+   let tail=cur;
+   if(consumed<chars.length){tail=trunc(cur+chars.slice(consumed).join(''),maxW);}
+   if(tail.trim())lines.push(tail.trim());
+   return lines.slice(0,maxLines);
+ };
+
+ ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle=accent;ctx.fillRect(0,0,W,18);
+ ctx.save();
+ ctx.shadowColor='rgba(16,32,48,0.10)';ctx.shadowBlur=32;ctx.shadowOffsetY=12;
+ rr(52,54,976,972,34);ctx.fillStyle='#ffffff';ctx.fill();
+ ctx.restore();
+ rr(52,54,976,972,34);ctx.strokeStyle='#dce3ec';ctx.lineWidth=2;ctx.stroke();
+
+ /* Top badge bar */
+ rr(104,100,260,44,22);ctx.fillStyle=accent;ctx.fill();
+ ctx.fillStyle='#ffffff';ctx.font='800 21px '+fontSans;ctx.textBaseline='middle';
+ ctx.fillText(IS_EN?'HARU TOOLS · 2026–2027':'하루도구 · 2026–2027 검증',126,122);
+ ctx.fillStyle='#5c6b7e';ctx.font='600 21px '+fontSans;ctx.textAlign='right';
+ ctx.fillText(u.today+' · '+(IS_EN?'100% Client-Side':'로그인 없는 브라우저 계산'),976,122);
+ ctx.textAlign='left';
+
+ /* Title */
+ const rawTitle=($('h1')?.textContent||document.title||'Haru Tools').trim();
+ ctx.fillStyle=ink;ctx.font='800 38px '+fontSans;ctx.textBaseline='top';
+ const titleLines=wrapLines(rawTitle,872,2);
+ titleLines.forEach((ln,i)=>ctx.fillText(ln,104,168+i*50));
+
+ /* Focus Hero Card */
+ const fi=resultPairs[focusIdx]?focusIdx:0;
+ const [kLabel,kVal]=resultPairs[fi];
+ const heroY=titleLines.length>1?288:246;
+ const heroH=196;
+ rr(104,heroY,872,heroH,24);ctx.fillStyle=ink;ctx.fill();
+ ctx.fillStyle='#cfe3dc';ctx.font='600 23px '+fontSans;ctx.textBaseline='top';
+ ctx.fillText(trunc(kLabel,812),138,heroY+28);
+ let valSize=46;
+ ctx.font='800 '+valSize+'px '+fontSans;
+ while(valSize>28 && ctx.measureText(kVal).width>812*1.85){valSize-=3;ctx.font='800 '+valSize+'px '+fontSans;}
+ const valLines=wrapLines(kVal,812,2);
+ ctx.fillStyle='#b2f2d1';
+ valLines.forEach((ln,i)=>ctx.fillText(ln,138,heroY+72+i*(valSize+10)));
+
+ /* Secondary result rows */
+ const others=resultPairs.filter((_,idx)=>idx!==fi).slice(0,4);
+ let rowY=heroY+heroH+32;
+ const rowStep=others.length<=3?88:78;
+ others.forEach(([dt,dd],idx)=>{
+   if(idx>0){
+     ctx.strokeStyle='#e6ecf2';ctx.lineWidth=1.5;
+     ctx.beginPath();ctx.moveTo(104,rowY-12);ctx.lineTo(976,rowY-12);ctx.stroke();
+   }
+   ctx.fillStyle='#596a7e';ctx.font='600 21px '+fontSans;ctx.textBaseline='top';
+   ctx.fillText(trunc(dt,872),104,rowY);
+   ctx.fillStyle=ink;ctx.font='700 24px '+fontSans;
+   ctx.fillText(trunc(dd,872),104,rowY+30);
+   rowY+=rowStep;
+ });
+
+ /* Compact input snapshot pill box */
+ const inChips=[];
+ fields.slice(0,4).forEach(f=>{
+   const lbl=(f.closest('label')?.childNodes[0]?.textContent||'').trim().split('(')[0].trim();
+   const unit=f.parentElement?.querySelector('small')?.textContent?.trim()||'';
+   const val=f.tagName==='SELECT'?(f.options[f.selectedIndex]?.textContent||f.value).trim().slice(0,18):(f.value+(unit?' '+unit:''));
+   if(lbl)inChips.push(lbl+': '+val);
+ });
+ if(inChips.length){
+   rr(104,864,872,58,14);ctx.fillStyle=paper;ctx.fill();
+   ctx.strokeStyle='#e1e8ef';ctx.lineWidth=1;ctx.stroke();
+   ctx.fillStyle='#4a5b6e';ctx.font='600 19px '+fontSans;ctx.textBaseline='middle';
+   ctx.fillText(trunc((IS_EN?'Inputs · ':'입력 조건 · ')+inChips.join('  |  '),836),122,893);
+ }
+
+ /* Footer attribution */
+ const slug=(location.pathname.split('/').pop()||'haru-tool').replace(/\.html$/,'');
+ const shortUrl='minstar.github.io/haru-tools/'+(IS_EN?'en/':'')+slug+'.html';
+ ctx.fillStyle=accent;ctx.font='700 21px ui-monospace,Consolas,monospace';ctx.textBaseline='middle';
+ ctx.fillText(shortUrl,104,970);
+ ctx.fillStyle='#64748b';ctx.font='600 20px '+fontSans;ctx.textAlign='right';
+ ctx.fillText(IS_EN?'Re-calculate live at Haru Tools':'하루도구에서 내 조건으로 바로 재계산',976,970);
+ ctx.textAlign='left';
+
+ const fname=slug+'-haru-card.png';
+ if(canvas.toBlob){
+   canvas.toBlob(blob=>{
+     if(!blob)return;
+     const a=document.createElement('a');
+     a.download=fname;a.href=URL.createObjectURL(blob);a.click();
+     setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+   },'image/png');
+ }else{
+   const a=document.createElement('a');
+   a.download=fname;a.href=canvas.toDataURL('image/png');a.click();
+ }
 }
 
 function applyFieldQueryValue(field,rawVal){
@@ -1013,6 +1201,44 @@ function enhance(config) {
    };
    actionsBox.append(csvBtn);
  }
+ if(actionsBox && !$('#saveCardPng')){
+   const pngBtn=make('button',I18N.pngBtn,'pill');
+   pngBtn.id='saveCardPng';pngBtn.type='button';pngBtn.title=I18N.pngTitle;
+   pngBtn.onclick=()=>{
+     renderResultCardPng(fields,content(),focus);
+     say(I18N.toastPng);
+     trackEvent('export_png',{tool_id:id,lang:IS_EN?'en':'ko'});
+     emitHaruBeacon('export_png',{tool_id:id});
+   };
+   actionsBox.append(pngBtn);
+ }
+ if(actionsBox && !IS_EMBED && !document.body.classList.contains('senior') && !$('#copyEmbed')){
+   const embBtn=make('button',I18N.embedBtn,'pill');
+   embBtn.id='copyEmbed';embBtn.type='button';embBtn.title=I18N.embedTitle;
+   embBtn.onclick=async()=>{
+     const snip=buildEmbedSnippet(fields);
+     try{await navigator.clipboard.writeText(snip);say(I18N.toastEmbed);trackEvent('copy_embed',{tool_id:id,lang:IS_EN?'en':'ko'});emitHaruBeacon('copy_embed',{tool_id:id});}
+     catch{prompt(IS_EN?'Embed HTML':'위젯 HTML 코드',snip)}
+   };
+   actionsBox.append(embBtn);
+ }
+ let embedCreditLink=null;
+ const postEmbedHeight=()=>{
+   if(!IS_EMBED||!window.parent||window.parent===window)return;
+   const slug=(location.pathname.split('/').pop()||'haru-tool').replace(/\.html$/,'');
+   try{window.parent.postMessage({type:'haru-embed-resize',slug,height:Math.ceil(document.documentElement.scrollHeight)},'*');}catch{}
+ };
+ if(IS_EMBED && !$('#embedCredit')){
+   const ec=make('div','','embed-credit');ec.id='embedCredit';
+   const lbl=make('span',IS_EN?'Free interactive widget powered by Haru Tools':'하루도구 무료 인터랙티브 계산기 위젯');
+   embedCreditLink=make('a',IS_EN?'Open full calculator & reference tables →':'전체 화면·해설표로 열기 →');
+   embedCreditLink.id='embedCreditLink';embedCreditLink.target='_blank';embedCreditLink.rel='noopener';
+   ec.append(lbl,embedCreditLink);
+   const toolSec=$('#tool');
+   if(toolSec)toolSec.after(ec); else document.body.append(ec);
+   if(typeof ResizeObserver==='function'){new ResizeObserver(postEmbedHeight).observe(document.body);}
+   window.addEventListener('load',postEmbedHeight);
+ }
 
  /* Auto-synced interactive range sliders on numeric inputs (1-drag live scenario tuning) */
  const sliderPairs=[];
@@ -1174,7 +1400,7 @@ function enhance(config) {
   const result=content(),ok=!!result.length&&!/확인할 항목|입력 확인|조건 확인|다시 입력|입력 오류|사용 방식 확인|시간표 다시 보기|날짜 확인|일자 확인|일정 확인|길이 확인|열차 시각 확인|시간 조정|Check input|Invalid|Review/i.test(result[0][0]);
   extras(ok,result);
   if(snap)snap.disabled=!ok;
-  for(const btn of [$('#copy'),$('#showcard'),$('#shareLink'),$('#copyMd'),$('#exportCsv')])if(btn)btn.disabled=!ok;
+  for(const btn of [$('#copy'),$('#showcard'),$('#shareLink'),$('#copyMd'),$('#exportCsv'),$('#saveCardPng'),$('#copyEmbed')])if(btn)btn.disabled=!ok;
   demoButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(sample===i)));
   if(ok){
    const n=result[focus]?focus:0;
@@ -1192,6 +1418,11 @@ function enhance(config) {
     const current=$('#compared');current.replaceChildren();
     for(const [a,b] of result){let prev=before.find(t=>t[0]===a);if(prev&&prev[1]!==b)current.append(make('p',a+'   '+prev[1]+'  →  '+b))}
     if(!current.children.length)current.append(make('p',I18N.noDiff));
+  }
+  if(embedCreditLink){
+    const dUrl=buildDeepLinkUrl(fields);
+    embedCreditLink.href=dUrl+(dUrl.includes('?')?'&compare=1#tool':'?compare=1#tool');
+    postEmbedHeight();
   }
  }
  function snapshotCurrent(labelText){

@@ -20,6 +20,13 @@
 - [Korea Inbound Travel Playbook (EN · 14 Tools)](https://minstar.github.io/haru-tools/en/hub-korea-travel.html): Dedicated English travel hub (Korea FX & eSIM, Seoul Climate Card & AREX rules, 2026 VAT Tax Refund, ICN layover, market cards)
 - [Haru Tools English Calculators Hub (54 Tools)](https://minstar.github.io/haru-tools/en/): Dedicated English interactive calculators for Global AI Infra FinOps, Korea Expat Tax/Visa/Finance, and Korea Inbound Travel
 
+## 2026·2027 마스터 조회표 (Pre-Rendered Lookup Tables)
+
+- [2026·2027 연봉 실수령액표 (2,400만~2억 · 34구간)](https://minstar.github.io/haru-tools/table-salary-net-pay.html) · [EN](https://minstar.github.io/haru-tools/en/table-salary-net-pay.html): 4대보험·간이세액표 기반 월 실수령액 전체 구간 및 행별 딥링크
+- [2026·2027 개인사업자 vs 1인 법인 세금·건보료 비교표 (3,000만~5억 · 24구간)](https://minstar.github.io/haru-tools/table-sole-vs-corp.html) · [EN](https://minstar.github.io/haru-tools/en/table-sole-vs-corp.html): 8,400만 실질 전환 권장선·유보금·배당 2,000만 절벽 전체 비교표
+- [2026·2027 주택·아파트 취득세·복비 조견표 (2억~30억 · 25구간)](https://minstar.github.io/haru-tools/table-home-acquisition-tax.html) · [EN](https://minstar.github.io/haru-tools/en/table-home-acquisition-tax.html): 6~9억 사선세율·85㎡ 농특세·12억 생애최초 감면·법정 복비 상한표
+- [2026·2027 LLM API 단가·MCP 컨텍스트 세금·GPU VRAM 손익분기 마스터표](https://minstar.github.io/haru-tools/table-llm-pricing.html) · [EN](https://minstar.github.io/haru-tools/en/table-llm-pricing.html): 8종 모델 100M 청구액·MCP 10~208툴 defer_loading 절감·8B~405B VRAM 표
+
 ## 금융·저축 (26)
 
 - [목돈 나란히 · 같은 목돈으로 예금과 적금 비교](https://minstar.github.io/haru-tools/savings-pair.html) · [EN](https://minstar.github.io/haru-tools/en/savings-pair.html) : 12개월 적금(평잔 13/24)은 대기이자 0%면 예금의 1.85배 금리가 필요하지만, 미납입 대기원금 파킹통장 금리와 과세율(15.4% vs 1.4%)에서 세후 만기액이 역전됩니다. 내 목돈·우대금리 손익분기점을 비교하세요. (파라미터: `dep_org, sav_org, monthly, months, dep_rate, dep_bonus, sav_rate, sav_bonus, wait_rate, tax_rate`)
