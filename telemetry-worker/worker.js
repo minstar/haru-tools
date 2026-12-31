@@ -125,6 +125,8 @@ function classifySurface(pathname) {
   if (pathname.startsWith('/api/v1/')) return 'static_api';
   if (pathname.startsWith('/.well-known/') || pathname.endsWith('openapi.json') || pathname.endsWith('tools.json')) return 'manifest_openapi';
   if (pathname.endsWith('feed.xml') || pathname.endsWith('feed.json') || pathname.endsWith('sitemap.xml')) return 'feed_sitemap';
+  if (/\/widgets\.html$/i.test(pathname)) return 'widgets_hub';
+  if (/\/table-[^/]+\.html$/i.test(pathname)) return 'lookup_table';
   if (pathname.startsWith('/en/')) return 'en_page';
   if (/\/hub-[^/]+\.html$/i.test(pathname)) return 'topic_hub';
   return 'ko_page';
@@ -157,6 +159,7 @@ async function fetchOriginJson(relPath) {
 }
 
 const SLUG_SEARCH_HINTS = {
+  'korea-customs-duty': 'korea 2026 2027 customs import duty vat calculator $150 $200 de minimis us list clearance amazon iherb aliexpress temu cif shipping same day combined arrival pccc uni-pass laptop apparel supplements 해외직구 관부가세 관세 부가세 150달러 200달러 목록통관 합산과세 개인통관고유부호',
   'mcp-context-bloat-cost': 'mcp tool schema context bloat defer_loading dynamic tool search model context protocol top k json schema token tax prompt caching github playwright jira slack finops MCP 툴 스키마 컨텍스트 비대화 동적 검색 토큰 절감',
   'sole-vs-corp-tax': 'korea 2026 2027 sole proprietorship freelancer vs 1-person corporation corporate tax 9.9% comprehensive income tax nhis 8.01% ceo salary dividend 20m cliff cpa fee retained earnings 개인사업자 프리랜서 1인 법인 세금 건보료 손익분기 법인전환',
   'vram-selfhost-breakeven': 'llm vram calculator gpu self hosting vs api break even h100 b200 a100 l40s fp8 int4 awq gguf kv cache context length concurrent sequences moe deepseek qwen llama open weights finops LLM VRAM 셀프호스팅 GPU 손익분기',
@@ -185,7 +188,7 @@ const SLUG_SEARCH_HINTS = {
 const MCP_TOOLS = [
   {
     name: 'search_calculators',
-    description: 'Search 137 KO + 54 EN (191) interactive calculators + 7 bilingual Playbook Hubs across Global AI/LLM Infra FinOps (MCP tool schema context bloat vs defer_loading, LLM VRAM & GPU self-hosting break-even, RL post-training GRPO rollout & tool-wait cost, AI agent over-reflection token waste, Realtime Voice & Reasoning API cost, GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3, $20/$200 plan vs BYOK API, prompt caching, multi-step agent search cost), Korea Business & Expat Tax/Visa (Sole Prop vs 1-Person Corp tax & NHIS break-even, 19% Expat Flat Tax 20.9% vs progressive break-even, F-2-7 Visa Points 80-pt calculator), Korean Year-End Tax Refund, Gift Tax Marriage 300M, ETF Dividend DRIP Compounding (ISA 9.9% vs 15.4%), & Mortgage Stress DSR, NPS Early (-30%) vs Delayed (+36%) Pension & Car Acquisition Tax/Installment, Korean Cheongyak & Housing (2027 Cheongyak safety margin & Stress DSR 3, 1-home upgrade tax, acquisition tax, Jeonse vs Wolse, brokerage fee), Retirement & Personal Finance, Korean Payroll & Labor (minimum wage & Juhyu, 6+6 parental leave, net salary, severance), and Korea Inbound Travel (FX & eSIM vs roaming, Climate Card vs T-money, VAT refund).',
+    description: 'Search 138 KO + 55 EN (193) interactive calculators + 7 bilingual Playbook Hubs + 16 Master Lookup Tables across Global AI/LLM Infra FinOps (MCP tool schema context bloat vs defer_loading, LLM VRAM & GPU self-hosting break-even, RL post-training GRPO rollout & tool-wait cost, AI agent over-reflection token waste, Realtime Voice & Reasoning API cost, GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3, $20/$200 plan vs BYOK API, prompt caching, multi-step agent search cost), Korea Customs, Business & Expat Tax/Visa (Korea Customs Import Duty & VAT $150/$200 de minimis, Sole Prop vs 1-Person Corp tax & NHIS break-even, 19% Expat Flat Tax 20.9% vs progressive break-even, F-2-7 Visa Points 80-pt calculator), Korean Year-End Tax Refund, Gift Tax Marriage 300M, ETF Dividend DRIP Compounding (ISA 9.9% vs 15.4%), & Mortgage Stress DSR, NPS Early (-30%) vs Delayed (+36%) Pension & Car Acquisition Tax/Installment, Korean Cheongyak & Housing (2027 Cheongyak safety margin & Stress DSR 3, 1-home upgrade tax, acquisition tax, Jeonse vs Wolse, brokerage fee), Retirement & Personal Finance, Korean Payroll & Labor (minimum wage & Juhyu, 6+6 parental leave, net salary, severance), and Korea Inbound Travel (FX & eSIM vs roaming, Climate Card vs T-money, VAT refund).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -238,9 +241,10 @@ async function handleMcpRpc(request, env, ctx, headers) {
     logBotHit(env, ctx, request, det.family, det.name, '/mcp', 'remote_mcp');
     return Response.json({
       name: 'haru-tools-remote-mcp',
-      version: '1.9.0',
-      catalog: '137 KO + 54 EN (191)',
+      version: '2.0.0',
+      catalog: '138 KO + 55 EN (193) + 16 Master Tables',
       playbooks: '7 bilingual Playbook Hubs (4 KO + 3 EN)',
+      widgets: `${ORIGIN_BASE}/widgets.html`,
       transport: 'streamable-http',
       protocolVersions: ['2025-03-26', '2024-11-05'],
       endpoint: new URL('/mcp', request.url).toString(),
@@ -274,7 +278,7 @@ async function handleMcpRpc(request, env, ctx, headers) {
         result: {
           protocolVersion: negotiated,
           capabilities: { tools: {} },
-          serverInfo: { name: 'haru-tools-remote-mcp', version: '1.9.0' },
+          serverInfo: { name: 'haru-tools-remote-mcp', version: '2.0.0' },
           instructions: AGENT_HANDOFF_RULE
         }
       };
@@ -300,8 +304,25 @@ async function handleMcpRpc(request, env, ctx, headers) {
           const pool = [];
           const koList = idx.korean_calculators || idx.calculators?.ko || [];
           const enList = idx.english_calculators || idx.calculators?.en || [];
-          if (lang !== 'en') for (const t of koList) pool.push({ ...t, lang: 'ko' });
-          if (lang !== 'ko') for (const t of enList) pool.push({ ...t, lang: 'en' });
+          const tblList = idx.master_tables || [];
+          if (lang !== 'en') for (const t of koList) pool.push({ ...t, lang: 'ko', entry_type: 'calculator' });
+          if (lang !== 'ko') for (const t of enList) pool.push({ ...t, lang: 'en', entry_type: 'calculator' });
+          for (const tb of tblList) {
+            if (lang === 'all' || tb.lang === lang) {
+              pool.push({
+                slug: tb.slug,
+                lang: tb.lang,
+                entry_type: 'master_table',
+                category: tb.category,
+                title: tb.title,
+                short_name: tb.title,
+                description: tb.description,
+                canonical_url: tb.url,
+                sample_compare_deeplink: `${tb.url}#matrix`,
+                parameters: []
+              });
+            }
+          }
           const tokens = q.split(/\s+/).filter(Boolean);
           const scored = pool.map(item => {
             const hint = SLUG_SEARCH_HINTS[item.slug] || '';
@@ -578,7 +599,12 @@ export default {
             COUNT(CASE WHEN event_type='pageview' AND channel='dark_agent_deeplink' AND is_webdriver=0 THEN 1 END) AS dark_agent_visits,
             COUNT(CASE WHEN event_type='pageview' AND is_webdriver=1 THEN 1 END) AS headless_browser_visits,
             COUNT(CASE WHEN event_type='deeplink_hydrated' THEN 1 END) AS deeplink_hydrations,
-            COUNT(CASE WHEN event_type IN ('copy_markdown','copy_deeplink') THEN 1 END) AS viral_copies,
+            COUNT(CASE WHEN event_type IN ('copy_markdown','copy_deeplink','copy_embed','export_png','export_csv') THEN 1 END) AS viral_copies,
+            COUNT(CASE WHEN event_type='export_png' THEN 1 END) AS png_exports,
+            COUNT(CASE WHEN event_type='copy_embed' THEN 1 END) AS embed_copies,
+            COUNT(CASE WHEN event_type='export_csv' THEN 1 END) AS csv_exports,
+            COUNT(CASE WHEN event_type='partner_click' THEN 1 END) AS partner_clicks,
+            COUNT(CASE WHEN event_type='next_chain_click' THEN 1 END) AS next_chain_clicks,
             COUNT(CASE WHEN event_type='webmcp_execute' THEN 1 END) AS webmcp_calls,
             COUNT(CASE WHEN event_type='pageview' AND lang='en' AND is_webdriver=0 THEN 1 END) AS en_pageviews,
             COUNT(CASE WHEN event_type='ad_filled' AND is_webdriver=0 THEN 1 END) AS ad_filled_views,
@@ -622,7 +648,7 @@ export default {
             COUNT(CASE WHEN event_type='pageview' AND is_webdriver=0 THEN 1 END) AS views,
             COUNT(CASE WHEN event_type='pageview' AND channel IN ('web_ai_agent','dark_agent_deeplink') AND is_webdriver=0 THEN 1 END) AS ai_views,
             COUNT(CASE WHEN event_type='deeplink_hydrated' THEN 1 END) AS deeplinks,
-            COUNT(CASE WHEN event_type IN ('copy_markdown','copy_deeplink') THEN 1 END) AS copies
+            COUNT(CASE WHEN event_type IN ('copy_markdown','copy_deeplink','copy_embed','export_png','export_csv') THEN 1 END) AS copies
           FROM client_events WHERE day >= ? ${cleanIpClause}
           GROUP BY slug, lang ORDER BY ai_views DESC, views DESC LIMIT 25
         `).bind(sinceDate, sinceDate).all(),
@@ -695,8 +721,8 @@ export default {
     // Root health & service discovery manifest on *.workers.dev
     return Response.json({
       service: 'haru-tools-telemetry-and-mcp-gateway',
-      version: '1.9.0',
-      catalog: '137 KO + 54 EN (191)',
+      version: '2.0.0',
+      catalog: '138 KO + 55 EN (193) + 16 Master Tables',
       playbooks: '7 bilingual Playbook Hubs (4 KO + 3 EN)',
       status: 'healthy',
       endpoints: [

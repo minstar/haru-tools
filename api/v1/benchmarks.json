@@ -600,7 +600,7 @@
                            {
                              "slug": "ai-plan-vs-api",
                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/ai-plan-vs-api.json",
-                             "title_ko": "AI 월 정액 구독(·) vs 프롬프트 캐시 API 종량제 손익분기 계산기 · 하루도구",
+                             "title_ko": "AI 월 정액 구독($20·$200) vs 프롬프트 캐시 API 종량제 손익분기 계산기 · 하루도구",
                              "canonical_url": "https://minstar.github.io/haru-tools/ai-plan-vs-api.html",
                              "deeplink_template": "https://minstar.github.io/haru-tools/ai-plan-vs-api.html?sub_price_usd={sub_price_usd}&active_days={active_days}&tasks_per_day={tasks_per_day}&in_tokens_task={in_tokens_task}&out_tokens_task={out_tokens_task}&in_rate={in_rate}&out_rate={out_rate}&cache_hit_pct={cache_hit_pct}&compare=1#tool",
                              "sample_deeplink": "https://minstar.github.io/haru-tools/ai-plan-vs-api.html?sub_price_usd=200&active_days=22&tasks_per_day=18&in_tokens_task=65000&out_tokens_task=4500&in_rate=3.0&out_rate=15.0&cache_hit_pct=75&compare=1#tool",
@@ -713,6 +713,8 @@
             "topic_hub_url": "https://minstar.github.io/haru-tools/hub-korea-travel.html",
             "en_hub_url": "https://minstar.github.io/haru-tools/en/hub-korea-travel.html",
             "deeplink_templates": {
+                          "korea-customs-duty": "https://minstar.github.io/haru-tools/korea-customs-duty.html?origin_mode={origin_mode}&item_duty_pct={item_duty_pct}&item_price_usd={item_price_usd}&intl_ship_usd={intl_ship_usd}&same_day_other_usd={same_day_other_usd}&customs_fx_krw={customs_fx_krw}&compare=1#tool",
+                          "korea-customs-duty_en": "https://minstar.github.io/haru-tools/en/korea-customs-duty.html?origin_mode={origin_mode}&item_duty_pct={item_duty_pct}&item_price_usd={item_price_usd}&intl_ship_usd={intl_ship_usd}&same_day_other_usd={same_day_other_usd}&customs_fx_krw={customs_fx_krw}&compare=1#tool",
                           "korea-esim-exchange": "https://minstar.github.io/haru-tools/korea-esim-exchange.html?trip_days={trip_days}&cash_budget_krw={cash_budget_krw}&airport_spread_pct={airport_spread_pct}&city_spread_pct={city_spread_pct}&atm_withdrawals={atm_withdrawals}&roaming_day_krw={roaming_day_krw}&esim_total_krw={esim_total_krw}&compare=1#tool",
                           "korea-esim-exchange_en": "https://minstar.github.io/haru-tools/en/korea-esim-exchange.html?trip_days={trip_days}&cash_budget_krw={cash_budget_krw}&airport_spread_pct={airport_spread_pct}&city_spread_pct={city_spread_pct}&atm_withdrawals={atm_withdrawals}&roaming_day_krw={roaming_day_krw}&esim_total_krw={esim_total_krw}&compare=1#tool",
                           "korea-transit-pass": "https://minstar.github.io/haru-tools/korea-transit-pass.html?pass_days={pass_days}&rides_per_day={rides_per_day}&base_fare={base_fare}&card_cost={card_cost}&arex_dir={arex_dir}&excluded_rides={excluded_rides}&compare=1#tool",
@@ -733,6 +735,18 @@
                           "jagalchi-bill-split_en": "https://minstar.github.io/haru-tools/en/jagalchi-bill-split.html?price_unit={price_unit}&quoted_price={quoted_price}&weight_g={weight_g}&group_size={group_size}&table_fee_pp={table_fee_pp}&cook_fee={cook_fee}&other_fee={other_fee}&compare=1#tool"
                         },
             "recommended_calculators": [
+                            {
+                              "slug": "korea-customs-duty",
+                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/korea-customs-duty.json",
+                              "title_ko": "2026·2027 해외직구 관부가세·$150/$200 면세한도·합산과세 계산기 · 하루도구",
+                              "canonical_url": "https://minstar.github.io/haru-tools/korea-customs-duty.html",
+                              "deeplink_template": "https://minstar.github.io/haru-tools/korea-customs-duty.html?origin_mode={origin_mode}&item_duty_pct={item_duty_pct}&item_price_usd={item_price_usd}&intl_ship_usd={intl_ship_usd}&same_day_other_usd={same_day_other_usd}&customs_fx_krw={customs_fx_krw}&compare=1#tool",
+                              "sample_deeplink": "https://minstar.github.io/haru-tools/korea-customs-duty.html?origin_mode=0&item_duty_pct=13&item_price_usd=240&intl_ship_usd=18&same_day_other_usd=0&customs_fx_krw=1380&compare=1#tool",
+                              "title_en": "2026–2027 South Korea Customs Import Duty, VAT & $150/$200 De Minimis Calculator · Haru Tools",
+                              "en_canonical_url": "https://minstar.github.io/haru-tools/en/korea-customs-duty.html",
+                              "en_deeplink_template": "https://minstar.github.io/haru-tools/en/korea-customs-duty.html?origin_mode={origin_mode}&item_duty_pct={item_duty_pct}&item_price_usd={item_price_usd}&intl_ship_usd={intl_ship_usd}&same_day_other_usd={same_day_other_usd}&customs_fx_krw={customs_fx_krw}&compare=1#tool",
+                              "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/korea-customs-duty.html?origin_mode=0&item_duty_pct=13&item_price_usd=240&intl_ship_usd=18&same_day_other_usd=0&customs_fx_krw=1380&compare=1#tool"
+                            },
                             {
                               "slug": "korea-esim-exchange",
                               "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/korea-esim-exchange.json",

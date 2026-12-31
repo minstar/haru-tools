@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.minstar/haru-tools",
   "title": "Haru Tools Calculators & 2026-2027 Benchmarks",
-  "description": "Search 137 KO + 54 EN calculators, 2026-2027 AI FinOps/Korea benchmarks & pre-filled deep-links.",
-  "version": "1.9.0",
+  "description": "Search 138 KO + 55 EN calculators, 16 master tables, 2026-2027 benchmarks & pre-filled deep-links.",
+  "version": "2.0.0",
   "websiteUrl": "https://minstar.github.io/haru-tools/",
   "icons": [
     {
@@ -42,9 +42,10 @@
         }
       },
       "catalog": {
-        "koreanCalculators": 137,
-        "englishCalculators": 54,
-        "totalCalculators": 191,
+        "koreanCalculators": 138,
+        "englishCalculators": 55,
+        "totalCalculators": 193,
+        "masterTables": 16,
         "agentSkills": 3,
         "verifiedAt": "2026-12-31"
       },
@@ -56,6 +57,7 @@
       "resources": [
         "haru://benchmarks/2026",
         "haru://catalog/summary",
+        "haru://tables/2026",
         "haru://llms/en",
         "haru://llms/ko"
       ],

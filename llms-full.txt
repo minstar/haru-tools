@@ -1,7 +1,7 @@
 # 하루도구 (Haru Tools) — 전체 도구 및 URL 파라미터 상세 명세 (llms-full.txt)
 
 기본 주소: https://minstar.github.io/haru-tools/ | 영문 허브: https://minstar.github.io/haru-tools/en/ | 기준 검증일: 2026-12-31
-구성: 한국어 도구 137종 + 영문 트윈 도구 54종 + 토픽 허브 4종
+구성: 한국어 도구 138종 + 영문 트윈 도구 55종 + 토픽 허브 4종
 딥링크 공통 옵션: 쿼리에 &compare=1 추가 시 기본 예시 결과와 전달된 조건의 차이를 즉시 비교 표시합니다.
 
 ## 금융·저축 (26)
@@ -1368,7 +1368,7 @@
   - `travel_min` (number, 단위: 분, 기본값: `45`): 구장까지 편도
   - `entry_seat_min` (number, 단위: 분, 기본값: `30`): 입장과 자리 찾기
 
-## 계절·쇼핑 (6)
+## 계절·쇼핑 (7)
 
 ### [76] 무릎선 — 롱패딩과 무릎 사이
 - KO URL: https://minstar.github.io/haru-tools/coat-length.html
@@ -1454,6 +1454,20 @@
   - `new_rise_cm` (number, 단위: cm, 기본값: `29`): 후보 앞밑위
   - `base_waist_cm` (number, 단위: cm, 기본값: `37`): 기준 허리 단면
   - `new_waist_cm` (number, 단위: cm, 기본값: `37`): 후보 허리 단면
+
+### [138] 해외직구 관부가세·합산과세 — $150/$200 면세 판정 · 품목별 관세(0~20%)+부가세 10%
+- KO URL: https://minstar.github.io/haru-tools/korea-customs-duty.html | EN URL: https://minstar.github.io/haru-tools/en/korea-customs-duty.html
+- Deep-Link Template: origin_mode={origin_mode}&item_duty_pct={item_duty_pct}&item_price_usd={item_price_usd}&intl_ship_usd={intl_ship_usd}&same_day_other_usd={same_day_other_usd}&customs_fx_krw={customs_fx_krw}
+- 해결 질문: 2026·2027 해외직구 관부가세 · $150/$200 면세한도 · 합산과세 계산기
+- 설명: 미국 목록통관 $200·중국/일본/유럽 $150 면세한도와 합산과세 여부를 자동 판정하고, 초과 시 물품가+국제배송비(CIF) 기준 품목별 관세(0%·8%·13%·20%)와 부가세 10% 총 납부액을 계산합니다. 의류 $240+운임 $18 기준 총 관부가세 86,510원.
+- 기본 예시 계산 요약: 관부가세 판정 & 총 납부세액: 과세 대상 ($40 초과) · 총 86,510원 납부 (관세 46,280원 + 부가세 40,230원) | 면세한도 판정 금액 vs 기준 한도: $240 vs 면세한도 $200 (물품가 기준 · 국제운임 $18은 면세 판정 제외) | CIF 과세가격 (물품가+국제운임 환산): 356,040원 ($258 × 1,380원/USD · 과세 전환 시 국제운임 포함) | 관세 · 부가가치세(10%) 세부 내역: 관세 46,280원 (13%) + 부가세 40,230원 ((과세가격+관세)×10% · 실효 24.3%)
+- 입력 파라미터:
+  - `origin_mode` (select, 기본값: `0`, 선택값: 0=미국 발송 · 목록통관 품목 ($200 면세 · 의류·신발·전자기기 등), 1=중국(알리·테무)·일본·유럽·기타 국가 ($150 면세), 2=미국 발송 · 일반통관 품목 ($150 면세 · 건강기능식품·의약품·식품)): 발송국 · 통관 방식 (면세한도)
+  - `item_duty_pct` (select, 기본값: `13`, 선택값: 13=의류 · 신발 · 패션잡화 (관세 13% · 복합 실효 24.3%), 8=가방 · 지갑 · 화장품 · 건기식 · 소형가전 · 완구 (관세 8% · 복합 18.8%), 0=노트북 · 스마트폰 · 태블릿 · PC부품 (ITA 무관세 0% · 부가세 10%만), 20=고세율 특수품목 · 향수(60mL 초과 등) (관세 20% · 복합 32.0%)): 품목 카테고리 (간이·기본 관세율)
+  - `item_price_usd` (number, 단위: USD, 기본값: `240`): 물품 결제금액 (+현지세금·현지배송비)
+  - `intl_ship_usd` (number, 단위: USD, 기본값: `18`): 국제 배송비 · 배대지 운임 (CIF 산입)
+  - `same_day_other_usd` (number, 단위: USD, 기본값: `0`): 같은 날 입항 타 직구 주문액 (합산과세)
+  - `customs_fx_krw` (number, 단위: 원/USD, 기본값: `1380`): 관세청 주간 고시 과세환율
 
 ## 일·학습 (14)
 
@@ -1779,7 +1793,7 @@
 ### [117] 구독 대 API 손익분기표 — AI 코딩·검색 에이전트 월 정액($20·$200) vs API 종량제
 - KO URL: https://minstar.github.io/haru-tools/ai-plan-vs-api.html | EN URL: https://minstar.github.io/haru-tools/en/ai-plan-vs-api.html
 - Deep-Link Template: sub_price_usd={sub_price_usd}&active_days={active_days}&tasks_per_day={tasks_per_day}&in_tokens_task={in_tokens_task}&out_tokens_task={out_tokens_task}&in_rate={in_rate}&out_rate={out_rate}&cache_hit_pct={cache_hit_pct}
-- 해결 질문: AI 코딩·검색 에이전트 월 정액(·) vs 캐시 적용 API 손익분기 계산기
+- 해결 질문: AI 코딩·검색 에이전트 월 정액($20·$200) vs 캐시 적용 API 손익분기 계산기
 - 설명: 하루 18건(건당 6.5만 입력·4,500 출력) Sonnet 4 에이전트는 캐시 75% 적용 시 월 API 요금이 $51.83에 그쳐 $200 정액 구독보다 월 $148.17(약 20.7만 원) 저렴하며 하루 70건부터 역전됩니다. 손익분기를 계산하세요.
 - 기본 예시 계산 요약: 월 정액 구독 vs API 종량제 판정: API 종량제가 월 $148.17 유리 (약 207,443원 절약) | 구독 본전 손익분기 작업량: 하루 70건 이상 (월 1,529건 · 미캐시 시 일 35건) | 월간 BYOK API 예상 청구액 (캐시 반영): $51.83 (약 72,557원 · 미적용 시 $103.95) | 에이전트 작업 1건당 API 원가: $0.1309 / 건 (실효 입력 $0.98/1M · 미캐시 $0.2625)
 - 입력 파라미터:

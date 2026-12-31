@@ -208,7 +208,7 @@
   </div>
 </main>
 
-<footer><div class="wrap author"><span><strong>하루도구</strong> 에이전트 트래픽 리서치 대시보드</span><nav aria-label="하단 메뉴"><a href="./">전체 도구 (135)</a><a href="en/">English Hub (52)</a><a href="advertise.html">스폰서 미디어킷</a><a href="llms.txt">llms.txt</a><a href="api/v1/index.json">Static API</a><a href="about.html#privacy">개인정보·쿠키 안내</a></nav></div></footer>
+<footer><div class="wrap author"><span><strong>하루도구</strong> 에이전트 트래픽 리서치 대시보드</span><nav aria-label="하단 메뉴"><a href="./">전체 도구 (138)</a><a href="en/">English Hub (55)</a><a href="widgets.html">무료 위젯</a><a href="advertise.html">스폰서 미디어킷</a><a href="llms.txt">llms.txt</a><a href="api/v1/index.json">Static API</a><a href="about.html#privacy">개인정보·쿠키 안내</a></nav></div></footer>
 <div role="status" id="status" hidden></div>
 
 <script src="site-config.js"></script>
@@ -318,7 +318,7 @@ function buildLocalDataset(days){
   const aiPvs=pvs.filter(x=>['web_ai_agent','dark_agent_deeplink','webmcp_inbrowser'].includes(x.channel));
   const darkPvs=pvs.filter(x=>x.channel==='dark_agent_deeplink');
   const deeps=filtered.filter(x=>x.event_type==='deeplink_hydrated');
-  const copies=filtered.filter(x=>['copy_markdown','copy_deeplink'].includes(x.event_type));
+  const copies=filtered.filter(x=>['copy_markdown','copy_deeplink','copy_embed','export_png','export_csv'].includes(x.event_type));
   const enPvs=pvs.filter(x=>x.lang==='en');
   const bots=filtered.filter(x=>x.event_type==='bot_crawl'||x.is_webdriver);
 
@@ -353,7 +353,7 @@ function buildLocalDataset(days){
       toolMap[tk].deeplinks++;
       if(e.param_keys)paramMap[e.param_keys]=(paramMap[e.param_keys]||0)+1;
     }
-    if(['copy_markdown','copy_deeplink'].includes(e.event_type))toolMap[tk].copies++;
+    if(['copy_markdown','copy_deeplink','copy_embed','export_png','export_csv'].includes(e.event_type))toolMap[tk].copies++;
   }
 
   return {

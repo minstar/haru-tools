@@ -18,7 +18,7 @@ import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
 
 const SERVER_NAME = 'haru-tools-mcp';
-const SERVER_VERSION = '1.9.0';
+const SERVER_VERSION = '2.0.0';
 const DEFAULT_BASE_URL = 'https://minstar.github.io/haru-tools';
 const SUPPORTED_PROTOCOLS = ['2024-11-05', '2025-03-26', '2025-06-18'];
 
@@ -102,7 +102,7 @@ function normalizeCatalog(raw, baseUrl) {
     if (fs.existsSync(enDir)) {
       const files = fs.readdirSync(enDir);
       for (const file of files) {
-        if (!file.endsWith('.html') || file === 'index.html' || file.startsWith('hub-')) continue;
+        if (!file.endsWith('.html') || file === 'index.html' || file === 'widgets.html' || file.startsWith('hub-') || file.startsWith('table-')) continue;
         const slug = file.slice(0, -5);
         if (!enMap.has(slug)) {
           const twin = koTools.find((k) => k.slug === slug);
@@ -127,13 +127,14 @@ function normalizeCatalog(raw, baseUrl) {
   }
 
   return {
-    verifiedAt: raw.verifiedAt || '2026-12-30',
+    verifiedAt: raw.verifiedAt || '2026-12-31',
     site: raw.site || '하루도구 (Haru Tools)',
     baseUrl,
     koTools,
     enTools,
     allTools: [...enTools, ...koTools],
-    topicHubs: Array.isArray(raw.topicHubs) ? raw.topicHubs : []
+    topicHubs: Array.isArray(raw.topicHubs) ? raw.topicHubs : [],
+    masterTables: Array.isArray(raw.masterTables) ? raw.masterTables : []
   };
 }
 
@@ -645,6 +646,7 @@ async function handleGetVerifiedBenchmarks(args = {}) {
         '8.8% temporary lecture/advisory other income deducts 60% statutory expenses; if annual net other income <= 3M KRW (gross <= 7.5M KRW), taxpayers choose between 8.8% final separate tax or May comprehensive filing.'
       ],
       calculators: {
+        soleVsCorpTax: linkFor('sole-vs-corp-tax'),
         expatFlatTaxBreakeven: linkFor('expat-flat-tax-breakeven'),
         koreaF27VisaPoints: linkFor('korea-f27-visa-points'),
         etfDividendCompound: linkFor('etf-dividend-compound'),
@@ -691,6 +693,7 @@ async function handleGetVerifiedBenchmarks(args = {}) {
         'Cloudflare R2 charges $0.015/GB-month after 10 GB free tier (30-day daily peak average), $4.50/1M Class A ops (1M free), $0.36/1M Class B ops (10M free), and $0 egress.'
       ],
       calculators: {
+        mcpContextBloat: linkFor('mcp-context-bloat-cost'),
         vramSelfhostBreakeven: linkFor('vram-selfhost-breakeven'),
         rlPosttrainingCost: linkFor('rl-posttraining-cost'),
         agentOverreflectionWaste: linkFor('agent-overreflection-waste'),
@@ -718,6 +721,7 @@ async function handleGetVerifiedBenchmarks(args = {}) {
         'Instant Store Refund caps: < 1,000,000 KRW per single receipt and <= 5,000,000 KRW cumulative per trip. Airport After-Refund >= 75,000 KRW refund requires mandatory 3F Customs inspection BEFORE checking bags.'
       ],
       calculators: {
+        koreaCustomsDuty: linkFor('korea-customs-duty'),
         climateCardVsTmoney: linkFor('korea-transit-pass'),
         touristVatTaxRefund: linkFor('korea-tax-refund'),
         incheonTransitTourPlanner: linkFor('incheon-transit-window'),
@@ -754,7 +758,7 @@ const TOOL_DEFINITIONS = [
   {
     name: 'search_calculators',
     description:
-      'Search Haru Tools (하루도구) interactive calculators (135 Korean + 52 English = 187 tools + 7 bilingual Playbook Hubs covering Global AI Infra FinOps [LLM VRAM self-hosting, RL GRPO post-training, agent over-reflection waste, Realtime Voice/Reasoning], Korea Expat 19% Flat Tax & F-2-7 Visa Points, Korean Tax/Year-End Refund/Gift Tax/ETF Dividend Compounding/Mortgage DSR, Cheongyak/housing, retirement & NHIS, NPS pension, car tax, finance/100M deposit protection, payroll/minimum wage/parental leave, and South Korea inbound travel) by keyword, topic, or language. Returns matching slugs, parameter schemas, baseline results, and URL deep-link templates (&compare=1#tool).',
+      'Search Haru Tools (하루도구) interactive calculators (138 Korean + 55 English = 193 tools + 7 bilingual Playbook Hubs + 16 Master Lookup Tables covering Global AI Infra FinOps [MCP tool schema context bloat vs defer_loading, LLM VRAM self-hosting, RL GRPO post-training, agent over-reflection waste, Realtime Voice/Reasoning], Korea Customs Import Duty $150/$200, Sole Prop vs 1-Person Corp, Expat 19% Flat Tax & F-2-7 Visa Points, Korean Tax/Year-End Refund/Gift Tax/ETF Dividend Compounding/Mortgage DSR, Cheongyak/housing, retirement & NHIS, NPS pension, car tax, finance/100M deposit protection, payroll/minimum wage/parental leave, and South Korea inbound travel) by keyword, topic, or language. Returns matching slugs, parameter schemas, baseline results, and URL deep-link templates (&compare=1#tool).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -884,9 +888,15 @@ const RESOURCE_DEFINITIONS = [
     mimeType: 'text/plain'
   },
   {
+    uri: 'haru://tables/2026',
+    name: 'Haru Tools 2026-2027 Master Lookup Tables (16 Bilingual Tables & Free Widgets)',
+    description: 'Pre-rendered 2026-2027 Korean & English master lookup tables (Net Salary, Sole vs. Corp, Home Acquisition Tax, Gift Tax 300M, Deposit Interest & ISA, Expat 19% & F-2-7, LLM/MCP/VRAM, Korea VAT Refund & Climate Card) plus Free Embed Widgets gallery.',
+    mimeType: 'application/json'
+  },
+  {
     uri: 'haru://llms/ko',
     name: 'Haru Tools Korean Full Directory Index (llms.txt)',
-    description: 'Korean 135-calculator directory index and parameter list across 13 topics + 7 bilingual Playbook Hubs.',
+    description: 'Korean 138-calculator directory index and parameter list across 13 topics + 7 bilingual Playbook Hubs + 16 Master Lookup Tables.',
     mimeType: 'text/plain'
   }
 ];
@@ -921,6 +931,20 @@ async function handleReadResource(uri) {
     };
     return {
       contents: [{ uri, mimeType: 'application/json', text: JSON.stringify(summary, null, 2) }]
+    };
+  }
+  if (uri === 'haru://tables/2026') {
+    const cat = await loadCatalog();
+    const tablesPayload = {
+      verifiedAt: cat.verifiedAt,
+      baseUrl: cat.baseUrl,
+      count: cat.masterTables.length,
+      widgetsHub: `${cat.baseUrl}/widgets.html`,
+      enWidgetsHub: `${cat.baseUrl}/en/widgets.html`,
+      masterTables: cat.masterTables
+    };
+    return {
+      contents: [{ uri, mimeType: 'application/json', text: JSON.stringify(tablesPayload, null, 2) }]
     };
   }
   if (uri === 'haru://llms/en') {

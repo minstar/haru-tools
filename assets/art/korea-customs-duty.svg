@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" fill="none">
+  <rect width="384" height="340" rx="24" fill="#FCF8F3"/>
+  <circle cx="318" cy="70" r="56" fill="#F5E6D3" opacity="0.7"/>
+  <circle cx="72" cy="276" r="46" fill="#EFE0CE" opacity="0.6"/>
+  <rect x="34" y="54" width="176" height="196" rx="18" fill="#FFFFFF" stroke="#7C3D38" stroke-width="2.5"/>
+  <path d="M34 102h176" stroke="#7C3D38" stroke-width="2"/>
+  <rect x="52" y="70" width="84" height="16" rx="8" fill="#7C3D38"/>
+  <text x="64" y="82" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" fill="#FFFFFF">CIF CUSTOMS</text>
+  <rect x="52" y="122" width="140" height="22" rx="6" fill="#F9EFE2"/>
+  <text x="62" y="137" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#342F33">US List: $200 Free</text>
+  <rect x="52" y="152" width="140" height="22" rx="6" fill="#F9EFE2"/>
+  <text x="62" y="167" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="#342F33">Global: $150 Free</text>
+  <path d="M52 192h140" stroke="#E2D3C2" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="52" y="213" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#7C3D38">Duty (0/8/13%) + VAT 10%</text>
+  <text x="52" y="233" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="800" fill="#342F33">CIF = Item + Ship</text>
+  <rect x="226" y="82" width="124" height="114" rx="16" fill="#7C3D38"/>
+  <path d="M250 116l38-18 38 18v44l-38 18-38-18v-44z" fill="#F9EFE2" stroke="#342F33" stroke-width="2"/>
+  <path d="M250 116l38 18 38-18M288 134v44" stroke="#7C3D38" stroke-width="2"/>
+  <path d="M268 107l38 18" stroke="#D17A42" stroke-width="4" stroke-linecap="round"/>
+  <rect x="218" y="214" width="138" height="68" rx="14" fill="#FFFFFF" stroke="#15654E" stroke-width="2.5"/>
+  <circle cx="242" cy="248" r="14" fill="#E2F3ED"/>
+  <path d="M236 248l4.5 4.5L249 243" stroke="#15654E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="264" y="242" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="800" fill="#15654E">DE MINIMIS</text>
+  <text x="264" y="260" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#342F33">₩0 or Exact Tax</text>
+  <path d="M210 156h16" stroke="#7C3D38" stroke-width="2.5" stroke-dasharray="3 3"/>
+</svg>

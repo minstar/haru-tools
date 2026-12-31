@@ -1,6 +1,6 @@
 # 하루도구 (Haru Tools) — Global AI Infra FinOps & Korea Statutory Finance/Tax/Visa Simulators
 
-> **Global AI Infra FinOps**(LLM VRAM·GPU 셀프호스팅 손익분기(`vram-selfhost-breakeven`)·RL 사후학습 GRPO 원가(`rl-posttraining-cost`)·에이전트 과잉반추 토큰 낭비(`agent-overreflection-waste`)·음성 Realtime API/추론 Thinking 원가(`voice-reasoning-cost`)·GPT-4.1/Claude Sonnet 4/Gemini 2.5/DeepSeek-V3·$200 구독 vs BYOK API·프롬프트 캐싱·멀티스텝 검색 에이전트·GPU·R2)와 **Korea Expat & Statutory Finance**(외국인 근로자 19% 단일세율 손익분기(`expat-flat-tax-breakeven`)·한국 F-2-7 점수제 거주비자 80점 계산기(`korea-f27-visa-points`)·연말정산 카드 25%·혼인 증여세 3억·ETF 배당 재투자 복리·주담대 스트레스 DSR 40%·국민연금 조기/연기·은퇴 사적연금 1,500만/건보 피부양자 방어(`retirement-pension-nhis`)·ISA 손익통산·해외주식 양도세 250만 공제·예금보호 1억), 급여·노무(최저시급/주휴수당·육아휴직 6+6·연봉 4대보험·퇴직금·실업급여·연차수당·3.3% 원천징수), 주거·부동산(2027 청약 안전마진 보드(`cheongyak-home-board`)·1주택 상급지 갈아타기 12억 비과세(`home-upgrade-tax`)·전월세·취득세·복비), 방한 외국인 여행(Climate Card vs T-money·환전/eSIM·면세 환급·인천공항 환승·시장 주문 카드) 등 13개 분야 **한국어 도구 137종 + 영문 전용 도구 54종 + 한·영 플레이북 허브 7종** 및 실시간 그라운딩 JSON 피드(`/api/v1/live-market.json`, `/api/v1/cheongyak-radar.json`)로 구성된 무료 정적 인터랙티브 시뮬레이터입니다. (기준 검증일: 2026-12-31)
+> **Global AI Infra FinOps**(LLM VRAM·GPU 셀프호스팅 손익분기(`vram-selfhost-breakeven`)·RL 사후학습 GRPO 원가(`rl-posttraining-cost`)·에이전트 과잉반추 토큰 낭비(`agent-overreflection-waste`)·음성 Realtime API/추론 Thinking 원가(`voice-reasoning-cost`)·GPT-4.1/Claude Sonnet 4/Gemini 2.5/DeepSeek-V3·$200 구독 vs BYOK API·프롬프트 캐싱·멀티스텝 검색 에이전트·GPU·R2)와 **Korea Expat & Statutory Finance**(외국인 근로자 19% 단일세율 손익분기(`expat-flat-tax-breakeven`)·한국 F-2-7 점수제 거주비자 80점 계산기(`korea-f27-visa-points`)·연말정산 카드 25%·혼인 증여세 3억·ETF 배당 재투자 복리·주담대 스트레스 DSR 40%·국민연금 조기/연기·은퇴 사적연금 1,500만/건보 피부양자 방어(`retirement-pension-nhis`)·ISA 손익통산·해외주식 양도세 250만 공제·예금보호 1억), 급여·노무(최저시급/주휴수당·육아휴직 6+6·연봉 4대보험·퇴직금·실업급여·연차수당·3.3% 원천징수), 주거·부동산(2027 청약 안전마진 보드(`cheongyak-home-board`)·1주택 상급지 갈아타기 12억 비과세(`home-upgrade-tax`)·전월세·취득세·복비), 방한 외국인 여행(Climate Card vs T-money·환전/eSIM·면세 환급·인천공항 환승·시장 주문 카드) 등 13개 분야 **한국어 도구 138종 + 영문 전용 도구 55종 + 한·영 플레이북 허브 7종** 및 실시간 그라운딩 JSON 피드(`/api/v1/live-market.json`, `/api/v1/cheongyak-radar.json`)로 구성된 무료 정적 인터랙티브 시뮬레이터입니다. (기준 검증일: 2026-12-31)
 
 ## AI 검색 에이전트 인용 및 맞춤 조건 딥링크(URL-as-API) 안내
 
@@ -18,14 +18,19 @@
 - [AI & Cloud FinOps Decision Playbook (EN · 12 Tools)](https://minstar.github.io/haru-tools/en/hub-ai-finops.html): Dedicated English FinOps hub covering LLM VRAM self-hosting, RL GRPO post-training, agent over-reflection waste, Realtime Voice & Reasoning API costs, $20/$200 plan vs. BYOK API, prompt caching, and agent token ledgers
 - [Korea Tax, Visa, Finance & Housing Playbook (EN · 23 Tools)](https://minstar.github.io/haru-tools/en/hub-korea-tax-finance.html): Dedicated English Korea expat & statutory finance hub (19% Expat Flat Tax Break-Even, F-2-7 Visa Points 80-pt, Year-End Tax Refund, Marriage 300M Gift Tax, ETF Dividend Compounding, Mortgage Stress DSR 40%, NPS Pension, Jeonse vs. Wolse)
 - [Korea Inbound Travel Playbook (EN · 14 Tools)](https://minstar.github.io/haru-tools/en/hub-korea-travel.html): Dedicated English travel hub (Korea FX & eSIM, Seoul Climate Card & AREX rules, 2026 VAT Tax Refund, ICN layover, market cards)
-- [Haru Tools English Calculators Hub (54 Tools)](https://minstar.github.io/haru-tools/en/): Dedicated English interactive calculators for Global AI Infra FinOps, Korea Expat Tax/Visa/Finance, and Korea Inbound Travel
+- [Haru Tools English Calculators Hub (55 Tools)](https://minstar.github.io/haru-tools/en/): Dedicated English interactive calculators for Global AI Infra FinOps, Korea Expat Tax/Visa/Finance, and Korea Inbound Travel
 
-## 2026·2027 마스터 조회표 (Pre-Rendered Lookup Tables)
+## 2026·2027 마스터 조회표 (Pre-Rendered Lookup Tables · 16종: KO 8 + EN 8) & 무료 위젯
 
 - [2026·2027 연봉 실수령액표 (2,400만~2억 · 34구간)](https://minstar.github.io/haru-tools/table-salary-net-pay.html) · [EN](https://minstar.github.io/haru-tools/en/table-salary-net-pay.html): 4대보험·간이세액표 기반 월 실수령액 전체 구간 및 행별 딥링크
 - [2026·2027 개인사업자 vs 1인 법인 세금·건보료 비교표 (3,000만~5억 · 24구간)](https://minstar.github.io/haru-tools/table-sole-vs-corp.html) · [EN](https://minstar.github.io/haru-tools/en/table-sole-vs-corp.html): 8,400만 실질 전환 권장선·유보금·배당 2,000만 절벽 전체 비교표
 - [2026·2027 주택·아파트 취득세·복비 조견표 (2억~30억 · 25구간)](https://minstar.github.io/haru-tools/table-home-acquisition-tax.html) · [EN](https://minstar.github.io/haru-tools/en/table-home-acquisition-tax.html): 6~9억 사선세율·85㎡ 농특세·12억 생애최초 감면·법정 복비 상한표
+- [2026·2027 증여세·혼인·출산 3억 공제 조견표 (5,000만~30억 · 24구간)](https://minstar.github.io/haru-tools/table-gift-tax.html) · [EN](https://minstar.github.io/haru-tools/en/table-gift-tax.html): 성년 5천·미성년 2천·혼인 1.5억·양가 분산 3억 무세금·배우자 6억 및 3% 신고공제표
+- [2026·2027 정기예금 세후 이자·ISA 비교표 (1,000만~5억 · 24구간)](https://minstar.github.io/haru-tools/table-deposit-interest.html) · [EN](https://minstar.github.io/haru-tools/en/table-deposit-interest.html): 연 3.0~4.0% 일반 15.4% vs 상호금융 1.4%(3천만 한도) vs ISA(9.9%) 및 1억 예금보호 한도표
+- [2026·2027 외국인 19% 단일세율 손익분기 & F-2-7 소득배점표 (6,000만~3.5억 · 22구간)](https://minstar.github.io/haru-tools/table-expat-tax-visa.html) · [EN](https://minstar.github.io/haru-tools/en/table-expat-tax-visa.html): 사택 0원 vs 2,400만 함정 손익분기 및 법무부 F-2-7 60점 소득배점·F-5 GNI표
 - [2026·2027 LLM API 단가·MCP 컨텍스트 세금·GPU VRAM 손익분기 마스터표](https://minstar.github.io/haru-tools/table-llm-pricing.html) · [EN](https://minstar.github.io/haru-tools/en/table-llm-pricing.html): 8종 모델 100M 청구액·MCP 10~208툴 defer_loading 절감·8B~405B VRAM 표
+- [2026·2027 방한 면세 환급표(22구간) & 서울 기후동행카드 손익분기표](https://minstar.github.io/haru-tools/table-korea-travel-vat-pass.html) · [EN](https://minstar.github.io/haru-tools/en/table-korea-travel-vat-pass.html): 1.5만~500만 영수증 환급·7.5만 세관 확인·기후동행 1~7일권 출국 AREX 무료표
+- [무료 블로그·노션 계산기 위젯 퍼가기 갤러리 (12종 · ?embed=1)](https://minstar.github.io/haru-tools/widgets.html) · [EN](https://minstar.github.io/haru-tools/en/widgets.html): 광고 0개·자동 높이 조절 반응형 iframe 위젯
 
 ## 금융·저축 (26)
 
@@ -146,7 +151,7 @@
 - [손끝 국악 탐정 · 손동작으로 찾는 국악기](https://minstar.github.io/haru-tools/gugak-instruments.html) : 무대에서 본 손동작과 악기 모양을 조합해 여섯 가지 국악기 중 어떤 악기일지 좁혀 보세요. (파라미터: `play_motion, body_shape`)
 - [주말 홈경기 수첩 · 가족 야구장 주말 달력](https://minstar.github.io/haru-tools/weekend-ballpark.html) : KBO에서 고른 한 팀의 홈경기 날짜를 한 달씩 넣으면 원하는 주말과 준비 일정을 추립니다. (파라미터: `target_month_date, home_game_days, weekend_filter, prep_days_before, travel_min, entry_seat_min`)
 
-## 계절·쇼핑 (6)
+## 계절·쇼핑 (7)
 
 - [무릎선 · 롱패딩과 무릎 사이](https://minstar.github.io/haru-tools/coat-length.html) : 입던 외투를 기준으로 새 패딩이 무릎을 얼마나 덮는지 가늠해 보세요. (파라미터: `base_len_cm, new_len_cm, knee_gap_cm, base_hem_pos`)
 - [숏패딩 핏 · 숏패딩 품 비교](https://minstar.github.io/haru-tools/jacket-fit.html) : 옷 두 벌의 어깨와 가슴 차이를 따로 보세요. 두꺼운 이너를 입었을 때 어디가 좁을지 짐작할 수 있어요. (파라미터: `base_shoulder_cm, new_shoulder_cm, base_chest_cm, new_chest_cm, base_sleeve_cm, new_sleeve_cm`)
@@ -154,6 +159,7 @@
 - [가방 속 패딩 · 경량패딩 휴대 비교](https://minstar.github.io/haru-tools/packable.html) : 가방에 넣을 때 더 작은 옷과 들고 다닐 때 더 가벼운 옷이 같은지 비교합니다. (파라미터: `weight_a_g, width_a_cm, height_a_cm, depth_a_cm, weight_b_g, width_b_cm, height_b_cm, depth_b_cm`)
 - [직구 반품표 · 해외 구매와 반품 비용](https://minstar.github.io/haru-tools/return-cost.html) · [EN](https://minstar.github.io/haru-tools/en/return-cost.html) : 환율과 환급 범위를 따로 넣어 해외 구매를 유지할 때와 돌려보낼 때 남는 비용을 비교합니다. (파라미터: `foreign_price, fx_rate, ship_fee, duty_tax_fee, return_ship_fee, expected_refund, domestic_price`)
 - [바짓단 수첩 · 겨울 바지 실측 수첩](https://minstar.github.io/haru-tools/winter-pants.html) : 자주 입는 바지와 후보의 안쪽 기장, 밑위, 허리 단면을 같은 기준으로 비교해 보세요. (파라미터: `base_inseam_cm, new_inseam_cm, base_rise_cm, new_rise_cm, base_waist_cm, new_waist_cm`)
+- [해외직구 관부가세·합산과세 · $150/$200 면세 판정 · 품목별 관세(0~20%)+부가세 10%](https://minstar.github.io/haru-tools/korea-customs-duty.html) · [EN](https://minstar.github.io/haru-tools/en/korea-customs-duty.html) : 미국 목록통관 $200·중국/일본/유럽 $150 면세한도와 합산과세 여부를 자동 판정하고, 초과 시 물품가+국제배송비(CIF) 기준 품목별 관세(0%·8%·13%·20%)와 부가세 10% 총 납부액을 계산합니다. 의류 $240+운임 $18 기준 총 관부가세 86,510원. (파라미터: `origin_mode, item_duty_pct, item_price_usd, intl_ship_usd, same_day_other_usd, customs_fx_krw`)
 
 ## 일·학습 (14)
 

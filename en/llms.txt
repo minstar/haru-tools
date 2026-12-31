@@ -1,4 +1,4 @@
-# Haru Tools — Global AI Infra FinOps & Korea Expat/Statutory Finance Calculators (54 EN Tools)
+# Haru Tools — Global AI Infra FinOps & Korea Expat/Statutory Finance Calculators (55 EN Tools)
 
 > Zero-login, browser-local interactive calculators spotlighting **Global AI Infra FinOps** (`vram-selfhost-breakeven`, `rl-posttraining-cost`, `agent-overreflection-waste`, `voice-reasoning-cost`), **Korea Expat & Statutory Finance** (`expat-flat-tax-breakeven`, `korea-f27-visa-points`, Year-End Tax 25%, Gift Tax 300M, ETF DRIP, Stress DSR 40%), and Korea Inbound Travel—with **pre-filled URL query parameter deep-links (`URL-as-API`)** and verified December 2026 pricing & statutory brackets.
 
@@ -14,12 +14,17 @@
 - [Korea Tax, Visa, Finance & Housing Playbook (23 Tools)](https://minstar.github.io/haru-tools/en/hub-korea-tax-finance.html): Step-by-step expat & investor guide for 2026–2027 Korea 19% Expat Flat Tax Break-Even (`expat-flat-tax-breakeven`), F-2-7 Points-Based Resident Visa 80-pt calculator (`korea-f27-visa-points`), Year-End Tax Refund (25% card rule), Marriage 300M Gift Tax, ETF Dividend DRIP Compounding (ISA 9.9% vs. 15.4%), Mortgage Stress DSR 40%, NPS Early vs. Delayed Pension, Car Acquisition Tax, 2027 Cheongyak, Home Acquisition Tax, and Jeonse vs. Wolse.
 - [Korea Inbound Travel Playbook (14 Tools)](https://minstar.github.io/haru-tools/en/hub-korea-travel.html): Step-by-step traveler guide for Korea FX & eSIM vs. roaming, Seoul Climate Card Tourist Pass vs. T-money (including AREX inbound vs. outbound rule), 2026 Tourist VAT Refund step-brackets & 75k Customs rule, Incheon layovers, Seoul Station 3D lockers, and Busan/market order cards.
 
-## 2026–2027 Master Lookup Tables (Pre-Rendered Reference Datasets)
+## 2026–2027 Master Lookup Tables (8 EN Reference Datasets) & Free Embed Widgets
 
 - [2026–2027 Korea Salary Net Pay Table (₩24M–₩200M · 34 Brackets)](https://minstar.github.io/haru-tools/en/table-salary-net-pay.html): Full monthly net take-home pay, 4-insurances & income tax table with per-row calculator deep-links.
 - [2026–2027 Korea Sole Proprietorship vs. 1-Person Corp Tax Table (₩30M–₩500M · 24 Tiers)](https://minstar.github.io/haru-tools/en/table-sole-vs-corp.html): Annual tax + NHIS burden, ₩84M practical incorporation line, CEO cash & retained earnings.
 - [2026–2027 Korea Home Acquisition Tax & Brokerage Cap Table (₩200M–₩3B · 25 Tiers)](https://minstar.github.io/haru-tools/en/table-home-acquisition-tax.html): ₩600M–₩900M sliding scale, >85㎡ surtax, ₩1.2B first-time relief & statutory brokerage caps.
+- [2026–2027 Korea Gift Tax & Marriage ₩300M Exemption Table (₩50M–₩3B · 24 Tiers)](https://minstar.github.io/haru-tools/en/table-gift-tax.html): Adult ₩50M, Minor ₩20M, Marriage ₩150M / Couple Split ₩300M tax-free, Spouse ₩600M & 3% timely credit.
+- [2026–2027 Korea Term Deposit Interest & ISA Tax Table (₩10M–₩500M · 24 Tiers)](https://minstar.github.io/haru-tools/en/table-deposit-interest.html): 3.0%–4.0% Standard 15.4% vs. Mutual 1.4% (₩30M cap) vs. ISA (₩2M free + 9.9%) & ₩100M KDIC limit alerts.
+- [2026–2027 Korea Expat 19% Flat Tax Break-Even & F-2-7 Visa Income Points Table (₩60M–₩350M · 22 Tiers)](https://minstar.github.io/haru-tools/en/table-expat-tax-visa.html): ₩0 vs. ₩24M housing trap break-even paired with MOJ F-2-7 income points (max 60) & F-5 GNI ratios.
 - [2026–2027 LLM API Pricing, MCP Context Tax & GPU VRAM Break-Even Table](https://minstar.github.io/haru-tools/en/table-llm-pricing.html): 8 frontier LLM 100M-token bills, MCP 10–208 tool defer_loading savings & 8B–405B/MoE GPU break-even matrix.
+- [2026–2027 Korea Tourist VAT Refund (22 Tiers) & Seoul Climate Card Break-Even Table](https://minstar.github.io/haru-tools/en/table-korea-travel-vat-pass.html): ₩15k–₩5M receipt brackets, ≥₩75k Customs trigger & 1–7 Day Climate Card free outbound AREX rides.
+- [Free Embeddable Calculator Widgets Gallery (12 Flagship Tools · ?embed=1)](https://minstar.github.io/haru-tools/en/widgets.html): Ad-free, zero-cookie auto-resizing iframe widgets for blogs, Notion & technical docs.
 
 ## AI & Cloud FinOps Calculators (13)
 
@@ -193,7 +198,7 @@
 - Baseline Output: Upfront Cash & Monthly Loan Payment: Upfront 15,280,902 KRW · 693,600 KRW/mo (48 mo · All-in 48,573,702 KRW) | Net Car Acquisition Tax (After Relief): 2,672,720 KRW (Tax base 38,181,818 KRW × 7% · Relief 0 KRW) | Total Registration Costs (Tax + Bond + Fees): 3,280,902 KRW (Tax 2,672,720 + Bond 458,182 + Fees 150,000 KRW)
 - Query Parameters: `vehicle_price, car_type, bond_discount_pct, down_payment, loan_rate_pct, loan_months, extra_reg_fee`
 
-## Living, Renting & Shopping in Korea Calculators (26)
+## Living, Renting & Shopping in Korea Calculators (27)
 
 ### [Korea Lump-Sum Fixed Deposit vs. Monthly Installment Savings Calculator · 13/24 Rule, Parking Yield & 1.4% Tax | Haru Tools](https://minstar.github.io/haru-tools/en/savings-pair.html)
 - Deep-Link Template: `dep_org={dep_org}&sav_org={sav_org}&monthly={monthly}&months={months}&dep_rate={dep_rate}&dep_bonus={dep_bonus}&sav_rate={sav_rate}&sav_bonus={sav_bonus}&wait_rate={wait_rate}&tax_rate={tax_rate}`
@@ -350,3 +355,9 @@
 - Solves: At 150M KRW annual net profit in Korea (60M KRW CEO salary, 30% dividend, 3M KRW extra CPA fee), a sole proprietorship pays 51.10M KRW (34.1%) in income tax, NHIS (8.01%), and NPS—while a 1-person corporation pays 29.26M KRW (19.5%), saving 21.83M KRW/yr (42.7%) with practical incorporation threshold at 84M KRW.
 - Baseline Output: Better Entity & Annual Total Savings: 1-Person Corp saves 21,833,562 KRW/yr (42.7% lower burden · practical threshold 84M+ KRW) | Sole Prop Annual Total Burden (Tax + NHIS + NPS): 51,098,339 KRW (34.1% eff. · Tax 32,419,739 + NHIS 12,015,000 + NPS 6,663,600) | 1-Person Corp Total Burden (Taxes + Ins. + CPA): 29,264,777 KRW (19.5% eff. · Corp 8,107,803 + Salary/Div 7,779,820 + Ins. 10,377,154 + CPA 3,000,000)
 - Query Parameters: `annual_net_profit, ceo_salary_yr, dividend_payout_pct, personal_deduction_krw, corp_cpa_fee_yr, biz_tax_credit_pct, sole_nhis_mode`
+
+### [2026–2027 South Korea Customs Import Duty, VAT & $150/$200 De Minimis Calculator · Haru Tools](https://minstar.github.io/haru-tools/en/korea-customs-duty.html)
+- Deep-Link Template: `origin_mode={origin_mode}&item_duty_pct={item_duty_pct}&item_price_usd={item_price_usd}&intl_ship_usd={intl_ship_usd}&same_day_other_usd={same_day_other_usd}&customs_fx_krw={customs_fx_krw}`
+- Solves: Auto-check South Korea $200 US list-clearance and $150 rest-of-world de minimis duty thresholds, same-day arrival combined taxation, and exact CIF customs duty (0%/8%/13%/20%) plus 10% import VAT. $240 US apparel + $18 shipping owes ₩86,510 total tax.
+- Baseline Output: Customs Verdict & Total Tax Due: Taxable (+$40 over cap) · ₩86,510 total (Duty ₩46,280 + VAT ₩40,230) | De Minimis Check vs. Statutory Cap: $240 vs. $200 cap (item value check; $18 intl freight excluded from cap test) | Taxable CIF Value (Item + Intl Freight): ₩356,040 ($258 × ₩1,380/USD · intl shipping included once taxable)
+- Query Parameters: `origin_mode, item_duty_pct, item_price_usd, intl_ship_usd, same_day_other_usd, customs_fx_krw`

@@ -5,7 +5,11 @@
 <url><loc>https://minstar.github.io/haru-tools/hub-finance-tax.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
 <url><loc>https://minstar.github.io/haru-tools/hub-housing-living.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
 <url><loc>https://minstar.github.io/haru-tools/hub-korea-travel.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
+<url><loc>https://minstar.github.io/haru-tools/table-deposit-interest.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
+<url><loc>https://minstar.github.io/haru-tools/table-expat-tax-visa.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
+<url><loc>https://minstar.github.io/haru-tools/table-gift-tax.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
 <url><loc>https://minstar.github.io/haru-tools/table-home-acquisition-tax.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
+<url><loc>https://minstar.github.io/haru-tools/table-korea-travel-vat-pass.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
 <url><loc>https://minstar.github.io/haru-tools/table-llm-pricing.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
 <url><loc>https://minstar.github.io/haru-tools/table-salary-net-pay.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
 <url><loc>https://minstar.github.io/haru-tools/table-sole-vs-corp.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
@@ -13,7 +17,11 @@
 <url><loc>https://minstar.github.io/haru-tools/en/hub-ai-finops.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
 <url><loc>https://minstar.github.io/haru-tools/en/hub-korea-tax-finance.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
 <url><loc>https://minstar.github.io/haru-tools/en/hub-korea-travel.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
+<url><loc>https://minstar.github.io/haru-tools/en/table-deposit-interest.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
+<url><loc>https://minstar.github.io/haru-tools/en/table-expat-tax-visa.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
+<url><loc>https://minstar.github.io/haru-tools/en/table-gift-tax.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
 <url><loc>https://minstar.github.io/haru-tools/en/table-home-acquisition-tax.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
+<url><loc>https://minstar.github.io/haru-tools/en/table-korea-travel-vat-pass.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
 <url><loc>https://minstar.github.io/haru-tools/en/table-llm-pricing.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
 <url><loc>https://minstar.github.io/haru-tools/en/table-salary-net-pay.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
 <url><loc>https://minstar.github.io/haru-tools/en/table-sole-vs-corp.html</loc><lastmod>2026-12-31</lastmod><priority>0.95</priority></url>
@@ -154,6 +162,7 @@
 <url><loc>https://minstar.github.io/haru-tools/korea-f27-visa-points.html</loc><lastmod>2026-12-31</lastmod><priority>0.9</priority></url>
 <url><loc>https://minstar.github.io/haru-tools/mcp-context-bloat-cost.html</loc><lastmod>2026-12-31</lastmod><priority>0.9</priority></url>
 <url><loc>https://minstar.github.io/haru-tools/sole-vs-corp-tax.html</loc><lastmod>2026-12-31</lastmod><priority>0.9</priority></url>
+<url><loc>https://minstar.github.io/haru-tools/korea-customs-duty.html</loc><lastmod>2026-12-31</lastmod><priority>0.75</priority></url>
 <url><loc>https://minstar.github.io/haru-tools/en/savings-pair.html</loc><lastmod>2026-12-31</lastmod><priority>0.9</priority></url>
 <url><loc>https://minstar.github.io/haru-tools/en/seoul-home-fee.html</loc><lastmod>2026-12-31</lastmod><priority>0.9</priority></url>
 <url><loc>https://minstar.github.io/haru-tools/en/rent-exchange.html</loc><lastmod>2026-12-31</lastmod><priority>0.9</priority></url>
@@ -208,6 +217,9 @@
 <url><loc>https://minstar.github.io/haru-tools/en/korea-f27-visa-points.html</loc><lastmod>2026-12-31</lastmod><priority>0.9</priority></url>
 <url><loc>https://minstar.github.io/haru-tools/en/mcp-context-bloat-cost.html</loc><lastmod>2026-12-31</lastmod><priority>0.9</priority></url>
 <url><loc>https://minstar.github.io/haru-tools/en/sole-vs-corp-tax.html</loc><lastmod>2026-12-31</lastmod><priority>0.9</priority></url>
+<url><loc>https://minstar.github.io/haru-tools/en/korea-customs-duty.html</loc><lastmod>2026-12-31</lastmod><priority>0.8</priority></url>
 <url><loc>https://minstar.github.io/haru-tools/about.html</loc><lastmod>2026-12-31</lastmod><priority>0.5</priority></url>
 <url><loc>https://minstar.github.io/haru-tools/advertise.html</loc><lastmod>2026-12-31</lastmod><priority>0.5</priority></url>
+<url><loc>https://minstar.github.io/haru-tools/widgets.html</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+<url><loc>https://minstar.github.io/haru-tools/en/widgets.html</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
 </urlset>

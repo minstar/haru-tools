@@ -292,7 +292,7 @@ function emitHaruBeacon(eventType,extra={}){
               if(safePk)keys.push('pk_'+safePk);
             }
           }
-        }else if(eventType==='copy_markdown'||eventType==='copy_deeplink'||eventType==='copy_embed'||eventType==='export_png'){
+        }else if(eventType==='copy_markdown'||eventType==='copy_deeplink'||eventType==='copy_embed'||eventType==='export_png'||eventType==='export_csv'){
           keys.push('copy_total','tc_'+lang+'_'+slug);
         }else if(eventType==='webmcp_execute'){
           keys.push('webmcp_total');
@@ -850,9 +850,15 @@ function registerWebMcpTool(id,fields,form,getContent){
 
 const NEXT_CHAINS={
  1:[
-  {slug:'isa-tax-compare',en:true,ko:'중개형 ISA 9.9% 손익통산·비과세 절세액 비교',enTxt:'Compare Brokerage ISA 9.9% Tax-Loss Netting',map:()=>({})},
-  {slug:'loan-prepay-break',en:true,ko:'목돈 대출 중도상환 vs 정기예금 세후 수익 저울',enTxt:'Compare Loan Prepayment vs. Fixed Deposit After-Tax',map:()=>({})},
-  {slug:'pension-irp-tax',en:true,ko:'연금저축·IRP 16.5% 세액공제 환급액 계산',enTxt:'Calculate Pension / IRP 16.5% Tax Credit Refund',map:()=>({})}
+  {slug:'isa-tax-compare',en:true,ko:'중개형 ISA 9.9% 손익통산·비과세 절세액 비교',enTxt:'Compare Brokerage ISA 9.9% Tax-Loss Netting',map:v=>({div_gain:Math.round(v(2)*v(3)*(v(4)+v(5))/100)})},
+  {slug:'loan-prepay-break',en:true,ko:'목돈 대출 중도상환 vs 정기예금 세후 수익 저울',enTxt:'Compare Loan Prepayment vs. Fixed Deposit After-Tax',map:v=>({amount:Math.round(v(2)*v(3)),dep_rate:Math.round((v(4)+v(5))*100)/100})},
+  {slug:'pension-irp-tax',en:true,ko:'연금저축·IRP 16.5% 세액공제 환급액 계산',enTxt:'Calculate Pension / IRP 16.5% Tax Credit Refund',map:()=>({})},
+  {slug:'table-deposit-interest',en:true,isTable:true,ko:'2026·2027 정기예금 원금별 세후 이자·ISA 조견표 (1,000만~5억)',enTxt:'2026–2027 Korea Term Deposit & ISA Tax Table (₩10M–₩500M)'}
+ ],
+ 80:[
+  {slug:'korea-customs-duty',en:true,ko:'이 주문의 해외직구 $150/$200 관부가세 자동 계산',enTxt:'Auto-Calculate Korea $150/$200 Customs Duty & 10% VAT',map:v=>({item_price_usd:v(0),customs_fx_krw:v(1),intl_ship_usd:v(1)>0?Math.round(v(2)/v(1)*10)/10:18})},
+  {slug:'korea-tax-refund',en:true,ko:'방한 외국인 부가세 즉시·사후 면세 환급액 계산',enTxt:'Calculate Korea Tourist VAT Tax Refund Brackets',map:v=>({r1:Math.round(v(0)*v(1))})},
+  {slug:'korea-esim-exchange',en:true,ko:'공항 환전·트래블카드 환율 스프레드·eSIM 절약액',enTxt:'Compare Korea FX Spread & Travel Card Savings',map:v=>({cash_budget_krw:Math.round(v(0)*v(1))})}
  ],
  89:[
   {slug:'llm-budget',en:true,ko:'GPT-4.1·Claude·Gemini 모델별 월간 토큰 예산',enTxt:'Compare GPT-4.1, Claude & Gemini Monthly API Bills',map:()=>({})},
@@ -881,14 +887,16 @@ const NEXT_CHAINS={
   {slug:'savings-pair',en:true,ko:'여유 목돈 정기예금 일시예치 vs 적금+파킹통장',enTxt:'Compare Lump-Sum Deposit vs. Installment Savings',map:()=>({})}
  ],
  107:[
-  {slug:'korea-esim-exchange',en:true,ko:'공항 환전·로밍 vs 명동·트래블카드 + eSIM 절약액',enTxt:'Compare Airport FX & Roaming vs. Myeongdong + eSIM',map:()=>({})},
+  {slug:'korea-esim-exchange',en:true,ko:'이 여행 일수로 공항 환전·로밍 vs 명동·eSIM 절약액',enTxt:'Compare Airport FX & Roaming vs. Myeongdong + eSIM',map:v=>({trip_days:v(0)})},
   {slug:'korea-tax-refund',en:true,ko:'방한 쇼핑 부가세 즉시·사후 면세 환급액 계산',enTxt:'Calculate Korea Tourist VAT Tax Refund Brackets',map:()=>({})},
-  {slug:'airport-fares',en:true,ko:'인천공항 리무진버스 vs 택시·자차 장기주차 비교',enTxt:'Compare Incheon Airport Bus vs. Taxi vs. Parking',map:()=>({})}
+  {slug:'airport-fares',en:true,ko:'인천공항 리무진버스 vs 택시·자차 장기주차 비교',enTxt:'Compare Incheon Airport Bus vs. Taxi vs. Parking',map:()=>({})},
+  {slug:'table-korea-travel-vat-pass',en:true,isTable:true,ko:'방한 면세 환급표(22구간) & 서울 기후동행 손익분기표',enTxt:'Korea VAT Refund (22 Tiers) & Climate Card Master Table'}
  ],
  108:[
-  {slug:'korea-esim-exchange',en:true,ko:'공항 환전·ATM vs 트래블카드·명동 + eSIM 절약액',enTxt:'Compare Korea FX Spread & eSIM vs. Roaming Savings',map:()=>({})},
+  {slug:'korea-esim-exchange',en:true,ko:'이 쇼핑 예산 기준 공항 환전 vs 명동·트래블카드 절약액',enTxt:'Compare Korea FX Spread & eSIM Savings for This Spend',map:v=>({cash_budget_krw:Math.round(v(0)+v(1)+v(2))})},
   {slug:'korea-transit-pass',en:true,ko:'서울 기후동행카드 관광권 vs 티머니 손익분기',enTxt:'Check Seoul Climate Card vs. T-money Break-Even',map:()=>({})},
-  {slug:'jagalchi-bill-split',en:true,ko:'부산 자갈치시장 활어·상차림 1인당 결제 정산',enTxt:'Split Busan Jagalchi Seafood & Table-Setting Bill',map:()=>({})}
+  {slug:'jagalchi-bill-split',en:true,ko:'부산 자갈치시장 활어·상차림 1인당 결제 정산',enTxt:'Split Busan Jagalchi Seafood & Table-Setting Bill',map:()=>({})},
+  {slug:'table-korea-travel-vat-pass',en:true,isTable:true,ko:'방한 면세 환급 구간표(1.5만~500만) & 기후동행표',enTxt:'Korea Tourist VAT Refund & Seoul Climate Card Table'}
  ],
  114:[
   {slug:'isa-tax-compare',en:true,ko:'국내상장 해외ETF 중개형 ISA 9.9% 절세 비교',enTxt:'Compare Brokerage ISA 9.9% Tax-Loss Netting',map:()=>({})},
@@ -896,9 +904,10 @@ const NEXT_CHAINS={
   {slug:'year-end-tax-refund',en:true,ko:'연말정산 카드 25% 공제·환급액 합산 계산',enTxt:'Calculate Korea Year-End Tax Refund & 25% Card Rule',map:()=>({})}
  ],
  126:[
-  {slug:'home-acquisition-tax',en:true,ko:'증여 자금으로 내집마련 시 매매 취득세·생애최초 감면',enTxt:'Calculate Korea Home Acquisition Tax & First-Time Relief',map:()=>({})},
-  {slug:'cheongyak-home-board',en:true,ko:'증여 자본 반영 2027 청약 매수가능 분양가 보드',enTxt:'Check 2027 Cheongyak Affordability with Gifted Equity',map:()=>({})},
-  {slug:'home-upgrade-tax',en:true,ko:'1주택 상급지 갈아타기 비과세·순현금 정산서',enTxt:'Model 1-Home Upgrade 1.2B Tax Exemption & Net Cash',map:()=>({})}
+  {slug:'home-acquisition-tax',en:true,ko:'증여 자금으로 내집마련 시 매매 취득세·생애최초 감면',enTxt:'Calculate Korea Home Acquisition Tax & First-Time Relief',map:v=>({purchase_price:Math.round(v(0)*3)})},
+  {slug:'cheongyak-home-board',en:true,ko:'이 증여 자본 반영 2027 청약 매수가능 분양가 보드',enTxt:'Check 2027 Cheongyak Affordability with Gifted Equity',map:v=>({total_cash:v(0)})},
+  {slug:'home-upgrade-tax',en:true,ko:'1주택 상급지 갈아타기 비과세·순현금 정산서',enTxt:'Model 1-Home Upgrade 1.2B Tax Exemption & Net Cash',map:()=>({})},
+  {slug:'table-gift-tax',en:true,isTable:true,ko:'2026·2027 증여세·혼인 3억 공제 전체 조견표 (5,000만~30억)',enTxt:'2026–2027 Korea Gift Tax & Marriage ₩300M Table'}
  ],
  127:[
   {slug:'retirement-pension-nhis',en:true,ko:'이 국민연금 수령액으로 건보 피부양자(연 2,000만) 방어',enTxt:'Check NHIS Dependent 20M Cliff with This NPS Pension',map:v=>({nps_monthly:v(0)})},
@@ -918,44 +927,51 @@ const NEXT_CHAINS={
  ],
  131:[
   {slug:'rl-posttraining-cost',en:true,ko:'RL 사후학습(GRPO) 그룹 롤아웃·툴 대기 H100 원가',enTxt:'Model RL Post-Training (GRPO) Rollout & H100 GPU Cost',map:()=>({})},
-  {slug:'gpu-hours',en:true,ko:'멀티 GPU 초당 과금·컨테이너 콜드스타트 학습 시간 역산',enTxt:'Calculate Multi-GPU Per-Second Budget & Cold-Start Overhead',map:()=>({})},
+  {slug:'gpu-hours',en:true,ko:'이 모델 규모 기준 멀티 GPU 시간·콜드스타트 예산',enTxt:'Calculate Multi-GPU Per-Second Budget & Cold-Start Overhead',map:v=>({gpu_count:Math.max(1,Math.min(8,Math.ceil(v(0)/40)))})},
   {slug:'agent-overreflection-waste',en:true,ko:'AI 에이전트 과잉반추 중복 추론·검색 API 낭비 정산',enTxt:'Quantify AI Agent Over-Reflection Token & Search Waste',map:()=>({})},
-  {slug:'voice-reasoning-cost',en:true,ko:'AI 음성 Realtime API vs STT·LLM·TTS & 숨은 추론 원가',enTxt:'Compare Realtime Voice API vs. Modular STT+LLM+TTS & Reasoning',map:()=>({})}
+  {slug:'table-llm-pricing',en:true,isTable:true,ko:'LLM API 단가 · MCP 세금 · 8B~405B VRAM 마스터표',enTxt:'LLM API Pricing, MCP Context Tax & GPU VRAM Table'}
  ],
  132:[
   {slug:'vram-selfhost-breakeven',en:true,ko:'학습 완료 모델 VRAM·KV캐시 & GPU 셀프호스팅 손익분기',enTxt:'Size Trained Model VRAM & Self-Hosting vs. API Break-Even',map:()=>({})},
-  {slug:'gpu-hours',en:true,ko:'멀티 GPU 초당 과금·셋업 유휴시간 제외 순수 학습 시간',enTxt:'Check Cloud Multi-GPU Hours & Cold-Start Setup Overhead',map:()=>({})},
+  {slug:'gpu-hours',en:true,ko:'이 H100 클러스터 수·단가로 순수 학습 시간 역산',enTxt:'Check Cloud Multi-GPU Hours & Cold-Start Setup Overhead',map:v=>({gpu_count:v(6),price_per_sec:Math.round(v(7)/3600*100000)/100000})},
   {slug:'agent-overreflection-waste',en:true,ko:'사후학습 에이전트 과잉반추(Over-reflection) 토큰 낭비 점검',enTxt:'Audit Post-Trained Agent Over-Reflection Token Waste',map:()=>({})},
-  {slug:'eval-budget',en:true,ko:'RL 사후학습 검증용 LLM-as-a-Judge 반복 평가 예산',enTxt:'Estimate Post-Training LLM-as-a-Judge Benchmark Eval Budget',map:()=>({})}
+  {slug:'table-llm-pricing',en:true,isTable:true,ko:'LLM API 단가 · MCP 세금 · GPU VRAM 마스터표',enTxt:'LLM API Pricing, MCP Context Tax & GPU VRAM Table'}
  ],
  133:[
-  {slug:'mcp-context-bloat-cost',en:true,ko:'MCP 툴 스키마 컨텍스트 비대화 vs 동적 툴 검색 토큰 절감',enTxt:'Audit MCP Tool Schema Context Bloat vs. Dynamic Tool Search',map:()=>({})},
-  {slug:'agent-search-cost',en:true,ko:'멀티스텝 검색 에이전트 누적 O(N²) 토큰·검색 API 장부',enTxt:'Model Full Multi-Step ReAct Agent Token & Search Cost',map:()=>({})},
-  {slug:'prompt-cache-cost',en:true,ko:'반복 컨텍스트 프롬프트 캐싱 TTL·배치 50% 절감 손익분기',enTxt:'Cut Repeated Turn Spend with Prompt Caching & 50% Batch',map:()=>({})},
-  {slug:'vram-selfhost-breakeven',en:true,ko:'고빈도 에이전트 트래픽 GPU 셀프호스팅 vs API 손익분기',enTxt:'Check GPU Self-Hosting vs. API Break-Even for Heavy Agent Traffic',map:()=>({})}
+  {slug:'mcp-context-bloat-cost',en:true,ko:'이 트래픽·단가로 MCP 스키마 컨텍스트 비대화 절감액',enTxt:'Audit MCP Tool Schema Context Bloat with This Traffic',map:v=>({monthly_sessions:v(0),turns_per_session:Math.max(2,Math.round(v(1)+v(2))),in_rate_1m:v(5)})},
+  {slug:'agent-search-cost',en:true,ko:'이 턴 수·단가로 멀티스텝 에이전트 O(N²) 토큰·검색 장부',enTxt:'Model Multi-Step ReAct Agent Cost with These Turns',map:v=>({runs:v(0),steps:Math.max(2,Math.round(v(1)+v(2))),in_price:v(5),out_price:v(6)})},
+  {slug:'prompt-cache-cost',en:true,ko:'이 호출량·단가로 프롬프트 캐싱 TTL·배치 50% 손익분기',enTxt:'Cut Repeated Turn Spend with Prompt Caching & 50% Batch',map:v=>({calls:v(0),in_price:v(5),out_price:v(6)})},
+  {slug:'table-llm-pricing',en:true,isTable:true,ko:'LLM API 단가 · MCP 세금 · GPU VRAM 마스터표',enTxt:'LLM API Pricing, MCP Context Tax & GPU VRAM Table'}
  ],
  134:[
   {slug:'sole-vs-corp-tax',en:true,ko:'개인사업자·프리랜서 vs 1인 법인 세금·건보료 손익분기',enTxt:'Compare Korea Sole Prop vs. 1-Person Corporation Tax & NHIS',map:(v,fs)=>{const s=Number((fs||[]).find(f=>f.dataset.param==='base_salary_krw')?.value??v(0));return s>0?{annual_net_profit:s}:{};}},
   {slug:'year-end-tax-refund',en:true,ko:'일반 누진세율 선택 시 연말정산 카드 25%·IRP 환급액 계산',enTxt:'Estimate Korea Year-End Tax Refund Under Progressive Rates',map:(v,fs)=>{const s=Number((fs||[]).find(f=>f.dataset.param==='base_salary_krw')?.value??v(0));return s>0?{annual_salary:s}:{};}},
-  {slug:'salary-net-pay',en:true,ko:'이 연봉의 4대보험·간이세액 월 실수령액 명세서',enTxt:'Check Monthly Net Take-Home Pay & 4-Insurances Breakdown',map:(v,fs)=>{const s=Number((fs||[]).find(f=>f.dataset.param==='base_salary_krw')?.value??v(0));return s>0?{annual_salary:s}:{};}},
-  {slug:'korea-f27-visa-points',en:true,ko:'이 연봉 기준 한국 F-2-7 점수제 거주비자(80점) 점수 점검',enTxt:'Score Korea F-2-7 Resident Visa Points with This Annual Income',map:(v,fs)=>{const s=Number((fs||[]).find(f=>f.dataset.param==='base_salary_krw')?.value??v(0));return s>0?{annual_income_m:Math.round(s/1000000)}:{};}}
+  {slug:'korea-f27-visa-points',en:true,ko:'이 연봉 기준 한국 F-2-7 점수제 거주비자(80점) 점수 점검',enTxt:'Score Korea F-2-7 Resident Visa Points with This Annual Income',map:(v,fs)=>{const s=Number((fs||[]).find(f=>f.dataset.param==='base_salary_krw')?.value??v(0));return s>0?{annual_income_m:Math.round(s/1000000)}:{};}},
+  {slug:'table-expat-tax-visa',en:true,isTable:true,ko:'외국인 19% 단일세율 손익분기표 & F-2-7 소득배점표 (22구간)',enTxt:'Expat 19% Flat Tax Break-Even & F-2-7 Visa Table'}
  ],
  135:[
   {slug:'expat-flat-tax-breakeven',en:true,ko:'이 연소득으로 외국인 19% 단일세율 vs 누진세율 손익분기 비교',enTxt:'Compare Korea 19% Expat Flat Tax vs. Progressive at This Income',map:(v,fs)=>{const incM=Number((fs||[]).find(f=>f.dataset.param==='annual_income_m')?.value??v(2));return incM>0?{base_salary_krw:incM*1000000}:{};}},
   {slug:'salary-net-pay',en:true,ko:'이 연소득의 한국 4대보험·월 실수령액 명세서 확인',enTxt:'Check Korea Monthly Net Salary & 4-Insurances at This Income',map:(v,fs)=>{const incM=Number((fs||[]).find(f=>f.dataset.param==='annual_income_m')?.value??v(2));return incM>0?{annual_salary:incM*1000000}:{};}},
-  {slug:'cheongyak-home-board',en:true,ko:'거주비자 취득 후 2027 청약 매수한도·DSR 자금 보드 점검',enTxt:'Check 2027 Korea Housing Affordability & Stress DSR Board',map:(v,fs)=>{const incM=Number((fs||[]).find(f=>f.dataset.param==='annual_income_m')?.value??v(2));return incM>0?{annual_income:incM*1000000}:{};}}
+  {slug:'cheongyak-home-board',en:true,ko:'거주비자 취득 후 2027 청약 매수한도·DSR 자금 보드 점검',enTxt:'Check 2027 Korea Housing Affordability & Stress DSR Board',map:(v,fs)=>{const incM=Number((fs||[]).find(f=>f.dataset.param==='annual_income_m')?.value??v(2));return incM>0?{annual_income:incM*1000000}:{};}},
+  {slug:'table-expat-tax-visa',en:true,isTable:true,ko:'외국인 19% 단일세율 손익분기표 & F-2-7 소득배점표 (22구간)',enTxt:'Expat 19% Flat Tax Break-Even & F-2-7 Visa Table'}
  ],
  136:[
-  {slug:'prompt-cache-cost',en:true,ko:'MCP 스키마 프리픽스 프롬프트 캐싱 90% 할인·배치 손익분기',enTxt:'Model Prompt Caching 90% Read Discount & Batch Break-Even',map:()=>({})},
-  {slug:'agent-search-cost',en:true,ko:'멀티스텝 검색 에이전트 누적 O(N²) 토큰·검색 API 장부',enTxt:'Model Full Multi-Step ReAct Agent Token & Search Cost',map:()=>({})},
-  {slug:'agent-overreflection-waste',en:true,ko:'에이전트 과잉반추(Over-reflection) 중복 턴 토큰 낭비 정산',enTxt:'Audit AI Agent Over-Reflection Token & Search Waste',map:()=>({})},
-  {slug:'ai-plan-vs-api',en:true,ko:'$20/$200 AI 월 정액 구독 vs 캐싱 BYOK API 손익분기',enTxt:'Compare $20/$200 Flat AI Plan vs. Cached BYOK API',map:()=>({})}
+  {slug:'prompt-cache-cost',en:true,ko:'이 MCP 스키마 토큰으로 프롬프트 캐싱 90% 손익분기 계산',enTxt:'Model Prompt Caching ROI for This MCP Schema Size',map:v=>({calls:Math.round(v(0)*v(1)),prefix_tokens:Math.round(v(2)*v(3)*v(4)),in_price:v(7),hit_rate:v(6)})},
+  {slug:'agent-search-cost',en:true,ko:'이 세션·턴 수로 멀티스텝 에이전트 O(N²) 토큰·검색 장부',enTxt:'Model Multi-Step ReAct Agent Cost with This Session Volume',map:v=>({runs:v(0),steps:v(1),sys_tokens:Math.round(v(2)*v(3)*v(4)),in_price:v(7),cache_hit:v(6)})},
+  {slug:'agent-overreflection-waste',en:true,ko:'이 호출량으로 에이전트 과잉반추(Over-reflection) 낭비 정산',enTxt:'Audit AI Agent Over-Reflection Waste at This Traffic',map:v=>({monthly_queries:v(0),in_rate_1m:v(7)})},
+  {slug:'table-llm-pricing',en:true,isTable:true,ko:'LLM API 단가 · MCP 10~208툴 세금 · VRAM 마스터표',enTxt:'LLM API Pricing, MCP 10–208 Tool Tax & VRAM Table'}
  ],
  137:[
   {slug:'freelance-tax-reserve',en:false,ko:'프리랜서 3.3% 사업소득 vs 8.8% 기타소득 5월 종소세 예비비',enTxt:'Freelance 3.3% vs 8.8% May Income Tax Reserve',map:(v)=>({gross_pay:v(0)})},
   {slug:'salary-net-pay',en:true,ko:'설정한 대표이사 연봉의 4대보험·간이세액 월 실수령액 명세서',enTxt:'Check Monthly Net Take-Home Pay on This CEO Salary',map:(v)=>({annual_salary:v(1)})},
   {slug:'expat-flat-tax-breakeven',en:true,ko:'외국인 근로자·임원 19% 단일세율 vs 누진세율 손익분기 비교',enTxt:'Compare Korea Expat 19% Flat Tax vs. Progressive Rates',map:(v)=>({base_salary_krw:v(1)})},
-  {slug:'year-end-tax-refund',en:true,ko:'대표이사 근로소득 연말정산 카드 25%·IRP 세액공제 환급액',enTxt:'Estimate Year-End Tax Refund on CEO Earned Income',map:(v)=>({annual_salary:v(1)})}
+  {slug:'table-sole-vs-corp',en:true,isTable:true,ko:'2026·2027 개인사업자 vs 1인 법인 24개 구간 전체 비교표',enTxt:'2026–2027 Korea Sole Prop vs. 1-Person Corp Tax Table'}
+ ],
+ 138:[
+  {slug:'return-cost',en:true,ko:'이 해외직구 주문 반품 시 순손실 vs 그대로 보유 비교',enTxt:'Compare Keeping vs. Returning This Overseas Order',map:v=>{const cap=v(0)===0?200:150;const over=(v(2)+v(4))>cap;const cif=(v(2)+v(3))*v(5);const duty=over?Math.floor(cif*(v(1)/100)/10)*10:0;const vat=over?Math.floor((cif+duty)*0.1/10)*10:0;return {foreign_price:v(2),fx_rate:v(5),ship_fee:Math.round(v(3)*v(5)),duty_tax_fee:duty+vat};}},
+  {slug:'korea-tax-refund',en:true,ko:'방한 외국인 부가세 면세 환급액(구간 정액표) 비교',enTxt:'Calculate Korea Tourist VAT Tax Refund Brackets',map:v=>({r1:Math.round(v(2)*v(5))})},
+  {slug:'korea-esim-exchange',en:true,ko:'해외결제 환전·트래블카드 환율 스프레드 절약액 계산',enTxt:'Compare Korea FX Spread & Travel Card Savings',map:v=>({cash_budget_krw:Math.round((v(2)+v(3))*v(5))})},
+  {slug:'table-korea-travel-vat-pass',en:true,isTable:true,ko:'방한 면세 환급 구간표(1.5만~500만) & 기후동행 손익분기표',enTxt:'Korea Tourist VAT Refund & Seoul Climate Card Table'}
  ],
  106:[
   {slug:'sole-vs-corp-tax',en:true,ko:'개인사업자·프리랜서 vs 1인 법인 세금·건보료 손익분기 비교',enTxt:'Compare Sole Prop vs. 1-Person Corporation Tax & NHIS',map:(v)=>({annual_net_profit:Math.round(v(1)*(1-v(2)/100))})},
@@ -963,16 +979,17 @@ const NEXT_CHAINS={
   {slug:'year-end-tax-refund',en:true,ko:'연말정산 카드 25%·부양가족 공제 환급액 계산',enTxt:'Calculate Korea Year-End Tax Refund & Card 25% Rule',map:()=>({})}
  ],
  130:[
-  {slug:'isa-tax-compare',en:true,ko:'중개형 ISA 9.9% 손익통산·비과세 절세액 비교',enTxt:'Compare Brokerage ISA 9.9% Tax-Loss Netting',map:()=>({})},
+  {slug:'isa-tax-compare',en:true,ko:'이 예상 배당으로 중개형 ISA 9.9% 절세액 비교',enTxt:'Compare Brokerage ISA 9.9% Tax-Loss Netting',map:v=>({div_gain:Math.round(v(0)*(v(4)/100))})},
   {slug:'pension-irp-tax',en:true,ko:'연금저축·IRP 16.5% 세액공제 환급액 계산',enTxt:'Calculate Pension / IRP 16.5% Tax Credit Refund',map:()=>({})},
-  {slug:'retirement-pension-nhis',en:true,ko:'은퇴 배당·사적연금 1,500만·건보 피부양자(연 2,000만) 방어',enTxt:'Check Retirement 15M Pension & NHIS 20M Dependent Cliff',map:()=>({})}
+  {slug:'retirement-pension-nhis',en:true,ko:'이 연 배당으로 은퇴 건보 피부양자(연 2,000만) 방어',enTxt:'Check Retirement 15M Pension & NHIS 20M Dependent Cliff',map:v=>({fin_income_yr:Math.round(v(0)*(v(4)/100))})},
+  {slug:'table-deposit-interest',en:true,isTable:true,ko:'예금 15.4% vs 상호금융 1.4% vs ISA 9.9% 세후 비교표',enTxt:'Korea Deposit 15.4% vs. Mutual 1.4% vs. ISA Tax Table'}
  ],
  109:[
   {slug:'year-end-tax-refund',en:true,ko:'이 연봉으로 연말정산 카드 25% 환급액 계산',enTxt:'Check Korea Year-End Tax Refund with this salary',map:v=>({annual_salary:v(0)})},
   {slug:'sole-vs-corp-tax',en:true,ko:'개인사업자·프리랜서 vs 1인 법인 세금·건보료 손익분기',enTxt:'Compare Korea Sole Prop vs. 1-Person Corp Tax & NHIS',map:v=>({annual_net_profit:v(0)})},
   {slug:'expat-flat-tax-breakeven',en:true,ko:'외국인 근로자 19% 단일세율 vs 누진세율 손익분기',enTxt:'Check Korea Expat 19% Flat Tax vs. Progressive Break-Even',map:v=>({base_salary_krw:v(0)})},
-  {slug:'korea-f27-visa-points',en:true,ko:'이 연봉 기준 F-2-7 점수제 거주비자(80점) 점수 계산',enTxt:'Score Korea F-2-7 Resident Visa Points with this salary',map:v=>({annual_income_m:Math.round(v(0)/1000000)})},
-  {slug:'mortgage-dsr-schedule',en:true,ko:'이 소득으로 주담대 DSR 40% 한도·월 상환액',enTxt:'Check Mortgage Stress DSR 40% limit with this income',map:v=>({annual_income:v(0)})}
+  {slug:'mortgage-dsr-schedule',en:true,ko:'이 소득으로 주담대 DSR 40% 한도·월 상환액',enTxt:'Check Mortgage Stress DSR 40% limit with this income',map:v=>({annual_income:v(0)})},
+  {slug:'table-salary-net-pay',en:true,isTable:true,ko:'2026·2027 연봉 2,400만~2억 월 실수령액 전체표 (34구간)',enTxt:'2026–2027 Korea Net Salary Master Table (₩24M–₩200M)'}
  ],
  124:[
   {slug:'expat-flat-tax-breakeven',en:true,ko:'외국인 근로자 19% 단일세율 vs 일반 누진세율 손익분기',enTxt:'Compare Korea Expat 19% Flat Tax vs. Progressive Deductions',map:v=>({base_salary_krw:v(0)})},
@@ -1001,9 +1018,10 @@ const NEXT_CHAINS={
   {slug:'loan-refinance-break',en:true,ko:'대환대출 중도상환수수료·인지세 손익분기',enTxt:'Check mortgage refinancing break-even months',map:()=>({})}
  ],
  113:[
-  {slug:'mortgage-dsr-schedule',en:true,ko:'이 매수가 기준 주담대 월 상환액·DSR 계산',enTxt:'Check monthly mortgage payment & Stress DSR 40%',map:()=>({})},
-  {slug:'home-upgrade-tax',en:true,ko:'1주택 갈아타기 일시적 2주택 12억 비과세 정산',enTxt:'Calculate 1-home upgrade net cash & 1.2B exemption',map:()=>({})},
-  {slug:'cheongyak-home-board',en:true,ko:'2027 수도권 청약 안전마진·매수한도 보드',enTxt:'Check 2027 Cheongyak affordability & safety margin',map:()=>({})}
+  {slug:'mortgage-dsr-schedule',en:true,ko:'이 매수가 60% 주담대 월 상환액·스트레스 DSR 계산',enTxt:'Check 60% LTV Mortgage Payment & Stress DSR 40%',map:v=>({loan_amount:Math.round(v(0)*0.6)})},
+  {slug:'home-upgrade-tax',en:true,ko:'이 매수가로 1주택 상급지 갈아타기 12억 비과세 정산',enTxt:'Calculate 1-Home Upgrade Net Cash at This Purchase Price',map:v=>({new_buy_price:v(0)})},
+  {slug:'cheongyak-home-board',en:true,ko:'2027 수도권 청약 안전마진·매수한도 보드',enTxt:'Check 2027 Cheongyak Affordability & Safety Margin',map:v=>({total_cash:Math.round(v(0)*0.4)})},
+  {slug:'table-home-acquisition-tax',en:true,isTable:true,ko:'2026·2027 아파트 2억~30억 취득세·복비 전체 조견표',enTxt:'2026–2027 Korea Home Acquisition Tax & Brokerage Table'}
  ],
  116:[
   {slug:'mortgage-dsr-schedule',en:true,ko:'갈아탄 금리 기준 원리금균등 vs 원금균등 총이자',enTxt:'Compare Equal P&I vs. Equal Principal at new rate',map:v=>({loan_amount:v(0),annual_rate:v(2)})},
@@ -1056,8 +1074,9 @@ const NEXT_CHAINS={
   {slug:'ai-plan-vs-api',en:true,ko:'$200 월 정액 구독 vs BYOK API 손익분기점',enTxt:'Compare $200 flat subscription vs. BYOK API',map:()=>({})}
  ],
  118:[
-  {slug:'korea-transit-pass',en:true,ko:'이 일정으로 서울 기후동행카드 vs 티머니 비교',enTxt:'Compare Seoul Climate Card vs. T-money for this trip',map:v=>({trip_days:v(0)})},
-  {slug:'korea-tax-refund',en:true,ko:'방한 쇼핑 부가세 즉시·사후 면세 환급액 계산',enTxt:'Calculate Korea Tourist VAT Tax Refund brackets',map:()=>({})}
+  {slug:'korea-transit-pass',en:true,ko:'이 일정으로 서울 기후동행카드 vs 티머니 비교',enTxt:'Compare Seoul Climate Card vs. T-money for this trip',map:v=>({pass_days:v(0)<=1?1:v(0)<=2?2:v(0)<=4?3:v(0)<=6?5:7})},
+  {slug:'korea-tax-refund',en:true,ko:'방한 쇼핑 부가세 즉시·사후 면세 환급액 계산',enTxt:'Calculate Korea Tourist VAT Tax Refund brackets',map:()=>({})},
+  {slug:'table-korea-travel-vat-pass',en:true,isTable:true,ko:'방한 면세 환급 구간표(22구간) & 기후동행 손익분기표',enTxt:'Korea Tourist VAT Refund & Seoul Climate Card Table'}
  ],
  50:[
   {slug:'korea-esim-exchange',en:true,ko:'인천공항 환전 vs 명동·트래블카드 + eSIM 절약액',enTxt:'Calculate Korea FX spread & eSIM vs. roaming savings',map:()=>({})},
@@ -1325,19 +1344,24 @@ function enhance(config) {
    }
    const list=box.querySelector('.nc-links');
    list.replaceChildren(...usable.map(it=>{
-     const q=new URLSearchParams();
-     if(ok && typeof it.map==='function'){
-       try{
-         const mapped=it.map(v,fields)||{};
-         for(const [mk,mv] of Object.entries(mapped)){
-           if(mv!==''&&mv!==null&&mv!==undefined&&!Number.isNaN(mv)&&Number(mv)>0)q.set(mk,String(Math.round(Number(mv)*100)/100));
-         }
-       }catch{}
-     }
-     q.set('compare','1');
      const a=make('a','');
-     a.href=it.slug+'.html?'+q.toString()+'#tool';
-     a.append(make('span',IS_EN?it.enTxt:it.ko),make('small',IS_EN?'Open →':'바로 계산 →'));
+     if(it.isTable){
+       a.href=it.slug+'.html#matrix';
+       a.append(make('span',IS_EN?it.enTxt:it.ko),make('small',IS_EN?'Table →':'전체 조견표 →'));
+     }else{
+       const q=new URLSearchParams();
+       if(ok && typeof it.map==='function'){
+         try{
+           const mapped=it.map(v,fields)||{};
+           for(const [mk,mv] of Object.entries(mapped)){
+             if(mv!==''&&mv!==null&&mv!==undefined&&!Number.isNaN(mv)&&Number(mv)>0)q.set(mk,String(Math.round(Number(mv)*100)/100));
+           }
+         }catch{}
+       }
+       q.set('compare','1');
+       a.href=it.slug+'.html?'+q.toString()+'#tool';
+       a.append(make('span',IS_EN?it.enTxt:it.ko),make('small',IS_EN?'Open →':'바로 계산 →'));
+     }
      a.onclick=()=>emitHaruBeacon('next_chain_click',{tool_id:id,param_keys:it.slug});
      return a;
    }));

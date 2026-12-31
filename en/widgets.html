@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Embeddable Calculator Widgets for Blogs, Docs &amp; Notion (12 Interactive Tools) | Haru Tools</title>
+<meta name="description" content="Embed 12 ad-free, zero-cookie, auto-resizing interactive calculators for AI FinOps (LLM Budget, MCP Context Bloat, GPU VRAM), Korea Tax &amp; Living (Net Salary, Sole vs. Corp, Acquisition Tax, Stress DSR, Gift Tax, Year-End Tax, Customs $150/$200), and Korea Travel (Climate Card, VAT Refund) with one click.">
+<link rel="canonical" href="https://minstar.github.io/haru-tools/en/widgets.html"><meta name="google-adsense-account" content="ca-pub-3115373189689319">
+<link rel="alternate" hreflang="ko" href="https://minstar.github.io/haru-tools/widgets.html">
+<link rel="alternate" hreflang="en" href="https://minstar.github.io/haru-tools/en/widgets.html">
+<link rel="alternate" hreflang="x-default" href="https://minstar.github.io/haru-tools/en/widgets.html">
+<meta name="theme-color" content="#13534c">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="article:modified_time" content="2026-12-31">
+<meta property="og:title" content="Free Embeddable Calculator Widgets for Blogs, Docs &amp; Notion (12 Interactive Tools) | Haru Tools">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://minstar.github.io/haru-tools/en/widgets.html">
+<meta property="og:description" content="Ad-free, zero-cookie responsive iframe calculators with automatic postMessage resizing for WordPress, Ghost, Notion, and developer docs.">
+<meta property="og:image" content="https://minstar.github.io/haru-tools/cover.webp">
+<link rel="icon" type="image/svg+xml" href="../mark.svg">
+<link rel="stylesheet" href="../haru.css">
+<link rel="stylesheet" href="../hub.css">
+<style>
+  .wg-stage{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.8vw,30px);margin:24px 0 34px;box-shadow:0 8px 28px #10203a0a}
+  .wg-pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+  .wg-pill{padding:8px 13px;border-radius:999px;border:1px solid #d2dceb;background:#f8fafd;color:var(--fg);font-size:.84rem;font-weight:700;cursor:pointer;transition:all .14s}
+  .wg-pill:hover{border-color:#13534c;color:#13534c}
+  .wg-pill[aria-pressed="true"]{background:#13534c;border-color:#13534c;color:#fff}
+  .wg-split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:20px;align-items:start}
+  .wg-frame-wrap{background:#f7f9fc;border:1px solid #dbe2ec;border-radius:16px;padding:12px}
+  .wg-frame-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:.82rem;color:var(--sub);flex-wrap:wrap}
+  .wg-frame-bar strong{color:var(--fg)}
+  .wg-frame-wrap iframe{width:100%;height:700px;border:1px solid #dbe1e9;border-radius:12px;background:#fff;display:block;transition:height .18s ease}
+  .wg-code-card{background:#0f1d36;color:#e7eefc;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+  .wg-code-card h3{margin:0;font-size:1rem;color:#fff}
+  .wg-code-card p{margin:0;font-size:.83rem;color:#b7c6e4;line-height:1.58}
+  .wg-code{width:100%;min-height:220px;padding:12px;border-radius:10px;border:1px solid #2b3f66;background:#091326;color:#9fe6c8;font:500 .78rem/1.55 ui-monospace,Consolas,monospace;resize:vertical}
+  .wg-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .wg-btn{padding:10px 16px;border-radius:10px;font-size:.86rem;font-weight:760;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+  .wg-btn.primary{background:#ffc945;color:#101f3d}
+  .wg-btn.primary:hover{background:#ffd66c}
+  .wg-btn.ghost{background:#ffffff1a;color:#fff;border:1px solid #ffffff33}
+  .wg-btn.ghost:hover{background:#ffffff2b;color:#fff}
+  .wg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+  .wg-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+  .wg-card .wg-cat{font-size:.74rem;font-weight:780;color:#13534c;background:#e4f3ef;padding:3px 9px;border-radius:999px;align-self:flex-start}
+  .wg-card h3{margin:2px 0 0;font-size:1.05rem;line-height:1.35}
+  .wg-card p{margin:0;font-size:.86rem;color:var(--sub);line-height:1.58;flex:1}
+  .wg-card .wg-c-acts{display:flex;gap:7px;flex-wrap:wrap;padding-top:8px;border-top:1px solid #edf1f7}
+  .wg-card button,.wg-card a{padding:7px 11px;border-radius:9px;font-size:.8rem;font-weight:720;border:1px solid #d5dfec;background:#f8fafd;color:var(--fg);cursor:pointer;text-decoration:none}
+  .wg-card button.hot{background:#13534c;border-color:#13534c;color:#fff}
+  .wg-card button:hover,.wg-card a:hover{border-color:#13534c;color:#13534c}
+  .wg-card button.hot:hover{color:#fff;background:#0e3f3a}
+  @media(max-width:980px){.wg-split{grid-template-columns:1fr}.wg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:640px){.wg-grid{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://minstar.github.io/haru-tools/en/widgets.html#webpage","url":"https://minstar.github.io/haru-tools/en/widgets.html","name":"Free Embeddable Calculator Widgets for Blogs, Docs & Notion (12 Interactive Tools) | Haru Tools","description":"Embed 12 ad-free, zero-cookie, auto-resizing interactive calculators for AI FinOps, Korea Tax & Living, and Korea Travel with one click.","inLanguage":"en-US","dateModified":"2026-12-31","isPartOf":{"@type":"WebSite","name":"Haru Tools","url":"https://minstar.github.io/haru-tools/en/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Haru Tools","item":"https://minstar.github.io/haru-tools/en/"},{"@type":"ListItem","position":2,"name":"Free Embeddable Widgets","item":"https://minstar.github.io/haru-tools/en/widgets.html"}]}]}</script>
+</head>
+<body class="hub-fin">
+<a class="skip" href="#main">Skip to main content</a>
+<header id="top">
+  <div class="bar wrap">
+    <a class="logo" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="11" fill="#1749cd"/><path d="M8 14h20M13 9h10" stroke="white" stroke-width="2.8" stroke-linecap="round"/><circle cx="18" cy="23" r="5.7" fill="#ffc945"/></svg>Haru Tools<span class="brandEn">Free Embed Widgets</span></a>
+    <nav class="tools" aria-label="Primary navigation">
+      <button id="bigger" aria-pressed="false">Large text</button>
+      <a href="./">All 55 English Tools</a>
+      <a href="../widgets.html" hreflang="ko" lang="ko">한국어</a>
+      <a href="../about.html?lang=en" class="hide">About</a>
+    </nav>
+  </div>
+</header>
+<noscript><p class="wrap">Enable JavaScript to use the live widget preview studio. Append <code>?embed=1</code> to any Haru Tools calculator URL to embed an ad-free responsive calculator.</p><img class="haru-ns-px" src="https://haru-tools-telemetry.minstar-haru.workers.dev/api/stats/pixel.gif?p=%2Fen%2Fwidgets.html" alt="" width="1" height="1" style="display:none"></noscript>
+
+<main id="main" class="hub-main">
+  <div class="hub-top">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="./">Haru Tools EN</a> &rsaquo; <span>Free Embeddable Widgets (12 Tools)</span>
+    </nav>
+    <div class="hub-badges">
+      <span class="fresh-badge"><i aria-hidden="true"></i>100% Free · Zero Ads Inside · Auto-Resize</span>
+      <a class="en-pill" href="../widgets.html" hreflang="ko" lang="ko">KO · 한국어 위젯 갤러리 &rarr;</a>
+    </div>
+  </div>
+
+  <section class="hub-hero" aria-labelledby="hub-title">
+    <div class="hub-kicker"><span>FREE EMBEDDABLE CALCULATORS · $0 FOREVER</span> WordPress · Ghost · Notion · Substack Guides · Tech Docs</div>
+    <h1 id="hub-title">Free Embeddable Interactive Calculator Widgets (12 Flagship Tools)</h1>
+    <p class="hub-lead">Every Haru Tools <code>?embed=1</code> widget runs <strong>100% client-side with zero ads, zero cookies, and zero external API keys</strong>. Test any of our 12 flagship AI FinOps, Korea Tax &amp; Living, and Korea Travel calculators live below, then copy the responsive auto-resizing <code>&lt;iframe&gt;</code> snippet in one click.</p>
+    <div class="hub-metrics" aria-label="Widget highlights">
+      <div class="metric-card"><span>Ads Inside Embeds</span><strong>Zero (Clean Mode)</strong><small>?embed=1 automatically disables all ad slots</small></div>
+      <div class="metric-card"><span>Responsive Height</span><strong>Auto-Resize Built In</strong><small>haru-embed-resize postMessage removes scrollbars</small></div>
+      <div class="metric-card"><span>Pre-Filled Defaults</span><strong>URL Deep-Links</strong><small>Example: ?annual_salary=100000000&amp;embed=1</small></div>
+      <div class="metric-card"><span>License</span><strong>Free · Keep Attribution</strong><small>Free for personal blogs, expat guides &amp; tech docs</small></div>
+    </div>
+  </section>
+
+  <section class="wg-stage" id="preview" aria-labelledby="sec-preview">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Live ?embed=1 Widget Studio</span>
+      <h2 id="sec-preview">1. Interactive Live Preview &amp; One-Click Embed Code</h2>
+      <p>Pick any calculator below to test the exact embedded UI and grab its auto-resizing HTML code.</p>
+    </div>
+    <div class="wg-pills" id="wgPills" role="group" aria-label="Choose calculator preview"></div>
+    <div class="wg-split">
+      <div class="wg-frame-wrap">
+        <div class="wg-frame-bar">
+          <strong id="wgActiveTitle">MCP Context Bloat vs. Dynamic Tool Search</strong>
+          <span id="wgActiveMeta">Syncing iframe height…</span>
+        </div>
+        <iframe id="previewFrame" src="mcp-context-bloat-cost.html?embed=1" title="Haru Tools free embeddable calculator live preview" loading="lazy"></iframe>
+      </div>
+      <div class="wg-code-card">
+        <h3>Responsive HTML Embed Snippet (Auto-Resize Included)</h3>
+        <p>Paste directly into WordPress (Custom HTML block), Ghost, Webflow, or Markdown/HTML docs. For Notion, paste the <code>?embed=1</code> URL into a <code>/embed</code> block.</p>
+        <textarea id="embedCodeBox" class="wg-code" readonly aria-label="Embed HTML snippet"></textarea>
+        <div class="wg-actions">
+          <button type="button" id="copyCodeBtn" class="wg-btn primary">Copy HTML Embed</button>
+          <button type="button" id="copyUrlBtn" class="wg-btn ghost">Copy Notion URL</button>
+          <a id="openFullBtn" class="wg-btn ghost" href="mcp-context-bloat-cost.html" target="_blank" rel="noopener">Open Full Page &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section" id="gallery" aria-labelledby="sec-gallery">
+    <div class="sec-head">
+      <span class="sec-eyebrow">12 Flagship Embeddable Calculators</span>
+      <h2 id="sec-gallery">2. Browse All 12 Free Widgets by Topic</h2>
+      <p>All 55 English calculators support <code>?embed=1</code>—simply click <strong>Embed Widget</strong> inside any tool’s result actions bar to copy its exact pre-filled iframe snippet.</p>
+    </div>
+    <div class="wg-grid" id="wgGrid"></div>
+  </section>
+
+  <section class="hub-section" id="rules" aria-labelledby="sec-rules">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Integration Tips &amp; Custom Defaults</span>
+      <h2 id="sec-rules">3. Platform Guide &amp; Pre-Filled Scenario Parameters</h2>
+    </div>
+    <div class="hub-grid-2">
+      <div class="rule-box">
+        <h3>Works Out of the Box on Every Modern CMS</h3>
+        <ul class="rule-list">
+          <li><strong>WordPress · Ghost · Webflow · Astro:</strong> Drop the HTML snippet into a Custom HTML block. The tiny <code>postMessage</code> listener auto-fits height on mobile and desktop.</li>
+          <li><strong>Notion &amp; Coda:</strong> Use <code>/embed</code> with the clean URL from <strong>Copy Notion URL</strong> (no script tag needed).</li>
+          <li><strong>Strict CSP / No-Script Editors:</strong> Omit the <code>&lt;script&gt;</code> line and keep the standalone <code>&lt;iframe ... height="760"&gt;</code> tag—the calculator remains 100% interactive.</li>
+        </ul>
+      </div>
+      <div class="rule-box">
+        <h3>Pre-Fill Numbers Matching Your Article</h3>
+        <ul class="rule-list">
+          <li><strong>Deep-Link Defaults:</strong> Append any calculator parameter before <code>&amp;embed=1</code>—for example <code>salary-net-pay.html?annual_salary=100000000&amp;embed=1</code> to match a ₩100M Seoul tech offer article.</li>
+          <li><strong>Korean Editions:</strong> Writing in Korean? Grab matching Korean widgets in our <a href="../widgets.html">Korean Free Widgets Gallery</a>.</li>
+          <li><strong>Attribution:</strong> Free forever for blogs, expat portals, and engineering wikis—just preserve the 1-line link back to Haru Tools.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <aside class="hub-foot-note" aria-label="Master tables and API links">
+    <p><strong>Building an AI Agent or Automated Workflow?</strong> Pair these embeds with our <a href="llms.txt">en/llms.txt</a>, <a href="../api/v1/index.json">Static JSON API</a>, and 8 English Master Lookup Tables.</p>
+    <div class="hub-foot-links">
+      <a href="table-llm-pricing.html">LLM Pricing · MCP · VRAM Table</a>
+      <a href="table-salary-net-pay.html">Korea Net Salary Table</a>
+      <a href="table-sole-vs-corp.html">Sole Prop vs. 1-Person Corp Table</a>
+      <a href="table-expat-tax-visa.html">Expat 19% Flat Tax &amp; F-2-7 Table</a>
+      <a href="table-korea-travel-vat-pass.html">Korea VAT Refund &amp; Climate Card Table</a>
+      <a href="../advertise.html?lang=en">Sponsorship &amp; Media Kit</a>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div class="wrap author">
+    <span><strong>Haru Tools</strong> Minbyul Jeong</span>
+    <nav aria-label="Footer links">
+      <a href="./">All English Tools</a>
+      <a href="../about.html?lang=en">Editorial Standards</a>
+      <a href="../about.html?lang=en#privacy">Privacy &amp; Cookies</a>
+      <a href="llms.txt">en/llms.txt</a>
+      <a href="https://github.com/minstar/haru-tools/issues" rel="noopener noreferrer">Report an Issue</a>
+    </nav>
+  </div>
+</footer>
+<div role="status" id="status" hidden></div>
+<script src="../site-config.js"></script>
+<script src="../haru.js"></script>
+<script>
+(function(){
+  const BASE='https://minstar.github.io/haru-tools/en/';
+  const WIDGETS=[
+    {slug:'mcp-context-bloat-cost',cat:'AI FinOps',name:'MCP Context Bloat vs. Tool Search',desc:'Quantify monthly API waste from eager MCP JSON schemas vs. dynamic defer_loading Top-K search.'},
+    {slug:'vram-selfhost-breakeven',cat:'AI FinOps',name:'LLM VRAM & Self-Hosting Break-Even',desc:'Size MoE weights + KV-cache VRAM and compare 24/7 H100/H200/4090 clusters vs. commercial APIs.'},
+    {slug:'llm-budget',cat:'AI FinOps',name:'7-Model LLM API Monthly Budget',desc:'Compare GPT-4.1, Claude, Gemini 2.5 & DeepSeek monthly API bills side by side.'},
+    {slug:'salary-net-pay',cat:'Korea Tax & Pay',name:'Korea Net Salary & 4-Insurances',desc:'2026–2027 monthly net take-home pay with NPS cap, NHIS 3.545%, LTC, EI & NTS withholding.'},
+    {slug:'sole-vs-corp-tax',cat:'Korea Business',name:'Korea Sole Prop vs. 1-Person Corp',desc:'Compare progressive income tax + 8.01% NHIS vs. 9.9% corporate tax, CEO salary & dividends.'},
+    {slug:'home-acquisition-tax',cat:'Korea Housing',name:'Korea Home Acquisition Tax & Bokbi',desc:'₩600M–₩900M sliding tax scale, >85㎡ surtax, ₩1.2B first-time relief & legal broker caps.'},
+    {slug:'mortgage-dsr-schedule',cat:'Korea Housing',name:'Korea Mortgage & Stress DSR 40%',desc:'Equal P&I, Equal Principal & Graduated schedules plus Phase-3 Stress DSR 40% borrowing cap.'},
+    {slug:'gift-tax-marriage',cat:'Korea Tax & Pay',name:'Korea Gift Tax & Marriage ₩300M',desc:'10-year aggregation, ₩150M/₩300M marriage & childbirth relief, generation-skipping & 3% credit.'},
+    {slug:'year-end-tax-refund',cat:'Korea Tax & Pay',name:'Korea Year-End Tax Refund (25% Rule)',desc:'Optimize 15% credit card vs. 30% debit/cash vs. 40% market/transit + IRP tax credits.'},
+    {slug:'korea-customs-duty',cat:'Korea Shopping',name:'Korea Customs Import Duty ($150/$200)',desc:'Auto-check US $200 / global $150 de minimis, same-day combined arrival & CIF duty + 10% VAT.'},
+    {slug:'korea-transit-pass',cat:'Korea Travel',name:'Seoul Climate Card vs. T-money',desc:'1/2/3/5/7-day tourist pass break-even rides including free outbound Incheon Airport AREX drop-off.'},
+    {slug:'korea-tax-refund',cat:'Korea Travel',name:'Korea Tourist VAT Tax Refund',desc:'3-receipt bracket payouts, <₩1M / ₩5M instant store limits & ≥₩75,000 airport Customs trigger.'}
+  ];
+
+  const makeSnippet=(w)=>{
+    const embedUrl=BASE+w.slug+'.html?embed=1';
+    const liveUrl=BASE+w.slug+'.html?compare=1#tool';
+    const fid='haru-wg-en-'+w.slug;
+    return '<iframe id="'+fid+'" src="'+embedUrl+'" title="'+w.name+' — Haru Tools" width="100%" height="720" loading="lazy" style="border:1px solid #dbe1e9;border-radius:16px;background:#fff;max-width:100%" referrerpolicy="no-referrer-when-downgrade"></iframe>\n'
+      +'<script>window.addEventListener("message",function(e){if(e.data&&e.data.type==="haru-embed-resize"&&e.data.slug==="'+w.slug+'"&&e.data.height>200){var f=document.getElementById("'+fid+'");if(f)f.style.height=(e.data.height+8)+"px";}});<\/script>\n'
+      +'<p style="font-size:13px;margin:8px 0 0;color:#506079">Powered by <a href="'+liveUrl+'" target="_blank" rel="noopener">'+w.name+' — Haru Tools (Open full calculator)</a></p>';
+  };
+
+  const pillsEl=document.getElementById('wgPills');
+  const gridEl=document.getElementById('wgGrid');
+  const frameEl=document.getElementById('previewFrame');
+  const codeBox=document.getElementById('embedCodeBox');
+  const titleEl=document.getElementById('wgActiveTitle');
+  const metaEl=document.getElementById('wgActiveMeta');
+  const fullBtn=document.getElementById('openFullBtn');
+  let active=WIDGETS[0];
+
+  const copyText=async(txt,msg)=>{
+    try{await navigator.clipboard.writeText(txt);if(typeof say==='function')say(msg);}
+    catch{codeBox.select();document.execCommand('copy');if(typeof say==='function')say(msg);}
+  };
+
+  const selectWidget=(w,scrollToPreview)=>{
+    active=w;
+    titleEl.textContent=w.name+' (?embed=1)';
+    metaEl.textContent='Syncing height…';
+    frameEl.src=w.slug+'.html?embed=1';
+    codeBox.value=makeSnippet(w);
+    fullBtn.href=w.slug+'.html';
+    Array.from(pillsEl.children).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.slug===w.slug)));
+    if(scrollToPreview)document.getElementById('preview').scrollIntoView({behavior:'smooth',block:'start'});
+  };
+
+  WIDGETS.forEach(w=>{
+    const p=document.createElement('button');
+    p.type='button';p.className='wg-pill';p.dataset.slug=w.slug;p.textContent=w.name;
+    p.onclick=()=>selectWidget(w,false);
+    pillsEl.appendChild(p);
+
+    const card=document.createElement('article');
+    card.className='wg-card';
+    card.innerHTML='<span class="wg-cat"></span><h3></h3><p></p><div class="wg-c-acts"></div>';
+    card.querySelector('.wg-cat').textContent=w.cat;
+    card.querySelector('h3').textContent=w.name;
+    card.querySelector('p').textContent=w.desc;
+    const acts=card.querySelector('.wg-c-acts');
+    const bPrev=document.createElement('button');bPrev.type='button';bPrev.textContent='Preview';bPrev.onclick=()=>selectWidget(w,true);
+    const bCopy=document.createElement('button');bCopy.type='button';bCopy.className='hot';bCopy.textContent='Copy HTML';bCopy.onclick=()=>copyText(makeSnippet(w),'Copied responsive embed HTML for '+w.name+'.');
+    const aOpen=document.createElement('a');aOpen.href=w.slug+'.html';aOpen.textContent='Open →';
+    acts.append(bPrev,bCopy,aOpen);
+    gridEl.appendChild(card);
+  });
+
+  document.getElementById('copyCodeBtn').onclick=()=>copyText(codeBox.value,'Copied responsive embed HTML for '+active.name+'.');
+  document.getElementById('copyUrlBtn').onclick=()=>copyText(BASE+active.slug+'.html?embed=1','Copied Notion /embed URL.');
+
+  window.addEventListener('message',(e)=>{
+    if(e.data&&e.data.type==='haru-embed-resize'&&e.data.slug===active.slug&&Number(e.data.height)>200){
+      const h=Math.min(1350,Math.ceil(Number(e.data.height))+10);
+      frameEl.style.height=h+'px';
+      metaEl.textContent='Auto-resized height: '+h+'px (Zero ads)';
+    }
+  });
+
+  const sp=new URLSearchParams(location.search);
+  const initSlug=sp.get('tool');
+  const found=WIDGETS.find(w=>w.slug===initSlug)||WIDGETS[0];
+  selectWidget(found,false);
+})();
+</script>
+</body>
+</html>

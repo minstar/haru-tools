@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
          "title": "Haru Tools (하루도구) Deep-Link Handoff & Static JSON API",
-         "description": "서버 비용 없는 정적 URL 쿼리 기반 계산기·시뮬레이터(137 KO + 54 EN + 7 Bilingual Playbooks) 및 /api/v1/* JSON 규격입니다. AI 에이전트가 사용자의 조건에 맞는 실행 링크(&compare=1#tool)를 조합할 때 참조합니다.",
-         "version": "1.8.0"
+         "description": "서버 비용 없는 정적 URL 쿼리 기반 계산기·시뮬레이터(138 KO + 55 EN + 7 Bilingual Playbooks + 16 Master Lookup Tables) 및 /api/v1/* JSON 규격입니다. AI 에이전트가 사용자의 조건에 맞는 실행 링크(&compare=1#tool)를 조합할 때 참조합니다.",
+         "version": "2.0.0"
        },
   "servers": [
           {
@@ -19,7 +19,7 @@
          "/": {
               "get": {
                     "operationId": "searchHaruToolsDirectory",
-                    "summary": "하루도구 전체 계산기·시뮬레이터 디렉터리 검색 (137 KO / 54 EN)",
+                    "summary": "하루도구 전체 계산기·시뮬레이터 디렉터리 검색 (138 KO / 55 EN)",
                     "parameters": [
                               {
                                 "name": "q",
@@ -48,7 +48,7 @@
          "/api/v1/index.json": {
                        "get": {
                              "operationId": "getHaruToolsCatalogIndex",
-                             "summary": "Retrieve full machine-readable catalog of 137 Korean and 54 English calculators",
+                             "summary": "Retrieve full machine-readable catalog of 138 Korean and 55 English calculators",
                              "responses": {
                                       "200": {
                                             "description": "JSON catalog with parameter keys, sample deep-links, and baseline summaries"
@@ -12629,6 +12629,93 @@
                                             }
                                       }
                              }
-                       }
+                       },
+         "/korea-customs-duty.html": {
+                          "get": {
+                                "operationId": "open_korea_customs_duty",
+                                "summary": "해외직구 관부가세·합산과세 · $150/$200 면세 판정 · 품목별 관세(0~20%)+부가세 10%",
+                                "description": "미국 목록통관 $200·중국/일본/유럽 $150 면세한도와 합산과세 여부를 자동 판정하고, 초과 시 물품가+국제배송비(CIF) 기준 품목별 관세(0%·8%·13%·20%)와 부가세 10% 총 납부액을 계산합니다. 의류 $240+운임 $18 기준 총 관부가세 86,510원. — 사용자 조건이 미리 채워진 인터랙티브 시뮬레이터 링크를 생성합니다.",
+                                "parameters": [
+                                         {
+                                           "name": "origin_mode",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "발송국 · 통관 방식 (면세한도) [선택: 0=미국 발송 · 목록통관 품목 ($200 면세 · 의류·신발·전자기기 등), 1=중국(알리·테무)·일본·유럽·기타 국가 ($150 면세), 2=미국 발송 · 일반통관 품목 ($150 면세 · 건강기능식품·의약품·식품)]",
+                                           "schema": {
+                                                   "type": "string",
+                                                   "default": "0"
+                                                 }
+                                         },
+                                         {
+                                           "name": "item_duty_pct",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "품목 카테고리 (간이·기본 관세율) [선택: 13=의류 · 신발 · 패션잡화 (관세 13% · 복합 실효 24.3%), 8=가방 · 지갑 · 화장품 · 건기식 · 소형가전 · 완구 (관세 8% · 복합 18.8%), 0=노트북 · 스마트폰 · 태블릿 · PC부품 (ITA 무관세 0% · 부가세 10%만), 20=고세율 특수품목 · 향수(60mL 초과 등) (관세 20% · 복합 32.0%)]",
+                                           "schema": {
+                                                   "type": "string",
+                                                   "default": "13"
+                                                 }
+                                         },
+                                         {
+                                           "name": "item_price_usd",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "물품 결제금액 (+현지세금·현지배송비) (USD)",
+                                           "schema": {
+                                                   "type": "number",
+                                                   "default": "240"
+                                                 }
+                                         },
+                                         {
+                                           "name": "intl_ship_usd",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "국제 배송비 · 배대지 운임 (CIF 산입) (USD)",
+                                           "schema": {
+                                                   "type": "number",
+                                                   "default": "18"
+                                                 }
+                                         },
+                                         {
+                                           "name": "same_day_other_usd",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "같은 날 입항 타 직구 주문액 (합산과세) (USD)",
+                                           "schema": {
+                                                   "type": "number",
+                                                   "default": "0"
+                                                 }
+                                         },
+                                         {
+                                           "name": "customs_fx_krw",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "관세청 주간 고시 과세환율 (원/USD)",
+                                           "schema": {
+                                                   "type": "number",
+                                                   "default": "1380"
+                                                 }
+                                         },
+                                         {
+                                           "name": "compare",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "1 입력 시 기본 예시와 변경 폭 자동 비교",
+                                           "schema": {
+                                                   "type": "integer",
+                                                   "enum": [
+                                                         0,
+                                                         1
+                                                       ]
+                                                 }
+                                         }
+                                       ],
+                                "responses": {
+                                         "200": {
+                                               "description": "전달된 조건으로 즉시 계산된 인터랙티브 웹 도구 화면"
+                                             }
+                                       }
+                              }
+                        }
        }
 }

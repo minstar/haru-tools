@@ -95,14 +95,14 @@ if($('#cards')){
  renderRecentStrip();
  window.addEventListener('pageshow',renderRecentStrip);
 
- /* Monthly Seasonal Tool Rotation onto .trend-strip (Korean Directory) */
+ /* Monthly Seasonal Tool Rotation onto .trend-strip (Korean & English Directories) */
  (function mountSeasonalStrip(){
    const isEnDir=(document.documentElement.lang||'ko').toLowerCase().startsWith('en');
    const strip=$('.trend-strip');
-   if(isEnDir||!strip||strip.dataset.seasonalMounted==='1')return;
+   if(!strip||strip.dataset.seasonalMounted==='1')return;
    strip.dataset.seasonalMounted='1';
    const m=new Date(Date.now()+32400000).getUTCMonth()+1;
-   const SEASONAL={
+   const SEASONAL_KO={
      1:[['hangang-sled-family','한강 눈썰매장 가족'],['sunrise-departure','해돋이 출발 시각'],['year-end-tax-refund','연말정산 카드 25%']],
      2:[['moving-receipts','이사 비용 정산표'],['seoul-home-fee','서울 복비 상한'],['asan-bath-compare','온천 가족탕 비교']],
      3:[['seoul-class-commute','통학·통근 시간'],['seokchon-loop','석촌호수 산책'],['exam-dates','자격시험 일정표']],
@@ -113,13 +113,30 @@ if($('#cards')){
      8:[['cooling-load','에어컨 냉방 전기료'],['forest-room-split','휴양림 객실 분담'],['jagalchi-bill-split','자갈치시장 정산']],
      9:[['gift-tax-marriage','추석·혼인 증여세'],['rail-day','명절 기차 이동'],['seorak-turnaround','설악산 단풍 회차']],
      10:[['seorak-turnaround','설악산 단풍 회차'],['festival-stages','가을 축제 동선'],['pension-irp-tax','연금·IRP 세액공제']],
-     11:[['pension-irp-tax','연말 IRP 900만 절세'],['coat-length','겨울 코트 기장'],['winter-pants','방한 바지 사이즈']],
-     12:[['hangang-sled-family','한강 눈썰매장 가족'],['snow-plan-swap','눈 오는 날 일정'],['sunrise-departure','해돋이 출발 시각']]
+     11:[['korea-customs-duty','블프 직구 관부가세'],['pension-irp-tax','연말 IRP 900만 절세'],['coat-length','겨울 코트 기장']],
+     12:[['korea-customs-duty','연말 직구 관부가세'],['hangang-sled-family','한강 눈썰매장 가족'],['sunrise-departure','해돋이 출발 시각']]
    };
+   const SEASONAL_EN={
+     1:[['year-end-tax-refund','Year-End Tax 25%'],['expat-flat-tax-breakeven','19% Expat Flat Tax'],['korea-tax-refund','Korea VAT Refund']],
+     2:[['jeonse-vs-wolse','Jeonse vs. Wolse'],['seoul-home-fee','Seoul Bokbi Cap'],['korea-f27-visa-points','F-2-7 Visa Points']],
+     3:[['palace-arrival','Seoul Palace Hours'],['korea-transit-pass','Seoul Climate Card'],['salary-net-pay','Korea Net Salary']],
+     4:[['palace-arrival','Spring Palace Timing'],['korea-esim-exchange','Korea FX & eSIM'],['korea-tax-refund','Korea VAT Refund']],
+     5:[['sole-vs-corp-tax','May Global Tax · Corp'],['expat-flat-tax-breakeven','19% Flat Tax B/E'],['korea-esim-exchange','Korea FX & eSIM']],
+     6:[['korea-esim-exchange','Summer FX & eSIM'],['haeundae-capsule-fare','Busan Sky Capsule'],['jagalchi-bill-split','Jagalchi Bill Split']],
+     7:[['haeundae-capsule-fare','Busan Sky Capsule'],['incheon-transit-window','ICN Layover Tour'],['korea-tax-refund','Korea VAT Refund']],
+     8:[['jagalchi-bill-split','Jagalchi Bill Split'],['airport-fares','ICN Bus vs. Taxi'],['korea-esim-exchange','Korea FX & eSIM']],
+     9:[['gift-tax-marriage','Gift Tax ₩300M'],['korea-transit-pass','Autumn Climate Card'],['gwangjang-order-card','Gwangjang Order Card']],
+     10:[['pension-irp-tax','IRP 16.5% Credit'],['korea-tax-refund','Korea VAT Refund'],['palace-arrival','Autumn Palace Hours']],
+     11:[['korea-customs-duty','Black Friday Duty $200'],['return-cost','Overseas Return Loss'],['pension-irp-tax','Year-End IRP Credit']],
+     12:[['korea-customs-duty','Korea Customs $150/$200'],['pension-irp-tax','Year-End IRP Credit'],['korea-tax-refund','Korea VAT Refund']]
+   };
+   const dirSlugs=new Set($$('#cards .card h3 a, #everydayCards .card h3 a').map(a=>(a.getAttribute('href')||'').replace(/\.html.*$/,'')));
    const existing=new Set(Array.from(strip.querySelectorAll('a')).map(a=>(a.getAttribute('href')||'').replace(/\.html.*$/,'')));
-   const picks=(SEASONAL[m]||[]).filter(([slug])=>!existing.has(slug)).slice(0,3);
+   const srcMap=isEnDir?SEASONAL_EN:SEASONAL_KO;
+   const picks=(srcMap[m]||[]).filter(([slug])=>!existing.has(slug)&&(!dirSlugs.size||dirSlugs.has(slug))).slice(0,3);
    if(!picks.length)return;
-   strip.append(make('span',m+'월 시즌','tr-season'));
+   const monEn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1];
+   strip.append(make('span',isEnDir?(monEn+' Picks'):(m+'월 시즌'),'tr-season'));
    picks.forEach(([slug,label])=>{
      const a=make('a',label,'seasonal-pick');
      a.href=slug+'.html';
@@ -188,7 +205,7 @@ if($('#cards')){
    }
  }
  const rawName=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'')||'index';
- const surface=rawName.startsWith('hub-')?'hub':(rawName.startsWith('table-')?'lookup_table':(isEn?'en_directory':(rawName==='about'?'about':'ko_directory')));
+ const surface=rawName==='widgets'?'widgets_hub':(rawName.startsWith('hub-')?'hub':(rawName.startsWith('table-')?'lookup_table':(isEn?'en_directory':(rawName==='about'?'about':'ko_directory'))));
  const slugVal=isEn&&rawName==='index'?'en/index':(isEn?'en/'+rawName:rawName);
  const isLocal=location.protocol==='file:'||/^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
  const sendDirBeacon=(evType,pKeysOverride)=>{
@@ -250,7 +267,7 @@ if($('#cards')){
    if(agent)window.gtag('event','ai_agent_referral',{agent_source:agent,page:surface});
  }
  const isHub=rawName.startsWith('hub-')||rawName.startsWith('table-');
- const isSpecial=rawName==='stats'||rawName==='advertise'||rawName==='about';
+ const isSpecial=rawName==='stats'||rawName==='advertise'||rawName==='about'||rawName==='widgets';
  const isAdSenseCrawler=/Mediapartners-Google|AdsBot-Google/i.test(ua);
  const allowAdSense=(!botMatch && !isWebdriver) || isAdSenseCrawler;
  let mountedBottomDirAd=false;
@@ -368,7 +385,7 @@ if($('#cards')){
 
  if(!isSpecial){
    const spTarget=isHub?($('#faq')||$('.hub-foot-note')||$('footer')):$('footer');
-   const catKey=(rawName==='hub-ai-finops'||rawName==='table-llm-pricing')?'ai-finops':((rawName==='hub-finance-tax'||rawName==='hub-korea-tax-finance'||rawName==='table-salary-net-pay'||rawName==='table-sole-vs-corp')?'finance-tax':((rawName==='hub-housing-living'||rawName==='table-home-acquisition-tax')?'housing-loan':(rawName==='hub-korea-travel'?'korea-travel':'directory')));
+   const catKey=(rawName==='hub-ai-finops'||rawName==='table-llm-pricing')?'ai-finops':((rawName==='hub-finance-tax'||rawName==='hub-korea-tax-finance'||rawName==='table-salary-net-pay'||rawName==='table-sole-vs-corp'||rawName==='table-gift-tax'||rawName==='table-deposit-interest'||rawName==='table-expat-tax-visa')?'finance-tax':((rawName==='hub-housing-living'||rawName==='table-home-acquisition-tax')?'housing-loan':((rawName==='hub-korea-travel'||rawName==='table-korea-travel-vat-pass')?'korea-travel':'directory')));
    const pMap=cfg.partnerCampaigns||{};
    const camp=pMap[catKey]||pMap.default;
    const campUrl=camp?(isEn?(camp.urlEn||camp.url):camp.url):'';
@@ -388,7 +405,7 @@ if($('#cards')){
      }else{
        left.append(
          make('span',isEn?'DIRECT CATEGORY SPONSORSHIP · MEDIA KIT':'카테고리 스폰서 배너 · 실시간 미디어킷','sp-tag'),
-         make('strong',isEn?'Reach high-intent users & AI-referred sessions across 191 interactive calculators, 7 playbooks & 8 master tables':'191개 인터랙티브 계산기 · 7대 플레이북 · 8종 마스터 조회표의 고관여 사용자에게 도달하세요'),
+         make('strong',isEn?'Reach high-intent users & AI-referred sessions across 193 interactive calculators, 7 playbooks & 16 master tables':'193개 인터랙티브 계산기 · 7대 플레이북 · 16종 마스터 조회표의 고관여 사용자에게 도달하세요'),
          make('span',isEn?'Zero-cookie contextual sponsorship · Live verified traffic & AI agent telemetry':'쿠키 무사용 문맥 광고 · 실시간 검증된 에이전트·방문자 DB 지표를 투명하게 공개합니다')
        );
        btn.textContent=isEn?'Advertise · Live Media Kit →':'광고·스폰서 미디어킷 →';

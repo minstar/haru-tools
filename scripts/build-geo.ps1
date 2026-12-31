@@ -162,7 +162,7 @@ $scenarioExtraSlugs = @('freelance-tax-reserve','airport-fares','salary-net-pay'
 $enDir = Join-Path $root "en"
 $enTwinSlugs = @{}
 if (Test-Path $enDir) {
-  Get-ChildItem -Path $enDir -Filter *.html | Where-Object { ($_.Name -ne "index.html") -and ($_.Name -notmatch '^hub-') -and ($_.Name -notmatch '^table-') } | ForEach-Object {
+  Get-ChildItem -Path $enDir -Filter *.html | Where-Object { ($_.Name -notin @("index.html", "widgets.html")) -and ($_.Name -notmatch '^hub-') -and ($_.Name -notmatch '^table-') } | ForEach-Object {
     $enTwinSlugs[$_.BaseName] = $true
   }
 }
@@ -220,6 +220,10 @@ function Process-ToolFile([System.IO.FileInfo]$f, [bool]$isEn) {
   # Language toggle pill in .utilities on Korean pages that have an /en/ twin
   if (-not $isEn -and $enTwinSlugs.ContainsKey($slug) -and ($html -notmatch 'href="en/')) {
     $html = [regex]::Replace($html, '(<div class="utilities">)', "<div class=`"utilities`"><a class=`"lang-pill`" href=`"en/$slug.html`" hreflang=`"en`" title=`"English version`">EN</a>", 1)
+  }
+  # Ensure English calculator footers open the English About / Privacy Policy view directly
+  if ($isEn) {
+    $html = $html.Replace('href="../about.html#privacy"', 'href="../about.html?lang=en#privacy"').Replace('href="../about.html"', 'href="../about.html?lang=en"')
   }
 
   if ($html -match "(?s)<script>'use strict';.*?\nmount\(") {
@@ -638,19 +642,19 @@ JSON.stringify({rows: outRows, focus: outFocus, driverIdx: chosenIdx, tiers: tie
   }
 }
 
-# Process Korean tools (excluding hubs, master lookup tables, and info pages)
+# Process Korean tools (excluding hubs, master lookup tables, widgets gallery, and info pages)
 $koToolFiles = Get-ChildItem -Path $root -Filter *.html | Where-Object {
-  $_.Name -notin @("index.html", "about.html", "stats.html", "advertise.html", "google6e3a6c244703d545.html") -and ($_.Name -notmatch '^hub-') -and ($_.Name -notmatch '^table-')
+  $_.Name -notin @("index.html", "about.html", "stats.html", "advertise.html", "widgets.html", "google6e3a6c244703d545.html") -and ($_.Name -notmatch '^hub-') -and ($_.Name -notmatch '^table-')
 }
 $koCatalog = @()
 foreach ($f in ($koToolFiles | Sort-Object Name)) {
   $koCatalog += Process-ToolFile -f $f -isEn $false
 }
 
-# Process English calculator tools in /en/ (excluding index.html, hub-*.html, and table-*.html)
+# Process English calculator tools in /en/ (excluding index.html, widgets.html, hub-*.html, and table-*.html)
 $enCatalog = @()
 if (Test-Path $enDir) {
-  $enToolFiles = Get-ChildItem -Path $enDir -Filter *.html | Where-Object { ($_.Name -ne "index.html") -and ($_.Name -notmatch '^hub-') -and ($_.Name -notmatch '^table-') }
+  $enToolFiles = Get-ChildItem -Path $enDir -Filter *.html | Where-Object { ($_.Name -notin @("index.html", "widgets.html")) -and ($_.Name -notmatch '^hub-') -and ($_.Name -notmatch '^table-') }
   foreach ($ef in ($enToolFiles | Sort-Object Name)) {
     $enCatalog += Process-ToolFile -f $ef -isEn $true
   }
@@ -690,7 +694,7 @@ $hubStripHtml = @"
 <a class="hub-card" href="hub-ai-finops.html"><small>AI·클라우드 13선</small><strong>MCP·VRAM·RL·구독vsAPI 허브</strong><span>`$200 구독 vs BYOK API, MCP 스키마 토큰, VRAM 셀프호스팅, RL</span></a>
 <a class="hub-card" href="hub-korea-travel.html"><small>방한·국내 여행 11선</small><strong>환전·eSIM·기후동행·면세 허브</strong><span>트래블카드·명동 환전, 관광권, 부가세 환급표</span></a>
 <a class="hub-card" href="en/" hreflang="en"><small>ENGLISH · $totalEnCount TOOLS</small><strong>AI FinOps, Travel &amp; Living</strong><span>Interactive English calculators &amp; 3 EN playbooks</span></a>
-</div><div class="lookup-strip" aria-label="2026·2027 마스터 기준표 바로가기"><span class="lk-badge">📊 2026–2027 마스터 조회표</span><a href="table-salary-net-pay.html">연봉 실수령액표 (2,400만~2억)</a><a href="table-sole-vs-corp.html">개인 vs 1인 법인 세금표</a><a href="table-home-acquisition-tax.html">아파트 취득세·복비 조견표</a><a href="table-llm-pricing.html">LLM 단가·MCP·VRAM 표</a></div></section>
+</div><div class="lookup-strip" aria-label="2026·2027 마스터 기준표 및 무료 위젯 바로가기"><span class="lk-badge">📊 2026–2027 마스터 조회표 (8종)</span><a href="table-salary-net-pay.html">연봉 실수령액표</a><a href="table-sole-vs-corp.html">개인 vs 1인 법인표</a><a href="table-home-acquisition-tax.html">아파트 취득세·복비표</a><a href="table-gift-tax.html">증여세·혼인 3억표</a><a href="table-deposit-interest.html">예금 이자·ISA 표</a><a href="table-expat-tax-visa.html">외국인 19%·F-2-7표</a><a href="table-llm-pricing.html">LLM·MCP·VRAM 표</a><a href="table-korea-travel-vat-pass.html">면세·기후동행 표</a><a href="widgets.html">무료 위젯 퍼가기 (12종)</a></div></section>
 "@
 if ($idxHtml -match '(?s)<section class="wrap hub-strip".*?</section>') {
   $idxHtml = [regex]::Replace($idxHtml, '(?s)<section class="wrap hub-strip".*?</section>', { $hubStripHtml })
@@ -710,14 +714,15 @@ $statsEpDir = if ($cfg.statsEndpoint) { ([string]$cfg.statsEndpoint).Trim().Trim
 $counterNsDir = if ($cfg.counterNamespace) { ([string]$cfg.counterNamespace).Trim() } else { "" }
 $dirTargets = @((Get-Item $idxPath)) + @($hubFiles) + @($enHubFiles) + @($tableFiles) + @($enTableFiles)
 if (Test-Path (Join-Path $enDir "index.html")) { $dirTargets += (Get-Item (Join-Path $enDir "index.html")) }
-foreach ($extraHtml in @("about.html", "advertise.html", "stats.html")) {
+if (Test-Path (Join-Path $enDir "widgets.html")) { $dirTargets += (Get-Item (Join-Path $enDir "widgets.html")) }
+foreach ($extraHtml in @("about.html", "advertise.html", "stats.html", "widgets.html")) {
   if (Test-Path (Join-Path $root $extraHtml)) { $dirTargets += (Get-Item (Join-Path $root $extraHtml)) }
 }
 foreach ($df in $dirTargets) {
   $dh = [System.IO.File]::ReadAllText($df.FullName, [System.Text.Encoding]::UTF8)
   $dh = [regex]::Replace($dh, '<meta\s+name="google-adsense-account"\s+content="[^"]*">', '')
   $dh = [regex]::Replace($dh, '<script\s+async\s+src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js\?client=[^"]+"[^>]*>\s*</script>', '')
-  $dirHeadTags = if ($df.Name -in @("about.html", "advertise.html", "stats.html")) { $adsenseMetaTag } else { "$adsenseMetaTag$adsenseAutoScriptTag" }
+  $dirHeadTags = if ($df.Name -in @("about.html", "advertise.html", "stats.html", "widgets.html")) { $adsenseMetaTag } else { "$adsenseMetaTag$adsenseAutoScriptTag" }
   if ($dirHeadTags -ne "") {
     if ($dh -match '<link rel="canonical" href="[^"]+">') {
       $dh = [regex]::Replace($dh, '(<link rel="canonical" href="[^"]+">)', { param($m) $m.Groups[1].Value + $dirHeadTags }, 1)
@@ -787,6 +792,12 @@ $smLines += "<url><loc>$baseUrl/about.html</loc><lastmod>$todayStr</lastmod><pri
 if (Test-Path (Join-Path $root "advertise.html")) {
   $smLines += "<url><loc>$baseUrl/advertise.html</loc><lastmod>$todayStr</lastmod><priority>0.5</priority></url>"
 }
+if (Test-Path (Join-Path $root "widgets.html")) {
+  $smLines += "<url><loc>$baseUrl/widgets.html</loc><lastmod>$todayStr</lastmod><priority>0.85</priority></url>"
+}
+if (Test-Path (Join-Path $enDir "widgets.html")) {
+  $smLines += "<url><loc>$baseUrl/en/widgets.html</loc><lastmod>$todayStr</lastmod><priority>0.85</priority></url>"
+}
 $smLines += '</urlset>'
 [System.IO.File]::WriteAllText((Join-Path $root "sitemap.xml"), ($smLines -join "`n"), $utf8NoBom)
 
@@ -816,12 +827,17 @@ $llmsLines = @(
   "- [Korea Inbound Travel Playbook (EN · 14 Tools)]($baseUrl/en/hub-korea-travel.html): Dedicated English travel hub (Korea FX & eSIM, Seoul Climate Card & AREX rules, 2026 VAT Tax Refund, ICN layover, market cards)",
   "- [Haru Tools English Calculators Hub ($totalEn Tools)]($baseUrl/en/): Dedicated English interactive calculators for Global AI Infra FinOps, Korea Expat Tax/Visa/Finance, and Korea Inbound Travel",
   "",
-  "## 2026·2027 마스터 조회표 (Pre-Rendered Lookup Tables)",
+  "## 2026·2027 마스터 조회표 (Pre-Rendered Lookup Tables · 16종: KO 8 + EN 8) & 무료 위젯",
   "",
   "- [2026·2027 연봉 실수령액표 (2,400만~2억 · 34구간)]($baseUrl/table-salary-net-pay.html) · [EN]($baseUrl/en/table-salary-net-pay.html): 4대보험·간이세액표 기반 월 실수령액 전체 구간 및 행별 딥링크",
   "- [2026·2027 개인사업자 vs 1인 법인 세금·건보료 비교표 (3,000만~5억 · 24구간)]($baseUrl/table-sole-vs-corp.html) · [EN]($baseUrl/en/table-sole-vs-corp.html): 8,400만 실질 전환 권장선·유보금·배당 2,000만 절벽 전체 비교표",
   "- [2026·2027 주택·아파트 취득세·복비 조견표 (2억~30억 · 25구간)]($baseUrl/table-home-acquisition-tax.html) · [EN]($baseUrl/en/table-home-acquisition-tax.html): 6~9억 사선세율·85㎡ 농특세·12억 생애최초 감면·법정 복비 상한표",
+  "- [2026·2027 증여세·혼인·출산 3억 공제 조견표 (5,000만~30억 · 24구간)]($baseUrl/table-gift-tax.html) · [EN]($baseUrl/en/table-gift-tax.html): 성년 5천·미성년 2천·혼인 1.5억·양가 분산 3억 무세금·배우자 6억 및 3% 신고공제표",
+  "- [2026·2027 정기예금 세후 이자·ISA 비교표 (1,000만~5억 · 24구간)]($baseUrl/table-deposit-interest.html) · [EN]($baseUrl/en/table-deposit-interest.html): 연 3.0~4.0% 일반 15.4% vs 상호금융 1.4%(3천만 한도) vs ISA(9.9%) 및 1억 예금보호 한도표",
+  "- [2026·2027 외국인 19% 단일세율 손익분기 & F-2-7 소득배점표 (6,000만~3.5억 · 22구간)]($baseUrl/table-expat-tax-visa.html) · [EN]($baseUrl/en/table-expat-tax-visa.html): 사택 0원 vs 2,400만 함정 손익분기 및 법무부 F-2-7 60점 소득배점·F-5 GNI표",
   "- [2026·2027 LLM API 단가·MCP 컨텍스트 세금·GPU VRAM 손익분기 마스터표]($baseUrl/table-llm-pricing.html) · [EN]($baseUrl/en/table-llm-pricing.html): 8종 모델 100M 청구액·MCP 10~208툴 defer_loading 절감·8B~405B VRAM 표",
+  "- [2026·2027 방한 면세 환급표(22구간) & 서울 기후동행카드 손익분기표]($baseUrl/table-korea-travel-vat-pass.html) · [EN]($baseUrl/en/table-korea-travel-vat-pass.html): 1.5만~500만 영수증 환급·7.5만 세관 확인·기후동행 1~7일권 출국 AREX 무료표",
+  "- [무료 블로그·노션 계산기 위젯 퍼가기 갤러리 (12종 · ?embed=1)]($baseUrl/widgets.html) · [EN]($baseUrl/en/widgets.html): 광고 0개·자동 높이 조절 반응형 iframe 위젯",
   ""
 )
 
@@ -885,12 +901,17 @@ if ($sortedEn.Count -gt 0) {
     "- [Korea Tax, Visa, Finance & Housing Playbook (23 Tools)]($baseUrl/en/hub-korea-tax-finance.html): Step-by-step expat & investor guide for 2026–2027 Korea 19% Expat Flat Tax Break-Even (``expat-flat-tax-breakeven``), F-2-7 Points-Based Resident Visa 80-pt calculator (``korea-f27-visa-points``), Year-End Tax Refund (25% card rule), Marriage 300M Gift Tax, ETF Dividend DRIP Compounding (ISA 9.9% vs. 15.4%), Mortgage Stress DSR 40%, NPS Early vs. Delayed Pension, Car Acquisition Tax, 2027 Cheongyak, Home Acquisition Tax, and Jeonse vs. Wolse.",
     "- [Korea Inbound Travel Playbook (14 Tools)]($baseUrl/en/hub-korea-travel.html): Step-by-step traveler guide for Korea FX & eSIM vs. roaming, Seoul Climate Card Tourist Pass vs. T-money (including AREX inbound vs. outbound rule), 2026 Tourist VAT Refund step-brackets & 75k Customs rule, Incheon layovers, Seoul Station 3D lockers, and Busan/market order cards.",
     "",
-    "## 2026–2027 Master Lookup Tables (Pre-Rendered Reference Datasets)",
+    "## 2026–2027 Master Lookup Tables (8 EN Reference Datasets) & Free Embed Widgets",
     "",
     "- [2026–2027 Korea Salary Net Pay Table (₩24M–₩200M · 34 Brackets)]($baseUrl/en/table-salary-net-pay.html): Full monthly net take-home pay, 4-insurances & income tax table with per-row calculator deep-links.",
     "- [2026–2027 Korea Sole Proprietorship vs. 1-Person Corp Tax Table (₩30M–₩500M · 24 Tiers)]($baseUrl/en/table-sole-vs-corp.html): Annual tax + NHIS burden, ₩84M practical incorporation line, CEO cash & retained earnings.",
     "- [2026–2027 Korea Home Acquisition Tax & Brokerage Cap Table (₩200M–₩3B · 25 Tiers)]($baseUrl/en/table-home-acquisition-tax.html): ₩600M–₩900M sliding scale, >85㎡ surtax, ₩1.2B first-time relief & statutory brokerage caps.",
+    "- [2026–2027 Korea Gift Tax & Marriage ₩300M Exemption Table (₩50M–₩3B · 24 Tiers)]($baseUrl/en/table-gift-tax.html): Adult ₩50M, Minor ₩20M, Marriage ₩150M / Couple Split ₩300M tax-free, Spouse ₩600M & 3% timely credit.",
+    "- [2026–2027 Korea Term Deposit Interest & ISA Tax Table (₩10M–₩500M · 24 Tiers)]($baseUrl/en/table-deposit-interest.html): 3.0%–4.0% Standard 15.4% vs. Mutual 1.4% (₩30M cap) vs. ISA (₩2M free + 9.9%) & ₩100M KDIC limit alerts.",
+    "- [2026–2027 Korea Expat 19% Flat Tax Break-Even & F-2-7 Visa Income Points Table (₩60M–₩350M · 22 Tiers)]($baseUrl/en/table-expat-tax-visa.html): ₩0 vs. ₩24M housing trap break-even paired with MOJ F-2-7 income points (max 60) & F-5 GNI ratios.",
     "- [2026–2027 LLM API Pricing, MCP Context Tax & GPU VRAM Break-Even Table]($baseUrl/en/table-llm-pricing.html): 8 frontier LLM 100M-token bills, MCP 10–208 tool defer_loading savings & 8B–405B/MoE GPU break-even matrix.",
+    "- [2026–2027 Korea Tourist VAT Refund (22 Tiers) & Seoul Climate Card Break-Even Table]($baseUrl/en/table-korea-travel-vat-pass.html): ₩15k–₩5M receipt brackets, ≥₩75k Customs trigger & 1–7 Day Climate Card free outbound AREX rides.",
+    "- [Free Embeddable Calculator Widgets Gallery (12 Flagship Tools · ?embed=1)]($baseUrl/en/widgets.html): Ad-free, zero-cookie auto-resizing iframe widgets for blogs, Notion & technical docs.",
     ""
   )
   foreach ($grp in @(

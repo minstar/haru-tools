@@ -17,8 +17,8 @@
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $enDir = Join-Path $root "en"
-$expectedKo = 137
-$expectedEn = 54
+$expectedKo = 138
+$expectedEn = 55
 $expectedTotal = $expectedKo + $expectedEn
 $failures = New-Object System.Collections.Generic.List[string]
 
@@ -61,11 +61,11 @@ $enHtmlFiles = if (Test-Path -LiteralPath $enDir -PathType Container) {
   @()
 }
 
-$koExcluded = @("index.html", "about.html", "stats.html", "advertise.html")
+$koExcluded = @("index.html", "about.html", "stats.html", "advertise.html", "widgets.html")
 $koCalcFiles = @($rootHtmlFiles | Where-Object {
   ($_.Name -notin $koExcluded) -and ($_.Name -notmatch '^google.*\.html$') -and ($_.Name -notmatch '^hub-') -and ($_.Name -notmatch '^table-')
 })
-$enCalcFiles = @($enHtmlFiles | Where-Object { ($_.Name -ne "index.html") -and ($_.Name -notmatch '^hub-') -and ($_.Name -notmatch '^table-') })
+$enCalcFiles = @($enHtmlFiles | Where-Object { ($_.Name -notin @("index.html", "widgets.html")) -and ($_.Name -notmatch '^hub-') -and ($_.Name -notmatch '^table-') })
 $hubFiles = @($rootHtmlFiles | Where-Object { $_.Name -match '^hub-.*\.html$' })
 $enHubFiles = @($enHtmlFiles | Where-Object { $_.Name -match '^hub-.*\.html$' })
 $tableFiles = @($rootHtmlFiles | Where-Object { $_.Name -match '^table-.*\.html$' })
@@ -83,13 +83,13 @@ if ($hubFiles.Count -ne 4) {
 if ($enHubFiles.Count -ne 3) {
   Add-Failure "HTML-Counts" "Expected 3 EN Topic Hubs (en/hub-*.html), found $($enHubFiles.Count)"
 }
-if ($tableFiles.Count -ne 4) {
-  Add-Failure "HTML-Counts" "Expected 4 KO Master Lookup Tables (table-*.html), found $($tableFiles.Count)"
+if ($tableFiles.Count -ne 8) {
+  Add-Failure "HTML-Counts" "Expected 8 KO Master Lookup Tables (table-*.html), found $($tableFiles.Count)"
 }
-if ($enTableFiles.Count -ne 4) {
-  Add-Failure "HTML-Counts" "Expected 4 EN Master Lookup Tables (en/table-*.html), found $($enTableFiles.Count)"
+if ($enTableFiles.Count -ne 8) {
+  Add-Failure "HTML-Counts" "Expected 8 EN Master Lookup Tables (en/table-*.html), found $($enTableFiles.Count)"
 }
-Write-Host "[1/7] HTML counts: KO=$($koCalcFiles.Count)/$expectedKo, EN=$($enCalcFiles.Count)/$expectedEn, KO-Hubs=$($hubFiles.Count)/4, EN-Hubs=$($enHubFiles.Count)/3, KO-Tables=$($tableFiles.Count)/4, EN-Tables=$($enTableFiles.Count)/4"
+Write-Host "[1/7] HTML counts: KO=$($koCalcFiles.Count)/$expectedKo, EN=$($enCalcFiles.Count)/$expectedEn, KO-Hubs=$($hubFiles.Count)/4, EN-Hubs=$($enHubFiles.Count)/3, KO-Tables=$($tableFiles.Count)/8, EN-Tables=$($enTableFiles.Count)/8"
 
 # ==============================================================================
 # 2. Zero SSR Corruption Across ALL Root & en/ HTML Files + index.html Card Check
@@ -187,7 +187,7 @@ foreach ($f in $hubFiles)     { [void]$jsonLdTargets.Add($f) }
 foreach ($f in $enHubFiles)   { [void]$jsonLdTargets.Add($f) }
 foreach ($f in $tableFiles)   { [void]$jsonLdTargets.Add($f) }
 foreach ($f in $enTableFiles) { [void]$jsonLdTargets.Add($f) }
-foreach ($extra in @("index.html", "en\index.html", "advertise.html")) {
+foreach ($extra in @("index.html", "en\index.html", "advertise.html", "widgets.html", "en\widgets.html")) {
   $ep = Join-Path $root $extra
   if (Test-Path -LiteralPath $ep -PathType Leaf) {
     [void]$jsonLdTargets.Add((Get-Item -LiteralPath $ep))
@@ -383,7 +383,7 @@ if (Test-Path -LiteralPath $rbKeyPath -PathType Leaf) {
 
 $rbMcp = Parse-JsonFile (Join-Path $root "root-bridge\.well-known\mcp.json") "Root-Bridge"
 if ($null -ne $rbMcp) {
-  if ([string]$rbMcp.version -notmatch '^1\.[3-9]\.\d+$') {
+  if ([string]$rbMcp.version -notmatch '^([2-9]\.\d+\.\d+|1\.[3-9]\.\d+)$') {
     Add-Failure "Root-Bridge" "root-bridge/.well-known/mcp.json version is '$($rbMcp.version)' (expected >= '1.3.0')"
   }
   $rbDesc = [string]$rbMcp.description
@@ -432,8 +432,8 @@ if (-not (Test-Path -LiteralPath $sitemapPath -PathType Leaf)) {
     $smRaw = Read-Utf8Text $sitemapPath
     [xml]$smXml = $smRaw
     $urlNodes = $smXml.SelectNodes("//*[local-name()='url']")
-    if ($urlNodes.Count -lt 205) {
-      Add-Failure "XML-Feeds" "sitemap.xml contains $($urlNodes.Count) <url> entries (expected >= 205 for $expectedKo KO + $expectedEn EN + 7 Hubs + 8 Master Tables + roots + info = 210 URLs)"
+    if ($urlNodes.Count -lt 220) {
+      Add-Failure "XML-Feeds" "sitemap.xml contains $($urlNodes.Count) <url> entries (expected >= 220 for $expectedKo KO + $expectedEn EN + 7 Hubs + 16 Master Tables + 2 Widgets + roots + info = 222 URLs)"
     }
     $prio03Count = ([regex]::Matches($smRaw, '<priority>0\.3</priority>')).Count
     $prio09Count = ([regex]::Matches($smRaw, '<priority>0\.9</priority>')).Count

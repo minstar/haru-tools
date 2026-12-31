@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Haru Tools — Deterministic Programmatic SEO Master Lookup Table Generator
- * Generates 8 bilingual (4 KO + 4 EN) pre-rendered static HTML lookup table pages
+ * Generates 16 bilingual (8 KO + 8 EN) pre-rendered static HTML lookup table pages
  * using 100% formula-identical math from Haru Tools calculators (Zero server, $0 cost).
  */
 
@@ -387,6 +387,169 @@ function calcVram131(mp, ap, wb, kb, ctx, seq, gt, mt) {
   return { weightGb, kvGb, overheadGb, totalGb, gpu, gpusNeeded, singleStreamTps, aggTps, selfHostMo, apiBlendedPer1M, breakEvenM, maxMonthlyCapacityM };
 }
 
+/** Exact __calcProg126 & __evalGiftMode126 from gift-tax-marriage.html */
+function calcProg126(base) {
+  if (base <= 0) return 0;
+  if (base <= 100000000) return base * 0.1;
+  if (base <= 500000000) return base * 0.2 - 10000000;
+  if (base <= 1000000000) return base * 0.3 - 60000000;
+  if (base <= 3000000000) return base * 0.4 - 160000000;
+  return base * 0.5 - 460000000;
+}
+function evalGiftMode126(gift, prior = 0, rel = 0, mb = 0, gs = 0, timely = 1) {
+  const baseDeds = [50000000, 20000000, 600000000, 50000000, 10000000];
+  const baseDed = baseDeds[rel] || 0;
+  const ascendant = rel === 0 || rel === 1;
+  const totalGift = gift + prior;
+  const isCouple = mb === 2 && ascendant;
+  let extra = 0,
+    totalDed = 0,
+    taxBase = 0,
+    rawTax = 0,
+    surchargeRate = 0,
+    calcTax = 0,
+    priorTax = 0,
+    netCalc = 0,
+    credit = 0,
+    finalTax = 0;
+  if (isCouple) {
+    const eachTotal = totalGift / 2;
+    const eachPrior = prior / 2;
+    const eachDed = baseDed + 100000000;
+    extra = 200000000;
+    totalDed = eachDed * 2;
+    const eachTaxBase = Math.max(0, eachTotal - eachDed);
+    taxBase = eachTaxBase * 2;
+    const eachRaw = Math.round(calcProg126(eachTaxBase));
+    rawTax = eachRaw * 2;
+    surchargeRate = gs === 1 ? 0.3 : gs === 2 ? (eachTotal > 2000000000 ? 0.4 : 0.3) : 0;
+    const eachCalc = Math.round(eachRaw * (1 + surchargeRate));
+    calcTax = eachCalc * 2;
+    const eachPriorBase = Math.max(0, eachPrior - eachDed);
+    const eachPriorTax = eachPrior > 0 ? Math.round(calcProg126(eachPriorBase) * (1 + surchargeRate)) : 0;
+    priorTax = eachPriorTax * 2;
+    const eachNet = Math.max(0, eachCalc - eachPriorTax);
+    netCalc = eachNet * 2;
+    credit = timely === 1 ? Math.round(netCalc * 0.03) : 0;
+    finalTax = Math.max(0, netCalc - credit);
+  } else {
+    extra = mb >= 1 && ascendant ? 100000000 : 0;
+    totalDed = baseDed + extra;
+    taxBase = Math.max(0, totalGift - totalDed);
+    rawTax = Math.round(calcProg126(taxBase));
+    surchargeRate = gs === 1 ? 0.3 : gs === 2 ? (totalGift > 2000000000 ? 0.4 : 0.3) : 0;
+    calcTax = Math.round(rawTax * (1 + surchargeRate));
+    const priorBase = Math.max(0, prior - totalDed);
+    priorTax = prior > 0 ? Math.round(calcProg126(priorBase) * (1 + surchargeRate)) : 0;
+    netCalc = Math.max(0, calcTax - priorTax);
+    credit = timely === 1 ? Math.round(netCalc * 0.03) : 0;
+    finalTax = Math.max(0, netCalc - credit);
+  }
+  const effRate = gift > 0 ? (finalTax / gift) * 100 : 0;
+  return { baseDed, extra, totalDed, totalGift, taxBase, calcTax, credit, finalTax, effRate };
+}
+
+/** Exact 1-Year Simple Deposit Interest & Tax Wrappers (Standard 15.4% / Mutual 1.4% ≤30M / ISA 2M+9.9%) */
+function calcDeposit1Yr(principal, ratePct) {
+  const gross = Math.round(principal * (ratePct / 100));
+  const stdTax = Math.round(gross * 0.154);
+  const stdNet = gross - stdTax;
+  const mutEligGross = Math.round(Math.min(principal, 30000000) * (ratePct / 100));
+  const mutOverGross = Math.max(0, gross - mutEligGross);
+  const mutTax = Math.round(mutEligGross * 0.014) + Math.round(mutOverGross * 0.154);
+  const mutNet = gross - mutTax;
+  const isaTax = gross <= 2000000 ? 0 : Math.round((gross - 2000000) * 0.099);
+  const isaNet = gross - isaTax;
+  return { principal, ratePct, gross, stdTax, stdNet, mutTax, mutNet, isaTax, isaNet };
+}
+
+/** Exact __progTax134 & __calcExpat134 from expat-flat-tax-breakeven.html + __incPts135 from korea-f27-visa-points.html */
+function progTax134(sal, nontax, dep, cardSaved, socEx) {
+  const taxableGross = Math.max(0, sal - nontax);
+  let earnedDed;
+  if (taxableGross <= 5000000) earnedDed = taxableGross * 0.7;
+  else if (taxableGross <= 15000000) earnedDed = 3500000 + (taxableGross - 5000000) * 0.4;
+  else if (taxableGross <= 45000000) earnedDed = 7500000 + (taxableGross - 15000000) * 0.15;
+  else if (taxableGross <= 100000000) earnedDed = 12000000 + (taxableGross - 45000000) * 0.05;
+  else earnedDed = Math.min(20000000, 14750000 + (taxableGross - 100000000) * 0.02);
+  const nps = socEx === 1 ? 0 : Math.min(sal, 74040000) * 0.045;
+  const nhisLtc = sal * 0.03995;
+  const ei = socEx === 1 ? 0 : sal * 0.009;
+  const socIns = nps + nhisLtc + ei;
+  const taxBase = Math.max(0, taxableGross - earnedDed - dep * 1500000 - socIns);
+  let natTax;
+  if (taxBase <= 14000000) natTax = taxBase * 0.06;
+  else if (taxBase <= 50000000) natTax = taxBase * 0.15 - 1260000;
+  else if (taxBase <= 88000000) natTax = taxBase * 0.24 - 5760000;
+  else if (taxBase <= 150000000) natTax = taxBase * 0.35 - 15440000;
+  else if (taxBase <= 300000000) natTax = taxBase * 0.38 - 19940000;
+  else if (taxBase <= 500000000) natTax = taxBase * 0.4 - 25940000;
+  else if (taxBase <= 1000000000) natTax = taxBase * 0.42 - 35940000;
+  else natTax = taxBase * 0.45 - 65940000;
+  const cap = taxableGross <= 70000000 ? 660000 : taxableGross <= 120000000 ? 500000 : 200000;
+  const earnedCredit = Math.min(cap, natTax * 0.3);
+  const natAfter = Math.max(0, natTax - earnedCredit - cardSaved);
+  return { progTaxTotal: Math.round(natAfter * 1.1), taxBase: Math.round(taxBase), socIns: Math.round(socIns) };
+}
+function calcExpat134(sal, house, nontax = 2400000, dep = 1, cardSaved = 1000000, socEx = 0) {
+  const flatBase = sal + house;
+  const flatTaxTotal = Math.round(flatBase * 0.209);
+  const p = progTax134(sal, nontax, dep, cardSaved, socEx);
+  let lo = 60000000,
+    hi = 800000000;
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2;
+    const fM = Math.round((mid + house) * 0.209);
+    const pM = progTax134(mid, nontax, dep, cardSaved, socEx).progTaxTotal;
+    if (fM > pM) lo = mid;
+    else hi = mid;
+  }
+  const breakEven = Math.round((lo + hi) / 2);
+  const diff = p.progTaxTotal - flatTaxTotal;
+  return {
+    sal,
+    house,
+    flatBase,
+    flatTaxTotal,
+    progTaxTotal: p.progTaxTotal,
+    breakEven,
+    diff,
+    flatWins: diff > 0,
+    savings: Math.abs(diff),
+    flatEff: flatBase > 0 ? (flatTaxTotal / flatBase) * 100 : 0,
+    progEff: flatBase > 0 ? (p.progTaxTotal / flatBase) * 100 : 0,
+    housingPenalty: Math.round(house * 0.209),
+  };
+}
+function incPts135(m) {
+  if (m >= 100) return 60;
+  if (m >= 90) return 58;
+  if (m >= 80) return 56;
+  if (m >= 70) return 53;
+  if (m >= 60) return 50;
+  if (m >= 50) return 45;
+  if (m >= 40) return 40;
+  if (m >= 30) return 30;
+  return 10;
+}
+
+/** Exact krTaxBracket from korea-tax-refund.html */
+function krTaxBracket108(a) {
+  if (a < 15000) return 0;
+  if (a < 30000) return 1000;
+  if (a < 50000) return 2000;
+  if (a < 75000) return 3500;
+  if (a < 100000) return 5000;
+  if (a < 125000) return 6500;
+  if (a < 150000) return 8000;
+  if (a < 175000) return 9500;
+  if (a < 200000) return 11000;
+  if (a < 250000) return 13500;
+  if (a < 300000) return 17000;
+  if (a < 400000) return 22000;
+  return Math.floor((a * 0.072) / 500) * 500;
+}
+
 /* ============================================================================
  * 2. SHARED HTML PAGE SHELL RENDERER (Reuses haru.css + hub.css + haru.js)
  * ============================================================================ */
@@ -510,7 +673,7 @@ function renderLookupPage(spec) {
       <button id="bigger" aria-pressed="false">${isEn ? 'Large text' : '큰 글씨'}</button>
       <a href="${escHtml(spec.calcFile)}">${escHtml(spec.navCalcLabel)}</a>
       <a href="${altHref}" hreflang="${isEn ? 'ko' : 'en'}" lang="${isEn ? 'ko' : 'en'}">${isEn ? '한국어' : 'English'}</a>
-      <a href="${relRoot}about.html" class="hide">${isEn ? 'About' : '소개'}</a>
+      <a href="${relRoot}about.html${isEn ? '?lang=en' : ''}" class="hide">${isEn ? 'About' : '소개'}</a>
     </nav>
   </div>
 </header>
@@ -573,8 +736,8 @@ function renderLookupPage(spec) {
   <div class="wrap author">
     <span><strong>${isEn ? 'Haru Tools' : '하루도구'}</strong> Minbyul Jeong</span>
     <nav aria-label="${isEn ? 'Footer links' : '하단 메뉴'}">
-      <a href="${relRoot}about.html">${isEn ? 'Editorial Standards' : '제작 기준'}</a>
-      <a href="${relRoot}about.html#privacy">${isEn ? 'Privacy & Cookies' : '개인정보·쿠키 안내'}</a>
+      <a href="${relRoot}about.html${isEn ? '?lang=en' : ''}">${isEn ? 'Editorial Standards' : '제작 기준'}</a>
+      <a href="${relRoot}about.html${isEn ? '?lang=en' : ''}#privacy">${isEn ? 'Privacy & Cookies' : '개인정보·쿠키 안내'}</a>
       <a href="${isEn ? 'llms.txt' : 'llms.txt'}">llms.txt</a>
       <a href="https://github.com/minstar/haru-tools/issues" rel="noopener noreferrer">${isEn ? 'Report an Issue' : '오류 제보'}</a>
       <a href="${relRoot}sitemap.xml">${isEn ? 'Sitemap' : '사이트맵'}</a>
@@ -1818,7 +1981,1084 @@ ${buildVramTrs(true)}
 }
 
 /* ============================================================================
- * 7. WRITE ALL 8 PAGES (UTF-8 NO BOM) + SANITY VALIDATION
+ * 7. BUILD DATASET #5: 2026–2027 GIFT TAX & MARRIAGE 300M MASTER TABLE (KO + EN)
+ * ============================================================================ */
+
+function buildGiftTaxTables() {
+  const amounts = [
+    50e6, 70e6, 80e6, 100e6, 120e6, 150e6, 180e6, 200e6, 250e6, 300e6, 350e6, 400e6, 450e6, 500e6, 600e6, 700e6,
+    800e6, 900e6, 1000e6, 1200e6, 1500e6, 2000e6, 2500e6, 3000e6,
+  ];
+  const rows = amounts.map((amt) => ({
+    amt,
+    adult: evalGiftMode126(amt, 0, 0, 0, 0, 1),
+    minor: evalGiftMode126(amt, 0, 1, 0, 0, 1),
+    marriage: evalGiftMode126(amt, 0, 0, 1, 0, 1),
+    couple: evalGiftMode126(amt, 0, 0, 2, 0, 1),
+    spouse: evalGiftMode126(amt, 0, 2, 0, 0, 1),
+  }));
+  const r200 = rows.find((r) => r.amt === 200e6);
+  const r300 = rows.find((r) => r.amt === 300e6);
+  const r500 = rows.find((r) => r.amt === 500e6);
+  const r1000 = rows.find((r) => r.amt === 1000e6);
+
+  const koTrs = rows
+    .map((r) => {
+      const qs = `gift_amount=${r.amt}&prior_gift_10yr=0&donor_relation=0&marriage_birth_ded=1&gen_skip=0&timely_filing=1&compare=1#tool`;
+      const mSave = r.adult.finalTax - r.marriage.finalTax;
+      const cSave = r.adult.finalTax - r.couple.finalTax;
+      return `<tr>
+<td><strong>${fmtManKo(r.amt)}</strong></td>
+<td>${fmtKrwKo(r.adult.finalTax)} <span class="bench-num">${r.adult.effRate.toFixed(1)}%</span></td>
+<td>${fmtKrwKo(r.minor.finalTax)}</td>
+<td><strong style="color:var(--tone)">${fmtKrwKo(r.marriage.finalTax)}</strong>${mSave > 0 ? `<br><small class="tool-sub">-${fmtManKo(mSave)} 절세</small>` : ''}</td>
+<td><strong style="color:#14684f">${fmtKrwKo(r.couple.finalTax)}</strong>${cSave > 0 ? `<br><small class="tool-sub">-${fmtManKo(cSave)} 절세</small>` : ''}</td>
+<td>${fmtKrwKo(r.spouse.finalTax)}</td>
+<td><a class="dl-chip" href="gift-tax-marriage.html?${qs}">맞춤 계산 &rarr;</a></td>
+</tr>`;
+    })
+    .join('\n');
+
+  const enTrs = rows
+    .map((r) => {
+      const qs = `gift_amount=${r.amt}&prior_gift_10yr=0&donor_relation=0&marriage_birth_ded=1&gen_skip=0&timely_filing=1&compare=1#tool`;
+      const mSave = r.adult.finalTax - r.marriage.finalTax;
+      const cSave = r.adult.finalTax - r.couple.finalTax;
+      return `<tr>
+<td><strong>${fmtMkrwEn(r.amt)}</strong></td>
+<td>${fmtKrwEn(r.adult.finalTax)} <span class="bench-num">${r.adult.effRate.toFixed(1)}%</span></td>
+<td>${fmtKrwEn(r.minor.finalTax)}</td>
+<td><strong style="color:var(--tone)">${fmtKrwEn(r.marriage.finalTax)}</strong>${mSave > 0 ? `<br><small class="tool-sub">Saves ${fmtMkrwEn(mSave)}</small>` : ''}</td>
+<td><strong style="color:#14684f">${fmtKrwEn(r.couple.finalTax)}</strong>${cSave > 0 ? `<br><small class="tool-sub">Saves ${fmtMkrwEn(cSave)}</small>` : ''}</td>
+<td>${fmtKrwEn(r.spouse.finalTax)}</td>
+<td><a class="dl-chip" href="gift-tax-marriage.html?${qs}">Customize &rarr;</a></td>
+</tr>`;
+    })
+    .join('\n');
+
+  const koHtml = renderLookupPage({
+    lang: 'ko',
+    slug: 'table-gift-tax',
+    bodyClass: 'hub-fin',
+    themeColor: '#14684f',
+    title: '2026·2027 증여세 조견표 · 혼인·출산 3억 공제 세액표 (5,000만~30억 · 3% 신고공제 반영) · 하루도구',
+    description: `2026·2027 상속세 및 증여세법 기준 증여금액 5,000만~30억 원 24개 구간 증여세 마스터 조견표입니다. 성년 자녀(5천만)·미성년(2천만)·혼인/출산 1인 1.5억·양가 분산 3억 무세금·배우자 6억 공제 및 3% 자진신고 세액공제를 모두 반영했습니다. 2억 혼인 증여 ${fmtKrwKo(r200.marriage.finalTax)}, 양가 3억 ${fmtKrwKo(r300.couple.finalTax)}.`,
+    datasetName: '2026·2027 대한민국 증여세 · 혼인·출산 3억 공제 마스터 조견표 (24개 구간)',
+    variables: ['증여금액', '성년 자녀 일반 증여세', '미성년 자녀 증여세', '본인 혼인·출산 1.5억 공제 증여세', '양가 분산 3억 공제 증여세', '배우자 6억 공제 증여세'],
+    hubFile: 'hub-finance-tax.html',
+    hubLabel: '금융·절세 플레이북',
+    crumbLabel: '2026·2027 증여세 조견표',
+    calcFile: 'gift-tax-marriage.html',
+    navCalcLabel: '증여세·혼인 3억 계산기',
+    kickerBadge: 'MASTER LOOKUP TABLE · 24 GIFT TIERS',
+    kickerSub: '10년 사전증여 0원 · 3개월 자진신고 3% 세액공제 반영 · 세대생략 할증(30%/40%) 별도',
+    h1: '2026·2027 증여세 조견표 · 혼인·출산 3억 공제 세액표 (5,000만 원 ~ 30억 원)',
+    leadHtml: `증여금액 <strong>5,000만 원부터 30억 원까지 24개 구간</strong>에서 <strong>성년 자녀 일반(5,000만)</strong>, <strong>미성년 자녀(2,000만)</strong>, <strong>혼인·출산 추가공제(1인 1.5억)</strong>, <strong>신랑·신부 양가 분산(최대 3억 무세금)</strong>, <strong>배우자(6억)</strong> 증여 시 3개월 기한 내 자진신고 3% 세액공제까지 반영한 최종 납부 증여세를 한눈에 비교합니다.`,
+    metrics: [
+      { label: '2억 증여 · 혼인 1.5억 공제', val: fmtKrwKo(r200.marriage.finalTax), sub: `일반(${fmtKrwKo(r200.adult.finalTax)}) 대비 1,455만 원 절세` },
+      { label: '3억 증여 · 양가 3억 분산', val: fmtKrwKo(r300.couple.finalTax), sub: `일반(${fmtKrwKo(r300.adult.finalTax)}) 대비 3,880만 원 전액 절세` },
+      { label: '5억 증여 · 성년 vs 양가 3억', val: `${fmtManKo(r500.adult.finalTax)} → ${fmtManKo(r500.couple.finalTax)}`, sub: '양가 각 2.5억 분산 시 5,820만 원 절세' },
+      { label: '배우자 10억 증여 (6억 공제)', val: fmtKrwKo(r1000.spouse.finalTax), sub: '6억 이하 0원 · 3% 신고세액공제 반영' },
+    ],
+    jumps: [
+      { href: '#matrix', label: '1. 5,000만~30억 증여세 전체 조견표 (24구간)' },
+      { href: 'gift-tax-marriage.html', label: '2. 10년 사전증여·세대생략 할증 맞춤 계산기' },
+      { href: '#thresholds', label: '3. 혼인·출산 3억 공제 & 차용증 2.17억 기준' },
+      { href: '#faq', label: '4. 증여세·혼인 공제 자주 묻는 질문' },
+    ],
+    sectionsHtml: `<section class="hub-section" id="matrix" aria-labelledby="sec-matrix">
+    <div class="sec-head">
+      <span class="sec-eyebrow">2026–2027 Verified Gift Tax Matrix</span>
+      <h2 id="sec-matrix">증여금액 구간별 최종 납부 증여세 마스터 조견표 (3% 신고세액공제 반영)</h2>
+      <p>기준: 최근 10년 동일인 사전증여 0원 · 일반 증여(세대생략 없음) · 증여월 말일부터 3개월 이내 자진신고 3% 세액공제 적용.</p>
+    </div>
+    <div class="tbl-filter">
+      <input id="tblSearch" type="search" placeholder="증여금액 검색 (예: 1억, 2억, 3억, 5억, 10억)..." aria-label="증여금액 구간 검색" autocomplete="off">
+      <span id="tblCount" class="tf-cnt">24 / 24개 구간 표시 중</span>
+    </div>
+    <div class="hub-table-wrap">
+      <table class="hub-table lookup-tbl">
+        <caption>2026·2027 증여세 · 혼인·출산 3억 공제 24개 구간 조견표<span>각 행 클릭 시 10년 사전증여 합산 · 조부모 세대생략 30%/40% 할증 즉시 계산</span></caption>
+        <thead>
+          <tr><th>증여금액</th><th>성년 자녀 (5천 공제)</th><th>미성년 자녀 (2천 공제)</th><th>혼인·출산 1인 (1.5억)</th><th>양가 분산 (3억 공제)</th><th>배우자 (6억 공제)</th><th>맞춤 시뮬레이션</th></tr>
+        </thead>
+        <tbody>
+${koTrs}
+        </tbody>
+      </table>
+    </div>
+  </section>`,
+    rulesHeading: '혼인·출산 3억 공제 및 세대생략·차용증 핵심 세법 기준',
+    rules: [
+      {
+        title: '혼인·출산 추가공제 1억(양가 3억) 필수 요건 3가지',
+        items: [
+          '<strong>기간 요건:</strong> 혼인신고일 전후 2년(총 4년) 또는 자녀 출생·입양일로부터 2년 이내에 직계존속(부모·조부모)으로부터 증여받아야 합니다(혼인+출산 평생 통합 1억 한도).',
+          '<strong>양가 3억 분산 원칙:</strong> 시부모→며느리·장인→사위는 기타친족(공제 1,000만 원)이므로 반드시 신랑은 신랑 부모에게, 신부는 신부 부모에게 각 1.5억 원씩 직접 이체해야 3억 전액 비과세됩니다.',
+          '<strong>세액 0원도 3개월 내 자진신고 권장:</strong> 아파트 취득 시 자금조달계획서 소명을 위해 세액이 0원이라도 홈택스 증여세 신고서를 접수해 두는 것이 안전합니다.',
+        ],
+      },
+      {
+        title: '세대생략 할증(30%·40%) & 부모·자녀 차용증 무이자 한도',
+        items: [
+          '<strong>조부모→손자녀 세대생략 할증:</strong> 부모 세대를 건너뛰어 증여하면 산출세액에 30%(미성년 손자녀 20억 초과 시 40%)가 할증됩니다. <a href="gift-tax-marriage.html?gift_amount=300000000&amp;donor_relation=0&amp;marriage_birth_ded=0&amp;gen_skip=1&amp;compare=1#tool">3억 세대생략 시뮬레이션</a>에서 확인하세요.',
+          '<strong>부모·자녀 차용증 한도:</strong> 상증세법 적정이자율 4.6% 기준 연간 이자차액 1,000만 원 미만(원금 약 <strong>2억 1,739만 원</strong> 이하)은 무이자 차용 시에도 증여이익 과세 제외되나 실제 원금 상환 입증이 필수입니다.',
+          '<strong>주택 취득세와 연계:</strong> 증여 자금으로 신혼집을 매수할 때는 <a href="table-home-acquisition-tax.html">주택 취득세·생애최초 감면 조견표</a>로 잔금일 세금을 함께 점검하세요.',
+        ],
+      },
+    ],
+    faqHeading: '2026·2027 증여세 조견표 자주 묻는 질문',
+    faqs: [
+      {
+        q: '부모가 성년 자녀에게 2억 원 또는 3억 원을 증여하면 증여세가 얼마나 나오나요?',
+        aText: `3% 자진신고 공제 기준 성년 자녀 일반 증여(5천만 공제)는 2억 원 시 ${fmtKrwKo(r200.adult.finalTax)}, 3억 원 시 ${fmtKrwKo(r300.adult.finalTax)}입니다. 반면 혼인·출산 추가공제(1인 1.5억)를 적용하면 2억 원 시 ${fmtKrwKo(r200.marriage.finalTax)}, 신랑·신부 양가 분산(3억 공제) 시 3억 원까지 증여세가 0원입니다.`,
+        aHtml: `3% 자진신고 공제 기준 성년 자녀 일반 증여(5천만 공제)는 2억 원 시 <strong>${fmtKrwKo(r200.adult.finalTax)}</strong>, 3억 원 시 <strong>${fmtKrwKo(r300.adult.finalTax)}</strong>입니다. 반면 혼인·출산 공제 적용 시 2억 원은 <strong>${fmtKrwKo(r200.marriage.finalTax)}</strong>, 양가 분산 시 <strong>3억 원까지 0원</strong>입니다.`,
+      },
+      {
+        q: '부모님 두 분(아버지·어머니)에게 각각 5,000만 원씩 총 1억 원을 받으면 모두 비과세인가요?',
+        aText: '아닙니다. 세법상 직계존속(아버지·어머니·조부모 모두 포함)은 동일 그룹으로 합산되어 10년간 성년 자녀 1인당 기본공제 5,000만 원이 1회만 적용됩니다.',
+        aHtml: '아닙니다. 직계존속(부·모·조부모 전체)은 동일 그룹으로 합산되므로 10년간 기본공제는 성년 자녀 1인당 <strong>총 5,000만 원(혼인·출산 시 1.5억 원)</strong>이 한도입니다.',
+      },
+      {
+        q: '증여세 3% 신고세액공제 기한을 놓치면 어떤 불이익이 있나요?',
+        aText: '증여월 말일부터 3개월을 넘기면 3% 신고세액공제가 사라질 뿐 아니라 일반 무신고가산세 20%(부정 40%)와 연 약 8%대 납부지연가산세가 추가로 부과됩니다.',
+        aHtml: '증여월 말일부터 3개월을 넘기면 3% 세액공제가 사라지고 <strong>무신고가산세 20%(부정 40%)</strong>와 납부지연가산세가 부과됩니다.',
+      },
+    ],
+    footNoteHtml: `<strong>기준 검증 및 면책 안내 (${MODIFIED_DATE} 갱신):</strong> 상속세 및 증여세법 제53조(10년 공제), 제53조의2(혼인·출산 1억 추가공제), 제56조(10~50% 5단계 누진세율), 제69조(3% 신고세액공제) 기준입니다. 부동산 부담부증여나 비상장주식 평가는 세무사 검토가 필요합니다.`,
+    crossLinks: [
+      { href: 'gift-tax-marriage.html', label: '증여세·혼인 3억 공제 맞춤 계산기' },
+      { href: 'table-home-acquisition-tax.html', label: '주택 취득세·복비 조견표 (25구간)' },
+      { href: 'mortgage-dsr-schedule.html', label: '주담대·스트레스 DSR 40% 계산기' },
+      { href: 'hub-finance-tax.html', label: '금융·절세 플레이북 전체 보기' },
+    ],
+  });
+
+  const enHtml = renderLookupPage({
+    lang: 'en',
+    slug: 'table-gift-tax',
+    bodyClass: 'hub-fin',
+    themeColor: '#14684f',
+    title: '2026–2027 South Korea Gift Tax & Marriage ₩300M Deduction Table (₩50M–₩3B) | Haru Tools',
+    description: `Complete 24-tier South Korea gift tax lookup table (₩50M to ₩3B KRW) with 3% timely self-filing credit across Adult Child (₩50M), Minor Child (₩20M), Marriage/Childbirth 1-Side (₩150M), Dual-Parent Couple Split (₩300M tax-free), and Spouse (₩600M). ₩200M marriage gift owes ${fmtKrwEn(r200.marriage.finalTax)}; ₩300M dual-parent split owes ₩0.`,
+    datasetName: '2026–2027 South Korea Gift Tax & Marriage/Childbirth ₩300M Exemption Lookup Table (24 Tiers)',
+    variables: ['Gift Amount KRW', 'Adult Child Standard Gift Tax', 'Minor Child Gift Tax', 'Marriage/Birth ₩150M Gift Tax', 'Couple Split ₩300M Gift Tax', 'Spouse ₩600M Gift Tax'],
+    hubFile: 'hub-korea-tax-finance.html',
+    hubLabel: 'Korea Tax & Finance Playbook',
+    crumbLabel: 'Korea Gift Tax Table',
+    calcFile: 'gift-tax-marriage.html',
+    navCalcLabel: 'Gift Tax Calculator',
+    kickerBadge: 'MASTER LOOKUP TABLE · 24 GIFT TIERS',
+    kickerSub: '₩0 prior 10-yr gifts · 3% timely filing credit applied · Generation-skipping (+30%/40%) separate',
+    h1: '2026–2027 South Korea Gift Tax &amp; Marriage ₩300M Exemption Table (₩50M – ₩3B)',
+    leadHtml: `Exact South Korean progressive gift tax (10%–50% brackets minus the <strong>3% timely filing credit</strong>) across <strong>24 gift tiers from ₩50M to ₩3B KRW</strong>. Compare <strong>Adult Child (₩50M)</strong>, <strong>Minor Child (₩20M)</strong>, <strong>Marriage/Childbirth Relief (₩150M per spouse)</strong>, <strong>Dual-Parent Couple Split (₩300M tax-free)</strong>, and <strong>Spouse (₩600M)</strong> exemptions side by side.`,
+    metrics: [
+      { label: '₩200M Gift (Marriage ₩150M)', val: fmtKrwEn(r200.marriage.finalTax), sub: `Saves ₩14.55M vs. standard (${fmtKrwEn(r200.adult.finalTax)})` },
+      { label: '₩300M Gift (Couple ₩300M)', val: fmtKrwEn(r300.couple.finalTax), sub: `Saves ₩38.80M vs. standard (${fmtKrwEn(r300.adult.finalTax)})` },
+      { label: '₩500M Gift (Adult vs. Couple)', val: `${fmtMkrwEn(r500.adult.finalTax)} → ${fmtMkrwEn(r500.couple.finalTax)}`, sub: 'Splitting ₩250M each saves ₩58.2M' },
+      { label: '₩1B Spouse Gift (₩600M Cap)', val: fmtKrwEn(r1000.spouse.finalTax), sub: '₩0 up to ₩600M · 3% credit included' },
+    ],
+    jumps: [
+      { href: '#matrix', label: '1. Full 24-Row Korea Gift Tax Table' },
+      { href: 'gift-tax-marriage.html', label: '2. Open Interactive Gift Tax Calculator' },
+      { href: '#thresholds', label: '3. Marriage ₩300M & Family Loan Rules' },
+      { href: '#faq', label: '4. Korea Gift Tax FAQ' },
+    ],
+    sectionsHtml: `<section class="hub-section" id="matrix" aria-labelledby="sec-matrix">
+    <div class="sec-head">
+      <span class="sec-eyebrow">2026–2027 Verified Korea Gift Tax Matrix</span>
+      <h2 id="sec-matrix">Net Payable Gift Tax by Relationship &amp; Marriage Relief (3% Filing Credit Applied)</h2>
+      <p>Baseline: ₩0 prior 10-year gifts from the same donor group, no generation-skipping surcharge, filed within 3 months of month-end (3% credit).</p>
+    </div>
+    <div class="tbl-filter">
+      <input id="tblSearch" type="search" placeholder="Filter gift amount (e.g. 150M, 200M, 300M, 500M, 1B)..." aria-label="Filter gift amount" autocomplete="off">
+      <span id="tblCount" class="tf-cnt">24 / 24 rows shown</span>
+    </div>
+    <div class="hub-table-wrap">
+      <table class="hub-table lookup-tbl">
+        <caption>2026–2027 Korea Gift Tax Master Table (₩50M–₩3B)<span>Click Customize on any tier to add 10-year prior gifts or 30%/40% generation-skipping surcharges</span></caption>
+        <thead>
+          <tr><th>Gift Amount</th><th>Adult Child (₩50M)</th><th>Minor Child (₩20M)</th><th>Marriage 1-Side (₩150M)</th><th>Couple Split (₩300M)</th><th>Spouse (₩600M)</th><th>Live Scenario</th></tr>
+        </thead>
+        <tbody>
+${enTrs}
+        </tbody>
+      </table>
+    </div>
+  </section>`,
+    rulesHeading: 'Korea Marriage ₩300M Relief & Family Loan Key Rules',
+    rules: [
+      {
+        title: 'How the ₩300M Marriage / Childbirth Exemption Works',
+        items: [
+          '<strong>Eligibility Window:</strong> Transfers from lineal ascendants (parents/grandparents) within ±2 years of marriage registration or within 2 years after childbirth/adoption qualify for a <strong>₩100M lifetime add-on</strong> on top of the ₩50M 10-year adult exemption.',
+          '<strong>Keep Transfers Lineal:</strong> Each spouse must receive up to ₩150M directly from their own parents—in-laws fall under the ₩10M other-relative cap.',
+          '<strong>File Even at ₩0 Tax:</strong> Filing within 3 months via Hometax establishes official funding-source proof for Korean home purchases.',
+        ],
+      },
+      {
+        title: 'Generation-Skipping Surcharge & ₩217M Interest-Free Loan Cap',
+        items: [
+          '<strong>Grandparent → Grandchild (+30% / +40%):</strong> Skipping a generation adds a 30% tax surcharge (40% for minor grandchildren receiving over ₩2B)—model it in our <a href="gift-tax-marriage.html?gift_amount=300000000&amp;donor_relation=0&amp;marriage_birth_ded=0&amp;gen_skip=1&amp;compare=1#tool">Generation-Skipping Scenario</a>.',
+          '<strong>Parent-Child Loan Safe Harbor:</strong> At Korea’s 4.6% statutory interest benchmark, an interest-free family loan up to ~<strong>₩217.39M</strong> stays under the ₩10M/yr deemed-gift threshold when backed by a formal contract and documented principal repayments.',
+        ],
+      },
+    ],
+    faqHeading: 'South Korea Gift Tax Table FAQ',
+    faqs: [
+      {
+        q: 'How much Korean gift tax applies to a ₩200M or ₩300M gift from parents?',
+        aText: `With the 3% timely filing credit, a standard adult-child gift owes ${fmtKrwEn(r200.adult.finalTax)} on ₩200M and ${fmtKrwEn(r300.adult.finalTax)} on ₩300M. With the ₩150M marriage/childbirth exemption, ₩200M drops to ${fmtKrwEn(r200.marriage.finalTax)}, and a dual-parent couple split (₩150M each) makes ₩300M completely tax-free (₩0).`,
+        aHtml: `With the 3% timely filing credit, a standard adult-child gift owes <strong>${fmtKrwEn(r200.adult.finalTax)}</strong> on ₩200M and <strong>${fmtKrwEn(r300.adult.finalTax)}</strong> on ₩300M. With marriage/childbirth relief, ₩200M drops to <strong>${fmtKrwEn(r200.marriage.finalTax)}</strong>, and splitting ₩150M per spouse makes <strong>₩300M completely ₩0 tax</strong>.`,
+      },
+      {
+        q: 'Do both parents each get a separate ₩50M exemption for the same child?',
+        aText: 'No. Under Korean gift tax law, all lineal ascendants (mother, father, and grandparents combined) share a single ₩50M 10-year base exemption per adult recipient.',
+        aHtml: 'No. All lineal ascendants (father, mother, and grandparents) share one combined <strong>₩50M 10-year base exemption</strong> (or ₩150M with marriage/childbirth relief) per adult child.',
+      },
+      {
+        q: 'What happens if you miss the 3-month Korean gift tax filing deadline?',
+        aText: 'Missing the 3-month deadline (from the end of the gift month) forfeits the 3% self-filing credit and triggers a 20% non-filing penalty (40% for fraud) plus daily late-payment interest.',
+        aHtml: 'Missing the 3-month deadline forfeits the 3% credit and triggers a <strong>20% non-filing penalty</strong> plus daily late-payment interest.',
+      },
+    ],
+    footNoteHtml: `<strong>Verification &amp; Disclaimer (Updated ${MODIFIED_DATE}):</strong> Reflects Korea Inheritance and Gift Tax Act Articles 53, 53-2 (Marriage/Childbirth relief), 56 (10%–50% brackets), and 69 (3% timely filing credit). Cross-border residency rules apply differently to non-resident recipients.`,
+    crossLinks: [
+      { href: 'gift-tax-marriage.html', label: 'Interactive Korea Gift Tax Calculator' },
+      { href: 'table-home-acquisition-tax.html', label: 'Korea Home Acquisition Tax Table' },
+      { href: 'mortgage-dsr-schedule.html', label: 'Korea Mortgage & Stress DSR 40% Calculator' },
+      { href: 'hub-korea-tax-finance.html', label: 'Korea Tax & Finance Playbook' },
+    ],
+  });
+
+  return [
+    { path: path.join(ROOT, 'table-gift-tax.html'), html: koHtml },
+    { path: path.join(ROOT, 'en/table-gift-tax.html'), html: enHtml },
+  ];
+}
+
+/* ============================================================================
+ * 8. BUILD DATASET #6: 2026–2027 DEPOSIT INTEREST & ISA TAX TABLE (KO + EN)
+ * ============================================================================ */
+
+function buildDepositInterestTables() {
+  const principals = [
+    10e6, 15e6, 20e6, 25e6, 30e6, 40e6, 50e6, 60e6, 70e6, 80e6, 90e6, 95e6, 97e6, 100e6, 120e6, 150e6, 180e6, 200e6,
+    250e6, 300e6, 350e6, 400e6, 450e6, 500e6,
+  ];
+  const rows = principals.map((p) => ({
+    p,
+    r30: calcDeposit1Yr(p, 3.0),
+    r35: calcDeposit1Yr(p, 3.5),
+    r40: calcDeposit1Yr(p, 4.0),
+  }));
+  const r30m = rows.find((r) => r.p === 30e6);
+  const r50m = rows.find((r) => r.p === 50e6);
+  const r100m = rows.find((r) => r.p === 100e6);
+  const r300m = rows.find((r) => r.p === 300e6);
+
+  const koTrs = rows
+    .map((r) => {
+      const qs = `monthly=${Math.round(r.p / 12)}&months=12&dep_rate=3.5&dep_bonus=0&sav_rate=4.5&sav_bonus=0&wait_rate=2&tax_rate=15.4&compare=1#tool`;
+      const capTag =
+        r.p >= 100e6
+          ? `<br><small class="tool-sub" style="color:#9e3322;font-weight:700">⚠ 원리금 1억 보호한도 초과 (분산 권장)</small>`
+          : r.p === 95e6 || r.p === 97e6
+            ? `<br><small class="tool-sub" style="color:#15654e">✓ 1억 예금보호 안전 원금 구간</small>`
+            : r.p === 30e6
+              ? `<br><small class="tool-sub" style="color:#15654e">✓ 상호금융 1.4% 세금우대 최대 한도</small>`
+              : '';
+      const mutNote = r.p > 30e6 ? `<br><small class="tool-sub">3천만 1.4% + 초과 15.4%</small>` : `<br><small class="tool-sub">전액 1.4% 농특세만</small>`;
+      const isaNote = r.r35.gross <= 2000000 ? `<br><small class="tool-sub">200만 비과세 (세금 0원)</small>` : `<br><small class="tool-sub">200만 비과세 + 초과 9.9%</small>`;
+      return `<tr>
+<td><strong>${fmtManKo(r.p)}</strong>${capTag}</td>
+<td>${fmtKrwKo(r.r30.stdNet)}</td>
+<td><strong style="color:var(--tone)">${fmtKrwKo(r.r35.stdNet)}</strong><br><small class="tool-sub">월 환산 ${fmtKrwKo(r.r35.stdNet / 12)}</small></td>
+<td>${fmtKrwKo(r.r40.stdNet)}</td>
+<td><strong>${fmtKrwKo(r.r35.mutNet)}</strong>${mutNote}</td>
+<td><strong style="color:#14684f">${fmtKrwKo(r.r35.isaNet)}</strong>${isaNote}</td>
+<td><a class="dl-chip" href="savings-pair.html?${qs}">예·적금 비교 &rarr;</a></td>
+</tr>`;
+    })
+    .join('\n');
+
+  const enTrs = rows
+    .map((r) => {
+      const qs = `monthly=${Math.round(r.p / 12)}&months=12&dep_rate=3.5&dep_bonus=0&sav_rate=4.5&sav_bonus=0&wait_rate=2&tax_rate=15.4&compare=1#tool`;
+      const capTag =
+        r.p >= 100e6
+          ? `<br><small class="tool-sub" style="color:#9e3322;font-weight:700">⚠ Over ₩100M KDIC Cap (Split banks)</small>`
+          : r.p === 95e6 || r.p === 97e6
+            ? `<br><small class="tool-sub" style="color:#15654e">✓ Optimal ≤₩100M KDIC Principal</small>`
+            : r.p === 30e6
+              ? `<br><small class="tool-sub" style="color:#15654e">✓ Max 1.4% Mutual Tax-Favored Cap</small>`
+              : '';
+      const mutNote = r.p > 30e6 ? `<br><small class="tool-sub">₩30M@1.4% + excess@15.4%</small>` : `<br><small class="tool-sub">Full 1.4% low-tax</small>`;
+      const isaNote = r.r35.gross <= 2000000 ? `<br><small class="tool-sub">₩0 tax (≤₩2M free)</small>` : `<br><small class="tool-sub">₩2M free + 9.9% excess</small>`;
+      return `<tr>
+<td><strong>${fmtMkrwEn(r.p)}</strong>${capTag}</td>
+<td>${fmtKrwEn(r.r30.stdNet)}</td>
+<td><strong style="color:var(--tone)">${fmtKrwEn(r.r35.stdNet)}</strong><br><small class="tool-sub">${fmtKrwEn(r.r35.stdNet / 12)}/mo</small></td>
+<td>${fmtKrwEn(r.r40.stdNet)}</td>
+<td><strong>${fmtKrwEn(r.r35.mutNet)}</strong>${mutNote}</td>
+<td><strong style="color:#14684f">${fmtKrwEn(r.r35.isaNet)}</strong>${isaNote}</td>
+<td><a class="dl-chip" href="savings-pair.html?${qs}">Compare &rarr;</a></td>
+</tr>`;
+    })
+    .join('\n');
+
+  const koHtml = renderLookupPage({
+    lang: 'ko',
+    slug: 'table-deposit-interest',
+    bodyClass: 'hub-fin',
+    themeColor: '#21538e',
+    title: '2026·2027 정기예금 이자 계산표 (1,000만~5억 · 3.0~4.0% · 15.4% vs 1.4% vs ISA · 1억 예금보호) · 하루도구',
+    description: `1,000만~5억 원 24개 원금 구간에서 연 3.0%·3.5%·4.0% 1년 정기예금의 일반과세(15.4%), 상호금융 세금우대(3,000만 한도 1.4%), 중개형 ISA(200만 비과세+9.9%) 세후 실수령 이자와 1억 원 예금자보호 한도를 한눈에 비교하는 조견표입니다. 1억 원 연 3.5% 일반 세후 ${fmtKrwKo(r100m.r35.stdNet)}, ISA 세후 ${fmtKrwKo(r100m.r35.isaNet)}.`,
+    datasetName: '2026·2027 대한민국 정기예금 원금별 세후 이자 · 15.4% vs 1.4% vs ISA 비교표 (24구간)',
+    variables: ['예치 원금', '연 3.0% 세후 이자', '연 3.5% 세후 이자', '연 4.0% 세후 이자', '상호금융 1.4% 세후 이자', 'ISA 200만 비과세+9.9% 세후 이자'],
+    hubFile: 'hub-finance-tax.html',
+    hubLabel: '금융·절세 플레이북',
+    crumbLabel: '정기예금 세후 이자표',
+    calcFile: 'savings-pair.html',
+    navCalcLabel: '예금 vs 적금 비교기',
+    kickerBadge: 'MASTER LOOKUP TABLE · 24 PRINCIPAL TIERS',
+    kickerSub: '1년 만기 단리 기준 · 일반 15.4% vs 상호금융 1.4%(3천만 한도) vs ISA(200만 비과세+9.9%) · 1억 보호한도',
+    h1: '2026·2027 정기예금 세후 이자 계산표 (1,000만 원 ~ 5억 원 · 3.0% / 3.5% / 4.0%)',
+    leadHtml: `예치 원금 <strong>1,000만 원부터 5억 원까지 24개 구간</strong>에서 1년 만기 정기예금 금리(<strong>연 3.0% · 3.5% · 4.0%</strong>)별 <strong>일반과세(15.4%)</strong> 세후 실수령 이자와, 연 3.5% 기준 <strong>상호금융 세금우대(3,000만 원 한도 1.4%)</strong> 및 <strong>ISA 계좌(200만 비과세 + 초과 9.9%)</strong>의 절세 격차를 한눈에 정리했습니다. 2025년 9월 상향된 <strong>1억 원 예금자보호 한도</strong> 초과 구간도 자동 표시됩니다.`,
+    metrics: [
+      { label: '3,000만 원 (연 3.5% · 1년)', val: `${fmtKrwKo(r30m.r35.stdNet)} → ${fmtKrwKo(r30m.r35.mutNet)}`, sub: '상호금융 1.4% 적용 시 세후 +147,000원 증가' },
+      { label: '5,000만 원 (연 3.5% · 1년)', val: fmtKrwKo(r50m.r35.stdNet), sub: `일반 15.4% · ISA 전액 비과세 시 ${fmtKrwKo(r50m.r35.isaNet)}` },
+      { label: '1억 원 (연 3.5% · 1년)', val: fmtKrwKo(r100m.r35.stdNet), sub: `월 환산 ${fmtKrwKo(r100m.r35.stdNet / 12)} · ISA 시 ${fmtKrwKo(r100m.r35.isaNet)}` },
+      { label: '3억 원 (연 3.5% · 건보 1천만 주의)', val: fmtKrwKo(r300m.r35.stdNet), sub: `세전 이자 ${fmtManKo(r300m.r35.gross)} (1,000만 초과·건보 반영)` },
+    ],
+    jumps: [
+      { href: '#matrix', label: '1. 1,000만~5억 정기예금 세후 이자표 (24구간)' },
+      { href: 'savings-pair.html', label: '2. 예금 vs 적금(+파킹통장) 맞춤 비교기' },
+      { href: '#thresholds', label: '3. 1억 예금보호 · 1천만 건보 · 2천만 종소세 기준' },
+      { href: '#faq', label: '4. 정기예금 세금·예금보호 FAQ' },
+    ],
+    sectionsHtml: `<section class="hub-section" id="matrix" aria-labelledby="sec-matrix">
+    <div class="sec-head">
+      <span class="sec-eyebrow">2026–2027 Verified Deposit After-Tax Matrix</span>
+      <h2 id="sec-matrix">원금별 1년 정기예금 세후 실수령 이자 비교표 (일반 15.4% · 상호금융 1.4% · ISA 9.9%)</h2>
+      <p>기준: 12개월 만기 단리 · 상호금융 1.4%는 법정 통합 한도 3,000만 원까지 1.4%, 초과분은 15.4% 적용 · ISA는 일반형 순이익 200만 원 비과세 후 9.9% 분리과세(서민형은 400만 원 비과세).</p>
+    </div>
+    <div class="tbl-filter">
+      <input id="tblSearch" type="search" placeholder="예치 원금 검색 (예: 3,000만, 5,000만, 9,500만, 1억, 3억)..." aria-label="예치 원금 검색" autocomplete="off">
+      <span id="tblCount" class="tf-cnt">24 / 24개 구간 표시 중</span>
+    </div>
+    <div class="hub-table-wrap">
+      <table class="hub-table lookup-tbl">
+        <caption>2026·2027 정기예금 원금 1,000만~5억 원 1년 세후 이자 마스터표<span>각 행 클릭 시 같은 목돈 기준 정기적금+파킹통장과 세후 만기액 즉시 대조</span></caption>
+        <thead>
+          <tr><th>예치 원금 (보호한도 점검)</th><th>연 3.0% (15.4%)</th><th>연 3.5% (15.4% · 월환산)</th><th>연 4.0% (15.4%)</th><th>연 3.5% 상호금융 1.4%</th><th>연 3.5% ISA (9.9%)</th><th>예·적금 비교</th></tr>
+        </thead>
+        <tbody>
+${koTrs}
+        </tbody>
+      </table>
+    </div>
+  </section>`,
+    rulesHeading: '목돈 예치 시 반드시 알아야 할 3대 절벽 (1억 · 1천만 · 2천만)',
+    rules: [
+      {
+        title: '1억 원 예금자보호 한도와 최적 분산 원금 (9,500만~9,700만 원)',
+        items: [
+          '<strong>원금 + 이자 합산 1억 원 한도:</strong> 은행·저축은행·신협·새마을금고·농축협 모두 동일 법인당 원금과 소정의 이자를 합쳐 1억 원까지 보호됩니다. 연 3.5% 1년 예금에 1억 원을 넣으면 세후 원리금이 약 1억 296만 원이 되어 296만 원이 보호 한도를 초과합니다.',
+          '<strong>안전 원금 계산:</strong> 1년 연 3.5%~4.0% 기준 <strong>9,500만~9,650만 원</strong> 이하로 기관을 나누면 이자까지 100% 보호됩니다(<a href="deposit-coverage.html">예금보호 수첩</a>에서 2계좌 합산 점검).',
+        ],
+      },
+      {
+        title: '이자소득 1,000만 원(건보료) & 2,000만 원(금융소득종합과세) 절벽',
+        items: [
+          '<strong>연 이자·배당 1,000만 원 초과:</strong> 연 3.5% 기준 원금 약 <strong>2억 8,571만 원</strong>을 넘기면 연간 세전 이자가 1,000만 원을 초과해 지역가입자 건보료 부과 대상 및 직장 피부양자 자격 점검 구간에 들어갑니다.',
+          '<strong>연 이자·배당 2,000만 원 초과:</strong> 연 3.5% 기준 원금 약 <strong>5억 7,143만 원</strong> 초과 시 5월 종합소득세 합산 과세(최고 49.5%) 대상이 되므로 <a href="isa-tax-compare.html">중개형 ISA</a>와 <a href="etf-dividend-compound.html">배당·이자 절세 계좌</a>에 분산 예치해야 합니다.',
+        ],
+      },
+    ],
+    faqHeading: '정기예금 세후 이자 계산표 자주 묻는 질문',
+    faqs: [
+      {
+        q: '1억 원을 연 3.5% 1년 정기예금에 넣으면 세후 실수령 이자가 얼마인가요?',
+        aText: `시중은행 일반과세(15.4%) 기준 세전 이자 350만 원에서 세금 539,000원을 빼고 ${fmtKrwKo(r100m.r35.stdNet)}(월 환산 약 ${fmtKrwKo(r100m.r35.stdNet / 12)})을 받습니다. 같은 연 3.5%를 일반형 ISA(200만 비과세+초과 9.9%)에서 운용하면 세후 ${fmtKrwKo(r100m.r35.isaNet)}으로 390,500원 더 받습니다.`,
+        aHtml: `일반과세(15.4%) 기준 세후 <strong>${fmtKrwKo(r100m.r35.stdNet)}</strong>(월 환산 약 ${fmtKrwKo(r100m.r35.stdNet / 12)})이며, 일반형 ISA(200만 비과세+초과 9.9%) 적용 시 <strong>${fmtKrwKo(r100m.r35.isaNet)}</strong>으로 390,500원 절세됩니다.`,
+      },
+      {
+        q: '상호금융(신협·새마을금고·농협) 1.4% 저율과세는 얼마까지 적용되나요?',
+        aText: '만 19세 이상 조합원·준조합원은 전체 상호금융기관을 합산해 1인당 원금 3,000만 원 한도까지 이자소득세가 면제되고 농어촌특별세 1.4%만 부과됩니다. 3,000만 원 초과분은 일반 15.4%가 적용됩니다.',
+        aHtml: '전체 상호금융 통합 <strong>1인당 원금 3,000만 원 한도</strong>까지 1.4% 농특세만 부과되며, 초과분은 일반 15.4% 세율이 적용됩니다.',
+      },
+      {
+        q: '목돈을 연 3.5% 예금에 한 번에 넣는 것과 연 5.5% 적금에 나눠 넣는 것 중 무엇이 유리한가요?',
+        aText: '12개월 적금은 평균 잔액이 원금의 54.17%(13/24)에 불과하므로 대기 자금 이자가 0%라면 연 3.5% 예금이 연 5.5% 적금보다 이자가 많습니다. 미납입 원금을 연 2.5% 이상 파킹통장에 둘 때만 적금 조합이 역전할 수 있습니다.',
+        aHtml: '12개월 적금의 실질 평잔은 54.17%(13/24)이므로 대기 자금을 파킹통장에 굴리지 않으면 연 3.5% 예금이 더 유리합니다. <a href="savings-pair.html">예금 vs 적금+파킹통장 계산기</a>에서 정확히 대조해 보세요.',
+      },
+    ],
+    footNoteHtml: `<strong>기준 검증 및 면책 안내 (${MODIFIED_DATE} 갱신):</strong> 소득세법 원천징수(15.4%), 조세특례제한법 상호금융 세금우대(3,000만 원 한도 1.4%) 및 중개형 ISA(일반형 200만 원 비과세 후 9.9%), 예금자보호법 1억 원 한도 기준입니다. 실제 만기 이자는 일수 계산(365/366일) 및 원단위 절사에 따라 수십~수백 원 차이가 날 수 있습니다.`,
+    crossLinks: [
+      { href: 'savings-pair.html', label: '예금 vs 적금+파킹통장 세후 비교기' },
+      { href: 'deposit-coverage.html', label: '1억 예금자보호 한도 2계좌 점검' },
+      { href: 'isa-tax-compare.html', label: '중개형 ISA vs 일반계좌 세후 비교' },
+      { href: 'hub-finance-tax.html', label: '금융·절세 플레이북 전체 보기' },
+    ],
+  });
+
+  const enHtml = renderLookupPage({
+    lang: 'en',
+    slug: 'table-deposit-interest',
+    bodyClass: 'hub-fin',
+    themeColor: '#21538e',
+    title: '2026–2027 South Korea Term Deposit Interest & ISA Tax Table (₩10M–₩500M · ₩100M KDIC Cap) | Haru Tools',
+    description: `24-tier South Korea 1-year term deposit after-tax interest table (₩10M to ₩500M KRW at 3.0%, 3.5%, and 4.0%) comparing Standard 15.4% withholding, Mutual Finance 1.4% (₩30M cap), and ISA (₩2M tax-free + 9.9%) alongside Korea’s ₩100M deposit insurance cap.`,
+    datasetName: '2026–2027 South Korea Term Deposit After-Tax Interest & Tax Wrapper Lookup Table (24 Tiers)',
+    variables: ['Deposit Principal KRW', '3.0% Net Interest (15.4%)', '3.5% Net Interest (15.4%)', '4.0% Net Interest (15.4%)', '3.5% Mutual 1.4% Net', '3.5% ISA 9.9% Net'],
+    hubFile: 'hub-korea-tax-finance.html',
+    hubLabel: 'Korea Tax & Finance Playbook',
+    crumbLabel: 'Korea Deposit Interest Table',
+    calcFile: 'savings-pair.html',
+    navCalcLabel: 'Deposit vs. Savings Calc',
+    kickerBadge: 'MASTER LOOKUP TABLE · 24 PRINCIPAL TIERS',
+    kickerSub: '12-month simple interest · Standard 15.4% vs. Mutual 1.4% (≤₩30M) vs. ISA (₩2M free + 9.9%) · ₩100M KDIC Cap',
+    h1: '2026–2027 South Korea Term Deposit After-Tax Interest Table (₩10M – ₩500M)',
+    leadHtml: `Compare exact 12-month net take-home interest across <strong>24 deposit tiers (₩10M to ₩500M KRW)</strong> at <strong>3.0%, 3.5%, and 4.0% APR</strong> under Korea’s <strong>Standard 15.4% withholding</strong>, <strong>Mutual Finance 1.4% low-tax (₩30M cap)</strong>, and <strong>ISA (₩2M tax-free + 9.9% excess)</strong>—with automatic alerts for Korea’s <strong>₩100M deposit protection limit</strong>.`,
+    metrics: [
+      { label: '₩30M Deposit (3.5% / 1 yr)', val: `${fmtKrwEn(r30m.r35.stdNet)} → ${fmtKrwEn(r30m.r35.mutNet)}`, sub: 'Mutual 1.4% adds +₩147,000 net interest' },
+      { label: '₩50M Deposit (3.5% / 1 yr)', val: fmtKrwEn(r50m.r35.stdNet), sub: `Standard 15.4% · ISA ₩0 tax pays ${fmtKrwEn(r50m.r35.isaNet)}` },
+      { label: '₩100M Deposit (3.5% / 1 yr)', val: fmtKrwEn(r100m.r35.stdNet), sub: `${fmtKrwEn(r100m.r35.stdNet / 12)}/mo · ISA pays ${fmtKrwEn(r100m.r35.isaNet)}` },
+      { label: '₩300M Deposit (3.5% · ₩10M NHIS)', val: fmtKrwEn(r300m.r35.stdNet), sub: `Gross ${fmtMkrwEn(r300m.r35.gross)} crosses ₩10M NHIS cliff` },
+    ],
+    jumps: [
+      { href: '#matrix', label: '1. Full 24-Row Deposit After-Tax Interest Table' },
+      { href: 'savings-pair.html', label: '2. Compare Term Deposit vs. Monthly Savings' },
+      { href: '#thresholds', label: '3. ₩100M KDIC Cap & ₩10M/₩20M Tax Cliffs' },
+      { href: '#faq', label: '4. Korea Deposit Tax & KDIC FAQ' },
+    ],
+    sectionsHtml: `<section class="hub-section" id="matrix" aria-labelledby="sec-matrix">
+    <div class="sec-head">
+      <span class="sec-eyebrow">2026–2027 Verified Korea Savings &amp; Deposit Matrix</span>
+      <h2 id="sec-matrix">1-Year Term Deposit Net Interest by Principal (15.4% vs. 1.4% Mutual vs. ISA)</h2>
+      <p>12-month simple interest. Mutual Finance applies 1.4% to the first ₩30M statutory cap and 15.4% above ₩30M. General ISA exempts the first ₩2M net profit and taxes excess at 9.9%.</p>
+    </div>
+    <div class="tbl-filter">
+      <input id="tblSearch" type="search" placeholder="Filter deposit size (e.g. 30M, 50M, 95M, 100M, 300M)..." aria-label="Filter deposit size" autocomplete="off">
+      <span id="tblCount" class="tf-cnt">24 / 24 rows shown</span>
+    </div>
+    <div class="hub-table-wrap">
+      <table class="hub-table lookup-tbl">
+        <caption>2026–2027 Korea Term Deposit Net Interest Lookup Table (₩10M–₩500M)<span>Click Compare on any row to test Lump-Sum Deposit vs. Installment Savings + Parking Account</span></caption>
+        <thead>
+          <tr><th>Principal (KDIC Check)</th><th>3.0% (15.4%)</th><th>3.5% (15.4% · /mo)</th><th>4.0% (15.4%)</th><th>3.5% Mutual 1.4%</th><th>3.5% ISA (9.9%)</th><th>Live Tool</th></tr>
+        </thead>
+        <tbody>
+${enTrs}
+        </tbody>
+      </table>
+    </div>
+  </section>`,
+    rulesHeading: 'Three Critical Korean Deposit Thresholds (₩100M · ₩10M · ₩20M)',
+    rules: [
+      {
+        title: 'Korea’s ₩100M Deposit Insurance Limit (Principal + Interest)',
+        items: [
+          '<strong>Keep Principal ≤₩95M–₩97M per Bank:</strong> Korea’s expanded ₩100M KDIC limit covers combined principal plus interest per financial institution. A ₩100M deposit at 3.5% matures at ~₩102.96M, leaving ₩2.96M uninsured.',
+          '<strong>Split Across Institutions:</strong> Verify combined 2-account principal + interest safety before locking in rates.',
+        ],
+      },
+      {
+        title: '₩10M NHIS Cliff & ₩20M Comprehensive Financial Income Tax',
+        items: [
+          '<strong>₩10M/yr Interest + Dividend Cliff (~₩286M at 3.5%):</strong> Exceeding ₩10M in gross annual interest/dividends exposes the full amount to regional NHIS assessment.',
+          '<strong>₩20M/yr Global Tax Cliff (~₩571M at 3.5%):</strong> Above ₩20M, financial income must be combined with salary/business income in May progressive filing—shelter surplus funds inside an <a href="isa-tax-compare.html">ISA</a> or <a href="etf-dividend-compound.html">Pension/IRP</a>.',
+        ],
+      },
+    ],
+    faqHeading: 'South Korea Term Deposit Interest FAQ',
+    faqs: [
+      {
+        q: 'How much after-tax interest does a ₩100M KRW deposit earn at 3.5% for 1 year?',
+        aText: `Under standard 15.4% Korean interest withholding, ₩100M at 3.5% earns ₩3,500,000 gross and ${fmtKrwEn(r100m.r35.stdNet)} net (~${fmtKrwEn(r100m.r35.stdNet / 12)}/month). Inside a general ISA (₩2M tax-free + 9.9% excess), net interest rises to ${fmtKrwEn(r100m.r35.isaNet)}.`,
+        aHtml: `Under standard 15.4% withholding, ₩100M at 3.5% nets <strong>${fmtKrwEn(r100m.r35.stdNet)}</strong> (~${fmtKrwEn(r100m.r35.stdNet / 12)}/mo). Inside a general ISA, net interest rises to <strong>${fmtKrwEn(r100m.r35.isaNet)}</strong>.`,
+      },
+      {
+        q: 'Can foreign residents in Korea use a Brokerage ISA or 1.4% Mutual Finance savings?',
+        aText: 'Korean tax residents aged 19+ with an ARC (and no Comprehensive Financial Income Tax liability in the prior 3 years) can open a Korean ISA, and eligible credit-union/cooperative members can access the ₩30M 1.4% low-tax deposit quota.',
+        aHtml: 'Korean tax residents aged 19+ with an ARC (who did not trigger Comprehensive Financial Income Tax in the past 3 years) can open a Korean <a href="isa-tax-compare.html">ISA</a>; credit-union members also qualify for the ₩30M 1.4% low-tax cap.',
+      },
+    ],
+    footNoteHtml: `<strong>Verification &amp; Disclaimer (Updated ${MODIFIED_DATE}):</strong> Reflects Korea 15.4% interest withholding, ₩30M 1.4% cooperative tax-favored cap, general ISA (₩2M free + 9.9%), and Korea’s ₩100M KDIC deposit insurance ceiling.`,
+    crossLinks: [
+      { href: 'savings-pair.html', label: 'Deposit vs. Installment Savings Calculator' },
+      { href: 'isa-tax-compare.html', label: 'Korea Brokerage ISA vs. Regular Account' },
+      { href: 'etf-dividend-compound.html', label: 'ETF Dividend DRIP & ₩20M Cliff Calculator' },
+      { href: 'hub-korea-tax-finance.html', label: 'Korea Tax & Finance Playbook' },
+    ],
+  });
+
+  return [
+    { path: path.join(ROOT, 'table-deposit-interest.html'), html: koHtml },
+    { path: path.join(ROOT, 'en/table-deposit-interest.html'), html: enHtml },
+  ];
+}
+
+/* ============================================================================
+ * 9. BUILD DATASET #7: EXPAT 19% FLAT TAX VS PROGRESSIVE & F-2-7 VISA TABLE
+ * ============================================================================ */
+
+function buildExpatTaxVisaTables() {
+  const salaries = [
+    60e6, 70e6, 80e6, 90e6, 100e6, 110e6, 120e6, 130e6, 140e6, 150e6, 160e6, 170e6, 175e6, 180e6, 190e6, 200e6,
+    220e6, 240e6, 250e6, 280e6, 300e6, 350e6,
+  ];
+  const rows = salaries.map((sal) => ({
+    sal,
+    r0: calcExpat134(sal, 0, 2400000, 1, 1000000, 0),
+    r24: calcExpat134(sal, 24000000, 2400000, 1, 1000000, 0),
+    f27Pts: incPts135(sal / 1e6),
+    gniX: sal / 50e6,
+  }));
+  const be0 = rows[0].r0.breakEven;
+  const be24 = rows[0].r24.breakEven;
+  const r150 = rows.find((r) => r.sal === 150e6);
+  const r250 = rows.find((r) => r.sal === 250e6);
+
+  const koTrs = rows
+    .map((r) => {
+      const qsTax = `base_salary_krw=${r.sal}&housing_benefit_krw=0&nontax_meal_child_krw=2400000&dependents_cnt=1&card_irp_tax_saved_krw=1000000&social_ins_exempt=0&work_year_tier=0&compare=1#tool`;
+      const qsVisa = `annual_income_m=${Math.round(r.sal / 1e6)}&compare=1#tool`;
+      const win0 = r.r0.flatWins
+        ? `<strong style="color:var(--tone)">19% 단일 +${fmtManKo(r.r0.savings)}</strong>`
+        : `<span style="color:#155e8a;font-weight:700">누진세 +${fmtManKo(r.r0.savings)}</span>`;
+      const win24 = r.r24.flatWins
+        ? `<strong style="color:var(--tone)">19% 단일 +${fmtManKo(r.r24.savings)}</strong>`
+        : `<span style="color:#9e3322;font-weight:700">누진세 +${fmtManKo(r.r24.savings)}</span>`;
+      const gniBadge = r.gniX >= 2 ? '일반 F-5 (2x) 충족' : 'F-5-16 (1x) 충족';
+      return `<tr>
+<td><strong>${fmtManKo(r.sal)}</strong></td>
+<td>${fmtKrwKo(r.r0.progTaxTotal)} <span class="bench-num">${r.r0.progEff.toFixed(1)}%</span></td>
+<td>${fmtKrwKo(r.r0.flatTaxTotal)}<br><small class="tool-sub">${win0}</small></td>
+<td>${fmtKrwKo(r.r24.flatTaxTotal)}<br><small class="tool-sub">${win24}</small></td>
+<td><strong>${r.f27Pts}점 / 60</strong><br><small class="tool-sub">${r.gniX.toFixed(2)}x GNI · ${gniBadge}</small></td>
+<td><a class="dl-chip" href="expat-flat-tax-breakeven.html?${qsTax}">세금</a> <a class="dl-chip" href="korea-f27-visa-points.html?${qsVisa}">비자</a></td>
+</tr>`;
+    })
+    .join('\n');
+
+  const enTrs = rows
+    .map((r) => {
+      const qsTax = `base_salary_krw=${r.sal}&housing_benefit_krw=0&nontax_meal_child_krw=2400000&dependents_cnt=1&card_irp_tax_saved_krw=1000000&social_ins_exempt=0&work_year_tier=0&compare=1#tool`;
+      const qsVisa = `annual_income_m=${Math.round(r.sal / 1e6)}&compare=1#tool`;
+      const win0 = r.r0.flatWins
+        ? `<strong style="color:var(--tone)">19% Flat saves ${fmtMkrwEn(r.r0.savings)}</strong>`
+        : `<span style="color:#155e8a;font-weight:700">Progressive saves ${fmtMkrwEn(r.r0.savings)}</span>`;
+      const win24 = r.r24.flatWins
+        ? `<strong style="color:var(--tone)">19% Flat saves ${fmtMkrwEn(r.r24.savings)}</strong>`
+        : `<span style="color:#9e3322;font-weight:700">Progressive saves ${fmtMkrwEn(r.r24.savings)}</span>`;
+      const gniBadge = r.gniX >= 2 ? 'General F-5 (2x) OK' : 'F-5-16 (1x) OK';
+      return `<tr>
+<td><strong>${fmtMkrwEn(r.sal)}</strong></td>
+<td>${fmtKrwEn(r.r0.progTaxTotal)} <span class="bench-num">${r.r0.progEff.toFixed(1)}%</span></td>
+<td>${fmtKrwEn(r.r0.flatTaxTotal)}<br><small class="tool-sub">${win0}</small></td>
+<td>${fmtKrwEn(r.r24.flatTaxTotal)}<br><small class="tool-sub">${win24}</small></td>
+<td><strong>${r.f27Pts} / 60 pts</strong><br><small class="tool-sub">${r.gniX.toFixed(2)}x GNI · ${gniBadge}</small></td>
+<td><a class="dl-chip" href="expat-flat-tax-breakeven.html?${qsTax}">Tax</a> <a class="dl-chip" href="korea-f27-visa-points.html?${qsVisa}">F-2-7</a></td>
+</tr>`;
+    })
+    .join('\n');
+
+  const koHtml = renderLookupPage({
+    lang: 'ko',
+    slug: 'table-expat-tax-visa',
+    bodyClass: 'hub-fin',
+    themeColor: '#14684f',
+    title: '2026·2027 외국인 19% 단일세율 손익분기표 & F-2-7 비자 소득배점표 (연봉 6,000만~3.5억) · 하루도구',
+    description: `연봉 6,000만~3억 5,000만 원 22개 구간에서 외국인 근로자 19% 단일세율(20.9%) vs 일반 누진세율(사택 0원 vs 사택 연 2,400만 함정) 세액 비교와 법무부 F-2-7 점수제 거주비자 연소득 배점(최대 60점)·F-5 영주권 GNI 배수를 한 번에 조회하세요. 사택 0원 손익분기 ${fmtKrwKo(be0)}, 사택 2,400만 시 ${fmtKrwKo(be24)}.`,
+    datasetName: '2026·2027 외국인 19% 단일세율 손익분기 & F-2-7 비자 연소득 배점 마스터표 (22구간)',
+    variables: ['세전 기본연봉', '일반 누진세 총세액', '19% 단일세율 총세액(사택 0원)', '19% 단일세율(사택 2,400만 함정)', 'F-2-7 연소득 점수(최대 60점)', 'F-5 영주권 GNI 배수'],
+    hubFile: 'hub-finance-tax.html',
+    hubLabel: '금융·절세 플레이북',
+    crumbLabel: '외국인 19% 세율·F-2-7 배점표',
+    calcFile: 'expat-flat-tax-breakeven.html',
+    navCalcLabel: '외국인 19% 손익분기 계산기',
+    kickerBadge: 'MASTER EXPAT TABLE · 22 SALARY TIERS',
+    kickerSub: '조특법 제18조의2 (20.9% 단일 vs 누진 · 사택 0원/2,400만) + 법무부 F-2-7 연소득 60점 배점 & F-5 GNI',
+    h1: '2026·2027 외국인 19% 단일세율 손익분기표 &amp; F-2-7 비자 연소득 배점표 (6,000만 ~ 3.5억)',
+    leadHtml: `연봉 <strong>6,000만 원부터 3억 5,000만 원까지 22개 구간</strong>에서 외국인 근로자의 <strong>일반 누진세율</strong>과 <strong>19% 단일세율(지방세 포함 20.9%)</strong>을 <strong>사택 0원</strong> 및 <strong>회사 사택 연 2,400만 원</strong> 두 조건으로 나란히 비교하고, 동시에 <strong>법무부 F-2-7 점수제 비자 연소득 배점(50~60점)</strong>과 <strong>F-5 영주권 2026 GNI(5,000만 원) 배수</strong>를 한 표에 결합했습니다.`,
+    metrics: [
+      { label: '사택 0원 손익분기 연봉', val: fmtKrwKo(be0), sub: '단독 1인·식대 240만·공제 100만 기준' },
+      { label: '사택 연 2,400만 손익분기', val: fmtKrwKo(be24), sub: '사택 20.9% 과세(+501.6만)로 손익분기 +3,658만 이동' },
+      { label: '연봉 2.5억 · 사택 0원 절세', val: `연 ${fmtKrwKo(r250.r0.savings)}`, sub: '19% 단일세가 누진세보다 압도적 유리' },
+      { label: 'F-2-7 연소득 만점 · F-5 2x', val: '연 1억 원+ (60점)', sub: '5,000만(1x GNI)=45점 · 6,000만=50점' },
+    ],
+    jumps: [
+      { href: '#matrix', label: '1. 6,000만~3.5억 외국인 세율·F-2-7 전체표 (22구간)' },
+      { href: 'expat-flat-tax-breakeven.html', label: '2. 사택·부양가족·국민연금 면제 세금 계산기' },
+      { href: 'korea-f27-visa-points.html', label: '3. F-2-7 나이 절벽(-8점)·KIIP 점수 계산기' },
+      { href: '#faq', label: '4. 외국인 세금·비자 자주 묻는 질문' },
+    ],
+    sectionsHtml: `<section class="hub-section" id="matrix" aria-labelledby="sec-matrix">
+    <div class="sec-head">
+      <span class="sec-eyebrow">2026–2027 Verified Korea Expat Tax &amp; Immigration Matrix</span>
+      <h2 id="sec-matrix">연봉 구간별 19% 단일세율 vs 누진세(사택 함정 포함) &amp; F-2-7 소득 배점표</h2>
+      <p>기준: 본인 1인 공제 · 비과세 식대 연 240만 원 · 카드/IRP 결정세액 절감 연 100만 원 · 표준 4대보험 가입 · 2026 GNI 참고치 5,000만 원.</p>
+    </div>
+    <div class="tbl-filter">
+      <input id="tblSearch" type="search" placeholder="연봉·점수 검색 (예: 1억, 1억 5,000만, 2억, 2억 5,000만, 60점)..." aria-label="외국인 연봉 구간 검색" autocomplete="off">
+      <span id="tblCount" class="tf-cnt">22 / 22개 구간 표시 중</span>
+    </div>
+    <div class="hub-table-wrap">
+      <table class="hub-table lookup-tbl">
+        <caption>2026·2027 외국인 근로자 19% 단일세율 vs 누진세 &amp; F-2-7 소득 배점 마스터표<span>각 행 우측 버튼으로 내 사택액·가족수·연령(만 40세 절벽) 즉시 시뮬레이션</span></caption>
+        <thead>
+          <tr><th>세전 기본연봉</th><th>일반 누진세 (사택 비과세)</th><th>19% 단일세 · 사택 0원</th><th>19% 단일세 · 사택 2,400만</th><th>F-2-7 소득점수 · F-5 GNI</th><th>맞춤 시뮬레이션</th></tr>
+        </thead>
+        <tbody>
+${koTrs}
+        </tbody>
+      </table>
+    </div>
+  </section>`,
+    rulesHeading: '외국인 근로자 세금·비자 실무에서 가장 자주 놓치는 2가지 절벽',
+    rules: [
+      {
+        title: '회사 제공 사택(법인 임차)의 19% 단일세율 합산 함정',
+        items: [
+          '<strong>누진세는 비과세, 단일세는 20.9% 전액 과세:</strong> 사택이 연 2,400만 원이면 19% 단일세 선택 시 사택만으로 연 <strong>501.6만 원</strong>이 추가 과세되어 손익분기 연봉이 1.74억 원에서 2.10억 원대로 올라갑니다.',
+          '<strong>매년 연말정산마다 재선택 가능:</strong> 국내 최초 근로일부터 20년간 RSU·성과급이 큰 해에만 19%를 고르고 평년에는 누진세를 선택할 수 있습니다.',
+        ],
+      },
+      {
+        title: 'F-2-7 연소득 60점 계단과 만 40세 나이 절벽(-8점) 방어',
+        items: [
+          '<strong>연소득 60점 계단:</strong> 국세청 소득금액증명원 기준 5,000만(45점) → 6,000만(50점) → 7,000만(53점) → 8,000만(56점) → 9,000만(58점) → <strong>1억 원 이상 60점 만점</strong>입니다.',
+          '<strong>만 40세 -8점 절벽:</strong> 연령 점수가 35~39세(20점)에서 40~44세(12점)로 급락하므로 <a href="korea-f27-visa-points.html">F-2-7 계산기</a>에서 KIIP 5단계(+10점) 방어 효과를 미리 확인하세요.',
+        ],
+      },
+    ],
+    faqHeading: '외국인 19% 단일세율 & F-2-7 비자 배점표 FAQ',
+    faqs: [
+      {
+        q: '연봉 1억 5,000만 원 외국인 근로자는 19% 단일세율이 유리한가요, 일반 누진세가 유리한가요?',
+        aText: `사택이 없는 단독 1인(공제 100만) 조건에서도 연봉 1억 5,000만 원은 일반 누진세(${fmtKrwKo(r150.r0.progTaxTotal)})가 19% 단일세(${fmtKrwKo(r150.r0.flatTaxTotal)})보다 연 ${fmtKrwKo(r150.r0.savings)} 저렴합니다. 손익분기는 사택 0원 기준 ${fmtKrwKo(be0)}입니다.`,
+        aHtml: `사택 0원·단독 1인 기준에서도 연봉 1억 5,000만 원은 <strong>일반 누진세(${fmtKrwKo(r150.r0.progTaxTotal)})가 19% 단일세(${fmtKrwKo(r150.r0.flatTaxTotal)})보다 연 ${fmtKrwKo(r150.r0.savings)} 저렴</strong>합니다. 정확한 손익분기는 사택 0원 시 <strong>${fmtKrwKo(be0)}</strong>입니다.`,
+      },
+      {
+        q: 'F-2-7 비자에서 F-5 영주권으로 전환할 때 필요한 연소득 GNI 기준은 얼마인가요?',
+        aText: '2026년 1인당 GNI 참고치(5,000만 원) 기준으로 일반 F-5는 2배 GNI(약 1억 원)가 필요하지만, F-2-7 3년 이상 유지(F-5-16)나 국내 이공계 박사 트랙은 1배 GNI(약 5,000만 원)로 전환할 수 있습니다.',
+        aHtml: '2026 GNI 참고치(5,000만 원) 기준 일반 F-5는 <strong>2배 GNI(약 1억 원)</strong>, F-2-7 3년 체류 전환(F-5-16) 및 국내 이공계 박사 트랙은 <strong>1배 GNI(약 5,000만 원)</strong>를 충족하면 됩니다.',
+      },
+    ],
+    footNoteHtml: `<strong>기준 검증 및 면책 안내 (${MODIFIED_DATE} 갱신):</strong> 조세특례제한법 제18조의2(외국인 19% 단일세율 · 20년 특례), 소득세법 8단계 누진세율, 법무부 하이코리아 F-2-7 점수제 배점표 기준입니다.`,
+    crossLinks: [
+      { href: 'expat-flat-tax-breakeven.html', label: '외국인 19% 단일세율 손익분기 계산기' },
+      { href: 'korea-f27-visa-points.html', label: 'F-2-7 비자 점수·나이 절벽 계산기' },
+      { href: 'table-salary-net-pay.html', label: '2026·2027 연봉 실수령액표 (34구간)' },
+      { href: 'hub-finance-tax.html', label: '금융·절세 플레이북 전체 보기' },
+    ],
+  });
+
+  const enHtml = renderLookupPage({
+    lang: 'en',
+    slug: 'table-expat-tax-visa',
+    bodyClass: 'hub-fin',
+    themeColor: '#14684f',
+    title: '2026–2027 Korea Expat 19% Flat Tax Break-Even & F-2-7 Visa Income Points Table (₩60M–₩350M) | Haru Tools',
+    description: `22-tier South Korea expat lookup table (₩60M to ₩350M KRW) comparing 19% Flat Tax (20.9% incl. local) vs. Progressive Income Tax under both ₩0 housing and ₩24M employer-housing trap alongside MOJ F-2-7 Visa income points (up to 60 pts) and F-5 GNI ratios. Break-even is ${fmtKrwEn(be0)} (₩0 housing) and ${fmtKrwEn(be24)} (₩24M housing).`,
+    datasetName: '2026–2027 South Korea Expat 19% Flat Tax Break-Even & F-2-7 Visa Income Points Table (22 Tiers)',
+    variables: ['Annual Base Salary KRW', 'Progressive Income Tax Total', '19% Flat Tax (₩0 Housing)', '19% Flat Tax (₩24M Housing Trap)', 'F-2-7 Income Points (Max 60)', 'F-5 Permanent Residency GNI Multiple'],
+    hubFile: 'hub-korea-tax-finance.html',
+    hubLabel: 'Korea Tax & Finance Playbook',
+    crumbLabel: 'Expat 19% Flat Tax & F-2-7 Table',
+    calcFile: 'expat-flat-tax-breakeven.html',
+    navCalcLabel: 'Expat 19% Tax Calculator',
+    kickerBadge: 'MASTER EXPAT TABLE · 22 SALARY TIERS',
+    kickerSub: 'Art. 18-2 RSTA (20.9% Flat vs. Progressive · ₩0 vs. ₩24M Housing) + MOJ F-2-7 Income Points & F-5 GNI',
+    h1: '2026–2027 South Korea Expat 19% Flat Tax Break-Even &amp; F-2-7 Visa Income Points Table',
+    leadHtml: `Across <strong>22 expat salary tiers from ₩60M to ₩350M KRW</strong>, compare Korea’s <strong>Progressive Income Tax</strong> against the optional <strong>19% Foreign Worker Flat Tax (20.9% incl. local surtax)</strong>—showing how a <strong>₩24M employer-leased apartment shifts break-even from ${fmtMkrwEn(be0)} to ${fmtMkrwEn(be24)}</strong>—paired with exact <strong>MOJ F-2-7 Visa income points (max 60)</strong> and <strong>F-5 GNI multiples</strong>.`,
+    metrics: [
+      { label: 'Break-Even (₩0 Housing)', val: fmtKrwEn(be0), sub: 'Single filer · ₩2.4M meal · ₩1M card/IRP credit' },
+      { label: 'Break-Even (₩24M Housing)', val: fmtKrwEn(be24), sub: 'Housing taxed at 20.9% (+₩5.02M) pushes B/E up' },
+      { label: 'At ₩250M (₩0 Housing)', val: `Saves ${fmtKrwEn(r250.r0.savings)}/yr`, sub: '19% Flat Tax decisively beats progressive' },
+      { label: 'F-2-7 Max Income · F-5 2x', val: '₩100M+ (60 pts)', sub: '₩50M (1x GNI)=45 pts · ₩60M=50 pts' },
+    ],
+    jumps: [
+      { href: '#matrix', label: '1. Full 22-Row Expat Tax & F-2-7 Visa Table' },
+      { href: 'expat-flat-tax-breakeven.html', label: '2. Customize Housing, Dependents & Tax Treaty' },
+      { href: 'korea-f27-visa-points.html', label: '3. Full F-2-7 Points & Age-40 Cliff Calculator' },
+      { href: '#faq', label: '4. Korea Expat Tax & Visa FAQ' },
+    ],
+    sectionsHtml: `<section class="hub-section" id="matrix" aria-labelledby="sec-matrix">
+    <div class="sec-head">
+      <span class="sec-eyebrow">2026–2027 Verified Korea Expat Tax &amp; Immigration Matrix</span>
+      <h2 id="sec-matrix">19% Flat Tax vs. Progressive (₩0 &amp; ₩24M Housing) + F-2-7 Visa Income Points</h2>
+      <p>Baseline: 1 dependent (self), ₩2.4M/yr tax-free meal allowance, ₩1M/yr card/IRP credit, standard 4-insurances, 2026 GNI benchmark ₩50M.</p>
+    </div>
+    <div class="tbl-filter">
+      <input id="tblSearch" type="search" placeholder="Filter salary or points (e.g. 100M, 150M, 180M, 250M, 60 / 60)..." aria-label="Filter expat salary tier" autocomplete="off">
+      <span id="tblCount" class="tf-cnt">22 / 22 rows shown</span>
+    </div>
+    <div class="hub-table-wrap">
+      <table class="hub-table lookup-tbl">
+        <caption>2026–2027 Korea Expat 19% Flat Tax &amp; F-2-7 Income Points Master Table<span>Click Tax or F-2-7 on any row to pre-fill your exact salary tier</span></caption>
+        <thead>
+          <tr><th>Base Salary</th><th>Progressive Tax (Housing Tax-Free)</th><th>19% Flat · ₩0 Housing</th><th>19% Flat · ₩24M Housing</th><th>F-2-7 Pts · F-5 GNI</th><th>Live Tools</th></tr>
+        </thead>
+        <tbody>
+${enTrs}
+        </tbody>
+      </table>
+    </div>
+  </section>`,
+    rulesHeading: 'Two Hidden Cliffs Every Expat in Korea Must Model',
+    rules: [
+      {
+        title: 'The Employer-Leased Housing Trap Under 19% Flat Tax',
+        items: [
+          '<strong>Tax-Free vs. 20.9% Taxed:</strong> Employer-leased housing (Enforcement Decree Art. 38) is ₩0 tax under Progressive rates, yet 100% taxable at 20.9% under the 19% Flat Tax—adding ₩5.02M/yr tax on ₩24M housing.',
+          '<strong>Annual Election Flexibility:</strong> Within your 20-year window, you can elect 19% Flat only in high-RSU/bonus years and revert to Progressive filing in normal years.',
+        ],
+      },
+      {
+        title: 'MOJ F-2-7 Income Tiers & The Age-40 (-8 pt) Renewal Cliff',
+        items: [
+          '<strong>Income Brackets (Max 60 pts):</strong> Based on NTS Certificate of Income: ₩50M (45 pts), ₩60M (50), ₩70M (53), ₩80M (56), ₩90M (58), and <strong>₩100M+ (60 pts max)</strong>.',
+          '<strong>Defending Against Age 40 (-8 pts):</strong> Age points drop from 20 (35–39) to 12 (40–44)—completing KIIP Level 5 (+10 bonus pts) offsets the drop (<a href="korea-f27-visa-points.html">F-2-7 Calculator</a>).',
+        ],
+      },
+    ],
+    faqHeading: 'Korea Expat 19% Flat Tax & F-2-7 Visa FAQ',
+    faqs: [
+      {
+        q: 'Is the 19% Flat Tax better than Progressive tax at a ₩150M KRW salary?',
+        aText: `Even with ₩0 company housing, Progressive filing (${fmtKrwEn(r150.r0.progTaxTotal)}) still saves ${fmtKrwEn(r150.r0.savings)}/yr over the 19% Flat Tax (${fmtKrwEn(r150.r0.flatTaxTotal)}) at ₩150M. Exact break-even starts at ${fmtKrwEn(be0)} with ₩0 housing, or ${fmtKrwEn(be24)} with ₩24M employer housing.`,
+        aHtml: `Even with ₩0 company housing, <strong>Progressive filing (${fmtKrwEn(r150.r0.progTaxTotal)}) beats 19% Flat (${fmtKrwEn(r150.r0.flatTaxTotal)}) by ${fmtKrwEn(r150.r0.savings)}/yr</strong> at ₩150M. Exact break-even starts at <strong>${fmtKrwEn(be0)}</strong> (₩0 housing) or <strong>${fmtKrwEn(be24)}</strong> (₩24M housing).`,
+      },
+      {
+        q: 'How much income is needed to convert from F-2-7 to F-5 permanent residency?',
+        aText: 'Against the 2026 ₩50M GNI reference, general F-5 tracks require 2x GNI (~₩100M), whereas holding F-2-7 for 3+ years (F-5-16) or graduating with a Korean STEM PhD lowers the requirement to 1x GNI (~₩50M).',
+        aHtml: 'Against the 2026 ₩50M GNI benchmark, general F-5 requires <strong>2x GNI (~₩100M)</strong>, while F-2-7 3-year holders (F-5-16) and Korean STEM PhDs qualify at <strong>1x GNI (~₩50M)</strong>.',
+      },
+    ],
+    footNoteHtml: `<strong>Verification &amp; Disclaimer (Updated ${MODIFIED_DATE}):</strong> Reflects Korea Restriction of Special Taxation Act Art. 18-2 (20-year window), 8-bracket progressive income tax, and MOJ HiKorea F-2-7 scoring &amp; F-5 GNI rules.`,
+    crossLinks: [
+      { href: 'expat-flat-tax-breakeven.html', label: 'Expat 19% Flat Tax Break-Even Calculator' },
+      { href: 'korea-f27-visa-points.html', label: 'Korea F-2-7 Visa Points Calculator' },
+      { href: 'table-salary-net-pay.html', label: 'Korea Net Salary Table (₩24M–₩200M)' },
+      { href: 'hub-korea-tax-finance.html', label: 'Korea Tax & Finance Playbook' },
+    ],
+  });
+
+  return [
+    { path: path.join(ROOT, 'table-expat-tax-visa.html'), html: koHtml },
+    { path: path.join(ROOT, 'en/table-expat-tax-visa.html'), html: enHtml },
+  ];
+}
+
+/* ============================================================================
+ * 10. BUILD DATASET #8: KOREA TOURIST VAT REFUND & CLIMATE CARD MASTER TABLE
+ * ============================================================================ */
+
+function buildKoreaTravelTables() {
+  const receipts = [
+    15000, 20000, 30000, 40000, 50000, 75000, 100000, 125000, 150000, 175000, 200000, 250000, 300000, 400000, 500000,
+    700000, 950000, 1000000, 1500000, 2000000, 3000000, 5000000,
+  ];
+  const vatRows = receipts.map((amt) => {
+    const ref = krTaxBracket108(amt);
+    const nomVat = Math.round(amt / 11);
+    const feeGap = Math.max(0, nomVat - ref);
+    const effPct = (ref / amt) * 100;
+    const instantOk = amt < 1000000;
+    const needsCustoms = ref >= 75000;
+    return { amt, ref, nomVat, feeGap, effPct, instantOk, needsCustoms };
+  });
+
+  const passSpecs = [
+    { days: 1, price: 5000 },
+    { days: 2, price: 8000 },
+    { days: 3, price: 10000 },
+    { days: 5, price: 15000 },
+    { days: 7, price: 20000 },
+  ];
+  const AREX = 4450;
+  const FARE = 1500;
+  const passRows = passSpecs.map((p) => {
+    const newTotal = p.price + 3000;
+    const beNoArexReload = Math.ceil(p.price / FARE);
+    const beNoArexNew = Math.ceil(newTotal / FARE);
+    const beOutArexNew = Math.max(0, Math.ceil((newTotal - AREX) / FARE));
+    const tmoney4d = p.days * 4 * FARE + AREX;
+    const save4dOut = tmoney4d - newTotal;
+    return { ...p, newTotal, beNoArexReload, beNoArexNew, beOutArexNew, save4dOut };
+  });
+
+  const r100k = vatRows.find((r) => r.amt === 100000);
+  const r1m = vatRows.find((r) => r.amt === 1000000);
+  const p3 = passRows.find((p) => p.days === 3);
+
+  const buildVatTrs = (isEn) =>
+    vatRows
+      .map((r) => {
+        const qs = `r1=${r.amt}&r2=0&r3=0&refund_mode=${r.instantOk ? 0 : 1}&prior_spent=0&compare=1#tool`;
+        const instHtml = r.instantOk
+          ? `<span style="color:#15654e;font-weight:700">${isEn ? '✓ Instant OK (<₩1M)' : '✓ 매장 즉시환급 가능'}</span>`
+          : `<span style="color:#9e3322;font-weight:700">${isEn ? 'Airport Only (≥₩1M)' : '공항 사후환급 전용'}</span>`;
+        const custHtml = r.needsCustoms
+          ? `<strong style="color:#9e3322">${isEn ? '⚠ Customs Check (≥₩75k)' : '⚠ 세관 실물확인 필수'}</strong>`
+          : `<span class="tool-sub">${isEn ? 'Kiosk e-Scan (<₩75k)' : '키오스크 간편 승인'}</span>`;
+        return `<tr>
+<td><strong>${isEn ? fmtKrwEn(r.amt) : fmtKrwKo(r.amt)}</strong></td>
+<td><strong style="color:var(--tone)">${isEn ? fmtKrwEn(r.ref) : fmtKrwKo(r.ref)}</strong> <span class="bench-num">${r.effPct.toFixed(2)}%</span></td>
+<td>${isEn ? fmtKrwEn(r.nomVat) : fmtKrwKo(r.nomVat)}<br><small class="tool-sub">${isEn ? 'Fee/step ' : '수수료·절사 '}${isEn ? fmtKrwEn(r.feeGap) : fmtKrwKo(r.feeGap)}</small></td>
+<td>${instHtml}</td>
+<td>${custHtml}</td>
+<td><a class="dl-chip" href="korea-tax-refund.html?${qs}">${isEn ? 'Calc' : '계산'} &rarr;</a></td>
+</tr>`;
+      })
+      .join('\n');
+
+  const buildPassTrs = (isEn) =>
+    passRows
+      .map((p) => {
+        const qs = `pass_days=${p.days}&rides_per_day=4&base_fare=1500&card_cost=3000&arex_dir=2&excluded_rides=0&compare=1#tool`;
+        return `<tr>
+<td><strong>${isEn ? `${p.days}-Day Tourist Pass` : `관광권 ${p.days}일권`}</strong></td>
+<td><strong>${isEn ? fmtKrwEn(p.price) : fmtKrwKo(p.price)}</strong><br><small class="tool-sub">${isEn ? `With new card: ${fmtKrwEn(p.newTotal)}` : `신규 카드 포함 ${fmtKrwKo(p.newTotal)}`}</small></td>
+<td>${isEn ? `${p.beNoArexNew} rides (${(p.beNoArexNew / p.days).toFixed(1)}/day)` : `총 ${p.beNoArexNew}회 (일 ${(p.beNoArexNew / p.days).toFixed(1)}회)`}<br><small class="tool-sub">${isEn ? `Reload: ${p.beNoArexReload} rides` : `재충전 시 ${p.beNoArexReload}회`}</small></td>
+<td><strong style="color:var(--tone)">${isEn ? `${p.beOutArexNew} city rides (${(p.beOutArexNew / p.days).toFixed(1)}/day)` : `시내 ${p.beOutArexNew}회 (일 ${(p.beOutArexNew / p.days).toFixed(1)}회)`}</strong><br><small class="tool-sub">${isEn ? 'Outbound ICN AREX ₩4,450 free' : '출국 인천공항 하차 4,450원 무료'}</small></td>
+<td><strong style="color:#14684f">${isEn ? `Saves ${fmtKrwEn(p.save4dOut)}` : `${fmtKrwKo(p.save4dOut)} 절약`}</strong></td>
+<td><a class="dl-chip" href="korea-transit-pass.html?${qs}">${isEn ? 'Compare' : '비교'} &rarr;</a></td>
+</tr>`;
+      })
+      .join('\n');
+
+  const koHtml = renderLookupPage({
+    lang: 'ko',
+    slug: 'table-korea-travel-vat-pass',
+    bodyClass: 'hub-travel',
+    themeColor: '#155e8a',
+    title: '2026·2027 방한 외국인 면세 환급 구간표(1.5만~500만) & 서울 기후동행카드 관광권 손익분기표 · 하루도구',
+    description: `방한 외국인 관광객 부가세 환급 22개 영수증 구간표(15,000원~500만 원 · 매장 즉시환급 <100만/누적 500만 · 공항 세관 확인 ≥75,000원)와 서울 기후동행카드 관광권 1·2·3·5·7일권 티머니 손익분기(출국 인천공항철도 무료 하차 포함)를 한 페이지에서 조회하세요.`,
+    datasetName: '2026·2027 대한민국 방한 외국인 부가세 환급표(22구간) & 서울 기후동행카드 관광권 손익분기표',
+    variables: ['영수증 결제액', '실제 부가세 환급액', '체감 환급률', '즉시환급 가능 여부', '세관 실물 확인 대상 여부', '기후동행카드 권종별 손익분기 탑승수'],
+    hubFile: 'hub-korea-travel.html',
+    hubLabel: '방한·국내 여행 플레이북',
+    crumbLabel: '면세 환급표 · 기후동행 손익분기표',
+    calcFile: 'korea-tax-refund.html',
+    navCalcLabel: '방한 면세 환급 계산기',
+    kickerBadge: 'MASTER TRAVEL TABLE · VAT REFUND & TRANSIT PASS',
+    kickerSub: '영수증 15,000원~500만 원 22구간 환급표 + 서울 기후동행카드 1~7일권 & AREX 출국 무료 손익분기',
+    h1: '2026·2027 방한 외국인 면세 환급 구간표 &amp; 서울 기후동행카드 관광권 손익분기표',
+    leadHtml: `한국 여행에서 가장 많이 찾는 두 가지 정량 표를 한 페이지에 모았습니다. <strong>(1) 영수증 15,000원~500만 원 22개 구간의 실제 부가세 환급액 · 즉시환급 한도(&lt;100만/총 500만) · 세관 확인 기준(≥75,000원)</strong>과 <strong>(2) 서울 기후동행카드 관광권 1·2·3·5·7일권의 티머니 손익분기 탑승 횟수(인천공항 출국 하차 무료 반영)</strong>를 즉시 확인하세요.`,
+    metrics: [
+      { label: '10만 원 영수증 환급액', val: fmtKrwKo(r100k.ref), sub: `체감 ${r100k.effPct.toFixed(2)}% · 매장 즉시환급 가능` },
+      { label: '100만 원 영수증 (즉시 한도 초과)', val: fmtKrwKo(r1m.ref), sub: '100만 이상 공항 사후환급 · ≥75,000원 세관 확인' },
+      { label: '기후동행 3일권 (출국 AREX 포함)', val: `시내 ${p3.beOutArexNew}회 본전`, sub: `10,000+카드 3,000원 · 일 4회 시 ${fmtKrwKo(p3.save4dOut)} 절약` },
+      { label: '인천공항철도(AREX) 비대칭 규정', val: '출국 0원 · 입국 4,450원', sub: '서울→ICN 하차 무료 · ICN 탑승 불가(티머니 별도)' },
+    ],
+    jumps: [
+      { href: '#matrix', label: '1. 15,000원~500만 원 면세 환급 구간표 (22구간)' },
+      { href: '#pass-table', label: '2. 서울 기후동행카드 1·2·3·5·7일권 손익분기표' },
+      { href: 'korea-tax-refund.html', label: '3. 영수증 3장 합산 환급 계산기 열기' },
+      { href: '#faq', label: '4. 한국 면세·교통패스 FAQ' },
+    ],
+    sectionsHtml: `<section class="hub-section" id="matrix" aria-labelledby="sec-matrix">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Part 1 · Korea Tourist VAT Tax Refund Brackets (22 Tiers)</span>
+      <h2 id="sec-matrix">영수증 결제액별 외국인 부가세 실제 환급액 · 즉시환급 · 세관 확인표</h2>
+      <p>영수증 1건당 최소 15,000원 이상부터 환급 대상. 매장 즉시환급은 건당 100만 원 미만 &amp; 입국 누적 500만 원 이하, 공항 사후환급은 환급액 75,000원 이상 시 수하물 위탁 전 세관 확인 필수.</p>
+    </div>
+    <div class="tbl-filter">
+      <input id="tblSearch" type="search" placeholder="금액·권종 검색 (예: 50,000원, 100,000원, 1,000,000원, 3일권, 5일권)..." aria-label="면세 환급·교통패스 표 검색" autocomplete="off">
+      <span id="tblCount" class="tf-cnt">27 / 27개 구간 표시 중</span>
+    </div>
+    <div class="hub-table-wrap">
+      <table class="hub-table lookup-tbl">
+        <caption>2026·2027 한국 외국인 부가세 환급 22개 영수증 구간표<span>각 행 클릭 시 영수증 3장 및 누적 500만 한도 동시 점검</span></caption>
+        <thead>
+          <tr><th>영수증 결제액</th><th>실제 환급액 (체감율)</th><th>명목 부가세 (수수료·절사)</th><th>매장 즉시환급 한도</th><th>공항 세관 절차</th><th>계산기</th></tr>
+        </thead>
+        <tbody>
+${buildVatTrs(false)}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="hub-section" id="pass-table" aria-labelledby="sec-pass">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Part 2 · Seoul Climate Card Tourist Pass vs. T-money</span>
+      <h2 id="sec-pass">서울 기후동행카드 관광권 (1·2·3·5·7일권) 티머니 손익분기표</h2>
+      <p>기준: 서울 시내 1회 평균 1,500원 · 신규 실물카드 3,000원 포함 · 인천공항 일반열차(AREX All-Stop 4,450원) 서울→인천공항 출국 하차 무료 반영 · 신분당선 및 입국 AREX는 제외.</p>
+    </div>
+    <div class="hub-table-wrap">
+      <table class="hub-table lookup-tbl">
+        <caption>서울 기후동행카드 관광권 5개 권종 손익분기 및 절약액표<span>일 4회 시내 이동 + 출국 AREX 기준 티머니 대비 절약액 비교</span></caption>
+        <thead>
+          <tr><th>관광권 권종</th><th>권종 요금 (신규 카드 포함)</th><th>시내만 이용 시 본전</th><th>출국 AREX 포함 본전</th><th>일 4회+출국 시 절약액</th><th>계산기</th></tr>
+        </thead>
+        <tbody>
+${buildPassTrs(false)}
+        </tbody>
+      </table>
+    </div>
+  </section>`,
+    rulesHeading: '방한 여행객이 공항·지하철에서 가장 자주 손해 보는 2가지 함정',
+    rules: [
+      {
+        title: '부가세 환급 75,000원 세관 규칙 & 15,000원 영수증 합산',
+        items: [
+          '<strong>환급액 75,000원 이상(결제 약 105만 원+):</strong> 항공사 체크인에서 캐리어를 부치기 전에 반드시 3층 출국장 세관 반출 확인대에서 미개봉 물품 확인을 받아야 합니다.',
+          '<strong>소액 영수증 묶기:</strong> 12,000원 영수증 2장은 0원이지만 한 매장에서 24,000원 1장으로 결제하면 1,000원 환급됩니다.',
+        ],
+      },
+      {
+        title: '기후동행카드 인천공항 비대칭 & 달력 일자(00시~막차) 규칙',
+        items: [
+          '<strong>입국 T-money · 출국 기후동행:</strong> 인천공항에서는 기후동행카드 탑승이 불가(4,450원 티머니 별도)하지만, 마지막 날 서울역·홍대입구역에서 타서 인천공항 T1/T2에 내리는 출국 편도는 무료입니다.',
+          '<strong>24시간이 아닌 달력 날짜 기준:</strong> 밤 9시에 3일권을 개시해도 당일이 1일차로 소진되므로 입국 첫날 밤에는 티머니만 쓰고 다음 날 아침에 개시하세요.',
+        ],
+      },
+    ],
+    faqHeading: '방한 면세 환급표 & 기후동행카드 손익분기표 FAQ',
+    faqs: [
+      {
+        q: '한국 부가세는 10%인데 왜 실제 면세 환급률은 5%~7% 수준인가요?',
+        aText: '소매가격 110,000원 중 부가세 비중은 원래 10/110(9.09%)이며, 여기서 환급 대행사 수수료(약 1.8~3%p)를 제외한 구간별 정액표를 지급하기 때문입니다.',
+        aHtml: '부가세 포함 소매가에서 부가세 비중은 원래 <strong>9.09%(10/110)</strong>이며, 환급 운영사 수수료가 차감된 구간별 정액표(체감 3.3~7.5%)가 적용되기 때문입니다.',
+      },
+      {
+        q: '서울 3일 여행 시 기후동행카드 3일권은 하루에 몇 번 타야 티머니보다 이득인가요?',
+        aText: `신규 실물카드(3,000원) 포함 총 13,000원 기준, 시내만 이동하면 총 ${p3.beNoArexNew}회(하루 3회), 마지막 날 인천공항 일반열차 출국 하차(4,450원 무료)까지 활용하면 시내 ${p3.beOutArexNew}회(하루 2회)만 타도 티머니보다 저렴합니다.`,
+        aHtml: `신규 카드(3,000원) 포함 13,000원 기준, 시내 단독 이용 시 <strong>총 ${p3.beNoArexNew}회(하루 3회)</strong>, 출국 인천공항 일반열차 무료 하차 포함 시 <strong>시내 ${p3.beOutArexNew}회(하루 2회)</strong>부터 티머니보다 이득입니다.`,
+      },
+    ],
+    footNoteHtml: `<strong>기준 검증 및 면책 안내 (${MODIFIED_DATE} 갱신):</strong> 외국인관광객 부가가치세 특례규정 표준 환급표 및 서울특별시 기후동행카드 관광권 공시 요금 기준입니다.`,
+    crossLinks: [
+      { href: 'korea-tax-refund.html', label: '방한 면세 환급 계산기 (영수증 3장)' },
+      { href: 'korea-transit-pass.html', label: '서울 기후동행카드 vs 티머니 계산기' },
+      { href: 'korea-esim-exchange.html', label: '인천공항 환전·ATM vs 트래블카드·eSIM' },
+      { href: 'hub-korea-travel.html', label: '방한·국내 여행 플레이북 전체 보기' },
+    ],
+  });
+
+  const enHtml = renderLookupPage({
+    lang: 'en',
+    slug: 'table-korea-travel-vat-pass',
+    bodyClass: 'hub-travel',
+    themeColor: '#155e8a',
+    title: '2026–2027 South Korea Tourist VAT Tax Refund Brackets & Seoul Climate Card Break-Even Table | Haru Tools',
+    description: `All-in-one South Korea travel cheat sheet: 22-tier Tourist VAT Tax Refund table (₩15,000 to ₩5M · <₩1M/₩5M instant cap · ≥₩75,000 Customs inspection trigger) plus Seoul Climate Card 1/2/3/5/7-Day Pass vs. T-money break-even rides with free outbound Incheon Airport AREX drop-off.`,
+    datasetName: '2026–2027 South Korea Tourist VAT Tax Refund Brackets (22 Tiers) & Seoul Climate Card Break-Even Table',
+    variables: ['Receipt Amount KRW', 'Actual Tax Refund KRW', 'Effective Refund %', 'Instant Store Refund Eligibility', 'Airport Customs Inspection Trigger', 'Climate Card Break-Even Rides'],
+    hubFile: 'hub-korea-travel.html',
+    hubLabel: 'Korea Inbound Travel Playbook',
+    crumbLabel: 'Korea VAT Refund & Climate Card Table',
+    calcFile: 'korea-tax-refund.html',
+    navCalcLabel: 'VAT Refund Calculator',
+    kickerBadge: 'MASTER TRAVEL TABLE · VAT REFUND & CLIMATE CARD',
+    kickerSub: '22 VAT Refund Receipt Tiers (₩15k–₩5M) + Seoul Climate Card 1–7 Day Pass & Free Outbound AREX Math',
+    h1: '2026–2027 South Korea Tourist VAT Tax Refund Table &amp; Seoul Climate Card Break-Even Chart',
+    leadHtml: `Two essential South Korea visitor lookup charts on one fast page: <strong>(1) Exact VAT Tax Refund payouts across 22 receipt brackets (₩15,000 to ₩5M)</strong> with Instant Store caps (&lt;₩1M single / ₩5M trip) and the <strong>≥₩75,000 airport Customs inspection trigger</strong>, plus <strong>(2) Seoul Climate Card 1/2/3/5/7-Day Pass break-even rides vs. T-money</strong> factoring in free outbound Incheon Airport AREX All-Stop drop-off.`,
+    metrics: [
+      { label: '₩100,000 Receipt Refund', val: fmtKrwEn(r100k.ref), sub: `${r100k.effPct.toFixed(2)}% eff. · Instant store refund OK` },
+      { label: '₩1,000,000 Receipt (Cap)', val: fmtKrwEn(r1m.ref), sub: '≥₩1M requires Airport Kiosk · ≥₩75k Customs check' },
+      { label: '3-Day Climate Card (+ICN Out)', val: `${p3.beOutArexNew} City Rides`, sub: `₩10k + ₩3k card · Saves ${fmtKrwEn(p3.save4dOut)} at 4 rides/day` },
+      { label: 'ICN AREX Asymmetric Rule', val: 'Outbound ₩0 · Inbound ₩4,450', sub: 'Free drop-off at ICN; cannot board at ICN' },
+    ],
+    jumps: [
+      { href: '#matrix', label: '1. 22-Tier Korea VAT Tax Refund Table' },
+      { href: '#pass-table', label: '2. Seoul Climate Card 1–7 Day Break-Even Table' },
+      { href: 'korea-tax-refund.html', label: '3. Open 3-Receipt VAT Refund Calculator' },
+      { href: '#faq', label: '4. Korea Tax Refund & Climate Card FAQ' },
+    ],
+    sectionsHtml: `<section class="hub-section" id="matrix" aria-labelledby="sec-matrix">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Part 1 · Korea Tourist VAT Tax Refund Brackets (22 Tiers)</span>
+      <h2 id="sec-matrix">South Korea Tourist VAT Tax Refund Payouts, Instant Caps &amp; Customs Triggers</h2>
+      <p>Minimum ₩15,000 per single receipt. Instant store refund covers receipts &lt;₩1,000,000 (₩5,000,000 trip cumulative). Refunds ≥₩75,000 require physical Airport Customs inspection BEFORE bag drop.</p>
+    </div>
+    <div class="tbl-filter">
+      <input id="tblSearch" type="search" placeholder="Filter receipt or pass (e.g. 50,000, 100,000, 1,000,000, 3-Day, 5-Day)..." aria-label="Filter travel tables" autocomplete="off">
+      <span id="tblCount" class="tf-cnt">27 / 27 rows shown</span>
+    </div>
+    <div class="hub-table-wrap">
+      <table class="hub-table lookup-tbl">
+        <caption>2026–2027 South Korea Tourist VAT Refund Table (₩15k–₩5M)<span>Click Calc on any row to combine up to 3 receipts and check your ₩5M trip limit</span></caption>
+        <thead>
+          <tr><th>Receipt Spend</th><th>Actual Refund (%)</th><th>Nominal VAT (Fee/Step)</th><th>Instant Store Cap</th><th>Airport Customs Rule</th><th>Live Tool</th></tr>
+        </thead>
+        <tbody>
+${buildVatTrs(true)}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="hub-section" id="pass-table" aria-labelledby="sec-pass">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Part 2 · Seoul Climate Card Tourist Pass vs. T-money</span>
+      <h2 id="sec-pass">Seoul Climate Card Tourist Pass (1 / 2 / 3 / 5 / 7-Day) Break-Even Rides</h2>
+      <p>Baseline: ₩1,500 avg Seoul ride, ₩3,000 new physical card cost, free outbound AREX All-Stop drop-off at ICN T1/T2 (saves ₩4,450). Inbound AREX &amp; red Shinbundang Line excluded.</p>
+    </div>
+    <div class="hub-table-wrap">
+      <table class="hub-table lookup-tbl">
+        <caption>Seoul Climate Card Tourist Pass Break-Even &amp; Savings Matrix<span>Savings column assumes 4 city rides/day + 1 outbound ICN AREX trip vs. pure T-money</span></caption>
+        <thead>
+          <tr><th>Pass Duration</th><th>Pass Fare (+New Card)</th><th>City-Only Break-Even</th><th>With Outbound AREX</th><th>Savings (4 Rides/d + Out)</th><th>Live Tool</th></tr>
+        </thead>
+        <tbody>
+${buildPassTrs(true)}
+        </tbody>
+      </table>
+    </div>
+  </section>`,
+    rulesHeading: 'Two Travel Traps to Avoid at Incheon Airport & Seoul Subway',
+    rules: [
+      {
+        title: 'Do NOT Check Bags Before Customs If Refund ≥ ₩75,000',
+        items: [
+          '<strong>Customs Inspection Trigger:</strong> Any single receipt or combined claim reaching ₩75,000+ in refund (~₩1.05M+ spend) requires showing unused goods to 3F Airport Customs BEFORE checking luggage.',
+          '<strong>Combine Basket Items:</strong> Two separate ₩12,000 receipts earn ₩0, whereas one combined ₩24,000 receipt earns ₩1,000.',
+        ],
+      },
+      {
+        title: 'Climate Card Calendar-Day & Outbound-Only AREX Rules',
+        items: [
+          '<strong>Inbound T-money, Outbound Climate Card:</strong> You cannot tap into ICN Airport with a Climate Card (pay ₩4,450 via T-money), yet tapping out at ICN T1/T2 on your departure AREX All-Stop train is ₩0.',
+          '<strong>Calendar Days (Not 24h):</strong> Activating a 3-Day pass at 9 PM uses Day 1 immediately—use T-money on a late-night arrival and activate your pass the next morning.',
+        ],
+      },
+    ],
+    faqHeading: 'Korea Tourist VAT Tax Refund & Seoul Climate Card FAQ',
+    faqs: [
+      {
+        q: 'Why is a Korea tourist VAT refund 5%–7% instead of 10%?',
+        aText: 'Korean retail prices include 10% VAT inside the sticker price, meaning VAT is 10/110 (9.09%) before refund operator fees (~1.8–3 percentage points) and fixed bracket rounding.',
+        aHtml: 'Sticker prices already include VAT, so nominal VAT starts at <strong>9.09% (10/110)</strong> before refund agency commission (~1.8–3pp) and fixed step brackets.',
+      },
+      {
+        q: 'How many rides make the 3-Day Seoul Climate Card Tourist Pass worth it?',
+        aText: `Including the ₩3,000 card fee (₩13,000 total), you need ${p3.beNoArexNew} city rides (3/day) without airport travel, or just ${p3.beOutArexNew} city rides (2/day) if you also use it for your outbound AREX All-Stop trip to Incheon Airport.`,
+        aHtml: `With the ₩3,000 card cost (₩13,000 total), break-even is <strong>${p3.beNoArexNew} city rides (3/day)</strong> city-only, or just <strong>${p3.beOutArexNew} city rides (2/day)</strong> when you include your free outbound AREX drop-off at ICN.`,
+      },
+    ],
+    footNoteHtml: `<strong>Verification &amp; Disclaimer (Updated ${MODIFIED_DATE}):</strong> Reflects official 2026 South Korea Tourist VAT Tax Refund brackets and Seoul Metropolitan Government Climate Card Tourist Pass fares.`,
+    crossLinks: [
+      { href: 'korea-tax-refund.html', label: 'Korea Tourist VAT Tax Refund Calculator' },
+      { href: 'korea-transit-pass.html', label: 'Seoul Climate Card vs. T-money Calculator' },
+      { href: 'korea-esim-exchange.html', label: 'Korea Airport FX, ATM & eSIM Calculator' },
+      { href: 'hub-korea-travel.html', label: 'Korea Inbound Travel Playbook' },
+    ],
+  });
+
+  return [
+    { path: path.join(ROOT, 'table-korea-travel-vat-pass.html'), html: koHtml },
+    { path: path.join(ROOT, 'en/table-korea-travel-vat-pass.html'), html: enHtml },
+  ];
+}
+
+/* ============================================================================
+ * 11. WRITE ALL 16 PAGES (UTF-8 NO BOM) + SANITY VALIDATION
  * ============================================================================ */
 
 const outputs = [
@@ -1826,6 +3066,10 @@ const outputs = [
   ...buildSoleVsCorpTables(),
   ...buildHomeAcqTaxTables(),
   ...buildLlmFinOpsTables(),
+  ...buildGiftTaxTables(),
+  ...buildDepositInterestTables(),
+  ...buildExpatTaxVisaTables(),
+  ...buildKoreaTravelTables(),
 ];
 
 for (const out of outputs) {
