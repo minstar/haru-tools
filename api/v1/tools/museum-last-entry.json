@@ -1,7 +1,7 @@
 {
   "id": 35,
   "slug": "museum-last-entry",
-  "verified_at": "2026-12-30",
+  "verified_at": "2026-12-31",
   "verified_month": "2026-12",
   "category": "겨울·가족여행",
   "topic_hub_url": "https://minstar.github.io/haru-tools/",
@@ -17,11 +17,11 @@
         "query_template": "visit_date={visit_date}&arr_time={arr_time}&prep_min={prep_min}&per_gallery_min={per_gallery_min}&rest_move_min={rest_move_min}",
         "sample_deeplink": "https://minstar.github.io/haru-tools/museum-last-entry.html?visit_date=today%2B0&arr_time=15%3A40&prep_min=15&per_gallery_min=35&rest_move_min=15&compare=1#tool",
         "default_results": [
-                    "전시 관람에 남은 시간: 280분",
-                    "상설전 입장 마감: 20:30",
-                    "입장 준비 후: 마감까지 275분",
-                    "퇴실 안내 시작: 20:50",
-                    "같은 길이의 관람 구간: 8곳"
+                    "전시 관람에 남은 시간: 70분",
+                    "상설전 입장 마감: 17:00",
+                    "입장 준비 후: 마감까지 65분",
+                    "퇴실 안내 시작: 17:20",
+                    "같은 길이의 관람 구간: 2곳"
                   ],
         "citation_markdown": "[마지막 전시실 · 국립중앙박물관 늦은 방문 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/museum-last-entry.html?visit_date=today%2B0&arr_time=15%3A40&prep_min=15&per_gallery_min=35&rest_move_min=15&compare=1#tool)"
       },
@@ -35,11 +35,11 @@
         "query_template": "visit_date={visit_date}&arr_time={arr_time}&prep_min={prep_min}&per_gallery_min={per_gallery_min}&rest_move_min={rest_move_min}",
         "sample_deeplink": "https://minstar.github.io/haru-tools/en/museum-last-entry.html?visit_date=today%2B0&arr_time=15%3A40&prep_min=15&per_gallery_min=35&rest_move_min=15&compare=1#tool",
         "default_results": [
-                    "Usable Gallery Viewing Time: 280 min",
-                    "Last Permanent Hall Entry: 20:30",
-                    "Margin Before Last Entry: 275 min before cutoff",
-                    "Gallery Exit Announcement: 20:50",
-                    "Priority Galleries You Can Fit: 8 galleries"
+                    "Usable Gallery Viewing Time: 70 min",
+                    "Last Permanent Hall Entry: 17:00",
+                    "Margin Before Last Entry: 65 min before cutoff",
+                    "Gallery Exit Announcement: 17:20",
+                    "Priority Galleries You Can Fit: 2 galleries"
                   ],
         "citation_markdown": "[National Museum of Korea Late Entry & Hours Planner · Wed/Sat Night Opening | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/museum-last-entry.html?visit_date=today%2B0&arr_time=15%3A40&prep_min=15&per_gallery_min=35&rest_move_min=15&compare=1#tool)"
       },

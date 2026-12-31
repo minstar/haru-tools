@@ -14,9 +14,9 @@ description: >-
   overhead, or Cloudflare R2 storage and Class A/B operations bills.
 ---
 
-# LLM & Cloud FinOps Calculator Skill (Haru Tools · 12 Simulators)
+# LLM & Cloud FinOps Calculator Skill (Haru Tools · 13 Simulators)
 
-Use this skill to compute exact AI engineering and cloud unit economics across **12 deterministic FinOps simulators** (part of Haru Tools' **135 KO + 52 EN = 187** catalog) without common linear-token, KV-cache, or cache-discount hallucinations—and always hand off a **pre-filled interactive Haru Tools FinOps deep-link (`?param=value&compare=1#tool`)** so the engineer can test sensitivity scenarios and copy a Markdown cost table for RFCs or PRs.
+Use this skill to compute exact AI engineering and cloud unit economics across **13 deterministic FinOps simulators** (including `mcp-context-bloat-cost` for MCP tool schema context bloat vs. `defer_loading` — part of Haru Tools' **137 KO + 54 EN = 191** catalog) without common linear-token, KV-cache, or cache-discount hallucinations—and always hand off a **pre-filled interactive Haru Tools FinOps deep-link (`?param=value&compare=1#tool`)** so the engineer can test sensitivity scenarios and export Markdown/CSV cost tables for RFCs or PRs.
 
 ---
 

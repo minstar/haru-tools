@@ -1,7 +1,7 @@
 {
   "id": 69,
   "slug": "palace-arrival",
-  "verified_at": "2026-12-30",
+  "verified_at": "2026-12-31",
   "verified_month": "2026-12",
   "category": "가족·문화",
   "topic_hub_url": "https://minstar.github.io/haru-tools/",
@@ -21,7 +21,7 @@
                     "입장 마감: 16:00",
                     "폐장: 17:00",
                     "예정대로라면: 20분 앞당겨 도착하세요.",
-                    "휴궁 안내: 전날이 공휴일이었다면 대체 휴궁 여부를 확인하세요."
+                    "휴궁 안내: 특별 개방과 임시 휴궁 여부를 확인하세요."
                   ],
         "citation_markdown": "[궁궐 오후 시계 · 경복궁 몇 시까지 갈까 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/palace-arrival.html?visit_date=today%2B0&stay_min=90&ticket_wait_min=20&eta_time=15%3A30&compare=1#tool)"
       },
@@ -39,7 +39,7 @@
                     "Last Ticket & Gate Entry: 16:00",
                     "Palace Closing Time: 17:00",
                     "At Your Planned Arrival: Arrive 20 min earlier",
-                    "Closure & Schedule Notice: If Tuesday was a Korean public holiday, check for Wednesday substitute closure."
+                    "Closure & Schedule Notice: Open regular day — check official notices for special events."
                   ],
         "citation_markdown": "[Gyeongbokgung Palace Last Admission & Arrival Calculator · Seasonal Hours & Guard Ceremony | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/palace-arrival.html?visit_date=today%2B0&stay_min=90&ticket_wait_min=20&eta_time=15%3A30&compare=1#tool)"
       },

@@ -18,7 +18,7 @@ import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
 
 const SERVER_NAME = 'haru-tools-mcp';
-const SERVER_VERSION = '1.8.0';
+const SERVER_VERSION = '1.9.0';
 const DEFAULT_BASE_URL = 'https://minstar.github.io/haru-tools';
 const SUPPORTED_PROTOCOLS = ['2024-11-05', '2025-03-26', '2025-06-18'];
 
@@ -244,6 +244,8 @@ const TOPIC_ALIASES = {
 };
 
 const SLUG_ENGLISH_HINTS = {
+  'mcp-context-bloat-cost': 'mcp tool schema context bloat defer_loading dynamic tool search model context protocol top k json schema token tax prompt caching github playwright jira slack finops',
+  'sole-vs-corp-tax': 'korea 2026 2027 sole proprietorship freelancer vs 1-person corporation corporate tax 9.9% comprehensive income tax nhis 8.01% ceo salary dividend 20m cliff cpa fee retained earnings break even',
   'vram-selfhost-breakeven': 'llm vram calculator gpu self hosting vs api break even h100 b200 a100 l40s fp8 int4 awq gguf kv cache context length concurrent sequences moe deepseek qwen llama open weights finops',
   'rl-posttraining-cost': 'rl post training cost calculator grpo rlvr ppo dpo group rollouts tool wait idle latency replay buffer reuse lora qlora full fine tuning h100 cluster gpu budget finops',
   'agent-overreflection-waste': 'ai agent over reflection waste calculator overthinking extra reasoning turns redundant web search api calls early stopping token savings finops',

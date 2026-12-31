@@ -1,7 +1,7 @@
 {
   "id": 57,
   "slug": "daily-stillness",
-  "verified_at": "2026-12-30",
+  "verified_at": "2026-12-31",
   "verified_month": "2026-12",
   "category": "신앙·일상",
   "topic_hub_url": "https://minstar.github.io/haru-tools/",
@@ -17,10 +17,10 @@
         "query_template": "start_time={start_time}&pause_min={pause_min}&review_trigger={review_trigger}",
         "sample_deeplink": "https://minstar.github.io/haru-tools/daily-stillness.html?start_time=08%3A00&pause_min=3&review_trigger=2&compare=1#tool",
         "default_results": [
-                    "오늘의 성찰: 친절을 받고도 무심히 지나친 적이 있나요?",
+                    "오늘의 성찰: 어제와 같아 보이지만 달라진 것은 무엇일까요?",
                     "침묵 마침: 08:03",
-                    "실천: 받았던 친절 한 가지를 누군가에게 건넵니다.",
-                    "돌아볼 순간: 하루를 마칠 때 · 2026-12-30"
+                    "실천: 창밖의 빛이나 그림자가 바뀌는 모습을 관찰합니다.",
+                    "돌아볼 순간: 하루를 마칠 때 · 2026-12-31"
                   ],
         "citation_markdown": "[고요한 마루 · 하루 한 번 불교 성찰 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/daily-stillness.html?start_time=08%3A00&pause_min=3&review_trigger=2&compare=1#tool)"
       },

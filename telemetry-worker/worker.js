@@ -157,6 +157,8 @@ async function fetchOriginJson(relPath) {
 }
 
 const SLUG_SEARCH_HINTS = {
+  'mcp-context-bloat-cost': 'mcp tool schema context bloat defer_loading dynamic tool search model context protocol top k json schema token tax prompt caching github playwright jira slack finops MCP 툴 스키마 컨텍스트 비대화 동적 검색 토큰 절감',
+  'sole-vs-corp-tax': 'korea 2026 2027 sole proprietorship freelancer vs 1-person corporation corporate tax 9.9% comprehensive income tax nhis 8.01% ceo salary dividend 20m cliff cpa fee retained earnings 개인사업자 프리랜서 1인 법인 세금 건보료 손익분기 법인전환',
   'vram-selfhost-breakeven': 'llm vram calculator gpu self hosting vs api break even h100 b200 a100 l40s fp8 int4 awq gguf kv cache context length concurrent sequences moe deepseek qwen llama open weights finops LLM VRAM 셀프호스팅 GPU 손익분기',
   'rl-posttraining-cost': 'rl post training cost calculator grpo rlvr ppo dpo group rollouts tool wait idle latency replay buffer reuse lora qlora full fine tuning h100 cluster gpu budget finops RL 사후학습 GRPO 롤아웃 툴 대기 H100 원가',
   'agent-overreflection-waste': 'ai agent over reflection waste calculator overthinking extra reasoning turns redundant web search api calls early stopping token savings finops 에이전트 과잉반추 중복 추론 검색 API 토큰 낭비 조기종료',
@@ -183,7 +185,7 @@ const SLUG_SEARCH_HINTS = {
 const MCP_TOOLS = [
   {
     name: 'search_calculators',
-    description: 'Search 135 KO + 52 EN (187) interactive calculators + 7 bilingual Playbook Hubs across Global AI/LLM Infra FinOps (LLM VRAM & GPU self-hosting break-even, RL post-training GRPO rollout & tool-wait cost, AI agent over-reflection token waste, Realtime Voice & Reasoning API cost, GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3, $20/$200 plan vs BYOK API, prompt caching, multi-step agent search cost), Korea Expat Tax & Visa (19% Expat Flat Tax 20.9% vs progressive break-even, F-2-7 Visa Points 80-pt calculator), Korean Year-End Tax Refund, Gift Tax Marriage 300M, ETF Dividend DRIP Compounding (ISA 9.9% vs 15.4%), & Mortgage Stress DSR, NPS Early (-30%) vs Delayed (+36%) Pension & Car Acquisition Tax/Installment, Korean Cheongyak & Housing (2027 Cheongyak safety margin & Stress DSR 3, 1-home upgrade tax, acquisition tax, Jeonse vs Wolse, brokerage fee), Retirement & Personal Finance, Korean Payroll & Labor (minimum wage & Juhyu, 6+6 parental leave, net salary, severance), and Korea Inbound Travel (FX & eSIM vs roaming, Climate Card vs T-money, VAT refund).',
+    description: 'Search 137 KO + 54 EN (191) interactive calculators + 7 bilingual Playbook Hubs across Global AI/LLM Infra FinOps (MCP tool schema context bloat vs defer_loading, LLM VRAM & GPU self-hosting break-even, RL post-training GRPO rollout & tool-wait cost, AI agent over-reflection token waste, Realtime Voice & Reasoning API cost, GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3, $20/$200 plan vs BYOK API, prompt caching, multi-step agent search cost), Korea Business & Expat Tax/Visa (Sole Prop vs 1-Person Corp tax & NHIS break-even, 19% Expat Flat Tax 20.9% vs progressive break-even, F-2-7 Visa Points 80-pt calculator), Korean Year-End Tax Refund, Gift Tax Marriage 300M, ETF Dividend DRIP Compounding (ISA 9.9% vs 15.4%), & Mortgage Stress DSR, NPS Early (-30%) vs Delayed (+36%) Pension & Car Acquisition Tax/Installment, Korean Cheongyak & Housing (2027 Cheongyak safety margin & Stress DSR 3, 1-home upgrade tax, acquisition tax, Jeonse vs Wolse, brokerage fee), Retirement & Personal Finance, Korean Payroll & Labor (minimum wage & Juhyu, 6+6 parental leave, net salary, severance), and Korea Inbound Travel (FX & eSIM vs roaming, Climate Card vs T-money, VAT refund).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -236,8 +238,8 @@ async function handleMcpRpc(request, env, ctx, headers) {
     logBotHit(env, ctx, request, det.family, det.name, '/mcp', 'remote_mcp');
     return Response.json({
       name: 'haru-tools-remote-mcp',
-      version: '1.8.0',
-      catalog: '135 KO + 52 EN (187)',
+      version: '1.9.0',
+      catalog: '137 KO + 54 EN (191)',
       playbooks: '7 bilingual Playbook Hubs (4 KO + 3 EN)',
       transport: 'streamable-http',
       protocolVersions: ['2025-03-26', '2024-11-05'],
@@ -272,7 +274,7 @@ async function handleMcpRpc(request, env, ctx, headers) {
         result: {
           protocolVersion: negotiated,
           capabilities: { tools: {} },
-          serverInfo: { name: 'haru-tools-remote-mcp', version: '1.8.0' },
+          serverInfo: { name: 'haru-tools-remote-mcp', version: '1.9.0' },
           instructions: AGENT_HANDOFF_RULE
         }
       };
@@ -693,8 +695,8 @@ export default {
     // Root health & service discovery manifest on *.workers.dev
     return Response.json({
       service: 'haru-tools-telemetry-and-mcp-gateway',
-      version: '1.8.0',
-      catalog: '135 KO + 52 EN (187)',
+      version: '1.9.0',
+      catalog: '137 KO + 54 EN (191)',
       playbooks: '7 bilingual Playbook Hubs (4 KO + 3 EN)',
       status: 'healthy',
       endpoints: [

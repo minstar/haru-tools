@@ -1,7 +1,7 @@
 {
   "id": 51,
   "slug": "gospel-question",
-  "verified_at": "2026-12-30",
+  "verified_at": "2026-12-31",
   "verified_month": "2026-12",
   "category": "신앙·일상",
   "topic_hub_url": "https://minstar.github.io/haru-tools/",
@@ -17,9 +17,9 @@
         "query_template": "place={place}&review_time={review_time}",
         "sample_deeplink": "https://minstar.github.io/haru-tools/gospel-question.html?place=0&review_time=20%3A30&compare=1#tool",
         "default_results": [
-                    "묵상 질문: 어떤 부탁을 듣게 되었나요?",
-                    "한국 날짜: 2026-12-30",
-                    "실천 한 줄: 집에서 도움을 건네기 전에 필요한 것을 물어보기",
+                    "묵상 질문: 누가 자기 몫을 내어 주었나요?",
+                    "한국 날짜: 2026-12-31",
+                    "실천 한 줄: 집에서 일상에서 번거로운 일 하나를 대신 맡기",
                     "다시 읽기: 20:30에 실천 전후의 마음을 한 단어씩 떠올려 보세요."
                   ],
         "citation_markdown": "[복음 한 걸음 · 오늘 복음 한 질문 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/gospel-question.html?place=0&review_time=20%3A30&compare=1#tool)"

@@ -12,6 +12,11 @@ footer{border-top:1px solid var(--line);padding:26px 0 35px;font-size:.88rem;col
 .trend-strip .tr-badge{font-size:.75rem;font-weight:800;color:#fff;background:#ae461e;padding:3px 9px;border-radius:99px;white-space:nowrap}
 .trend-strip a{display:inline-flex;align-items:center;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:#fafaf7;font-size:.82rem;font-weight:700;color:var(--fg)}
 .trend-strip a:hover{border-color:var(--blue);background:#edf5f2;color:var(--blue)}
+.recent-strip{margin:10px auto 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 14px;border-radius:13px;background:#fff;border:1px solid var(--line)}
+.recent-strip .rc-badge{font-size:.74rem;font-weight:800;color:#fff;background:var(--blue);padding:3px 9px;border-radius:99px;white-space:nowrap}
+.recent-strip a{display:inline-flex;align-items:center;padding:4px 11px;border-radius:99px;border:1px solid var(--line);background:#f7f9fc;font-size:.81rem;font-weight:680;color:var(--fg)}
+.recent-strip a:hover{border-color:var(--blue);background:#edf2ff;color:var(--blue)}
+.recent-strip .rc-clear{margin-left:auto;font-size:.76rem;font-weight:650;color:var(--sub);text-decoration:underline;text-underline-offset:3px}
 .hub-strip{padding:24px 0 4px}.hub-strip h2{font-size:1.05rem;margin-bottom:12px;color:var(--fg);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.hub-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}.hub-card{display:flex;flex-direction:column;justify-content:space-between;padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;transition:border-color .15s,box-shadow .15s}.hub-card:hover{border-color:var(--blue);box-shadow:0 6px 18px #18325a0d}.hub-card small{font-size:.73rem;font-weight:750;color:var(--blue);letter-spacing:.02em;margin-bottom:5px}.hub-card strong{font-size:.96rem;line-height:1.35;margin-bottom:6px;letter-spacing:-.03em}.hub-card span{font-size:.8rem;color:var(--sub);line-height:1.45}
 .flagship-spot{margin:24px auto 8px;padding:clamp(18px,2.4vw,26px);border-radius:18px;border:1.5px solid var(--blue);background:linear-gradient(135deg,#ffffff 0%,#f2f7f5 100%);box-shadow:0 10px 28px #13534c12}
 .flagship-spot .fs-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}

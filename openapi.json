@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
          "title": "Haru Tools (하루도구) Deep-Link Handoff & Static JSON API",
-         "description": "서버 비용 없는 정적 URL 쿼리 기반 계산기·시뮬레이터(135 KO + 52 EN + 7 Bilingual Playbooks) 및 /api/v1/* JSON 규격입니다. AI 에이전트가 사용자의 조건에 맞는 실행 링크(&compare=1#tool)를 조합할 때 참조합니다.",
+         "description": "서버 비용 없는 정적 URL 쿼리 기반 계산기·시뮬레이터(137 KO + 54 EN + 7 Bilingual Playbooks) 및 /api/v1/* JSON 규격입니다. AI 에이전트가 사용자의 조건에 맞는 실행 링크(&compare=1#tool)를 조합할 때 참조합니다.",
          "version": "1.8.0"
        },
   "servers": [
@@ -19,7 +19,7 @@
          "/": {
               "get": {
                     "operationId": "searchHaruToolsDirectory",
-                    "summary": "하루도구 전체 계산기·시뮬레이터 디렉터리 검색 (135 KO / 52 EN)",
+                    "summary": "하루도구 전체 계산기·시뮬레이터 디렉터리 검색 (137 KO / 54 EN)",
                     "parameters": [
                               {
                                 "name": "q",
@@ -48,7 +48,7 @@
          "/api/v1/index.json": {
                        "get": {
                              "operationId": "getHaruToolsCatalogIndex",
-                             "summary": "Retrieve full machine-readable catalog of 135 Korean and 52 English calculators",
+                             "summary": "Retrieve full machine-readable catalog of 137 Korean and 54 English calculators",
                              "responses": {
                                       "200": {
                                             "description": "JSON catalog with parameter keys, sample deep-links, and baseline summaries"
@@ -12425,6 +12425,210 @@
                                               }
                                         }
                                }
-                         }
+                         },
+         "/mcp-context-bloat-cost.html": {
+                            "get": {
+                                  "operationId": "open_mcp_context_bloat_cost",
+                                  "summary": "MCP 스키마 토큰·동적 검색 원가 · MCP 툴 JSON 스키마 컨텍스트 비대화 vs Top-K 지연 로딩 절감",
+                                  "description": "MCP 서버 6개(툴 84개 · 툴당 320토큰)를 매 턴 전체 주입하면 턴당 26,880토큰이 시스템 프롬프트에 고정 소모되어 월 15,000세션(캐시 55% · $3/1M) 기준 월 $5,189가 들지만, 동적 툴 검색(Top-5 · defer_loading)을 쓰면 2,200토큰(-91.8%)으로 줄어 월 $4,497(연 $53,968)를 절감합니다. — 사용자 조건이 미리 채워진 인터랙티브 시뮬레이터 링크를 생성합니다.",
+                                  "parameters": [
+                                           {
+                                             "name": "monthly_sessions",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "월간 에이전트 실행 세션 수 (세션/월)",
+                                             "schema": {
+                                                     "type": "number",
+                                                     "default": "15000"
+                                                   }
+                                           },
+                                           {
+                                             "name": "turns_per_session",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "세션당 평균 모델 호출 턴 수 (턴)",
+                                             "schema": {
+                                                     "type": "number",
+                                                     "default": "8"
+                                                   }
+                                           },
+                                           {
+                                             "name": "mcp_servers",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "연결된 MCP 서버 개수 (서버)",
+                                             "schema": {
+                                                     "type": "number",
+                                                     "default": "6"
+                                                   }
+                                           },
+                                           {
+                                             "name": "tools_per_server",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "서버당 평균 노출 툴 개수 (개)",
+                                             "schema": {
+                                                     "type": "number",
+                                                     "default": "14"
+                                                   }
+                                           },
+                                           {
+                                             "name": "tokens_per_tool",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "툴 1개당 평균 JSON 스키마 크기 (tok)",
+                                             "schema": {
+                                                     "type": "number",
+                                                     "default": "320"
+                                                   }
+                                           },
+                                           {
+                                             "name": "active_top_k",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "동적 검색(defer_loading) 시 활성 Top-K 툴 수 (개)",
+                                             "schema": {
+                                                     "type": "number",
+                                                     "default": "5"
+                                                   }
+                                           },
+                                           {
+                                             "name": "cache_hit_pct",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "프롬프트 캐싱 적중률 (Cache Hit) (%)",
+                                             "schema": {
+                                                     "type": "number",
+                                                     "default": "55"
+                                                   }
+                                           },
+                                           {
+                                             "name": "in_rate_1m",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "베이스 모델 입력 토큰 단가 (1M 기준) ($/1M)",
+                                             "schema": {
+                                                     "type": "number",
+                                                     "default": "3"
+                                                   }
+                                           },
+                                           {
+                                             "name": "compare",
+                                             "in": "query",
+                                             "required": false,
+                                             "description": "1 입력 시 기본 예시와 변경 폭 자동 비교",
+                                             "schema": {
+                                                     "type": "integer",
+                                                     "enum": [
+                                                           0,
+                                                           1
+                                                         ]
+                                                   }
+                                           }
+                                         ],
+                                  "responses": {
+                                           "200": {
+                                                 "description": "전달된 조건으로 즉시 계산된 인터랙티브 웹 도구 화면"
+                                               }
+                                         }
+                                }
+                          },
+         "/sole-vs-corp-tax.html": {
+                         "get": {
+                               "operationId": "open_sole_vs_corp_tax",
+                               "summary": "개인사업자 vs 1인 법인 손익분기 · 종소세·지역건보 8.01% vs 법인세 9.9%·대표급여·배당 2천만 절벽",
+                               "description": "연 순이익 1.5억 원 전업 사업자(대표 급여 6,000만·배당 30%·기장료 연 300만)는 개인사업자 총부담(종소세·건보·연금) 5,110만 원 대비 1인 법인 총부담(법인세·근로세·배당세·4대보험·기장료)이 2,926만 원으로 연 2,183만 원(42.7%) 절세되며 연 500만+ 실질 전환 권장선은 순이익 8,400만 원입니다. — 사용자 조건이 미리 채워진 인터랙티브 시뮬레이터 링크를 생성합니다.",
+                               "parameters": [
+                                        {
+                                          "name": "annual_net_profit",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "연간 순이익 (매출 − 경비, 대표 급여 차감 전) (원)",
+                                          "schema": {
+                                                  "type": "number",
+                                                  "default": "150000000"
+                                                }
+                                        },
+                                        {
+                                          "name": "ceo_salary_yr",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "1인 법인 대표이사 연봉 (세전) (원)",
+                                          "schema": {
+                                                  "type": "number",
+                                                  "default": "60000000"
+                                                }
+                                        },
+                                        {
+                                          "name": "dividend_payout_pct",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "법인 세후이익 중 주주 배당 비율 (%)",
+                                          "schema": {
+                                                  "type": "number",
+                                                  "default": "30"
+                                                }
+                                        },
+                                        {
+                                          "name": "personal_deduction_krw",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "인적공제·노란우산 등 소득공제 합계 (원)",
+                                          "schema": {
+                                                  "type": "number",
+                                                  "default": "3000000"
+                                                }
+                                        },
+                                        {
+                                          "name": "corp_cpa_fee_yr",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "법인 추가 세무 기장·조정료 (개인 대비 증분) (원/년)",
+                                          "schema": {
+                                                  "type": "number",
+                                                  "default": "3000000"
+                                                }
+                                        },
+                                        {
+                                          "name": "biz_tax_credit_pct",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "창업중소기업·중소기업 특별세액감면율 (%)",
+                                          "schema": {
+                                                  "type": "number",
+                                                  "default": "0"
+                                                }
+                                        },
+                                        {
+                                          "name": "sole_nhis_mode",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "개인사업자 건강보험·국민연금 가입 유형 [선택: 0=전업 개인사업자·프리랜서 (지역가입자 건보 8.01% + 연금 9% 전액), 1=직장인 겸업 부업 (보수외소득 2,000만 초과분만 건보 8.01% · 연금 제외)]",
+                                          "schema": {
+                                                  "type": "string",
+                                                  "default": "0"
+                                                }
+                                        },
+                                        {
+                                          "name": "compare",
+                                          "in": "query",
+                                          "required": false,
+                                          "description": "1 입력 시 기본 예시와 변경 폭 자동 비교",
+                                          "schema": {
+                                                  "type": "integer",
+                                                  "enum": [
+                                                        0,
+                                                        1
+                                                      ]
+                                                }
+                                        }
+                                      ],
+                               "responses": {
+                                        "200": {
+                                              "description": "전달된 조건으로 즉시 계산된 인터랙티브 웹 도구 화면"
+                                            }
+                                      }
+                             }
+                       }
        }
 }

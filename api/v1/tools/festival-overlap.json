@@ -1,7 +1,7 @@
 {
   "id": 28,
   "slug": "festival-overlap",
-  "verified_at": "2026-12-30",
+  "verified_at": "2026-12-31",
   "verified_month": "2026-12",
   "category": "겨울·가족여행",
   "topic_hub_url": "https://minstar.github.io/haru-tools/",
@@ -17,9 +17,9 @@
         "query_template": "break_start={break_start}&break_days={break_days}&fest_a_start={fest_a_start}&fest_a_days={fest_a_days}&fest_b_start={fest_b_start}&fest_b_days={fest_b_days}&visit_a_min={visit_a_min}&transfer_min={transfer_min}&visit_b_min={visit_b_min}&day_budget_min={day_budget_min}",
         "sample_deeplink": "https://minstar.github.io/haru-tools/festival-overlap.html?break_start=today%2B0&break_days=14&fest_a_start=today%2B0&fest_a_days=5&fest_b_start=today%2B0&fest_b_days=3&visit_a_min=90&transfer_min=45&visit_b_min=80&day_budget_min=240&compare=1#tool",
         "default_results": [
-                    "공통 날짜: 2026-12-30 ~ 2027-01-01 · 3일",
-                    "A와 방학: 2026-12-30 ~ 2027-01-03 · 5일",
-                    "B와 방학: 2026-12-30 ~ 2027-01-01 · 3일",
+                    "공통 날짜: 2026-12-31 ~ 2027-01-02 · 3일",
+                    "A와 방학: 2026-12-31 ~ 2027-01-04 · 5일",
+                    "B와 방학: 2026-12-31 ~ 2027-01-02 · 3일",
                     "두 축제와 이동: 215분",
                     "같은 날 방문: 25분 여유 · 개장 시각 확인"
                   ],

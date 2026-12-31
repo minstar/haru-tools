@@ -13,7 +13,7 @@ $scratch = Join-Path $root ".scratch"
 
 $cfg = Get-Content (Join-Path $root "site.config.json") -Raw -Encoding UTF8 | ConvertFrom-Json
 $baseUrl = $cfg.baseUrl.TrimEnd('/')
-$todayStr = "2026-12-30"
+$todayStr = "2026-12-31"
 $verifiedKo = "기준 검증 · 2026. 12."
 $verifiedEn = "Verified · Dec 2026"
 $adsenseMetaTag = ""
@@ -684,8 +684,8 @@ if ($idxHtml -match '<a href="en/">EN \(\d+\)</a>') {
 $hubStripHtml = @"
 <section class="wrap hub-strip" aria-label="주제별 의사결정 플레이북"><div class="row"><h2>연령·주제별 심화 플레이북 · Global Calculators</h2><span class="small">기준 검증 · 2026. 12.</span></div><div class="hub-grid">
 <a class="hub-card" href="hub-housing-living.html"><small>30·40대 주거·청약 16선</small><strong>청약·갈아타기·취득세·전월세</strong><span>2027 청약 안전마진, 상급지 갈아타기, 복비</span></a>
-<a class="hub-card" href="hub-finance-tax.html"><small>금융·연말정산·증여·ETF 25선</small><strong>연말정산·증여·ETF·은퇴 건보료</strong><span>카드 25% 환급, 외국인 19% 단일세율, 증여 3억, DSR 40%</span></a>
-<a class="hub-card" href="hub-ai-finops.html"><small>AI·클라우드 12선</small><strong>LLM·VRAM·RL·구독vsAPI 허브</strong><span>`$200 구독 vs BYOK API, VRAM 셀프호스팅, RL·음성/추론</span></a>
+<a class="hub-card" href="hub-finance-tax.html"><small>금융·연말정산·법인·ETF 26선</small><strong>연말정산·1인 법인·증여·은퇴 건보료</strong><span>개인 vs 1인 법인, 카드 25% 환급, 외국인 19% 단일세율, 증여 3억</span></a>
+<a class="hub-card" href="hub-ai-finops.html"><small>AI·클라우드 13선</small><strong>MCP·VRAM·RL·구독vsAPI 허브</strong><span>`$200 구독 vs BYOK API, MCP 스키마 토큰, VRAM 셀프호스팅, RL</span></a>
 <a class="hub-card" href="hub-korea-travel.html"><small>방한·국내 여행 11선</small><strong>환전·eSIM·기후동행·면세 허브</strong><span>트래블카드·명동 환전, 관광권, 부가세 환급표</span></a>
 <a class="hub-card" href="en/" hreflang="en"><small>ENGLISH · $totalEnCount TOOLS</small><strong>AI FinOps, Travel &amp; Living</strong><span>Interactive English calculators &amp; 3 EN playbooks</span></a>
 </div></section>

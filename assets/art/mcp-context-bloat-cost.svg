@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="MCP tool schema context bloat (84 tools, 26.9K tokens/turn) vs dynamic tool search top-5 retrieval (2.2K tokens/turn, 91.8% savings) illustration">
+  <rect x="18" y="22" width="348" height="296" rx="26" fill="#eeeaff" opacity="0.88"/>
+  <circle cx="88" cy="84" r="46" fill="#dcd3ff" opacity="0.72"/>
+  <circle cx="302" cy="250" r="50" fill="#d9f4ec" opacity="0.68"/>
+  <path d="M40 94h304M40 168h304M40 242h304" stroke="#5335b2" stroke-width="1" opacity="0.12"/>
+
+  <!-- Left Card: Eager Full-Schema MCP Context Bloat -->
+  <g transform="translate(34, 40)">
+    <rect x="0" y="0" width="160" height="252" rx="16" fill="#1b1538" stroke="#1b1538" stroke-width="2.2"/>
+    <rect x="12" y="12" width="90" height="19" rx="6" fill="#c94a38"/>
+    <text x="57" y="25" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="800">EAGER 84 TOOLS</text>
+    <text x="148" y="25" text-anchor="end" fill="#ffd78c" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="800">6 MCP</text>
+
+    <!-- Stacked JSON Schema Blocks -->
+    <rect x="14" y="42" width="132" height="22" rx="5" fill="#5335b2"/>
+    <text x="22" y="56" fill="#fbfaff" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="700">GitHub (22 schemas)</text>
+    <rect x="14" y="69" width="132" height="22" rx="5" fill="#6b4bc4"/>
+    <text x="22" y="83" fill="#fbfaff" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="700">Slack + Linear (18)</text>
+    <rect x="14" y="96" width="132" height="22" rx="5" fill="#825fd4"/>
+    <text x="22" y="110" fill="#fbfaff" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="700">Browser + DB (24)</text>
+    <rect x="14" y="123" width="132" height="22" rx="5" fill="#c94a38"/>
+    <text x="22" y="137" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="800">Sentry + Docs (20)</text>
+
+    <!-- Bloat Gauge -->
+    <rect x="14" y="156" width="132" height="38" rx="8" fill="#2c2257" stroke="#f7b955" stroke-width="1.2"/>
+    <text x="22" y="172" fill="#ffd78c" font-family="ui-monospace,Consolas,monospace" font-size="7.6" font-weight="700">EVERY TURN OVERHEAD</text>
+    <text x="22" y="187" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="800">26,880 tok</text>
+    <text x="139" y="187" text-anchor="end" fill="#ff9e8e" font-family="ui-monospace,Consolas,monospace" font-size="8.5" font-weight="800">13.4%</text>
+
+    <rect x="14" y="202" width="132" height="38" rx="8" fill="#3a1f36"/>
+    <text x="22" y="217" fill="#ffb8ac" font-family="ui-monospace,Consolas,monospace" font-size="7.6" font-weight="700">MONTHLY INPUT BILL</text>
+    <text x="80" y="233" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="11.2" font-weight="800">$5,540 / mo</text>
+  </g>
+
+  <!-- Right Card: Dynamic Tool Search (defer_loading) -->
+  <g transform="translate(206, 40)">
+    <rect x="0" y="0" width="144" height="252" rx="16" fill="#fbfaff" stroke="#1b1538" stroke-width="2.2"/>
+    <rect x="0" y="0" width="144" height="36" rx="16" fill="#14684f" stroke="#1b1538" stroke-width="2.2"/>
+    <rect x="1" y="20" width="142" height="16" fill="#14684f"/>
+    <line x1="0" y1="36" x2="144" y2="36" stroke="#1b1538" stroke-width="2"/>
+    <text x="72" y="23" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="9.2" font-weight="800">TOOL SEARCH TOP-5</text>
+
+    <!-- Lean Router + Top-5 -->
+    <rect x="14" y="50" width="116" height="26" rx="7" fill="#eeeaff" stroke="#5335b2" stroke-width="1.3"/>
+    <text x="22" y="66" fill="#1b1538" font-family="ui-monospace,Consolas,monospace" font-size="8.2" font-weight="800">Router Index</text>
+    <text x="122" y="66" text-anchor="end" fill="#5335b2" font-family="ui-monospace,Consolas,monospace" font-size="8.4" font-weight="800">600t</text>
+
+    <rect x="14" y="84" width="116" height="34" rx="7" fill="#e2f4ed" stroke="#14684f" stroke-width="1.5"/>
+    <text x="22" y="99" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="8.4" font-weight="800">Top-5 Active</text>
+    <text x="22" y="112" fill="#2d4c43" font-family="ui-monospace,Consolas,monospace" font-size="7.4" font-weight="700">defer_loading: true</text>
+    <text x="122" y="105" text-anchor="end" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="9.2" font-weight="800">1.6Kt</text>
+
+    <!-- Bar Comparison -->
+    <text x="14" y="140" fill="#1b1538" font-family="ui-monospace,Consolas,monospace" font-size="7.6" font-weight="700">TOKENS / TURN</text>
+    <rect x="14" y="146" width="116" height="10" rx="5" fill="#e6e2f5"/>
+    <rect x="14" y="146" width="116" height="10" rx="5" fill="#c94a38"/>
+    <rect x="14" y="162" width="116" height="10" rx="5" fill="#e6e2f5"/>
+    <rect x="14" y="162" width="14" height="10" rx="5" fill="#14684f"/>
+    <text x="34" y="170" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="800">2,200 tok (-91.8%)</text>
+
+    <rect x="14" y="182" width="116" height="24" rx="7" fill="#e2f4ed" stroke="#14684f" stroke-width="1.2"/>
+    <text x="22" y="197" fill="#1b1538" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="800">LAZY COST</text>
+    <text x="122" y="197" text-anchor="end" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="9.2" font-weight="800">$453/m</text>
+
+    <rect x="14" y="212" width="116" height="28" rx="8" fill="#14684f" stroke="#1b1538" stroke-width="1.7"/>
+    <text x="72" y="230" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="800">SAVE $5,087/MO</text>
+  </g>
+
+  <line x1="32" y1="304" x2="352" y2="304" stroke="#1b1538" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

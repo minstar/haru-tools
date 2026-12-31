@@ -1,7 +1,7 @@
 {
   "id": 53,
   "slug": "gospel-reading-plan",
-  "verified_at": "2026-12-30",
+  "verified_at": "2026-12-31",
   "verified_month": "2026-12",
   "category": "신앙·일상",
   "topic_hub_url": "https://minstar.github.io/haru-tools/",
@@ -17,10 +17,10 @@
         "query_template": "gospel_book={gospel_book}&start_chapter={start_chapter}&chapters_per_day={chapters_per_day}&start_date={start_date}&day_filter={day_filter}",
         "sample_deeplink": "https://minstar.github.io/haru-tools/gospel-reading-plan.html?gospel_book=1&start_chapter=1&chapters_per_day=2&start_date=today%2B0&day_filter=0&compare=1#tool",
         "default_results": [
-                    "마지막 읽는 날: 2027-01-06",
+                    "마지막 읽는 날: 2027-01-07",
                     "남은 분량: 16장 · 총 8회",
-                    "첫 7일: 12/30 1~2장 · 12/31 3~4장 · 01/01 5~6장 · 01/02 7~8장 · 01/03 9~10장 · 01/04 11~12장 · 01/05 13~14장",
-                    "시작 범위: 2026-12-30 1~2장"
+                    "첫 7일: 12/31 1~2장 · 01/01 3~4장 · 01/02 5~6장 · 01/03 7~8장 · 01/04 9~10장 · 01/05 11~12장 · 01/06 13~14장",
+                    "시작 범위: 2026-12-31 1~2장"
                   ],
         "citation_markdown": "[복음서 책갈피 · 네 복음서 읽기표 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/gospel-reading-plan.html?gospel_book=1&start_chapter=1&chapters_per_day=2&start_date=today%2B0&day_filter=0&compare=1#tool)"
       },

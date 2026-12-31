@@ -15,6 +15,8 @@ const I18N=IS_EN?{
   copiedDeepLink:'Copied deep-link with your current inputs.',
   copyMdBtn:'Copy Markdown',copyMdTitle:'Copy a Markdown table with a re-calculable source deep-link for blogs, GitHub, or Notion',
   copiedMd:'Copied Markdown table with source link.',
+  csvBtn:'Export CSV',csvTitle:'Download inputs and computed results as an Excel-ready UTF-8 CSV with deep-link',
+  toastCsv:'Downloaded CSV scenario report.',
   mdColItem:'Metric',mdColVal:'Result',mdFooterPrefix:'Calculated with Haru Tools — Live interactive scenario: ',
   deepLinkState:'Pre-filled via link',presetSuffix:' · Preset',myCond:'My inputs',initPreset:'Default',
   checkState:'Check inputs',checkDetail:'Review input values',
@@ -38,6 +40,8 @@ const I18N=IS_EN?{
   copiedDeepLink:'현재 입력 조건이 담긴 링크를 복사했습니다.',
   copyMdBtn:'표 복사(MD)',copyMdTitle:'블로그·노션·GitHub에 바로 붙여넣을 수 있는 마크다운 결과표와 조건 재계산 링크를 복사합니다',
   copiedMd:'마크다운 표와 조건 링크를 복사했습니다.',
+  csvBtn:'CSV 저장',csvTitle:'현재 입력 조건과 계산 결과를 엑셀에서 바로 열리는 UTF-8 CSV 파일로 저장합니다',
+  toastCsv:'계산 결과 CSV 파일을 저장했습니다.',
   mdColItem:'항목',mdColVal:'계산 결과',mdFooterPrefix:'계산 출처 및 조건 바꿔 다시 계산하기: ',
   deepLinkState:'링크 맞춤 조건',presetSuffix:' · 예시',myCond:'내 조건',initPreset:'처음 예시',
   checkState:'입력 점검',checkDetail:'조건을 확인해 주세요',
@@ -572,6 +576,24 @@ function buildMarkdownReport(fields,resultPairs){
  return lines.join('\n');
 }
 
+function buildCsvReport(fields,resultPairs){
+ const title=(document.title||$('h1')?.textContent||'Haru Tools').trim();
+ const url=buildDeepLinkUrl(fields);
+ const deepUrl=url+(url.includes('?')?'&compare=1#tool':'#tool');
+ const q=s=>'"'+String(s??'').replace(/"/g,'""').replace(/\r?\n/g,' ')+'"';
+ const out=[[IS_EN?'Section':'구분',IS_EN?'Item':'항목',IS_EN?'Value':'값']];
+ out.push([IS_EN?'Report':'리포트',IS_EN?'Calculator':'계산기',title]);
+ out.push([IS_EN?'Report':'리포트',IS_EN?'Live Deep-Link':'조건 재계산 링크',deepUrl]);
+ fields.forEach((f,i)=>{
+   const lbl=(f.closest('label')?.childNodes[0]?.textContent||f.dataset.param||('f'+i)).trim();
+   const unit=f.parentElement?.querySelector('small')?.textContent?.trim()||'';
+   const val=f.tagName==='SELECT'?(f.options[f.selectedIndex]?.textContent||f.value).trim():(f.value+(unit?' '+unit:''));
+   out.push([IS_EN?'Input':'입력 조건',lbl,val]);
+ });
+ for(const [k,val] of resultPairs){out.push([IS_EN?'Result':'계산 결과',k,val]);}
+ return '\uFEFF'+out.map(r=>r.map(q).join(',')).join('\r\n')+'\r\n';
+}
+
 function applyFieldQueryValue(field,rawVal){
  if(rawVal===null||rawVal===undefined||rawVal==='')return false;
  const val=String(rawVal).trim();
@@ -719,12 +741,13 @@ const NEXT_CHAINS={
   {slug:'eval-budget',en:true,ko:'RL 사후학습 검증용 LLM-as-a-Judge 반복 평가 예산',enTxt:'Estimate Post-Training LLM-as-a-Judge Benchmark Eval Budget',map:()=>({})}
  ],
  133:[
+  {slug:'mcp-context-bloat-cost',en:true,ko:'MCP 툴 스키마 컨텍스트 비대화 vs 동적 툴 검색 토큰 절감',enTxt:'Audit MCP Tool Schema Context Bloat vs. Dynamic Tool Search',map:()=>({})},
   {slug:'agent-search-cost',en:true,ko:'멀티스텝 검색 에이전트 누적 O(N²) 토큰·검색 API 장부',enTxt:'Model Full Multi-Step ReAct Agent Token & Search Cost',map:()=>({})},
   {slug:'prompt-cache-cost',en:true,ko:'반복 컨텍스트 프롬프트 캐싱 TTL·배치 50% 절감 손익분기',enTxt:'Cut Repeated Turn Spend with Prompt Caching & 50% Batch',map:()=>({})},
-  {slug:'voice-reasoning-cost',en:true,ko:'음성 Realtime API & 숨은 추론 Thinking 토큰 배율 원가',enTxt:'Audit Voice Realtime & Hidden Reasoning Thinking Token Tax',map:()=>({})},
   {slug:'vram-selfhost-breakeven',en:true,ko:'고빈도 에이전트 트래픽 GPU 셀프호스팅 vs API 손익분기',enTxt:'Check GPU Self-Hosting vs. API Break-Even for Heavy Agent Traffic',map:()=>({})}
  ],
  134:[
+  {slug:'sole-vs-corp-tax',en:true,ko:'개인사업자·프리랜서 vs 1인 법인 세금·건보료 손익분기',enTxt:'Compare Korea Sole Prop vs. 1-Person Corporation Tax & NHIS',map:(v,fs)=>{const s=Number((fs||[]).find(f=>f.dataset.param==='base_salary_krw')?.value??v(0));return s>0?{annual_net_profit:s}:{};}},
   {slug:'year-end-tax-refund',en:true,ko:'일반 누진세율 선택 시 연말정산 카드 25%·IRP 환급액 계산',enTxt:'Estimate Korea Year-End Tax Refund Under Progressive Rates',map:(v,fs)=>{const s=Number((fs||[]).find(f=>f.dataset.param==='base_salary_krw')?.value??v(0));return s>0?{annual_salary:s}:{};}},
   {slug:'salary-net-pay',en:true,ko:'이 연봉의 4대보험·간이세액 월 실수령액 명세서',enTxt:'Check Monthly Net Take-Home Pay & 4-Insurances Breakdown',map:(v,fs)=>{const s=Number((fs||[]).find(f=>f.dataset.param==='base_salary_krw')?.value??v(0));return s>0?{annual_salary:s}:{};}},
   {slug:'korea-f27-visa-points',en:true,ko:'이 연봉 기준 한국 F-2-7 점수제 거주비자(80점) 점수 점검',enTxt:'Score Korea F-2-7 Resident Visa Points with This Annual Income',map:(v,fs)=>{const s=Number((fs||[]).find(f=>f.dataset.param==='base_salary_krw')?.value??v(0));return s>0?{annual_income_m:Math.round(s/1000000)}:{};}}
@@ -734,6 +757,23 @@ const NEXT_CHAINS={
   {slug:'salary-net-pay',en:true,ko:'이 연소득의 한국 4대보험·월 실수령액 명세서 확인',enTxt:'Check Korea Monthly Net Salary & 4-Insurances at This Income',map:(v,fs)=>{const incM=Number((fs||[]).find(f=>f.dataset.param==='annual_income_m')?.value??v(2));return incM>0?{annual_salary:incM*1000000}:{};}},
   {slug:'cheongyak-home-board',en:true,ko:'거주비자 취득 후 2027 청약 매수한도·DSR 자금 보드 점검',enTxt:'Check 2027 Korea Housing Affordability & Stress DSR Board',map:(v,fs)=>{const incM=Number((fs||[]).find(f=>f.dataset.param==='annual_income_m')?.value??v(2));return incM>0?{annual_income:incM*1000000}:{};}}
  ],
+ 136:[
+  {slug:'prompt-cache-cost',en:true,ko:'MCP 스키마 프리픽스 프롬프트 캐싱 90% 할인·배치 손익분기',enTxt:'Model Prompt Caching 90% Read Discount & Batch Break-Even',map:()=>({})},
+  {slug:'agent-search-cost',en:true,ko:'멀티스텝 검색 에이전트 누적 O(N²) 토큰·검색 API 장부',enTxt:'Model Full Multi-Step ReAct Agent Token & Search Cost',map:()=>({})},
+  {slug:'agent-overreflection-waste',en:true,ko:'에이전트 과잉반추(Over-reflection) 중복 턴 토큰 낭비 정산',enTxt:'Audit AI Agent Over-Reflection Token & Search Waste',map:()=>({})},
+  {slug:'ai-plan-vs-api',en:true,ko:'$20/$200 AI 월 정액 구독 vs 캐싱 BYOK API 손익분기',enTxt:'Compare $20/$200 Flat AI Plan vs. Cached BYOK API',map:()=>({})}
+ ],
+ 137:[
+  {slug:'freelance-tax-reserve',en:false,ko:'프리랜서 3.3% 사업소득 vs 8.8% 기타소득 5월 종소세 예비비',enTxt:'Freelance 3.3% vs 8.8% May Income Tax Reserve',map:(v)=>({gross_pay:v(0)})},
+  {slug:'salary-net-pay',en:true,ko:'설정한 대표이사 연봉의 4대보험·간이세액 월 실수령액 명세서',enTxt:'Check Monthly Net Take-Home Pay on This CEO Salary',map:(v)=>({annual_salary:v(1)})},
+  {slug:'expat-flat-tax-breakeven',en:true,ko:'외국인 근로자·임원 19% 단일세율 vs 누진세율 손익분기 비교',enTxt:'Compare Korea Expat 19% Flat Tax vs. Progressive Rates',map:(v)=>({base_salary_krw:v(1)})},
+  {slug:'year-end-tax-refund',en:true,ko:'대표이사 근로소득 연말정산 카드 25%·IRP 세액공제 환급액',enTxt:'Estimate Year-End Tax Refund on CEO Earned Income',map:(v)=>({annual_salary:v(1)})}
+ ],
+ 106:[
+  {slug:'sole-vs-corp-tax',en:true,ko:'개인사업자·프리랜서 vs 1인 법인 세금·건보료 손익분기 비교',enTxt:'Compare Sole Prop vs. 1-Person Corporation Tax & NHIS',map:(v)=>({annual_net_profit:Math.round(v(1)*(1-v(2)/100))})},
+  {slug:'salary-net-pay',en:true,ko:'법인 전환 시 대표이사 급여 4대보험·월 실수령액 명세서',enTxt:'Check Monthly Net Salary & 4-Insurances Breakdown',map:()=>({})},
+  {slug:'year-end-tax-refund',en:true,ko:'연말정산 카드 25%·부양가족 공제 환급액 계산',enTxt:'Calculate Korea Year-End Tax Refund & Card 25% Rule',map:()=>({})}
+ ],
  130:[
   {slug:'isa-tax-compare',en:true,ko:'중개형 ISA 9.9% 손익통산·비과세 절세액 비교',enTxt:'Compare Brokerage ISA 9.9% Tax-Loss Netting',map:()=>({})},
   {slug:'pension-irp-tax',en:true,ko:'연금저축·IRP 16.5% 세액공제 환급액 계산',enTxt:'Calculate Pension / IRP 16.5% Tax Credit Refund',map:()=>({})},
@@ -741,6 +781,7 @@ const NEXT_CHAINS={
  ],
  109:[
   {slug:'year-end-tax-refund',en:true,ko:'이 연봉으로 연말정산 카드 25% 환급액 계산',enTxt:'Check Korea Year-End Tax Refund with this salary',map:v=>({annual_salary:v(0)})},
+  {slug:'sole-vs-corp-tax',en:true,ko:'개인사업자·프리랜서 vs 1인 법인 세금·건보료 손익분기',enTxt:'Compare Korea Sole Prop vs. 1-Person Corp Tax & NHIS',map:v=>({annual_net_profit:v(0)})},
   {slug:'expat-flat-tax-breakeven',en:true,ko:'외국인 근로자 19% 단일세율 vs 누진세율 손익분기',enTxt:'Check Korea Expat 19% Flat Tax vs. Progressive Break-Even',map:v=>({base_salary_krw:v(0)})},
   {slug:'korea-f27-visa-points',en:true,ko:'이 연봉 기준 F-2-7 점수제 거주비자(80점) 점수 계산',enTxt:'Score Korea F-2-7 Resident Visa Points with this salary',map:v=>({annual_income_m:Math.round(v(0)/1000000)})},
   {slug:'mortgage-dsr-schedule',en:true,ko:'이 소득으로 주담대 DSR 40% 한도·월 상환액',enTxt:'Check Mortgage Stress DSR 40% limit with this income',map:v=>({annual_income:v(0)})}
@@ -809,20 +850,19 @@ const NEXT_CHAINS={
   {slug:'ai-plan-vs-api',en:true,ko:'$20/$200 AI 월 구독 vs 캐싱 BYOK API 손익분기',enTxt:'Compare $20/$200 Flat Plan vs. Cached BYOK API',map:()=>({})},
   {slug:'agent-search-cost',en:true,ko:'멀티스텝 검색 에이전트 누적 토큰·API 원가',enTxt:'Model multi-step ReAct agent & search API cost',map:()=>({})}
  ],
- 101:[
-  {slug:'ai-plan-vs-api',en:true,ko:'캐싱 적용 후 $20/$200 구독 vs BYOK API 비교',enTxt:'Compare cached BYOK API vs. $20/$200 flat plan',map:()=>({})},
-  {slug:'llm-budget',en:true,ko:'GPT-4.1·Claude·Gemini 모델별 월간 토큰 예산',enTxt:'Compare GPT-4.1, Claude & Gemini monthly API bills',map:()=>({})}
- ],
  117:[
+  {slug:'mcp-context-bloat-cost',en:true,ko:'MCP 툴 스키마 컨텍스트 비대화 vs 동적 툴 검색 토큰 절감',enTxt:'Audit MCP Tool Schema Context Bloat vs. Dynamic Tool Search',map:()=>({})},
   {slug:'prompt-cache-cost',en:true,ko:'프롬프트 캐시 적중률별 API 절감액 검증',enTxt:'Verify exact prompt caching TTL break-even rate',map:()=>({})},
   {slug:'agent-search-cost',en:true,ko:'멀티스텝 코딩·검색 에이전트 1회 실행 원가',enTxt:'Estimate multi-step agent loop token & search cost',map:()=>({})}
  ],
  101:[
+  {slug:'mcp-context-bloat-cost',en:true,ko:'MCP 툴 스키마 컨텍스트 비대화 vs 동적 툴 검색 토큰 절감',enTxt:'Audit MCP Tool Schema Context Bloat vs. Dynamic Tool Search',map:()=>({})},
   {slug:'agent-overreflection-waste',en:true,ko:'에이전트 과잉반추(Over-reflection) 중복 턴 토큰 낭비 정산',enTxt:'Audit AI Agent Over-Reflection Token & Search Waste',map:()=>({})},
   {slug:'agent-search-cost',en:true,ko:'멀티스텝 검색 에이전트 누적 토큰·검색 API 원가',enTxt:'Model Multi-Step ReAct Agent Token & Search Cost',map:()=>({})},
   {slug:'vram-selfhost-breakeven',en:true,ko:'고빈도 트래픽 LLM VRAM·GPU 셀프호스팅 vs API 손익분기',enTxt:'Compare GPU Self-Hosting vs. Commercial API Break-Even',map:()=>({})}
  ],
  102:[
+  {slug:'mcp-context-bloat-cost',en:true,ko:'MCP 툴 스키마 컨텍스트 비대화 vs 동적 툴 검색 토큰 절감',enTxt:'Audit MCP Tool Schema Context Bloat vs. Dynamic Tool Search',map:()=>({})},
   {slug:'agent-overreflection-waste',en:true,ko:'정답 확정 후 과잉반추(Over-reflection) 중복 턴·검색 낭비',enTxt:'Audit Post-Confirmation Over-Reflection Token & Search Waste',map:()=>({})},
   {slug:'llm-budget',en:true,ko:'베이스 모델별 월간 LLM API 토큰 예산 비교',enTxt:'Compare base LLM API monthly token budgets',map:()=>({})},
   {slug:'ai-plan-vs-api',en:true,ko:'$200 월 정액 구독 vs BYOK API 손익분기점',enTxt:'Compare $200 flat subscription vs. BYOK API',map:()=>({})}
@@ -961,6 +1001,77 @@ function enhance(config) {
    };
    actionsBox.append(mdBtn);
  }
+ if(actionsBox && !$('#exportCsv')){
+   const csvBtn=make('button',I18N.csvBtn,'pill');
+   csvBtn.id='exportCsv';csvBtn.type='button';csvBtn.title=I18N.csvTitle;
+   csvBtn.onclick=()=>{
+     const slug=(location.pathname.split('/').pop()||'haru-tool').replace(/\.html$/,'');
+     download(buildCsvReport(fields,content()),slug+'-haru.csv','text/csv;charset=utf-8');
+     say(I18N.toastCsv);
+     trackEvent('export_csv',{tool_id:id,lang:IS_EN?'en':'ko'});
+     emitHaruBeacon('export_csv',{tool_id:id});
+   };
+   actionsBox.append(csvBtn);
+ }
+
+ /* Auto-synced interactive range sliders on numeric inputs (1-drag live scenario tuning) */
+ const sliderPairs=[];
+ fields.forEach(f=>{
+   const fieldBox=f.closest('.field'), ctrl=f.closest('.control');
+   if(f.type!=='number'||!fieldBox||!ctrl||fieldBox.classList.contains('enhanced')||fieldBox.querySelector('.haru-slider'))return;
+   const defVal=Number(f.value);
+   const rawMin=f.min!==''?Number(f.min):0;
+   const rawMax=f.max!==''?Number(f.max):NaN;
+   if(!Number.isFinite(defVal)||defVal<0)return;
+   if(Number.isFinite(rawMax)&&rawMax<=rawMin)return;
+   const sMin=Number.isFinite(rawMin)?rawMin:0;
+   let sMax=Number.isFinite(rawMax)?rawMax:Math.max(defVal*4,sMin+100);
+   if(defVal===0 && sMax>10000)sMax=Math.min(sMax,sMin+10000000);
+   else if(defVal>0 && sMax>Math.max(defVal*5,1000))sMax=Math.min(sMax,Math.ceil(defVal*4));
+   const span=sMax-sMin;
+   if(!(span>0))return;
+   const rawStep=(f.step&&f.step!=='any')?Number(f.step):NaN;
+   let sStep;
+   if(Number.isFinite(rawStep)&&rawStep>0&&(span/rawStep)<=400){sStep=rawStep;}
+   else{
+     const mag=Math.pow(10,Math.floor(Math.log10(span/100)));
+     const norm=(span/100)/mag;
+     sStep=(norm<1.5?1:norm<3.5?2:norm<7.5?5:10)*mag;
+     if(Number.isFinite(rawStep)&&rawStep>0)sStep=Math.max(rawStep,Math.round(sStep/rawStep)*rawStep);
+   }
+   const sl=document.createElement('input');
+   sl.type='range';sl.className='haru-slider';sl.tabIndex=-1;sl.setAttribute('aria-hidden','true');
+   sl.min=String(sMin);sl.max=String(sMax);sl.step=String(sStep);sl.value=String(defVal);
+   sl.oninput=()=>{f.value=sl.value;f.dispatchEvent(new Event('input',{bubbles:true}));};
+   ctrl.after(sl);
+   sliderPairs.push([f,sl]);
+ });
+ const syncSliders=()=>{
+   for(const [f,sl] of sliderPairs){
+     const cur=Number(f.value);
+     if(!Number.isFinite(cur))continue;
+     if(cur>Number(sl.max))sl.max=String(cur);
+     if(cur<Number(sl.min))sl.min=String(cur);
+     sl.value=String(cur);
+   }
+ };
+
+ /* Record recently used calculator locally (slug + title only, zero input PII) */
+ (function recordRecentTool(){
+   try{
+     const slug=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');
+     if(!slug||slug==='index')return;
+     const markTxt=($('header .mark')?.textContent||'').trim();
+     const h1Txt=($('h1')?.textContent||'').trim();
+     const title=(markTxt||h1Txt||slug).slice(0,48);
+     let list=[];
+     try{list=JSON.parse(get('recent_tools','[]'))||[];}catch{list=[];}
+     if(!Array.isArray(list))list=[];
+     list=list.filter(x=>x&&typeof x.slug==='string'&&x.slug!==slug);
+     list.unshift({slug,title,lang:IS_EN?'en':'ko',ts:Date.now()});
+     save('recent_tools',JSON.stringify(list.slice(0,6)));
+   }catch{}
+ })();
 
  const v=i=>Number(fields[i]?.value??0);
  mountLiveMarketBar();
@@ -1063,7 +1174,7 @@ function enhance(config) {
   const result=content(),ok=!!result.length&&!/확인할 항목|입력 확인|조건 확인|다시 입력|입력 오류|사용 방식 확인|시간표 다시 보기|날짜 확인|일자 확인|일정 확인|길이 확인|열차 시각 확인|시간 조정|Check input|Invalid|Review/i.test(result[0][0]);
   extras(ok,result);
   if(snap)snap.disabled=!ok;
-  for(const btn of [$('#copy'),$('#showcard'),$('#shareLink'),$('#copyMd')])if(btn)btn.disabled=!ok;
+  for(const btn of [$('#copy'),$('#showcard'),$('#shareLink'),$('#copyMd'),$('#exportCsv')])if(btn)btn.disabled=!ok;
   demoButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(sample===i)));
   if(ok){
    const n=result[focus]?focus:0;
@@ -1097,11 +1208,11 @@ function enhance(config) {
    if(i>0 && presets[i-1])for(const [k,val] of Object.entries(presets[i-1][1])){
     if(fields[k])fields[k].value=typeof val==='string'&&/^today([+-]\d+)?$/.test(val)?u.add(u.today,Number(val.slice(5)||0)):val;
    }
-   form.oninput();render()
+   syncSliders();form.oninput();render()
  }
  demoButtons.forEach((b,i)=>b.onclick=()=>choose(i));
- form.addEventListener('input',()=>{fromDeepLink=false;sample=-1;render()});
- if($('#reset'))$('#reset').addEventListener('click',()=>{fromDeepLink=false;sample=0;const banner=$('#deeplinkBanner');if(banner)banner.hidden=true;render()});
+ form.addEventListener('input',()=>{fromDeepLink=false;sample=-1;syncSliders();render()});
+ if($('#reset'))$('#reset').addEventListener('click',()=>{fromDeepLink=false;sample=0;const banner=$('#deeplinkBanner');if(banner)banner.hidden=true;syncSliders();render()});
  form.addEventListener('submit',render);
  render();
 
@@ -1127,6 +1238,7 @@ function enhance(config) {
    if(hydratedCount>0){
      sample=-1;
      fromDeepLink=true;
+     syncSliders();
      form.oninput();
      render();
      let banner=$('#deeplinkBanner');

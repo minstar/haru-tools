@@ -189,7 +189,10 @@ $copyFiles = @(
   @{ Rel = ".nojekyll"; ExactTrim = $false },
   @{ Rel = "a7f9c4e28b1d46e09c3a5f72e81b04d6.txt"; ExactTrim = $true },
   @{ Rel = ".well-known\mcp.json"; ExactTrim = $false },
-  @{ Rel = ".well-known\ai-plugin.json"; ExactTrim = $false }
+  @{ Rel = ".well-known\ai-plugin.json"; ExactTrim = $false },
+  @{ Rel = ".well-known\agent-card.json"; ExactTrim = $false },
+  @{ Rel = ".well-known\agent.json"; ExactTrim = $false },
+  @{ Rel = ".well-known\skills\index.json"; ExactTrim = $false }
 )
 
 foreach ($item in $copyFiles) {

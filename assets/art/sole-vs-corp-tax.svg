@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="Korea sole proprietorship progressive income tax and regional NHIS vs 1-person corporation 9.9% corporate tax and salary split break-even illustration">
+  <rect x="18" y="22" width="348" height="296" rx="26" fill="#e4f3ec" opacity="0.88"/>
+  <circle cx="84" cy="84" r="46" fill="#cbead9" opacity="0.72"/>
+  <circle cx="302" cy="248" r="50" fill="#d8e7ff" opacity="0.68"/>
+  <path d="M40 94h304M40 168h304M40 242h304" stroke="#14684f" stroke-width="1" opacity="0.12"/>
+
+  <!-- Left Card: Sole Proprietorship (개인사업자) -->
+  <g transform="translate(34, 40)">
+    <rect x="0" y="0" width="156" height="252" rx="16" fill="#102922" stroke="#102922" stroke-width="2.2"/>
+    <rect x="12" y="12" width="90" height="19" rx="6" fill="#c95b38"/>
+    <text x="57" y="25" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="8.6" font-weight="800">SOLE PROP</text>
+    <text x="144" y="25" text-anchor="end" fill="#ffd78c" font-family="ui-monospace,Consolas,monospace" font-size="8.6" font-weight="800">1.5억/YR</text>
+
+    <rect x="14" y="44" width="128" height="44" rx="8" fill="#1d4237" stroke="#c95b38" stroke-width="1.3"/>
+    <text x="22" y="61" fill="#ffd78c" font-family="ui-monospace,Consolas,monospace" font-size="7.8" font-weight="700">INCOME TAX (6~45%)</text>
+    <text x="22" y="79" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="11.5" font-weight="800">35% BRACKET</text>
+
+    <rect x="14" y="98" width="128" height="42" rx="8" fill="#1d4237" stroke="#f7b955" stroke-width="1.2"/>
+    <text x="22" y="114" fill="#a8e6cf" font-family="ui-monospace,Consolas,monospace" font-size="7.6" font-weight="700">REGIONAL NHIS + NPS</text>
+    <text x="22" y="131" fill="#ffd78c" font-family="ui-monospace,Consolas,monospace" font-size="10.2" font-weight="800">8.01% + 9.0%</text>
+
+    <!-- Tax Bar -->
+    <rect x="14" y="152" width="128" height="88" rx="10" fill="#17352c"/>
+    <text x="22" y="170" fill="#cbead9" font-family="ui-monospace,Consolas,monospace" font-size="7.8" font-weight="700">TOTAL BURDEN</text>
+    <rect x="22" y="180" width="112" height="12" rx="6" fill="#2c5347"/>
+    <rect x="22" y="180" width="92" height="12" rx="6" fill="#e56b4d"/>
+    <text x="22" y="210" fill="#ffb8a6" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="800">~38.5% EFF</text>
+    <text x="22" y="228" fill="#a8e6cf" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="700">FULL INCOME TAXED</text>
+  </g>
+
+  <!-- Right Card: 1-Person Corporation (1인 법인) -->
+  <g transform="translate(204, 40)">
+    <rect x="0" y="0" width="146" height="252" rx="16" fill="#fbfefb" stroke="#102922" stroke-width="2.2"/>
+    <rect x="0" y="0" width="146" height="36" rx="16" fill="#14684f" stroke="#102922" stroke-width="2.2"/>
+    <rect x="1" y="20" width="144" height="16" fill="#14684f"/>
+    <line x1="0" y1="36" x2="146" y2="36" stroke="#102922" stroke-width="2"/>
+    <text x="73" y="23" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="9.2" font-weight="800">1-PERSON CORP</text>
+
+    <rect x="12" y="48" width="122" height="34" rx="7" fill="#e2f4ed" stroke="#14684f" stroke-width="1.3"/>
+    <text x="20" y="63" fill="#102922" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="800">CORP TAX &lt;=2억</text>
+    <text x="126" y="74" text-anchor="end" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="800">9.9%</text>
+
+    <rect x="12" y="90" width="122" height="34" rx="7" fill="#edf2ff" stroke="#1548c9" stroke-width="1.3"/>
+    <text x="20" y="105" fill="#102922" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="800">CEO SALARY</text>
+    <text x="126" y="116" text-anchor="end" fill="#1548c9" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="800">6,000만</text>
+
+    <rect x="12" y="132" width="122" height="34" rx="7" fill="#fff7e2" stroke="#c57f14" stroke-width="1.3"/>
+    <text x="20" y="147" fill="#102922" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="800">DIVIDEND &lt;=2천</text>
+    <text x="126" y="158" text-anchor="end" fill="#9a5c00" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="800">15.4%</text>
+
+    <rect x="12" y="176" width="122" height="28" rx="7" fill="#f3f6f4" stroke="#9db5ac" stroke-width="1.1"/>
+    <text x="20" y="194" fill="#355249" font-family="ui-monospace,Consolas,monospace" font-size="7.8" font-weight="700">CPA FEE: 300만/YR</text>
+
+    <rect x="12" y="212" width="122" height="28" rx="8" fill="#14684f" stroke="#102922" stroke-width="1.7"/>
+    <text x="73" y="230" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="9.2" font-weight="800">TAX + NHIS SAVED</text>
+  </g>
+
+  <line x1="32" y1="304" x2="352" y2="304" stroke="#102922" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI·클라우드 FinOps 설계 플레이북 · VRAM 셀프호스팅·RL 사후학습·에이전트 과잉반추·토큰·캐싱·GPU·R2 원가 가이드 12선 · 하루도구</title>
-<meta name="description" content="LLM VRAM·GPU 셀프호스팅 vs API 손익분기, RL 사후학습(GRPO) 원가, AI 에이전트 과잉반추(Over-reflection) 토큰 낭비, 음성 Realtime·추론, 프롬프트 캐싱 TTL·배치 50% 할인, RAG 임베딩·R2·평가·GPU 대여까지 12개 시뮬레이터로 4단계 점검하는 AI·클라우드 FinOps 의사결정 플레이북입니다.">
+<title>AI·클라우드 FinOps 설계 플레이북 · MCP 스키마 토큰·VRAM 셀프호스팅·RL 사후학습·에이전트 과잉반추·토큰·캐싱·GPU·R2 원가 가이드 13선 · 하루도구</title>
+<meta name="description" content="MCP 툴 스키마 컨텍스트 비대화 vs 동적 툴 검색(defer_loading), LLM VRAM·GPU 셀프호스팅 vs API 손익분기, RL 사후학습(GRPO) 원가, AI 에이전트 과잉반추(Over-reflection) 토큰 낭비, 음성 Realtime·추론, 프롬프트 캐싱 TTL·배치 50% 할인, RAG 임베딩·R2·평가·GPU 대여까지 13개 시뮬레이터로 4단계 점검하는 AI·클라우드 FinOps 의사결정 플레이북입니다.">
 <link rel="canonical" href="https://minstar.github.io/haru-tools/hub-ai-finops.html"><meta name="google-adsense-account" content="ca-pub-3115373189689319"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3115373189689319" crossorigin="anonymous"></script><link rel="alternate" hreflang="ko" href="https://minstar.github.io/haru-tools/hub-ai-finops.html"><link rel="alternate" hreflang="en" href="https://minstar.github.io/haru-tools/en/hub-ai-finops.html"><link rel="alternate" hreflang="x-default" href="https://minstar.github.io/haru-tools/en/hub-ai-finops.html">
 <meta name="theme-color" content="#4b32a8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta property="article:modified_time" content="2026-12-30">
-<meta property="og:title" content="AI·클라우드 FinOps 설계 플레이북 12선 · VRAM 셀프호스팅·RL 사후학습·에이전트 과잉반추·토큰·캐싱·GPU·R2 가이드">
+<meta property="article:modified_time" content="2026-12-31">
+<meta property="og:title" content="AI·클라우드 FinOps 설계 플레이북 13선 · MCP 스키마·VRAM 셀프호스팅·RL 사후학습·에이전트 과잉반추·토큰·캐싱·GPU·R2 가이드">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://minstar.github.io/haru-tools/hub-ai-finops.html">
@@ -29,7 +29,7 @@
       "name": "AI·클라우드 FinOps 설계 플레이북 12선 · VRAM 셀프호스팅·RL 사후학습·에이전트 과잉반추·토큰·캐싱·GPU·R2 가이드",
       "description": "LLM VRAM·GPU 셀프호스팅 손익분기, RL 사후학습(GRPO) 클러스터 원가, 에이전트 과잉반추 토큰 낭비, 음성 Realtime·추론, LLM API 7종 단가 비교, 프롬프트 캐싱·배치 50% 할인 손익분기점, 멀티스텝 검색 에이전트, RAG 임베딩·Cloudflare R2·벤치마크 평가·GPU 대여 예산 12종을 단계별로 설계하는 AI FinOps 플레이북입니다.",
       "inLanguage": "ko-KR",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "isPartOf": {
         "@type": "WebSite",
         "name": "하루도구 · Haru Tools",
@@ -42,8 +42,8 @@
     {
       "@type": "ItemList",
       "@id": "https://minstar.github.io/haru-tools/hub-ai-finops.html#tool-list",
-      "name": "AI·클라우드 FinOps 원가 시뮬레이터 12종",
-      "numberOfItems": 12,
+      "name": "AI·클라우드 FinOps 원가 시뮬레이터 13종",
+      "numberOfItems": 13,
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "itemListElement": [
         {
@@ -129,6 +129,13 @@
           "name": "AI 에이전트 과잉반추(Over-reflection) 중복 추론·검색 API 낭비 계산기",
           "description": "에이전트가 정답을 확정한 이후에도 불필요하게 반복 추론·재검색을 수행할 때 누적되는 월간 토큰 및 웹 검색 API 낭비액과 조기 종료(Early Stopping) 절감액을 정산합니다.",
           "url": "https://minstar.github.io/haru-tools/agent-overreflection-waste.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "MCP 툴 스키마 컨텍스트 비대화 vs 동적 툴 검색(defer_loading) 토큰 원가 계산기",
+          "description": "다중 MCP 서버 연결 시 매 턴 반복 과금되는 JSON 스키마 컨텍스트 세금과 동적 툴 검색(Top-K 지연 로딩) 전환 시 월간 절감액 및 툴 수 손익분기를 계산합니다.",
+          "url": "https://minstar.github.io/haru-tools/mcp-context-bloat-cost.html"
         }
       ]
     },
@@ -215,7 +222,7 @@
   </div>
 
   <section class="hub-hero" aria-labelledby="hub-title">
-    <div class="hub-kicker"><span>AI · CLOUD FINOPS PLAYBOOK</span> 12개 원가 시뮬레이터 통합 가이드</div>
+    <div class="hub-kicker"><span>AI · CLOUD FINOPS PLAYBOOK</span> 13개 원가 시뮬레이터 통합 가이드</div>
     <h1 id="hub-title">AI·클라우드 FinOps 설계 플레이북: VRAM 셀프호스팅·RL 사후학습·에이전트 과잉반추·토큰·캐싱·GPU·R2 가이드</h1>
     <p class="hub-lead">프로덕션 LLM 서비스의 월간 청구서는 단일 1M 토큰 단가표만으로 결정되지 않습니다. <strong>입·출력 토큰 가중치에 따른 베이스 모델 선별</strong>에서 출발해, <strong>프롬프트 캐싱 TTL·배치 50% 할인 손익분기</strong>, <strong>멀티스텝 검색 에이전트의 O(N²) 컨텍스트 누적 및 검색 API 수수료</strong>, 그리고 <strong>RAG 청크 재색인·R2 요청 올림 과금·CI 평가·GPU 셋업 유휴 비용</strong>까지 4단계 순서로 검증해야 실제 유닛 이코노믹스(Unit Economics)가 잡힙니다.</p>
 
@@ -244,7 +251,7 @@
 
     <nav class="hub-jumps" aria-label="플레이북 섹션 이동">
       <a class="jump-link accent" href="#playbook">1. 4단계 FinOps 의사결정 순서도</a>
-      <a class="jump-link" href="#matrix">2. 12대 도구 시나리오 &amp; 조건 딥링크 표</a>
+      <a class="jump-link" href="#matrix">2. 13대 도구 시나리오 &amp; 조건 딥링크 표</a>
       <a class="jump-link" href="#thresholds">3. 아키텍처별 원가 누수 체크리스트</a>
       <a class="jump-link" href="#faq">4. 복합 설계 FAQ</a>
       <a class="jump-link" href="en/hub-ai-finops.html" hreflang="en" lang="en">English Playbook (en/hub-ai-finops.html)</a>
@@ -298,6 +305,7 @@
         <p>툴 호출과 웹 검색을 N번 반복하는 에이전트는 1스텝에서 읽은 웹 스니펫(예: 2,200 토큰)을 2~N스텝마다 계속 재전송합니다. 스텝 수가 5회에서 10회로 두 배 늘면 누적 입력 토큰은 약 3.3배로 뛰며, 유료 검색·Grounding API 호출료가 건당 고정 원가로 쌓입니다.</p>
         <div class="step-threshold"><strong>판정 기준:</strong> 작업 1건당 목표 원가(예: $0.12 이하) 안에서 <strong>최대 스텝 수(Max Steps)</strong>와 스텝당 관찰 토큰 트렁케이션 상한을 정하고, 멀티턴 캐시 할인율(60~85%) 유무에 따른 예산 폭증을 점검합니다.</div>
         <div class="step-links">
+          <a class="tool-pill" href="mcp-context-bloat-cost.html">MCP 스키마 토큰 원가 &rarr;</a>
           <a class="tool-pill" href="agent-search-cost.html">에이전트 토큰 장부 열기 &rarr;</a>
           <a class="tool-pill" href="agent-overreflection-waste.html">에이전트 과잉반추 낭비 &rarr;</a>
           <a class="tool-pill" href="agent-search-cost.html?runs=10000&amp;steps=10&amp;sys_tokens=4000&amp;obs_tokens=3000&amp;step_out=600&amp;searches=6&amp;in_price=3&amp;out_price=15&amp;cache_hit=0&amp;search_fee=10&amp;compare=1#tool">10스텝 딥리서치 원가 점검</a>
@@ -327,13 +335,13 @@
   <section class="hub-section" id="matrix" aria-labelledby="sec-matrix">
     <div class="sec-head">
       <span class="sec-eyebrow">Master Scenario &amp; Deep-Link Matrix</span>
-      <h2 id="sec-matrix">AI·개발 원가 도구 12종 마스터 기준선 &amp; 원클릭 조건 딥링크 표</h2>
+      <h2 id="sec-matrix">AI·개발 원가 도구 13종 마스터 기준선 &amp; 원클릭 조건 딥링크 표</h2>
       <p>각 도구의 우측 딥링크(<code>&amp;compare=1#tool</code> 포함)를 클릭하면 기본 예시 결과와 실무 시나리오의 증감 폭이 브라우저에서 즉시 나란히 계산됩니다.</p>
     </div>
 
     <div class="hub-table-wrap">
       <table class="hub-table">
-        <caption>AI·클라우드 FinOps 시뮬레이터 12종 요약 및 파라미터 프리필 시나리오 <span>모든 계산은 서버 전송 없이 브라우저 로컬에서 실행됩니다</span></caption>
+        <caption>AI·클라우드 FinOps 시뮬레이터 13종 요약 및 파라미터 프리필 시나리오 <span>모든 계산은 서버 전송 없이 브라우저 로컬에서 실행됩니다</span></caption>
         <thead>
           <tr>
             <th scope="col" class="hub-tool-cell">도구 · 핵심 역할</th>
@@ -343,6 +351,20 @@
           </tr>
         </thead>
         <tbody>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="mcp-context-bloat-cost.html">MCP 스키마 토큰·동적 검색 원가</a>
+              <span class="tool-sub">다중 MCP JSON 스키마 컨텍스트 비대화 vs defer_loading Top-K</span>
+            </td>
+            <td class="hub-trap-cell">GitHub·Jira·Slack·Playwright 등 다수 MCP 서버의 툴 정의를 매 턴 전체 주입하며 캐시 적중에도 수천 달러의 컨텍스트 세금이 새는 구조 차단</td>
+            <td class="hub-bench-cell">6서버·84툴(26,880 tok/턴, 캐시 55%) 기준 전체 <span class="bench-num">$5,189/월</span> vs 동적 Top-5(2,200 tok) <span class="bench-num">$692/월 (-86.7% · 월 $4,497 절감)</span></td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="mcp-context-bloat-cost.html?monthly_sessions=30000&amp;turns_per_session=10&amp;mcp_servers=12&amp;tools_per_server=12&amp;tokens_per_tool=380&amp;active_top_k=6&amp;cache_hit_pct=40&amp;in_rate_1m=5&amp;compare=1#tool"><span>엔터프라이즈 12서버 · 144툴 ($5/1M)</span><code>compare=1</code></a>
+                <a class="dl-chip" href="mcp-context-bloat-cost.html?monthly_sessions=20000&amp;turns_per_session=15&amp;mcp_servers=5&amp;tools_per_server=8&amp;tokens_per_tool=300&amp;active_top_k=5&amp;cache_hit_pct=90&amp;in_rate_1m=3&amp;compare=1#tool"><span>초고캐시 90% 코딩 에이전트 · 40툴 비교</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
           <tr>
             <td class="hub-tool-cell">
               <a class="tool-name" href="vram-selfhost-breakeven.html">LLM VRAM·셀프호스팅 손익분기</a>

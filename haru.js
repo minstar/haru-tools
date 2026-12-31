@@ -61,6 +61,39 @@ if($('#cards')){
  if(location.hash.startsWith('#topic-')&&$('#category').options[Number(location.hash.slice(7))+1]){pick($('#category').options[Number(location.hash.slice(7))+1].value);$('#topics').scrollIntoView()}
  else if(location.hash==='#saved'){pick('star');$('#topics').scrollIntoView()}
  else {filter();if(qParam||catParam)$('#topics').scrollIntoView({block:'start'});}
+
+ /* Recently Used Calculators strip (localStorage only, zero PII) */
+ const renderRecentStrip=()=>{
+   const existing=$('#recentWrap');
+   if(existing)existing.remove();
+   const anchor=$('.trend-strip')?.closest('section');
+   if(!anchor)return;
+   let list=[];
+   try{list=JSON.parse(get('recent_tools','[]'))||[];}catch{list=[];}
+   if(!Array.isArray(list))return;
+   list=list.filter(it=>it&&typeof it.slug==='string'&&typeof it.title==='string'&&/^[a-z0-9-]+$/i.test(it.slug));
+   if(!list.length)return;
+   const isEnDir=(document.documentElement.lang||'ko').toLowerCase().startsWith('en');
+   const dirSlugs=new Set($$('#cards .card h3 a, #everydayCards .card h3 a').map(a=>(a.getAttribute('href')||'').replace(/\.html$/,'')));
+   const wrapSec=make('section','','wrap recent-wrap');
+   wrapSec.id='recentWrap';
+   wrapSec.setAttribute('aria-label',isEnDir?'Recently used calculators':'최근 사용한 계산기');
+   const strip=make('div','','recent-strip');
+   strip.append(make('span',isEnDir?'Recent':'최근 사용','rc-badge'));
+   list.slice(0,6).forEach(it=>{
+     const a=make('a',it.title);
+     a.href=dirSlugs.has(it.slug)?(it.slug+'.html'):(isEnDir?('../'+it.slug+'.html'):(it.slug+'.html'));
+     strip.append(a);
+   });
+   const clr=make('button',isEnDir?'Clear':'지우기','rc-clear');
+   clr.type='button';
+   clr.onclick=()=>{save('recent_tools','[]');wrapSec.remove();};
+   strip.append(clr);
+   wrapSec.append(strip);
+   anchor.after(wrapSec);
+ };
+ renderRecentStrip();
+ window.addEventListener('pageshow',renderRecentStrip);
 }
 
 /* Analytics, AI Agent Referrer Attribution, Beacon Telemetry & Directory AdSense Loader */

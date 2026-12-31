@@ -1,7 +1,7 @@
 {
   "id": 54,
   "slug": "quiet-morning",
-  "verified_at": "2026-12-30",
+  "verified_at": "2026-12-31",
   "verified_month": "2026-12",
   "category": "신앙·일상",
   "topic_hub_url": "https://minstar.github.io/haru-tools/",
@@ -17,12 +17,12 @@
         "query_template": "start_time={start_time}&focus_mode={focus_mode}&evening_time={evening_time}",
         "sample_deeplink": "https://minstar.github.io/haru-tools/quiet-morning.html?start_time=07%3A20&focus_mode=0&evening_time=21%3A00&compare=1#tool",
         "default_results": [
-                    "아침 질문: 내가 먼저 사과할 일이 있나요?",
+                    "아침 질문: 혼자 맡고 있는 일 중 함께 나눌 만한 것이 있나요?",
                     "읽기: 07:20부터 3분",
                     "생각하기: 07:23부터 1분",
                     "기도하기: 07:24부터 1분",
-                    "다시 볼 질문: 잘못을 인정할 때 어떤 어려움이 있었나요?",
-                    "돌아볼 때: 21:00 · 2026-12-30 묵상"
+                    "다시 볼 질문: 도움을 청하거나 받을 때 마음이 어땠나요?",
+                    "돌아볼 때: 21:00 · 2026-12-31 묵상"
                   ],
         "citation_markdown": "[아침 묵상 노트 · 아침 다섯 분 묵상 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/quiet-morning.html?start_time=07%3A20&focus_mode=0&evening_time=21%3A00&compare=1#tool)"
       },
