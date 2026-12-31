@@ -83,38 +83,54 @@ async function syncFxRates(prevFx) {
 async function syncLitellmPrices(prevModels) {
   const url = 'https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json';
   const raw = await fetchJson(url, 25000);
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
-    return prevModels;
+  const prevById = new Map();
+  if (Array.isArray(prevModels)) {
+    for (const m of prevModels) {
+      if (m && typeof m === 'object' && m.id) prevById.set(m.id, m);
+    }
   }
 
   const targets = [
-    ['gpt-4.1', 'GPT-4.1'],
-    ['gpt-4.1-mini', 'GPT-4.1 mini'],
-    ['claude-sonnet-4-20250514', 'Claude Sonnet 4'],
-    ['claude-3-5-haiku-20241022', 'Claude Haiku 3.5'],
-    ['gemini/gemini-2.5-pro', 'Gemini 2.5 Pro'],
-    ['gemini/gemini-2.5-flash', 'Gemini 2.5 Flash'],
-    ['deepseek/deepseek-chat', 'DeepSeek-V3'],
+    ['gpt-4.1', 'GPT-4.1', ['gpt-4.1', 'openai/gpt-4.1'], { input_usd_per_1m: 2.0, output_usd_per_1m: 8.0, cache_read_usd_per_1m: 0.5 }],
+    ['gpt-4.1-mini', 'GPT-4.1 mini', ['gpt-4.1-mini', 'openai/gpt-4.1-mini'], { input_usd_per_1m: 0.4, output_usd_per_1m: 1.6, cache_read_usd_per_1m: 0.1 }],
+    ['claude-sonnet-4-20250514', 'Claude Sonnet 4', ['claude-sonnet-4-20250514', 'anthropic/claude-sonnet-4-20250514', 'claude-sonnet-4-5', 'anthropic/claude-sonnet-4-5', 'claude-sonnet-4-0'], { input_usd_per_1m: 3.0, output_usd_per_1m: 15.0, cache_read_usd_per_1m: 0.3 }],
+    ['claude-3-5-haiku-20241022', 'Claude Haiku 3.5', ['claude-3-5-haiku-20241022', 'anthropic/claude-3-5-haiku-20241022', 'claude-3-5-haiku-latest', 'claude-haiku-4-5', 'anthropic/claude-haiku-4-5'], { input_usd_per_1m: 0.8, output_usd_per_1m: 4.0, cache_read_usd_per_1m: 0.08 }],
+    ['gemini/gemini-2.5-pro', 'Gemini 2.5 Pro', ['gemini/gemini-2.5-pro', 'gemini-2.5-pro'], { input_usd_per_1m: 1.25, output_usd_per_1m: 10.0, cache_read_usd_per_1m: 0.125 }],
+    ['gemini/gemini-2.5-flash', 'Gemini 2.5 Flash', ['gemini/gemini-2.5-flash', 'gemini-2.5-flash'], { input_usd_per_1m: 0.3, output_usd_per_1m: 2.5, cache_read_usd_per_1m: 0.03 }],
+    ['deepseek/deepseek-chat', 'DeepSeek-V3', ['deepseek/deepseek-chat', 'deepseek-chat'], { input_usd_per_1m: 0.28, output_usd_per_1m: 0.42, cache_read_usd_per_1m: 0.028 }],
   ];
 
   const found = [];
-  for (const [key, label] of targets) {
-    const entry = raw[key];
-    if (!entry || typeof entry !== 'object') continue;
-    const inTok = entry.input_cost_per_token;
-    const outTok = entry.output_cost_per_token;
-    if (typeof inTok === 'number' && typeof outTok === 'number') {
-      const cacheTok = typeof entry.cache_read_input_token_cost === 'number' ? entry.cache_read_input_token_cost : inTok;
+  const rawObj = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : null;
+  for (const [canonicalId, label, aliases, fallbackRates] of targets) {
+    let matchedEntry = null;
+    if (rawObj) {
+      for (const alias of aliases) {
+        const entry = rawObj[alias];
+        if (entry && typeof entry === 'object' && typeof entry.input_cost_per_token === 'number' && typeof entry.output_cost_per_token === 'number') {
+          matchedEntry = entry;
+          break;
+        }
+      }
+    }
+    if (matchedEntry) {
+      const inTok = matchedEntry.input_cost_per_token;
+      const outTok = matchedEntry.output_cost_per_token;
+      const cacheTok = typeof matchedEntry.cache_read_input_token_cost === 'number' ? matchedEntry.cache_read_input_token_cost : inTok;
       found.push({
-        id: key,
+        id: canonicalId,
         name: label,
         input_usd_per_1m: roundTo(inTok * 1_000_000, 4),
         output_usd_per_1m: roundTo(outTok * 1_000_000, 4),
         cache_read_usd_per_1m: roundTo(cacheTok * 1_000_000, 4),
       });
+    } else if (prevById.has(canonicalId)) {
+      found.push(prevById.get(canonicalId));
+    } else {
+      found.push({ id: canonicalId, name: label, ...fallbackRates });
     }
   }
-  return found.length >= 4 ? found : prevModels;
+  return found;
 }
 
 async function syncApplyHomeNotices(apiKey) {

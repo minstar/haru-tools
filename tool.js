@@ -27,7 +27,7 @@ const I18N=IS_EN?{
   toastBrief:'Copied 3-line summary with deep-link.',
   moreBtn:'Export · Widget ▾',
   homeBtn:'All Tools',homeTitle:'Back to Haru Tools directory',
-  cmdBtn:'Search',cmdPlaceholder:'Search 207 calculators, 16 tables, playbooks... (ESC to close)',
+  cmdBtn:'Search',cmdPlaceholder:'Search 213 calculators, 20 tables, playbooks... (ESC to close)',
   cmdRecent:'Recently Used',cmdSaved:'Saved Tools',cmdBoards:'One-Stop Boards & Master Tables',cmdResults:'Search Results',
   cmdEmpty:'No matching calculators or tables found.',cmdInstall:'Install App (Offline)',
   scenAdd:'+ Save Scenario',scenLoad:'Load Inputs',scenVsLink:'Copy A vs B Link',
@@ -69,7 +69,7 @@ const I18N=IS_EN?{
   toastBrief:'카톡·슬랙용 3줄 요약과 재계산 링크를 복사했습니다.',
   moreBtn:'내보내기·위젯 ▾',
   homeBtn:'전체 목록',homeTitle:'하루도구 전체 계산기 목록으로 이동',
-  cmdBtn:'검색',cmdPlaceholder:'207개 계산기·16개 조견표·플레이북 즉시 검색... (ESC 닫기)',
+  cmdBtn:'검색',cmdPlaceholder:'213개 계산기·20개 조견표·플레이북 즉시 검색... (ESC 닫기)',
   cmdRecent:'최근 사용한 도구',cmdSaved:'저장한 도구',cmdBoards:'원스톱 통합 보드 · 마스터 조회표',cmdResults:'검색 결과',
   cmdEmpty:'일치하는 계산기나 조견표가 없습니다.',cmdInstall:'앱 설치 (오프라인)',
   scenAdd:'+ 시나리오 보관',scenLoad:'입력 불러오기',scenVsLink:'A vs B 비교 링크',
@@ -903,7 +903,7 @@ function mountCommandPaletteAndHeader(){
  const loadCatalog=async()=>{
    if(__haruCmdCatalog)return __haruCmdCatalog;
    try{
-     const cached=sessionStorage.getItem('haru.cmd_idx_v22');
+     const cached=sessionStorage.getItem('haru.cmd_idx_v23');
      if(cached){__haruCmdCatalog=JSON.parse(cached);return __haruCmdCatalog;}
    }catch{}
    try{
@@ -911,7 +911,7 @@ function mountCommandPaletteAndHeader(){
      if(res.ok){
        const d=await res.json();
        __haruCmdCatalog=d;
-       try{sessionStorage.setItem('haru.cmd_idx_v22',JSON.stringify(d));}catch{}
+       try{sessionStorage.setItem('haru.cmd_idx_v23',JSON.stringify(d));}catch{}
        return d;
      }
    }catch{}
@@ -965,7 +965,7 @@ function mountCommandPaletteAndHeader(){
          title:t.short_name||t.title,sub:t.question||t.title,href:resolveHref(t.slug,IS_EN),badge:IS_EN?'Saved':'저장됨'
        }));
        if(savedItems.length)addGroup(I18N.cmdSaved,savedItems);
-       const oneStopSlugs=['home-buying-allinone','job-offer-allinone','korea-trip-allinone','ai-agent-finops-allinone','paycheck-2027-impact','youth-future-savings','coding-agent-team-cost'];
+       const oneStopSlugs=['home-buying-allinone','job-offer-allinone','korea-trip-allinone','ai-agent-finops-allinone','paycheck-2027-impact','youth-future-savings','coding-agent-team-cost','dual-income-tax-optimizer','njob-side-hustle-nhis-tax','multimodal-ocr-router-cost'];
        const featured=pool.filter(t=>oneStopSlugs.includes(t.slug)).map(t=>({
          title:t.short_name||t.title,sub:t.question||t.title,href:resolveHref(t.slug,IS_EN),badge:IS_EN?'All-in-One':'원스톱 보드',isBoard:true
        }));
@@ -1373,9 +1373,9 @@ const NEXT_CHAINS={
   {slug:'table-llm-pricing',en:true,isTable:true,ko:'LLM API 단가 · MCP 10~208툴 세금 · VRAM 마스터표',enTxt:'LLM API Pricing, MCP 10–208 Tool Tax & VRAM Table'}
  ],
  137:[
-  {slug:'freelance-tax-reserve',en:false,ko:'프리랜서 3.3% 사업소득 vs 8.8% 기타소득 5월 종소세 예비비',enTxt:'Freelance 3.3% vs 8.8% May Income Tax Reserve',map:(v)=>({gross_pay:v(0)})},
+  {slug:'njob-side-hustle-nhis-tax',en:true,ko:'직장인 N잡·부업 2,000만 보수외 건보료·5월 예비비 계산기',enTxt:'Check Day-Job + Side-Hustle Extra NHIS (₩20M) & May Tax Reserve',map:(v)=>({side_gross_rev:v(0)})},
+  {slug:'freelance-tax-reserve',en:false,ko:'프리랜서 2027 2.2%·3.3% 사업소득 vs 8.8% 기타소득 5월 종소세 예비비',enTxt:'Freelance 2.2%/3.3% vs 8.8% May Income Tax Reserve',map:(v)=>({gross_pay:v(0)})},
   {slug:'salary-net-pay',en:true,ko:'설정한 대표이사 연봉의 4대보험·간이세액 월 실수령액 명세서',enTxt:'Check Monthly Net Take-Home Pay on This CEO Salary',map:(v)=>({annual_salary:v(1)})},
-  {slug:'expat-flat-tax-breakeven',en:true,ko:'외국인 근로자·임원 19% 단일세율 vs 누진세율 손익분기 비교',enTxt:'Compare Korea Expat 19% Flat Tax vs. Progressive Rates',map:(v)=>({base_salary_krw:v(1)})},
   {slug:'table-sole-vs-corp',en:true,isTable:true,ko:'2026·2027 개인사업자 vs 1인 법인 24개 구간 전체 비교표',enTxt:'2026–2027 Korea Sole Prop vs. 1-Person Corp Tax Table'}
  ],
  138:[
@@ -1421,12 +1421,31 @@ const NEXT_CHAINS={
   {slug:'table-deposit-interest',en:true,isTable:true,ko:'예금 15.4% vs 상호금융 1.4% vs ISA 9.9% 세후 비교표',enTxt:'Korea Deposit 15.4% vs. Mutual 1.4% vs. ISA Tax Table'}
  ],
  145:[
+  {slug:'multimodal-ocr-router-cost',en:true,ko:'2027 멀티모달 OCR·비전 2단계 라우터 월 비용·타일 토큰 계산기',enTxt:'Model 2027 Multimodal Vision OCR 2-Tier Router & Tile Token Cost',map:()=>({})},
   {slug:'ai-agent-finops-allinone',en:true,ko:'AI 에이전트 FinOps 원스톱 감사 보드 (MCP+과잉반추+캐싱+GPU)',enTxt:'Open AI Agent FinOps All-in-One Cost & Optimization Board',map:()=>({})},
   {slug:'ai-plan-vs-api',en:true,ko:'개인 개발자 $20/$200 월 정액 구독 vs 캐싱 BYOK 손익분기',enTxt:'Compare Individual $20/$200 Flat Plan vs. Cached BYOK API',map:v=>({plan_usd:v(1),cache_hit:v(5)})},
-  {slug:'mcp-context-bloat-cost',en:true,ko:'코딩 에이전트 MCP 툴 스키마 비대화 vs 동적 로딩 토큰 절감',enTxt:'Audit Coding Agent MCP Tool Schema Context Bloat',map:()=>({})},
   {slug:'table-llm-pricing',en:true,isTable:true,ko:'LLM API 단가 · MCP 10~208툴 세금 · VRAM 마스터표',enTxt:'LLM API Pricing, MCP Context Tax & GPU VRAM Table'}
  ],
+ 146:[
+  {slug:'year-end-tax-refund',en:true,ko:'고소득 배우자 단독 카드 25%·IRP·자녀·결혼 상세 환급액',enTxt:'Model Detailed Year-End Card 25% & IRP Refund for Primary Earner',map:v=>({annual_salary:v(0),credit_spend:v(2),debit_cash_spend:v(3),children_cnt:v(5),marriage_credit:v(6)})},
+  {slug:'pension-irp-tax',en:true,ko:'맞벌이 각자 연금저축·IRP 900만(부부 1,800만) 16.5% 세액공제',enTxt:'Maximize Couple Pension / IRP ₩9M+₩9M Tax Credit Refund',map:v=>({annual_salary:v(1)})},
+  {slug:'salary-net-pay',en:true,ko:'2027 연봉 4대보험(국민연금 5.0%·장기요양 13.90%) 월 실수령액',enTxt:'Check 2027 Monthly Net Salary & 4-Insurances Statement',map:v=>({annual_salary:v(0)})},
+  {slug:'table-year-end-tax-2027',en:true,isTable:true,ko:'2027 연말정산 연봉별 25% 기준선·한도·신설 공제표 (24구간)',enTxt:'2027 Korea Year-End Tax 25% Threshold & New Rules Table'}
+ ],
+ 147:[
+  {slug:'sole-vs-corp-tax',en:true,ko:'부업 순이익 커졌다면 개인 vs 1인 법인 전환 손익분기 비교',enTxt:'Compare Sole Prop vs. 1-Person Corp Tax & 2027 NHIS Break-Even',map:v=>({annual_net_profit:Math.round(v(1)*(1-v(2)/100))})},
+  {slug:'freelance-tax-reserve',en:false,ko:'프리랜서 2027 2.2% 인하 원천징수 vs 3.3%·8.8% 5월 예비비',enTxt:'Freelance 2027 2.2% vs. 3.3%/8.8% May Tax Reserve',map:v=>({gross_pay:v(1)})},
+  {slug:'salary-net-pay',en:true,ko:'본업 연봉 2027 4대보험·직장건보료 상세 명세서',enTxt:'Inspect Day-Job 2027 Monthly Net Salary & NHIS Breakdown',map:v=>({annual_salary:v(0)})},
+  {slug:'table-sole-vs-corp',en:true,isTable:true,ko:'2027 개인사업자 vs 1인 법인 24개 구간 전체 비교표',enTxt:'2027 Korea Sole Prop vs. 1-Person Corp Master Table'}
+ ],
+ 148:[
+  {slug:'ai-agent-finops-allinone',en:true,ko:'AI 에이전트 FinOps 원스톱 감사 보드 (캐싱·MCP·과잉반추 통합)',enTxt:'Open AI Agent FinOps All-in-One Cost & Optimization Board',map:()=>({})},
+  {slug:'prompt-cache-cost',en:true,ko:'OCR 시스템 프롬프트 캐싱 90% 할인·배치 50% ROI 검증',enTxt:'Verify Prompt Caching 90% & Batch 50% API ROI',map:v=>({calls:v(0)})},
+  {slug:'coding-agent-team-cost',en:true,ko:'2027 AI 코딩 에이전트 팀 원가 (정액 시트 vs 캐싱 BYOK)',enTxt:'Compare 2027 AI Coding Agent Team Cost (Seats vs. BYOK)',map:()=>({})},
+  {slug:'table-llm-pricing',en:true,isTable:true,ko:'LLM API 7종 단가 · MCP 세금 · GPU VRAM 마스터표',enTxt:'LLM API 7-Model Pricing, MCP Tax & GPU VRAM Table'}
+ ],
  106:[
+  {slug:'njob-side-hustle-nhis-tax',en:true,ko:'직장인 N잡·부업 2,000만 보수외 건보료·5월 합산 예비비',enTxt:'Check Day-Job + Side-Hustle Extra NHIS (₩20M) & May Reserve',map:v=>({side_gross_rev:v(1),expense_rate_pct:v(2)})},
   {slug:'sole-vs-corp-tax',en:true,ko:'개인사업자·프리랜서 vs 1인 법인 세금·건보료 손익분기 비교',enTxt:'Compare Sole Prop vs. 1-Person Corporation Tax & NHIS',map:(v)=>({annual_net_profit:Math.round(v(1)*(1-v(2)/100))})},
   {slug:'salary-net-pay',en:true,ko:'법인 전환 시 대표이사 급여 4대보험·월 실수령액 명세서',enTxt:'Check Monthly Net Salary & 4-Insurances Breakdown',map:()=>({})},
   {slug:'year-end-tax-refund',en:true,ko:'연말정산 카드 25%·부양가족 공제 환급액 계산',enTxt:'Calculate Korea Year-End Tax Refund & Card 25% Rule',map:()=>({})}
@@ -1445,10 +1464,10 @@ const NEXT_CHAINS={
   {slug:'table-salary-net-pay',en:true,isTable:true,ko:'2026·2027 연봉 2,400만~2억 월 실수령액 전체표 (34구간)',enTxt:'2026–2027 Korea Net Salary Master Table (₩24M–₩200M)'}
  ],
  124:[
-  {slug:'expat-flat-tax-breakeven',en:true,ko:'외국인 근로자 19% 단일세율 vs 일반 누진세율 손익분기',enTxt:'Compare Korea Expat 19% Flat Tax vs. Progressive Deductions',map:v=>({base_salary_krw:v(0)})},
+  {slug:'dual-income-tax-optimizer',en:true,ko:'맞벌이 부부 카드·의료비·자녀 8조합 몰아주기 최적화',enTxt:'Optimize Dual-Income Couple Card, Medical & Child Tax Split',map:v=>({salary_a:v(0),couple_credit_spend:v(1),couple_debit_spend:v(2),dependents_kids:v(6)||0,marry_credit_2026:v(7)>0?1:0})},
   {slug:'pension-irp-tax',en:true,ko:'연금·IRP 900만·ISA 전환 추가 세액공제 계산',enTxt:'Optimize IRP 9M + ISA 3M rollover tax credit',map:v=>({annual_salary:v(0)})},
   {slug:'salary-net-pay',en:true,ko:'이 총급여의 4대보험·월 실수령액 명세서',enTxt:'Check monthly net salary & 4-insurances breakdown',map:v=>({annual_salary:v(0)})},
-  {slug:'jeonse-vs-wolse',en:true,ko:'월세 세액공제 17%·15% vs 전세대출 실부담',enTxt:'Compare Jeonse loan vs. Wolse monthly rent tax credit',map:()=>({})}
+  {slug:'table-year-end-tax-2027',en:true,isTable:true,ko:'2027 연말정산 연봉별 25% 기준선·신설 공제표 (24구간)',enTxt:'2027 Korea Year-End Tax 25% Threshold & New Rules Table'}
  ],
  125:[
   {slug:'home-buying-allinone',en:true,ko:'내집마련 원스톱 보드 (DSR+취득세+복비+최대 매수가 한 번에)',enTxt:'Open Home-Buying All-in-One Board (DSR + Tax + Max Price)',map:v=>({annual_income:v(4),loan_rate_pct:v(1),stress_dsr_mode:v(5)})},
@@ -1491,11 +1510,14 @@ const NEXT_CHAINS={
  ],
  121:[
   {slug:'pension-irp-tax',en:true,ko:'은퇴 전 연금저축·IRP 16.5% 세액공제 최적화',enTxt:'Optimize pre-retirement Pension & IRP tax credits',map:()=>({})},
-  {slug:'isa-tax-compare',en:true,ko:'중개형 ISA 9.9% 분리과세로 건보료 방어',enTxt:'Use Brokerage ISA 9.9% to shield NHIS income',map:()=>({})}
+  {slug:'isa-tax-compare',en:true,ko:'중개형 ISA 9.9% 분리과세로 건보료 방어',enTxt:'Use Brokerage ISA 9.9% to shield NHIS income',map:()=>({})},
+  {slug:'table-irp-retirement-annuity',en:true,isTable:true,ko:'2027 퇴직금 IRP 연금수령 30~50% 감면·연금수령한도표 (20구간)',enTxt:'2027 Korea IRP Retirement Annuity 30–50% Tax Cut & Cap Table'}
  ],
  110:[
+  {slug:'retirement-pension-nhis',en:true,ko:'퇴직금 IRP 연금수령 30~50% 절세 · 은퇴 건보료 피부양자 판정',enTxt:'Model IRP Retirement Annuity 30–50% Tax Cut & NHIS Cliff',map:()=>({})},
   {slug:'salary-net-pay',en:true,ko:'연봉 4대보험·월 실수령액 명세서 확인',enTxt:'Check monthly net salary & 4-insurances',map:()=>({})},
-  {slug:'unemployment-benefit',en:true,ko:'퇴직 후 실업급여(구직급여) 일액·총액 계산',enTxt:'Estimate Korea unemployment benefit & duration',map:()=>({})}
+  {slug:'unemployment-benefit',en:true,ko:'퇴직 후 실업급여(구직급여) 일액·총액 계산',enTxt:'Estimate Korea unemployment benefit & duration',map:()=>({})},
+  {slug:'table-irp-retirement-annuity',en:true,isTable:true,ko:'2027 퇴직금 IRP 일시금 vs 10·20년 연금 절세 조견표 (20구간)',enTxt:'2027 Korea IRP Lump-Sum vs. 10/20-Yr Annuity Tax Table'}
  ],
  122:[
   {slug:'salary-net-pay',en:true,ko:'연봉제 전환 시 4대보험·간이세액 월 실수령액',enTxt:'Check full-time annual salary net take-home pay',map:()=>({})},
@@ -1580,24 +1602,25 @@ const DEFAULT_CHAIN_BY_CLASS={
  ]
 };
 
-function mountLiveMarketBar(){
+function mountLiveMarketBar(fields,form,syncSliders){
  const cl=document.body.classList;
  const isFin=cl.contains('money')||cl.contains('home');
  const isTrv=cl.contains('travel');
  const isLab=cl.contains('lab');
+ const fxField=Array.isArray(fields)?fields.find(f=>['customs_fx_krw','fx_rate','usd_krw'].includes(f.dataset.param||'')):null;
  const grid=$('#tool .workgrid');
- if(!grid||(!isFin&&!isTrv&&!isLab)||$('#liveMarketBar'))return;
+ if(!grid||(!isFin&&!isTrv&&!isLab&&!fxField)||$('#liveMarketBar'))return;
  fetch((IS_EN?'../':'')+'api/v1/live-market.json',{cache:'default'}).then(r=>r.ok?r.json():null).then(d=>{
    if(!d||$('#liveMarketBar'))return;
    const bar=make('div','','live-mkt');
    bar.id='liveMarketBar';
    bar.setAttribute('aria-label',IS_EN?'Daily live benchmark feed':'매일 자동 갱신 기준 지표');
-   const dt=d.verifiedDate||'2026-12-30';
+   const dt=d.verifiedDate||'2026-12-31';
    bar.append(make('span',IS_EN?('Live Feed · '+dt):('자동 갱신 · '+dt),'lm-dot'));
    const addItem=(k,v)=>{const sp=make('span','','lm-item');sp.append(k+' ',make('strong',v));bar.append(sp);};
    if(isLab && Array.isArray(d.llmModels) && d.llmModels.length){
      d.llmModels.slice(0,3).forEach(m=>addItem(m.name,'$'+m.input_usd_per_1m+'/$'+m.output_usd_per_1m));
-   }else if(isTrv && d.fx){
+   }else if((isTrv || fxField) && d.fx){
      addItem('USD/KRW',u.n(d.fx.usd_krw,1)+(IS_EN?' KRW':'원'));
      addItem('JPY100',u.n(d.fx.jpy100_krw,1)+(IS_EN?' KRW':'원'));
      addItem('EUR/KRW',u.n(d.fx.eur_krw,0)+(IS_EN?' KRW':'원'));
@@ -1607,6 +1630,19 @@ function mountLiveMarketBar(){
        addItem(IS_EN?'Bank Deposit':'정기예금 최고',d.koreaFinanceRates.bank_deposit_top_pct+'%');
      }
      if(d.fx)addItem('USD/KRW',u.n(d.fx.usd_krw,1)+(IS_EN?' KRW':'원'));
+   }
+   if(fxField && d.fx && Number(d.fx.usd_krw)>0){
+     const liveFx=Math.round(Number(d.fx.usd_krw));
+     const fxBtn=make('button',IS_EN?('⚡ Apply Live FX ('+u.n(liveFx)+')'):('⚡ 실시간 환율 적용 ('+u.n(liveFx)+'원)'),'lm-apply');
+     fxBtn.type='button';
+     fxBtn.style.cssText='margin-left:auto;padding:4px 11px;border-radius:999px;border:1px solid var(--accent,#1548c9);background:var(--accent,#1548c9);color:#fff;font-size:.76rem;font-weight:700;cursor:pointer';
+     fxBtn.onclick=()=>{
+       fxField.value=String(liveFx);
+       if(typeof syncSliders==='function')syncSliders();
+       if(form)form.dispatchEvent(new Event('input',{bubbles:true}));
+       say(IS_EN?('Applied live USD/KRW rate: '+u.n(liveFx)+' KRW'):('실시간 USD/KRW 환율('+u.n(liveFx)+'원)을 즉시 적용했습니다.'));
+     };
+     bar.append(fxBtn);
    }
    if(bar.children.length>1)grid.before(bar);
  }).catch(()=>{});
@@ -1851,7 +1887,7 @@ function enhance(config) {
        ['GPT-4.1 ($2/$8)','GPT-4.1, 2.0, 8.0'],
        ['Gemini 2.5 Pro ($1.25/$10)','Gemini 2.5 Pro, 1.25, 10.0'],
        ['DeepSeek-R1 ($0.55/$2.19)','DeepSeek-R1, 0.55, 2.19'],
-       ['Gemini 2.5 Flash ($0.15/$0.6)','Gemini 2.5 Flash, 0.15, 0.6']
+       ['Gemini 2.5 Flash ($0.30/$2.50)','Gemini 2.5 Flash, 0.3, 2.5']
      ];
      modelPresets.forEach(([lbl,val])=>{
        const mb=make('button',lbl);mb.type='button';
@@ -1883,10 +1919,10 @@ function enhance(config) {
 
  /* Opt-In Browser-Local "My Saved Numbers" Cross-Calculator Profile (P3) */
  const PROFILE_GROUPS=[
-   {key:'annual_salary',ko:'연봉',en:'Salary',params:['annual_salary','annual_income','base_salary_krw','gross_pay','annual_net_profit','current_salary'],scaleParams:{annual_income_m:1e-6}},
+   {key:'annual_salary',ko:'연봉',en:'Salary',params:['annual_salary','annual_income','base_salary_krw','gross_pay','annual_net_profit','current_salary','salary_a','dayjob_salary'],scaleParams:{annual_income_m:1e-6}},
    {key:'total_cash',ko:'가용현금',en:'Cash',params:['total_cash','available_cash','my_cash','initial_principal','down_payment','cash_budget_krw','gift_amount']},
    {key:'dependents',ko:'부양가족',en:'Dependents',params:['dependents','dependents_cnt']},
-   {key:'children_cnt',ko:'자녀',en:'Children',params:['children_u20']},
+   {key:'children_cnt',ko:'자녀',en:'Children',params:['children_u20','children_cnt','dependents_kids']},
    {key:'loan_rate',ko:'금리',en:'Rate',params:['loan_rate','annual_rate','loan_rate_pct','new_rate']},
    {key:'home_price',ko:'주택가',en:'Home',params:['purchase_price','home_price','target_home_price','new_buy_price']},
    {key:'loan_amount',ko:'대출금',en:'Loan',params:['loan_amount','loan_balance','new_loan_amt']}
@@ -1977,7 +2013,7 @@ function enhance(config) {
  })();
 
  const v=i=>Number(fields[i]?.value??0);
- mountLiveMarketBar();
+ mountLiveMarketBar(fields,form,syncSliders);
  const updateNextChain=(ok)=>{
    const cl=document.body.classList;
    const fallbackKey=cl.contains('lab')?'lab':(cl.contains('money')?'money':(cl.contains('home')?'home':(cl.contains('desk')?'desk':(cl.contains('travel')?'travel':(cl.contains('transit')?'transit':'default')))));
@@ -2419,7 +2455,10 @@ function enhance(config) {
    142:{fieldIdx:0,rowIdx:0,labelKo:'최적화 후 목표 월 예산',labelEn:'Target optimized monthly budget',unitKo:'USD',unitEn:'USD',min:100,max:5000000,round:100,defTarget:500,dollar:true},
    143:{fieldIdx:0,rowIdx:1,labelKo:'목표 2027 월 실수령액',labelEn:'Target 2027 monthly net pay',unitKo:'원',unitEn:'KRW',min:24000000,max:500000000,round:100000,defTarget:4500000,dollar:false},
    144:{fieldIdx:0,rowIdx:0,labelKo:'목표 3년 만기 수령액',labelEn:'Target 3-yr maturity payout',unitKo:'원',unitEn:'KRW',min:50000,max:500000,round:10000,defTarget:20000000,dollar:false},
-   145:{fieldIdx:0,rowIdx:1,labelKo:'목표 팀 월 AI 코딩 예산',labelEn:'Target team monthly AI coding budget',unitKo:'USD',unitEn:'USD',min:1,max:500,round:1,defTarget:2000,dollar:true}
+   145:{fieldIdx:0,rowIdx:1,labelKo:'목표 팀 월 AI 코딩 예산',labelEn:'Target team monthly AI coding budget',unitKo:'USD',unitEn:'USD',min:1,max:500,round:1,defTarget:2000,dollar:true},
+   146:{fieldIdx:2,rowIdx:1,labelKo:'목표 부부 합산 결정세액',labelEn:'Target combined couple tax',unitKo:'원',unitEn:'KRW',min:0,max:100000000,round:100000,defTarget:6000000,dollar:false},
+   147:{fieldIdx:1,rowIdx:4,labelKo:'목표 부업 세후 순수령액',labelEn:'Target side-hustle net keep',unitKo:'원',unitEn:'KRW',min:1000000,max:300000000,round:100000,defTarget:20000000,dollar:false},
+   148:{fieldIdx:0,rowIdx:0,labelKo:'목표 월 멀티모달 OCR 예산',labelEn:'Target monthly OCR router budget',unitKo:'USD',unitEn:'USD',min:1000,max:10000000,round:1000,defTarget:500,dollar:true}
  };
  const gsCfg=config.goalSeek||GOAL_SEEK_MAP[id];
  if(gsCfg && __haruRuntime && typeof __haruRuntime.calc==='function' && fields[gsCfg.fieldIdx] && !$('#goalSeekBox')){

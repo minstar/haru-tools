@@ -17,8 +17,8 @@
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $enDir = Join-Path $root "en"
-$expectedKo = 145
-$expectedEn = 62
+$expectedKo = 148
+$expectedEn = 65
 $expectedTotal = $expectedKo + $expectedEn
 $failures = New-Object System.Collections.Generic.List[string]
 
@@ -83,13 +83,13 @@ if ($hubFiles.Count -ne 4) {
 if ($enHubFiles.Count -ne 3) {
   Add-Failure "HTML-Counts" "Expected 3 EN Topic Hubs (en/hub-*.html), found $($enHubFiles.Count)"
 }
-if ($tableFiles.Count -ne 8) {
-  Add-Failure "HTML-Counts" "Expected 8 KO Master Lookup Tables (table-*.html), found $($tableFiles.Count)"
+if ($tableFiles.Count -ne 10) {
+  Add-Failure "HTML-Counts" "Expected 10 KO Master Lookup Tables (table-*.html), found $($tableFiles.Count)"
 }
-if ($enTableFiles.Count -ne 8) {
-  Add-Failure "HTML-Counts" "Expected 8 EN Master Lookup Tables (en/table-*.html), found $($enTableFiles.Count)"
+if ($enTableFiles.Count -ne 10) {
+  Add-Failure "HTML-Counts" "Expected 10 EN Master Lookup Tables (en/table-*.html), found $($enTableFiles.Count)"
 }
-Write-Host "[1/7] HTML counts: KO=$($koCalcFiles.Count)/$expectedKo, EN=$($enCalcFiles.Count)/$expectedEn, KO-Hubs=$($hubFiles.Count)/4, EN-Hubs=$($enHubFiles.Count)/3, KO-Tables=$($tableFiles.Count)/8, EN-Tables=$($enTableFiles.Count)/8"
+Write-Host "[1/7] HTML counts: KO=$($koCalcFiles.Count)/$expectedKo, EN=$($enCalcFiles.Count)/$expectedEn, KO-Hubs=$($hubFiles.Count)/4, EN-Hubs=$($enHubFiles.Count)/3, KO-Tables=$($tableFiles.Count)/10, EN-Tables=$($enTableFiles.Count)/10"
 
 # ==============================================================================
 # 2. Zero SSR Corruption Across ALL Root & en/ HTML Files + index.html Card Check
@@ -432,8 +432,8 @@ if (-not (Test-Path -LiteralPath $sitemapPath -PathType Leaf)) {
     $smRaw = Read-Utf8Text $sitemapPath
     [xml]$smXml = $smRaw
     $urlNodes = $smXml.SelectNodes("//*[local-name()='url']")
-    if ($urlNodes.Count -lt 234) {
-      Add-Failure "XML-Feeds" "sitemap.xml contains $($urlNodes.Count) <url> entries (expected >= 234 for $expectedKo KO + $expectedEn EN + 7 Hubs + 16 Master Tables + 2 Widgets + roots + info = 236 URLs)"
+    if ($urlNodes.Count -lt 244) {
+      Add-Failure "XML-Feeds" "sitemap.xml contains $($urlNodes.Count) <url> entries (expected >= 244 for $expectedKo KO + $expectedEn EN + 7 Hubs + 20 Master Tables + 2 Widgets + roots + info = 246 URLs)"
     }
     $prio03Count = ([regex]::Matches($smRaw, '<priority>0\.3</priority>')).Count
     $prio09Count = ([regex]::Matches($smRaw, '<priority>0\.9</priority>')).Count
@@ -634,6 +634,22 @@ const requests = [
         }
       }
     }
+  },
+  {
+    jsonrpc: '2.0',
+    id: 9,
+    method: 'tools/call',
+    params: {
+      name: 'calculate_and_handoff',
+      arguments: {
+        slug: 'dual-income-tax-optimizer',
+        lang: 'ko',
+        params: {
+          salary_a: 78000000,
+          salary_b: 46000000
+        }
+      }
+    }
   }
 ];
 
@@ -725,10 +741,14 @@ if (t7 && (!t7.includes('/en/agent-search-cost.html?') || !t7.includes('runs=100
   errors.push('build_prefilled_deeplink for agent-search-cost did not return a valid &compare=1 deep-link');
 }
 
-// Assert 5: calculate_and_handoff instant 2027 compute on salary-net-pay
+// Assert 5: calculate_and_handoff instant 2027 compute on salary-net-pay & dual-income-tax-optimizer
 const t8 = getText(8);
 if (t8 && (!t8.includes('Instant 2027 Verified Compute') || !t8.includes('KRW') || !t8.includes('utm_source=mcp_haru'))) {
   errors.push('calculate_and_handoff for salary-net-pay did not return verified 2027 KRW output and utm_source=mcp_haru');
+}
+const t9 = getText(9);
+if (t9 && (!t9.includes('Instant 2027 Verified Compute') || !t9.includes('KRW') || !t9.includes('utm_source=mcp_haru'))) {
+  errors.push('calculate_and_handoff for dual-income-tax-optimizer did not return verified 2027 KRW output and utm_source=mcp_haru');
 }
 
 if (errors.length > 0) {

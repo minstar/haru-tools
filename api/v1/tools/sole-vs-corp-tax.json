@@ -17,12 +17,12 @@
         "query_template": "annual_net_profit={annual_net_profit}&ceo_salary_yr={ceo_salary_yr}&dividend_payout_pct={dividend_payout_pct}&personal_deduction_krw={personal_deduction_krw}&corp_cpa_fee_yr={corp_cpa_fee_yr}&biz_tax_credit_pct={biz_tax_credit_pct}&sole_nhis_mode={sole_nhis_mode}",
         "sample_deeplink": "https://minstar.github.io/haru-tools/sole-vs-corp-tax.html?annual_net_profit=150000000&ceo_salary_yr=60000000&dividend_payout_pct=30&personal_deduction_krw=3000000&corp_cpa_fee_yr=3000000&biz_tax_credit_pct=0&sole_nhis_mode=0&compare=1#tool",
         "default_results": [
-                    "유리한 사업 형태 & 연간 총 절감액: 1인 법인이 연 21,833,562원 유리 (총부담 42.7% 절감 · 실질 전환 권장 8,400만 원+)",
-                    "개인사업자 연간 총부담 (종소세·건보·연금): 51,098,339원 (실효 34.1% · 종소세 32,419,739 + 건보 12,015,000 + 연금 6,663,600원)",
-                    "1인 법인 연간 총부담 (세금·4대보험·기장료): 29,264,777원 (실효 19.5% · 법인세 8,107,803 + 급여·배당세 7,779,820 + 보험 10,377,154 + 기장 3,000,000원)",
-                    "개인사업자 세후 순현금 vs 1인 법인 총자산: 개인 세후 98,901,661원 vs 법인 합산 120,735,223원 (개인 인출 69,082,785 + 법인 유보 51,652,438원)",
-                    "배당 2,000만 원 금융소득종합과세 점검: 배당 22,136,759원 (2,000만 초과분 2,136,759원 종합합산·건보 171,154원 추가 발생)",
-                    "법인 전환 손익분기 연 순이익: 단순 세금·기장료 손익분기 3,200만 원 · 연 500만+ 실질 전환 권장 8,400만 원"
+                    "유리한 사업 형태 & 연간 총 절감액: 1인 법인이 연 22,169,911원 유리 (총부담 42.6% 절감 · 실질 전환 권장 8,200만 원+)",
+                    "개인사업자 연간 총부담 (종소세·건보·연금): 52,029,142원 (실효 34.7% · 종소세 31,837,042 + 건보 12,284,100 + 연금 7,908,000원)",
+                    "1인 법인 연간 총부담 (세금·4대보험·기장료): 29,859,231원 (실효 19.9% · 법인세 8,072,775 + 급여·배당세 7,705,660 + 보험 11,080,796 + 기장 3,000,000원)",
+                    "개인사업자 세후 순현금 vs 1인 법인 총자산: 개인 세후 97,970,858원 vs 법인 합산 120,140,769원 (개인 인출 68,711,486 + 법인 유보 51,429,283원)",
+                    "배당 2,000만 원 금융소득종합과세 점검: 배당 22,041,122원 (2,000만 초과분 2,041,122원 종합합산·건보 167,156원 추가 발생)",
+                    "법인 전환 손익분기 연 순이익: 단순 세금·기장료 손익분기 3,200만 원 · 연 500만+ 실질 전환 권장 8,200만 원"
                   ],
         "citation_markdown": "[2026·2027 개인사업자·프리랜서 vs 1인 법인 세금·건보료 손익분기 계산기 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/sole-vs-corp-tax.html?annual_net_profit=150000000&ceo_salary_yr=60000000&dividend_payout_pct=30&personal_deduction_krw=3000000&corp_cpa_fee_yr=3000000&biz_tax_credit_pct=0&sole_nhis_mode=0&compare=1#tool)"
       },
@@ -36,12 +36,12 @@
         "query_template": "annual_net_profit={annual_net_profit}&ceo_salary_yr={ceo_salary_yr}&dividend_payout_pct={dividend_payout_pct}&personal_deduction_krw={personal_deduction_krw}&corp_cpa_fee_yr={corp_cpa_fee_yr}&biz_tax_credit_pct={biz_tax_credit_pct}&sole_nhis_mode={sole_nhis_mode}",
         "sample_deeplink": "https://minstar.github.io/haru-tools/en/sole-vs-corp-tax.html?annual_net_profit=150000000&ceo_salary_yr=60000000&dividend_payout_pct=30&personal_deduction_krw=3000000&corp_cpa_fee_yr=3000000&biz_tax_credit_pct=0&sole_nhis_mode=0&compare=1#tool",
         "default_results": [
-                    "Better Entity & Annual Total Savings: 1-Person Corp saves 21,833,562 KRW/yr (42.7% lower burden · practical threshold 84M+ KRW)",
-                    "Sole Prop Annual Total Burden (Tax + NHIS + NPS): 51,098,339 KRW (34.1% eff. · Tax 32,419,739 + NHIS 12,015,000 + NPS 6,663,600)",
-                    "1-Person Corp Total Burden (Taxes + Ins. + CPA): 29,264,777 KRW (19.5% eff. · Corp 8,107,803 + Salary/Div 7,779,820 + Ins. 10,377,154 + CPA 3,000,000)",
-                    "Sole Prop Net Cash vs. Corp Combined Wealth: Sole Net 98,901,661 vs. Corp Total 120,735,223 KRW (Personal 69,082,785 + Retained 51,652,438)",
-                    "20M KRW Dividend Cliff & Extra NHIS Check: Dividend 22,136,759 KRW (2,136,759 KRW excess aggregated + 171,154 KRW extra NHIS)",
-                    "Incorporation Break-Even Annual Net Profit: Paper parity 32M KRW · Practical incorporation (≥5M/yr saved) at 84M KRW"
+                    "Better Entity & Annual Total Savings: 1-Person Corp saves 22,169,911 KRW/yr (42.6% lower burden · practical threshold 82M+ KRW)",
+                    "Sole Prop Annual Total Burden (Tax + NHIS + NPS): 52,029,142 KRW (34.7% eff. · Tax 31,837,042 + NHIS 12,284,100 + NPS 7,908,000)",
+                    "1-Person Corp Total Burden (Taxes + Ins. + CPA): 29,859,231 KRW (19.9% eff. · Corp 8,072,775 + Salary/Div 7,705,660 + Ins. 11,080,796 + CPA 3,000,000)",
+                    "Sole Prop Net Cash vs. Corp Combined Wealth: Sole Net 97,970,858 vs. Corp Total 120,140,769 KRW (Personal 68,711,486 + Retained 51,429,283)",
+                    "20M KRW Dividend Cliff & Extra NHIS Check: Dividend 22,041,122 KRW (2,041,122 KRW excess aggregated + 167,156 KRW extra NHIS)",
+                    "Incorporation Break-Even Annual Net Profit: Paper parity 32M KRW · Practical incorporation (≥5M/yr saved) at 82M KRW"
                   ],
         "citation_markdown": "[2026–2027 Korea Sole Proprietorship vs. 1-Person Corporation Tax & NHIS Break-Even Calculator | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/sole-vs-corp-tax.html?annual_net_profit=150000000&ceo_salary_yr=60000000&dividend_payout_pct=30&personal_deduction_krw=3000000&corp_cpa_fee_yr=3000000&biz_tax_credit_pct=0&sole_nhis_mode=0&compare=1#tool)"
       },
@@ -131,9 +131,9 @@
               "default": "0",
               "unit": "",
               "label": "개인사업자 건강보험·국민연금 가입 유형",
-              "options": "0=전업 개인사업자·프리랜서 (지역가입자 건보 8.01% + 연금 9% 전액), 1=직장인 겸업 부업 (보수외소득 2,000만 초과분만 건보 8.01% · 연금 제외)",
+              "options": "0=전업 개인사업자·프리랜서 (지역가입자 건보 8.19% + 연금 10% 전액), 1=직장인 겸업 부업 (보수외소득 2,000만 초과분만 건보 8.19% · 연금 제외)",
               "label_en": "Sole Prop NHIS & NPS enrollment mode",
-              "options_en": "0=Full-time Sole Prop / Freelancer (Regional NHIS 8.01% + full 9% NPS), 1=Salaried Side-Business (8.01% extra NHIS only above 20M KRW; no extra NPS)"
+              "options_en": "0=Full-time Sole Prop / Freelancer (Regional NHIS 8.19% + full 10% NPS), 1=Salaried Side-Business (8.19% extra NHIS only above 20M KRW; no extra NPS)"
             }
           ],
   "compare_parameter": {

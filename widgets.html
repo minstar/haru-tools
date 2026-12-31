@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>무료 블로그·노션 계산기 위젯 퍼가기 (12종 반응형 iframe 갤러리) · 하루도구</title>
-<meta name="description" content="티스토리·워드프레스·브런치·노션·사내 위키에 로그인·광고·비용 없이 1클릭으로 삽입하는 하루도구 무료 인터랙티브 계산기 위젯 12종(연봉 실수령액, 1인 법인, 취득세, DSR 40%, 증여세 3억, 연말정산, 해외직구 관부가세, LLM·MCP·VRAM, 기후동행카드, 면세 환급) 실시간 미리보기 및 반응형 iframe 코드 갤러리.">
+<title>무료 블로그·노션 계산기 위젯 퍼가기 (18종 반응형 iframe 갤러리) · 하루도구</title>
+<meta name="description" content="티스토리·워드프레스·브런치·노션·사내 위키에 로그인·광고·비용 없이 1클릭으로 삽입하는 하루도구 무료 인터랙티브 계산기 위젯 18종(원스톱 보드 4종, 연봉 실수령액, 맞벌이 연말정산, 청년미래적금, 1인 법인, 취득세, DSR 40%, 증여세 3억, 해외직구 관부가세, LLM·MCP·VRAM, 기후동행카드, 면세 환급) 실시간 미리보기·기본값 커스터마이징 및 반응형 iframe 코드 갤러리.">
 <link rel="canonical" href="https://minstar.github.io/haru-tools/widgets.html"><meta name="google-adsense-account" content="ca-pub-3115373189689319"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="search" type="application/opensearchdescription+xml" title="Haru Tools" href="https://minstar.github.io/haru-tools/opensearch.xml">
 <link rel="alternate" hreflang="ko" href="https://minstar.github.io/haru-tools/widgets.html">
 <link rel="alternate" hreflang="en" href="https://minstar.github.io/haru-tools/en/widgets.html">
@@ -12,11 +12,11 @@
 <meta name="theme-color" content="#1548c9">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="article:modified_time" content="2026-12-31">
-<meta property="og:title" content="무료 블로그·노션 계산기 위젯 퍼가기 (12종 반응형 iframe 갤러리) · 하루도구">
+<meta property="og:title" content="무료 블로그·노션 계산기 위젯 퍼가기 (18종 반응형 iframe 갤러리) · 하루도구">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://minstar.github.io/haru-tools/widgets.html">
-<meta property="og:description" content="티스토리·워드프레스·노션·개발 문서에 광고 없이 무료로 삽입하는 하루도구 반응형 계산기 위젯 12종 실시간 미리보기 및 HTML 퍼가기 코드.">
+<meta property="og:description" content="티스토리·워드프레스·노션·개발 문서에 광고 없이 무료로 삽입하는 하루도구 반응형 계산기 위젯 18종 실시간 미리보기·초기값 커스터마이징 및 HTML 퍼가기 코드.">
 <meta property="og:image" content="https://minstar.github.io/haru-tools/cover.webp">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
 <link rel="stylesheet" href="haru.css">
@@ -35,6 +35,13 @@
   .wg-code-card{background:#0f1d36;color:#e7eefc;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
   .wg-code-card h3{margin:0;font-size:1rem;color:#fff}
   .wg-code-card p{margin:0;font-size:.83rem;color:#b7c6e4;line-height:1.58}
+  .wg-param-box{display:flex;flex-direction:column;gap:6px;background:#162848;border:1px solid #2b3f66;border-radius:12px;padding:10px 12px}
+  .wg-param-box label{font-size:.78rem;font-weight:720;color:#dce8ff;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .wg-param-row{display:flex;gap:6px;flex-wrap:wrap}
+  .wg-param-row input{flex:1;min-width:150px;padding:7px 10px;border-radius:8px;border:1px solid #355080;background:#091326;color:#e7eefc;font:500 .78rem/1.4 ui-monospace,Consolas,monospace}
+  .wg-param-row input::placeholder{color:#6f86b0}
+  .wg-param-row button{padding:6px 10px;border-radius:8px;border:1px solid #3b588c;background:#1f3763;color:#e7eefc;font-size:.75rem;font-weight:700;cursor:pointer}
+  .wg-param-row button:hover{background:#294880}
   .wg-code{width:100%;min-height:220px;padding:12px;border-radius:10px;border:1px solid #2b3f66;background:#091326;color:#9fe6c8;font:500 .78rem/1.55 ui-monospace,Consolas,monospace;resize:vertical}
   .wg-actions{display:flex;gap:8px;flex-wrap:wrap}
   .wg-btn{padding:10px 16px;border-radius:10px;font-size:.86rem;font-weight:760;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
@@ -55,7 +62,7 @@
   @media(max-width:980px){.wg-split{grid-template-columns:1fr}.wg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:640px){.wg-grid{grid-template-columns:1fr}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://minstar.github.io/haru-tools/widgets.html#webpage","url":"https://minstar.github.io/haru-tools/widgets.html","name":"무료 블로그·노션 계산기 위젯 퍼가기 (12종 반응형 iframe 갤러리) · 하루도구","description":"티스토리·워드프레스·노션·사내 위키에 광고·비용 없이 1클릭으로 삽입하는 하루도구 무료 인터랙티브 계산기 위젯 12종 실시간 미리보기 및 반응형 iframe HTML 코드 갤러리.","inLanguage":"ko-KR","dateModified":"2026-12-31","isPartOf":{"@type":"WebSite","name":"하루도구 · Haru Tools","url":"https://minstar.github.io/haru-tools/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"하루도구","item":"https://minstar.github.io/haru-tools/"},{"@type":"ListItem","position":2,"name":"무료 계산기 위젯 퍼가기","item":"https://minstar.github.io/haru-tools/widgets.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://minstar.github.io/haru-tools/widgets.html#webpage","url":"https://minstar.github.io/haru-tools/widgets.html","name":"무료 블로그·노션 계산기 위젯 퍼가기 (18종 반응형 iframe 갤러리) · 하루도구","description":"티스토리·워드프레스·노션·사내 위키에 광고·비용 없이 1클릭으로 삽입하는 하루도구 무료 인터랙티브 계산기 위젯 18종 실시간 미리보기·기본값 커스터마이징 및 반응형 iframe HTML 코드 갤러리.","inLanguage":"ko-KR","dateModified":"2026-12-31","isPartOf":{"@type":"WebSite","name":"하루도구 · Haru Tools","url":"https://minstar.github.io/haru-tools/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"하루도구","item":"https://minstar.github.io/haru-tools/"},{"@type":"ListItem","position":2,"name":"무료 계산기 위젯 퍼가기","item":"https://minstar.github.io/haru-tools/widgets.html"}]}]}</script>
 </head>
 <body class="hub-fin">
 <a class="skip" href="#main">본문으로 이동</a>
@@ -64,7 +71,7 @@
     <a class="logo" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="11" fill="#1749cd"/><path d="M8 14h20M13 9h10" stroke="white" stroke-width="2.8" stroke-linecap="round"/><circle cx="18" cy="23" r="5.7" fill="#ffc945"/></svg>하루도구<span class="brandEn">Free Embed Widgets</span></a>
     <nav class="tools" aria-label="주요 메뉴">
       <button id="bigger" aria-pressed="false">큰 글씨</button>
-      <a href="./">전체 145개 계산기</a>
+      <a href="./">전체 148개 계산기</a>
       <a href="en/widgets.html" hreflang="en" lang="en">English</a>
       <a href="about.html" class="hide">제작 기준</a>
     </nav>
@@ -75,7 +82,7 @@
 <main id="main" class="hub-main">
   <div class="hub-top">
     <nav class="crumb" aria-label="현재 위치">
-      <a href="./">하루도구</a> &rsaquo; <span>무료 계산기 위젯 퍼가기 (12종)</span>
+      <a href="./">하루도구</a> &rsaquo; <span>무료 계산기 위젯 퍼가기 (18종)</span>
     </nav>
     <div class="hub-badges">
       <span class="fresh-badge"><i aria-hidden="true"></i>100% 무료 · 광고 없음 · 자동 높이 조절</span>
@@ -85,7 +92,7 @@
 
   <section class="hub-hero" aria-labelledby="hub-title">
     <div class="hub-kicker"><span>FREE EMBEDDABLE CALCULATORS · $0 FOREVER</span> 티스토리 · 워드프레스 · 노션 · 개발 블로그 · 사내 위키</div>
-    <h1 id="hub-title">블로그·문서에 바로 붙이는 무료 인터랙티브 계산기 위젯 (12종)</h1>
+    <h1 id="hub-title">블로그·문서에 바로 붙이는 무료 인터랙티브 계산기 위젯 (18종)</h1>
     <p class="hub-lead">하루도구의 모든 위젯(<code>?embed=1</code>)은 <strong>광고 0개 · 쿠키 0개 · 서버 호출 0건</strong>의 순수 클라이언트 계산기입니다. 아래에서 원하는 계산기를 골라 <strong>실시간 위젯을 직접 조작해 보고</strong>, 자동 높이 조절(<code>postMessage</code>)이 포함된 반응형 <code>&lt;iframe&gt;</code> HTML 코드를 1클릭으로 복사해 붙여 넣으세요.</p>
     <div class="hub-metrics" aria-label="위젯 핵심 특징">
       <div class="metric-card"><span>위젯 내부 광고</span><strong>0개 (클린 모드)</strong><small>?embed=1 모드에서 모든 광고 자동 비활성화</small></div>
@@ -99,7 +106,7 @@
     <div class="sec-head">
       <span class="sec-eyebrow">Live ?embed=1 Widget Studio</span>
       <h2 id="sec-preview">1. 실시간 위젯 미리보기 &amp; 반응형 퍼가기 코드</h2>
-      <p>아래 버튼을 눌러 12종 대표 계산기의 실제 임베드 화면과 HTML 코드를 전환할 수 있습니다.</p>
+      <p>아래 버튼을 눌러 18종 대표 계산기의 실제 임베드 화면과 HTML 코드를 전환하고, 글 주제에 맞는 초기 파라미터도 즉시 미리 채워볼 수 있습니다.</p>
     </div>
     <div class="wg-pills" id="wgPills" role="group" aria-label="미리보기 계산기 선택"></div>
     <div class="wg-split">
@@ -113,6 +120,14 @@
       <div class="wg-code-card">
         <h3>반응형 HTML 퍼가기 코드 (자동 높이 조절 포함)</h3>
         <p>티스토리(HTML 모드), 워드프레스(사용자 정의 HTML 블록), Ghost, 사내 위키에 그대로 붙여 넣으세요. 노션(Notion)은 <code>/embed</code> 블록에 iframe의 <code>src</code> 주소만 넣으면 바로 동작합니다.</p>
+        <div class="wg-param-box">
+          <label for="wgCustomParams"><span>초기 입력값 커스터마이징 (선택 · URL 쿼리)</span><span style="color:#9fe6c8;font-weight:600">실시간 반영</span></label>
+          <div class="wg-param-row">
+            <input type="text" id="wgCustomParams" placeholder="예: annual_salary=80000000" aria-label="위젯 초기값 URL 파라미터">
+            <button type="button" id="wgFillSample">예시 채우기</button>
+            <button type="button" id="wgClearParam">초기화</button>
+          </div>
+        </div>
         <textarea id="embedCodeBox" class="wg-code" readonly aria-label="위젯 HTML 퍼가기 코드"></textarea>
         <div class="wg-actions">
           <button type="button" id="copyCodeBtn" class="wg-btn primary">HTML 코드 복사</button>
@@ -125,9 +140,9 @@
 
   <section class="hub-section" id="gallery" aria-labelledby="sec-gallery">
     <div class="sec-head">
-      <span class="sec-eyebrow">12 Flagship Embeddable Calculators</span>
-      <h2 id="sec-gallery">2. 주제별 인기 무료 계산기 위젯 12종 갤러리</h2>
-      <p>금융·세금·부동산·해외직구·AI FinOps·방한 여행까지 가장 인용이 많은 12개 시뮬레이터를 모았습니다. (그 외 145개 전체 도구도 개별 결과 카드의 <strong>[위젯 퍼가기]</strong> 버튼으로 모두 삽입할 수 있습니다.)</p>
+      <span class="sec-eyebrow">18 Flagship Embeddable Calculators</span>
+      <h2 id="sec-gallery">2. 주제별 인기 무료 계산기 위젯 18종 갤러리</h2>
+      <p>4대 원스톱 보드부터 금융·세금·부동산·해외직구·AI FinOps·방한 여행까지 가장 인용이 많은 18개 시뮬레이터를 모았습니다. (그 외 148개 전체 도구도 개별 결과 카드의 <strong>[위젯 퍼가기]</strong> 버튼으로 모두 삽입할 수 있습니다.)</p>
     </div>
     <div class="wg-grid" id="wgGrid"></div>
   </section>
@@ -150,7 +165,7 @@
         <h3>글 주제에 맞춰 기본 입력값 미리 채우기</h3>
         <ul class="rule-list">
           <li><strong>파라미터 결합:</strong> 예컨대 연봉 8,000만 원 포스팅이라면 <code>salary-net-pay.html?annual_salary=80000000&amp;embed=1</code>처럼 원하는 숫자를 URL에 붙여 넣을 수 있습니다.</li>
-          <li><strong>영문 블로그·해외 독자용:</strong> 모든 12종 위젯은 영문(<code>/en/</code>) 버전도 동일하게 지원합니다(<a href="en/widgets.html">영문 위젯 갤러리 보기</a>).</li>
+          <li><strong>영문 블로그·해외 독자용:</strong> 모든 18종 위젯은 영문(<code>/en/</code>) 버전도 동일하게 지원합니다(<a href="en/widgets.html">영문 위젯 갤러리 보기</a>).</li>
           <li><strong>이용 조건:</strong> 100% 무료이며 별도 승인이 필요 없습니다. 하단 1줄 출처 링크(<code>하루도구</code>)만 유지해 주시면 됩니다.</li>
         </ul>
       </div>
@@ -158,9 +173,11 @@
   </section>
 
   <aside class="hub-foot-note" aria-label="관련 허브 및 API 안내">
-    <p><strong>개발자·AI 에이전트 연동 안내:</strong> 웹페이지 임베드 외에 CLI·에이전트·MCP 연동이 필요하다면 <a href="llms.txt">llms.txt</a>, <a href="api/v1/index.json">Static JSON API</a>, 그리고 8종 마스터 조회표를 함께 활용해 보세요.</p>
+    <p><strong>개발자·AI 에이전트 연동 안내:</strong> 웹페이지 임베드 외에 CLI·에이전트·MCP 연동이 필요하다면 <a href="llms.txt">llms.txt</a>, <a href="api/v1/index.json">Static JSON API</a>, 그리고 10종 마스터 조회표를 함께 활용해 보세요.</p>
     <div class="hub-foot-links">
       <a href="table-salary-net-pay.html">연봉 실수령액표 (34구간)</a>
+      <a href="table-year-end-tax-2027.html">2027 연말정산 25% 공제표</a>
+      <a href="table-irp-retirement-annuity.html">퇴직금 IRP 연금 감면표</a>
       <a href="table-sole-vs-corp.html">개인사업자 vs 1인 법인표</a>
       <a href="table-home-acquisition-tax.html">주택 취득세·복비표</a>
       <a href="table-gift-tax.html">증여세·혼인 3억 공제표</a>
@@ -189,23 +206,44 @@
 (function(){
   const BASE='https://minstar.github.io/haru-tools/';
   const WIDGETS=[
-    {slug:'salary-net-pay',cat:'급여·세금',name:'연봉 실수령액 계산기',desc:'2026·2027 4대보험(국민연금 상한 617만)·간이세액표 기반 월 실수령액 즉시 계산.'},
-    {slug:'sole-vs-corp-tax',cat:'사업·절세',name:'개인사업자 vs 1인 법인 손익분기',desc:'종소세·지역건보 8.01% vs 법인세 9.9%·대표급여·배당 2,000만 절벽 공정 비교.'},
-    {slug:'home-acquisition-tax',cat:'주거·부동산',name:'주택 매매 취득세·생애최초·복비',desc:'6~9억 사선세율, 85㎡ 농특세 0.2%, 생애최초 200만 감면, 법정 중개보수 상한.'},
-    {slug:'mortgage-dsr-schedule',cat:'주거·부동산',name:'주담대 상환액·스트레스 DSR 40%',desc:'원리금균등·원금균등·체증식 총이자 및 3단계 스트레스 DSR 40% 대출 한도.'},
-    {slug:'gift-tax-marriage',cat:'금융·절세',name:'증여세·혼인·출산 3억 공제',desc:'10년 사전증여 합산, 본인 1.5억·양가 분산 3억 무세금, 세대생략 할증·3% 공제.'},
-    {slug:'year-end-tax-refund',cat:'급여·세금',name:'연말정산 카드 25% 환급 계산기',desc:'신용카드 15%·체크/현금 30%·전통시장 40% 황금비율 및 IRP 세액공제 환급.'},
-    {slug:'korea-customs-duty',cat:'해외직구·쇼핑',name:'해외직구 관부가세($150/$200)',desc:'미국 $200·일반 $150 면세한도, 합산과세 판정 및 CIF 관세·부가세 10% 자동 계산.'},
-    {slug:'llm-budget',cat:'AI FinOps',name:'LLM API 7종 월간 토큰 예산',desc:'GPT-4.1·Claude·Gemini·DeepSeek 입출력 토큰 기준 월 청구액 7종 동시 비교.'},
-    {slug:'mcp-context-bloat-cost',cat:'AI FinOps',name:'MCP 컨텍스트 비대화 vs 동적 검색',desc:'MCP 멀티 서버 JSON 스키마 토큰 세금과 defer_loading(Top-K) 월 절감액 산출.'},
-    {slug:'vram-selfhost-breakeven',cat:'AI FinOps',name:'LLM VRAM·GPU 셀프호스팅 손익분기',desc:'MoE 가중치+KV-Cache VRAM 산정 및 H100/H200/4090 vs API 손익분기 토큰량.'},
-    {slug:'korea-transit-pass',cat:'방한·서울여행',name:'서울 기후동행카드 vs 티머니',desc:'1·2·3·5·7일 관광권, 출국 인천공항철도 무료 하차 반영 손익분기 탑승 횟수.'},
-    {slug:'korea-tax-refund',cat:'방한·서울여행',name:'방한 외국인 면세 환급표 계산기',desc:'영수증 15,000원 최소액, 즉시환급(100만/500만), 공항 세관 확인(75,000원+) 판정.'}
+    {slug:'salary-net-pay',cat:'급여·세금',name:'2027 연봉 실수령액 계산기',sample:'annual_salary=80000000',desc:'2027 4대보험(국민연금 5.0%·상한 659만·장기요양 13.90%)·간이세액표 기반 월 실수령액 즉시 계산.'},
+    {slug:'dual-income-tax-optimizer',cat:'급여·세금',name:'맞벌이 연말정산 몰아주기 최적화',sample:'salary_a=90000000&salary_b=50000000',desc:'부부 카드 25%·의료비 3%·자녀 25/55/95만·결혼 100만 8조합 전수 탐색 최소 세액 시뮬레이터.'},
+    {slug:'youth-future-savings',cat:'금융·절세',name:'2027 청년미래적금 6·15·25%',sample:'monthly_deposit=500000&track=2',desc:'월 50만×3년 비과세 원리금+정부기여금(일반 6%·중소 15%·비수도권 25%) 및 은행 환산금리 비교.'},
+    {slug:'home-buying-allinone',cat:'원스톱 보드',name:'내집마련 원스톱 보드',sample:'available_cash=250000000&annual_income=95000000',desc:'취득세·생애최초 감면·복비·스트레스 DSR 40% 최대 대출한도와 잔금 부족액을 한 화면에서 통합 계산.'},
+    {slug:'job-offer-allinone',cat:'원스톱 보드',name:'이직·연봉협상 원스톱 보드',sample:'current_salary=65000000&offer_salary=82000000',desc:'현재 연봉 vs 이직 오퍼의 2027 월 실수령 증가액·사이닝 보너스·퇴직금·통근비 손익분기 비교.'},
+    {slug:'korea-trip-allinone',cat:'원스톱 보드',name:'방한 여행 원스톱 절약 보드',sample:'trip_days=5&shopping_per_person_krw=600000',desc:'공항 환전·로밍 vs 명동/WOWPASS·eSIM·기후동행카드·면세 환급 총 절약액 한눈에 계산.'},
+    {slug:'ai-agent-finops-allinone',cat:'원스톱 보드',name:'AI 에이전트 FinOps 감사 보드',sample:'monthly_sessions=50000&mcp_tools_loaded=120',desc:'MCP 스키마 세금·과잉반추 중복 턴·프롬프트 캐싱·H100 셀프호스팅 손익분기 3단계 통합 감사.'},
+    {slug:'sole-vs-corp-tax',cat:'사업·절세',name:'개인사업자 vs 1인 법인 손익분기',sample:'annual_net_profit=150000000',desc:'종소세·2027 지역건보 8.19% vs 법인세 9.9%·대표급여·배당 2,000만 절벽 공정 비교.'},
+    {slug:'home-acquisition-tax',cat:'주거·부동산',name:'주택 매매 취득세·생애최초·복비',sample:'purchase_price=850000000&first_time=1',desc:'6~9억 사선세율, 85㎡ 농특세 0.2%, 생애최초 200만 감면, 법정 중개보수 상한.'},
+    {slug:'mortgage-dsr-schedule',cat:'주거·부동산',name:'주담대 상환액·스트레스 DSR 40%',sample:'loan_amount=400000000&annual_rate=4.2',desc:'원리금균등·원금균등·체증식 총이자 및 3단계 스트레스 DSR 40% 대출 한도.'},
+    {slug:'gift-tax-marriage',cat:'금융·절세',name:'증여세·혼인·출산 3억 공제',sample:'gift_amount=300000000&marriage_deduct=1',desc:'10년 사전증여 합산, 본인 1.5억·양가 분산 3억 무세금, 세대생략 할증·3% 공제.'},
+    {slug:'year-end-tax-refund',cat:'급여·세금',name:'연말정산 카드 25%·자녀·결혼 환급',sample:'annual_salary=65000000&children_cnt=1',desc:'신용 15%·체크 30%·전통시장 40% 황금비율, IRP 900만, 자녀 25/55/95만·결혼 50/100만 공제.'},
+    {slug:'korea-customs-duty',cat:'해외직구·쇼핑',name:'해외직구 관부가세($150/$200)',sample:'item_price_usd=280&origin_mode=0',desc:'미국 $200·일반 $150 면세한도, 합산과세 판정 및 CIF 관세·부가세 10% 자동 계산.'},
+    {slug:'llm-budget',cat:'AI FinOps',name:'LLM API 7종 월간 토큰 예산',sample:'monthly_reqs=100000&input_tokens=3000',desc:'GPT-4.1·Claude·Gemini·DeepSeek 입출력 토큰 기준 월 청구액 7종 동시 비교.'},
+    {slug:'mcp-context-bloat-cost',cat:'AI FinOps',name:'MCP 컨텍스트 비대화 vs 동적 검색',sample:'monthly_sessions=50000&mcp_servers=8',desc:'MCP 멀티 서버 JSON 스키마 토큰 세금과 defer_loading(Top-K) 월 절감액 산출.'},
+    {slug:'vram-selfhost-breakeven',cat:'AI FinOps',name:'LLM VRAM·GPU 셀프호스팅 손익분기',sample:'params_b=70&monthly_m_tokens=800',desc:'MoE 가중치+KV-Cache VRAM 산정 및 H100/H200/4090 vs API 손익분기 토큰량.'},
+    {slug:'korea-transit-pass',cat:'방한·서울여행',name:'서울 기후동행카드 vs 티머니',sample:'pass_days=5&rides_per_day=4',desc:'1·2·3·5·7일 관광권, 출국 인천공항철도 무료 하차 반영 손익분기 탑승 횟수.'},
+    {slug:'korea-tax-refund',cat:'방한·서울여행',name:'방한 외국인 면세 환급표 계산기',sample:'r1=250000&r2=120000',desc:'영수증 15,000원 최소액, 즉시환급(100만/500만), 공항 세관 확인(75,000원+) 판정.'}
   ];
 
-  const makeSnippet=(w)=>{
-    const embedUrl=BASE+w.slug+'.html?embed=1';
-    const liveUrl=BASE+w.slug+'.html?compare=1#tool';
+  const paramInput=document.getElementById('wgCustomParams');
+  const sanitizeQuery=(raw)=>{
+    const s=String(raw||'').trim().replace(/^\?+/,'').replace(/[<>'"\s]/g,'');
+    if(!s)return '';
+    const sp=new URLSearchParams(s);
+    sp.delete('embed');
+    return sp.toString();
+  };
+  const getActiveQuery=()=>sanitizeQuery(paramInput?paramInput.value:'');
+  const makeUrls=(w,extraQs)=>{
+    const q=extraQs?extraQs:'';
+    const embedRel=w.slug+'.html?'+(q?(q+'&'):'')+'embed=1';
+    const embedUrl=BASE+embedRel;
+    const liveUrl=BASE+w.slug+'.html?'+(q?(q+'&'):'')+'compare=1#tool';
+    return {embedRel,embedUrl,liveUrl};
+  };
+  const makeSnippet=(w,extraQs)=>{
+    const {embedUrl,liveUrl}=makeUrls(w,extraQs);
     const fid='haru-wg-'+w.slug;
     return '<iframe id="'+fid+'" src="'+embedUrl+'" title="'+w.name+' — 하루도구" width="100%" height="720" loading="lazy" style="border:1px solid #dbe1e9;border-radius:16px;background:#fff;max-width:100%" referrerpolicy="no-referrer-when-downgrade"></iframe>\n'
       +'<script>window.addEventListener("message",function(e){if(e.data&&e.data.type==="haru-embed-resize"&&e.data.slug==="'+w.slug+'"&&e.data.height>200){var f=document.getElementById("'+fid+'");if(f)f.style.height=(e.data.height+8)+"px";}});<\/script>\n'
@@ -220,22 +258,51 @@
   const metaEl=document.getElementById('wgActiveMeta');
   const fullBtn=document.getElementById('openFullBtn');
   let active=WIDGETS[0];
+  let reloadTimer=null;
 
   const copyText=async(txt,msg)=>{
     try{await navigator.clipboard.writeText(txt);if(typeof say==='function')say(msg);}
     catch{codeBox.select();document.execCommand('copy');if(typeof say==='function')say(msg);}
   };
 
+  const syncActivePreview=(reloadFrame)=>{
+    const q=getActiveQuery();
+    const {embedRel,liveUrl}=makeUrls(active,q);
+    codeBox.value=makeSnippet(active,q);
+    fullBtn.href=q?(active.slug+'.html?'+q+'&compare=1#tool'):(active.slug+'.html');
+    titleEl.textContent=active.name+(q?(' (?'+q+'&embed=1)'):' (?embed=1)');
+    if(reloadFrame){
+      metaEl.textContent='높이 자동 동기화 중…';
+      frameEl.src=embedRel;
+    }
+  };
+
   const selectWidget=(w,scrollToPreview)=>{
     active=w;
-    titleEl.textContent=w.name+' (?embed=1)';
-    metaEl.textContent='높이 자동 동기화 중…';
-    frameEl.src=w.slug+'.html?embed=1';
-    codeBox.value=makeSnippet(w);
-    fullBtn.href=w.slug+'.html';
+    if(paramInput){
+      paramInput.value='';
+      paramInput.placeholder='예: '+(w.sample||'annual_salary=80000000');
+    }
+    syncActivePreview(true);
     Array.from(pillsEl.children).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.slug===w.slug)));
     if(scrollToPreview)document.getElementById('preview').scrollIntoView({behavior:'smooth',block:'start'});
   };
+
+  if(paramInput){
+    paramInput.addEventListener('input',()=>{
+      syncActivePreview(false);
+      clearTimeout(reloadTimer);
+      reloadTimer=setTimeout(()=>syncActivePreview(true),450);
+    });
+    document.getElementById('wgFillSample').onclick=()=>{
+      paramInput.value=active.sample||'';
+      syncActivePreview(true);
+    };
+    document.getElementById('wgClearParam').onclick=()=>{
+      paramInput.value='';
+      syncActivePreview(true);
+    };
+  }
 
   WIDGETS.forEach(w=>{
     const p=document.createElement('button');
@@ -251,14 +318,14 @@
     card.querySelector('p').textContent=w.desc;
     const acts=card.querySelector('.wg-c-acts');
     const bPrev=document.createElement('button');bPrev.type='button';bPrev.textContent='미리보기';bPrev.onclick=()=>selectWidget(w,true);
-    const bCopy=document.createElement('button');bCopy.type='button';bCopy.className='hot';bCopy.textContent='코드 복사';bCopy.onclick=()=>copyText(makeSnippet(w),'['+w.name+'] 반응형 위젯 HTML 코드를 복사했습니다.');
+    const bCopy=document.createElement('button');bCopy.type='button';bCopy.className='hot';bCopy.textContent='코드 복사';bCopy.onclick=()=>copyText(makeSnippet(w,''),'['+w.name+'] 반응형 위젯 HTML 코드를 복사했습니다.');
     const aOpen=document.createElement('a');aOpen.href=w.slug+'.html';aOpen.textContent='전체 열기 →';
     acts.append(bPrev,bCopy,aOpen);
     gridEl.appendChild(card);
   });
 
   document.getElementById('copyCodeBtn').onclick=()=>copyText(codeBox.value,'['+active.name+'] 반응형 위젯 HTML 코드를 복사했습니다.');
-  document.getElementById('copyUrlBtn').onclick=()=>copyText(BASE+active.slug+'.html?embed=1','노션(/embed)용 위젯 URL을 복사했습니다.');
+  document.getElementById('copyUrlBtn').onclick=()=>copyText(makeUrls(active,getActiveQuery()).embedUrl,'노션(/embed)용 위젯 URL을 복사했습니다.');
 
   window.addEventListener('message',(e)=>{
     if(e.data&&e.data.type==='haru-embed-resize'&&e.data.slug===active.slug&&Number(e.data.height)>200){

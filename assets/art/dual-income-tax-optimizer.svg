@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" width="384" height="340" fill="none" role="img" aria-label="Korea dual-income couple year-end tax deduction optimizer comparing Spouse A and Spouse B across 8 card, medical, and dependent splits">
+  <rect x="18" y="22" width="348" height="296" rx="26" fill="#e2f4ed" opacity="0.9"/>
+  <circle cx="88" cy="86" r="46" fill="#c8ebd9" opacity="0.72"/>
+  <circle cx="300" cy="248" r="52" fill="#d8e7ff" opacity="0.7"/>
+  <path d="M40 94h304M40 168h304M40 242h304" stroke="#14684f" stroke-width="1" opacity="0.12"/>
+
+  <!-- Left Card: Spouse A (Higher Bracket) -->
+  <g transform="translate(34, 42)">
+    <rect x="0" y="0" width="144" height="214" rx="16" fill="#102922" stroke="#102922" stroke-width="2.2"/>
+    <rect x="12" y="12" width="76" height="19" rx="6" fill="#14684f"/>
+    <text x="50" y="25" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="8.4" font-weight="800">SPOUSE A</text>
+    <text x="132" y="25" text-anchor="end" fill="#ffd78c" font-family="ui-monospace,Consolas,monospace" font-size="8.6" font-weight="800">7,800만</text>
+
+    <rect x="12" y="42" width="120" height="40" rx="8" fill="#1c3f35" stroke="#45b693" stroke-width="1.3"/>
+    <text x="20" y="57" fill="#a8e6cf" font-family="ui-monospace,Consolas,monospace" font-size="7.4" font-weight="700">DEPENDENTS + KIDS</text>
+    <text x="20" y="73" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="9.6" font-weight="800">26.4% BRACKET</text>
+
+    <rect x="12" y="92" width="120" height="36" rx="8" fill="#17352c"/>
+    <text x="20" y="107" fill="#9bc2b5" font-family="ui-monospace,Consolas,monospace" font-size="7.4" font-weight="700">25% CARD FLOOR</text>
+    <text x="20" y="121" fill="#ffd78c" font-family="ui-monospace,Consolas,monospace" font-size="9.2" font-weight="800">1,950만 (HIGH)</text>
+
+    <rect x="12" y="138" width="120" height="62" rx="10" fill="#17352c"/>
+    <text x="20" y="156" fill="#cbead9" font-family="ui-monospace,Consolas,monospace" font-size="7.6" font-weight="700">CHILD CREDIT 2027</text>
+    <text x="20" y="176" fill="#7ff2c9" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="800">25 / 55 / 95만</text>
+    <text x="20" y="191" fill="#a8e6cf" font-family="ui-monospace,Consolas,monospace" font-size="7.5" font-weight="700">DIRECT TAX CUT</text>
+  </g>
+
+  <!-- Right Card: Spouse B (Lower Floors) -->
+  <g transform="translate(206, 42)">
+    <rect x="0" y="0" width="144" height="214" rx="16" fill="#fbfefb" stroke="#102922" stroke-width="2.2"/>
+    <rect x="0" y="0" width="144" height="34" rx="16" fill="#1548c9" stroke="#102922" stroke-width="2.2"/>
+    <rect x="1" y="18" width="142" height="16" fill="#1548c9"/>
+    <line x1="0" y1="34" x2="144" y2="34" stroke="#102922" stroke-width="2"/>
+    <text x="72" y="22" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="8.8" font-weight="800">SPOUSE B · 4,600만</text>
+
+    <rect x="12" y="46" width="120" height="44" rx="8" fill="#edf2ff" stroke="#1548c9" stroke-width="1.3"/>
+    <text x="20" y="61" fill="#102922" font-family="ui-monospace,Consolas,monospace" font-size="7.4" font-weight="800">25% CARD FLOOR</text>
+    <text x="20" y="79" fill="#1548c9" font-family="ui-monospace,Consolas,monospace" font-size="10.2" font-weight="800">1,150만 (WIN)</text>
+
+    <rect x="12" y="98" width="120" height="44" rx="8" fill="#e2f4ed" stroke="#14684f" stroke-width="1.3"/>
+    <text x="20" y="113" fill="#102922" font-family="ui-monospace,Consolas,monospace" font-size="7.4" font-weight="800">3% MEDICAL FLOOR</text>
+    <text x="20" y="131" fill="#14684f" font-family="ui-monospace,Consolas,monospace" font-size="10.2" font-weight="800">138만 (WIN)</text>
+
+    <rect x="12" y="152" width="120" height="48" rx="8" fill="#fff7e2" stroke="#c57f14" stroke-width="1.3"/>
+    <text x="20" y="168" fill="#7c4a00" font-family="ui-monospace,Consolas,monospace" font-size="7.4" font-weight="800">8-COMBO SOLVER</text>
+    <text x="20" y="187" fill="#102922" font-family="ui-monospace,Consolas,monospace" font-size="9.2" font-weight="800">OPTIMAL SPLIT</text>
+  </g>
+
+  <!-- Center Switch Badge -->
+  <circle cx="192" cy="148" r="19" fill="#ffc945" stroke="#102922" stroke-width="2.2"/>
+  <text x="192" y="152" text-anchor="middle" fill="#102922" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="900">8x</text>
+
+  <!-- Bottom Banner -->
+  <rect x="34" y="268" width="316" height="32" rx="10" fill="#14684f" stroke="#102922" stroke-width="2"/>
+  <text x="192" y="288" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="9.2" font-weight="800">JAN 2027 HOMETAX · DUAL-INCOME TAX OPTIMIZER</text>
+</svg>

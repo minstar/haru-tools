@@ -13,18 +13,18 @@
         "question": "2026·2027 연말정산 카드 25% 황금비율 소득공제·예상 환급액 계산기",
         "description": "총급여 5,500만 원 근로자가 신용카드 1,800만·체크카드 600만·전통시장/교통 240만 원과 연금·IRP 600만 원을 지출하면 총 1,550,588원(카드 560,588 + IRP 990,000원)을 환급받으며, 25% 초과분만 체크카드로 옮겨도 92,813원을 더 돌려받습니다.",
         "canonical_url": "https://minstar.github.io/haru-tools/year-end-tax-refund.html",
-        "url_template": "https://minstar.github.io/haru-tools/year-end-tax-refund.html?annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}&compare=1#tool",
-        "query_template": "annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}",
-        "sample_deeplink": "https://minstar.github.io/haru-tools/year-end-tax-refund.html?annual_salary=55000000&credit_spend=18000000&debit_cash_spend=6000000&market_transit_spend=2400000&pension_irp_paid=6000000&marginal_tax_bracket=0&compare=1#tool",
+        "url_template": "https://minstar.github.io/haru-tools/year-end-tax-refund.html?annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}&children_cnt={children_cnt}&marriage_credit={marriage_credit}&compare=1#tool",
+        "query_template": "annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}&children_cnt={children_cnt}&marriage_credit={marriage_credit}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/year-end-tax-refund.html?annual_salary=55000000&credit_spend=18000000&debit_cash_spend=6000000&market_transit_spend=2400000&pension_irp_paid=6000000&marginal_tax_bracket=0&children_cnt=0&marriage_credit=0&compare=1#tool",
         "default_results": [
                     "예상 연말정산 절세·환급 합계: 1,550,588원 (카드 560,588원 + 연금·IRP 990,000원)",
                     "총급여 25% 최저사용 기준선: 13,750,000원 (총 사용 26,400,000원 · 초과분 12,650,000원 공제)",
                     "카드 소득공제 인정액 (기본+추가): 3,397,500원 (기본 3,000,000 / 300만 한도 + 추가 397,500원)",
                     "카드 소득공제 예상 환급액: 560,588원 (적용 한계세율 16.5% · 지방소득세 포함)",
-                    "연금저축·IRP 세액공제 환급액: 990,000원 (인정 납입 6,000,000원 × 16.5%)",
+                    "연금저축·IRP · 자녀·결혼 세액공제: 990,000원 (IRP 990,000원 · 인정 납입 6,000,000원 × 16.5%)",
                     "25% 초과 신용카드 → 체크(30%) 전환 시: 기본한도 300만 달성 (추가한도 연동 시 +92,813원 더 환급)"
                   ],
-        "citation_markdown": "[2026·2027 연말정산 카드 25% 소득공제·환급액 계산기 · 신용카드·체크카드 황금비율 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/year-end-tax-refund.html?annual_salary=55000000&credit_spend=18000000&debit_cash_spend=6000000&market_transit_spend=2400000&pension_irp_paid=6000000&marginal_tax_bracket=0&compare=1#tool)"
+        "citation_markdown": "[2026·2027 연말정산 카드 25% 소득공제·환급액 계산기 · 신용카드·체크카드 황금비율 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/year-end-tax-refund.html?annual_salary=55000000&credit_spend=18000000&debit_cash_spend=6000000&market_transit_spend=2400000&pension_irp_paid=6000000&marginal_tax_bracket=0&children_cnt=0&marriage_credit=0&compare=1#tool)"
       },
   "en": {
         "title": "Korea 2026–2027 Year-End Tax Refund & Credit/Debit Card 25% Deduction Calculator | Haru Tools",
@@ -32,18 +32,18 @@
         "question": "Korea 2026–2027 Year-End Tax Refund & Credit/Debit Card 25% Deduction Calculator",
         "description": "On a 55M KRW Korean salary with 18M credit, 6M debit, 2.4M transit/market spend, and 6M IRP deposit, your estimated year-end tax refund totals 1,550,588 KRW (560,588 card + 990,000 IRP). Optimize the 25% credit/debit golden ratio.",
         "canonical_url": "https://minstar.github.io/haru-tools/en/year-end-tax-refund.html",
-        "url_template": "https://minstar.github.io/haru-tools/en/year-end-tax-refund.html?annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}&compare=1#tool",
-        "query_template": "annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}",
-        "sample_deeplink": "https://minstar.github.io/haru-tools/en/year-end-tax-refund.html?annual_salary=55000000&credit_spend=18000000&debit_cash_spend=6000000&market_transit_spend=2400000&pension_irp_paid=6000000&marginal_tax_bracket=0&compare=1#tool",
+        "url_template": "https://minstar.github.io/haru-tools/en/year-end-tax-refund.html?annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}&children_cnt={children_cnt}&marriage_credit={marriage_credit}&compare=1#tool",
+        "query_template": "annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}&children_cnt={children_cnt}&marriage_credit={marriage_credit}",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/year-end-tax-refund.html?annual_salary=55000000&credit_spend=18000000&debit_cash_spend=6000000&market_transit_spend=2400000&pension_irp_paid=6000000&marginal_tax_bracket=0&children_cnt=0&marriage_credit=0&compare=1#tool",
         "default_results": [
                     "Estimated Total Year-End Tax Refund: 1,550,588 KRW (Card 560,588 + Pension/IRP 990,000)",
                     "25% Minimum Spend Threshold: 13,750,000 KRW (Total 26,400,000 KRW · 12,650,000 KRW deductible)",
                     "Eligible Card Income Deduction: 3,397,500 KRW (Base 3,000,000 / 3M cap + Extra 397,500)",
                     "Card Deduction Tax Savings: 560,588 KRW (16.5% marginal rate incl. local tax)",
-                    "Pension Savings & IRP Tax Credit: 990,000 KRW (6,000,000 KRW base × 16.5%)",
+                    "Pension / IRP, Child & Marriage Credits: 990,000 KRW (IRP 990,000 · 6,000,000 KRW × 16.5%)",
                     "If Excess Credit Shifted to 30% Debit: Base 3M cap full (+92,813 KRW extra via 40% spillover)"
                   ],
-        "citation_markdown": "[Korea 2026–2027 Year-End Tax Refund & Credit/Debit Card 25% Deduction Calculator | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/year-end-tax-refund.html?annual_salary=55000000&credit_spend=18000000&debit_cash_spend=6000000&market_transit_spend=2400000&pension_irp_paid=6000000&marginal_tax_bracket=0&compare=1#tool)"
+        "citation_markdown": "[Korea 2026–2027 Year-End Tax Refund & Credit/Debit Card 25% Deduction Calculator | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/year-end-tax-refund.html?annual_salary=55000000&credit_spend=18000000&debit_cash_spend=6000000&market_transit_spend=2400000&pension_irp_paid=6000000&marginal_tax_bracket=0&children_cnt=0&marriage_credit=0&compare=1#tool)"
       },
   "parameters": [
             {
@@ -91,11 +91,11 @@
               "type": "number",
               "default": "2400000",
               "unit": "원",
-              "label": "연간 전통시장·대중교통·문화 사용액 (40% 추가한도)",
+              "label": "연간 전통시장·대중교통·문화·수영장/헬스장 사용액 (추가한도)",
               "min": null,
               "max": null,
               "step": null,
-              "label_en": "Traditional market, transit & culture spend (40% extra cap)",
+              "label_en": "Traditional market, transit, culture & gym/pool spend (extra cap)",
               "unit_en": "KRW"
             },
             {
@@ -121,6 +121,28 @@
               "options": "0=총급여 기준 자동 추정, 1=16.5% (과표 1,400~5,000만), 2=26.4% (과표 5,000~8,800만), 3=38.5% (과표 8,800만~1.5억)",
               "label_en": "Marginal tax rate bracket (incl. 10% local tax)",
               "options_en": "0=Auto-estimate from gross salary, 1=16.5% (Taxable base 14M–50M), 2=26.4% (Taxable base 50M–88M), 3=38.5% (Taxable base 88M–150M)"
+            },
+            {
+              "index": 6,
+              "param": "children_cnt",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "자녀세액공제 대상 자녀 수 (2026귀속 인상)",
+              "options": "0=0명 (미적용 · 0원), 1=1명 (25만 원), 2=2명 (55만 원 · 25만+30만), 3=3명 (95만 원 · 3째+ 40만)",
+              "label_en": "Eligible children for Child Tax Credit (2026 raised)",
+              "options_en": "0=0 children (0 KRW), 1=1 child (250,000 KRW), 2=2 children (550,000 KRW), 3=3 children (950,000 KRW · +400k/3rd+)"
+            },
+            {
+              "index": 7,
+              "param": "marriage_credit",
+              "type": "select",
+              "default": "0",
+              "unit": "",
+              "label": "결혼세액공제 (2024~2026 혼인신고)",
+              "options": "0=해당 없음 (0원), 1=본인 1인 (50만 원 · 생애 1회), 2=부부 합산 (100만 원 · 각 50만)",
+              "label_en": "Marriage Tax Credit (2024–2026 marriage reg.)",
+              "options_en": "0=Not applicable (0 KRW), 1=Individual · 500,000 KRW (once), 2=Couple combined · 1,000,000 KRW"
             }
           ],
   "compare_parameter": {

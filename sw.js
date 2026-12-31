@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'haru-pwa-v2.2.0';
+const CACHE_NAME = 'haru-pwa-v2.3.0';
 const CORE_SHELL = [
   './',
   './index.html',

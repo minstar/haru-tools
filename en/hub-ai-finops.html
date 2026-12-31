@@ -46,8 +46,8 @@
     {
       "@type": "ItemList",
       "@id": "https://minstar.github.io/haru-tools/en/hub-ai-finops.html#tool-list",
-      "name": "15 AI & Cloud FinOps Unit-Economics Calculators",
-      "numberOfItems": 15,
+      "name": "16 AI & Cloud FinOps Unit-Economics Calculators",
+      "numberOfItems": 16,
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "itemListElement": [
         {
@@ -147,6 +147,20 @@
           "name": "AI Agent FinOps All-in-One 3-Stage Audit Board",
           "description": "Combine prompt caching, MCP defer_loading tool search, O(N^2) agent loop & over-reflection savings, and H100 self-hosting break-even in one unified board.",
           "url": "https://minstar.github.io/haru-tools/en/ai-agent-finops-allinone.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "2027 AI Coding Agent Team Cost & ROI Calculator",
+          "description": "Compare Cursor and Claude Code team flat seats + overage against 90% cached BYOK API with extended thinking multipliers and engineer ROI.",
+          "url": "https://minstar.github.io/haru-tools/en/coding-agent-team-cost.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "2027 Multimodal OCR & Vision Router Cost Calculator",
+          "description": "Calculate OpenAI 512px, Claude WxH/750, and Gemini 768px image tile tokens with a 2-tier Flash-to-Sonnet 4 cascade, 1024px pre-resize, and 50% Batch discounts.",
+          "url": "https://minstar.github.io/haru-tools/en/multimodal-ocr-router-cost.html"
         }
       ]
     },
@@ -227,7 +241,7 @@
   </div>
 
   <section class="hub-hero" aria-labelledby="hub-title">
-    <div class="hub-kicker"><span>AI · CLOUD FINOPS PLAYBOOK</span> 15 Unit-Economics Calculators Unified Guide</div>
+    <div class="hub-kicker"><span>AI · CLOUD FINOPS PLAYBOOK</span> 16 Unit-Economics Calculators Unified Guide</div>
     <h1 id="hub-title">AI &amp; Cloud FinOps Architecture Playbook: VRAM Self-Hosting, RL GRPO, Agent Over-Reflection, Caching, Voice &amp; R2 Guide</h1>
     <p class="hub-lead">Production AI margins rarely break on headline per-million token list prices—they break on multipliers engineers forget to model together. Walk through four structured checkpoints: <strong>(1) Model-tier &amp; $20/$200 subscription vs. BYOK API screening</strong>, <strong>(2) Prompt-caching TTL &amp; 50% Batch stacking</strong>, <strong>(3) Multi-step ReAct loops, Realtime Voice audio replay &amp; hidden Thinking tokens</strong>, and <strong>(4) RAG chunk overlap, Cloudflare R2 Class A/B rounding, LLM-as-a-Judge CI evals &amp; GPU cold-start overhead</strong>.</p>
 
@@ -255,10 +269,11 @@
     </div>
 
     <nav class="hub-jumps" aria-label="Playbook section jumps">
-      <a class="jump-link accent" href="coding-agent-team-cost.html">⚡ 2027 AI Coding Agent Team Cost &amp; ROI &rarr;</a>
+      <a class="jump-link accent" href="multimodal-ocr-router-cost.html">⚡ 2027 Multimodal OCR &amp; Vision Router Cost &rarr;</a>
+      <a class="jump-link" href="coding-agent-team-cost.html">2027 AI Coding Agent Team Cost &amp; ROI &rarr;</a>
       <a class="jump-link" href="ai-agent-finops-allinone.html">AI Agent FinOps All-in-One 3-Stage Audit &rarr;</a>
       <a class="jump-link" href="#playbook">1. 4-Step FinOps Decision Flow</a>
-      <a class="jump-link" href="#matrix">2. 15-Tool Master Deep-Link Matrix</a>
+      <a class="jump-link" href="#matrix">2. 16-Tool Master Deep-Link Matrix</a>
       <a class="jump-link" href="#thresholds">3. Architecture Cost-Leak Guardrails</a>
       <a class="jump-link" href="#faq">4. Compositional FinOps FAQ</a>
       <a class="jump-link" href="table-llm-pricing.html">📊 LLM Pricing · MCP · VRAM Master Table</a>
@@ -283,6 +298,7 @@
         <p>Output tokens typically cost 3x–5x more than input tokens. Long-document RAG summarization (12k in / 400 out) rewards low input rates, while coding and reasoning workloads (1.5k in / 3k out) are dominated by output pricing. For individual developer agents, always apply realistic 70%–85% prompt cache hit rates before upgrading to a $100–$200 subscription.</p>
         <div class="step-threshold"><strong>Rule of Thumb:</strong> At 18 Sonnet 4 coding sessions/workday with 75% prompt caching, BYOK API costs <strong>$51.83/mo</strong>—flat $200 plans only overtake cached BYOK above <strong>70 sessions/day</strong>.</div>
         <div class="step-links">
+          <a class="tool-pill" href="multimodal-ocr-router-cost.html">Multimodal OCR &amp; Vision Router &rarr;</a>
           <a class="tool-pill" href="llm-budget.html">7-Model LLM Budget &rarr;</a>
           <a class="tool-pill" href="coding-agent-team-cost.html">2027 AI Coding Team Cost &amp; ROI &rarr;</a>
           <a class="tool-pill" href="ai-plan-vs-api.html">$20/$200 Plan vs. BYOK API &rarr;</a>
@@ -360,6 +376,20 @@
           </tr>
         </thead>
         <tbody>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="multimodal-ocr-router-cost.html">Multimodal OCR &amp; Vision Router Cost</a>
+              <span class="tool-sub">OpenAI 512px · Claude W&times;H/750 · Gemini 768px Tiles &amp; 2-Tier Cascade</span>
+            </td>
+            <td class="hub-trap-cell">Sending raw 300 DPI PDF scans straight to frontier vision models instead of 1024px pre-resizing, 50% Batch, and Flash &rarr; Sonnet 4 escalation routing</td>
+            <td class="hub-bench-cell">100k pages (1024px resize, 85% Flash pass): 2-tier router <span class="bench-num">$240/mo vs. Claude-only $898/mo (-73.3%)</span></td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="multimodal-ocr-router-cost.html?monthly_pages=500000&amp;page_res_mode=1&amp;json_out_tokens=500&amp;tier1_pass_pct=80&amp;pre_resize_1024=1&amp;batch_discount=1&amp;compare=1#tool"><span>500k 300-DPI Scans (1024px + Batch 50%)</span><code>compare=1</code></a>
+                <a class="dl-chip" href="multimodal-ocr-router-cost.html?monthly_pages=300000&amp;page_res_mode=2&amp;json_out_tokens=250&amp;tier1_pass_pct=92&amp;pre_resize_1024=0&amp;batch_discount=0&amp;compare=1#tool"><span>300k Live Mobile Receipts (Unresized)</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
           <tr>
             <td class="hub-tool-cell">
               <a class="tool-name" href="mcp-context-bloat-cost.html">MCP Context Bloat vs. Tool Search</a>
@@ -597,7 +627,7 @@
     <p><strong>Verification &amp; Scope Note (Updated Dec 30, 2026):</strong> All benchmark values above are pre-verified against each simulator’s deterministic formula and public December 2026 cloud/LLM API billing mechanics (per-1M token USD tiers, audio per-minute pricing, cache write/read multipliers, and Cloudflare R2 standard rates). Always confirm final enterprise discounts and provider rate cards before signing annual commitments.</p>
     <div class="hub-foot-links">
       <a href="table-llm-pricing.html">2026–2027 LLM Pricing, MCP &amp; VRAM Master Table</a>
-      <a href="widgets.html">Free Embeddable Widgets (12 Tools)</a>
+      <a href="widgets.html">Free Embeddable Widgets (18 Tools)</a>
       <a href="./">Haru Tools English Index</a>
       <a href="hub-korea-tax-finance.html">Korea Tax &amp; Finance Playbook</a>
       <a href="hub-korea-travel.html">Korea Inbound Travel Playbook</a>

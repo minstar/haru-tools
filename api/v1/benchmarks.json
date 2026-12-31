@@ -17,6 +17,14 @@
           "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
           "en_hub_url": "https://minstar.github.io/haru-tools/en/hub-korea-tax-finance.html",
           "deeplink_templates": {
+                        "dual-income-tax-optimizer": "https://minstar.github.io/haru-tools/dual-income-tax-optimizer.html?salary_a={salary_a}&salary_b={salary_b}&couple_credit_spend={couple_credit_spend}&couple_debit_spend={couple_debit_spend}&couple_medical_spend={couple_medical_spend}&dependents_kids={dependents_kids}&marry_credit_2026={marry_credit_2026}&compare=1#tool",
+                        "dual-income-tax-optimizer_en": "https://minstar.github.io/haru-tools/en/dual-income-tax-optimizer.html?salary_a={salary_a}&salary_b={salary_b}&couple_credit_spend={couple_credit_spend}&couple_debit_spend={couple_debit_spend}&couple_medical_spend={couple_medical_spend}&dependents_kids={dependents_kids}&marry_credit_2026={marry_credit_2026}&compare=1#tool",
+                        "njob-side-hustle-nhis-tax": "https://minstar.github.io/haru-tools/njob-side-hustle-nhis-tax.html?dayjob_salary={dayjob_salary}&side_gross_rev={side_gross_rev}&expense_rate_pct={expense_rate_pct}&withholding_mode={withholding_mode}&fin_dividend_krw={fin_dividend_krw}&compare=1#tool",
+                        "njob-side-hustle-nhis-tax_en": "https://minstar.github.io/haru-tools/en/njob-side-hustle-nhis-tax.html?dayjob_salary={dayjob_salary}&side_gross_rev={side_gross_rev}&expense_rate_pct={expense_rate_pct}&withholding_mode={withholding_mode}&fin_dividend_krw={fin_dividend_krw}&compare=1#tool",
+                        "paycheck-2027-impact": "https://minstar.github.io/haru-tools/paycheck-2027-impact.html?annual_salary={annual_salary}&nontax_monthly={nontax_monthly}&dependents={dependents}&monthly_rent={monthly_rent}&marrying_2027={marrying_2027}&youth_savings_track={youth_savings_track}&compare=1#tool",
+                        "paycheck-2027-impact_en": "https://minstar.github.io/haru-tools/en/paycheck-2027-impact.html?annual_salary={annual_salary}&nontax_monthly={nontax_monthly}&dependents={dependents}&monthly_rent={monthly_rent}&marrying_2027={marrying_2027}&youth_savings_track={youth_savings_track}&compare=1#tool",
+                        "youth-future-savings": "https://minstar.github.io/haru-tools/youth-future-savings.html?monthly_deposit={monthly_deposit}&track={track}&bank_rate_pct={bank_rate_pct}&months={months}&compare_bank_rate={compare_bank_rate}&compare=1#tool",
+                        "youth-future-savings_en": "https://minstar.github.io/haru-tools/en/youth-future-savings.html?monthly_deposit={monthly_deposit}&track={track}&bank_rate_pct={bank_rate_pct}&months={months}&compare_bank_rate={compare_bank_rate}&compare=1#tool",
                         "job-offer-allinone": "https://minstar.github.io/haru-tools/job-offer-allinone.html?current_salary={current_salary}&offer_salary={offer_salary}&offer_bonus_yr={offer_bonus_yr}&nontax_monthly={nontax_monthly}&dependents={dependents}&sev_mode={sev_mode}&commute_extra_mo={commute_extra_mo}&compare=1#tool",
                         "job-offer-allinone_en": "https://minstar.github.io/haru-tools/en/job-offer-allinone.html?current_salary={current_salary}&offer_salary={offer_salary}&offer_bonus_yr={offer_bonus_yr}&nontax_monthly={nontax_monthly}&dependents={dependents}&sev_mode={sev_mode}&commute_extra_mo={commute_extra_mo}&compare=1#tool",
                         "sole-vs-corp-tax": "https://minstar.github.io/haru-tools/sole-vs-corp-tax.html?annual_net_profit={annual_net_profit}&ceo_salary_yr={ceo_salary_yr}&dividend_payout_pct={dividend_payout_pct}&personal_deduction_krw={personal_deduction_krw}&corp_cpa_fee_yr={corp_cpa_fee_yr}&biz_tax_credit_pct={biz_tax_credit_pct}&sole_nhis_mode={sole_nhis_mode}&compare=1#tool",
@@ -27,8 +35,8 @@
                         "korea-f27-visa-points_en": "https://minstar.github.io/haru-tools/en/korea-f27-visa-points.html?applicant_age={applicant_age}&degree_tier={degree_tier}&annual_income_m={annual_income_m}&korean_level={korean_level}&kiip_bonus={kiip_bonus}&extra_bonus_pts={extra_bonus_pts}&penalty_pts={penalty_pts}&compare=1#tool",
                         "etf-dividend-compound": "https://minstar.github.io/haru-tools/etf-dividend-compound.html?initial_principal={initial_principal}&monthly_add={monthly_add}&invest_years={invest_years}&price_growth_pct={price_growth_pct}&dividend_yield_pct={dividend_yield_pct}&reinvest_drip={reinvest_drip}&account_tax_mode={account_tax_mode}&compare=1#tool",
                         "etf-dividend-compound_en": "https://minstar.github.io/haru-tools/en/etf-dividend-compound.html?initial_principal={initial_principal}&monthly_add={monthly_add}&invest_years={invest_years}&price_growth_pct={price_growth_pct}&dividend_yield_pct={dividend_yield_pct}&reinvest_drip={reinvest_drip}&account_tax_mode={account_tax_mode}&compare=1#tool",
-                        "year-end-tax-refund": "https://minstar.github.io/haru-tools/year-end-tax-refund.html?annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}&compare=1#tool",
-                        "year-end-tax-refund_en": "https://minstar.github.io/haru-tools/en/year-end-tax-refund.html?annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}&compare=1#tool",
+                        "year-end-tax-refund": "https://minstar.github.io/haru-tools/year-end-tax-refund.html?annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}&children_cnt={children_cnt}&marriage_credit={marriage_credit}&compare=1#tool",
+                        "year-end-tax-refund_en": "https://minstar.github.io/haru-tools/en/year-end-tax-refund.html?annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}&children_cnt={children_cnt}&marriage_credit={marriage_credit}&compare=1#tool",
                         "gift-tax-marriage": "https://minstar.github.io/haru-tools/gift-tax-marriage.html?gift_amount={gift_amount}&prior_gift_10yr={prior_gift_10yr}&donor_relation={donor_relation}&marriage_birth_ded={marriage_birth_ded}&gen_skip={gen_skip}&timely_filing={timely_filing}&compare=1#tool",
                         "gift-tax-marriage_en": "https://minstar.github.io/haru-tools/en/gift-tax-marriage.html?gift_amount={gift_amount}&prior_gift_10yr={prior_gift_10yr}&donor_relation={donor_relation}&marriage_birth_ded={marriage_birth_ded}&gen_skip={gen_skip}&timely_filing={timely_filing}&compare=1#tool",
                         "mortgage-dsr-schedule": "https://minstar.github.io/haru-tools/mortgage-dsr-schedule.html?loan_amount={loan_amount}&annual_rate={annual_rate}&loan_years={loan_years}&grace_months={grace_months}&annual_income={annual_income}&stress_add_rate={stress_add_rate}&other_debt_annual={other_debt_annual}&compare=1#tool",
@@ -64,6 +72,54 @@
                         "parental-leave-pay_en": "https://minstar.github.io/haru-tools/en/parental-leave-pay.html?ordinary_wage_a={ordinary_wage_a}&leave_months_a={leave_months_a}&scheme_mode={scheme_mode}&ordinary_wage_b={ordinary_wage_b}&leave_months_b={leave_months_b}&child_age_tier={child_age_tier}&compare=1#tool"
                       },
           "recommended_calculators": [
+                          {
+                            "slug": "dual-income-tax-optimizer",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/dual-income-tax-optimizer.json",
+                            "title_ko": "2027 맞벌이 연말정산 몰아주기 최적화 계산기 · 카드 25%·의료비 3%·부양가족 8조합 비교 · 하루도구",
+                            "canonical_url": "https://minstar.github.io/haru-tools/dual-income-tax-optimizer.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/dual-income-tax-optimizer.html?salary_a={salary_a}&salary_b={salary_b}&couple_credit_spend={couple_credit_spend}&couple_debit_spend={couple_debit_spend}&couple_medical_spend={couple_medical_spend}&dependents_kids={dependents_kids}&marry_credit_2026={marry_credit_2026}&compare=1#tool",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/dual-income-tax-optimizer.html?salary_a=78000000&salary_b=46000000&couple_credit_spend=22000000&couple_debit_spend=12000000&couple_medical_spend=4500000&dependents_kids=2&marry_credit_2026=0&compare=1#tool",
+                            "title_en": "2027 Korea Dual-Income Couple Year-End Tax Deduction Optimizer (8-Combo Solver) | Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/dual-income-tax-optimizer.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/dual-income-tax-optimizer.html?salary_a={salary_a}&salary_b={salary_b}&couple_credit_spend={couple_credit_spend}&couple_debit_spend={couple_debit_spend}&couple_medical_spend={couple_medical_spend}&dependents_kids={dependents_kids}&marry_credit_2026={marry_credit_2026}&compare=1#tool",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/dual-income-tax-optimizer.html?salary_a=78000000&salary_b=46000000&couple_credit_spend=22000000&couple_debit_spend=12000000&couple_medical_spend=4500000&dependents_kids=2&marry_credit_2026=0&compare=1#tool"
+                          },
+                          {
+                            "slug": "njob-side-hustle-nhis-tax",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/njob-side-hustle-nhis-tax.json",
+                            "title_ko": "2027 직장인 부업·N잡 보수외소득 건보료(2,000만) & 5월 종합소득세 예비비 계산기 · 하루도구",
+                            "canonical_url": "https://minstar.github.io/haru-tools/njob-side-hustle-nhis-tax.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/njob-side-hustle-nhis-tax.html?dayjob_salary={dayjob_salary}&side_gross_rev={side_gross_rev}&expense_rate_pct={expense_rate_pct}&withholding_mode={withholding_mode}&fin_dividend_krw={fin_dividend_krw}&compare=1#tool",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/njob-side-hustle-nhis-tax.html?dayjob_salary=65000000&side_gross_rev=36000000&expense_rate_pct=40&withholding_mode=0&fin_dividend_krw=3000000&compare=1#tool",
+                            "title_en": "2027 Korea Side-Hustle Extra NHIS (₩20M Cliff) & May Comprehensive Tax Calculator | Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/njob-side-hustle-nhis-tax.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/njob-side-hustle-nhis-tax.html?dayjob_salary={dayjob_salary}&side_gross_rev={side_gross_rev}&expense_rate_pct={expense_rate_pct}&withholding_mode={withholding_mode}&fin_dividend_krw={fin_dividend_krw}&compare=1#tool",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/njob-side-hustle-nhis-tax.html?dayjob_salary=65000000&side_gross_rev=36000000&expense_rate_pct=40&withholding_mode=0&fin_dividend_krw=3000000&compare=1#tool"
+                          },
+                          {
+                            "slug": "paycheck-2027-impact",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/paycheck-2027-impact.json",
+                            "title_ko": "2027년 내 월급·세금·청년미래적금 변화 계산기 · 국민연금 5.0%·월세 1,400만·결혼지원금 100만 · 하루도구",
+                            "canonical_url": "https://minstar.github.io/haru-tools/paycheck-2027-impact.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/paycheck-2027-impact.html?annual_salary={annual_salary}&nontax_monthly={nontax_monthly}&dependents={dependents}&monthly_rent={monthly_rent}&marrying_2027={marrying_2027}&youth_savings_track={youth_savings_track}&compare=1#tool",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/paycheck-2027-impact.html?annual_salary=60000000&nontax_monthly=200000&dependents=1&monthly_rent=950000&marrying_2027=0&youth_savings_track=1&compare=1#tool",
+                            "title_en": "2027 South Korea Paycheck & Tax Law Impact Calculator · NPS 5.0%, ₩14M Rent Credit & ₩1M Marriage Grant · Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/paycheck-2027-impact.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/paycheck-2027-impact.html?annual_salary={annual_salary}&nontax_monthly={nontax_monthly}&dependents={dependents}&monthly_rent={monthly_rent}&marrying_2027={marrying_2027}&youth_savings_track={youth_savings_track}&compare=1#tool",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/paycheck-2027-impact.html?annual_salary=60000000&nontax_monthly=200000&dependents=1&monthly_rent=950000&marrying_2027=0&youth_savings_track=1&compare=1#tool"
+                          },
+                          {
+                            "slug": "youth-future-savings",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/youth-future-savings.json",
+                            "title_ko": "2027 청년미래적금 만기 수령액 계산기 · 일반 6%·우대 15%·비수도권 25% 기여금·비과세 · 하루도구",
+                            "canonical_url": "https://minstar.github.io/haru-tools/youth-future-savings.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/youth-future-savings.html?monthly_deposit={monthly_deposit}&track={track}&bank_rate_pct={bank_rate_pct}&months={months}&compare_bank_rate={compare_bank_rate}&compare=1#tool",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/youth-future-savings.html?monthly_deposit=500000&track=1&bank_rate_pct=4.5&months=36&compare_bank_rate=3.5&compare=1#tool",
+                            "title_en": "2027 Korea Youth Future Savings Calculator · 6%/15%/25% Gov Match & 0% Tax-Exempt · Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/youth-future-savings.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/youth-future-savings.html?monthly_deposit={monthly_deposit}&track={track}&bank_rate_pct={bank_rate_pct}&months={months}&compare_bank_rate={compare_bank_rate}&compare=1#tool",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/youth-future-savings.html?monthly_deposit=500000&track=1&bank_rate_pct=4.5&months=36&compare_bank_rate=3.5&compare=1#tool"
+                          },
                           {
                             "slug": "job-offer-allinone",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/job-offer-allinone.json",
@@ -129,12 +185,12 @@
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/year-end-tax-refund.json",
                             "title_ko": "2026·2027 연말정산 카드 25% 소득공제·환급액 계산기 · 신용카드·체크카드 황금비율 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/year-end-tax-refund.html",
-                            "deeplink_template": "https://minstar.github.io/haru-tools/year-end-tax-refund.html?annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}&compare=1#tool",
-                            "sample_deeplink": "https://minstar.github.io/haru-tools/year-end-tax-refund.html?annual_salary=55000000&credit_spend=18000000&debit_cash_spend=6000000&market_transit_spend=2400000&pension_irp_paid=6000000&marginal_tax_bracket=0&compare=1#tool",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/year-end-tax-refund.html?annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}&children_cnt={children_cnt}&marriage_credit={marriage_credit}&compare=1#tool",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/year-end-tax-refund.html?annual_salary=55000000&credit_spend=18000000&debit_cash_spend=6000000&market_transit_spend=2400000&pension_irp_paid=6000000&marginal_tax_bracket=0&children_cnt=0&marriage_credit=0&compare=1#tool",
                             "title_en": "Korea 2026–2027 Year-End Tax Refund & Credit/Debit Card 25% Deduction Calculator | Haru Tools",
                             "en_canonical_url": "https://minstar.github.io/haru-tools/en/year-end-tax-refund.html",
-                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/year-end-tax-refund.html?annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}&compare=1#tool",
-                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/year-end-tax-refund.html?annual_salary=55000000&credit_spend=18000000&debit_cash_spend=6000000&market_transit_spend=2400000&pension_irp_paid=6000000&marginal_tax_bracket=0&compare=1#tool"
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/year-end-tax-refund.html?annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}&children_cnt={children_cnt}&marriage_credit={marriage_credit}&compare=1#tool",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/year-end-tax-refund.html?annual_salary=55000000&credit_spend=18000000&debit_cash_spend=6000000&market_transit_spend=2400000&pension_irp_paid=6000000&marginal_tax_bracket=0&children_cnt=0&marriage_credit=0&compare=1#tool"
                           },
                           {
                             "slug": "gift-tax-marriage",
@@ -291,7 +347,7 @@
                           {
                             "slug": "freelance-tax-reserve",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/freelance-tax-reserve.json",
-                            "title_ko": "프리랜서 3.3% 사업소득 vs 8.8% 기타소득 실수령·5월 종합소득세 계산기 · 하루도구",
+                            "title_ko": "2027 프리랜서 2.2%·3.3% 사업소득 vs 8.8% 기타소득 실수령·5월 종합소득세 계산기 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/freelance-tax-reserve.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/freelance-tax-reserve.html?income_type={income_type}&gross_pay={gross_pay}&expense_rate={expense_rate}&marginal_rate={marginal_rate}&compare=1#tool",
                             "sample_deeplink": "https://minstar.github.io/haru-tools/freelance-tax-reserve.html?income_type=0&gross_pay=6000000&expense_rate=60&marginal_rate=16.5&compare=1#tool"
@@ -538,6 +594,10 @@
            "topic_hub_url": "https://minstar.github.io/haru-tools/hub-ai-finops.html",
            "en_hub_url": "https://minstar.github.io/haru-tools/en/hub-ai-finops.html",
            "deeplink_templates": {
+                        "multimodal-ocr-router-cost": "https://minstar.github.io/haru-tools/multimodal-ocr-router-cost.html?monthly_pages={monthly_pages}&page_res_mode={page_res_mode}&json_out_tokens={json_out_tokens}&tier1_pass_pct={tier1_pass_pct}&pre_resize_1024={pre_resize_1024}&batch_discount={batch_discount}&compare=1#tool",
+                        "multimodal-ocr-router-cost_en": "https://minstar.github.io/haru-tools/en/multimodal-ocr-router-cost.html?monthly_pages={monthly_pages}&page_res_mode={page_res_mode}&json_out_tokens={json_out_tokens}&tier1_pass_pct={tier1_pass_pct}&pre_resize_1024={pre_resize_1024}&batch_discount={batch_discount}&compare=1#tool",
+                        "coding-agent-team-cost": "https://minstar.github.io/haru-tools/coding-agent-team-cost.html?dev_seats={dev_seats}&seat_price_usd={seat_price_usd}&overage_per_dev_usd={overage_per_dev_usd}&daily_agent_runs={daily_agent_runs}&avg_input_tok={avg_input_tok}&cache_hit_pct={cache_hit_pct}&thinking_mult={thinking_mult}&dev_hourly_usd={dev_hourly_usd}&compare=1#tool",
+                        "coding-agent-team-cost_en": "https://minstar.github.io/haru-tools/en/coding-agent-team-cost.html?dev_seats={dev_seats}&seat_price_usd={seat_price_usd}&overage_per_dev_usd={overage_per_dev_usd}&daily_agent_runs={daily_agent_runs}&avg_input_tok={avg_input_tok}&cache_hit_pct={cache_hit_pct}&thinking_mult={thinking_mult}&dev_hourly_usd={dev_hourly_usd}&compare=1#tool",
                         "ai-agent-finops-allinone": "https://minstar.github.io/haru-tools/ai-agent-finops-allinone.html?monthly_sessions={monthly_sessions}&core_turns={core_turns}&waste_turns={waste_turns}&mcp_tools_loaded={mcp_tools_loaded}&obs_tokens_turn={obs_tokens_turn}&cache_hit_pct={cache_hit_pct}&search_calls_session={search_calls_session}&model_tier={model_tier}&compare=1#tool",
                         "ai-agent-finops-allinone_en": "https://minstar.github.io/haru-tools/en/ai-agent-finops-allinone.html?monthly_sessions={monthly_sessions}&core_turns={core_turns}&waste_turns={waste_turns}&mcp_tools_loaded={mcp_tools_loaded}&obs_tokens_turn={obs_tokens_turn}&cache_hit_pct={cache_hit_pct}&search_calls_session={search_calls_session}&model_tier={model_tier}&compare=1#tool",
                         "mcp-context-bloat-cost": "https://minstar.github.io/haru-tools/mcp-context-bloat-cost.html?monthly_sessions={monthly_sessions}&turns_per_session={turns_per_session}&mcp_servers={mcp_servers}&tools_per_server={tools_per_server}&tokens_per_tool={tokens_per_tool}&active_top_k={active_top_k}&cache_hit_pct={cache_hit_pct}&in_rate_1m={in_rate_1m}&compare=1#tool",
@@ -568,6 +628,30 @@
                         "gpu-hours_en": "https://minstar.github.io/haru-tools/en/gpu-hours.html?budget_usd={budget_usd}&gpu_count={gpu_count}&price_per_sec={price_per_sec}&setup_min={setup_min}&job_runs={job_runs}&compare=1#tool"
                       },
            "recommended_calculators": [
+                           {
+                             "slug": "multimodal-ocr-router-cost",
+                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/multimodal-ocr-router-cost.json",
+                             "title_ko": "2027 멀티모달 OCR·비전 모델 라우터 비용 계산기 · OpenAI·Claude·Gemini 타일 토큰 & 2단계 캐스케이드 · 하루도구",
+                             "canonical_url": "https://minstar.github.io/haru-tools/multimodal-ocr-router-cost.html",
+                             "deeplink_template": "https://minstar.github.io/haru-tools/multimodal-ocr-router-cost.html?monthly_pages={monthly_pages}&page_res_mode={page_res_mode}&json_out_tokens={json_out_tokens}&tier1_pass_pct={tier1_pass_pct}&pre_resize_1024={pre_resize_1024}&batch_discount={batch_discount}&compare=1#tool",
+                             "sample_deeplink": "https://minstar.github.io/haru-tools/multimodal-ocr-router-cost.html?monthly_pages=100000&page_res_mode=0&json_out_tokens=450&tier1_pass_pct=85&pre_resize_1024=1&batch_discount=0&compare=1#tool",
+                             "title_en": "2027 Multimodal OCR & Vision Model Router Cost Calculator · OpenAI, Claude & Gemini Tile Math | Haru Tools",
+                             "en_canonical_url": "https://minstar.github.io/haru-tools/en/multimodal-ocr-router-cost.html",
+                             "en_deeplink_template": "https://minstar.github.io/haru-tools/en/multimodal-ocr-router-cost.html?monthly_pages={monthly_pages}&page_res_mode={page_res_mode}&json_out_tokens={json_out_tokens}&tier1_pass_pct={tier1_pass_pct}&pre_resize_1024={pre_resize_1024}&batch_discount={batch_discount}&compare=1#tool",
+                             "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/multimodal-ocr-router-cost.html?monthly_pages=100000&page_res_mode=0&json_out_tokens=450&tier1_pass_pct=85&pre_resize_1024=1&batch_discount=0&compare=1#tool"
+                           },
+                           {
+                             "slug": "coding-agent-team-cost",
+                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/coding-agent-team-cost.json",
+                             "title_ko": "2027 AI 코딩 에이전트 팀 원가·ROI 계산기 · Cursor·Claude Code 정액 시트 vs 캐싱 BYOK API · 하루도구",
+                             "canonical_url": "https://minstar.github.io/haru-tools/coding-agent-team-cost.html",
+                             "deeplink_template": "https://minstar.github.io/haru-tools/coding-agent-team-cost.html?dev_seats={dev_seats}&seat_price_usd={seat_price_usd}&overage_per_dev_usd={overage_per_dev_usd}&daily_agent_runs={daily_agent_runs}&avg_input_tok={avg_input_tok}&cache_hit_pct={cache_hit_pct}&thinking_mult={thinking_mult}&dev_hourly_usd={dev_hourly_usd}&compare=1#tool",
+                             "sample_deeplink": "https://minstar.github.io/haru-tools/coding-agent-team-cost.html?dev_seats=12&seat_price_usd=60&overage_per_dev_usd=25&daily_agent_runs=18&avg_input_tok=45000&cache_hit_pct=75&thinking_mult=2.5&dev_hourly_usd=75&compare=1#tool",
+                             "title_en": "2027 AI Coding Agent Team Cost & ROI Calculator · Flat Seats vs. Cached BYOK API · Haru Tools",
+                             "en_canonical_url": "https://minstar.github.io/haru-tools/en/coding-agent-team-cost.html",
+                             "en_deeplink_template": "https://minstar.github.io/haru-tools/en/coding-agent-team-cost.html?dev_seats={dev_seats}&seat_price_usd={seat_price_usd}&overage_per_dev_usd={overage_per_dev_usd}&daily_agent_runs={daily_agent_runs}&avg_input_tok={avg_input_tok}&cache_hit_pct={cache_hit_pct}&thinking_mult={thinking_mult}&dev_hourly_usd={dev_hourly_usd}&compare=1#tool",
+                             "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/coding-agent-team-cost.html?dev_seats=12&seat_price_usd=60&overage_per_dev_usd=25&daily_agent_runs=18&avg_input_tok=45000&cache_hit_pct=75&thinking_mult=2.5&dev_hourly_usd=75&compare=1#tool"
+                           },
                            {
                              "slug": "ai-agent-finops-allinone",
                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/ai-agent-finops-allinone.json",

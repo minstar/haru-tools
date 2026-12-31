@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Haru Tools — Deterministic Programmatic SEO Master Lookup Table Generator
- * Generates 16 bilingual (8 KO + 8 EN) pre-rendered static HTML lookup table pages
+ * Generates 20 bilingual (10 KO + 10 EN) pre-rendered static HTML lookup table pages
  * using 100% formula-identical math from Haru Tools calculators (Zero server, $0 cost).
  */
 
@@ -207,28 +207,28 @@ function corpTax137(b) {
   return nat * 1.1;
 }
 function evalCorp137(profit, ceoSal = 60000000, divPct = 30, ded = 3000000, cpaFee = 3000000, nhisMode = 0, creditPct = 0) {
-  const npsCap = 74040000;
+  const npsCap = 79080000;
   const nhisCap = 122100000;
   const cr = Math.max(0, Math.min(100, creditPct)) / 100;
   const soleNhis =
     nhisMode === 1
-      ? Math.min(nhisCap, Math.round(Math.max(0, profit - 20000000) * 0.0801))
-      : Math.min(nhisCap, Math.round(profit * 0.0801));
-  const soleNps = nhisMode === 1 ? 0 : Math.round(Math.min(profit, npsCap) * 0.09);
+      ? Math.min(nhisCap, Math.round(Math.max(0, profit - 20000000) * 0.081894))
+      : Math.min(nhisCap, Math.round(profit * 0.081894));
+  const soleNps = nhisMode === 1 ? 0 : Math.round(Math.min(profit, npsCap) * 0.1);
   const soleBase = Math.max(0, profit - ded - soleNps - soleNhis);
   const soleTax = Math.round(progTax137(soleBase) * (1 - cr));
   const soleTotal = soleTax + soleNhis + soleNps;
   const soleNet = profit - soleTotal;
 
   let effSal = Math.max(0, Math.min(ceoSal, Math.max(0, profit - cpaFee)));
-  let empNhisHalf = Math.min(Math.round(nhisCap / 2), Math.round(effSal * 0.04005));
-  let empNpsHalf = Math.round(Math.min(effSal, npsCap) * 0.045);
+  let empNhisHalf = Math.min(Math.round(nhisCap / 2), Math.round(effSal * 0.040947));
+  let empNpsHalf = Math.round(Math.min(effSal, npsCap) * 0.05);
   let corpEmpIns = empNhisHalf + empNpsHalf;
   let ceoEmpIns = empNhisHalf + empNpsHalf;
   if (effSal + corpEmpIns + cpaFee > profit && profit > cpaFee) {
-    effSal = Math.max(0, Math.floor((profit - cpaFee) / 1.08505));
-    empNhisHalf = Math.min(Math.round(nhisCap / 2), Math.round(effSal * 0.04005));
-    empNpsHalf = Math.round(Math.min(effSal, npsCap) * 0.045);
+    effSal = Math.max(0, Math.floor((profit - cpaFee) / 1.090947));
+    empNhisHalf = Math.min(Math.round(nhisCap / 2), Math.round(effSal * 0.040947));
+    empNpsHalf = Math.round(Math.min(effSal, npsCap) * 0.05);
     corpEmpIns = empNhisHalf + empNpsHalf;
     ceoEmpIns = empNhisHalf + empNpsHalf;
   }
@@ -254,7 +254,7 @@ function evalCorp137(profit, ceoSal = 60000000, divPct = 30, ded = 3000000, cpaF
     const combNet = Math.max(0, combGross - earnedCredit137(effSal, ceoSalTaxGross / 1.1));
     const excessTax = Math.max(Math.round(divExcess * 0.154), Math.round(combNet - ceoSalTax));
     divTax = Math.round(20000000 * 0.154) + excessTax;
-    divExtraNhis = Math.round(divExcess * 0.0801);
+    divExtraNhis = Math.round(divExcess * 0.081894);
   }
 
   const corpTotalIns = corpEmpIns + ceoEmpIns + divExtraNhis;
@@ -472,8 +472,8 @@ function progTax134(sal, nontax, dep, cardSaved, socEx) {
   else if (taxableGross <= 45000000) earnedDed = 7500000 + (taxableGross - 15000000) * 0.15;
   else if (taxableGross <= 100000000) earnedDed = 12000000 + (taxableGross - 45000000) * 0.05;
   else earnedDed = Math.min(20000000, 14750000 + (taxableGross - 100000000) * 0.02);
-  const nps = socEx === 1 ? 0 : Math.min(sal, 74040000) * 0.045;
-  const nhisLtc = sal * 0.03995;
+  const nps = socEx === 1 ? 0 : Math.min(sal, 79080000) * 0.05;
+  const nhisLtc = sal * 0.040947;
   const ei = socEx === 1 ? 0 : sal * 0.009;
   const socIns = nps + nhisLtc + ei;
   const taxBase = Math.max(0, taxableGross - earnedDed - dep * 1500000 - socIns);
@@ -531,6 +531,63 @@ function incPts135(m) {
   if (m >= 40) return 40;
   if (m >= 30) return 30;
   return 10;
+}
+
+/** Exact Retirement Income Tax from severance-pay.html (ID 110) */
+function calcSevTax110(grossSev, svcYrs = 15) {
+  const tenDed =
+    svcYrs <= 5
+      ? 1000000 * svcYrs
+      : svcYrs <= 10
+        ? 5000000 + 2000000 * (svcYrs - 5)
+        : svcYrs <= 20
+          ? 15000000 + 2500000 * (svcYrs - 10)
+          : 40000000 + 3000000 * (svcYrs - 20);
+  const convSal = (Math.max(0, grossSev - tenDed) / svcYrs) * 12;
+  const convDed =
+    convSal <= 8000000
+      ? convSal
+      : convSal <= 70000000
+        ? 8000000 + (convSal - 8000000) * 0.6
+        : convSal <= 100000000
+          ? 45200000 + (convSal - 70000000) * 0.55
+          : convSal <= 300000000
+            ? 61700000 + (convSal - 100000000) * 0.45
+            : 151700000 + (convSal - 300000000) * 0.35;
+  const tb = Math.max(0, convSal - convDed);
+  const ct =
+    tb <= 14000000
+      ? tb * 0.06
+      : tb <= 50000000
+        ? 840000 + (tb - 14000000) * 0.15
+        : tb <= 88000000
+          ? 6240000 + (tb - 50000000) * 0.24
+          : tb <= 150000000
+            ? 15360000 + (tb - 88000000) * 0.35
+            : tb <= 300000000
+              ? 37060000 + (tb - 150000000) * 0.38
+              : tb <= 500000000
+                ? 94060000 + (tb - 300000000) * 0.4
+                : tb <= 1000000000
+                  ? 174060000 + (tb - 500000000) * 0.42
+                  : 384060000 + (tb - 1000000000) * 0.45;
+  let retIncTax = Math.floor(((ct / 12) * svcYrs) / 10) * 10;
+  if (retIncTax < 1000) retIncTax = 0;
+  const retLocTax = Math.floor((retIncTax * 0.1) / 10) * 10;
+  const totTax = retIncTax + retLocTax;
+  return {
+    grossSev,
+    svcYrs,
+    tenDed,
+    totTax,
+    effRate: grossSev > 0 ? (totTax / grossSev) * 100 : 0,
+    tax30: Math.round(totTax * 0.7),
+    save30: Math.round(totTax * 0.3),
+    tax40: Math.round(totTax * 0.6),
+    save40: Math.round(totTax * 0.4),
+    tax50: Math.round(totTax * 0.5),
+    save50: Math.round(totTax * 0.5),
+  };
 }
 
 /** Exact krTaxBracket from korea-tax-refund.html */
@@ -623,6 +680,8 @@ function renderLookupPage(spec) {
     'table-salary-net-pay': { href: 'job-offer-allinone.html', ko: '⚡ 이직·연봉협상 원스톱 보드 →', en: '⚡ Job Offer & Raise All-in-One →' },
     'table-sole-vs-corp': { href: 'job-offer-allinone.html', ko: '⚡ 이직·연봉협상 원스톱 보드 →', en: '⚡ Job Offer & Raise All-in-One →' },
     'table-expat-tax-visa': { href: 'job-offer-allinone.html', ko: '⚡ 이직·연봉협상 원스톱 보드 →', en: '⚡ Job Offer & Raise All-in-One →' },
+    'table-year-end-tax-2027': { href: 'job-offer-allinone.html', ko: '⚡ 이직·연봉협상 원스톱 보드 →', en: '⚡ Job Offer & Raise All-in-One →' },
+    'table-irp-retirement-annuity': { href: 'job-offer-allinone.html', ko: '⚡ 이직·연봉협상 원스톱 보드 →', en: '⚡ Job Offer & Raise All-in-One →' },
     'table-home-acquisition-tax': { href: 'home-buying-allinone.html', ko: '⚡ 내집마련 원스톱 통합 보드 →', en: '⚡ Home-Buying All-in-One Board →' },
     'table-gift-tax': { href: 'home-buying-allinone.html', ko: '⚡ 내집마련 원스톱 통합 보드 →', en: '⚡ Home-Buying All-in-One Board →' },
     'table-deposit-interest': { href: 'home-buying-allinone.html', ko: '⚡ 내집마련 원스톱 통합 보드 →', en: '⚡ Home-Buying All-in-One Board →' },
@@ -680,6 +739,7 @@ function renderLookupPage(spec) {
 <link rel="icon" type="image/svg+xml" href="${relRoot}mark.svg">
 <link rel="stylesheet" href="${relRoot}haru.css">
 <link rel="stylesheet" href="${relRoot}hub.css">
+<style>.tbl-copy-btn{padding:7px 12px;border-radius:999px;border:1px solid var(--line,#d8dde8);background:#fff;color:var(--ink,#172033);font:600 .83rem/1 inherit;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s}.tbl-copy-btn:hover{border-color:var(--tone,#1749cd);background:#f5f8ff}.smart-match-banner{margin:10px 0 14px;padding:12px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--tone,#1749cd) 28%,transparent);background:color-mix(in srgb,var(--tone,#1749cd) 7%,#fff);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:.93rem}.smart-match-banner[hidden]{display:none}.smart-match-banner b{color:var(--tone,#1749cd)}.smart-match-banner .sm-btn{display:inline-flex;align-items:center;gap:4px;padding:7px 13px;border-radius:999px;background:var(--tone,#1749cd);color:#fff;text-decoration:none;font-weight:700;font-size:.84rem;white-space:nowrap}table.lookup-tbl tbody tr.smart-hit td{background:color-mix(in srgb,var(--tone,#1749cd) 8%,transparent)}</style>
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 </head>
 <body class="${spec.bodyClass}">
@@ -770,14 +830,211 @@ function renderLookupPage(spec) {
   const inp=document.getElementById('tblSearch');
   const cnt=document.getElementById('tblCount');
   if(!inp)return;
-  const rows=Array.from(document.querySelectorAll('table.lookup-tbl tbody tr'));
-  const total=rows.length;
   const isEn=(document.documentElement.lang||'ko').toLowerCase().startsWith('en');
+  const tables=Array.from(document.querySelectorAll('table.lookup-tbl'));
+  const allRows=tables.flatMap(t=>Array.from(t.querySelectorAll('tbody tr')));
+  const total=allRows.length;
+  const filterWrap=inp.closest('.tbl-filter');
+
+  // Inject Copy Markdown button inside .tbl-filter
+  if(filterWrap){
+    const copyBtn=document.createElement('button');
+    copyBtn.type='button';
+    copyBtn.className='tbl-copy-btn';
+    copyBtn.textContent=isEn?'Copy Table (MD)':'표 복사(MD)';
+    copyBtn.addEventListener('click',function(){
+      const primary=tables[0];
+      if(!primary)return;
+      const ths=Array.from(primary.querySelectorAll('thead th')).map(th=>th.textContent.trim());
+      const visTrs=Array.from(primary.querySelectorAll('tbody tr')).filter(tr=>!tr.hidden);
+      const useTrs=visTrs.length?visTrs:Array.from(primary.querySelectorAll('tbody tr'));
+      const lines=['| '+ths.join(' | ')+' |','| '+ths.map(()=>'---').join(' | ')+' |'];
+      for(const tr of useTrs){
+        const tds=Array.from(tr.children).map(td=>td.textContent.replace(/\s+/g,' ').trim().replace(/\|/g,'/'));
+        lines.push('| '+tds.join(' | ')+' |');
+      }
+      const md=lines.join('\n');
+      const done=()=>{
+        const orig=isEn?'Copy Table (MD)':'표 복사(MD)';
+        copyBtn.textContent=isEn?'✓ Copied ('+useTrs.length+' rows)':'✓ 복사됨 ('+useTrs.length+'행)';
+        setTimeout(()=>{copyBtn.textContent=orig;},1800);
+      };
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(md).then(done).catch(()=>{});
+      }
+    });
+    filterWrap.appendChild(copyBtn);
+  }
+
+  // Inject #tblSmartMatch interpolation banner below .tbl-filter
+  let banner=document.getElementById('tblSmartMatch');
+  if(!banner&&filterWrap){
+    banner=document.createElement('div');
+    banner.id='tblSmartMatch';
+    banner.className='smart-match-banner';
+    banner.hidden=true;
+    filterWrap.insertAdjacentElement('afterend',banner);
+  }
+
+  const parseKoreanOrNum=(raw,scaleHint)=>{
+    if(!raw)return null;
+    const s=String(raw).replace(/[,_\s원₩$]/g,'').toLowerCase();
+    // Handle "1억5000만" or "1.5억"
+    let m=s.match(/^(\d+(?:\.\d+)?)억(?:(\d+(?:\.\d+)?)만?)?$/);
+    if(m){
+      const eok=parseFloat(m[1])*1e8;
+      const man=m[2]?parseFloat(m[2])*1e4:0;
+      return eok+man;
+    }
+    m=s.match(/^(\d+(?:\.\d+)?)만$/);
+    if(m)return parseFloat(m[1])*1e4;
+    m=s.match(/^(\d+(?:\.\d+)?)b$/);
+    if(m)return parseFloat(m[1])*1e9;
+    m=s.match(/^(\d+(?:\.\d+)?)m$/);
+    if(m)return parseFloat(m[1])*1e6;
+    m=s.match(/^(\d+(?:\.\d+)?)k$/);
+    if(m)return parseFloat(m[1])*1e3;
+    if(/^\d+(?:\.\d+)?$/.test(s)){
+      const v=parseFloat(s);
+      if(scaleHint==='krw_man'&&v>=10&&v<=99999)return v*1e4;
+      if(scaleHint==='krw_m'&&v>=1&&v<=9999)return v*1e6;
+      return v;
+    }
+    return null;
+  };
+
+  const extractCellNum=(text)=>{
+    const clean=String(text||'').replace(/\s+/g,' ').trim();
+    const firstPart=clean.split(/[(\/·→]/)[0].trim();
+    let v=parseKoreanOrNum(firstPart,null);
+    if(v!==null)return v;
+    const mEok=clean.match(/(\d+(?:\.\d+)?)\s*억(?:\s*([\d,]+)\s*만)?/);
+    if(mEok)return parseFloat(mEok[1])*1e8+(mEok[2]?parseFloat(mEok[2].replace(/,/g,''))*1e4:0);
+    const mMan=clean.match(/([\d,]+(?:\.\d+)?)\s*만/);
+    if(mMan)return parseFloat(mMan[1].replace(/,/g,''))*1e4;
+    const mMB=clean.match(/[₩$]?([\d,]+(?:\.\d+)?)\s*([BMK])\b/i);
+    if(mMB){
+      const mult={b:1e9,m:1e6,k:1e3}[mMB[2].toLowerCase()]||1;
+      return parseFloat(mMB[1].replace(/,/g,''))*mult;
+    }
+    const mPlain=clean.match(/[₩$]?([\d,]+(?:\.\d+)?)/);
+    if(mPlain)return parseFloat(mPlain[1].replace(/,/g,''));
+    return null;
+  };
+
+  const primaryRows=tables[0]?Array.from(tables[0].querySelectorAll('tbody tr')):[];
+  const indexed=primaryRows.map(tr=>{
+    const c0=tr.children[0]?tr.children[0].textContent:'';
+    const num=extractCellNum(c0);
+    const link=tr.querySelector('a.dl-chip');
+    return {tr,num,c0:c0.replace(/\s+/g,' ').trim(),href:link?link.getAttribute('href'):''};
+  }).filter(x=>x.num!==null&&isFinite(x.num));
+  const isMonotonic=indexed.length>=4&&indexed.every((x,i)=>i===0||x.num>=indexed[i-1].num);
+  const maxVal=isMonotonic?indexed[indexed.length-1].num:0;
+  const minVal=isMonotonic?indexed[0].num:0;
+  const scaleHint=isMonotonic&&maxVal>=5e7&&minVal>=1e7?(isEn?'krw_m':'krw_man'):null;
+
+  // Identify primary output column to interpolate (last numeric bold column before action col, or col 1)
+  const thLabels=tables[0]?Array.from(tables[0].querySelectorAll('thead th')).map(th=>th.textContent.trim()):[];
+  const pickOutCol=(tr)=>{
+    const cells=Array.from(tr.children);
+    for(let i=cells.length-2;i>=1;i--){
+      const st=cells[i].querySelector('strong');
+      if(st&&extractCellNum(st.textContent)!==null)return i;
+    }
+    return cells.length>2?1:-1;
+  };
+  const outCol=isMonotonic?pickOutCol(indexed[0].tr):-1;
+
+  const fmtVal=(v)=>{
+    if(isEn){
+      if(maxVal>=1e6)return '₩'+Math.round(v).toLocaleString('en-US');
+      return Math.round(v).toLocaleString('en-US');
+    }
+    if(maxVal>=1e6)return Math.round(v).toLocaleString('ko-KR')+'원';
+    return Math.round(v).toLocaleString('ko-KR');
+  };
+
+  const buildPrefillHref=(baseHref,exactNum)=>{
+    if(!baseHref)return '';
+    return baseHref.replace(/([?&][a-zA-Z0-9_]+=)\d+(?:\.\d+)?/,(_,p)=>p+Math.round(exactNum));
+  };
+
   const update=()=>{
-    const q=inp.value.trim().toLowerCase();
+    const rawQ=inp.value.trim();
+    const q=rawQ.toLowerCase();
+    for(const tr of allRows)tr.classList.remove('smart-hit');
+    if(banner)banner.hidden=true;
+
+    if(!q){
+      for(const tr of allRows)tr.hidden=false;
+      if(cnt)cnt.textContent=isEn?(total+' / '+total+' rows shown'):(total+' / '+total+'개 구간 표시 중');
+      return;
+    }
+
+    const parsedQ=isMonotonic?parseKoreanOrNum(rawQ,scaleHint):null;
+    const isNumericQuery=parsedQ!==null&&parsedQ>0&&parsedQ>=minVal*0.1&&parsedQ<=maxVal*10;
+
+    if(isNumericQuery){
+      let lo=indexed[0],hi=indexed[indexed.length-1],exact=null;
+      for(let i=0;i<indexed.length;i++){
+        if(Math.abs(indexed[i].num-parsedQ)/Math.max(1,parsedQ)<0.0005){exact=indexed[i];break;}
+        if(indexed[i].num<=parsedQ)lo=indexed[i];
+        if(indexed[i].num>=parsedQ){hi=indexed[i];break;}
+      }
+      const keep=new Set();
+      if(exact){
+        keep.add(exact.tr);
+        exact.tr.classList.add('smart-hit');
+      }else{
+        keep.add(lo.tr);
+        keep.add(hi.tr);
+        lo.tr.classList.add('smart-hit');
+        hi.tr.classList.add('smart-hit');
+      }
+      for(const tr of allRows){
+        const textMatch=tr.textContent.toLowerCase().includes(q);
+        tr.hidden=!(keep.has(tr)||textMatch);
+      }
+      const shown=allRows.filter(tr=>!tr.hidden).length;
+      if(cnt)cnt.textContent=isEn?(shown+' / '+total+' rows (smart match)'):(shown+' / '+total+'개 구간 (숫자 매칭)');
+
+      if(banner){
+        const targetHref=buildPrefillHref((exact||lo).href,parsedQ);
+        const colName=outCol>=0&&thLabels[outCol]?thLabels[outCol]:(isEn?'Estimate':'추정 결과');
+        let msg='';
+        if(exact){
+          const outCell=outCol>=0?exact.tr.children[outCol].textContent.replace(/\s+/g,' ').trim():'';
+          msg=isEn
+            ? '<span>Exact bracket match <b>'+exact.c0+'</b> → '+colName+': <b>'+outCell+'</b></span>'
+            : '<span>정확한 구간 일치 <b>'+exact.c0+'</b> → '+colName+': <b>'+outCell+'</b></span>';
+        }else if(lo!==hi&&parsedQ>lo.num&&parsedQ<hi.num&&outCol>=0){
+          const vLo=extractCellNum(lo.tr.children[outCol].querySelector('strong')?.textContent||lo.tr.children[outCol].textContent);
+          const vHi=extractCellNum(hi.tr.children[outCol].querySelector('strong')?.textContent||hi.tr.children[outCol].textContent);
+          const ratio=(parsedQ-lo.num)/(hi.num-lo.num);
+          const interp=(vLo!==null&&vHi!==null)?(vLo+(vHi-vLo)*ratio):null;
+          const interpStr=interp!==null?(' · '+colName+' ≈ <b>'+fmtVal(interp)+'</b>'):'';
+          msg=isEn
+            ? '<span>Smart match for <b>'+fmtVal(parsedQ)+'</b> between <b>'+lo.c0+'</b> &amp; <b>'+hi.c0+'</b>'+interpStr+'</span>'
+            : '<span>입력값 <b>'+fmtVal(parsedQ)+'</b> (<b>'+lo.c0+'</b> ~ <b>'+hi.c0+'</b> 구간 선형 추정)'+interpStr+'</span>';
+        }else{
+          const near=parsedQ<minVal?indexed[0]:indexed[indexed.length-1];
+          msg=isEn
+            ? '<span>Input <b>'+fmtVal(parsedQ)+'</b> is outside table range (nearest: <b>'+near.c0+'</b>)</span>'
+            : '<span>입력값 <b>'+fmtVal(parsedQ)+'</b>은 표 구간 외 범위입니다 (최근접: <b>'+near.c0+'</b>)</span>';
+        }
+        const btnHtml=targetHref
+          ? '<a class="sm-btn" href="'+targetHref+'">'+(isEn?'Run Exact Input in Calculator →':'이 숫자 그대로 계산기 열기 →')+'</a>'
+          : '';
+        banner.innerHTML=msg+btnHtml;
+        banner.hidden=false;
+      }
+      return;
+    }
+
     let shown=0;
-    for(const tr of rows){
-      const match=!q||tr.textContent.toLowerCase().includes(q);
+    for(const tr of allRows){
+      const match=tr.textContent.toLowerCase().includes(q);
       tr.hidden=!match;
       if(match)shown++;
     }
@@ -921,8 +1178,8 @@ ${koTrs}
       },
       {
         q: '외국인 근로자(19% 단일세율 선택)나 프리랜서(3.3%)는 이 표와 어떻게 다른가요?',
-        aText: '외국인 근로자는 연봉 약 1.3억~1.4억 원을 넘을 때 19% 단일세율(지방세 포함 20.9%)이 일반 누진세율보다 유리해질 수 있으며, 프리랜서·개인사업자는 4대보험 대신 지역건보 8.01%와 5월 종합소득세가 적용됩니다.',
-        aHtml: '외국인 근로자는 <a href="expat-flat-tax-breakeven.html">외국인 19% 단일세율 손익분기 계산기</a>에서 일반 누진세율과 비교해야 하며, 프리랜서·개인사업자는 <a href="table-sole-vs-corp.html">개인사업자 vs 1인 법인 세금 비교표</a>에서 지역건보 8.01%와 종소세 부담을 확인하세요.',
+        aText: '외국인 근로자는 연봉 약 1.3억~1.4억 원을 넘을 때 19% 단일세율(지방세 포함 20.9%)이 일반 누진세율보다 유리해질 수 있으며, 프리랜서·개인사업자는 4대보험 대신 2027년 지역건보 8.19%와 5월 종합소득세가 적용됩니다.',
+        aHtml: '외국인 근로자는 <a href="expat-flat-tax-breakeven.html">외국인 19% 단일세율 손익분기 계산기</a>에서 일반 누진세율과 비교해야 하며, 프리랜서·개인사업자는 <a href="table-sole-vs-corp.html">개인사업자 vs 1인 법인 세금 비교표</a>에서 2027년 지역건보 8.19%와 종소세 부담을 확인하세요.',
       },
     ],
     footNoteHtml: `<strong>기준 검증 및 면책 안내 (${MODIFIED_DATE} 갱신):</strong> 본 표는 국세청 근로소득 간이세액표와 2027년 1월 1일 시행 4대보험 근로자 요율(국민연금 5.0% 상한 659만 · 건강보험 3.595% · 장기요양 13.90% · 고용보험 0.9%)에 따라 계산되었습니다. 실제 급여명세서는 회사의 원천징수 비율 선택(80%/100%/120%), 추가 비과세 수당(육아·연구보조비·차량유지비), 부양가족 수에 따라 차이가 납니다.`,
@@ -1002,7 +1259,7 @@ ${enTrs}
         items: [
           '<strong>Optional 19% Expat Flat Tax (20.9% incl. local):</strong> High earners above ~₩130M–₩140M should test whether the flat tax beats progressive deductions in our <a href="expat-flat-tax-breakeven.html">Expat 19% Flat Tax Break-Even Calculator</a>.',
           '<strong>Severance-Included (1/13) Contracts:</strong> Dividing annual pay by 13 lowers monthly cash flow; test your offer in <a href="salary-net-pay.html?annual_salary=50000000&amp;sev_included=1&amp;compare=1#tool">13-split comparison mode</a>.',
-          '<strong>Freelancers &amp; Solo Founders:</strong> Independent contractors face progressive income tax + 8.01% regional NHIS—compare against incorporating in our <a href="table-sole-vs-corp.html">Korea Sole Prop vs. 1-Person Corp Table</a>.',
+          '<strong>Freelancers &amp; Solo Founders:</strong> Independent contractors face progressive income tax + 2027 8.19% regional NHIS—compare against incorporating in our <a href="table-sole-vs-corp.html">Korea Sole Prop vs. 1-Person Corp Table</a>.',
         ],
       },
     ],
@@ -1050,10 +1307,22 @@ function buildSoleVsCorpTables() {
     250e6, 280e6, 300e6, 350e6, 400e6, 450e6, 500e6,
   ];
   const rows = profits.map((p) => evalCorp137(p, 60000000, 30, 3000000, 3000000, 0, 0));
-  const r84 = rows.find((r) => r.profit === 84e6);
+  let beProfit = 0;
+  let pracProfit = 0;
+  for (let p = 20000000; p <= 500000000; p += 2000000) {
+    const t = evalCorp137(p, 60000000, 30, 3000000, 3000000, 0, 0);
+    if (!beProfit && t.diff > 0) beProfit = p;
+    if (!pracProfit && t.diff >= 5000000) {
+      pracProfit = p;
+      break;
+    }
+  }
+  const rPrac = evalCorp137(pracProfit || 84e6, 60000000, 30, 3000000, 3000000, 0, 0);
   const r100 = rows.find((r) => r.profit === 100e6);
   const r150 = rows.find((r) => r.profit === 150e6);
   const r300 = rows.find((r) => r.profit === 300e6);
+  const save150Pct = ((r150.absSave / r150.soleTotal) * 100).toFixed(1);
+  const save300Pct = ((r300.absSave / r300.soleTotal) * 100).toFixed(1);
 
   const koTrs = rows
     .map((r) => {
@@ -1104,24 +1373,24 @@ function buildSoleVsCorpTables() {
     slug: 'table-sole-vs-corp',
     bodyClass: 'hub-fin',
     themeColor: '#15654e',
-    title: '2026·2027 개인사업자 vs 1인 법인 세금·건보료 손익분기 비교표 (순이익 3,000만~5억) · 하루도구',
-    description: `연 순이익 3,000만~5억 원 전업 개인사업자·프리랜서와 1인 법인(대표급여 6,000만 · 배당 30% · 추가 기장료 연 300만)의 종소세·법인세·건보료·유보금 24개 구간 비교표입니다. 연 500만+ 실질 전환 권장선은 8,400만 원(절세 ${fmtKrwKo(r84.absSave)}), 순이익 1.5억 원에서는 연 ${fmtKrwKo(r150.absSave)} 절세됩니다.`,
-    datasetName: '2026·2027 개인사업자·프리랜서 vs 1인 법인 세금·건보료·유보금 비교표 (24개 순이익 구간)',
+    title: '2027 개인사업자 vs 1인 법인 세금·건보료 손익분기 비교표 (순이익 3,000만~5억) · 하루도구',
+    description: `연 순이익 3,000만~5억 원 전업 개인사업자·프리랜서(2027 지역건보 8.19% · 국민연금 10%)와 1인 법인(대표급여 6,000만 · 배당 30% · 추가 기장료 연 300만)의 종소세·법인세·건보료·유보금 24개 구간 비교표입니다. 연 500만+ 실질 전환 권장선은 ${fmtManKo(pracProfit)}(절세 ${fmtKrwKo(rPrac.absSave)}), 순이익 1.5억 원에서는 연 ${fmtKrwKo(r150.absSave)} 절세됩니다.`,
+    datasetName: '2027 개인사업자·프리랜서 vs 1인 법인 세금·건보료·유보금 비교표 (24개 순이익 구간)',
     variables: ['연간 순이익', '개인사업자 총부담액', '1인 법인 총부담액', '연간 법인 전환 절세액', '대표 개인 실수령액', '법인 유보금'],
     hubFile: 'hub-finance-tax.html',
     hubLabel: '금융·절세 플레이북',
     crumbLabel: '개인사업자 vs 1인 법인 비교표',
     calcFile: 'sole-vs-corp-tax.html',
     navCalcLabel: '법인 전환 손익분기 계산기',
-    kickerBadge: 'MASTER LOOKUP TABLE · 24 PROFIT TIERS',
-    kickerSub: '전업 사업자(지역건보 8.01%+연금 9%) vs 1인 법인(급여 6,000만·배당 30%·기장료 +300만)',
-    h1: '2026·2027 개인사업자 vs 1인 법인 세금·건보료 구간별 비교표 (순이익 3,000만 ~ 5억)',
-    leadHtml: `연 순이익 <strong>3,000만 원부터 5억 원까지 24개 구간</strong>에서 개인사업자(종합소득세 6.6~49.5% + 지역건보 8.01% 필요경비 반영 + 국민연금 9%)와 1인 법인(법인세 9.9%/20.9% + 대표이사 급여 6,000만 + 주주배당 30% + 노사 4대보험 합산 + 법인 추가 기장료 연 300만 원)의 연간 총부담을 공정 비교했습니다. <strong>단순 손익분기는 3,200만 원, 연 500만 원+ 실질 전환 권장선은 8,400만 원</strong>입니다.`,
+    kickerBadge: 'MASTER LOOKUP TABLE · 2027 RATES · 24 PROFIT TIERS',
+    kickerSub: '전업 사업자(2027 지역건보 8.19%+연금 10%) vs 1인 법인(급여 6,000만·배당 30%·기장료 +300만)',
+    h1: '2027 개인사업자 vs 1인 법인 세금·건보료 구간별 비교표 (순이익 3,000만 ~ 5억)',
+    leadHtml: `연 순이익 <strong>3,000만 원부터 5억 원까지 24개 구간</strong>에서 개인사업자(종합소득세 6.6~49.5% + 2027 지역건보 8.19% 필요경비 반영 + 국민연금 10%)와 1인 법인(법인세 9.9%/20.9% + 대표이사 급여 6,000만 + 주주배당 30% + 노사 4대보험 합산 + 법인 추가 기장료 연 300만 원)의 연간 총부담을 공정 비교했습니다. <strong>단순 손익분기는 ${fmtManKo(beProfit)}, 연 500만 원+ 실질 전환 권장선은 ${fmtManKo(pracProfit)}</strong>입니다.`,
     metrics: [
-      { label: '실질 법인 전환 권장선 (500만+)', val: '연 순이익 8,400만 원', sub: `연 ${fmtKrwKo(r84.absSave)} 절세 (법인 총부담 ${r84.corpRate.toFixed(1)}%)` },
+      { label: '실질 법인 전환 권장선 (500만+)', val: `연 순이익 ${fmtManKo(pracProfit)}`, sub: `연 ${fmtKrwKo(rPrac.absSave)} 절세 (법인 총부담 ${rPrac.corpRate.toFixed(1)}%)` },
       { label: '연 순이익 1억 원 절세액', val: `연 ${fmtKrwKo(r100.absSave)}`, sub: `개인 ${fmtManKo(r100.soleTotal)} vs 법인 ${fmtManKo(r100.corpTotal)}` },
-      { label: '연 순이익 1.5억 원 절세액', val: `연 ${fmtKrwKo(r150.absSave)}`, sub: `총부담 42.7% 절감 · 유보금 ${fmtManKo(r150.corpRetained)}` },
-      { label: '연 순이익 3억 원 절세액', val: `연 ${fmtKrwKo(r300.absSave)}`, sub: `총부담 49.7% 절감 · 배당 2,000만 관리 필수` },
+      { label: '연 순이익 1.5억 원 절세액', val: `연 ${fmtKrwKo(r150.absSave)}`, sub: `총부담 ${save150Pct}% 절감 · 유보금 ${fmtManKo(r150.corpRetained)}` },
+      { label: '연 순이익 3억 원 절세액', val: `연 ${fmtKrwKo(r300.absSave)}`, sub: `총부담 ${save300Pct}% 절감 · 배당 2,000만 관리 필수` },
     ],
     jumps: [
       { href: '#matrix', label: '1. 순이익 3,000만~5억 24개 구간 비교표' },
@@ -1154,17 +1423,17 @@ ${koTrs}
     rulesHeading: '1인 법인 전환 시 반드시 체크해야 할 2가지 세무 구조',
     rules: [
       {
-        title: '총부담 공정 비교 원칙 (노사 4대보험 전액 + 추가 기장료)',
+        title: '총부담 공정 비교 원칙 (2027 노사 4대보험 전액 + 추가 기장료)',
         items: [
-          '<strong>법인 부담 4대보험 포함:</strong> 1인 법인 대표는 곧 주주이므로 회사가 부담하는 건보(4.005%)·국민연금(4.5%) 절반까지 모두 총부담에 합산했습니다.',
-          '<strong>지역건보료 필요경비 반영:</strong> 개인사업자가 납부하는 지역건강보험료(8.01%)는 종합소득세 계산 시 필요경비로 공제되는 실제 세법 구조를 그대로 반영했습니다.',
-          '<strong>직장인 겸업(부업)은 다릅니다:</strong> 이미 직장에서 건보·연금을 내는 부업자는 보수외소득 2,000만 초과분만 건보가 붙으므로 <a href="sole-vs-corp-tax.html?sole_nhis_mode=1&amp;compare=1#tool">겸업 모드로 열기</a>에서 따로 검증하세요.',
+          '<strong>법인 부담 4대보험 포함:</strong> 1인 법인 대표는 곧 주주이므로 회사가 부담하는 2027년 건보+장기요양(4.0947%)·국민연금(5.0%) 절반까지 모두 총부담에 합산했습니다.',
+          '<strong>지역건보료 필요경비 반영:</strong> 개인사업자가 납부하는 2027년 지역건강보험료(8.19% · 건보 7.19%×장기요양 1.139)는 종합소득세 계산 시 필요경비로 공제되는 실제 세법 구조를 그대로 반영했습니다.',
+          '<strong>직장인 겸업(부업)은 다릅니다:</strong> 이미 직장에서 건보·연금을 내는 부업자는 보수외소득 2,000만 초과분만 건보가 붙으므로 <a href="njob-side-hustle-nhis-tax.html">직장인 부업 보수외 건보료 계산기</a>나 <a href="sole-vs-corp-tax.html?sole_nhis_mode=1&amp;compare=1#tool">겸업 모드</a>에서 따로 검증하세요.',
         ],
       },
       {
         title: '배당 2,000만 원 절벽 & 법인 유보금 인출 전략',
         items: [
-          '<strong>연 2,000만 원 배당 상한 관리:</strong> 표에서 순이익 1억 5,000만 원 이상에 배당 30%를 적용하면 배당금이 2,000만 원을 초과해 금융소득종합과세와 추가 건보료(8.01%)가 발생합니다. 배당 비율을 낮춰 연 2,000만 원 이하(15.4% 분리과세 종결)로 맞추면 절세 폭이 더 커집니다.',
+          '<strong>연 2,000만 원 배당 상한 관리:</strong> 표에서 순이익 1억 5,000만 원 이상에 배당 30%를 적용하면 배당금이 2,000만 원을 초과해 금융소득종합과세와 추가 건보료(8.19%)가 발생합니다. 배당 비율을 낮춰 연 2,000만 원 이하(15.4% 분리과세 종결)로 맞추면 절세 폭이 더 커집니다.',
           '<strong>법인 유보금 &amp; 가지급금 주의:</strong> 법인 통장에 남은 유보금은 개인 생활비로 바로 쓸 수 없으며, 향후 대표 급여·배당·임원 퇴직금·사업 재투자로 계획 인출해야 합니다.',
           '<strong>창업중소기업 세액감면(50~100%):</strong> 청년·비수도권 창업감면을 받고 있다면 전환 전 감면 승계 요건을 <a href="sole-vs-corp-tax.html?biz_tax_credit_pct=50&amp;compare=1#tool">50% 감면 시뮬레이션</a>과 함께 확인하세요.',
         ],
@@ -1174,13 +1443,13 @@ ${koTrs}
     faqs: [
       {
         q: '프리랜서·개인사업자가 1인 법인으로 전환하면 실질적으로 이득이 나는 순이익은 얼마부터인가요?',
-        aText: `법인 추가 기장료 연 300만 원을 반영했을 때 단순 세금·기장료 손익분기는 연 순이익 3,200만 원이지만, 행정 부담과 유보금 제약을 감안해 연 500만 원 이상 실질 절세가 시작되는 권장 전환선은 연 순이익 8,400만 원(연 ${fmtKrwKo(r84.absSave)} 절세)입니다.`,
-        aHtml: `법인 추가 기장료 연 300만 원을 반영했을 때 단순 손익분기는 3,200만 원이지만, 법인 행정 부담과 자금 인출 제약을 감안해 연 500만 원 이상 실질 절세가 시작되는 전환 권장선은 <strong>연 순이익 8,400만 원(연 ${fmtKrwKo(r84.absSave)} 절세)</strong>입니다. 연 순이익 1.5억 원에서는 연간 <strong>${fmtKrwKo(r150.absSave)}</strong> 차이가 납니다.`,
+        aText: `법인 추가 기장료 연 300만 원을 반영했을 때 단순 세금·기장료 손익분기는 연 순이익 ${fmtManKo(beProfit)}이지만, 행정 부담과 유보금 제약을 감안해 연 500만 원 이상 실질 절세가 시작되는 권장 전환선은 연 순이익 ${fmtManKo(pracProfit)}(연 ${fmtKrwKo(rPrac.absSave)} 절세)입니다.`,
+        aHtml: `법인 추가 기장료 연 300만 원을 반영했을 때 단순 손익분기는 ${fmtManKo(beProfit)}이지만, 법인 행정 부담과 자금 인출 제약을 감안해 연 500만 원 이상 실질 절세가 시작되는 전환 권장선은 <strong>연 순이익 ${fmtManKo(pracProfit)}(연 ${fmtKrwKo(rPrac.absSave)} 절세)</strong>입니다. 연 순이익 1.5억 원에서는 연간 <strong>${fmtKrwKo(r150.absSave)}</strong> 차이가 납니다.`,
       },
       {
         q: '연 순이익 1억 5,000만 원에서 개인사업자보다 1인 법인의 건보료가 얼마나 줄어드나요?',
-        aText: `연 순이익 1.5억 원 전업 개인사업자는 순이익 전체에 8.01% 지역건보(연 1,201만 원)가 부과되지만, 1인 법인 대표 급여를 6,000만 원으로 설정하면 노사 합산 건보료가 연 약 481만 원으로 줄어 건보료만 연 700만 원 이상 절감됩니다.`,
-        aHtml: `연 순이익 1.5억 원 전업 개인사업자는 순이익 전체에 8.01% 지역건보(연 1,201만 원)가 부과되지만, 1인 법인 대표 급여를 6,000만 원으로 설정하면 노사 합산 건보료가 연 약 481만 원(배당 초과분 제외 시)으로 줄어 건보료만 <strong>연 700만 원 이상</strong> 절감됩니다.`,
+        aText: `연 순이익 1.5억 원 전업 개인사업자는 순이익 전체에 2027년 8.19% 지역건보(연 ${fmtManKo(r150.soleNhis)})가 부과되지만, 1인 법인 대표 급여를 6,000만 원으로 설정하면 노사 합산 건보료가 연 약 491만 원으로 줄어 건보료만 연 730만 원 이상 절감됩니다.`,
+        aHtml: `연 순이익 1.5억 원 전업 개인사업자는 순이익 전체에 2027년 8.19% 지역건보(연 ${fmtManKo(r150.soleNhis)})가 부과되지만, 1인 법인 대표 급여를 6,000만 원으로 설정하면 노사 합산 건보료가 연 약 491만 원(배당 초과분 제외 시)으로 줄어 건보료만 <strong>연 730만 원 이상</strong> 절감됩니다.`,
       },
       {
         q: '순이익이 2억 원을 넘어가면 법인세율이 오르는데 그래도 1인 법인이 유리한가요?',
@@ -1188,11 +1457,12 @@ ${koTrs}
         aHtml: `법인세 9.9% 한도(2억 원)는 순이익에서 대표 급여·법인부담 4대보험·기장료를 뺀 <strong>법인 과세표준</strong> 기준입니다. 따라서 연 순이익 2억 5,000만 원에서도 대표 급여를 6,000만 원 이상 설정하면 법인 과세표준이 2억 원 이하로 유지되어 9.9% 단일 저율 법인세가 적용됩니다.`,
       },
     ],
-    footNoteHtml: `<strong>기준 검증 및 면책 안내 (${MODIFIED_DATE} 갱신):</strong> 국세청 2026·2027 종합소득세(6.6~49.5%)·법인세(9.9%/20.9%)·건강보험+장기요양(8.01%)·국민연금 상한(월 617만 원) 기준으로 계산되었습니다. 실제 법인 전환 시 성실신고확인대상 여부, 지역건보 재산점수, 포괄양수도 취득세 감면 등은 세무사와 함께 최종 검토하세요.`,
+    footNoteHtml: `<strong>기준 검증 및 면책 안내 (${MODIFIED_DATE} 갱신):</strong> 국세청 2027 종합소득세(6.6~49.5%)·법인세(9.9%/20.9%)·건강보험+장기요양(8.19% · 7.19%×1.139)·국민연금 10%(상한 월 659만 원) 기준으로 계산되었습니다. 실제 법인 전환 시 성실신고확인대상 여부, 지역건보 재산점수, 포괄양수도 취득세 감면 등은 세무사와 함께 최종 검토하세요.`,
     crossLinks: [
       { href: 'sole-vs-corp-tax.html', label: '개인사업자 vs 1인 법인 맞춤 계산기' },
-      { href: 'freelance-tax-reserve.html', label: '프리랜서 3.3% 5월 종소세 예비비' },
-      { href: 'table-salary-net-pay.html', label: '2026·2027 연봉 실수령액표' },
+      { href: 'njob-side-hustle-nhis-tax.html', label: '직장인 부업·N잡 보수외 건보료·5월 세금' },
+      { href: 'freelance-tax-reserve.html', label: '프리랜서 2.2%·3.3% 5월 종소세 예비비' },
+      { href: 'table-salary-net-pay.html', label: '2027 연봉 실수령액표' },
       { href: 'hub-finance-tax.html', label: '금융·절세 플레이북 전체 보기' },
     ],
   });
@@ -1202,24 +1472,24 @@ ${koTrs}
     slug: 'table-sole-vs-corp',
     bodyClass: 'hub-fin',
     themeColor: '#15654e',
-    title: '2026–2027 Korea Sole Proprietorship vs. 1-Person Corporation Tax Table (₩30M–₩500M) | Haru Tools',
-    description: `24-tier Korea business tax & NHIS lookup table comparing Sole Proprietorship (6.6–49.5% progressive + 8.01% regional NHIS + 9% NPS) vs. 1-Person Corporation (9.9% corp tax + ₩60M CEO salary + 30% dividend + ₩3M CPA fee). Practical ₩5M+ savings starts at ₩84M (${fmtKrwEn(r84.absSave)} saved); ₩150M saves ${fmtKrwEn(r150.absSave)}/yr.`,
-    datasetName: '2026–2027 South Korea Sole Proprietorship vs. 1-Person Corporation Tax & NHIS Table (24 Tiers)',
+    title: '2027 Korea Sole Proprietorship vs. 1-Person Corporation Tax Table (₩30M–₩500M) | Haru Tools',
+    description: `24-tier Korea business tax & NHIS lookup table comparing Sole Proprietorship (6.6–49.5% progressive + 2027 8.19% regional NHIS + 10% NPS) vs. 1-Person Corporation (9.9% corp tax + ₩60M CEO salary + 30% dividend + ₩3M CPA fee). Practical ₩5M+ savings starts at ${fmtMkrwEn(pracProfit)} (${fmtKrwEn(rPrac.absSave)} saved); ₩150M saves ${fmtKrwEn(r150.absSave)}/yr.`,
+    datasetName: '2027 South Korea Sole Proprietorship vs. 1-Person Corporation Tax & NHIS Table (24 Tiers)',
     variables: ['Annual Net Profit KRW', 'Sole Proprietor Total Burden', '1-Person Corp Total Burden', 'Annual Tax & NHIS Savings', 'CEO Net Cash Take-Home', 'Corporate Retained Earnings'],
     hubFile: 'hub-korea-tax-finance.html',
     hubLabel: 'Korea Tax & Finance Playbook',
     crumbLabel: 'Sole Prop vs. 1-Person Corp Table',
     calcFile: 'sole-vs-corp-tax.html',
     navCalcLabel: 'Sole vs. Corp Calculator',
-    kickerBadge: 'MASTER LOOKUP TABLE · 24 PROFIT TIERS',
-    kickerSub: 'Full-time Sole Prop (8.01% NHIS + 9% NPS) vs. 1-Person Corp (₩60M CEO pay · 30% dividend · +₩3M CPA)',
-    h1: '2026–2027 Korea Sole Proprietorship vs. 1-Person Corporation Tax Table (₩30M – ₩500M)',
-    leadHtml: `Compare total annual tax, social insurance, take-home cash, and corporate retained earnings across <strong>24 profit tiers from ₩30M to ₩500M KRW</strong>. Both employer and employee 4-insurances shares plus ₩3M/yr incremental corporate CPA fees are included for an apples-to-apples comparison. Practical incorporation (<strong>₩5M+/yr net savings</strong>) begins at <strong>₩84M annual net profit</strong>.`,
+    kickerBadge: 'MASTER LOOKUP TABLE · 2027 RATES · 24 PROFIT TIERS',
+    kickerSub: 'Full-time Sole Prop (2027 8.19% NHIS + 10% NPS) vs. 1-Person Corp (₩60M CEO pay · 30% dividend · +₩3M CPA)',
+    h1: '2027 Korea Sole Proprietorship vs. 1-Person Corporation Tax Table (₩30M – ₩500M)',
+    leadHtml: `Compare total annual tax, social insurance, take-home cash, and corporate retained earnings across <strong>24 profit tiers from ₩30M to ₩500M KRW</strong> using 2027 statutory rates (8.19% NHIS+LTC &amp; 10% NPS capped at ₩6.59M/mo). Practical incorporation (<strong>₩5M+/yr net savings</strong>) begins at <strong>${fmtMkrwEn(pracProfit)} annual net profit</strong>.`,
     metrics: [
-      { label: 'Practical Incorporation (₩5M+)', val: '₩84M / yr Profit', sub: `Saves ${fmtKrwEn(r84.absSave)}/yr (Corp rate ${r84.corpRate.toFixed(1)}%)` },
+      { label: 'Practical Incorporation (₩5M+)', val: `${fmtMkrwEn(pracProfit)} / yr Profit`, sub: `Saves ${fmtKrwEn(rPrac.absSave)}/yr (Corp rate ${rPrac.corpRate.toFixed(1)}%)` },
       { label: 'At ₩100M Net Profit', val: `Saves ${fmtKrwEn(r100.absSave)}`, sub: `Sole ${fmtMkrwEn(r100.soleTotal)} vs. Corp ${fmtMkrwEn(r100.corpTotal)}` },
-      { label: 'At ₩150M Net Profit', val: `Saves ${fmtKrwEn(r150.absSave)}`, sub: `42.7% lower total burden · Retained ${fmtMkrwEn(r150.corpRetained)}` },
-      { label: 'At ₩300M Net Profit', val: `Saves ${fmtKrwEn(r300.absSave)}`, sub: `49.7% lower total burden · Watch ₩20M dividend cliff` },
+      { label: 'At ₩150M Net Profit', val: `Saves ${fmtKrwEn(r150.absSave)}`, sub: `${save150Pct}% lower total burden · Retained ${fmtMkrwEn(r150.corpRetained)}` },
+      { label: 'At ₩300M Net Profit', val: `Saves ${fmtKrwEn(r300.absSave)}`, sub: `${save300Pct}% lower total burden · Watch ₩20M dividend cliff` },
     ],
     jumps: [
       { href: '#matrix', label: '1. 24-Tier Sole Prop vs. Corp Table' },
@@ -1252,17 +1522,17 @@ ${enTrs}
     rulesHeading: 'Key Korea 1-Person Corporation Mechanics & Traps',
     rules: [
       {
-        title: 'Fair All-In Comparison Methodology',
+        title: 'Fair All-In Comparison Methodology (2027 Rates)',
         items: [
-          '<strong>Both Employer + Employee Social Insurance Included:</strong> Because a solo founder owns 100% of the corporation, both corporate and employee halves of NHIS (8.01% combined) and NPS (9% combined) are counted.',
+          '<strong>Both Employer + Employee Social Insurance Included:</strong> Because a solo founder owns 100% of the corporation, both corporate and employee halves of 2027 NHIS+LTC (8.19% combined) and NPS (10% combined) are counted.',
           '<strong>Deductible Regional NHIS for Sole Props:</strong> Sole-proprietor regional NHIS is deducted as a business expense before computing progressive income tax, matching Korean tax law.',
-          '<strong>Salaried Side-Hustlers:</strong> If you already pay workplace NHIS/NPS at a day job, switch to <a href="sole-vs-corp-tax.html?sole_nhis_mode=1&amp;compare=1#tool">Side-Hustle Mode</a> where extra NHIS only hits business profit above ₩20M.',
+          '<strong>Salaried Side-Hustlers:</strong> If you already pay workplace NHIS/NPS at a day job, check <a href="njob-side-hustle-nhis-tax.html">Side-Hustle Extra NHIS &amp; May Tax</a> or <a href="sole-vs-corp-tax.html?sole_nhis_mode=1&amp;compare=1#tool">Side-Hustle Mode</a> where extra NHIS only hits business profit above ₩20M.',
         ],
       },
       {
         title: 'Managing the ₩20M Dividend Cliff & Retained Cash',
         items: [
-          '<strong>Keep Annual Dividends ≤ ₩20M:</strong> Dividends up to ₩20M finalize at 15.4% with zero extra NHIS. Above ₩20M, excess dividends stack onto progressive income tax and trigger an extra 8.01% NHIS charge.',
+          '<strong>Keep Annual Dividends ≤ ₩20M:</strong> Dividends up to ₩20M finalize at 15.4% with zero extra NHIS. Above ₩20M, excess dividends stack onto progressive income tax and trigger an extra 8.19% NHIS charge.',
           '<strong>Retained Earnings Are Corporate Cash:</strong> Profits kept in the corporate bank account cannot be spent personally without creating shareholder loan (가지급금) tax penalties; plan structured withdrawals via salary, dividends, or severance.',
         ],
       },
@@ -1271,13 +1541,13 @@ ${enTrs}
     faqs: [
       {
         q: 'At what annual profit does incorporating a 1-person company in Korea actually pay off?',
-        aText: `Even after adding ₩3M/yr in extra corporate CPA fees, tax/fee parity occurs at ₩32M, while meaningful ₩5M+/yr net savings begins at ₩84M annual net profit (${fmtKrwEn(r84.absSave)} saved). At ₩150M net profit, a 1-person corporation saves ${fmtKrwEn(r150.absSave)}/yr (42.7%).`,
-        aHtml: `Even after ₩3M/yr in extra corporate CPA fees, paper parity occurs at ₩32M, while practical <strong>₩5M+/yr savings begins at ₩84M net profit (${fmtKrwEn(r84.absSave)} saved)</strong>. At ₩150M net profit, a 1-person corporation cuts total tax + NHIS burden by <strong>${fmtKrwEn(r150.absSave)}/yr (42.7%)</strong>.`,
+        aText: `Even after adding ₩3M/yr in extra corporate CPA fees, tax/fee parity occurs at ${fmtMkrwEn(beProfit)}, while meaningful ₩5M+/yr net savings begins at ${fmtMkrwEn(pracProfit)} annual net profit (${fmtKrwEn(rPrac.absSave)} saved). At ₩150M net profit, a 1-person corporation saves ${fmtKrwEn(r150.absSave)}/yr (${save150Pct}%).`,
+        aHtml: `Even after ₩3M/yr in extra corporate CPA fees, paper parity occurs at ${fmtMkrwEn(beProfit)}, while practical <strong>₩5M+/yr savings begins at ${fmtMkrwEn(pracProfit)} net profit (${fmtKrwEn(rPrac.absSave)} saved)</strong>. At ₩150M net profit, a 1-person corporation cuts total tax + NHIS burden by <strong>${fmtKrwEn(r150.absSave)}/yr (${save150Pct}%)</strong>.`,
       },
       {
         q: 'Why does a Korean 1-person corporation save so much on NHIS health insurance?',
-        aText: 'Full-time sole proprietors pay 8.01% regional NHIS on their entire business profit, whereas a 1-person corporation pays NHIS only on the CEO’s set salary (plus dividends exceeding ₩20M), leaving corporate retained earnings exempt from NHIS.',
-        aHtml: 'Full-time sole proprietors pay 8.01% regional NHIS on their entire business profit, whereas a 1-person corporation pays NHIS only on the CEO’s set salary (plus dividends exceeding ₩20M), leaving corporate retained earnings exempt from NHIS.',
+        aText: 'Full-time sole proprietors pay 2027 8.19% regional NHIS+LTC on their entire business profit, whereas a 1-person corporation pays NHIS only on the CEO’s set salary (plus dividends exceeding ₩20M), leaving corporate retained earnings exempt from NHIS.',
+        aHtml: 'Full-time sole proprietors pay 2027 8.19% regional NHIS+LTC on their entire business profit, whereas a 1-person corporation pays NHIS only on the CEO’s set salary (plus dividends exceeding ₩20M), leaving corporate retained earnings exempt from NHIS.',
       },
       {
         q: 'Does the 9.9% corporate tax bracket apply above ₩200M annual profit?',
@@ -1285,10 +1555,11 @@ ${enTrs}
         aHtml: 'Yes, up to roughly ₩268M profit when paying a ₩60M CEO salary, because Korea’s 9.9% corporate tax bracket applies to <strong>post-salary taxable corporate income up to ₩200M</strong>.',
       },
     ],
-    footNoteHtml: `<strong>Verification &amp; Disclaimer (Updated ${MODIFIED_DATE}):</strong> Modeled on 2026–2027 NTS progressive income tax (6.6–49.5%), corporate tax (9.9% ≤₩200M / 20.9% >₩200M), combined NHIS+LTC (8.01%), and NPS cap (₩6.17M/mo). Consult a licensed Korean tax accountant (세무사) for property-score NHIS and asset-transfer structuring.`,
+    footNoteHtml: `<strong>Verification &amp; Disclaimer (Updated ${MODIFIED_DATE}):</strong> Modeled on 2027 NTS progressive income tax (6.6–49.5%), corporate tax (9.9% ≤₩200M / 20.9% >₩200M), combined NHIS+LTC (8.19%: 7.19%×1.139), and NPS 10% (cap ₩6.59M/mo). Consult a licensed Korean tax accountant (세무사) for property-score NHIS and asset-transfer structuring.`,
     crossLinks: [
       { href: 'sole-vs-corp-tax.html', label: 'Interactive Sole Prop vs. 1-Person Corp Calculator' },
-      { href: 'table-salary-net-pay.html', label: '2026–2027 Korea Net Salary Table' },
+      { href: 'njob-side-hustle-nhis-tax.html', label: 'Korea Side-Hustle Extra NHIS & May Tax' },
+      { href: 'table-salary-net-pay.html', label: '2027 Korea Net Salary Table' },
       { href: 'expat-flat-tax-breakeven.html', label: 'Expat 19% Flat Tax Break-Even' },
       { href: 'hub-korea-tax-finance.html', label: 'Korea Tax & Finance Playbook' },
     ],
@@ -2603,7 +2874,7 @@ function buildExpatTaxVisaTables() {
     leadHtml: `연봉 <strong>6,000만 원부터 3억 5,000만 원까지 22개 구간</strong>에서 외국인 근로자의 <strong>일반 누진세율</strong>과 <strong>19% 단일세율(지방세 포함 20.9%)</strong>을 <strong>사택 0원</strong> 및 <strong>회사 사택 연 2,400만 원</strong> 두 조건으로 나란히 비교하고, 동시에 <strong>법무부 F-2-7 점수제 비자 연소득 배점(50~60점)</strong>과 <strong>F-5 영주권 2026 GNI(5,000만 원) 배수</strong>를 한 표에 결합했습니다.`,
     metrics: [
       { label: '사택 0원 손익분기 연봉', val: fmtKrwKo(be0), sub: '단독 1인·식대 240만·공제 100만 기준' },
-      { label: '사택 연 2,400만 손익분기', val: fmtKrwKo(be24), sub: '사택 20.9% 과세(+501.6만)로 손익분기 +3,658만 이동' },
+      { label: '사택 연 2,400만 손익분기', val: fmtKrwKo(be24), sub: `사택 20.9% 과세(+501.6만)로 손익분기 +${fmtManKo(be24 - be0)} 이동` },
       { label: '연봉 2.5억 · 사택 0원 절세', val: `연 ${fmtKrwKo(r250.r0.savings)}`, sub: '19% 단일세가 누진세보다 압도적 유리' },
       { label: 'F-2-7 연소득 만점 · F-5 2x', val: '연 1억 원+ (60점)', sub: '5,000만(1x GNI)=45점 · 6,000만=50점' },
     ],
@@ -2640,7 +2911,7 @@ ${koTrs}
       {
         title: '회사 제공 사택(법인 임차)의 19% 단일세율 합산 함정',
         items: [
-          '<strong>누진세는 비과세, 단일세는 20.9% 전액 과세:</strong> 사택이 연 2,400만 원이면 19% 단일세 선택 시 사택만으로 연 <strong>501.6만 원</strong>이 추가 과세되어 손익분기 연봉이 1.74억 원에서 2.10억 원대로 올라갑니다.',
+          `<strong>누진세는 비과세, 단일세는 20.9% 전액 과세:</strong> 사택이 연 2,400만 원이면 19% 단일세 선택 시 사택만으로 연 <strong>501.6만 원</strong>이 추가 과세되어 손익분기 연봉이 ${fmtManKo(be0)}에서 ${fmtManKo(be24)}으로 올라갑니다.`,
           '<strong>매년 연말정산마다 재선택 가능:</strong> 국내 최초 근로일부터 20년간 RSU·성과급이 큰 해에만 19%를 고르고 평년에는 누진세를 선택할 수 있습니다.',
         ],
       },
@@ -3076,7 +3347,629 @@ ${buildPassTrs(true)}
 }
 
 /* ============================================================================
- * 11. WRITE ALL 16 PAGES (UTF-8 NO BOM) + SANITY VALIDATION
+ * 11. BUILD DATASET #9: 2027 YEAR-END TAX 25% FLOOR & CREDIT MASTER TABLE (KO + EN)
+ * ============================================================================ */
+
+function buildYearEndTax2027Tables() {
+  const salaries = [
+    24e6, 28e6, 30e6, 35e6, 40e6, 45e6, 50e6, 55e6, 60e6, 65e6, 70e6, 72e6,
+    75e6, 80e6, 85e6, 90e6, 100e6, 110e6, 120e6, 130e6, 140e6, 150e6, 180e6, 200e6,
+  ];
+  const rows = salaries.map((sal) => {
+    const floor25 = Math.round(sal * 0.25);
+    const medFloor3 = Math.round(sal * 0.03);
+    const basicCap = sal <= 70e6 ? 3000000 : 2500000;
+    const addCap = sal <= 70e6 ? 3000000 : 2000000;
+    const margRate = sal <= 28e6 ? 0.066 : sal <= 68e6 ? 0.165 : sal <= 115e6 ? 0.264 : 0.385;
+    const irpRate = sal <= 55e6 ? 0.165 : 0.132;
+    const irpMax = Math.round(9000000 * irpRate);
+    const maxBasicRefund = Math.round(basicCap * margRate);
+    const maxFullCardRefund = Math.round((basicCap + addCap) * margRate);
+    const gymEligible = sal <= 70e6;
+    return {
+      sal,
+      floor25,
+      medFloor3,
+      basicCap,
+      addCap,
+      margRate,
+      irpRate,
+      irpMax,
+      maxBasicRefund,
+      maxFullCardRefund,
+      gymEligible,
+    };
+  });
+
+  const r55 = rows.find((r) => r.sal === 55e6);
+  const r70 = rows.find((r) => r.sal === 70e6);
+  const r100 = rows.find((r) => r.sal === 100e6);
+
+  const koTrs = rows
+    .map((r) => {
+      const qsYr = `annual_salary=${r.sal}&compare=1#tool`;
+      const qsDual = `salary_a=${r.sal}&compare=1#tool`;
+      return `<tr>
+<td><strong>${fmtManKo(r.sal)}</strong></td>
+<td><strong>${fmtKrwKo(r.floor25)}</strong><br><small class="tool-sub">의료비 3% 문턱 ${fmtKrwKo(r.medFloor3)}</small></td>
+<td>기본 ${fmtManKo(r.basicCap)} + 추가 ${fmtManKo(r.addCap)}<br><small class="tool-sub">${r.gymEligible ? '수영장·헬스장 30% 대상' : '7,000만 초과 문화·체육 제외'}</small></td>
+<td><span class="bench-num">${(r.margRate * 100).toFixed(1)}%</span></td>
+<td><strong>${fmtKrwKo(r.irpMax)}</strong><br><small class="tool-sub">900만 × ${(r.irpRate * 100).toFixed(1)}%</small></td>
+<td><strong style="color:var(--tone)">${fmtKrwKo(r.maxBasicRefund + r.irpMax)}</strong><br><small class="tool-sub">추가한도 풀달성 시 ${fmtKrwKo(r.maxFullCardRefund + r.irpMax)}</small></td>
+<td><a class="dl-chip" href="year-end-tax-refund.html?${qsYr}">환급</a> <a class="dl-chip" href="dual-income-tax-optimizer.html?${qsDual}">맞벌이</a></td>
+</tr>`;
+    })
+    .join('\n');
+
+  const enTrs = rows
+    .map((r) => {
+      const qsYr = `annual_salary=${r.sal}&compare=1#tool`;
+      const qsDual = `salary_a=${r.sal}&compare=1#tool`;
+      return `<tr>
+<td><strong>${fmtMkrwEn(r.sal)}</strong></td>
+<td><strong>${fmtKrwEn(r.floor25)}</strong><br><small class="tool-sub">3% medical floor ${fmtKrwEn(r.medFloor3)}</small></td>
+<td>Base ${fmtMkrwEn(r.basicCap)} + Extra ${fmtMkrwEn(r.addCap)}<br><small class="tool-sub">${r.gymEligible ? 'Gym/Pool 30% eligible' : '>₩70M no culture/gym'}</small></td>
+<td><span class="bench-num">${(r.margRate * 100).toFixed(1)}%</span></td>
+<td><strong>${fmtKrwEn(r.irpMax)}</strong><br><small class="tool-sub">₩9M × ${(r.irpRate * 100).toFixed(1)}%</small></td>
+<td><strong style="color:var(--tone)">${fmtKrwEn(r.maxBasicRefund + r.irpMax)}</strong><br><small class="tool-sub">Full extra cap: ${fmtKrwEn(r.maxFullCardRefund + r.irpMax)}</small></td>
+<td><a class="dl-chip" href="year-end-tax-refund.html?${qsYr}">Refund</a> <a class="dl-chip" href="dual-income-tax-optimizer.html?${qsDual}">Couple</a></td>
+</tr>`;
+    })
+    .join('\n');
+
+  const koHtml = renderLookupPage({
+    lang: 'ko',
+    slug: 'table-year-end-tax-2027',
+    bodyClass: 'hub-fin',
+    themeColor: '#14684f',
+    title: '2027년 1월 연말정산(2026귀속) 연봉별 25% 카드 기준선·공제한도·개정 세법 마스터표 (24구간) · 하루도구',
+    description: `연봉 2,400만~2억 원 24개 구간별 25% 카드 최저사용선·3% 의료비 문턱·기본/추가 한도·연금 IRP(16.5%/13.2%) 최대 환급액과 2027년 1월 홈택스 신고 개정사항(자녀 25/55/95만 · 수영장/헬스장 30% · 결혼 50/100만 · 초1~2 예체능 15% · 주말부부 월세)을 한눈에 조회하세요.`,
+    datasetName: '2027년 1월 연말정산(2026귀속) 연봉별 25% 카드 기준선 · 의료비 3% · IRP 한도 마스터표 (24구간)',
+    variables: ['총급여액', '25% 카드 최저사용선', '3% 의료비 공제 문턱', '기본 및 추가 카드공제 한도', 'IRP 900만 최대 세액공제', '카드+IRP 최대 환급 잠재액'],
+    hubFile: 'hub-finance-tax.html',
+    hubLabel: '금융·절세 플레이북',
+    crumbLabel: '2027 연말정산 25%·개정 공제표',
+    calcFile: 'year-end-tax-refund.html',
+    navCalcLabel: '연말정산 환급 계산기',
+    kickerBadge: 'MASTER LOOKUP TABLE · JAN 2027 HOMETAX FILING · 24 TIERS',
+    kickerSub: '2026귀속(2027.1월 신고) 자녀 25/55/95만 · 수영장·헬스장 30% · 결혼 50/100만 · 초1~2 예체능 15%',
+    h1: '2027년 1월 연말정산(2026귀속) 연봉별 25% 카드 기준선 · 공제 한도표 (24구간)',
+    leadHtml: `<strong>1월 15일 국세청 홈택스 연말정산 간소화</strong>를 앞두고 연봉 <strong>2,400만 원~2억 원 24개 구간</strong>의 <strong>카드 25% 문턱 · 의료비 3% 문턱 · 총급여 7,000만 원 한도 절벽 · IRP 5,500만 원 공제율 절벽(16.5% vs 13.2%)</strong>과 <strong>2026귀속 vs 2027지출 개정 세법 비교표</strong>를 한 페이지에 정리했습니다. 맞벌이 부부는 <a href="dual-income-tax-optimizer.html">맞벌이 몰아주기 최적화기</a>에서 8가지 배분 조합을 바로 계산하세요.`,
+    metrics: [
+      { label: '연봉 5,500만 (16.5% IRP 상한)', val: `25% 문턱 ${fmtKrwKo(r55.floor25)}`, sub: `기본 300만 + IRP 148.5만 = 최대 ${fmtKrwKo(r55.maxBasicRefund + r55.irpMax)}` },
+      { label: '연봉 7,000만 (한도·체육 절벽)', val: `25% 문턱 ${fmtKrwKo(r70.floor25)}`, sub: '7,000만 초과 시 기본 250만 · 추가 200만 · 헬스/수영장 제외' },
+      { label: '연봉 1억 (26.4% 한계세율)', val: `25% 문턱 ${fmtKrwKo(r100.floor25)}`, sub: `의료비 3% 문턱 ${fmtKrwKo(r100.medFloor3)} · IRP 118.8만` },
+      { label: '2026귀속 핵심 인상 세액공제', val: '자녀 25·55·95만 / 결혼 50만', sub: '수영장·헬스장 30% · 초1~2 예체능 15% · 주말부부 각자 월세' },
+    ],
+    jumps: [
+      { href: '#matrix', label: '1. 연봉 2,400만~2억 25% 문턱·환급표 (24구간)' },
+      { href: '#law-diff', label: '2. 2026귀속(2027.1월 신고) vs 2027지출 개정표' },
+      { href: 'dual-income-tax-optimizer.html', label: '3. 맞벌이 카드·의료비·부양가족 8조합 최적화' },
+      { href: '#faq', label: '4. 2027 연말정산 FAQ' },
+    ],
+    sectionsHtml: `<section class="hub-section" id="matrix" aria-labelledby="sec-matrix">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Part 1 · 24 Salary Tiers (₩24M – ₩200M)</span>
+      <h2 id="sec-matrix">총급여별 카드 25% 최저사용선 · 의료비 3% 문턱 · IRP 최대 환급액표</h2>
+      <p>검색창에 본인 연봉 숫자(예: <code>5500</code>, <code>6300만</code>, <code>8500</code>)를 치면 근접 구간 선형 추정과 맞춤 계산 버튼이 바로 열립니다.</p>
+    </div>
+    <div class="tbl-filter">
+      <input id="tblSearch" type="search" placeholder="연봉 숫자 검색 (예: 5500, 7,000만, 8500, 1억)..." aria-label="연말정산 연봉 구간 검색" autocomplete="off">
+      <span id="tblCount" class="tf-cnt">24 / 24개 구간 표시 중</span>
+    </div>
+    <div class="hub-table-wrap">
+      <table class="hub-table lookup-tbl">
+        <caption>2027년 1월 연말정산 총급여별 25% 문턱·한도·최대 환급액표<span>우측 버튼으로 개인 환급 계산 또는 맞벌이 8조합 최적화 즉시 실행</span></caption>
+        <thead>
+          <tr><th>총급여 (세전−비과세)</th><th>25% 카드 문턱 (의료비 3%)</th><th>카드 기본+추가 한도</th><th>추정 한계세율</th><th>IRP 900만 최대 환급</th><th>카드기본+IRP 최대 환급</th><th>맞춤 계산</th></tr>
+        </thead>
+        <tbody>
+${koTrs}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="hub-section" id="law-diff" aria-labelledby="sec-diff">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Part 2 · Jan 2027 Filing vs. 2027 Spend Tax Law Changes</span>
+      <h2 id="sec-diff">2026귀속(2027년 1월 신고) vs 2027년 지출(2028년 1월 신고) 핵심 세법 변화표</h2>
+      <p>혼동하기 쉬운 “이번 2027년 1월 홈택스 신고 반영 항목”과 “2027년 1월 1일 이후 지출·지급분 적용 항목”을 정확히 구분했습니다.</p>
+    </div>
+    <div class="hub-table-wrap">
+      <table class="hub-table lookup-tbl">
+        <caption>2026귀속 연말정산 및 2027년 시행 세법 개정 대조표<span>국세청 소득세법·조세특례제한법 개정 기준</span></caption>
+        <thead>
+          <tr><th>공제 · 세목 항목</th><th>2026귀속 (2027.1월 홈택스 신고)</th><th>2027년 지출·지급분 (2027.1.1 시행)</th><th>실전 체크포인트</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>자녀세액공제</strong></td><td><strong>1명 25만 · 2명 55만 · 3명 95만 원</strong> (+40만/명)</td><td>동일 유지 (출산·입양 30/50/70만 별도)</td><td>2026 경과규정 만 9세 이상(기본공제 대상)</td></tr>
+          <tr><td><strong>수영장·체력단련장 소득공제</strong></td><td>총급여 7,000만 이하 <strong>30%</strong> (추가한도 300만 합산)</td><td>지속 적용 (PT·강습 혼재 시 <strong>50%</strong>만 인정)</td><td>지정 체육시설 가맹점 결제분 홈택스 자동 반영</td></tr>
+          <tr><td><strong>결혼세액공제</strong></td><td>2024~2026 혼인신고 <strong>1인 50만 (부부 100만)</strong></td><td>2027년 <strong>100만 원 결혼장려금</strong> 체계로 전환</td><td>생애 1회 · 초혼/재혼 무관 · 맞벌이 각자 신청</td></tr>
+          <tr><td><strong>초1~2 예체능 학원비</strong></td><td>만 9세 미만(초1~2) <strong>15% 교육비 세액공제</strong> (300만 한도)</td><td>지속 적용 (카드공제와 중복 여부 유의)</td><td>미취학 아동에서 초등 저학년까지 확대 적용</td></tr>
+          <tr><td><strong>맞벌이 주말부부 월세공제</strong></td><td>무주택 주말부부 <strong>각자 신청</strong> (부부 합산 <strong>1,000만 한도</strong>)</td><td>2027년 지출분부터 합산 한도 <strong>1,400만 원</strong> 확대</td><td>총급여 8,000만 이하 · 세대주/세대원 요건 확인</td></tr>
+          <tr><td><strong>프리랜서 원천징수율</strong></td><td>2026년 지급분 기존 <strong>3.3%</strong> 유지</td><td>2027.1.1 이후 지급분 <strong>2.2% 인하</strong> (일부업종 제외)</td><td>5월 종소세 최종세율 불변 → 예비비 +1.1%p 보관</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>`,
+    rulesHeading: '연말정산 환급액을 결정짓는 2대 핵심 임계선',
+    rules: [
+      {
+        title: '5,500만 · 7,000만 · 8,000만 총급여 3대 절벽',
+        items: [
+          '<strong>5,500만 원 절벽 (IRP 세액공제율):</strong> 총급여 5,500만 원 이하는 16.5%(900만 납입 시 148.5만 원), 초과 시 13.2%(118.8만 원)로 29.7만 원 차이가 납니다.',
+          '<strong>7,000만 원 절벽 (카드 한도 + 수영장·헬스장):</strong> 총급여 7,000만 원을 넘으면 기본한도 300만→250만, 추가한도 300만→200만으로 줄고 도서·공연·수영장·헬스장 30% 공제도 제외됩니다.',
+          '<strong>8,000만 원 절벽 (월세 세액공제):</strong> 무주택 세대주/맞벌이 주말부부의 월세 15%(5,500만 이하 17%) 세액공제는 총급여 8,000만 원 이하가 상한입니다.',
+        ],
+      },
+      {
+        title: '맞벌이 부부 3대 몰아주기 황금 법칙',
+        items: [
+          '<strong>부양가족·자녀 기본공제:</strong> 원칙적으로 한계세율이 높은 고소득 배우자에게 배정해 1인당 150만 원 소득공제 효율을 극대화합니다.',
+          '<strong>의료비(총급여 3% 문턱):</strong> 총급여가 낮은 배우자에게 몰아야 3% 문턱을 쉽게 넘어 15% 세액공제 대상 금액이 커집니다.',
+          '<strong>신용·체크카드(총급여 25% 문턱):</strong> 연봉 격차가 크면 저소득 배우자 카드로 25%를 먼저 돌파하는 쪽이 유리하지만, 한계세율 역전 구간에서는 반드시 <a href="dual-income-tax-optimizer.html">맞벌이 8조합 최적화기</a>로 전수 계산해야 정확합니다.',
+        ],
+      },
+    ],
+    faqHeading: '2027년 1월 연말정산 마스터표 자주 묻는 질문',
+    faqs: [
+      {
+        q: '수영장·헬스장(체력단련장) 이용료와 PT 비용은 연말정산에서 얼마나 공제되나요?',
+        aText: '총급여 7,000만 원 이하 근로자가 지정 체육시설에 결제한 이용료는 30% 소득공제(도서·공연·전통시장·대중교통 추가한도 300만 원 합산)가 적용되며, 시설이용료와 구분되지 않는 PT·강습 비용은 결제액의 50%만 시설이용료로 인정됩니다.',
+        aHtml: '총급여 <strong>7,000만 원 이하</strong> 근로자의 지정 수영장·헬스장 시설이용료는 <strong>30% 소득공제</strong>(추가한도 300만 원 통합)가 적용되며, 시설이용료와 혼재된 <strong>PT·강습 비용은 50%</strong>만 인정됩니다.',
+      },
+      {
+        q: '2026년에 결혼했는데 결혼세액공제는 부부가 각각 받을 수 있나요?',
+        aText: '네. 2024~2026년 중 혼인신고를 마친 부부는 맞벌이인 경우 각각 50만 원씩 합산 최대 100만 원의 결혼세액공제를 생애 1회 적용받을 수 있습니다.',
+        aHtml: '네. 2024~2026년 혼인신고를 마친 부부는 맞벌이 시 <strong>각자 50만 원씩 부부 합산 최대 100만 원</strong>의 결혼세액공제를 생애 1회 받을 수 있습니다.',
+      },
+    ],
+    footNoteHtml: `<strong>기준 검증 및 면책 안내 (${MODIFIED_DATE} 갱신):</strong> 국세청 소득세법·조세특례제한법 2026귀속(2027년 1월 연말정산) 및 2027년 시행 개정 세법 기준입니다. 실제 환급액은 연간 기납부세액을 한도로 합니다.`,
+    crossLinks: [
+      { href: 'year-end-tax-refund.html', label: '연말정산 카드 25%·자녀·결혼 환급 계산기' },
+      { href: 'dual-income-tax-optimizer.html', label: '맞벌이 연말정산 8조합 몰아주기 최적화기' },
+      { href: 'table-salary-net-pay.html', label: '2027 연봉 실수령액표 (34구간)' },
+      { href: 'pension-irp-tax.html', label: '연금저축·IRP 900만 세액공제 계산기' },
+      { href: 'hub-finance-tax.html', label: '금융·절세 플레이북 전체 보기' },
+    ],
+  });
+
+  const enHtml = renderLookupPage({
+    lang: 'en',
+    slug: 'table-year-end-tax-2027',
+    bodyClass: 'hub-fin',
+    themeColor: '#14684f',
+    title: '2027 Korea Year-End Tax Settlement 25% Card Floor, Caps & Tax Law Changes Table (24 Tiers) | Haru Tools',
+    description: `Complete 24-bracket South Korea Year-End Tax Settlement (Jan 2027 Hometax filing for 2026 income) lookup table from ₩24M to ₩200M: 25% card threshold, 3% medical floor, ₩70M cap cliff, ₩55M IRP credit cliff (16.5% vs 13.2%), plus Child (₩250k/550k/950k), Marriage (₩500k/1M), and 30% Gym/Pool rules.`,
+    datasetName: '2027 South Korea Year-End Tax Settlement 25% Card Threshold, Deduction Caps & Tax Changes Table (24 Tiers)',
+    variables: ['Annual Gross Salary KRW', '25% Card Spend Threshold', '3% Medical Expense Floor', 'Card Base & Extra Caps', 'IRP 9M Max Tax Credit', 'Max Card + IRP Refund'],
+    hubFile: 'hub-korea-tax-finance.html',
+    hubLabel: 'Korea Tax & Finance Playbook',
+    crumbLabel: '2027 Year-End Tax & 25% Table',
+    calcFile: 'year-end-tax-refund.html',
+    navCalcLabel: 'Year-End Tax Calculator',
+    kickerBadge: 'MASTER LOOKUP TABLE · JAN 2027 HOMETAX FILING · 24 TIERS',
+    kickerSub: '2026 Tax Year (Jan 2027 Filing): Child ₩250k/550k/950k · Gym/Pool 30% · Marriage ₩500k/1M',
+    h1: '2027 Korea Year-End Tax Settlement 25% Card Floor &amp; Statutory Credit Table (₩24M – ₩200M)',
+    leadHtml: `Prepare for Korea’s <strong>January 15, 2027 Hometax Year-End Tax Simplification</strong> across <strong>24 salary brackets (₩24M to ₩200M)</strong>—showing exact <strong>25% card thresholds, 3% medical floors, the ₩70M cap cliff, and the ₩55M IRP credit cliff</strong> alongside a side-by-side table of 2026 tax year vs. 2027 spend law changes. Dual-income couples can optimize all 8 deduction splits in our <a href="dual-income-tax-optimizer.html">Dual-Income Tax Optimizer</a>.`,
+    metrics: [
+      { label: '₩55M Salary (16.5% IRP Cliff)', val: `25% Floor ${fmtKrwEn(r55.floor25)}`, sub: `₩3M base + ₩1.485M IRP = up to ${fmtKrwEn(r55.maxBasicRefund + r55.irpMax)}` },
+      { label: '₩70M Salary (Cap & Gym Cliff)', val: `25% Floor ${fmtKrwEn(r70.floor25)}`, sub: '>₩70M cuts card caps (2.5M/2M) & excludes 30% gym/pool' },
+      { label: '₩100M Salary (26.4% Bracket)', val: `25% Floor ${fmtKrwEn(r100.floor25)}`, sub: `3% medical floor ${fmtKrwEn(r100.medFloor3)} · IRP ₩1.188M` },
+      { label: 'Jan 2027 Raised Credits', val: 'Child ₩250k–950k / Marry ₩500k', sub: 'Gym/Pool 30% · Elem Gr 1–2 arts/sports 15% · Weekend rent' },
+    ],
+    jumps: [
+      { href: '#matrix', label: '1. 24-Tier 25% Floor & Max Refund Table' },
+      { href: '#law-diff', label: '2. Jan 2027 Filing vs. 2027 Spend Changes' },
+      { href: 'dual-income-tax-optimizer.html', label: '3. Dual-Income 8-Combo Deduction Optimizer' },
+      { href: '#faq', label: '4. Korea Year-End Tax FAQ' },
+    ],
+    sectionsHtml: `<section class="hub-section" id="matrix" aria-labelledby="sec-matrix">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Part 1 · 24 Salary Tiers (₩24M – ₩200M)</span>
+      <h2 id="sec-matrix">Korea 25% Card Floor, 3% Medical Floor &amp; IRP Max Refund by Salary</h2>
+      <p>Type any salary (e.g. <code>55M</code>, <code>63M</code>, <code>85000000</code>) to linearly interpolate your bracket and launch the calculator pre-filled.</p>
+    </div>
+    <div class="tbl-filter">
+      <input id="tblSearch" type="search" placeholder="Filter or type exact salary (e.g. 55M, 70M, 85M, 120M)..." aria-label="Filter year-end tax salary tier" autocomplete="off">
+      <span id="tblCount" class="tf-cnt">24 / 24 rows shown</span>
+    </div>
+    <div class="hub-table-wrap">
+      <table class="hub-table lookup-tbl">
+        <caption>2027 Korea Year-End Tax Settlement Master Table (24 Salary Tiers)<span>Click Refund or Couple on any row to pre-fill interactive calculators</span></caption>
+        <thead>
+          <tr><th>Gross Salary</th><th>25% Card Floor (3% Medical)</th><th>Card Base + Extra Caps</th><th>Est. Marginal Rate</th><th>IRP ₩9M Max Credit</th><th>Max Base Card + IRP</th><th>Live Tools</th></tr>
+        </thead>
+        <tbody>
+${enTrs}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="hub-section" id="law-diff" aria-labelledby="sec-diff">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Part 2 · Jan 2027 Filing vs. 2027 Spend Tax Law Changes</span>
+      <h2 id="sec-diff">2026 Tax Year (Jan 2027 Hometax) vs. 2027 Spend / Payout Statutory Changes</h2>
+      <p>Distinguish rules active right now for the January 2027 Hometax filing from changes taking effect on January 1, 2027 spending and payouts.</p>
+    </div>
+    <div class="hub-table-wrap">
+      <table class="hub-table lookup-tbl">
+        <caption>Korea 2026 Tax Year vs. 2027 Statutory Tax Comparison<span>Verified against NTS Income Tax Act &amp; RSTA amendments</span></caption>
+        <thead>
+          <tr><th>Tax Provision</th><th>2026 Tax Year (Jan 2027 Filing)</th><th>2027 Spend / Payout (From Jan 1, 2027)</th><th>Key Filing Detail</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Child Tax Credit</strong></td><td><strong>₩250k (1) · ₩550k (2) · ₩950k (3)</strong> (+₩400k/child)</td><td>Same (Birth/adoption ₩300k/500k/700k separate)</td><td>Applies to dependent children (age ≥9 in 2026 transition)</td></tr>
+          <tr><td><strong>Gym &amp; Swimming Pool</strong></td><td><strong>30%</strong> deduction for salary &le;₩70M (₩3M extra cap)</td><td>Continues (mixed PT/lesson fees count at <strong>50%</strong>)</td><td>Auto-reported on Hometax for registered facilities</td></tr>
+          <tr><td><strong>Marriage Tax Credit</strong></td><td><strong>₩500k/person (₩1.0M/couple)</strong> for 2024–2026 reg.</td><td>Transitions to <strong>₩1.0M Marriage Cash Grant</strong></td><td>Once in a lifetime; both working spouses claim ₩500k each</td></tr>
+          <tr><td><strong>Elem Gr 1–2 Arts/Sports</strong></td><td><strong>15%</strong> education credit (under age 9 · ₩3M/child cap)</td><td>Continues</td><td>Expanded from preschool to elementary grades 1–2</td></tr>
+          <tr><td><strong>Weekend Couple Rent Credit</strong></td><td>Both non-homeowner spouses claim (<strong>₩10M combined</strong>)</td><td>Combined rent cap expands to <strong>₩14M</strong> for 2027 spend</td><td>Salary &le;₩80M; 15% credit (17% if &le;₩55M)</td></tr>
+          <tr><td><strong>Freelancer Withholding</strong></td><td><strong>3.3%</strong> on 2026 payouts</td><td>Cut to <strong>2.2%</strong> on payouts on/after Jan 1, 2027</td><td>May global tax unchanged → save +1.1%p more reserve</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>`,
+    rulesHeading: 'Three Salary Cliffs & Dual-Income Splitting Rules',
+    rules: [
+      {
+        title: 'The ₩55M, ₩70M & ₩80M Gross Salary Cliffs',
+        items: [
+          '<strong>₩55M IRP Cliff:</strong> Pension Savings / IRP tax credit drops from 16.5% (₩1.485M max) to 13.2% (₩1.188M max) at ₩55,000,001.',
+          '<strong>₩70M Card &amp; Gym Cliff:</strong> Base card cap drops from ₩3.0M to ₩2.5M, extra cap from ₩3.0M to ₩2.0M, and 30% gym/pool/culture eligibility ends.',
+          '<strong>₩80M Monthly Rent Cliff:</strong> Eligibility for Korea’s 15%/17% Wolse monthly rent tax credit ends above ₩80M gross salary.',
+        ],
+      },
+      {
+        title: 'Optimal Dual-Income Deduction Allocation Rules',
+        items: [
+          '<strong>Dependents &amp; Child Credits:</strong> Generally assign to the higher-bracket spouse to multiply ₩1.5M deductions by 26.4%–38.5%.',
+          '<strong>Medical Expenses (3% Floor):</strong> Concentrate on the lower-earning spouse so spending clears 3% of salary sooner.',
+          '<strong>Cards (25% Floor):</strong> Lower-earner clears 25% faster, yet marginal bracket gaps can flip the winner—test all 8 splits in <a href="dual-income-tax-optimizer.html">Dual-Income Tax Optimizer</a>.',
+        ],
+      },
+    ],
+    faqHeading: '2027 Korea Year-End Tax Settlement FAQ',
+    faqs: [
+      {
+        q: 'Are gym memberships and personal training (PT) deductible in Korea’s Jan 2027 tax filing?',
+        aText: 'Yes for employees earning ₩70M KRW or less: registered gym and swimming pool facility fees qualify for a 30% deduction inside the ₩3M extra cap. Bundled PT/lesson packages where facility fees are not itemized count at 50% of the payment.',
+        aHtml: 'Yes for employees earning <strong>₩70M KRW or less</strong>: registered gym and swimming pool facility fees qualify at <strong>30%</strong> (inside the ₩3M extra cap), while bundled PT/lesson fees count at <strong>50%</strong>.',
+      },
+      {
+        q: 'Can foreign workers in Korea claim the 25% card deduction, child credit, and gym deduction?',
+        aText: 'Foreign residents filing under Korea’s standard progressive tax rates qualify for card deductions, gym/pool deductions, and child/IRP credits. However, expats electing the 19% (20.9% effective) Foreign Worker Flat Tax forfeit all deductions and credits.',
+        aHtml: 'Foreign residents filing under standard progressive rates qualify for card, gym/pool, IRP, and child credits. Those electing the <strong>19% Foreign Flat Tax</strong> forfeit all deductions—verify in <a href="expat-flat-tax-breakeven.html">Expat 19% Flat Tax Break-Even</a>.',
+      },
+    ],
+    footNoteHtml: `<strong>Verification &amp; Disclaimer (Updated ${MODIFIED_DATE}):</strong> Reflects Korea NTS Income Tax Act and RSTA rules for 2026-attribution (Jan 2027 filing) and 2027 statutory revisions. Final refund is capped by total tax withheld during the tax year.`,
+    crossLinks: [
+      { href: 'year-end-tax-refund.html', label: 'Korea Year-End Tax Refund Calculator' },
+      { href: 'dual-income-tax-optimizer.html', label: 'Dual-Income Couple Tax Deduction Optimizer' },
+      { href: 'table-salary-net-pay.html', label: '2027 Korea Net Salary Table (34 Brackets)' },
+      { href: 'expat-flat-tax-breakeven.html', label: 'Expat 19% Flat Tax Break-Even' },
+      { href: 'hub-korea-tax-finance.html', label: 'Korea Tax & Finance Playbook' },
+    ],
+  });
+
+  return [
+    { path: path.join(ROOT, 'table-year-end-tax-2027.html'), html: koHtml },
+    { path: path.join(ROOT, 'en/table-year-end-tax-2027.html'), html: enHtml },
+  ];
+}
+
+/* ============================================================================
+ * 12. BUILD DATASET #10: IRP RETIREMENT ANNUITY CAP & 30/40/50% TAX CUT TABLE
+ * ============================================================================ */
+
+function buildIrpAnnuityTables() {
+  const yearSchedule = [];
+  for (let yr = 1; yr <= 10; yr++) {
+    const denom = 11 - yr;
+    const capPct = (1.2 / denom) * 100;
+    const ex200m = Math.round((200000000 / denom) * 1.2);
+    yearSchedule.push({
+      yrLabelKo: `${yr}년 차`,
+      yrLabelEn: `Year ${yr}`,
+      formulaKo: `계좌잔액 ÷ ${denom} × 120%`,
+      formulaEn: `Balance ÷ ${denom} × 120%`,
+      capPctStr: `${capPct.toFixed(1)}%`,
+      ex200m,
+      cutKo: '30% 감면 (70% 과세)',
+      cutEn: '30% Cut (Pay 70%)',
+    });
+  }
+  yearSchedule.push({
+    yrLabelKo: '11~20년 차',
+    yrLabelEn: 'Years 11–20',
+    formulaKo: '연간 인출 한도 폐지 (무제한)',
+    formulaEn: 'Annual Cap Lifted (Uncapped)',
+    capPctStr: '100%',
+    ex200m: 200000000,
+    cutKo: '40% 감면 (60% 과세)',
+    cutEn: '40% Cut (Pay 60%)',
+  });
+  yearSchedule.push({
+    yrLabelKo: '21년 차 이상 (20년 초과)',
+    yrLabelEn: 'Year 21+ (Over 20 Yrs)',
+    formulaKo: '연간 인출 한도 폐지 (무제한)',
+    formulaEn: 'Annual Cap Lifted (Uncapped)',
+    capPctStr: '100%',
+    ex200m: 200000000,
+    cutKo: '50% 감면 (50% 과세)',
+    cutEn: '50% Cut (Pay 50%)',
+  });
+
+  const balances = [
+    30e6, 40e6, 50e6, 60e6, 70e6, 80e6, 90e6, 100e6, 120e6, 140e6,
+    150e6, 180e6, 200e6, 250e6, 300e6, 350e6, 400e6, 450e6, 500e6, 600e6,
+  ];
+  const balRows = balances.map((b) => calcSevTax110(b, 15));
+  const r100 = balRows.find((r) => r.grossSev === 100e6);
+  const r200 = balRows.find((r) => r.grossSev === 200e6);
+  const r300 = balRows.find((r) => r.grossSev === 300e6);
+  const r500 = balRows.find((r) => r.grossSev === 500e6);
+
+  const buildBalTrs = (isEn) =>
+    balRows
+      .map((r) => {
+        const w3m = Math.round((r.grossSev / 15) * 3);
+        const qsSev = `service_days=5475&three_mo_wage=${w3m}&three_mo_days=90&annual_bonus=0&unused_leave_pay=0&ordinary_daily=0&compare=1#tool`;
+        return `<tr>
+<td><strong>${isEn ? fmtMkrwEn(r.grossSev) : fmtManKo(r.grossSev)}</strong></td>
+<td><strong>${isEn ? fmtKrwEn(r.totTax) : fmtKrwKo(r.totTax)}</strong> <span class="bench-num">${r.effRate.toFixed(2)}%</span></td>
+<td>${isEn ? fmtKrwEn(r.tax30) : fmtKrwKo(r.tax30)}<br><small class="tool-sub">${isEn ? `Saves ${fmtKrwEn(r.save30)}` : `-${fmtKrwKo(r.save30)} 절세`}</small></td>
+<td>${isEn ? fmtKrwEn(r.tax40) : fmtKrwKo(r.tax40)}<br><small class="tool-sub">${isEn ? `Saves ${fmtKrwEn(r.save40)}` : `-${fmtKrwKo(r.save40)} 절세`}</small></td>
+<td><strong style="color:var(--tone)">${isEn ? fmtKrwEn(r.tax50) : fmtKrwKo(r.tax50)}</strong><br><small class="tool-sub">${isEn ? `Saves ${fmtKrwEn(r.save50)}` : `-${fmtKrwKo(r.save50)} 절세`}</small></td>
+<td><a class="dl-chip" href="severance-pay.html?${qsSev}">${isEn ? 'Calc Tax' : '퇴직세'} &rarr;</a></td>
+</tr>`;
+      })
+      .join('\n');
+
+  const buildYrTrs = (isEn) =>
+    yearSchedule
+      .map(
+        (y) => `<tr>
+<td><strong>${escHtml(isEn ? y.yrLabelEn : y.yrLabelKo)}</strong></td>
+<td><code>${escHtml(isEn ? y.formulaEn : y.formulaKo)}</code></td>
+<td><strong>${escHtml(y.capPctStr)}</strong></td>
+<td>${isEn ? fmtKrwEn(y.ex200m) : fmtKrwKo(y.ex200m)}</td>
+<td><strong style="color:var(--tone)">${escHtml(isEn ? y.cutEn : y.cutKo)}</strong></td>
+</tr>`
+      )
+      .join('\n');
+
+  const koHtml = renderLookupPage({
+    lang: 'ko',
+    slug: 'table-irp-retirement-annuity',
+    bodyClass: 'hub-fin',
+    themeColor: '#234e94',
+    title: '2026·2027 IRP 퇴직금 연금수령한도(1~11년차+) & 퇴직소득세 30%·40%·50% 감면 마스터표 (3천만~6억) · 하루도구',
+    description: `퇴직금 3,000만~6억 원(15년 근속 기준) 20개 구간의 일시금 퇴직소득세 vs IRP 연금수령 30%(1~10년차)·40%(11~20년차)·50%(21년차+) 감면 절세액과 연차별 연금수령한도 산식(잔액÷(11−연차)×120%)을 한눈에 조회하세요. 퇴직금 2억 원 시 21년차+ 50% 감면으로 ${fmtKrwKo(r200.save50)} 절세.`,
+    datasetName: '2026·2027 IRP 퇴직금 연금수령한도 & 퇴직소득세 30/40/50% 감면 마스터 조회표 (20개 구간)',
+    variables: ['퇴직금 원금', '일시금 퇴직소득세', 'IRP 1~10년차 30% 감면 세액', 'IRP 11~20년차 40% 감면 세액', 'IRP 21년차+ 50% 감면 세액', '연차별 연금수령한도 비율'],
+    hubFile: 'hub-finance-tax.html',
+    hubLabel: '금융·절세 플레이북',
+    crumbLabel: 'IRP 퇴직연금 수령한도·감면표',
+    calcFile: 'severance-pay.html',
+    navCalcLabel: '퇴직금·IRP 계산기',
+    kickerBadge: 'MASTER RETIREMENT TABLE · 30% / 40% / 50% TAX CUT · 20 TIERS',
+    kickerSub: '소득세법 이연퇴직소득 연금수령한도(÷(11−n)×120%) · 1~10년차 30% · 11~20년차 40% · 21년차+ 50% 감면',
+    h1: '2026·2027 IRP 퇴직금 연금수령한도 &amp; 퇴직소득세 30%·40%·50% 감면표 (3,000만 ~ 6억)',
+    leadHtml: `퇴직금을 일시금으로 깰 때와 만 55세 이후 IRP 연금으로 나눠 받을 때의 세금 차이를 <strong>퇴직금 3,000만 원~6억 원 20개 구간(15년 근속 기준)</strong>과 <strong>연차별(1~21년 차+) 연금수령한도 공식</strong>으로 정리했습니다. 특히 <strong>20년 초과(21년 차 이상) 장기·종신 연금수령 시 퇴직소득세 50% 감면</strong>이 적용되며, 퇴직소득 원금은 <strong>사적연금 연 1,500만 원 한도와 건보료에 합산되지 않습니다</strong>.`,
+    metrics: [
+      { label: '퇴직금 1억 (15년 근속)', val: `일시세 ${fmtKrwKo(r100.totTax)}`, sub: `30% -${fmtManKo(r100.save30)} · 40% -${fmtManKo(r100.save40)} · 50% -${fmtManKo(r100.save50)}` },
+      { label: '퇴직금 2억 (15년 근속)', val: `일시세 ${fmtKrwKo(r200.totTax)}`, sub: `50% 감면 시 최대 ${fmtKrwKo(r200.save50)} 절세` },
+      { label: '퇴직금 3억 (15년 근속)', val: `일시세 ${fmtKrwKo(r300.totTax)}`, sub: `50% 감면 시 최대 ${fmtKrwKo(r300.save50)} 절세` },
+      { label: '퇴직금 5억 (15년 근속)', val: `일시세 ${fmtKrwKo(r500.totTax)}`, sub: `50% 감면 시 최대 ${fmtKrwKo(r500.save50)} 절세` },
+    ],
+    jumps: [
+      { href: '#matrix', label: '1. 퇴직금 3,000만~6억 30/40/50% 감면표 (20구간)' },
+      { href: '#cap-schedule', label: '2. IRP 1~11년차+ 연금수령한도 산식표' },
+      { href: 'severance-pay.html', label: '3. 내 근속연수·상여금 퇴직소득세 정밀 계산' },
+      { href: 'retirement-pension-nhis.html', label: '4. 은퇴 건보 피부양자(2,000만) 방어 시뮬레이터' },
+    ],
+    sectionsHtml: `<section class="hub-section" id="matrix" aria-labelledby="sec-matrix">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Part 1 · Severance Balance Tiers (₩30M – ₩600M · 15-Yr Tenure)</span>
+      <h2 id="sec-matrix">퇴직금 규모별 일시금 퇴직소득세 vs IRP 연금 30%·40%·50% 감면 절세표</h2>
+      <p>기준: 세법상 근속연수 15년(근속연수공제 2,750만 원) · 지방소득세 10% 포함. 퇴직금 원금을 검색창에 치면(예: <code>1.5억</code>, <code>25000만</code>) 선형 보간과 계산기 이동이 가능합니다.</p>
+    </div>
+    <div class="tbl-filter">
+      <input id="tblSearch" type="search" placeholder="퇴직금 금액·연차 검색 (예: 1억, 2억, 3억, 5년 차, 11년 차)..." aria-label="IRP 퇴직금 규모 검색" autocomplete="off">
+      <span id="tblCount" class="tf-cnt">32 / 32개 구간 표시 중</span>
+    </div>
+    <div class="hub-table-wrap">
+      <table class="hub-table lookup-tbl">
+        <caption>퇴직금 3,000만~6억 원(15년 근속) 일시금 vs IRP 30·40·50% 감면 세액표<span>우측 버튼으로 내 실제 근속일수·상여금 조건 그대로 재계산</span></caption>
+        <thead>
+          <tr><th>퇴직금 원금</th><th>일시금 퇴직소득세 (실효율)</th><th>IRP 1~10년차 (-30%)</th><th>IRP 11~20년차 (-40%)</th><th>IRP 21년차+ (-50%)</th><th>상세 계산</th></tr>
+        </thead>
+        <tbody>
+${buildBalTrs(false)}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="hub-section" id="cap-schedule" aria-labelledby="sec-cap">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Part 2 · Statutory IRP Annual Withdrawal Cap Schedule</span>
+      <h2 id="sec-cap">IRP 연금수령연차별(1~21년 차+) 연간 인출 한도 &amp; 퇴직소득세 감면율표</h2>
+      <p>연금수령한도(<code>계좌평가액 ÷ (11 − 연금수령연차) × 120%</code>) 이내 인출분만 퇴직소득세 감면이 적용되며, 한도를 초과해 뽑으면 초과분은 퇴직소득세 100% 원상 과세됩니다.</p>
+    </div>
+    <div class="hub-table-wrap">
+      <table class="hub-table lookup-tbl">
+        <caption>소득세법 시행령 제40조의2 연차별 IRP 연금수령한도 및 감면율표<span>잔액 2억 원 기준 연간 인출 가능 상한 예시 포함</span></caption>
+        <thead>
+          <tr><th>연금수령 연차</th><th>법정 연간 한도 산식</th><th>잔액 대비 연간 한도율</th><th>잔액 2억 시 연 한도</th><th>퇴직소득세 감면율</th></tr>
+        </thead>
+        <tbody>
+${buildYrTrs(false)}
+        </tbody>
+      </table>
+    </div>
+  </section>`,
+    rulesHeading: 'IRP 퇴직금 인출 전 반드시 알아야 할 2가지 핵심 절세 팁',
+    rules: [
+      {
+        title: '연금수령연차 카운트 팁 & 퇴직소득 원금의 건보료 0원 효과',
+        items: [
+          '<strong>만 55세 ‘소액 개시’ 연차 쌓기:</strong> 만 55세에 연간 10만 원 등 소액이라도 연금 개시 신청을 해 두면 매년 연금수령연차가 1년씩 올라가 실제 목돈이 필요한 11년 차(40%)·21년 차(50%) 감면과 한도 폐지에 빠르게 도달합니다.',
+          '<strong>건보 피부양자 &amp; 1,500만 원 한도 완전 제외:</strong> IRP에 이체한 퇴직금 원금(이연퇴직소득)은 건강보험 피부양자 소득(연 2,000만)에도, 사적연금 1,500만 원 저율과세 한도에도 전혀 합산되지 않습니다(<a href="retirement-pension-nhis.html">은퇴 건보료 계산기</a>).',
+        ],
+      },
+      {
+        title: 'IRP 퇴직소득 인출 순서 (법정 비과세 → 퇴직원금 → 세액공제분)',
+        items: [
+          '<strong>세법상 자동 유리 순서:</strong> IRP에서 연금을 뽑을 때 (1) 세액공제 안 받은 원금(0%) → (2) 이연퇴직소득 원금(30/40/50% 감면 · 건보 0원) → (3) 세액공제 납입분+운용수익(연 1,500만 이하 3.3~5.5%) 순서로 인출됩니다.',
+          '<strong>운용수익(1,500만 한도) 관리:</strong> 퇴직금 원금이 모두 소진된 뒤 운용수익 구간에 진입할 때부터는 연간 1,500만 원 이하로 인출 속도를 맞춰야 16.5% 세금 절벽을 피할 수 있습니다.',
+        ],
+      },
+    ],
+    faqHeading: 'IRP 퇴직연금 수령한도 & 30·40·50% 감면표 FAQ',
+    faqs: [
+      {
+        q: '퇴직소득세 50% 감면은 정확히 언제부터 적용되나요?',
+        aText: 'IRP 계좌에서 연금수령연차가 20년을 초과하는 21년 차 인출분부터(또는 종신계약 요건 충족 시) 이연퇴직소득세의 50%가 감면되어 원래 퇴직소득세의 절반만 납부합니다.',
+        aHtml: 'IRP 연금수령연차가 <strong>20년을 초과하는 21년 차 인출분</strong>부터(또는 종신연금 요건 충족 시) 퇴직소득세의 <strong>50%</strong>가 감면됩니다(1~10년차 30%, 11~20년차 40%).',
+      },
+      {
+        q: 'IRP에서 퇴직금을 연금으로 받으면 건강보험 피부양자에서 탈락하나요?',
+        aText: '아니요. 국민연금·공무원연금 등 공적연금은 100% 건보 피부양자 소득에 합산되지만, 개인형 IRP와 연금저축에서 나오는 퇴직소득 및 사적연금은 현재 건강보험료 산정 소득에서 전액 제외(0원)됩니다.',
+        aHtml: '아니요. 공적연금은 피부양자 소득(연 2,000만)에 100% 합산되지만, <strong>IRP 퇴직연금과 사적연금은 건보료 소득에서 0원으로 제외</strong>됩니다.',
+      },
+    ],
+    footNoteHtml: `<strong>기준 검증 및 면책 안내 (${MODIFIED_DATE} 갱신):</strong> 소득세법 제48조(퇴직소득 근속연수공제)·제129조(연금소득 원천징수 30%/40%/50% 감면) 및 시행령 제40조의2(연금수령한도) 기준입니다. 실제 세액은 개인별 근속연수에 따라 달라집니다.`,
+    crossLinks: [
+      { href: 'severance-pay.html', label: '퇴직금·퇴직소득세·IRP 정산 계산기' },
+      { href: 'retirement-pension-nhis.html', label: '은퇴 사적연금 1,500만·건보 피부양자 계산기' },
+      { href: 'pension-irp-tax.html', label: '연금저축·IRP 900만 세액공제 계산기' },
+      { href: 'table-year-end-tax-2027.html', label: '2027 연말정산 25% 기준선·공제표' },
+      { href: 'hub-finance-tax.html', label: '금융·절세 플레이북 전체 보기' },
+    ],
+  });
+
+  const enHtml = renderLookupPage({
+    lang: 'en',
+    slug: 'table-irp-retirement-annuity',
+    bodyClass: 'hub-fin',
+    themeColor: '#234e94',
+    title: '2026–2027 Korea IRP Retirement Annuity Withdrawal Cap & 30%/40%/50% Severance Tax Cut Table | Haru Tools',
+    description: `Compare Korea lump-sum retirement income tax vs. IRP annuity 30% (Years 1–10), 40% (Years 11–20), and 50% (Year 21+) tax discounts across 20 severance tiers (₩30M–₩600M, 15-yr tenure) plus the exact annual IRP withdrawal cap formula (Balance ÷ (11 − Year) × 120%).`,
+    datasetName: '2026–2027 South Korea IRP Retirement Annuity Withdrawal Cap & 30/40/50% Severance Tax Cut Table',
+    variables: ['Gross Severance Principal KRW', 'Lump-Sum Retirement Tax', 'IRP Years 1-10 Tax (-30%)', 'IRP Years 11-20 Tax (-40%)', 'IRP Year 21+ Tax (-50%)', 'Annual IRP Withdrawal Cap %'],
+    hubFile: 'hub-korea-tax-finance.html',
+    hubLabel: 'Korea Tax & Finance Playbook',
+    crumbLabel: 'IRP Annuity Cap & Tax Cut Table',
+    calcFile: 'severance-pay.html',
+    navCalcLabel: 'Severance & IRP Calculator',
+    kickerBadge: 'MASTER RETIREMENT TABLE · 30% / 40% / 50% TAX CUT · 20 TIERS',
+    kickerSub: 'Korea Income Tax Act IRP Annuity Cap (÷(11−n)×120%) · Yrs 1–10 (-30%) · Yrs 11–20 (-40%) · Yr 21+ (-50%)',
+    h1: '2026–2027 Korea IRP Severance Annuity Cap &amp; 30%/40%/50% Tax Reduction Table',
+    leadHtml: `See exactly how much Korean retirement income tax you save by rolling severance into an <strong>Individual Retirement Pension (IRP)</strong> and drawing it as an annuity from age 55+ across <strong>20 severance balances (₩30M–₩600M, 15-yr tenure)</strong>—including Korea’s <strong>50% tax discount starting in Year 21+</strong> and the 10-year annual withdrawal cap formula. Deferred severance principal also counts as <strong>₩0 toward NHIS health insurance</strong> and the ₩15M private pension cliff.`,
+    metrics: [
+      { label: '₩100M Severance (15 Yrs)', val: `Lump Tax ${fmtKrwEn(r100.totTax)}`, sub: `Saves 30% ${fmtMkrwEn(r100.save30)} · 40% ${fmtMkrwEn(r100.save40)} · 50% ${fmtMkrwEn(r100.save50)}` },
+      { label: '₩200M Severance (15 Yrs)', val: `Lump Tax ${fmtKrwEn(r200.totTax)}`, sub: `Up to ${fmtKrwEn(r200.save50)} saved at 50% discount` },
+      { label: '₩300M Severance (15 Yrs)', val: `Lump Tax ${fmtKrwEn(r300.totTax)}`, sub: `Up to ${fmtKrwEn(r300.save50)} saved at 50% discount` },
+      { label: '₩500M Severance (15 Yrs)', val: `Lump Tax ${fmtKrwEn(r500.totTax)}`, sub: `Up to ${fmtKrwEn(r500.save50)} saved at 50% discount` },
+    ],
+    jumps: [
+      { href: '#matrix', label: '1. ₩30M–₩600M Severance 30/40/50% Tax Table' },
+      { href: '#cap-schedule', label: '2. Years 1–21+ Annual Withdrawal Cap Formula' },
+      { href: 'severance-pay.html', label: '3. Calculate Your Exact Tenure & Severance Tax' },
+      { href: 'retirement-pension-nhis.html', label: '4. Retirement NHIS Dependent Shield Calculator' },
+    ],
+    sectionsHtml: `<section class="hub-section" id="matrix" aria-labelledby="sec-matrix">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Part 1 · Severance Balance Tiers (₩30M – ₩600M · 15-Yr Tenure)</span>
+      <h2 id="sec-matrix">Lump-Sum Retirement Tax vs. IRP Annuity 30% / 40% / 50% Discount Table</h2>
+      <p>Baseline: 15-year service tenure (₩27.5M service deduction) including 10% local income tax. Type any balance (e.g. <code>150M</code>, <code>250M</code>) to interpolate and launch the calculator.</p>
+    </div>
+    <div class="tbl-filter">
+      <input id="tblSearch" type="search" placeholder="Filter balance or year (e.g. 100M, 200M, 300M, Year 5, Year 11)..." aria-label="Filter IRP balance tier" autocomplete="off">
+      <span id="tblCount" class="tf-cnt">32 / 32 rows shown</span>
+    </div>
+    <div class="hub-table-wrap">
+      <table class="hub-table lookup-tbl">
+        <caption>Korea Severance Lump-Sum vs. IRP 30/40/50% Annuity Tax Table (15-Yr Tenure)<span>Click Calc Tax on any row to adjust exact service days and bonuses</span></caption>
+        <thead>
+          <tr><th>Severance Balance</th><th>Lump-Sum Tax (Eff. %)</th><th>IRP Yrs 1–10 (-30%)</th><th>IRP Yrs 11–20 (-40%)</th><th>IRP Yr 21+ (-50%)</th><th>Live Tool</th></tr>
+        </thead>
+        <tbody>
+${buildBalTrs(true)}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="hub-section" id="cap-schedule" aria-labelledby="sec-cap">
+    <div class="sec-head">
+      <span class="sec-eyebrow">Part 2 · Statutory IRP Annual Withdrawal Cap Schedule</span>
+      <h2 id="sec-cap">IRP Annual Pension Withdrawal Cap &amp; Tax Reduction Schedule (Years 1–21+)</h2>
+      <p>Withdrawals within <code>Account Balance ÷ (11 − Year) × 120%</code> receive the statutory tax cut; excess withdrawals forfeit the discount and pay 100% of original retirement income tax.</p>
+    </div>
+    <div class="hub-table-wrap">
+      <table class="hub-table lookup-tbl">
+        <caption>Korea Income Tax Act Enforcement Decree Art. 40-2 IRP Cap Schedule<span>Includes sample annual ceiling on a ₩200M account balance</span></caption>
+        <thead>
+          <tr><th>Annuity Year</th><th>Statutory Cap Formula</th><th>Annual Cap %</th><th>Example Cap (₩200M)</th><th>Severance Tax Discount</th></tr>
+        </thead>
+        <tbody>
+${buildYrTrs(true)}
+        </tbody>
+      </table>
+    </div>
+  </section>`,
+    rulesHeading: 'Two Key IRP Annuity Mechanics in South Korea',
+    rules: [
+      {
+        title: 'Start the Annuity Clock Early at Age 55 & Keep NHIS at ₩0',
+        items: [
+          '<strong>Small-Amount Year Counter:</strong> Initiating even a minimal annual annuity withdrawal at age 55 advances your annuity year counter every calendar year toward Year 11 (uncapped + 40% cut) and Year 21 (50% cut).',
+          '<strong>Excluded from NHIS &amp; ₩15M Private Pension Cliff:</strong> Deferred severance principal drawn from an IRP counts as ₩0 toward Korea’s ₩20M NHIS Dependent cap and does not consume your ₩15M low-tax private pension quota (<a href="retirement-pension-nhis.html">Retirement NHIS Simulator</a>).',
+        ],
+      },
+      {
+        title: 'Tax-Favorable Statutory Withdrawal Order Inside an IRP',
+        items: [
+          '<strong>Favorable Default Order:</strong> Korea draws IRP funds in the order: (1) non-tax-credited principal (0% tax) → (2) deferred severance principal (30%/40%/50% cut, 0 NHIS) → (3) tax-credited contributions &amp; earnings (3.3%–5.5% up to ₩15M/yr).',
+          '<strong>Expat Permanent Departure Exception:</strong> Foreign employees permanently leaving Korea can bypass mandatory IRP lock-up and receive lump-sum severance directly into a regular Korean bank account.',
+        ],
+      },
+    ],
+    faqHeading: 'Korea IRP Annuity Cap & 30/40/50% Tax Cut FAQ',
+    faqs: [
+      {
+        q: 'When does Korea’s 50% retirement income tax reduction apply on IRP payouts?',
+        aText: 'Withdrawals of deferred severance principal inside an IRP receive a 30% tax cut in Years 1–10, 40% in Years 11–20, and 50% starting in Year 21 (over 20 annuity years) or qualifying life annuities.',
+        aHtml: 'Deferred severance withdrawals receive <strong>30% off in Years 1–10</strong>, <strong>40% off in Years 11–20</strong>, and <strong>50% off starting in Year 21+</strong> (over 20 annuity years).',
+      },
+      {
+        q: 'Does drawing IRP severance annuities affect Korean NHIS Dependent status?',
+        aText: 'No. While public pensions (NPS) count 100% toward Korea’s ₩20M NHIS Dependent income ceiling, private IRP and Pension Savings payouts currently count as ₩0 for NHIS eligibility and premiums.',
+        aHtml: 'No. Public pensions count 100% toward the ₩20M NHIS Dependent cap, whereas <strong>IRP and Pension Savings payouts count as ₩0 for NHIS</strong>.',
+      },
+    ],
+    footNoteHtml: `<strong>Verification &amp; Disclaimer (Updated ${MODIFIED_DATE}):</strong> Reflects Korea Income Tax Act Art. 48 (service-year deduction), Art. 129 (30%/40%/50% annuity tax cuts), and Enforcement Decree Art. 40-2 (annual withdrawal cap).`,
+    crossLinks: [
+      { href: 'severance-pay.html', label: 'Korea Severance Pay & Tax Calculator' },
+      { href: 'retirement-pension-nhis.html', label: 'Retirement Pension 15M & NHIS Shield' },
+      { href: 'pension-irp-tax.html', label: 'Korea Pension Savings & IRP Tax Credit' },
+      { href: 'table-year-end-tax-2027.html', label: '2027 Year-End Tax 25% Floor Table' },
+      { href: 'hub-korea-tax-finance.html', label: 'Korea Tax & Finance Playbook' },
+    ],
+  });
+
+  return [
+    { path: path.join(ROOT, 'table-irp-retirement-annuity.html'), html: koHtml },
+    { path: path.join(ROOT, 'en/table-irp-retirement-annuity.html'), html: enHtml },
+  ];
+}
+
+/* ============================================================================
+ * 13. WRITE ALL 20 PAGES (UTF-8 NO BOM) + SANITY VALIDATION
  * ============================================================================ */
 
 const outputs = [
@@ -3088,6 +3981,8 @@ const outputs = [
   ...buildDepositInterestTables(),
   ...buildExpatTaxVisaTables(),
   ...buildKoreaTravelTables(),
+  ...buildYearEndTax2027Tables(),
+  ...buildIrpAnnuityTables(),
 ];
 
 for (const out of outputs) {

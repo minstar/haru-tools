@@ -1,4 +1,4 @@
-# Haru Tools — Global AI Infra FinOps & Korea Expat/Statutory Finance Calculators (62 EN Tools)
+# Haru Tools — Global AI Infra FinOps & Korea Expat/Statutory Finance Calculators (65 EN Tools)
 
 > Zero-login, browser-local interactive calculators spotlighting **Global AI Infra FinOps** (`vram-selfhost-breakeven`, `rl-posttraining-cost`, `agent-overreflection-waste`, `voice-reasoning-cost`), **Korea Expat & Statutory Finance** (`expat-flat-tax-breakeven`, `korea-f27-visa-points`, Year-End Tax 25%, Gift Tax 300M, ETF DRIP, Stress DSR 40%), and Korea Inbound Travel—with **pre-filled URL query parameter deep-links (`URL-as-API`)** and verified December 2026 pricing & statutory brackets.
 
@@ -14,19 +14,21 @@
 - [Korea Tax, Visa, Finance & Housing Playbook (23 Tools)](https://minstar.github.io/haru-tools/en/hub-korea-tax-finance.html): Step-by-step expat & investor guide for 2026–2027 Korea 19% Expat Flat Tax Break-Even (`expat-flat-tax-breakeven`), F-2-7 Points-Based Resident Visa 80-pt calculator (`korea-f27-visa-points`), Year-End Tax Refund (25% card rule), Marriage 300M Gift Tax, ETF Dividend DRIP Compounding (ISA 9.9% vs. 15.4%), Mortgage Stress DSR 40%, NPS Early vs. Delayed Pension, Car Acquisition Tax, 2027 Cheongyak, Home Acquisition Tax, and Jeonse vs. Wolse.
 - [Korea Inbound Travel Playbook (14 Tools)](https://minstar.github.io/haru-tools/en/hub-korea-travel.html): Step-by-step traveler guide for Korea FX & eSIM vs. roaming, Seoul Climate Card Tourist Pass vs. T-money (including AREX inbound vs. outbound rule), 2026 Tourist VAT Refund step-brackets & 75k Customs rule, Incheon layovers, Seoul Station 3D lockers, and Busan/market order cards.
 
-## 2026–2027 Master Lookup Tables (8 EN Reference Datasets) & Free Embed Widgets
+## 2026–2027 Master Lookup Tables (10 EN Reference Datasets) & Free Embed Widgets (18 Tools)
 
-- [2026–2027 Korea Salary Net Pay Table (₩24M–₩200M · 34 Brackets)](https://minstar.github.io/haru-tools/en/table-salary-net-pay.html): Full monthly net take-home pay, 4-insurances & income tax table with per-row calculator deep-links.
-- [2026–2027 Korea Sole Proprietorship vs. 1-Person Corp Tax Table (₩30M–₩500M · 24 Tiers)](https://minstar.github.io/haru-tools/en/table-sole-vs-corp.html): Annual tax + NHIS burden, ₩84M practical incorporation line, CEO cash & retained earnings.
+- [2026–2027 Korea Salary Net Pay Table (₩24M–₩200M · 34 Brackets)](https://minstar.github.io/haru-tools/en/table-salary-net-pay.html): Full 2027 monthly net take-home pay, 4-insurances (5.0% NPS, 13.90% LTC) & income tax table with per-row calculator deep-links.
+- [2027 Korea Year-End Tax 25% Threshold & New Rules Table (₩24M–₩200M · 24 Tiers)](https://minstar.github.io/haru-tools/en/table-year-end-tax-2027.html): Card 25% spend floor, basic/extra caps, Jan 2027 gym/pool 30%, child credit (₩250k/550k/950k) & marriage credit (₩1M).
+- [2027 Korea IRP Retirement Annuity 30–50% Tax Cut & Withdrawal Cap Table (₩30M–₩600M · 20 Tiers)](https://minstar.github.io/haru-tools/en/table-irp-retirement-annuity.html): Lump-sum retirement tax vs. 10-yr (30%), 20-yr (40%) & 21+-yr (50%) IRP pension reductions + Years 1–11+ annual cap formula.
+- [2026–2027 Korea Sole Proprietorship vs. 1-Person Corp Tax Table (₩30M–₩500M · 24 Tiers)](https://minstar.github.io/haru-tools/en/table-sole-vs-corp.html): 2027 8.19% NHIS + 10% NPS (₩6.59M cap) annual burden, break-even incorporation line, CEO cash & retained earnings.
 - [2026–2027 Korea Home Acquisition Tax & Brokerage Cap Table (₩200M–₩3B · 25 Tiers)](https://minstar.github.io/haru-tools/en/table-home-acquisition-tax.html): ₩600M–₩900M sliding scale, >85㎡ surtax, ₩1.2B first-time relief & statutory brokerage caps.
 - [2026–2027 Korea Gift Tax & Marriage ₩300M Exemption Table (₩50M–₩3B · 24 Tiers)](https://minstar.github.io/haru-tools/en/table-gift-tax.html): Adult ₩50M, Minor ₩20M, Marriage ₩150M / Couple Split ₩300M tax-free, Spouse ₩600M & 3% timely credit.
 - [2026–2027 Korea Term Deposit Interest & ISA Tax Table (₩10M–₩500M · 24 Tiers)](https://minstar.github.io/haru-tools/en/table-deposit-interest.html): 3.0%–4.0% Standard 15.4% vs. Mutual 1.4% (₩30M cap) vs. ISA (₩2M free + 9.9%) & ₩100M KDIC limit alerts.
 - [2026–2027 Korea Expat 19% Flat Tax Break-Even & F-2-7 Visa Income Points Table (₩60M–₩350M · 22 Tiers)](https://minstar.github.io/haru-tools/en/table-expat-tax-visa.html): ₩0 vs. ₩24M housing trap break-even paired with MOJ F-2-7 income points (max 60) & F-5 GNI ratios.
 - [2026–2027 LLM API Pricing, MCP Context Tax & GPU VRAM Break-Even Table](https://minstar.github.io/haru-tools/en/table-llm-pricing.html): 8 frontier LLM 100M-token bills, MCP 10–208 tool defer_loading savings & 8B–405B/MoE GPU break-even matrix.
 - [2026–2027 Korea Tourist VAT Refund (22 Tiers) & Seoul Climate Card Break-Even Table](https://minstar.github.io/haru-tools/en/table-korea-travel-vat-pass.html): ₩15k–₩5M receipt brackets, ≥₩75k Customs trigger & 1–7 Day Climate Card free outbound AREX rides.
-- [Free Embeddable Calculator Widgets Gallery (12 Flagship Tools · ?embed=1)](https://minstar.github.io/haru-tools/en/widgets.html): Ad-free, zero-cookie auto-resizing iframe widgets for blogs, Notion & technical docs.
+- [Free Embeddable Calculator Widgets Gallery (18 Flagship Tools · ?embed=1 · Custom Defaults)](https://minstar.github.io/haru-tools/en/widgets.html): Ad-free, zero-cookie auto-resizing iframe widgets for blogs, Notion & technical docs.
 
-## AI & Cloud FinOps Calculators (15)
+## AI & Cloud FinOps Calculators (16)
 
 ### [LLM API Pricing Calculator · GPT-4.1 vs Claude Sonnet 4 vs Gemini 2.5 vs DeepSeek](https://minstar.github.io/haru-tools/en/llm-budget.html)
 - Deep-Link Template: `monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}`
@@ -117,6 +119,12 @@
 - Solves: Compare engineering team flat-seat AI coding subscriptions (Cursor Teams, Claude Code Max/Team, Copilot Enterprise + overage) against 90% prompt-cached BYOK API with extended thinking token multipliers, plus developer-hours-saved ROI.
 - Baseline Output: Cheaper Billing Model & Monthly Savings: Cached BYOK API wins · Saves $366.01/mo ($4,392.07/yr) | Optimal Monthly Team AI Budget (Per Dev): $653.99/mo ($54.5/dev · $7,847.93/yr) | Flat Seats (+Overage) vs. Cached BYOK API: Flat Seats $1,020/mo vs. Cached BYOK $653.99/mo
 - Query Parameters: `dev_seats, seat_price_usd, overage_per_dev_usd, daily_agent_runs, avg_input_tok, cache_hit_pct, thinking_mult, dev_hourly_usd`
+
+### [2027 Multimodal OCR & Vision Model Router Cost Calculator · OpenAI, Claude & Gemini Tile Math | Haru Tools](https://minstar.github.io/haru-tools/en/multimodal-ocr-router-cost.html)
+- Deep-Link Template: `monthly_pages={monthly_pages}&page_res_mode={page_res_mode}&json_out_tokens={json_out_tokens}&tier1_pass_pct={tier1_pass_pct}&pre_resize_1024={pre_resize_1024}&batch_discount={batch_discount}`
+- Solves: Calculate exact vision input tokens across OpenAI (512px tiles), Claude (W×H/750), and Gemini (768px tiles) for document OCR pipelines—plus 2-tier confidence router (Flash to Claude Sonnet 4), 1024px pre-resize, and 50% Batch API savings.
+- Baseline Output: 2-Tier Vision Router Monthly Cost & Savings: $288.74/mo (-72% vs. Claude solo · saves $742.97/mo) | Router Cost per 1,000 Pages vs. Legacy OCR: $2.89/1K pages (Legacy Textract $1.50/1K · $150/mo) | Vision Tokens / Page (724×1024 Sent): Gemini 516 · OpenAI 765 · Claude 989 tok/page
+- Query Parameters: `monthly_pages, page_res_mode, json_out_tokens, tier1_pass_pct, pre_resize_1024, batch_discount`
 
 ## Korea Travel, Airport, Transit & Sightseeing Calculators (16)
 
@@ -216,7 +224,7 @@
 - Baseline Output: Total Smart Korea Trip Savings & Refunds: ₩196,000 saved/refunded (~$142 USD · 2 travelers, 5d) | 1. FX Spread & eSIM Savings vs. Airport/Roaming: ₩99,100 saved (FX ₩23,100 + eSIM ₩76,000) | 2. Optimal Seoul Transit Pass Verdict: Buy Climate Card Pass · Save ₩32,900 for 2 (₩22,450 vs. T-money ₩38,900/pp)
 - Query Parameters: `trip_days, travelers, shopping_per_person_krw, cash_spend_per_person_krw, daily_transit_rides, fx_usd_rate, icn_arex_plan`
 
-## Living, Renting & Shopping in Korea Calculators (31)
+## Living, Renting & Shopping in Korea Calculators (33)
 
 ### [Korea Lump-Sum Fixed Deposit vs. Monthly Installment Savings Calculator · 13/24 Rule, Parking Yield & 1.4% Tax | Haru Tools](https://minstar.github.io/haru-tools/en/savings-pair.html)
 - Deep-Link Template: `dep_org={dep_org}&sav_org={sav_org}&monthly={monthly}&months={months}&dep_rate={dep_rate}&dep_bonus={dep_bonus}&sav_rate={sav_rate}&sav_bonus={sav_bonus}&wait_rate={wait_rate}&tax_rate={tax_rate}`
@@ -327,10 +335,10 @@
 - Query Parameters: `ordinary_wage_a, leave_months_a, scheme_mode, ordinary_wage_b, leave_months_b, child_age_tier`
 
 ### [Korea 2026–2027 Year-End Tax Refund & Credit/Debit Card 25% Deduction Calculator | Haru Tools](https://minstar.github.io/haru-tools/en/year-end-tax-refund.html)
-- Deep-Link Template: `annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}`
+- Deep-Link Template: `annual_salary={annual_salary}&credit_spend={credit_spend}&debit_cash_spend={debit_cash_spend}&market_transit_spend={market_transit_spend}&pension_irp_paid={pension_irp_paid}&marginal_tax_bracket={marginal_tax_bracket}&children_cnt={children_cnt}&marriage_credit={marriage_credit}`
 - Solves: On a 55M KRW Korean salary with 18M credit, 6M debit, 2.4M transit/market spend, and 6M IRP deposit, your estimated year-end tax refund totals 1,550,588 KRW (560,588 card + 990,000 IRP). Optimize the 25% credit/debit golden ratio.
 - Baseline Output: Estimated Total Year-End Tax Refund: 1,550,588 KRW (Card 560,588 + Pension/IRP 990,000) | 25% Minimum Spend Threshold: 13,750,000 KRW (Total 26,400,000 KRW · 12,650,000 KRW deductible) | Eligible Card Income Deduction: 3,397,500 KRW (Base 3,000,000 / 3M cap + Extra 397,500)
-- Query Parameters: `annual_salary, credit_spend, debit_cash_spend, market_transit_spend, pension_irp_paid, marginal_tax_bracket`
+- Query Parameters: `annual_salary, credit_spend, debit_cash_spend, market_transit_spend, pension_irp_paid, marginal_tax_bracket, children_cnt, marriage_credit`
 
 ### [Korea 2026–2027 Mortgage Calculator · Equal P&I vs. Equal Principal & Stress DSR 40% Limit | Haru Tools](https://minstar.github.io/haru-tools/en/mortgage-dsr-schedule.html)
 - Deep-Link Template: `loan_amount={loan_amount}&annual_rate={annual_rate}&loan_years={loan_years}&grace_months={grace_months}&annual_income={annual_income}&stress_add_rate={stress_add_rate}&other_debt_annual={other_debt_annual}`
@@ -359,7 +367,7 @@
 ### [Korea 2026–2027 Expat 19% Flat Tax vs. Progressive Income Tax Break-Even Calculator | Haru Tools](https://minstar.github.io/haru-tools/en/expat-flat-tax-breakeven.html)
 - Deep-Link Template: `base_salary_krw={base_salary_krw}&housing_benefit_krw={housing_benefit_krw}&nontax_meal_child_krw={nontax_meal_child_krw}&dependents_cnt={dependents_cnt}&card_irp_tax_saved_krw={card_irp_tax_saved_krw}&social_ins_exempt={social_ins_exempt}&work_year_tier={work_year_tier}`
 - Solves: On a 165M KRW base salary plus 36M KRW employer-leased housing (2 dependents, 2.2M credits), Korea’s 19% flat tax (20.9% incl. local tax) drags housing into the tax base for 42,009,000 KRW, whereas progressive tax keeps housing exempt at 31,268,938 KRW—saving 10,740,062 KRW/yr. Exact break-even: 227,869,789 KRW.
-- Baseline Output: Optimal Tax Track & Annual Savings: Progressive Tax saves 10,740,062 KRW/yr (break-even 227,869,789 KRW) | 19% Flat Tax Total (20.9% Incl. Local Surtax): 42,009,000 KRW (201,000,000 base incl. 36,000,000 housing · 20.9% of total comp) | Progressive Income Tax Total (Incl. Local 10%): 31,268,938 KRW (132,189,450 taxable base · 11,408,550 social ins. · 15.6% eff.)
+- Baseline Output: Optimal Tax Track & Annual Savings: Progressive Tax saves 11,042,943 KRW/yr (break-even 229,844,864 KRW) | 19% Flat Tax Total (20.9% Incl. Local Surtax): 42,009,000 KRW (201,000,000 base incl. 36,000,000 housing · 20.9% of total comp) | Progressive Income Tax Total (Incl. Local 10%): 30,966,057 KRW (131,402,745 taxable base · 12,195,255 social ins. · 15.4% eff.)
 - Query Parameters: `base_salary_krw, housing_benefit_krw, nontax_meal_child_krw, dependents_cnt, card_irp_tax_saved_krw, social_ins_exempt, work_year_tier`
 
 ### [Korea 2026–2027 F-2-7 Points Visa Calculator, Age-40 Cliff Alert & F-5 GNI Tracker | Haru Tools](https://minstar.github.io/haru-tools/en/korea-f27-visa-points.html)
@@ -371,7 +379,7 @@
 ### [2026–2027 Korea Sole Proprietorship vs. 1-Person Corporation Tax & NHIS Break-Even Calculator | Haru Tools](https://minstar.github.io/haru-tools/en/sole-vs-corp-tax.html)
 - Deep-Link Template: `annual_net_profit={annual_net_profit}&ceo_salary_yr={ceo_salary_yr}&dividend_payout_pct={dividend_payout_pct}&personal_deduction_krw={personal_deduction_krw}&corp_cpa_fee_yr={corp_cpa_fee_yr}&biz_tax_credit_pct={biz_tax_credit_pct}&sole_nhis_mode={sole_nhis_mode}`
 - Solves: At 150M KRW annual net profit in Korea (60M KRW CEO salary, 30% dividend, 3M KRW extra CPA fee), a sole proprietorship pays 51.10M KRW (34.1%) in income tax, NHIS (8.01%), and NPS—while a 1-person corporation pays 29.26M KRW (19.5%), saving 21.83M KRW/yr (42.7%) with practical incorporation threshold at 84M KRW.
-- Baseline Output: Better Entity & Annual Total Savings: 1-Person Corp saves 21,833,562 KRW/yr (42.7% lower burden · practical threshold 84M+ KRW) | Sole Prop Annual Total Burden (Tax + NHIS + NPS): 51,098,339 KRW (34.1% eff. · Tax 32,419,739 + NHIS 12,015,000 + NPS 6,663,600) | 1-Person Corp Total Burden (Taxes + Ins. + CPA): 29,264,777 KRW (19.5% eff. · Corp 8,107,803 + Salary/Div 7,779,820 + Ins. 10,377,154 + CPA 3,000,000)
+- Baseline Output: Better Entity & Annual Total Savings: 1-Person Corp saves 22,169,911 KRW/yr (42.6% lower burden · practical threshold 82M+ KRW) | Sole Prop Annual Total Burden (Tax + NHIS + NPS): 52,029,142 KRW (34.7% eff. · Tax 31,837,042 + NHIS 12,284,100 + NPS 7,908,000) | 1-Person Corp Total Burden (Taxes + Ins. + CPA): 29,859,231 KRW (19.9% eff. · Corp 8,072,775 + Salary/Div 7,705,660 + Ins. 11,080,796 + CPA 3,000,000)
 - Query Parameters: `annual_net_profit, ceo_salary_yr, dividend_payout_pct, personal_deduction_krw, corp_cpa_fee_yr, biz_tax_credit_pct, sole_nhis_mode`
 
 ### [2026–2027 South Korea Customs Import Duty, VAT & $150/$200 De Minimis Calculator · Haru Tools](https://minstar.github.io/haru-tools/en/korea-customs-duty.html)
@@ -403,3 +411,15 @@
 - Solves: Calculate 3-year maturity payouts for Korea's 2027 FSC Youth Future Savings (up to ₩500K/mo, ₩18M principal) with 6% General (income cap removed), 15% SME preferential, or 25% non-metro regional government matching and 0% tax-exempt interest vs. 15.4% taxed bank savings.
 - Baseline Output: 3-Year Tax-Free Maturity Payout: ₩21,948,750 (Equiv. 16.82% taxed bank APR) | Total Return Breakdown (Interest + Match): +₩3,948,750 (0% Bank Interest ₩1,248,750 + Gov Match ₩2,700,000) | Total Principal & Selected Track: ₩18,000,000 (36 mo · SME Preferential (15%))
 - Query Parameters: `monthly_deposit, track, bank_rate_pct, months, compare_bank_rate`
+
+### [2027 Korea Dual-Income Couple Year-End Tax Deduction Optimizer (8-Combo Solver) | Haru Tools](https://minstar.github.io/haru-tools/en/dual-income-tax-optimizer.html)
+- Deep-Link Template: `salary_a={salary_a}&salary_b={salary_b}&couple_credit_spend={couple_credit_spend}&couple_debit_spend={couple_debit_spend}&couple_medical_spend={couple_medical_spend}&dependents_kids={dependents_kids}&marry_credit_2026={marry_credit_2026}`
+- Solves: Brute-force all 8 ways a dual-income couple in South Korea can assign card spending (25% floor), medical expenses (3% floor), and dependents/child credits (₩250k/550k/950k) between spouses to minimize combined annual income tax.
+- Baseline Output: Optimal Couple Split & Tax Savings: Cards Spouse A · Medical Spouse B · Dependents Spouse A → Saves 576,259 KRW vs. worst (158,400 KRW vs. All-on-A) | Combined Annual Tax (Optimal vs. Baselines): Best 7,461,285 KRW (A 5,492,432 + B 1,968,853) · 50/50 Split 8,379,644 KRW | 25% Card Spend Threshold Comparison: A Floor 19,500,000 KRW vs. B Floor 11,500,000 KRW → Optimal ded. 2,500,000 KRW
+- Query Parameters: `salary_a, salary_b, couple_credit_spend, couple_debit_spend, couple_medical_spend, dependents_kids, marry_credit_2026`
+
+### [2027 Korea Side-Hustle Extra NHIS (₩20M Cliff) & May Comprehensive Tax Calculator | Haru Tools](https://minstar.github.io/haru-tools/en/njob-side-hustle-nhis-tax.html)
+- Deep-Link Template: `dayjob_salary={dayjob_salary}&side_gross_rev={side_gross_rev}&expense_rate_pct={expense_rate_pct}&withholding_mode={withholding_mode}&fin_dividend_krw={fin_dividend_krw}`
+- Solves: Calculate how much extra Korean NHIS (2027 8.1894%, 100% worker-paid above ₩20M profit) and May stacked comprehensive income tax (with 2027 2.2% withholding cut) salaried employees owe on side-hustle income.
+- Baseline Output: May Tax Reserve & Extra NHIS Surcharge: May reserve 4,316,741 KRW due · Extra NHIS 131,030 KRW/yr | Side-Hustle Assessable Profit: 21,600,000 KRW (Gross 36,000,000 KRW · 40% expenses) | 2027 Extra-Income NHIS (Above ₩20M): 131,030 KRW/yr (10,919 KRW/mo · 1,600,000 KRW excess × 8.1894%)
+- Query Parameters: `dayjob_salary, side_gross_rev, expense_rate_pct, withholding_mode, fin_dividend_krw`

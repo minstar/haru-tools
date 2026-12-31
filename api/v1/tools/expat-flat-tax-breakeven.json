@@ -17,12 +17,12 @@
         "query_template": "base_salary_krw={base_salary_krw}&housing_benefit_krw={housing_benefit_krw}&nontax_meal_child_krw={nontax_meal_child_krw}&dependents_cnt={dependents_cnt}&card_irp_tax_saved_krw={card_irp_tax_saved_krw}&social_ins_exempt={social_ins_exempt}&work_year_tier={work_year_tier}",
         "sample_deeplink": "https://minstar.github.io/haru-tools/expat-flat-tax-breakeven.html?base_salary_krw=165000000&housing_benefit_krw=36000000&nontax_meal_child_krw=2400000&dependents_cnt=2&card_irp_tax_saved_krw=2200000&social_ins_exempt=0&work_year_tier=0&compare=1#tool",
         "default_results": [
-                    "최적 과세 트랙 판정 & 연간 절세액: 일반 누진세율이 연 10,740,062원 절세 (손익분기 연봉 227,869,789원)",
+                    "최적 과세 트랙 판정 & 연간 절세액: 일반 누진세율이 연 11,042,943원 절세 (손익분기 연봉 229,844,864원)",
                     "19% 단일세율 총 세액 (지방소득세 포함 20.9%): 42,009,000원 (단일 과표 201,000,000원 · 사택 36,000,000원 합산 · 총보상 실효 20.9%)",
-                    "일반 종합소득 누진세 총 세액 (지방소득세 포함): 31,268,938원 (과표 132,189,450원 · 4대보험 공제 11,408,550원 · 총보상 실효 15.6%)",
-                    "현재 조건 정밀 손익분기 기본연봉: 227,869,789원 이상부터 19% 단일세율 유리 (현재 연봉보다 +62,869,789원 높음)",
+                    "일반 종합소득 누진세 총 세액 (지방소득세 포함): 30,966,057원 (과표 131,402,745원 · 4대보험 공제 12,195,255원 · 총보상 실효 15.4%)",
+                    "현재 조건 정밀 손익분기 기본연봉: 229,844,864원 이상부터 19% 단일세율 유리 (현재 연봉보다 +64,844,864원 높음)",
                     "사택 제공이익 합산 세금 페널티 (단일세율 시): 연 7,524,000원 추가 과세 (사택 36,000,000원 × 20.9% · 누진세 시 비과세)",
-                    "20년 특례 자격 및 월 세후 현금흐름 차이: 20년 특례 선택 가능 · 누진세 선택 시 월 실수령 +895,005원 증가"
+                    "20년 특례 자격 및 월 세후 현금흐름 차이: 20년 특례 선택 가능 · 누진세 선택 시 월 실수령 +920,245원 증가"
                   ],
         "citation_markdown": "[2026·2027 외국인 근로자 19% 단일세율 vs 종합소득 누진세 손익분기 계산기 (사택 함정 검증) · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/expat-flat-tax-breakeven.html?base_salary_krw=165000000&housing_benefit_krw=36000000&nontax_meal_child_krw=2400000&dependents_cnt=2&card_irp_tax_saved_krw=2200000&social_ins_exempt=0&work_year_tier=0&compare=1#tool)"
       },
@@ -36,12 +36,12 @@
         "query_template": "base_salary_krw={base_salary_krw}&housing_benefit_krw={housing_benefit_krw}&nontax_meal_child_krw={nontax_meal_child_krw}&dependents_cnt={dependents_cnt}&card_irp_tax_saved_krw={card_irp_tax_saved_krw}&social_ins_exempt={social_ins_exempt}&work_year_tier={work_year_tier}",
         "sample_deeplink": "https://minstar.github.io/haru-tools/en/expat-flat-tax-breakeven.html?base_salary_krw=165000000&housing_benefit_krw=36000000&nontax_meal_child_krw=2400000&dependents_cnt=2&card_irp_tax_saved_krw=2200000&social_ins_exempt=0&work_year_tier=0&compare=1#tool",
         "default_results": [
-                    "Optimal Tax Track & Annual Savings: Progressive Tax saves 10,740,062 KRW/yr (break-even 227,869,789 KRW)",
+                    "Optimal Tax Track & Annual Savings: Progressive Tax saves 11,042,943 KRW/yr (break-even 229,844,864 KRW)",
                     "19% Flat Tax Total (20.9% Incl. Local Surtax): 42,009,000 KRW (201,000,000 base incl. 36,000,000 housing · 20.9% of total comp)",
-                    "Progressive Income Tax Total (Incl. Local 10%): 31,268,938 KRW (132,189,450 taxable base · 11,408,550 social ins. · 15.6% eff.)",
-                    "Exact Break-Even Base Salary (Your Package): 227,869,789 KRW+ favors 19% Flat (+62,869,789 KRW above current base)",
+                    "Progressive Income Tax Total (Incl. Local 10%): 30,966,057 KRW (131,402,745 taxable base · 12,195,255 social ins. · 15.4% eff.)",
+                    "Exact Break-Even Base Salary (Your Package): 229,844,864 KRW+ favors 19% Flat (+64,844,864 KRW above current base)",
                     "Company Housing Flat-Tax Penalty: 7,524,000 KRW/yr extra tax (36,000,000 × 20.9% · tax-free under Progressive)",
-                    "20-Year Window Status & Monthly Take-Home Edge: 20-Year Window Eligible · Progressive adds +895,005 KRW/mo net take-home"
+                    "20-Year Window Status & Monthly Take-Home Edge: 20-Year Window Eligible · Progressive adds +920,245 KRW/mo net take-home"
                   ],
         "citation_markdown": "[Korea 2026–2027 Expat 19% Flat Tax vs. Progressive Income Tax Break-Even Calculator | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/expat-flat-tax-breakeven.html?base_salary_krw=165000000&housing_benefit_krw=36000000&nontax_meal_child_krw=2400000&dependents_cnt=2&card_irp_tax_saved_krw=2200000&social_ins_exempt=0&work_year_tier=0&compare=1#tool)"
       },

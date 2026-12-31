@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko" style="--ink:#142d26;--accent:#14684f;--shade:#e2f4ed;--paper:#fafdfc"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 맞벌이 연말정산 몰아주기 최적화 계산기 · 카드 25%·의료비 3%·부양가족 8조합 비교 · 하루도구</title><meta name="description" content="맞벌이 부부의 총급여, 카드 지출, 의료비, 부양가족·자녀세액공제(25/55/95만), 결혼세액공제를 입력하면 가능한 8가지 몰아주기 조합을 전수 계산해 부부 합산 결정세액이 가장 적게 나오는 최적 배분과 절세액을 찾아줍니다."><meta name="theme-color" content="#fafdfc"><meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://minstar.github.io/haru-tools/dual-income-tax-optimizer.html"><meta name="google-adsense-account" content="ca-pub-3115373189689319"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3115373189689319" crossorigin="anonymous"></script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="search" type="application/opensearchdescription+xml" title="Haru Tools" href="https://minstar.github.io/haru-tools/opensearch.xml"><meta property="article:modified_time" content="2026-12-31"><link rel="alternate" type="application/json" title="Tool JSON Schema" href="https://minstar.github.io/haru-tools/api/v1/tools/dual-income-tax-optimizer.json"><link rel="alternate" type="application/atom+xml" title="Haru Tools Feed" href="https://minstar.github.io/haru-tools/feed.xml"><link rel="alternate" hreflang="ko" href="https://minstar.github.io/haru-tools/dual-income-tax-optimizer.html"><link rel="alternate" hreflang="en" href="https://minstar.github.io/haru-tools/en/dual-income-tax-optimizer.html"><link rel="alternate" hreflang="x-default" href="https://minstar.github.io/haru-tools/en/dual-income-tax-optimizer.html"><link rel="icon" type="image/svg+xml" href="mark.svg">
+<meta property="og:title" content="2027 맞벌이 연말정산 몰아주기 최적화 계산기 · 카드 25%·의료비 3%·부양가족 8조합 비교 · 하루도구"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:description" content="맞벌이 부부 카드 25%·의료비 3%·부양가족·자녀세액공제 8가지 몰아주기 조합을 전수 계산해 부부 합산 세금을 최소화하는 최적 배분을 찾으세요."><meta property="og:url" content="https://minstar.github.io/haru-tools/dual-income-tax-optimizer.html"><meta property="og:image" content="https://minstar.github.io/haru-tools/assets/art/dual-income-tax-optimizer.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"url":"https://minstar.github.io/haru-tools/dual-income-tax-optimizer.html","description":"맞벌이 부부의 총급여, 카드 지출, 의료비, 부양가족·자녀세액공제(25/55/95만), 결혼세액공제를 입력하면 가능한 8가지 몰아주기 조합을 전수 계산해 부부 합산 결정세액이 가장 적게 나오는 최적 배분과 절세액을 찾아줍니다.","@type":"WebApplication","potentialAction":{"target":{"actionPlatform":["http://schema.org/DesktopWebPlatform","http://schema.org/MobileWebPlatform"],"urlTemplate":"salary_a={salary_a}\u0026salary_b={salary_b}\u0026couple_credit_spend={couple_credit_spend}\u0026couple_debit_spend={couple_debit_spend}\u0026couple_medical_spend={couple_medical_spend}\u0026dependents_kids={dependents_kids}\u0026marry_credit_2026={marry_credit_2026}","@type":"EntryPoint"},"@type":"AssessAction"},"dateModified":"2026-12-31","applicationCategory":"FinanceApplication","name":"2027 맞벌이 연말정산 몰아주기 최적화 계산기 · 카드 25%·의료비 3%·부양가족 8조합 비교 · 하루도구","offers":{"price":"0","priceCurrency":"KRW","@type":"Offer"},"inLanguage":"ko-KR","operatingSystem":"Any","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"position":1,"name":"하루도구","item":"https://minstar.github.io/haru-tools/","@type":"ListItem"},{"position":2,"name":"금융·저축","item":"https://minstar.github.io/haru-tools/hub-finance-tax.html","@type":"ListItem"},{"position":3,"name":"맞벌이 연말정산 몰아주기 최적화","item":"https://minstar.github.io/haru-tools/dual-income-tax-optimizer.html","@type":"ListItem"}]},{"mainEntity":[{"acceptedAnswer":{"text":"맞벌이 부부의 총급여, 카드 지출, 의료비, 부양가족·자녀세액공제(25/55/95만), 결혼세액공제를 입력하면 가능한 8가지 몰아주기 조합을 전수 계산해 부부 합산 결정세액이 가장 적게 나오는 최적 배분과 절세액을 찾아줍니다. (기본 예시 계산: 최적 맞벌이 몰아주기 조합 \u0026 절세액: 카드 A(고소득) · 의료비 B(저소득) · 부양가족 A(고소득) → 최악 대비 576,259원 절세 (A몰빵 대비 158,400원), 부부 합산 결정세액 (최적 vs 비교군): 최적 7,461,285원 (A 5,492,432 + B 1,968,853) · 반반 8,379,644원)","@type":"Answer"},"name":"2027 맞벌이 연말정산 몰아주기 최적화 계산기","@type":"Question"},{"acceptedAnswer":{"text":"근로소득자는 특별세액공제 합계가 13만 원보다 적으면 자동으로 표준세액공제 13만 원을 받습니다. 의료비를 애매하게 나누면 양쪽 모두 3% 문턱을 못 넘어 0원이 되지만, 저소득 배우자에게 몰면 13만 원을 훨씬 초과하는 세액공제가 살아납니다.","@type":"Answer"},"name":"표준세액공제(13만 원)와 의료비 세액공제의 교차","@type":"Question"}],"@type":"FAQPage"}]}</script>
+<link rel="stylesheet" href="tool.css"></head><body id="top" class="money">
+<a class="skip" href="#tool">도구로 바로 가기</a><header><div class="bar wrap"><a class="mark" href="#top"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></i>맞벌이 연말정산 몰아주기 최적화</a><nav aria-label="이 페이지에서"><a href="#tool">8조합 최적화</a><a href="#guide">몰아주기 전략</a><a href="#reference">공제 배분 기준표</a><a href="#read">산식 읽기</a></nav><div class="utilities"><a class="lang-pill" href="en/dual-income-tax-optimizer.html" hreflang="en" title="English version">EN</a><button id="bigger" aria-pressed="false">큰 글씨</button><button id="share" aria-label="이 페이지 주소 복사"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H4v16h16V10M13 11l8-8m-6 0h6v6"/></svg><span>공유</span></button><button data-star="146" aria-label="이 페이지 저장" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>저장</span></button></div></div></header>
+<main><section class="hero"><div class="wrap heroInner"><div class="heroText"><div class="kicker">2027.1월 홈택스 신고 (2026귀속) · 맞벌이 카드 25% · 의료비 3% · 부양가족 8조합 전수 최적화</div><h1>2027 맞벌이 연말정산 몰아주기 최적화 계산기</h1>
+ <p class="intro">맞벌이 부부는 <strong>“부양가족은 고소득자, 의료비는 저소득자, 카드는 누구?”</strong>를 감으로 나누면 수십만 원에서 백만 원 이상 세금을 더 내기 쉽습니다. 두 사람의 총급여와 부부 합산 카드·의료비·자녀 수를 입력하면 <strong>가능한 8가지 배분 조합을 8단계 누진세율표로 전수 계산</strong>해 부부 합산 세금이 가장 적은 정답 조합을 바로 제시합니다.</p>
+ <div class="links"><a class="mainlink" href="#tool">맞벌이 8조합 최적 배분 찾기 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="go" href="#reference">맞벌이 공제 배분 황금 원칙표 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+ <div class="brief"><span id="liveterm">최적 맞벌이 몰아주기 조합 &amp; 절세액</span><b id="livevalue">카드 A(고소득) · 의료비 B(저소득) · 부양가족 A(고소득) → 최악 대비 576,259원 절세 (A몰빵 대비 158,400원)</b></div></div>
+ <figure class="art"><img src="assets/art/dual-income-tax-optimizer.svg" width="384" height="340" fetchpriority="high" alt="맞벌이 부부 배우자 A와 배우자 B 사이에서 카드 25%, 의료비 3%, 부양가족 공제를 8조합 최적화하는 다이어그램"></figure></div></section><noscript><p class="wrap">실시간 맞벌이 8조합 최적화를 실행하려면 자바스크립트를 켜 주세요. 아래 맞벌이 공제 배분 기준표와 산식 해설은 그대로 읽을 수 있습니다.</p><img class="haru-ns-px" src="https://haru-tools-telemetry.minstar-haru.workers.dev/api/stats/pixel.gif?p=%2Fdual-income-tax-optimizer.html" alt="" width="1" height="1" style="display:none"></noscript>
+<section class="work wrap" id="tool"><div class="worktop"><div><span class="overline">금융·저축 · DUAL-INCOME TAX OPTIMIZER</span><h2>맞벌이 연말정산 카드 25% · 의료비 3% · 부양가족 8조합 최적화기</h2></div><div id="demos" role="group" aria-label="예시 선택"><button aria-pressed="true">7,800만 + 4,600만 · 자녀 2명 (기본)</button><button aria-pressed="false">1억 1,000만 + 5,000만 · 의료비 700만</button><button aria-pressed="false">신혼 6,000만 + 5,500만 · 결혼세액공제</button></div></div><div class="workgrid"><form id="inputs" autocomplete="off" action="#results"><div class="row"><h3>부부 총급여 · 합산 지출 · 자녀/결혼 조건</h3><button class="bare" id="reset" type="button">처음으로</button></div><p class="warning">2026귀속(2027.1월 홈택스 신고) 기준 8단계 종합소득세율(지방소득세 10% 포함), 2027 4대보험 공제, 인상된 자녀세액공제(1명 25만·2명 55만·3명 95만), 결혼세액공제(부부 각 50만)를 반영합니다. 신용카드 공제는 본인 명의 카드 기준이므로 다음 연도 소비 설계와 함께 활용하세요.</p>
+ <div class="fields"><h3>맞벌이 부부 총급여 (세전 − 비과세)</h3>
+<label class="field">배우자 A 총급여 (고소득 측)<span class="control"><input data-param="salary_a" id="f0" type="number" value="78000000" min="10000000" max="500000000" step="2000000" inputmode="numeric" required><small>원</small></span></label>
+<label class="field">배우자 B 총급여 (저소득 측)<span class="control"><input data-param="salary_b" id="f1" type="number" value="46000000" min="10000000" max="500000000" step="2000000" inputmode="numeric" required><small>원</small></span></label>
+<h3>부부 연간 합산 지출 (카드 · 의료비)</h3>
+<label class="field">부부 합산 신용카드 사용액 (15%)<span class="control"><input data-param="couple_credit_spend" id="f2" type="number" value="22000000" min="0" max="300000000" step="1000000" inputmode="numeric" required><small>원</small></span></label>
+<label class="field">부부 합산 체크카드·현금영수증 (30%)<span class="control"><input data-param="couple_debit_spend" id="f3" type="number" value="12000000" min="0" max="300000000" step="1000000" inputmode="numeric" required><small>원</small></span></label>
+<label class="field wide">부부·가족 연간 의료비 지출 합계 (총급여 3% 초과분 15%)<span class="control"><input data-param="couple_medical_spend" id="f4" type="number" value="4500000" min="0" max="100000000" step="500000" inputmode="numeric" required><small>원</small></span></label>
+<h3>부양가족 · 자녀 · 결혼세액공제</h3>
+<label class="field">부양가족(자녀) 수 (1인당 150만 + 자녀세액공제)<span class="control"><input data-param="dependents_kids" id="f5" type="number" value="2" min="0" max="5" step="1" inputmode="numeric" required><small>명</small></span></label>
+<label class="field">결혼세액공제 (2024~2026 혼인신고)<span class="control"><select data-param="marry_credit_2026" id="f6"><option value="0" selected>미적용 (0원)</option><option value="1">적용 (부부 각 50만 · 합산 100만 원)</option></select></span></label></div>
+ <button class="mainlink submit" type="submit">맞벌이 8조합 최적 배분 계산 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></form><div class="right"><section id="results" aria-label="맞벌이 연말정산 8조합 최적화 명세" tabindex="-1"><div class="row"><h3>맞벌이 8조합 최적 배분 명세</h3><span class="stamp" id="state">예시</span></div><dl id="rows" aria-live="polite"><div class="key"><dt>최적 맞벌이 몰아주기 조합 &amp; 절세액</dt><dd>카드 A(고소득) · 의료비 B(저소득) · 부양가족 A(고소득) → 최악 대비 576,259원 절세 (A몰빵 대비 158,400원)</dd></div><div><dt>부부 합산 결정세액 (최적 vs 비교군)</dt><dd>최적 7,461,285원 (A 5,492,432 + B 1,968,853) · 반반 8,379,644원</dd></div><div><dt>신용·체크카드 25% 문턱 비교</dt><dd>A 문턱 19,500,000원 vs B 문턱 11,500,000원 → 최적 카드공제 2,500,000원</dd></div><div><dt>의료비 3% 문턱 및 세액공제 비교</dt><dd>A 문턱 2,340,000원 vs B 문턱 1,380,000원 → 최적 의료비공제 468,000원</dd></div><div><dt>자녀·결혼 세액공제 합계 (2027.1월)</dt><dd>자녀 550,000원 + 결혼 0원 = 550,000원 직접 차감</dd></div><div><dt>A몰빵 vs B몰빵 합산 세액 비교</dt><dd>A전액 몰아주기 7,619,685원 vs B전액 몰아주기 7,879,144원</dd></div></dl>
+ <div id="graphic"></div><div id="extra"></div>
+ <div class="actions"><button id="snap" class="pill hot">결과 비교하기</button><button class="pill" id="copy">결과 복사</button><button id="print">인쇄</button></div></section>
+ <aside id="comparison" hidden><div class="row"><h3 id="freezeTitle"></h3><button class="bare" id="unsnap">지우기</button></div><dl id="frozen"></dl><div id="compared"></div></aside>
+ <div class="muted">비교할 결과는 이 탭을 새로고침하면 사라집니다. 입력값은 서버로 전송하지 않습니다.</div></div></div></section>
+<section class="wrap essay" id="guide"><div><span class="overline">Why Brute-Force Optimization Beats Rules of Thumb</span><h2>“부양가족은 고소득, 카드·의료비는 저소득” 공식이 깨지는 결정적 구간</h2><p>맞벌이 연말정산에서는 흔히 부양가족은 세율이 높은 배우자에게, 문턱이 있는 의료비(3%)와 신용카드(25%)는 소득이 낮은 배우자에게 몰아주라고 말합니다. 하지만 <strong>배우자 A가 총급여 7,000만 원을 넘어 카드 한도가 250만 원으로 줄고 한계세율이 26.4%로 올라간 반면, 배우자 B는 16.5% 구간</strong>이라면 문턱을 쉽게 넘는 B 쪽과 한계세율이 1.6배 높은 A 쪽 중 어느 쪽의 실제 환급액이 큰지 직접 계산해야만 정확합니다. 본 도구는 8가지(2×2×2) 모든 배분 경우의 수를 실제 누진과세표준 구간에 넣어 정확한 승자를 찾아냅니다.</p></div>
+ <div class="toCheck"><div class="row"><h3>홈택스 맞벌이 절세 안내 제출 전 4가지 점검</h3><span id="done" role="status">0 / 4</span></div><div class="track"><span id="meter"></span></div><div id="tasks"><label><input type="checkbox" autocomplete="off"><span>의료비는 배우자 간 몰아주기가 가능하지만, 기본공제 대상 부양가족의 보험료·교육비·신용카드는 기본공제를 받는 배우자만 공제 가능</span></label><label><input type="checkbox" autocomplete="off"><span>신용카드 공제는 ‘결제 명의자’ 기준이므로 내년도 가족카드 발급·생활비 카드 명의를 최적 배우자 쪽으로 미리 지정</span></label><label><input type="checkbox" autocomplete="off"><span>총급여 7,000만 원 경계 배우자는 수영장·헬스장·도서공연 30% 공제와 기본한도 50만 원 차이(300만 vs 250만) 점검</span></label><label><input type="checkbox" autocomplete="off"><span>무주택 맞벌이 주말부부라면 2026귀속부터 각자 월세 세액공제 신청 가능(부부 합산 1,000만 원 한도) 여부 확인</span></label></div><button id="startOver" class="bare">체크 지우기</button></div></section>
+<section class="wrap ref-box" id="reference"><h2>맞벌이 부부 항목별 몰아주기 가능 여부 및 배분 기준표</h2><p class="ref-lead">국세청 연말정산 간소화 맞벌이 근로자 절세 안내 기준에 따른 항목별 배분 규칙입니다.</p>
+<div class="table-wrap"><table class="ref-table"><thead><tr><th scope="col">공제 항목</th><th scope="col">최저 문턱 / 한도</th><th scope="col">유리한 배분 원칙</th><th scope="col">세법상 주의사항</th></tr></thead><tbody>
+<tr><td><strong>부양가족 기본공제 (150만) + 자녀세액공제</strong></td><td>1명 25만 · 2명 55만 · 3명 95만</td><td><strong>고소득(높은 세율 구간) 배우자</strong> 우선</td><td>부양가족을 올린 사람이 해당 부양가족의 교육·보험·카드 공제도 함께 적용</td></tr>
+<tr><td><strong>의료비 세액공제 (15%)</strong></td><td>본인 총급여의 <strong>3% 초과분</strong> (일반 700만 한도)</td><td><strong>저소득 배우자</strong>에게 몰아주기 유리</td><td>유일하게 배우자를 위해 지출한 의료비도 소득 제한 없이 몰아주기 가능</td></tr>
+<tr><td><strong>신용·체크카드 소득공제</strong></td><td>본인 총급여의 <strong>25% 초과분</strong> (300만/250만 한도)</td><td>문턱(저소득) vs 세율(고소득) <strong>8조합 계산 필수</strong></td><td>가족카드도 <strong>결제자(사용자) 명의</strong> 기준 → 사전 지출 설계 필요</td></tr>
+<tr><td><strong>결혼세액공제 (2024~2026 혼인)</strong></td><td>1인 <strong>50만 원</strong> (부부 합산 100만)</td><td><strong>부부 각자 신청</strong> (결정세액 남아 있는 쪽)</td><td>생애 1회 · 결정세액이 0원이면 환급 불가</td></tr>
+</tbody></table></div>
+<p class="ref-note">※ 본 시뮬레이터는 8가지 배분 조합의 부부 합산 결정세액(지방소득세 10% 포함) 차이를 정확히 비교하기 위해 양 배우자의 표준 4대보험·근로소득공제·근로소득세액공제·표준세액공제(13만 원 vs 의료비)를 함께 반영합니다.</p></section>
+<section class="wrap ref-box scenario-matrix" id="scenarios"><h2>조건 구간별 빠른 계산표 (배우자 A 총급여 (고소득 측) 기준)</h2><p class="ref-lead">나머지 조건은 기본 예시로 두고 '배우자 A 총급여 (고소득 측)'만 바꿨을 때의 사전 계산 결과입니다. 행 우측 링크를 누르면 해당 조건이 입력된 비교 화면이 바로 열립니다.</p><div class="table-wrap"><table class="ref-table"><thead><tr><th>배우자 A 총급여 (고소득 측)</th><th>최적 맞벌이 몰아주기 조합 &amp; 절세액</th><th>부부 합산 결정세액 (최적 vs 비교군)</th><th>맞춤 시뮬레이션</th></tr></thead><tbody><tr><td><strong>31,000,000 원</strong></td><td>카드 B(저소득) · 의료비 A(고소득) · 부양가족 B(저소득) → 최악 대비 1,582,503원 절세 (A몰빵 대비 1,582,503원)</td><td>최적 758,150원 (A 12,497 + B 745,653) · 반반 1,545,353원</td><td><a class="tool-link" href="dual-income-tax-optimizer.html?salary_a=31000000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>55,000,000 원</strong></td><td>카드 A(고소득) · 의료비 B(저소득) · 부양가족 A(고소득) → 최악 대비 44,550원 절세 (A몰빵 대비 44,550원)</td><td>최적 3,976,834원 (A 2,007,981 + B 1,968,853) · 반반 4,464,959원</td><td><a class="tool-link" href="dual-income-tax-optimizer.html?salary_a=55000000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>78,000,000 원</strong></td><td>카드 A(고소득) · 의료비 B(저소득) · 부양가족 A(고소득) → 최악 대비 576,259원 절세 (A몰빵 대비 158,400원)</td><td>최적 7,461,285원 (A 5,492,432 + B 1,968,853) · 반반 8,379,644원</td><td><a class="tool-link" href="dual-income-tax-optimizer.html?salary_a=78000000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>160,000,000 원</strong></td><td>카드 B(저소득) · 의료비 B(저소득) · 부양가족 A(고소득) → 최악 대비 1,526,800원 절세 (A몰빵 대비 866,800원)</td><td>최적 32,649,578원 (A 31,175,725 + B 1,473,853) · 반반 33,628,578원</td><td><a class="tool-link" href="dual-income-tax-optimizer.html?salary_a=160000000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>310,000,000 원</strong></td><td>카드 B(저소득) · 의료비 B(저소득) · 부양가족 A(고소득) → 최악 대비 1,625,800원 절세 (A몰빵 대비 866,800원)</td><td>최적 90,224,848원 (A 88,750,995 + B 1,473,853) · 반반 91,253,348원</td><td><a class="tool-link" href="dual-income-tax-optimizer.html?salary_a=310000000&amp;compare=1#tool">이 조건 열기 →</a></td></tr></tbody></table></div></section><section class="wrap notes" id="read"><h2>맞벌이 8조합 전수 최적화 산식 읽기</h2><p class="cite-capsule" data-agent-summary="true"><strong>핵심 계산 기준:</strong> 카드 배정(A/B) × 의료비 배정(A/B) × 부양가족·자녀 배정(A/B)의 <code>2×2×2 = 8가지</code> 조합마다 각 배우자의 근로소득공제, 2027 4대보험 공제, 인적공제, 카드 25% 공제(≤7,000만 300만 / 초과 250만)를 차감한 과세표준에 8단계 누진세율과 근로·의료비(3% 초과 15%)·자녀(25/55/95만)·결혼(50만) 세액공제를 적용해 부부 합산 결정세액 최솟값을 구합니다.</p><div class="explain"><article><span class="num">01</span><h3>표준세액공제(13만 원)와 의료비 세액공제의 교차</h3><p>근로소득자는 특별세액공제 합계가 13만 원보다 적으면 자동으로 표준세액공제 13만 원을 받습니다. 의료비를 애매하게 나누면 양쪽 모두 3% 문턱을 못 넘어 0원이 되지만, 저소득 배우자에게 몰면 13만 원을 훨씬 초과하는 세액공제가 살아납니다.</p></article><article><span class="num">02</span><h3>7,000만 원 경계와 카드 한도 50만 원 차이</h3><p>배우자 A가 7,800만 원, B가 4,600만 원이면 A의 카드 25% 문턱은 1,950만 원(한도 250만), B는 1,150만 원(한도 300만)입니다. 두 사람의 문턱 차이와 세율 차이(26.4% vs 16.5%)가 맞물려 지출 규모에 따라 최적 카드 명의자가 달라집니다.</p></article><article><span class="num">03</span><h3>자녀세액공제 인상(25/55/95만)의 맞벌이 효과</h3><p>자녀 2명 기준 55만 원(지방세 포함 60.5만 원)은 결정세액에서 직접 깎이므로, 산출세액이 충분하다면 기본공제(인당 150만 × 한계세율) 효과가 큰 고소득 배우자에게 자녀를 배정하는 편이 유리합니다.</p></article></div><details class="agent-spec"><summary>조건 딥링크 · AI 검색 연동 파라미터 규격</summary><p class="muted">URL 쿼리에 아래 파라미터를 붙여 열면 해당 조건이 즉시 입력·계산됩니다(<code>&amp;compare=1</code> 추가 시 기본 예시와 자동 비교).</p><p style="margin-top:8px"><code>salary_a={salary_a}&amp;salary_b={salary_b}&amp;couple_credit_spend={couple_credit_spend}&amp;couple_debit_spend={couple_debit_spend}&amp;couple_medical_spend={couple_medical_spend}&amp;dependents_kids={dependents_kids}&amp;marry_credit_2026={marry_credit_2026}</code></p><ul><li><code>salary_a</code> — 배우자 A 총급여 (고소득 측) (원) · 기본값 <code>78000000</code></li><li><code>salary_b</code> — 배우자 B 총급여 (저소득 측) (원) · 기본값 <code>46000000</code></li><li><code>couple_credit_spend</code> — 부부 합산 신용카드 사용액 (15%) (원) · 기본값 <code>22000000</code></li><li><code>couple_debit_spend</code> — 부부 합산 체크카드·현금영수증 (30%) (원) · 기본값 <code>12000000</code></li><li><code>couple_medical_spend</code> — 부부·가족 연간 의료비 지출 합계 (총급여 3% 초과분 15%) (원) · 기본값 <code>4500000</code></li><li><code>dependents_kids</code> — 부양가족(자녀) 수 (1인당 150만 + 자녀세액공제) (명) · 기본값 <code>2</code></li><li><code>marry_credit_2026</code> — 결혼세액공제 (2024~2026 혼인신고) · 기본값 <code>0</code> · 선택값: 0=미적용 (0원), 1=적용 (부부 각 50만 · 합산 100만 원)</li></ul></details><div class="meta"><a href="https://www.hometax.go.kr" target="_blank" rel="noopener noreferrer">국세청 홈택스 맞벌이 근로자 절세 안내 공식 서비스 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H4v16h16V10M13 11l8-8m-6 0h6v6"/></svg></a><span class="muted">작성 2026. 12. 31.</span><span class="verified-badge">기준 검증 · 2027. 01.</span></div></section>
+<section class="wrap more"><h2>추천하는 다른 페이지</h2><div class="chain"><a href="year-end-tax-refund.html"><strong>연말정산 카드 25%·자녀·결혼 환급 계산기</strong> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="table-year-end-tax-2027.html"><strong>2027 연말정산 연봉별 25% 기준선·공제표 (24구간)</strong> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="pension-irp-tax.html"><strong>연금저축·IRP 900만 세액공제 계산기</strong> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="salary-net-pay.html">2027 연봉 4대보험·월 실수령액 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="hub-finance-tax.html">금융·절세 플레이북 전체 보기 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="./#topic-0">금융·저축 모두 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></a></div></section>
+</main>
+<footer><div class="wrap"><div><b>맞벌이 연말정산 몰아주기 최적화 계산기</b>　Minbyul Jeong</div><div class="chain"><a href="./">하루도구 전체 목록</a><a href="en/dual-income-tax-optimizer.html" hreflang="en">English Version</a><a href="about.html">제작 기준</a><a href="about.html#privacy">개인정보 처리 안내</a><a href="https://github.com/minstar/haru-tools/issues">오류 제보</a></div></div></footer>
+<div id="status" role="status" hidden></div>
+
+<script src="site-config.js"></script><script src="tool.js"></script>
+<script>function __earnedDed146(s){
+ if(s<=0)return 0;
+ if(s<=5000000)return s*0.70;
+ if(s<=15000000)return 3500000+(s-5000000)*0.40;
+ if(s<=45000000)return 7500000+(s-15000000)*0.15;
+ if(s<=100000000)return 12000000+(s-45000000)*0.05;
+ return Math.min(20000000,14750000+(s-100000000)*0.02);
+}
+function __progNat146(b){
+ if(b<=0)return 0;
+ if(b<=14000000)return b*0.06;
+ if(b<=50000000)return b*0.15-1260000;
+ if(b<=88000000)return b*0.24-5760000;
+ if(b<=150000000)return b*0.35-15440000;
+ if(b<=300000000)return b*0.38-19940000;
+ if(b<=500000000)return b*0.40-25940000;
+ if(b<=1000000000)return b*0.42-35940000;
+ return b*0.45-65940000;
+}
+function __earnedCred146(s,nat){
+ if(s<=0||nat<=0)return 0;
+ var raw=nat<=1300000?(nat*0.55):(715000+(nat-1300000)*0.30);
+ var cap=740000;
+ if(s>33000000&&s<=70000000)cap=Math.max(660000,740000-(s-33000000)*0.008);
+ else if(s>70000000&&s<=120000000)cap=Math.max(500000,660000-(s-70000000)*0.5);
+ else if(s>120000000)cap=Math.max(200000,500000-(s-120000000)*0.5);
+ return Math.min(raw,cap);
+}
+function __cardDed146(sal,cred,deb){
+ var th=Math.round(sal*0.25);
+ var effC=Math.max(0,cred-th);
+ var rem=Math.max(0,th-cred);
+ var effD=Math.max(0,deb-rem);
+ var raw=Math.round(effC*0.15+effD*0.30);
+ var cap=sal<=70000000?3000000:2500000;
+ return Math.min(cap,raw);
+}
+function __medCred146(sal,med){
+ var ex=Math.max(0,med-Math.round(sal*0.03));
+ return Math.round(Math.min(7000000,ex)*0.15);
+}
+function __childCred146(k){
+ var n=Math.max(0,Math.floor(k));
+ if(n===0)return 0;
+ if(n===1)return 250000;
+ if(n===2)return 550000;
+ return 550000+(n-2)*400000;
+}
+function __personTax146(sal,cred,deb,med,kids,marryEach){
+ var ed=__earnedDed146(sal);
+ var ins=Math.min(sal,79080000)*0.05+sal*0.040947+sal*0.009;
+ var pers=(1+kids)*1500000;
+ var cd=__cardDed146(sal,cred,deb);
+ var tb=Math.max(0,sal-ed-pers-ins-cd);
+ var nat=__progNat146(tb);
+ var ec=__earnedCred146(sal,nat);
+ var mc=__medCred146(sal,med);
+ var specOrStd=Math.max(130000,mc);
+ var cc=__childCred146(kids);
+ var mr=marryEach?500000:0;
+ var finNat=Math.max(0,Math.round(nat-ec-specOrStd-cc-mr));
+ return {tax:Math.round(finNat*1.10),tb:Math.round(tb),cd:cd,mc:mc};
+}
+function __calcDual146(salA,salB,cred,deb,med,kids,marry){
+ var combos=[];
+ var ci,mi,di,ta,tb,tot;
+ for(ci=0;ci<=1;ci++){
+  for(mi=0;mi<=1;mi++){
+   for(di=0;di<=1;di++){
+    ta=__personTax146(salA,ci===0?cred:0,ci===0?deb:0,mi===0?med:0,di===0?kids:0,marry===1);
+    tb=__personTax146(salB,ci===1?cred:0,ci===1?deb:0,mi===1?med:0,di===1?kids:0,marry===1);
+    tot=ta.tax+tb.tax;
+    combos.push({cTo:ci,mTo:mi,dTo:di,taxA:ta.tax,taxB:tb.tax,total:tot,cardDed:ci===0?ta.cd:tb.cd,medCred:mi===0?ta.mc:tb.mc});
+   }
+  }
+ }
+ var allA=combos[0],allB=combos[7];
+ var sorted=combos.slice().sort(function(x,y){return x.total-y.total;});
+ var best=sorted[0],worst=sorted[sorted.length-1];
+ var splitA=__personTax146(salA,Math.round(cred/2),Math.round(deb/2),Math.round(med/2),Math.ceil(kids/2),marry===1);
+ var splitB=__personTax146(salB,cred-Math.round(cred/2),deb-Math.round(deb/2),med-Math.round(med/2),Math.floor(kids/2),marry===1);
+ var splitTot=splitA.tax+splitB.tax;
+ return {
+  best:best,worst:worst,allA:allA,allB:allB,splitTot:splitTot,sorted:sorted,
+  saveVsWorst:worst.total-best.total,saveVsAllA:allA.total-best.total,saveVsSplit:splitTot-best.total,
+  cardFloorA:Math.round(salA*0.25),cardFloorB:Math.round(salB*0.25),
+  medFloorA:Math.round(salA*0.03),medFloorB:Math.round(salB*0.03),
+  childCred:__childCred146(kids),marryCred:marry===1?1000000:0
+ };
+}
+mount(146,function(vals,u){
+ var salA=vals[0],salB=vals[1],cred=vals[2],deb=vals[3],med=vals[4],kids=vals[5],marry=vals[6];
+ if(salA<=0||salB<=0||cred<0||deb<0||med<0||kids<0)return [['입력 확인','부부 총급여는 0보다 크게, 지출액과 자녀 수는 0 이상으로 입력해 주세요.']];
+ var r=__calcDual146(salA,salB,cred,deb,med,kids,marry);
+ var won=function(x){return u.n(Math.round(x))+'원';};
+ var who=function(i){return i===0?'A(고소득)':'B(저소득)';};
+ var plan='카드 '+who(r.best.cTo)+' · 의료비 '+who(r.best.mTo)+' · 부양가족 '+who(r.best.dTo);
+ return [
+  ['최적 맞벌이 몰아주기 조합 & 절세액',plan+' → 최악 대비 '+won(r.saveVsWorst)+' 절세 (A몰빵 대비 '+won(r.saveVsAllA)+')'],
+  ['부부 합산 결정세액 (최적 vs 비교군)','최적 '+won(r.best.total)+' (A '+u.n(r.best.taxA)+' + B '+u.n(r.best.taxB)+') · 반반 '+won(r.splitTot)],
+  ['신용·체크카드 25% 문턱 비교','A 문턱 '+won(r.cardFloorA)+' vs B 문턱 '+won(r.cardFloorB)+' → 최적 카드공제 '+won(r.best.cardDed)],
+  ['의료비 3% 문턱 및 세액공제 비교','A 문턱 '+won(r.medFloorA)+' vs B 문턱 '+won(r.medFloorB)+' → 최적 의료비공제 '+won(r.best.medCred)],
+  ['자녀·결혼 세액공제 합계 (2027.1월)','자녀 '+won(r.childCred)+' + 결혼 '+won(r.marryCred)+' = '+won(r.childCred+r.marryCred)+' 직접 차감'],
+  ['A몰빵 vs B몰빵 합산 세액 비교','A전액 몰아주기 '+won(r.allA.total)+' vs B전액 몰아주기 '+won(r.allB.total)]
+ ];
+});enhance({
+ id:146,
+ mode:'money',
+ focus:0,
+ params:['salary_a','salary_b','couple_credit_spend','couple_debit_spend','couple_medical_spend','dependents_kids','marry_credit_2026'],
+ presets:[
+  ['1억 1,000만 + 5,000만 · 의료비 700만',{'0':110000000,'1':50000000,'2':28000000,'3':14000000,'4':7000000,'5':2,'6':0}],
+  ['신혼 6,000만 + 5,500만 · 결혼세액공제',{'0':60000000,'1':55000000,'2':20000000,'3':10000000,'4':2500000,'5':0,'6':1}]
+ ],
+ chart:function(draw,v){
+  var r=__calcDual146(v(0),v(1),v(2),v(3),v(4),v(5),v(6));
+  draw([
+   ['최적 배분 세액',r.best.total,'원',0],
+   ['A 전액 몰빵',r.allA.total,'원',0],
+   ['50:50 반반',r.splitTot,'원',0],
+   ['최악 조합 세액',r.worst.total,'원',0]
+  ],'맞벌이 배분 전략별 부부 합산 결정세액 비교 (낮을수록 유리)');
+ },
+ extras:function(head,row,v,fields,u){
+  var r=__calcDual146(v(0),v(1),v(2),v(3),v(4),v(5),v(6));
+  var w=function(i){return i===0?'A':'B';};
+  head('상위 3개 몰아주기 조합 순위표 (8조합 중)');
+  for(var idx=0;idx<3;idx++){
+   var c=r.sorted[idx];
+   var gap=c.total-r.best.total;
+   row((idx+1)+'위 · 카드 '+w(c.cTo)+' / 의료 '+w(c.mTo)+' / 부양 '+w(c.dTo),'합산 '+u.n(c.total)+'원 (A '+u.n(c.taxA)+' + B '+u.n(c.taxB)+(gap>0?(' · 1위 대비 +'+u.n(gap)+'원'):' · 최적 정답')+')');
+  }
+ }
+});</script></body></html>

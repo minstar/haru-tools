@@ -42,8 +42,8 @@
     {
       "@type": "ItemList",
       "@id": "https://minstar.github.io/haru-tools/hub-finance-tax.html#tool-list",
-      "name": "금융·저축·절세·법인·증여·연금·ETF 시뮬레이터 26종",
-      "numberOfItems": 26,
+      "name": "금융·저축·절세·법인·연말정산·N잡·증여·연금·ETF 시뮬레이터 28종",
+      "numberOfItems": 28,
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "itemListElement": [
         {
@@ -225,8 +225,22 @@
           "@type": "ListItem",
           "position": 26,
           "name": "2026·2027 개인사업자·프리랜서 vs 1인 법인 세금·건보료 손익분기 계산기",
-          "description": "연 순이익 기준 개인사업자(종소세 6.6~49.5%+지역건보 8.01%+연금)와 1인 법인(법인세 9.9%+대표급여+배당 15.4%+추가 기장료)의 총부담, 대표 개인 실수령, 법인 유보금 및 법인 전환 손익분기 순이익을 비교합니다.",
+          "description": "연 순이익 기준 개인사업자(종소세 6.6~49.5%+지역건보 8.19%+연금 10%)와 1인 법인(법인세 9.9%+대표급여+배당 15.4%+추가 기장료)의 총부담, 대표 개인 실수령, 법인 유보금 및 법인 전환 손익분기 순이익을 비교합니다.",
           "url": "https://minstar.github.io/haru-tools/sole-vs-corp-tax.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "name": "2027 맞벌이 연말정산 몰아주기 최적화 계산기 · 카드 25%·의료비 3%·자녀·결혼 8조합",
+          "description": "맞벌이 부부의 신용·체크카드(25%), 의료비(3%), 부양가족·자녀세액공제(25·55·95만), 결혼세액공제(100만)를 8가지 조합으로 전수 탐색해 합산 결정세액 최솟값을 도출합니다.",
+          "url": "https://minstar.github.io/haru-tools/dual-income-tax-optimizer.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 28,
+          "name": "2027 직장인 N잡·부업 보수외 건보료(2,000만)·5월 종소세 예비비 계산기",
+          "description": "본업 근로소득에 부업·강연 순이익이 합산될 때의 5월 종소세 예비비(2027 2.2% 인하 반영)와 보수외소득월액 2,000만 초과 건보료(8.1894%)를 산출합니다.",
+          "url": "https://minstar.github.io/haru-tools/njob-side-hustle-nhis-tax.html"
         }
       ]
     },
@@ -341,15 +355,18 @@
     </div>
 
     <nav class="hub-jumps" aria-label="플레이북 섹션 이동">
-      <a class="jump-link accent" href="paycheck-2027-impact.html">⚡ 2027 월급·세법·적금 총변화 계산기 &rarr;</a>
-      <a class="jump-link" href="youth-future-savings.html">⚡ 2027 청년미래적금 6·15·25% 만기 &rarr;</a>
+      <a class="jump-link accent" href="dual-income-tax-optimizer.html">⚡ 맞벌이 연말정산 몰아주기 최적화 &rarr;</a>
+      <a class="jump-link" href="njob-side-hustle-nhis-tax.html">⚡ 직장인 N잡·건보료 2천만 &rarr;</a>
+      <a class="jump-link" href="paycheck-2027-impact.html">2027 월급·세법·적금 총변화 &rarr;</a>
+      <a class="jump-link" href="youth-future-savings.html">2027 청년미래적금 6·15·25% &rarr;</a>
       <a class="jump-link" href="job-offer-allinone.html">이직·연봉협상 원스톱 보드 &rarr;</a>
       <a class="jump-link" href="#playbook">1. 4단계 자금 배분 의사결정 순서도</a>
-      <a class="jump-link" href="#matrix">2. 금융·절세·법인·증여·ETF·연금 도구 29종 &amp; 조건 딥링크 표</a>
+      <a class="jump-link" href="#matrix">2. 금융·절세·법인·증여·ETF·연금 도구 31종 &amp; 조건 딥링크 표</a>
       <a class="jump-link" href="#thresholds">3. 세율·예금보호·우대조건 핵심 수칙</a>
       <a class="jump-link" href="#faq">4. 복합 금융·절세 FAQ</a>
+      <a class="jump-link" href="table-year-end-tax-2027.html">📊 2027 연말정산 25% 공제표</a>
+      <a class="jump-link" href="table-irp-retirement-annuity.html">📊 퇴직금 IRP 연금 감면표</a>
       <a class="jump-link" href="table-salary-net-pay.html">📊 연봉 실수령액표 (2,400만~2억)</a>
-      <a class="jump-link" href="table-sole-vs-corp.html">📊 개인 vs 1인 법인 세금표</a>
       <a class="jump-link" href="en/hub-korea-tax-finance.html" hreflang="en" lang="en">English Playbook (en/hub-korea-tax-finance.html)</a>
     </nav>
   </section>
@@ -411,6 +428,8 @@
         <p>일반 예적금 이자는 소득세 14%와 지방소득세 1.4%(합계 15.4%)가 원천징수됩니다. 상호금융 조합 예탁금 저율과세(농특세 1.4%)를 쓰러 먼 조합에 갈 때는 왕복 방문 교통비를 뺀 순차액을 확인하고, 배당주·국내상장 해외 ETF 투자는 손실 상계가 불가능한 일반 위탁계좌 대신 중개형 ISA로 옮겨 손익통산과 비과세 한도를 적용합니다.</p>
         <div class="step-threshold"><strong>판정 기준:</strong> 배당·ETF 수익 550만 원과 손실 150만 원이 동시에 난 경우, 일반계좌는 수익 전체에 15.4%(84.7만 원)가 과세되지만 <strong>일반형 ISA는 손익통산(400만) 후 200만 비과세 + 9.9%(19.8만 원)만 과세되어 64.9만 원을 절세</strong>합니다.</div>
         <div class="step-links">
+          <a class="tool-pill" href="dual-income-tax-optimizer.html">맞벌이 연말정산 몰아주기 &rarr;</a>
+          <a class="tool-pill" href="njob-side-hustle-nhis-tax.html">직장인 N잡·보수외 건보료 &rarr;</a>
           <a class="tool-pill" href="sole-vs-corp-tax.html">개인사업자 vs 1인 법인 손익분기 &rarr;</a>
           <a class="tool-pill" href="expat-flat-tax-breakeven.html">외국인 19% 단일세율 손익분기 &rarr;</a>
           <a class="tool-pill" href="year-end-tax-refund.html">연말정산 카드 25% 환급액 &rarr;</a>
@@ -465,8 +484,36 @@
         <tbody>
           <tr>
             <td class="hub-tool-cell">
+              <a class="tool-name" href="dual-income-tax-optimizer.html">맞벌이 연말정산 몰아주기 최적화</a>
+              <span class="tool-sub">부부 카드 25%·의료비 3%·자녀 25/55/95만·결혼 100만 8조합 탐색</span>
+            </td>
+            <td class="hub-trap-cell">고소득자 몰빵 또는 부부 반반 분할로 의료비 3%·카드 25% 문턱을 넘지 못해 세액공제가 증발하는 실수 방지</td>
+            <td class="hub-bench-cell">7,800만 + 4,600만(카드 3,600만·의료비 450만·자녀 1명) 기준 8조합 전수 탐색으로 <span class="bench-num">최적 배분 및 최악 대비 절세액</span> 즉시 산출</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="dual-income-tax-optimizer.html?salary_a=110000000&amp;salary_b=50000000&amp;couple_medical_spend=7000000&amp;dependents_kids=2&amp;compare=1#tool"><span>1.1억 + 5,000만 · 의료비 700만·자녀 2명</span><code>compare=1</code></a>
+                <a class="dl-chip" href="dual-income-tax-optimizer.html?salary_a=60000000&amp;salary_b=55000000&amp;marry_credit_2026=1&amp;compare=1#tool"><span>신혼 6,000만 + 5,500만 · 결혼세액공제 100만</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="njob-side-hustle-nhis-tax.html">직장인 N잡·보수외 건보료 계산기</a>
+              <span class="tool-sub">합산 한계세율 · 2027 2.2% 원천징수 예비비 · 보수외 건보 8.1894%</span>
+            </td>
+            <td class="hub-trap-cell">본업 연봉에 부업 순이익이 얹혀 세율이 뛰고 2027년 2.2% 인하 원천징수로 5월 예비비가 급증하며 2,000만 초과 보수외 건보료 폭탄을 맞는 사고 방지</td>
+            <td class="hub-bench-cell">연봉 7,500만 + 부업 매출 4,200만(경비 35%, 2.2%) 시 <span class="bench-num">보수외 건보료 연 59.8만 + 5월 추가 예비비</span> 동시 계산</td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="njob-side-hustle-nhis-tax.html?dayjob_salary=90000000&amp;side_gross_rev=60000000&amp;expense_rate_pct=45&amp;withholding_mode=3&amp;compare=1#tool"><span>연봉 9,000만 + 스토어 6,000만 (건보 돌파)</span><code>compare=1</code></a>
+                <a class="dl-chip" href="njob-side-hustle-nhis-tax.html?dayjob_salary=80000000&amp;side_gross_rev=7000000&amp;expense_rate_pct=60&amp;withholding_mode=2&amp;compare=1#tool"><span>연봉 8,000만 + 강연 700만 (8.8% 분리과세)</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="hub-tool-cell">
               <a class="tool-name" href="sole-vs-corp-tax.html">개인사업자 vs 1인 법인 손익분기</a>
-              <span class="tool-sub">종소세·지역건보 8.01% vs 법인세 9.9%·대표급여·배당 2,000만</span>
+              <span class="tool-sub">종소세·지역건보 8.19% vs 법인세 9.9%·대표급여·배당 2,000만</span>
             </td>
             <td class="hub-trap-cell">순이익 8,800만 초과 구간의 38.5~49.5% 종소세+지역건보 폭탄을 피하려다 법인 추가 기장료·유보금 인출 제약·배당 2,000만 절벽을 놓치는 의사결정 오류 방지</td>
             <td class="hub-bench-cell">순이익 1.5억(급여 6천·배당 30%·기장 300만) 기준 개인 총부담 <span class="bench-num">5,110만</span> vs 법인 <span class="bench-num">2,926만 (-42.7% · 연 2,183만 절감 · 실질 권장 8,400만+)</span></td>
@@ -882,12 +929,14 @@
     <p><strong>기준 검증 및 면책 안내 (2026. 12. 29. 갱신):</strong> 본 플레이북은 예금자보호법 시행령(1억 원 보호 한도), 소득세법·조세특례제한법상 원천징수 및 ISA 과세 기준, 금융권 중도상환수수료 실비 산정 구조를 반영한 의사결정 시뮬레이션 가이드입니다. 개별 금융상품 약관, 세법 개정 및 비과세 자격 요건은 가입·신고 전 해당 금융기관과 국세청·예금보험공사 공식 안내를 반드시 확인하세요.</p>
     <div class="hub-foot-links">
       <a href="table-salary-net-pay.html">2026·2027 연봉 실수령액표 (34구간)</a>
+      <a href="table-year-end-tax-2027.html">2027 연말정산 25% 공제표 (24구간)</a>
+      <a href="table-irp-retirement-annuity.html">퇴직금 IRP 연금 감면표 (20구간)</a>
       <a href="table-sole-vs-corp.html">개인사업자 vs 1인 법인 세금표 (24구간)</a>
       <a href="table-gift-tax.html">증여세·혼인 3억 공제 조견표 (24구간)</a>
       <a href="table-deposit-interest.html">정기예금 세후 이자·ISA 표 (24구간)</a>
       <a href="table-expat-tax-visa.html">외국인 19% 단일세율·F-2-7 표 (22구간)</a>
-      <a href="widgets.html">무료 블로그 계산기 위젯 퍼가기 (12종)</a>
-      <a href="./#topic-0">금융·저축 도구 25개 카드 보기</a>
+      <a href="widgets.html">무료 블로그 계산기 위젯 퍼가기 (18종)</a>
+      <a href="./#topic-0">금융·저축 도구 28개 카드 보기</a>
       <a href="en/hub-korea-tax-finance.html" hreflang="en" lang="en">English Korea Tax &amp; Finance Playbook</a>
       <a href="llms.txt">AI 에이전트 딥링크 규격 (llms.txt)</a>
       <a href="about.html">하루도구 제작 기준</a>

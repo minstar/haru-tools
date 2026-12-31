@@ -1,7 +1,7 @@
 {
   "name": "Haru Tools — Interactive AI FinOps, Korea Tax & Travel Calculators",
   "short_name": "Haru Tools",
-  "description": "Zero-login, offline-ready library of 207 interactive calculators & 16 master lookup tables for Global AI Infra FinOps, 2027 Korea tax/payroll/visa/housing, and South Korea inbound travel.",
+  "description": "Zero-login, offline-ready library of 213 interactive calculators & 20 master lookup tables for Global AI Infra FinOps, 2027 Korea tax/payroll/visa/housing, and South Korea inbound travel.",
   "start_url": "./?utm_source=pwa",
   "scope": "./",
   "display": "standalone",

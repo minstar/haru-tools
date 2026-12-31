@@ -42,8 +42,8 @@
     {
       "@type": "ItemList",
       "@id": "https://minstar.github.io/haru-tools/hub-ai-finops.html#tool-list",
-      "name": "AI·클라우드 FinOps 원가 시뮬레이터 13종",
-      "numberOfItems": 13,
+      "name": "AI·클라우드 FinOps 원가 시뮬레이터 16종",
+      "numberOfItems": 16,
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "itemListElement": [
         {
@@ -136,6 +136,27 @@
           "name": "MCP 툴 스키마 컨텍스트 비대화 vs 동적 툴 검색(defer_loading) 토큰 원가 계산기",
           "description": "다중 MCP 서버 연결 시 매 턴 반복 과금되는 JSON 스키마 컨텍스트 세금과 동적 툴 검색(Top-K 지연 로딩) 전환 시 월간 절감액 및 툴 수 손익분기를 계산합니다.",
           "url": "https://minstar.github.io/haru-tools/mcp-context-bloat-cost.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "AI 에이전트 FinOps 원스톱 감사 보드",
+          "description": "MCP 동적 로딩, 과잉반추 조기종료, 프롬프트 캐싱 90% 및 H100 셀프호스팅 손익분기를 한 화면에서 3단계로 감사합니다.",
+          "url": "https://minstar.github.io/haru-tools/ai-agent-finops-allinone.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "2027 AI 코딩 에이전트 팀 원가·ROI 계산기",
+          "description": "Cursor·Claude Code 팀 정액 시트(+초과요금)와 90% 캐싱 BYOK API(Thinking 배수 포함) 및 엔지니어 절감 시간 ROI를 비교합니다.",
+          "url": "https://minstar.github.io/haru-tools/coding-agent-team-cost.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "2027 멀티모달 OCR·비전 라우터 비용 계산기",
+          "description": "OpenAI 512px·Claude W×H/750·Gemini 768px 이미지 타일 토큰 공식과 Flash→Sonnet 4 2단계 캐스케이드, 1024px 리사이즈 및 50% Batch 절감액을 계산합니다.",
+          "url": "https://minstar.github.io/haru-tools/multimodal-ocr-router-cost.html"
         }
       ]
     },
@@ -222,7 +243,7 @@
   </div>
 
   <section class="hub-hero" aria-labelledby="hub-title">
-    <div class="hub-kicker"><span>AI · CLOUD FINOPS PLAYBOOK</span> 15개 원가 시뮬레이터 통합 가이드</div>
+    <div class="hub-kicker"><span>AI · CLOUD FINOPS PLAYBOOK</span> 16개 원가 시뮬레이터 통합 가이드</div>
     <h1 id="hub-title">AI·클라우드 FinOps 설계 플레이북: VRAM 셀프호스팅·RL 사후학습·에이전트 과잉반추·토큰·캐싱·GPU·R2 가이드</h1>
     <p class="hub-lead">프로덕션 LLM 서비스의 월간 청구서는 단일 1M 토큰 단가표만으로 결정되지 않습니다. <strong>입·출력 토큰 가중치에 따른 베이스 모델 선별</strong>에서 출발해, <strong>프롬프트 캐싱 TTL·배치 50% 할인 손익분기</strong>, <strong>멀티스텝 검색 에이전트의 O(N²) 컨텍스트 누적 및 검색 API 수수료</strong>, 그리고 <strong>RAG 청크 재색인·R2 요청 올림 과금·CI 평가·GPU 셋업 유휴 비용</strong>까지 4단계 순서로 검증해야 실제 유닛 이코노믹스(Unit Economics)가 잡힙니다.</p>
 
@@ -250,10 +271,11 @@
     </div>
 
     <nav class="hub-jumps" aria-label="플레이북 섹션 이동">
-      <a class="jump-link accent" href="coding-agent-team-cost.html">⚡ 2027 AI 코딩 에이전트 팀 원가·ROI 계산기 &rarr;</a>
+      <a class="jump-link accent" href="multimodal-ocr-router-cost.html">⚡ 2027 멀티모달 OCR·비전 라우터 비용 &rarr;</a>
+      <a class="jump-link" href="coding-agent-team-cost.html">2027 AI 코딩 에이전트 팀 원가·ROI &rarr;</a>
       <a class="jump-link" href="ai-agent-finops-allinone.html">AI 에이전트 FinOps 원스톱 3단 감사 보드 &rarr;</a>
       <a class="jump-link" href="#playbook">1. 4단계 FinOps 의사결정 순서도</a>
-      <a class="jump-link" href="#matrix">2. 15대 도구 시나리오 &amp; 조건 딥링크 표</a>
+      <a class="jump-link" href="#matrix">2. 16대 도구 시나리오 &amp; 조건 딥링크 표</a>
       <a class="jump-link" href="#thresholds">3. 아키텍처별 원가 누수 체크리스트</a>
       <a class="jump-link" href="#faq">4. 복합 설계 FAQ</a>
       <a class="jump-link" href="en/hub-ai-finops.html" hreflang="en" lang="en">English Playbook (en/hub-ai-finops.html)</a>
@@ -277,6 +299,7 @@
         <p>출력 토큰 단가는 입력 단가보다 보통 3~5배 비쌉니다. 긴 문서를 읽고 짧게 분류·요약하는 파이프라인(입력 12k : 출력 400)은 입력 단가가 낮은 모델이 압도적으로 유리하지만, 추론(Reasoning)·코드 생성(입력 1.5k : 출력 3k)은 출력 단가가 전체 월 청구액의 80% 이상을 지배합니다.</p>
         <div class="step-threshold"><strong>판정 기준:</strong> 라우터 앞단에서 태스크별 평균 입력·출력 토큰 수를 고정해 놓고 후보 모델 7종의 월간 총액을 먼저 줄 세운 뒤, 상위 2개 모델을 2단계 캐싱 검증으로 넘깁니다.</div>
         <div class="step-links">
+          <a class="tool-pill" href="multimodal-ocr-router-cost.html">멀티모달 OCR·비전 라우터 비용 &rarr;</a>
           <a class="tool-pill" href="llm-budget.html">일곱 모델 견적서 열기 &rarr;</a>
           <a class="tool-pill" href="voice-reasoning-cost.html">음성 Realtime·추론 원가 &rarr;</a>
           <a class="tool-pill" href="coding-agent-team-cost.html">AI 코딩 에이전트 팀 원가·ROI &rarr;</a>
@@ -354,6 +377,20 @@
           </tr>
         </thead>
         <tbody>
+          <tr>
+            <td class="hub-tool-cell">
+              <a class="tool-name" href="multimodal-ocr-router-cost.html">멀티모달 OCR·비전 라우터 비용</a>
+              <span class="tool-sub">OpenAI 512px · Claude W×H/750 · Gemini 768px 타일 &amp; 2단계 캐스케이드</span>
+            </td>
+            <td class="hub-trap-cell">원본 300 DPI 스캔을 Claude·GPT-4.1 단독으로 보내 월 수천 달러를 태우거나 1024px 사전 리사이즈·50% Batch·2단계 Flash→Sonnet 4 라우팅 절감을 놓치는 비용 누수 차단</td>
+            <td class="hub-bench-cell">월 10만 장(1024px 리사이즈·1차 Flash 85% 통과) 기준 2단계 라우터 <span class="bench-num">월 $240 vs Claude 단독 $898 (-73.3%)</span></td>
+            <td class="hub-dl-cell">
+              <div class="dl-stack">
+                <a class="dl-chip" href="multimodal-ocr-router-cost.html?monthly_pages=500000&amp;page_res_mode=1&amp;json_out_tokens=500&amp;tier1_pass_pct=80&amp;pre_resize_1024=1&amp;batch_discount=1&amp;compare=1#tool"><span>고해상도 스캔 50만장 (1024px + Batch 50%)</span><code>compare=1</code></a>
+                <a class="dl-chip" href="multimodal-ocr-router-cost.html?monthly_pages=300000&amp;page_res_mode=2&amp;json_out_tokens=250&amp;tier1_pass_pct=92&amp;pre_resize_1024=0&amp;batch_discount=0&amp;compare=1#tool"><span>실시간 영수증 앱 30만건 (원본 전송)</span><code>compare=1</code></a>
+              </div>
+            </td>
+          </tr>
           <tr>
             <td class="hub-tool-cell">
               <a class="tool-name" href="mcp-context-bloat-cost.html">MCP 스키마 토큰·동적 검색 원가</a>

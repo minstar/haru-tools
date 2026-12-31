@@ -157,7 +157,7 @@ $hubByCategory = @{
   '신앙·일상'     = @{ file = "hub-finance-tax.html"; label = "생활 자금·절세 플레이북"; isPrimary = $false }
 }
 $scenarioTargetCats = @('금융·저축','생활비·주거','AI·개발','방한여행','일·학습','계절·쇼핑','이동·교통','겨울·가족여행','데이트·주말','가족·문화','취미·야외')
-$scenarioExtraSlugs = @('freelance-tax-reserve','airport-fares','salary-net-pay','severance-pay','unemployment-benefit','annual-leave-pay','minimum-wage-juhyu','parental-leave-pay','korea-f27-visa-points','home-buying-allinone','job-offer-allinone','korea-trip-allinone','ai-agent-finops-allinone','paycheck-2027-impact','youth-future-savings','coding-agent-team-cost')
+$scenarioExtraSlugs = @('freelance-tax-reserve','airport-fares','salary-net-pay','severance-pay','unemployment-benefit','annual-leave-pay','minimum-wage-juhyu','parental-leave-pay','korea-f27-visa-points','home-buying-allinone','job-offer-allinone','korea-trip-allinone','ai-agent-finops-allinone','paycheck-2027-impact','youth-future-savings','coding-agent-team-cost','dual-income-tax-optimizer','njob-side-hustle-nhis-tax','multimodal-ocr-router-cost')
 
 $enDir = Join-Path $root "en"
 $enTwinSlugs = @{}
@@ -693,13 +693,13 @@ if ($idxHtml -match '<a href="en/">EN \(\d+\)</a>') {
 }
 
 $hubStripHtml = @"
-<section class="wrap hub-strip" aria-label="주제별 의사결정 플레이북"><div class="row"><h2>연령·주제별 심화 플레이북 · Global Calculators</h2><span class="small">기준 검증 · 2026. 12.</span></div><div class="hub-grid">
+<section class="wrap hub-strip" aria-label="주제별 의사결정 플레이북"><div class="row"><h2>연령·주제별 심화 플레이북 · Global Calculators</h2><span class="small">기준 검증 · 2027. 01.</span></div><div class="hub-grid">
 <a class="hub-card" href="hub-housing-living.html"><small>30·40대 주거·청약 17선</small><strong>내집마련·청약·갈아타기·취득세</strong><span>내집마련 원스톱, 2027 청약 안전마진, 상급지 갈아타기, 복비</span></a>
-<a class="hub-card" href="hub-finance-tax.html"><small>금융·연말정산·이직·법인 29선</small><strong>2027 월급변화·청년미래적금·법인</strong><span>2027 월급·세금 변화, 청년미래적금 6~25%, 이직 원스톱, 1인 법인</span></a>
-<a class="hub-card" href="hub-ai-finops.html"><small>AI·클라우드 15선</small><strong>AI 코딩팀·FinOps·MCP·VRAM</strong><span>`$200 구독 vs BYOK API, 코딩팀 ROI, MCP 스키마, VRAM</span></a>
+<a class="hub-card" href="hub-finance-tax.html"><small>금융·연말정산·N잡·법인 31선</small><strong>맞벌이·N잡·청년미래적금·법인</strong><span>맞벌이 연말정산, N잡 건보료 2천만, 2027 월급변화, 1인 법인</span></a>
+<a class="hub-card" href="hub-ai-finops.html"><small>AI·클라우드 16선</small><strong>OCR 라우터·코딩팀·MCP·VRAM</strong><span>`$200 구독 vs BYOK API, 멀티모달 OCR, 코딩팀 ROI, MCP·VRAM</span></a>
 <a class="hub-card" href="hub-korea-travel.html"><small>방한·국내 여행 12선</small><strong>방한 원스톱·환전·기후동행·면세</strong><span>방한 원스톱 절약, 트래블카드·명동 환전, 관광권, 부가세 환급표</span></a>
 <a class="hub-card" href="en/" hreflang="en"><small>ENGLISH · $totalEnCount TOOLS</small><strong>AI FinOps, Travel &amp; Living</strong><span>Interactive English calculators, 2027 boards &amp; 3 playbooks</span></a>
-</div><div class="lookup-strip" aria-label="2026·2027 마스터 기준표 및 무료 위젯 바로가기"><span class="lk-badge">📊 2026–2027 마스터 조회표 (8종)</span><a href="table-salary-net-pay.html">연봉 실수령액표</a><a href="table-sole-vs-corp.html">개인 vs 1인 법인표</a><a href="table-home-acquisition-tax.html">아파트 취득세·복비표</a><a href="table-gift-tax.html">증여세·혼인 3억표</a><a href="table-deposit-interest.html">예금 이자·ISA 표</a><a href="table-expat-tax-visa.html">외국인 19%·F-2-7표</a><a href="table-llm-pricing.html">LLM·MCP·VRAM 표</a><a href="table-korea-travel-vat-pass.html">면세·기후동행 표</a><a href="widgets.html">무료 위젯 퍼가기 (12종)</a></div></section>
+</div><div class="lookup-strip" aria-label="2026·2027 마스터 기준표 및 무료 위젯 바로가기"><span class="lk-badge">📊 2026–2027 마스터 조회표 (10종)</span><a href="table-salary-net-pay.html">연봉 실수령액표</a><a href="table-year-end-tax-2027.html">2027 연말정산 25%표</a><a href="table-irp-retirement-annuity.html">퇴직금 IRP 연금표</a><a href="table-sole-vs-corp.html">개인 vs 1인 법인표</a><a href="table-home-acquisition-tax.html">아파트 취득세·복비표</a><a href="table-gift-tax.html">증여세·혼인 3억표</a><a href="table-deposit-interest.html">예금 이자·ISA 표</a><a href="table-expat-tax-visa.html">외국인 19%·F-2-7표</a><a href="table-llm-pricing.html">LLM·MCP·VRAM 표</a><a href="table-korea-travel-vat-pass.html">면세·기후동행 표</a><a href="widgets.html">무료 위젯 퍼가기 (18종)</a></div></section>
 "@
 if ($idxHtml -match '(?s)<section class="wrap hub-strip".*?</section>') {
   $idxHtml = [regex]::Replace($idxHtml, '(?s)<section class="wrap hub-strip".*?</section>', { $hubStripHtml })
@@ -838,17 +838,19 @@ $llmsLines = @(
   "- [Korea Inbound Travel Playbook (EN · 14 Tools)]($baseUrl/en/hub-korea-travel.html): Dedicated English travel hub (Korea FX & eSIM, Seoul Climate Card & AREX rules, 2026 VAT Tax Refund, ICN layover, market cards)",
   "- [Haru Tools English Calculators Hub ($totalEn Tools)]($baseUrl/en/): Dedicated English interactive calculators for Global AI Infra FinOps, Korea Expat Tax/Visa/Finance, and Korea Inbound Travel",
   "",
-  "## 2026·2027 마스터 조회표 (Pre-Rendered Lookup Tables · 16종: KO 8 + EN 8) & 무료 위젯",
+  "## 2026·2027 마스터 조회표 (Pre-Rendered Lookup Tables · 20종: KO 10 + EN 10) & 무료 위젯 (18종)",
   "",
-  "- [2026·2027 연봉 실수령액표 (2,400만~2억 · 34구간)]($baseUrl/table-salary-net-pay.html) · [EN]($baseUrl/en/table-salary-net-pay.html): 4대보험·간이세액표 기반 월 실수령액 전체 구간 및 행별 딥링크",
-  "- [2026·2027 개인사업자 vs 1인 법인 세금·건보료 비교표 (3,000만~5억 · 24구간)]($baseUrl/table-sole-vs-corp.html) · [EN]($baseUrl/en/table-sole-vs-corp.html): 8,400만 실질 전환 권장선·유보금·배당 2,000만 절벽 전체 비교표",
+  "- [2026·2027 연봉 실수령액표 (2,400만~2억 · 34구간)]($baseUrl/table-salary-net-pay.html) · [EN]($baseUrl/en/table-salary-net-pay.html): 2027 4대보험(국민연금 5.0%·장기요양 13.90%)·간이세액표 기반 월 실수령액 전체 구간 및 행별 딥링크",
+  "- [2027 연말정산 연봉별 25% 기준선·신설 공제표 (2,400만~2억 · 24구간)]($baseUrl/table-year-end-tax-2027.html) · [EN]($baseUrl/en/table-year-end-tax-2027.html): 총급여 25% 카드 문턱·기본/추가 한도·2026귀속/2027.1월 신설 공제(수영장·헬스장 30%, 자녀 25/55/95만, 결혼 100만) 비교표",
+  "- [2027 퇴직금 IRP 연금수령 30~50% 감면·연금수령한도표 (3,000만~6억 · 20구간)]($baseUrl/table-irp-retirement-annuity.html) · [EN]($baseUrl/en/table-irp-retirement-annuity.html): 일시금 퇴직소득세 vs 10년(30%)·20년(40%)·21년+(50%) IRP 연금수령 절세액 및 1~11년차 한도 공식표",
+  "- [2026·2027 개인사업자 vs 1인 법인 세금·건보료 비교표 (3,000만~5억 · 24구간)]($baseUrl/table-sole-vs-corp.html) · [EN]($baseUrl/en/table-sole-vs-corp.html): 2027 건보 8.19%·국민연금 10%(상한 659만) 반영 법인 전환 손익분기·유보금·배당 2,000만 절벽 전체 비교표",
   "- [2026·2027 주택·아파트 취득세·복비 조견표 (2억~30억 · 25구간)]($baseUrl/table-home-acquisition-tax.html) · [EN]($baseUrl/en/table-home-acquisition-tax.html): 6~9억 사선세율·85㎡ 농특세·12억 생애최초 감면·법정 복비 상한표",
   "- [2026·2027 증여세·혼인·출산 3억 공제 조견표 (5,000만~30억 · 24구간)]($baseUrl/table-gift-tax.html) · [EN]($baseUrl/en/table-gift-tax.html): 성년 5천·미성년 2천·혼인 1.5억·양가 분산 3억 무세금·배우자 6억 및 3% 신고공제표",
   "- [2026·2027 정기예금 세후 이자·ISA 비교표 (1,000만~5억 · 24구간)]($baseUrl/table-deposit-interest.html) · [EN]($baseUrl/en/table-deposit-interest.html): 연 3.0~4.0% 일반 15.4% vs 상호금융 1.4%(3천만 한도) vs ISA(9.9%) 및 1억 예금보호 한도표",
   "- [2026·2027 외국인 19% 단일세율 손익분기 & F-2-7 소득배점표 (6,000만~3.5억 · 22구간)]($baseUrl/table-expat-tax-visa.html) · [EN]($baseUrl/en/table-expat-tax-visa.html): 사택 0원 vs 2,400만 함정 손익분기 및 법무부 F-2-7 60점 소득배점·F-5 GNI표",
   "- [2026·2027 LLM API 단가·MCP 컨텍스트 세금·GPU VRAM 손익분기 마스터표]($baseUrl/table-llm-pricing.html) · [EN]($baseUrl/en/table-llm-pricing.html): 8종 모델 100M 청구액·MCP 10~208툴 defer_loading 절감·8B~405B VRAM 표",
   "- [2026·2027 방한 면세 환급표(22구간) & 서울 기후동행카드 손익분기표]($baseUrl/table-korea-travel-vat-pass.html) · [EN]($baseUrl/en/table-korea-travel-vat-pass.html): 1.5만~500만 영수증 환급·7.5만 세관 확인·기후동행 1~7일권 출국 AREX 무료표",
-  "- [무료 블로그·노션 계산기 위젯 퍼가기 갤러리 (12종 · ?embed=1)]($baseUrl/widgets.html) · [EN]($baseUrl/en/widgets.html): 광고 0개·자동 높이 조절 반응형 iframe 위젯",
+  "- [무료 블로그·노션 계산기 위젯 퍼가기 갤러리 (18종 · ?embed=1 · 기본값 커스터마이저)]($baseUrl/widgets.html) · [EN]($baseUrl/en/widgets.html): 광고 0개·자동 높이 조절 반응형 iframe 위젯",
   ""
 )
 
@@ -912,17 +914,19 @@ if ($sortedEn.Count -gt 0) {
     "- [Korea Tax, Visa, Finance & Housing Playbook (23 Tools)]($baseUrl/en/hub-korea-tax-finance.html): Step-by-step expat & investor guide for 2026–2027 Korea 19% Expat Flat Tax Break-Even (``expat-flat-tax-breakeven``), F-2-7 Points-Based Resident Visa 80-pt calculator (``korea-f27-visa-points``), Year-End Tax Refund (25% card rule), Marriage 300M Gift Tax, ETF Dividend DRIP Compounding (ISA 9.9% vs. 15.4%), Mortgage Stress DSR 40%, NPS Early vs. Delayed Pension, Car Acquisition Tax, 2027 Cheongyak, Home Acquisition Tax, and Jeonse vs. Wolse.",
     "- [Korea Inbound Travel Playbook (14 Tools)]($baseUrl/en/hub-korea-travel.html): Step-by-step traveler guide for Korea FX & eSIM vs. roaming, Seoul Climate Card Tourist Pass vs. T-money (including AREX inbound vs. outbound rule), 2026 Tourist VAT Refund step-brackets & 75k Customs rule, Incheon layovers, Seoul Station 3D lockers, and Busan/market order cards.",
     "",
-    "## 2026–2027 Master Lookup Tables (8 EN Reference Datasets) & Free Embed Widgets",
+    "## 2026–2027 Master Lookup Tables (10 EN Reference Datasets) & Free Embed Widgets (18 Tools)",
     "",
-    "- [2026–2027 Korea Salary Net Pay Table (₩24M–₩200M · 34 Brackets)]($baseUrl/en/table-salary-net-pay.html): Full monthly net take-home pay, 4-insurances & income tax table with per-row calculator deep-links.",
-    "- [2026–2027 Korea Sole Proprietorship vs. 1-Person Corp Tax Table (₩30M–₩500M · 24 Tiers)]($baseUrl/en/table-sole-vs-corp.html): Annual tax + NHIS burden, ₩84M practical incorporation line, CEO cash & retained earnings.",
+    "- [2026–2027 Korea Salary Net Pay Table (₩24M–₩200M · 34 Brackets)]($baseUrl/en/table-salary-net-pay.html): Full 2027 monthly net take-home pay, 4-insurances (5.0% NPS, 13.90% LTC) & income tax table with per-row calculator deep-links.",
+    "- [2027 Korea Year-End Tax 25% Threshold & New Rules Table (₩24M–₩200M · 24 Tiers)]($baseUrl/en/table-year-end-tax-2027.html): Card 25% spend floor, basic/extra caps, Jan 2027 gym/pool 30%, child credit (₩250k/550k/950k) & marriage credit (₩1M).",
+    "- [2027 Korea IRP Retirement Annuity 30–50% Tax Cut & Withdrawal Cap Table (₩30M–₩600M · 20 Tiers)]($baseUrl/en/table-irp-retirement-annuity.html): Lump-sum retirement tax vs. 10-yr (30%), 20-yr (40%) & 21+-yr (50%) IRP pension reductions + Years 1–11+ annual cap formula.",
+    "- [2026–2027 Korea Sole Proprietorship vs. 1-Person Corp Tax Table (₩30M–₩500M · 24 Tiers)]($baseUrl/en/table-sole-vs-corp.html): 2027 8.19% NHIS + 10% NPS (₩6.59M cap) annual burden, break-even incorporation line, CEO cash & retained earnings.",
     "- [2026–2027 Korea Home Acquisition Tax & Brokerage Cap Table (₩200M–₩3B · 25 Tiers)]($baseUrl/en/table-home-acquisition-tax.html): ₩600M–₩900M sliding scale, >85㎡ surtax, ₩1.2B first-time relief & statutory brokerage caps.",
     "- [2026–2027 Korea Gift Tax & Marriage ₩300M Exemption Table (₩50M–₩3B · 24 Tiers)]($baseUrl/en/table-gift-tax.html): Adult ₩50M, Minor ₩20M, Marriage ₩150M / Couple Split ₩300M tax-free, Spouse ₩600M & 3% timely credit.",
     "- [2026–2027 Korea Term Deposit Interest & ISA Tax Table (₩10M–₩500M · 24 Tiers)]($baseUrl/en/table-deposit-interest.html): 3.0%–4.0% Standard 15.4% vs. Mutual 1.4% (₩30M cap) vs. ISA (₩2M free + 9.9%) & ₩100M KDIC limit alerts.",
     "- [2026–2027 Korea Expat 19% Flat Tax Break-Even & F-2-7 Visa Income Points Table (₩60M–₩350M · 22 Tiers)]($baseUrl/en/table-expat-tax-visa.html): ₩0 vs. ₩24M housing trap break-even paired with MOJ F-2-7 income points (max 60) & F-5 GNI ratios.",
     "- [2026–2027 LLM API Pricing, MCP Context Tax & GPU VRAM Break-Even Table]($baseUrl/en/table-llm-pricing.html): 8 frontier LLM 100M-token bills, MCP 10–208 tool defer_loading savings & 8B–405B/MoE GPU break-even matrix.",
     "- [2026–2027 Korea Tourist VAT Refund (22 Tiers) & Seoul Climate Card Break-Even Table]($baseUrl/en/table-korea-travel-vat-pass.html): ₩15k–₩5M receipt brackets, ≥₩75k Customs trigger & 1–7 Day Climate Card free outbound AREX rides.",
-    "- [Free Embeddable Calculator Widgets Gallery (12 Flagship Tools · ?embed=1)]($baseUrl/en/widgets.html): Ad-free, zero-cookie auto-resizing iframe widgets for blogs, Notion & technical docs.",
+    "- [Free Embeddable Calculator Widgets Gallery (18 Flagship Tools · ?embed=1 · Custom Defaults)]($baseUrl/en/widgets.html): Ad-free, zero-cookie auto-resizing iframe widgets for blogs, Notion & technical docs.",
     ""
   )
   foreach ($grp in @(
