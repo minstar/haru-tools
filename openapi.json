@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
          "title": "Haru Tools (하루도구) Deep-Link Handoff & Static JSON API",
-         "description": "서버 비용 없는 정적 URL 쿼리 기반 계산기·시뮬레이터(138 KO + 55 EN + 7 Bilingual Playbooks + 16 Master Lookup Tables) 및 /api/v1/* JSON 규격입니다. AI 에이전트가 사용자의 조건에 맞는 실행 링크(&compare=1#tool)를 조합할 때 참조합니다.",
-         "version": "2.0.0"
+         "description": "서버 비용 없는 정적 URL 쿼리 기반 계산기·시뮬레이터(142 KO + 59 EN + 7 Bilingual Playbooks + 16 Master Lookup Tables) 및 /api/v1/* JSON 규격입니다. AI 에이전트가 사용자의 조건에 맞는 실행 링크(&compare=1#tool)를 조합할 때 참조합니다.",
+         "version": "2.1.0"
        },
   "servers": [
           {
@@ -19,7 +19,7 @@
          "/": {
               "get": {
                     "operationId": "searchHaruToolsDirectory",
-                    "summary": "하루도구 전체 계산기·시뮬레이터 디렉터리 검색 (138 KO / 55 EN)",
+                    "summary": "하루도구 전체 계산기·시뮬레이터 디렉터리 검색 (142 KO / 59 EN)",
                     "parameters": [
                               {
                                 "name": "q",
@@ -48,7 +48,7 @@
          "/api/v1/index.json": {
                        "get": {
                              "operationId": "getHaruToolsCatalogIndex",
-                             "summary": "Retrieve full machine-readable catalog of 138 Korean and 55 English calculators",
+                             "summary": "Retrieve full machine-readable catalog of 142 Korean and 59 English calculators",
                              "responses": {
                                       "200": {
                                             "description": "JSON catalog with parameter keys, sample deep-links, and baseline summaries"
@@ -12716,6 +12716,404 @@
                                              }
                                        }
                               }
-                        }
+                        },
+         "/home-buying-allinone.html": {
+                           "get": {
+                                 "operationId": "open_home_buying_allinone",
+                                 "summary": "내집마련 원스톱 통합 보드 · 원스톱 보드 · DSR 40% + 취득세 + 복비 + 최대 집값",
+                                 "description": "보유 현금과 연소득을 한 번만 입력하면 2026·2027 스트레스 DSR 40% 최대 대출한도, 6~9억 사선세율 취득세·생애최초 200만 감면, 법정 중개보수, 잔금일 총 필요현금, 월 원리금 상환액과 실제 매수 가능한 최대 아파트 가격을 한 화면에서 동시 계산합니다. — 사용자 조건이 미리 채워진 인터랙티브 시뮬레이터 링크를 생성합니다.",
+                                 "parameters": [
+                                          {
+                                            "name": "available_cash",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "보유 가용 현금·전세보증금 (원)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "300000000"
+                                                  }
+                                          },
+                                          {
+                                            "name": "annual_income",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "부부 합산 세전 연소득 (원)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "95000000"
+                                                  }
+                                          },
+                                          {
+                                            "name": "target_home_price",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "검토 중인 매수 희망 주택가격 (원)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "850000000"
+                                                  }
+                                          },
+                                          {
+                                            "name": "loan_rate_pct",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "예상 주담대 금리 (%)",
+                                            "schema": {
+                                                    "type": "number",
+                                                    "default": "4.1"
+                                                  }
+                                          },
+                                          {
+                                            "name": "loan_years",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "대출 만기 [선택: 30=30년 원리금균등, 40=40년 원리금균등, 20=20년 원리금균등]",
+                                            "schema": {
+                                                    "type": "string",
+                                                    "default": "30"
+                                                  }
+                                          },
+                                          {
+                                            "name": "stress_dsr_mode",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "스트레스 DSR · LTV 규제 트랙 [선택: 1.5=수도권 스트레스 DSR 3단계 (+1.5%p 가산 · LTV 70%), 0.75=비수도권·혼합형 스트레스 DSR (+0.75%p · LTV 70%), 0=정책대출·신생아특례·생애최초 (스트레스 0%p · LTV 80%)]",
+                                            "schema": {
+                                                    "type": "string",
+                                                    "default": "1.5"
+                                                  }
+                                          },
+                                          {
+                                            "name": "first_time_buyer",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "생애최초 감면 · 전용면적 구분 (1주택 취득) [선택: 1=생애최초 1주택 · 전용 85㎡ 이하 (12억 이하 취득세 최대 220만 감면), 0=일반 1주택 · 전용 85㎡ 이하 (농특세 비과세), 2=일반 1주택 · 전용 85㎡ 초과 (농특세 +0.2% 가산)]",
+                                            "schema": {
+                                                    "type": "string",
+                                                    "default": "1"
+                                                  }
+                                          },
+                                          {
+                                            "name": "compare",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "1 입력 시 기본 예시와 변경 폭 자동 비교",
+                                            "schema": {
+                                                    "type": "integer",
+                                                    "enum": [
+                                                          0,
+                                                          1
+                                                        ]
+                                                  }
+                                          }
+                                        ],
+                                 "responses": {
+                                          "200": {
+                                                "description": "전달된 조건으로 즉시 계산된 인터랙티브 웹 도구 화면"
+                                              }
+                                        }
+                               }
+                         },
+         "/job-offer-allinone.html": {
+                          "get": {
+                                "operationId": "open_job_offer_allinone",
+                                "summary": "이직·연봉협상 원스톱 보드 · 원스톱 보드 · 실수령 순증 + 13분할 함정 + DSR 상승분",
+                                "description": "현 직장 연봉과 이직 오퍼(기본급+성과급+비과세 식대+퇴직금 포함 여부)를 한 번만 입력하면 월 실수령액 순증가분, 인상분 한계 공제율, 퇴직금 가치 포함 연간 세후 총보상, 주담대 스트레스 DSR 40% 추가 대출 여력을 한 화면에서 비교합니다. — 사용자 조건이 미리 채워진 인터랙티브 시뮬레이터 링크를 생성합니다.",
+                                "parameters": [
+                                         {
+                                           "name": "current_salary",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "현 직장 계약 연봉 (퇴직금 별도) (원)",
+                                           "schema": {
+                                                   "type": "number",
+                                                   "default": "58000000"
+                                                 }
+                                         },
+                                         {
+                                           "name": "offer_salary",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "이직 오퍼 기본 연봉 (원)",
+                                           "schema": {
+                                                   "type": "number",
+                                                   "default": "72000000"
+                                                 }
+                                         },
+                                         {
+                                           "name": "offer_bonus_yr",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "오퍼 연간 확정 성과급·사이닝 연환산 (원)",
+                                           "schema": {
+                                                   "type": "number",
+                                                   "default": "5000000"
+                                                 }
+                                         },
+                                         {
+                                           "name": "nontax_monthly",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "월 비과세 식대·자가운전보조금 (원)",
+                                           "schema": {
+                                                   "type": "number",
+                                                   "default": "200000"
+                                                 }
+                                         },
+                                         {
+                                           "name": "dependents",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "본인 포함 공제 대상 가족 수 (명)",
+                                           "schema": {
+                                                   "type": "number",
+                                                   "default": "1"
+                                                 }
+                                         },
+                                         {
+                                           "name": "sev_mode",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "오퍼 퇴직금 계약 방식 [선택: 0=퇴직금 별도 (표준 12개월 분할 · 연 1/12 퇴직금 별도 적립), 1=퇴직금 포함 계약 (13개월 분할 · 실제 기본급 7.7% 축소 주의)]",
+                                           "schema": {
+                                                   "type": "string",
+                                                   "default": "0"
+                                                 }
+                                         },
+                                         {
+                                           "name": "commute_extra_mo",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "이직 시 추가 월 통근·식비 증감 (원)",
+                                           "schema": {
+                                                   "type": "number",
+                                                   "default": "50000"
+                                                 }
+                                         },
+                                         {
+                                           "name": "compare",
+                                           "in": "query",
+                                           "required": false,
+                                           "description": "1 입력 시 기본 예시와 변경 폭 자동 비교",
+                                           "schema": {
+                                                   "type": "integer",
+                                                   "enum": [
+                                                         0,
+                                                         1
+                                                       ]
+                                                 }
+                                         }
+                                       ],
+                                "responses": {
+                                         "200": {
+                                               "description": "전달된 조건으로 즉시 계산된 인터랙티브 웹 도구 화면"
+                                             }
+                                       }
+                              }
+                        },
+         "/korea-trip-allinone.html": {
+                          "get": {
+                                "operationId": "open_korea_trip_allinone",
+                                "summary": "방한 여행 원스톱 절약 보드 · 원스톱 보드 · 환전+eSIM + 기후동행 + 부가세 환급",
+                                "description": "방한 체류 일수, 동행 인원, 쇼핑·현금 예산, 하루 지하철 탑승 횟수만 입력하면 공항 환전·로밍 대비 명동/트래블카드+eSIM 절약액, 서울 기후동행카드 관광권 vs 티머니(출국 AREX 무료 규정), 외국인 부가세 면세 환급 구간표와 세관 확인 기준을 한 번에 계산합니다. — 사용자 조건이 미리 채워진 인터랙티브 시뮬레이터 링크를 생성합니다.",
+                                "parameters": [
+                                          {
+                                            "name": "trip_days",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "한국 체류 일정 [선택: 2=2일 (2일권 8,000원), 3=3일 (3일권 10,000원), 5=5일 (5일권 15,000원), 7=7일 (7일권 20,000원), 10=10일 (7일+3일권 30,000원)]",
+                                            "schema": {
+                                                   "type": "string",
+                                                   "default": "5"
+                                                 }
+                                          },
+                                          {
+                                            "name": "travelers",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "동행 인원수 (명)",
+                                            "schema": {
+                                                   "type": "number",
+                                                   "default": "2"
+                                                 }
+                                          },
+                                          {
+                                            "name": "shopping_per_person_krw",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "1인당 면세·올리브영·백화점 쇼핑 예산 (원)",
+                                            "schema": {
+                                                   "type": "number",
+                                                   "default": "450000"
+                                                 }
+                                          },
+                                          {
+                                            "name": "cash_spend_per_person_krw",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "1인당 시장·식당·환전 예산 (원)",
+                                            "schema": {
+                                                   "type": "number",
+                                                   "default": "350000"
+                                                 }
+                                          },
+                                          {
+                                            "name": "daily_transit_rides",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "하루 평균 서울 지하철·버스 탑승 횟수 (회)",
+                                            "schema": {
+                                                   "type": "number",
+                                                   "default": "4"
+                                                 }
+                                          },
+                                          {
+                                            "name": "fx_usd_rate",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "기준 환율 (USD/KRW) (원/USD)",
+                                            "schema": {
+                                                   "type": "number",
+                                                   "default": "1380"
+                                                 }
+                                          },
+                                          {
+                                            "name": "icn_arex_plan",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "인천공항철도(AREX 일반열차) 이용 계획 [선택: 2=입국 티머니(4,450원) + 출국 기후동행 무료 하차, 1=출국 서울→인천공항만 이용 (기후동행 0원 무료), 0=공항 리무진버스·택시 별도 이용]",
+                                            "schema": {
+                                                   "type": "string",
+                                                   "default": "2"
+                                                 }
+                                          },
+                                          {
+                                            "name": "compare",
+                                            "in": "query",
+                                            "required": false,
+                                            "description": "1 입력 시 기본 예시와 변경 폭 자동 비교",
+                                            "schema": {
+                                                   "type": "integer",
+                                                   "enum": [
+                                                          0,
+                                                          1
+                                                        ]
+                                                 }
+                                          }
+                                        ],
+                                "responses": {
+                                         "200": {
+                                               "description": "전달된 조건으로 즉시 계산된 인터랙티브 웹 도구 화면"
+                                             }
+                                       }
+                              }
+                        },
+         "/ai-agent-finops-allinone.html": {
+                             "get": {
+                                   "operationId": "open_ai_agent_finops_allinone",
+                                   "summary": "AI 에이전트 FinOps 원스톱 감사 · 원스톱 보드 · MCP + 과잉반추 + 캐싱 + H100 손익분기",
+                                   "description": "월간 에이전트 세션, 유효·과잉반추 턴 수, MCP 툴 스키마 개수, 모델 티어, 캐시 적중률을 한 번만 입력하면 최적화 전 O(N²) 누적 청구액부터 ① MCP 동적 로딩(defer_loading) ② 과잉반추 조기종료 ③ 프롬프트 캐싱 3단 절감 폭포수와 H100 GPU 셀프호스팅 손익분기를 한 화면에서 감사합니다. — 사용자 조건이 미리 채워진 인터랙티브 시뮬레이터 링크를 생성합니다.",
+                                   "parameters": [
+                                            {
+                                              "name": "monthly_sessions",
+                                              "in": "query",
+                                              "required": false,
+                                              "description": "월간 에이전트 실행 세션 수 (회)",
+                                              "schema": {
+                                                      "type": "number",
+                                                      "default": "25000"
+                                                    }
+                                            },
+                                            {
+                                              "name": "core_turns",
+                                              "in": "query",
+                                              "required": false,
+                                              "description": "세션당 핵심 추론·도구 턴 수 (턴)",
+                                              "schema": {
+                                                      "type": "number",
+                                                      "default": "6"
+                                                    }
+                                            },
+                                            {
+                                              "name": "waste_turns",
+                                              "in": "query",
+                                              "required": false,
+                                              "description": "확정 후 과잉반추 중복 턴 수 (턴)",
+                                              "schema": {
+                                                      "type": "number",
+                                                      "default": "2"
+                                                    }
+                                            },
+                                            {
+                                              "name": "mcp_tools_loaded",
+                                              "in": "query",
+                                              "required": false,
+                                              "description": "전체 주입 MCP 툴 스키마 개수 (개)",
+                                              "schema": {
+                                                      "type": "number",
+                                                      "default": "60"
+                                                    }
+                                            },
+                                            {
+                                              "name": "obs_tokens_turn",
+                                              "in": "query",
+                                              "required": false,
+                                              "description": "턴당 신규 관찰·출력 토큰 (토큰)",
+                                              "schema": {
+                                                      "type": "number",
+                                                      "default": "1400"
+                                                    }
+                                            },
+                                            {
+                                              "name": "cache_hit_pct",
+                                              "in": "query",
+                                              "required": false,
+                                              "description": "프롬프트 프리픽스 캐시 적중률 (%)",
+                                              "schema": {
+                                                      "type": "number",
+                                                      "default": "65"
+                                                    }
+                                            },
+                                            {
+                                              "name": "search_calls_session",
+                                              "in": "query",
+                                              "required": false,
+                                              "description": "세션당 외부 웹 검색 API 호출 (회)",
+                                              "schema": {
+                                                      "type": "number",
+                                                      "default": "2"
+                                                    }
+                                            },
+                                            {
+                                              "name": "model_tier",
+                                              "in": "query",
+                                              "required": false,
+                                              "description": "베이스 LLM 단가 · 캐시 티어 [선택: 0=Claude Sonnet 4 ($3.0 / $15.0 · 캐시 90% 할인), 1=GPT-4.1 ($2.0 / $8.0 · 캐시 75% 할인), 2=Gemini 2.5 Pro ($1.25 / $10.0 · 캐시 75% 할인), 3=DeepSeek-V3 / Flash ($0.27 / $1.10 · 캐시 74%)]",
+                                              "schema": {
+                                                      "type": "string",
+                                                      "default": "0"
+                                                    }
+                                            },
+                                            {
+                                              "name": "compare",
+                                              "in": "query",
+                                              "required": false,
+                                              "description": "1 입력 시 기본 예시와 변경 폭 자동 비교",
+                                              "schema": {
+                                                      "type": "integer",
+                                                      "enum": [
+                                                            0,
+                                                            1
+                                                          ]
+                                                    }
+                                            }
+                                          ],
+                                   "responses": {
+                                            "200": {
+                                                  "description": "전달된 조건으로 즉시 계산된 인터랙티브 웹 도구 화면"
+                                                }
+                                          }
+                                 }
+                           }
        }
 }

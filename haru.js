@@ -405,7 +405,7 @@ if($('#cards')){
      }else{
        left.append(
          make('span',isEn?'DIRECT CATEGORY SPONSORSHIP · MEDIA KIT':'카테고리 스폰서 배너 · 실시간 미디어킷','sp-tag'),
-         make('strong',isEn?'Reach high-intent users & AI-referred sessions across 193 interactive calculators, 7 playbooks & 16 master tables':'193개 인터랙티브 계산기 · 7대 플레이북 · 16종 마스터 조회표의 고관여 사용자에게 도달하세요'),
+         make('strong',isEn?'Reach high-intent users & AI-referred sessions across 201 interactive calculators, 7 playbooks & 16 master tables':'201개 인터랙티브 계산기 · 7대 플레이북 · 16종 마스터 조회표의 고관여 사용자에게 도달하세요'),
          make('span',isEn?'Zero-cookie contextual sponsorship · Live verified traffic & AI agent telemetry':'쿠키 무사용 문맥 광고 · 실시간 검증된 에이전트·방문자 DB 지표를 투명하게 공개합니다')
        );
        btn.textContent=isEn?'Advertise · Live Media Kit →':'광고·스폰서 미디어킷 →';
@@ -423,4 +423,199 @@ if($('#cards')){
      spTarget.before(box);
    }
  }
+})();
+
+/* v2.1.0 Global Command Palette (Ctrl+K / ⌘K) & Offline PWA Support across Directories, Playbooks & Lookup Tables */
+(function initDirectoryPaletteAndPwa(){
+ const isEn=(document.documentElement.lang||'ko').toLowerCase().startsWith('en');
+ const isSubEn=/\/en\//i.test(location.pathname);
+ const relPrefix=isSubEn?'../':'';
+ let deferredPwa=null,cmdCatalog=null,dlg=null,inp=null,body=null,activeIdx=0,flatLinks=[];
+
+ const canSw=location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+ if(canSw && 'serviceWorker' in navigator){
+   window.addEventListener('load',()=>{navigator.serviceWorker.register(relPrefix+'sw.js').catch(()=>{});},{once:true});
+ }
+ const navTools=$('header nav.tools');
+ let headerPwaBtn=null;
+ if(navTools && !$('#cmdOpen')){
+   const cmdBtn=make('button','','cmd-pill');
+   cmdBtn.type='button';cmdBtn.id='cmdOpen';
+   cmdBtn.setAttribute('aria-label',isEn?'Search all tools (Ctrl+K)':'전체 도구 검색 (Ctrl+K)');
+   cmdBtn.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>'+(isEn?'Search':'검색')+'</span><kbd>⌘K</kbd>';
+   cmdBtn.onclick=()=>openPalette();
+   headerPwaBtn=make('button','','pwa-install-btn');
+   headerPwaBtn.id='dirPwaBtn';headerPwaBtn.type='button';headerPwaBtn.hidden=true;
+   headerPwaBtn.innerHTML='📲 <span>'+(isEn?'Install App':'앱 설치')+'</span>';
+   headerPwaBtn.onclick=async()=>{
+     if(!deferredPwa)return;
+     deferredPwa.prompt();
+     try{await deferredPwa.userChoice;}catch{}
+     deferredPwa=null;headerPwaBtn.hidden=true;
+     const cb=$('#cmdPwaBtn');if(cb)cb.hidden=true;
+   };
+   navTools.prepend(cmdBtn,headerPwaBtn);
+ }
+ window.addEventListener('beforeinstallprompt',e=>{
+   e.preventDefault();deferredPwa=e;
+   if(headerPwaBtn)headerPwaBtn.hidden=false;
+   const cb=$('#cmdPwaBtn');if(cb)cb.hidden=false;
+ });
+
+ const resolveHref=(slug,isEnItem)=>{
+   const clean=String(slug||'').replace(/^en\//,'');
+   if(isSubEn)return isEnItem?(clean+'.html'):('../'+clean+'.html');
+   return isEnItem?('en/'+clean+'.html'):(clean+'.html');
+ };
+ const loadCatalog=async()=>{
+   if(cmdCatalog)return cmdCatalog;
+   try{
+     const cached=sessionStorage.getItem('haru.cmd_idx_v21');
+     if(cached){cmdCatalog=JSON.parse(cached);return cmdCatalog;}
+   }catch{}
+   try{
+     const res=await fetch(relPrefix+'api/v1/index.json');
+     if(res.ok){
+       cmdCatalog=await res.json();
+       try{sessionStorage.setItem('haru.cmd_idx_v21',JSON.stringify(cmdCatalog));}catch{}
+       return cmdCatalog;
+     }
+   }catch{}
+   return null;
+ };
+ const setHighlight=idx=>{
+   if(!flatLinks.length)return;
+   activeIdx=(idx+flatLinks.length)%flatLinks.length;
+   flatLinks.forEach((a,i)=>{
+     a.setAttribute('aria-selected',String(i===activeIdx));
+     if(i===activeIdx)a.scrollIntoView({block:'nearest'});
+   });
+ };
+ const renderList=(q='')=>{
+   if(!body)return;
+   body.replaceChildren();flatLinks=[];activeIdx=0;
+   const d=cmdCatalog;
+   const norm=s=>String(s||'').toLowerCase().normalize('NFC').replace(/\s+/g,'');
+   const tokens=String(q||'').trim().split(/\s+/).filter(Boolean).map(norm);
+   const addGroup=(title,items)=>{
+     if(!items.length)return;
+     const grp=make('div','','cmd-group');
+     grp.append(make('div',title,'cmd-group-title'));
+     items.forEach(it=>{
+       const a=make('a','','cmd-item');a.href=it.href;a.setAttribute('role','option');
+       const main=make('div','','cmd-item-main');
+       main.append(make('strong',it.title));
+       if(it.sub)main.append(make('small',it.sub));
+       a.append(main,make('span',it.badge||'','cmd-badge'+(it.isBoard?' is-board':'')));
+       a.onmouseenter=()=>setHighlight(flatLinks.indexOf(a));
+       grp.append(a);flatLinks.push(a);
+     });
+     body.append(grp);
+   };
+   if(!tokens.length){
+     let rec=[];try{rec=JSON.parse(get('recent_tools','[]'))||[];}catch{rec=[];}
+     if(Array.isArray(rec)&&rec.length){
+       addGroup(isEn?'Recently Used':'최근 사용한 도구',rec.slice(0,5).map(r=>({
+         title:r.title,sub:r.slug,href:resolveHref(r.slug,isSubEn&&r.lang==='en'),badge:isEn?'Recent':'최근'
+       })));
+     }
+     if(d){
+       const pool=isEn?(d.english_calculators||[]):(d.korean_calculators||[]);
+       const savedIds=new Set(get('saved').split(',').filter(Boolean));
+       const savedItems=pool.filter(t=>savedIds.has(String(t.id))).slice(0,6).map(t=>({
+         title:t.short_name||t.title,sub:t.question||t.title,href:resolveHref(t.slug,isEn),badge:isEn?'Saved':'저장됨'
+       }));
+       if(savedItems.length)addGroup(isEn?'Saved Tools':'저장한 도구',savedItems);
+       const oneStopSlugs=['home-buying-allinone','job-offer-allinone','korea-trip-allinone','ai-agent-finops-allinone'];
+       const featured=pool.filter(t=>oneStopSlugs.includes(t.slug)).map(t=>({
+         title:t.short_name||t.title,sub:t.question||t.title,href:resolveHref(t.slug,isEn),badge:isEn?'All-in-One':'원스톱 보드',isBoard:true
+       }));
+       const tbls=(d.master_tables||[]).filter(tb=>isEn?tb.lang==='en':tb.lang==='ko').slice(0,4).map(tb=>({
+         title:tb.title.split('·')[0].trim(),sub:tb.description,href:resolveHref(tb.slug,tb.lang==='en'),badge:isEn?'Master Table':'조견표'
+       }));
+       addGroup(isEn?'One-Stop Boards & Master Tables':'원스톱 통합 보드 · 마스터 조회표',[...featured,...tbls]);
+     }
+     if(!flatLinks.length)body.append(make('p',isEn?'No matching calculators found.':'일치하는 도구가 없습니다.','cmd-empty'));
+     else setHighlight(0);
+     return;
+   }
+   if(!d){body.append(make('p',isEn?'Loading catalog...':'도구 목록을 불러오는 중...','cmd-empty'));return;}
+   const entries=[],seen=new Set();
+   const prim=isEn?(d.english_calculators||[]):(d.korean_calculators||[]);
+   const sec=isEn?(d.korean_calculators||[]):(d.english_calculators||[]);
+   const pushEntry=(item)=>{
+     const hay=norm([item.title,item.sub,item.slug,item.badge,item.extra].join(' '));
+     if(tokens.every(tk=>hay.includes(tk)))entries.push(item);
+   };
+   prim.forEach(t=>{
+     seen.add(t.slug);
+     const isBoard=/allinone$/.test(t.slug);
+     pushEntry({title:t.short_name||t.title,sub:t.question||t.title,slug:t.slug,href:resolveHref(t.slug,isEn),badge:isBoard?(isEn?'All-in-One':'원스톱'):t.category,isBoard,extra:(t.parameters||[]).join(' ')});
+   });
+   (d.master_tables||[]).filter(tb=>isEn?tb.lang==='en':tb.lang==='ko').forEach(tb=>{
+     pushEntry({title:tb.title.split('·')[0].trim(),sub:tb.description,slug:tb.slug,href:resolveHref(tb.slug,tb.lang==='en'),badge:isEn?'Table':'조견표',extra:tb.category});
+   });
+   (d.topic_hubs||[]).filter(h=>h.slug!=='en'&&(isEn?h.lang==='en':h.lang!=='en')).forEach(h=>{
+     pushEntry({title:h.title.split('·')[0].trim(),sub:h.description,slug:h.slug,href:resolveHref(h.slug,h.lang==='en'),badge:isEn?'Playbook':'플레이북',extra:h.category});
+   });
+   sec.forEach(t=>{
+     if(seen.has(t.slug))return;
+     pushEntry({title:t.short_name||t.title,sub:t.question||t.title,slug:t.slug,href:resolveHref(t.slug,!isEn),badge:isEn?'KO':'EN',extra:t.category});
+   });
+   if(entries.length)addGroup((isEn?'Search Results':'검색 결과')+' ('+entries.length+')',entries.slice(0,24));
+   else body.append(make('p',isEn?'No matching calculators or tables found.':'일치하는 계산기나 조견표가 없습니다.','cmd-empty'));
+   if(flatLinks.length)setHighlight(0);
+ };
+ const ensureDialog=()=>{
+   if(dlg)return;
+   dlg=document.createElement('dialog');dlg.id='haruCmdModal';dlg.className='haru-cmd';
+   dlg.setAttribute('aria-label',isEn?'Search calculators':'도구 검색');
+   const hd=make('div','','cmd-head');
+   hd.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+   inp=document.createElement('input');
+   inp.type='search';inp.autocomplete='off';
+   inp.placeholder=isEn?'Search 201 calculators, 16 tables, playbooks... (ESC to close)':'201개 계산기·16개 조견표·플레이북 즉시 검색... (ESC 닫기)';
+   const cls=make('button','ESC','cmd-close');cls.type='button';cls.onclick=()=>dlg.close();
+   hd.append(inp,cls);
+   body=make('div','','cmd-body');body.setAttribute('role','listbox');
+   const ft=make('div','','cmd-foot');
+   const keys=make('div','','cmd-keys');
+   keys.innerHTML='<kbd>↑</kbd><kbd>↓</kbd> '+(isEn?'Move':'이동')+' · <kbd>Enter</kbd> '+(isEn?'Open':'열기')+' · <kbd>ESC</kbd> '+(isEn?'Close':'닫기');
+   const pwaBtn=make('button','','pwa-install-btn');
+   pwaBtn.id='cmdPwaBtn';pwaBtn.type='button';pwaBtn.hidden=!deferredPwa;
+   pwaBtn.innerHTML='📲 <span>'+(isEn?'Install App (Offline)':'앱 설치 (오프라인)')+'</span>';
+   pwaBtn.onclick=async()=>{
+     if(!deferredPwa)return;
+     deferredPwa.prompt();
+     try{await deferredPwa.userChoice;}catch{}
+     deferredPwa=null;pwaBtn.hidden=true;if(headerPwaBtn)headerPwaBtn.hidden=true;
+   };
+   ft.append(keys,pwaBtn);
+   dlg.append(hd,body,ft);
+   document.body.append(dlg);
+   dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+   inp.addEventListener('input',()=>renderList(inp.value));
+   inp.addEventListener('keydown',e=>{
+     if(e.key==='ArrowDown'){e.preventDefault();setHighlight(activeIdx+1);}
+     else if(e.key==='ArrowUp'){e.preventDefault();setHighlight(activeIdx-1);}
+     else if(e.key==='Enter'&&flatLinks[activeIdx]){e.preventDefault();location.href=flatLinks[activeIdx].href;}
+   });
+ };
+ const openPalette=async()=>{
+   ensureDialog();
+   if(!dlg.open)dlg.showModal();
+   inp.value='';renderList('');inp.focus();
+   if(!cmdCatalog){await loadCatalog();if(dlg.open)renderList(inp.value);}
+ };
+ window.addEventListener('keydown',e=>{
+   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();dlg&&dlg.open?dlg.close():openPalette();return;}
+   if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+     const tag=(document.activeElement?.tagName||'').toUpperCase();
+     if(tag!=='INPUT'&&tag!=='TEXTAREA'&&tag!=='SELECT'&&!document.activeElement?.isContentEditable){
+       e.preventDefault();
+       if($('#finder')){$('#finder').focus();$('#finder').select();}
+       else openPalette();
+     }
+   }
+ });
 })();

@@ -6,7 +6,7 @@
  * built-in Node.js modules (node:fs, node:path, node:readline, node:url).
  *
  * Data sources:
- *   - ../tools.json          (135 KO + 52 EN = 187 interactive calculator schemas + 7 bilingual Playbook Hubs)
+ *   - ../tools.json          (142 KO + 59 EN = 201 interactive calculator schemas + 7 bilingual Playbook Hubs)
  *   - ../data/benchmarks.json (Verified December 2026 statutory & FinOps benchmarks)
  *   - ../site.config.json    (Base URL & custom domain resolution)
  *   - Remote HTTPS fallback via HARU_BASE_URL or site.config.json baseUrl
@@ -18,7 +18,7 @@ import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
 
 const SERVER_NAME = 'haru-tools-mcp';
-const SERVER_VERSION = '2.0.0';
+const SERVER_VERSION = '2.1.0';
 const DEFAULT_BASE_URL = 'https://minstar.github.io/haru-tools';
 const SUPPORTED_PROTOCOLS = ['2024-11-05', '2025-03-26', '2025-06-18'];
 
@@ -758,7 +758,7 @@ const TOOL_DEFINITIONS = [
   {
     name: 'search_calculators',
     description:
-      'Search Haru Tools (하루도구) interactive calculators (138 Korean + 55 English = 193 tools + 7 bilingual Playbook Hubs + 16 Master Lookup Tables covering Global AI Infra FinOps [MCP tool schema context bloat vs defer_loading, LLM VRAM self-hosting, RL GRPO post-training, agent over-reflection waste, Realtime Voice/Reasoning], Korea Customs Import Duty $150/$200, Sole Prop vs 1-Person Corp, Expat 19% Flat Tax & F-2-7 Visa Points, Korean Tax/Year-End Refund/Gift Tax/ETF Dividend Compounding/Mortgage DSR, Cheongyak/housing, retirement & NHIS, NPS pension, car tax, finance/100M deposit protection, payroll/minimum wage/parental leave, and South Korea inbound travel) by keyword, topic, or language. Returns matching slugs, parameter schemas, baseline results, and URL deep-link templates (&compare=1#tool).',
+      'Search Haru Tools (하루도구) interactive calculators (142 Korean + 59 English = 201 tools + 7 bilingual Playbook Hubs + 16 Master Lookup Tables covering 4 Bilingual One-Stop Integrated Simulation Boards [Home-Buying All-in-One, Job Offer & Raise All-in-One, Korea Trip Savings All-in-One, AI Agent FinOps All-in-One], Global AI Infra FinOps [MCP tool schema context bloat vs defer_loading, LLM VRAM self-hosting, RL GRPO post-training, agent over-reflection waste, Realtime Voice/Reasoning], Korea Customs Import Duty $150/$200, Sole Prop vs 1-Person Corp, Expat 19% Flat Tax & F-2-7 Visa Points, Korean Tax/Year-End Refund/Gift Tax/ETF Dividend Compounding/Mortgage DSR, Cheongyak/housing, retirement & NHIS, NPS pension, car tax, finance/100M deposit protection, payroll/minimum wage/parental leave, and South Korea inbound travel) by keyword, topic, or language. Returns matching slugs, parameter schemas, baseline results, and URL deep-link templates (&compare=1#tool).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -896,7 +896,7 @@ const RESOURCE_DEFINITIONS = [
   {
     uri: 'haru://llms/ko',
     name: 'Haru Tools Korean Full Directory Index (llms.txt)',
-    description: 'Korean 138-calculator directory index and parameter list across 13 topics + 7 bilingual Playbook Hubs + 16 Master Lookup Tables.',
+    description: 'Korean 142-calculator directory index and parameter list across 13 topics + 7 bilingual Playbook Hubs + 16 Master Lookup Tables.',
     mimeType: 'text/plain'
   }
 ];

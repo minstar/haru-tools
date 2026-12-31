@@ -17,6 +17,8 @@
           "topic_hub_url": "https://minstar.github.io/haru-tools/hub-finance-tax.html",
           "en_hub_url": "https://minstar.github.io/haru-tools/en/hub-korea-tax-finance.html",
           "deeplink_templates": {
+                        "job-offer-allinone": "https://minstar.github.io/haru-tools/job-offer-allinone.html?current_salary={current_salary}&offer_salary={offer_salary}&offer_bonus_yr={offer_bonus_yr}&nontax_monthly={nontax_monthly}&dependents={dependents}&sev_mode={sev_mode}&commute_extra_mo={commute_extra_mo}&compare=1#tool",
+                        "job-offer-allinone_en": "https://minstar.github.io/haru-tools/en/job-offer-allinone.html?current_salary={current_salary}&offer_salary={offer_salary}&offer_bonus_yr={offer_bonus_yr}&nontax_monthly={nontax_monthly}&dependents={dependents}&sev_mode={sev_mode}&commute_extra_mo={commute_extra_mo}&compare=1#tool",
                         "sole-vs-corp-tax": "https://minstar.github.io/haru-tools/sole-vs-corp-tax.html?annual_net_profit={annual_net_profit}&ceo_salary_yr={ceo_salary_yr}&dividend_payout_pct={dividend_payout_pct}&personal_deduction_krw={personal_deduction_krw}&corp_cpa_fee_yr={corp_cpa_fee_yr}&biz_tax_credit_pct={biz_tax_credit_pct}&sole_nhis_mode={sole_nhis_mode}&compare=1#tool",
                         "sole-vs-corp-tax_en": "https://minstar.github.io/haru-tools/en/sole-vs-corp-tax.html?annual_net_profit={annual_net_profit}&ceo_salary_yr={ceo_salary_yr}&dividend_payout_pct={dividend_payout_pct}&personal_deduction_krw={personal_deduction_krw}&corp_cpa_fee_yr={corp_cpa_fee_yr}&biz_tax_credit_pct={biz_tax_credit_pct}&sole_nhis_mode={sole_nhis_mode}&compare=1#tool",
                         "expat-flat-tax-breakeven": "https://minstar.github.io/haru-tools/expat-flat-tax-breakeven.html?base_salary_krw={base_salary_krw}&housing_benefit_krw={housing_benefit_krw}&nontax_meal_child_krw={nontax_meal_child_krw}&dependents_cnt={dependents_cnt}&card_irp_tax_saved_krw={card_irp_tax_saved_krw}&social_ins_exempt={social_ins_exempt}&work_year_tier={work_year_tier}&compare=1#tool",
@@ -62,6 +64,18 @@
                         "parental-leave-pay_en": "https://minstar.github.io/haru-tools/en/parental-leave-pay.html?ordinary_wage_a={ordinary_wage_a}&leave_months_a={leave_months_a}&scheme_mode={scheme_mode}&ordinary_wage_b={ordinary_wage_b}&leave_months_b={leave_months_b}&child_age_tier={child_age_tier}&compare=1#tool"
                       },
           "recommended_calculators": [
+                          {
+                            "slug": "job-offer-allinone",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/job-offer-allinone.json",
+                            "title_ko": "2026·2027 이직·연봉협상 원스톱 비교 보드 · 세후 실수령 순증·퇴직금·주담대 DSR 한도까지 · 하루도구",
+                            "canonical_url": "https://minstar.github.io/haru-tools/job-offer-allinone.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/job-offer-allinone.html?current_salary={current_salary}&offer_salary={offer_salary}&offer_bonus_yr={offer_bonus_yr}&nontax_monthly={nontax_monthly}&dependents={dependents}&sev_mode={sev_mode}&commute_extra_mo={commute_extra_mo}&compare=1#tool",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/job-offer-allinone.html?current_salary=58000000&offer_salary=72000000&offer_bonus_yr=5000000&nontax_monthly=200000&dependents=1&sev_mode=0&commute_extra_mo=50000&compare=1#tool",
+                            "title_en": "2026–2027 South Korea Job Offer & Salary Raise All-in-One Board · Net Pay, Severance & DSR Boost · Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/job-offer-allinone.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/job-offer-allinone.html?current_salary={current_salary}&offer_salary={offer_salary}&offer_bonus_yr={offer_bonus_yr}&nontax_monthly={nontax_monthly}&dependents={dependents}&sev_mode={sev_mode}&commute_extra_mo={commute_extra_mo}&compare=1#tool",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/job-offer-allinone.html?current_salary=58000000&offer_salary=72000000&offer_bonus_yr=5000000&nontax_monthly=200000&dependents=1&sev_mode=0&commute_extra_mo=50000&compare=1#tool"
+                          },
                           {
                             "slug": "sole-vs-corp-tax",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/sole-vs-corp-tax.json",
@@ -368,6 +382,8 @@
           "topic_hub_url": "https://minstar.github.io/haru-tools/hub-housing-living.html",
           "en_hub_url": "https://minstar.github.io/haru-tools/en/hub-korea-tax-finance.html",
           "deeplink_templates": {
+                        "home-buying-allinone": "https://minstar.github.io/haru-tools/home-buying-allinone.html?available_cash={available_cash}&annual_income={annual_income}&target_home_price={target_home_price}&loan_rate_pct={loan_rate_pct}&loan_years={loan_years}&stress_dsr_mode={stress_dsr_mode}&first_time_buyer={first_time_buyer}&compare=1#tool",
+                        "home-buying-allinone_en": "https://minstar.github.io/haru-tools/en/home-buying-allinone.html?available_cash={available_cash}&annual_income={annual_income}&target_home_price={target_home_price}&loan_rate_pct={loan_rate_pct}&loan_years={loan_years}&stress_dsr_mode={stress_dsr_mode}&first_time_buyer={first_time_buyer}&compare=1#tool",
                         "cheongyak-home-board": "https://minstar.github.io/haru-tools/cheongyak-home-board.html?total_cash={total_cash}&annual_income={annual_income}&existing_debt_mo={existing_debt_mo}&special_track={special_track}&gajeom_score={gajeom_score}&bankbook_total={bankbook_total}&loan_rate={loan_rate}&target_region={target_region}&compare=1#tool",
                         "cheongyak-home-board_en": "https://minstar.github.io/haru-tools/en/cheongyak-home-board.html?total_cash={total_cash}&annual_income={annual_income}&existing_debt_mo={existing_debt_mo}&special_track={special_track}&gajeom_score={gajeom_score}&bankbook_total={bankbook_total}&loan_rate={loan_rate}&target_region={target_region}&compare=1#tool",
                         "home-upgrade-tax": "https://minstar.github.io/haru-tools/home-upgrade-tax.html?old_buy_price={old_buy_price}&old_sell_price={old_sell_price}&old_loan_bal={old_loan_bal}&hold_years={hold_years}&new_buy_price={new_buy_price}&new_loan_amt={new_loan_amt}&temp_two_home={temp_two_home}&area_over85={area_over85}&compare=1#tool",
@@ -385,6 +401,18 @@
                         "apartment-bills": "https://minstar.github.io/haru-tools/apartment-bills.html?area_a={area_a}&common_a={common_a}&usage_a={usage_a}&area_b={area_b}&common_b={common_b}&usage_b={usage_b}&match_basis={match_basis}&compare=1#tool"
                       },
           "recommended_calculators": [
+                          {
+                            "slug": "home-buying-allinone",
+                            "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/home-buying-allinone.json",
+                            "title_ko": "2026·2027 내집마련 원스톱 통합 시뮬레이터 · DSR 40%·취득세·복비·매수 한도 한 번에 · 하루도구",
+                            "canonical_url": "https://minstar.github.io/haru-tools/home-buying-allinone.html",
+                            "deeplink_template": "https://minstar.github.io/haru-tools/home-buying-allinone.html?available_cash={available_cash}&annual_income={annual_income}&target_home_price={target_home_price}&loan_rate_pct={loan_rate_pct}&loan_years={loan_years}&stress_dsr_mode={stress_dsr_mode}&first_time_buyer={first_time_buyer}&compare=1#tool",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/home-buying-allinone.html?available_cash=300000000&annual_income=95000000&target_home_price=850000000&loan_rate_pct=4.1&loan_years=30&stress_dsr_mode=1.5&first_time_buyer=1&compare=1#tool",
+                            "title_en": "2026–2027 South Korea Home-Buying All-in-One Board · Stress DSR 40%, Acquisition Tax & Max Price · Haru Tools",
+                            "en_canonical_url": "https://minstar.github.io/haru-tools/en/home-buying-allinone.html",
+                            "en_deeplink_template": "https://minstar.github.io/haru-tools/en/home-buying-allinone.html?available_cash={available_cash}&annual_income={annual_income}&target_home_price={target_home_price}&loan_rate_pct={loan_rate_pct}&loan_years={loan_years}&stress_dsr_mode={stress_dsr_mode}&first_time_buyer={first_time_buyer}&compare=1#tool",
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/home-buying-allinone.html?available_cash=300000000&annual_income=95000000&target_home_price=850000000&loan_rate_pct=4.1&loan_years=30&stress_dsr_mode=1.5&first_time_buyer=1&compare=1#tool"
+                          },
                           {
                             "slug": "cheongyak-home-board",
                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/cheongyak-home-board.json",
@@ -509,6 +537,8 @@
            "topic_hub_url": "https://minstar.github.io/haru-tools/hub-ai-finops.html",
            "en_hub_url": "https://minstar.github.io/haru-tools/en/hub-ai-finops.html",
            "deeplink_templates": {
+                        "ai-agent-finops-allinone": "https://minstar.github.io/haru-tools/ai-agent-finops-allinone.html?monthly_sessions={monthly_sessions}&core_turns={core_turns}&waste_turns={waste_turns}&mcp_tools_loaded={mcp_tools_loaded}&obs_tokens_turn={obs_tokens_turn}&cache_hit_pct={cache_hit_pct}&search_calls_session={search_calls_session}&model_tier={model_tier}&compare=1#tool",
+                        "ai-agent-finops-allinone_en": "https://minstar.github.io/haru-tools/en/ai-agent-finops-allinone.html?monthly_sessions={monthly_sessions}&core_turns={core_turns}&waste_turns={waste_turns}&mcp_tools_loaded={mcp_tools_loaded}&obs_tokens_turn={obs_tokens_turn}&cache_hit_pct={cache_hit_pct}&search_calls_session={search_calls_session}&model_tier={model_tier}&compare=1#tool",
                         "mcp-context-bloat-cost": "https://minstar.github.io/haru-tools/mcp-context-bloat-cost.html?monthly_sessions={monthly_sessions}&turns_per_session={turns_per_session}&mcp_servers={mcp_servers}&tools_per_server={tools_per_server}&tokens_per_tool={tokens_per_tool}&active_top_k={active_top_k}&cache_hit_pct={cache_hit_pct}&in_rate_1m={in_rate_1m}&compare=1#tool",
                         "mcp-context-bloat-cost_en": "https://minstar.github.io/haru-tools/en/mcp-context-bloat-cost.html?monthly_sessions={monthly_sessions}&turns_per_session={turns_per_session}&mcp_servers={mcp_servers}&tools_per_server={tools_per_server}&tokens_per_tool={tokens_per_tool}&active_top_k={active_top_k}&cache_hit_pct={cache_hit_pct}&in_rate_1m={in_rate_1m}&compare=1#tool",
                         "vram-selfhost-breakeven": "https://minstar.github.io/haru-tools/vram-selfhost-breakeven.html?model_params_b={model_params_b}&active_params_b={active_params_b}&weight_bits={weight_bits}&kv_bits={kv_bits}&context_len={context_len}&concurrent_seqs={concurrent_seqs}&gpu_tier={gpu_tier}&monthly_tokens_m={monthly_tokens_m}&compare=1#tool",
@@ -537,6 +567,18 @@
                         "gpu-hours_en": "https://minstar.github.io/haru-tools/en/gpu-hours.html?budget_usd={budget_usd}&gpu_count={gpu_count}&price_per_sec={price_per_sec}&setup_min={setup_min}&job_runs={job_runs}&compare=1#tool"
                       },
            "recommended_calculators": [
+                           {
+                             "slug": "ai-agent-finops-allinone",
+                             "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/ai-agent-finops-allinone.json",
+                             "title_ko": "2026·2027 AI 에이전트 FinOps 원스톱 감사 보드 · MCP·과잉반추·캐싱·GPU 셀프호스팅 통합 · 하루도구",
+                             "canonical_url": "https://minstar.github.io/haru-tools/ai-agent-finops-allinone.html",
+                             "deeplink_template": "https://minstar.github.io/haru-tools/ai-agent-finops-allinone.html?monthly_sessions={monthly_sessions}&core_turns={core_turns}&waste_turns={waste_turns}&mcp_tools_loaded={mcp_tools_loaded}&obs_tokens_turn={obs_tokens_turn}&cache_hit_pct={cache_hit_pct}&search_calls_session={search_calls_session}&model_tier={model_tier}&compare=1#tool",
+                             "sample_deeplink": "https://minstar.github.io/haru-tools/ai-agent-finops-allinone.html?monthly_sessions=25000&core_turns=6&waste_turns=2&mcp_tools_loaded=60&obs_tokens_turn=1400&cache_hit_pct=65&search_calls_session=2&model_tier=0&compare=1#tool",
+                             "title_en": "2026–2027 AI Agent FinOps All-in-One Cost & Optimization Audit Board · MCP, Over-Reflection, Cache & GPU · Haru Tools",
+                             "en_canonical_url": "https://minstar.github.io/haru-tools/en/ai-agent-finops-allinone.html",
+                             "en_deeplink_template": "https://minstar.github.io/haru-tools/en/ai-agent-finops-allinone.html?monthly_sessions={monthly_sessions}&core_turns={core_turns}&waste_turns={waste_turns}&mcp_tools_loaded={mcp_tools_loaded}&obs_tokens_turn={obs_tokens_turn}&cache_hit_pct={cache_hit_pct}&search_calls_session={search_calls_session}&model_tier={model_tier}&compare=1#tool",
+                             "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/ai-agent-finops-allinone.html?monthly_sessions=25000&core_turns=6&waste_turns=2&mcp_tools_loaded=60&obs_tokens_turn=1400&cache_hit_pct=65&search_calls_session=2&model_tier=0&compare=1#tool"
+                           },
                            {
                              "slug": "mcp-context-bloat-cost",
                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/mcp-context-bloat-cost.json",
@@ -713,6 +755,8 @@
             "topic_hub_url": "https://minstar.github.io/haru-tools/hub-korea-travel.html",
             "en_hub_url": "https://minstar.github.io/haru-tools/en/hub-korea-travel.html",
             "deeplink_templates": {
+                          "korea-trip-allinone": "https://minstar.github.io/haru-tools/korea-trip-allinone.html?trip_days={trip_days}&travelers={travelers}&shopping_per_person_krw={shopping_per_person_krw}&cash_spend_per_person_krw={cash_spend_per_person_krw}&daily_transit_rides={daily_transit_rides}&fx_usd_rate={fx_usd_rate}&icn_arex_plan={icn_arex_plan}&compare=1#tool",
+                          "korea-trip-allinone_en": "https://minstar.github.io/haru-tools/en/korea-trip-allinone.html?trip_days={trip_days}&travelers={travelers}&shopping_per_person_krw={shopping_per_person_krw}&cash_spend_per_person_krw={cash_spend_per_person_krw}&daily_transit_rides={daily_transit_rides}&fx_usd_rate={fx_usd_rate}&icn_arex_plan={icn_arex_plan}&compare=1#tool",
                           "korea-customs-duty": "https://minstar.github.io/haru-tools/korea-customs-duty.html?origin_mode={origin_mode}&item_duty_pct={item_duty_pct}&item_price_usd={item_price_usd}&intl_ship_usd={intl_ship_usd}&same_day_other_usd={same_day_other_usd}&customs_fx_krw={customs_fx_krw}&compare=1#tool",
                           "korea-customs-duty_en": "https://minstar.github.io/haru-tools/en/korea-customs-duty.html?origin_mode={origin_mode}&item_duty_pct={item_duty_pct}&item_price_usd={item_price_usd}&intl_ship_usd={intl_ship_usd}&same_day_other_usd={same_day_other_usd}&customs_fx_krw={customs_fx_krw}&compare=1#tool",
                           "korea-esim-exchange": "https://minstar.github.io/haru-tools/korea-esim-exchange.html?trip_days={trip_days}&cash_budget_krw={cash_budget_krw}&airport_spread_pct={airport_spread_pct}&city_spread_pct={city_spread_pct}&atm_withdrawals={atm_withdrawals}&roaming_day_krw={roaming_day_krw}&esim_total_krw={esim_total_krw}&compare=1#tool",
@@ -735,6 +779,18 @@
                           "jagalchi-bill-split_en": "https://minstar.github.io/haru-tools/en/jagalchi-bill-split.html?price_unit={price_unit}&quoted_price={quoted_price}&weight_g={weight_g}&group_size={group_size}&table_fee_pp={table_fee_pp}&cook_fee={cook_fee}&other_fee={other_fee}&compare=1#tool"
                         },
             "recommended_calculators": [
+                            {
+                              "slug": "korea-trip-allinone",
+                              "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/korea-trip-allinone.json",
+                              "title_ko": "2026·2027 방한 여행 원스톱 절약 보드 · 환전·eSIM·기후동행카드·부가세 면세환급 한 번에 · 하루도구",
+                              "canonical_url": "https://minstar.github.io/haru-tools/korea-trip-allinone.html",
+                              "deeplink_template": "https://minstar.github.io/haru-tools/korea-trip-allinone.html?trip_days={trip_days}&travelers={travelers}&shopping_per_person_krw={shopping_per_person_krw}&cash_spend_per_person_krw={cash_spend_per_person_krw}&daily_transit_rides={daily_transit_rides}&fx_usd_rate={fx_usd_rate}&icn_arex_plan={icn_arex_plan}&compare=1#tool",
+                              "sample_deeplink": "https://minstar.github.io/haru-tools/korea-trip-allinone.html?trip_days=5&travelers=2&shopping_per_person_krw=450000&cash_spend_per_person_krw=350000&daily_transit_rides=4&fx_usd_rate=1380&icn_arex_plan=2&compare=1#tool",
+                              "title_en": "2026–2027 South Korea Trip All-in-One Savings Board · FX, eSIM, Climate Card & VAT Refund · Haru Tools",
+                              "en_canonical_url": "https://minstar.github.io/haru-tools/en/korea-trip-allinone.html",
+                              "en_deeplink_template": "https://minstar.github.io/haru-tools/en/korea-trip-allinone.html?trip_days={trip_days}&travelers={travelers}&shopping_per_person_krw={shopping_per_person_krw}&cash_spend_per_person_krw={cash_spend_per_person_krw}&daily_transit_rides={daily_transit_rides}&fx_usd_rate={fx_usd_rate}&icn_arex_plan={icn_arex_plan}&compare=1#tool",
+                              "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/korea-trip-allinone.html?trip_days=5&travelers=2&shopping_per_person_krw=450000&cash_spend_per_person_krw=350000&daily_transit_rides=4&fx_usd_rate=1380&icn_arex_plan=2&compare=1#tool"
+                            },
                             {
                               "slug": "korea-customs-duty",
                               "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/korea-customs-duty.json",

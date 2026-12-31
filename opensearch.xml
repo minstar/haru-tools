@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>하루도구</ShortName>
+  <Description>하루도구 (Haru Tools) 201개 금융·세무·주담대·AI FinOps·여행 계산기 즉시 검색</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Image width="36" height="36" type="image/svg+xml">https://minstar.github.io/haru-tools/mark.svg</Image>
+  <Url type="text/html" method="get" template="https://minstar.github.io/haru-tools/?q={searchTerms}"/>
+</OpenSearchDescription>

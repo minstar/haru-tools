@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko" style="--ink:#112039;--accent:#4f42b1;--shade:#eeefff;--paper:#fafaff"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026·2027 AI 에이전트 FinOps 원스톱 감사 보드 · MCP·과잉반추·캐싱·GPU 셀프호스팅 통합 · 하루도구</title><meta name="description" content="월간 에이전트 세션, 유효·과잉반추 턴 수, MCP 툴 스키마 개수, 모델 티어, 캐시 적중률을 한 번만 입력하면 최적화 전 O(N²) 누적 청구액부터 ① MCP 동적 로딩(defer_loading) ② 과잉반추 조기종료 ③ 프롬프트 캐싱 3단 절감 폭포수와 H100 GPU 셀프호스팅 손익분기를 한 화면에서 감사합니다."><meta name="theme-color" content="#fafaff"><meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://minstar.github.io/haru-tools/ai-agent-finops-allinone.html"><meta name="google-adsense-account" content="ca-pub-3115373189689319"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3115373189689319" crossorigin="anonymous"></script><link rel="manifest" href="manifest.webmanifest"><link rel="search" type="application/opensearchdescription+xml" title="Haru Tools" href="https://minstar.github.io/haru-tools/opensearch.xml"><meta property="article:modified_time" content="2026-12-31"><link rel="alternate" type="application/json" title="Tool JSON Schema" href="https://minstar.github.io/haru-tools/api/v1/tools/ai-agent-finops-allinone.json"><link rel="alternate" type="application/atom+xml" title="Haru Tools Feed" href="https://minstar.github.io/haru-tools/feed.xml"><link rel="alternate" hreflang="ko" href="https://minstar.github.io/haru-tools/ai-agent-finops-allinone.html"><link rel="alternate" hreflang="en" href="https://minstar.github.io/haru-tools/en/ai-agent-finops-allinone.html"><link rel="alternate" hreflang="x-default" href="https://minstar.github.io/haru-tools/en/ai-agent-finops-allinone.html"><link rel="icon" type="image/svg+xml" href="mark.svg">
+<meta property="og:title" content="2026·2027 AI 에이전트 FinOps 원스톱 감사 보드 · MCP·과잉반추·캐싱·GPU 셀프호스팅 통합 · 하루도구"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:description" content="MCP 스키마 비대화, 에이전트 과잉반추, O(N²) 컨텍스트 프롬프트 캐싱, H100 GPU 셀프호스팅 손익분기까지 AI 에이전트 월간 원가를 한 화면에서 3단 감사하세요."><meta property="og:url" content="https://minstar.github.io/haru-tools/ai-agent-finops-allinone.html"><meta property="og:image" content="https://minstar.github.io/haru-tools/assets/art/ai-agent-finops-allinone.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"url":"https://minstar.github.io/haru-tools/ai-agent-finops-allinone.html","description":"월간 에이전트 세션, 유효·과잉반추 턴 수, MCP 툴 스키마 개수, 모델 티어, 캐시 적중률을 한 번만 입력하면 최적화 전 O(N²) 누적 청구액부터 ① MCP 동적 로딩(defer_loading) ② 과잉반추 조기종료 ③ 프롬프트 캐싱 3단 절감 폭포수와 H100 GPU 셀프호스팅 손익분기를 한 화면에서 감사합니다.","@type":"WebApplication","potentialAction":{"target":{"actionPlatform":["http://schema.org/DesktopWebPlatform","http://schema.org/MobileWebPlatform"],"urlTemplate":"monthly_sessions={monthly_sessions}\u0026core_turns={core_turns}\u0026waste_turns={waste_turns}\u0026mcp_tools_loaded={mcp_tools_loaded}\u0026obs_tokens_turn={obs_tokens_turn}\u0026cache_hit_pct={cache_hit_pct}\u0026search_calls_session={search_calls_session}\u0026model_tier={model_tier}","@type":"EntryPoint"},"@type":"AssessAction"},"dateModified":"2026-12-31","applicationCategory":"DeveloperApplication","name":"2026·2027 AI 에이전트 FinOps 원스톱 감사 보드 · MCP·과잉반추·캐싱·GPU 셀프호스팅 통합 · 하루도구","offers":{"price":"0","priceCurrency":"KRW","@type":"Offer"},"inLanguage":"ko-KR","operatingSystem":"Any","isAccessibleForFree":true},{"@type":"BreadcrumbList","itemListElement":[{"position":1,"name":"하루도구","item":"https://minstar.github.io/haru-tools/","@type":"ListItem"},{"position":2,"name":"AI·개발","item":"https://minstar.github.io/haru-tools/hub-ai-finops.html","@type":"ListItem"},{"position":3,"name":"AI 에이전트 FinOps 원스톱 감사","item":"https://minstar.github.io/haru-tools/ai-agent-finops-allinone.html","@type":"ListItem"}]},{"mainEntity":[{"acceptedAnswer":{"text":"월간 에이전트 세션, 유효·과잉반추 턴 수, MCP 툴 스키마 개수, 모델 티어, 캐시 적중률을 한 번만 입력하면 최적화 전 O(N²) 누적 청구액부터 ① MCP 동적 로딩(defer_loading) ② 과잉반추 조기종료 ③ 프롬프트 캐싱 3단 절감 폭포수와 H100 GPU 셀프호스팅 손익분기를 한 화면에서 감사합니다. (기본 예시 계산: 3단 최적화 후 최종 월 청구액 (vs 원시 청구액): $2,573/월 (원시 $16,375 → $13,802 절감 · -84.3%), ① MCP 동적 로딩(Top-5 defer_loading) 월 절감: $10,200/월 절감 (60툴 전체 주입 → Top-5 메타 검색 압축))","@type":"Answer"},"name":"AI 에이전트 원가·최적화 원스톱 감사 보드 · 3단 레버로 월 API 청구액 70%+ 압축","@type":"Question"},{"acceptedAnswer":{"text":"60개 MCP 툴(약 19,200 토큰)을 8턴 매번 넣으면 세션당 15.3만 토큰이 스키마 전송에만 소모됩니다. Top-5 지연 로딩(2,200 토큰)은 이 항목만 88% 줄입니다.","@type":"Answer"},"name":"MCP 동적 툴 검색의 즉각적 선형 절감","@type":"Question"}],"@type":"FAQPage"}]}</script>
+<link rel="stylesheet" href="tool.css"></head><body id="top" class="lab">
+<a class="skip" href="#tool">도구로 바로 가기</a><header><div class="bar wrap"><a class="mark" href="#top"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5h12v14H6zM10 9h4v6h-4zM9 2v3m6-3v3m-6 14v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/></svg></i>AI 에이전트 FinOps 원스톱 보드</a><nav aria-label="이 페이지에서"><a href="#tool">3단 원가 감사</a><a href="#guide">최적화 체크</a><a href="#reference">모델·레버 기준표</a><a href="#read">산식 읽기</a></nav><div class="utilities"><a class="lang-pill" href="en/ai-agent-finops-allinone.html" hreflang="en" title="English version">EN</a><button id="bigger" aria-pressed="false">큰 글씨</button><button id="share" aria-label="이 페이지 주소 복사"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H4v16h16V10M13 11l8-8m-6 0h6v6"/></svg><span>공유</span></button><button data-star="142" aria-label="이 페이지 저장" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>저장</span></button></div></div></header>
+<main><section class="hero"><div class="wrap heroInner"><div class="heroText"><div class="kicker">ONE-STOP FINOPS BOARD · MCP DEFER + EARLY-STOP + PROMPT CACHE + H100 GPU</div><h1>AI 에이전트 원가·최적화 원스톱 감사 보드 · 3단 레버로 월 API 청구액 70%+ 압축</h1>
+ <p class="intro">프로덕션 AI 에이전트 청구서는 단순 토큰 곱셈이 아니라 <strong>O(N²) 누적 컨텍스트 × MCP 툴 스키마 × 과잉반추 루프 × 검색 API</strong>가 복합 폭발합니다. 트래픽과 아키텍처 조건을 한 번만 넣어 <strong>① MCP 동적 로딩(Top-5 defer_loading) ② 과잉반추 조기종료 ③ 프롬프트 캐싱</strong> 3단 최적화 절감 폭포수와 <strong>H100 셀프호스팅 손익분기</strong>를 한 화면에서 감사하세요.</p>
+ <div class="links"><a class="mainlink" href="#tool">에이전트 원가 3단 감사 실행 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="go" href="#reference">모델별 캐시 할인·최적화 레버 표 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+ <div class="brief"><span id="liveterm">3단 최적화 후 최종 월 청구액 (vs 원시 청구액)</span><b id="livevalue">$2,573/월 (원시 $16,375 → $13,802 절감 · -84.3%)</b></div></div>
+ <figure class="art"><img src="assets/art/ai-agent-finops-allinone.svg" width="384" height="340" fetchpriority="high" alt="AI 에이전트 FinOps 3단 최적화 감사 보드 일러스트"></figure></div></section><noscript><p class="wrap">AI 에이전트 원가 감사에는 자바스크립트가 필요합니다. 아래 모델별 단가와 3단 FinOps 레버 요약표는 그대로 읽을 수 있습니다.</p><img class="haru-ns-px" src="https://haru-tools-telemetry.minstar-haru.workers.dev/api/stats/pixel.gif?p=%2Fai-agent-finops-allinone.html" alt="" width="1" height="1" style="display:none"></noscript>
+<section class="work wrap" id="tool"><div class="worktop"><div><span class="overline">AI·개발 · ONE-STOP FINOPS BOARD</span><h2>에이전트 O(N²) 토큰 · MCP · 과잉반추 · 캐싱 · GPU 통합 감사</h2></div><div id="demos" role="group" aria-label="예시 선택"><button aria-pressed="true">SaaS 코딩·검색 에이전트 (2.5만 세션 · 60 MCP툴)</button><button aria-pressed="false">엔터프라이즈 멀티MCP (10만 세션 · 140툴 · Sonnet 4)</button><button aria-pressed="false">고빈도 경량 라우팅 (30만 세션 · DeepSeek-V3)</button></div></div><div class="workgrid"><form id="inputs" autocomplete="off" action="#results"><div class="row"><h3>트래픽 · 턴 수 · MCP 스키마 · 모델 · 캐시</h3><button class="bare" id="reset" type="button">처음으로</button></div><p class="warning">MCP 툴당 평균 스키마 <code>320 tokens</code>, 동적 검색 전환 시 <code>메타툴 600 + Top-5(1,600) = 2,200 tokens</code>, 외부 웹 검색 API <code>$5 / 1,000 calls</code>, H100 80GB 24/7 고정비 <code>$1,752/월($2.40/h)</code> 기준입니다.</p>
+ <div class="fields"><h3>트래픽 · 턴 · MCP 스키마 규모</h3>
+<label class="field">월간 에이전트 실행 세션 수<span class="control"><input data-param="monthly_sessions" id="f0" type="number" value="25000" min="100" max="5000000" step="500" inputmode="numeric" required><small>회</small></span></label>
+<label class="field">세션당 핵심 추론·도구 턴 수<span class="control"><input data-param="core_turns" id="f1" type="number" value="6" min="1" max="40" step="1" inputmode="numeric" required><small>턴</small></span></label>
+<label class="field">확정 후 과잉반추 중복 턴 수<span class="control"><input data-param="waste_turns" id="f2" type="number" value="2" min="0" max="20" step="1" inputmode="numeric" required><small>턴</small></span></label>
+<label class="field">전체 주입 MCP 툴 스키마 개수<span class="control"><input data-param="mcp_tools_loaded" id="f3" type="number" value="60" min="0" max="300" step="5" inputmode="numeric" required><small>개</small></span></label>
+<h3>컨텍스트 · 베이스 모델 · 캐시 · 검색 API</h3>
+<label class="field">턴당 신규 관찰·출력 토큰<span class="control"><input data-param="obs_tokens_turn" id="f4" type="number" value="1400" min="100" max="20000" step="100" inputmode="numeric" required><small>토큰</small></span></label>
+<label class="field">프롬프트 프리픽스 캐시 적중률<span class="control"><input data-param="cache_hit_pct" id="f5" type="number" value="65" min="0" max="95" step="5" inputmode="numeric" required><small>%</small></span></label>
+<label class="field">세션당 외부 웹 검색 API 호출<span class="control"><input data-param="search_calls_session" id="f6" type="number" value="2" min="0" max="30" step="1" inputmode="numeric" required><small>회</small></span></label>
+<label class="field">베이스 LLM 단가 · 캐시 티어<span class="control"><select data-param="model_tier" id="f7"><option value="0" selected>Claude Sonnet 4 ($3.0 / $15.0 · 캐시 90% 할인)</option><option value="1">GPT-4.1 ($2.0 / $8.0 · 캐시 75% 할인)</option><option value="2">Gemini 2.5 Pro ($1.25 / $10.0 · 캐시 75% 할인)</option><option value="3">DeepSeek-V3 / Flash ($0.27 / $1.10 · 캐시 74%)</option></select></span></label></div>
+ <button class="mainlink submit" type="submit">AI 에이전트 FinOps 3단 감사 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></form><div class="right"><section id="results" aria-label="AI 에이전트 원가 감사 명세" tabindex="-1"><div class="row"><h3>AI 에이전트 3단 FinOps 감사 리포트</h3><span class="stamp" id="state">예시</span></div><dl id="rows" aria-live="polite"><div class="key"><dt>3단 최적화 후 최종 월 청구액 (vs 원시 청구액)</dt><dd>$2,573/월 (원시 $16,375 → $13,802 절감 · -84.3%)</dd></div><div><dt>① MCP 동적 로딩(Top-5 defer_loading) 월 절감</dt><dd>$10,200/월 절감 (60툴 전체 주입 → Top-5 메타 검색 압축)</dd></div><div><dt>② 과잉반추(Over-reflection) 조기종료 월 절감</dt><dd>$2,016/월 절감 (중복 2턴 및 불필요 검색 API 제거)</dd></div><div><dt>③ 프롬프트 캐싱(65%) 프리픽스 월 절감</dt><dd>$1,586/월 절감 (Claude Sonnet 4 캐시 90% 할인 적용)</dd></div><div><dt>월간 총 토큰량 &amp; H100 GPU 셀프호스팅 판정</dt><dd>월 1,113.8M tok · 최적화 후 H100 2장($3,504/월)보다 $931 저렴 → 상용 API 유지 유리</dd></div><div><dt>세션 1회당 유닛 이코노믹스 (최적화 전 → 후)</dt><dd>$0.655/run → $0.1029/run (Claude Sonnet 4 기준)</dd></div></dl>
+ <div id="graphic"></div><div id="extra"></div>
+ <div class="actions"><button id="snap" class="pill hot">결과 비교하기</button><button class="pill" id="copy">결과 복사</button><button class="pill" id="print">인쇄</button></div></section>
+ <aside id="comparison" hidden><div class="row"><h3 id="freezeTitle"></h3><button class="bare" id="unsnap">지우기</button></div><dl id="frozen"></dl><div id="compared"></div></aside>
+ <div class="muted">보관한 시나리오는 이 기기 브라우저에만 자동 저장되며 서버로 전송되지 않습니다.</div></div></div></section>
+<section class="wrap essay" id="guide"><div><span class="overline">Production Agent FinOps</span><h2>모델을 바꾸기 전에 아키텍처 3단 레버만으로 월 청구액 65~80%를 줄이는 순서</h2><p>엔지니어링 팀이 LLM 원가를 줄이려 할 때 가장 흔한 실수는 품질을 희생하며 소형 모델로 곧바로 다운그레이드하는 것입니다. 실제로는 <strong>① 60~150개 MCP JSON 스키마를 Top-5 동적 로딩(<code>defer_loading</code>)으로 전환</strong>하고, <strong>② 정답 확정 후 반복 재검증하는 과잉반추 턴 2~3회를 조기 종료</strong>하며, <strong>③ O(N²)로 반복 재생되는 대화 프리픽스에 프롬프트 캐싱</strong>을 걸기만 해도 동일 플래그십 모델 품질을 유지하면서 비용의 2/3 이상을 덜어낼 수 있습니다.</p></div>
+ <div class="toCheck"><div class="row"><h3>프로덕션 배포 전 4대 FinOps 점검</h3><span id="done" role="status">0 / 4</span></div><div class="track"><span id="meter"></span></div><div id="tasks"><label><input type="checkbox" autocomplete="off"><span>연결 MCP 툴이 12개를 넘으면 정적 전체 주입 대신 Top-K 동적 툴 검색 적용</span></label><label><input type="checkbox" autocomplete="off"><span>시스템 프롬프트와 고정 툴 스키마를 메시지 최상단에 배치해 프리픽스 캐시 히트율 극대화</span></label><label><input type="checkbox" autocomplete="off"><span>에이전트 루프 최대 턴 상한(max_steps)과 중복 검색 캐시(TTL) 설정으로 과잉반추 차단</span></label><label><input type="checkbox" autocomplete="off"><span>최적화 후에도 월 API 비용이 $3,500+ 이상이면 오픈웨이트 70B/MoE GPU 셀프호스팅 검토</span></label></div><button id="startOver" class="bare">체크 지우기</button></div></section>
+<section class="wrap ref-box" id="reference"><h2>2026·2027 베이스 LLM 단가 및 3단 FinOps 레버 기준표</h2><p class="ref-lead">원스톱 감사 보드에 적용된 상용 LLM 입·출력 단가, 캐시 읽기 할인율 및 H100 비교 기준입니다.</p>
+<div class="table-wrap"><table class="ref-table"><thead><tr><th scope="col">베이스 모델 티어</th><th scope="col">입력 ($/1M)</th><th scope="col">출력 ($/1M)</th><th scope="col">캐시 읽기 할인</th><th scope="col">권장 워크로드</th></tr></thead><tbody>
+<tr><td><strong>Claude Sonnet 4</strong></td><td>$3.00</td><td>$15.00</td><td><strong>90%</strong> ($0.30/1M)</td><td>복합 코딩·장기 멀티스텝 에이전트</td></tr>
+<tr><td><strong>OpenAI GPT-4.1</strong></td><td>$2.00</td><td>$8.00</td><td><strong>75%</strong> ($0.50/1M)</td><td>툴 콜링·구조화 JSON·장문 RAG</td></tr>
+<tr><td><strong>Gemini 2.5 Pro</strong></td><td>$1.25</td><td>$10.00</td><td><strong>75%</strong> ($0.31/1M)</td><td>대용량 문서 분석·멀티모달 에이전트</td></tr>
+<tr><td><strong>DeepSeek-V3 / Flash</strong></td><td>$0.27</td><td>$1.10</td><td><strong>74%</strong> ($0.07/1M)</td><td>고빈도 분류·라우팅·서브에이전트</td></tr>
+</tbody></table></div></section>
+<section class="wrap ref-box scenario-matrix" id="scenarios"><h2>조건 구간별 빠른 계산표 (월간 에이전트 실행 세션 수 기준)</h2><p class="ref-lead">나머지 조건은 기본 예시로 두고 '월간 에이전트 실행 세션 수'만 바꿨을 때의 사전 계산 결과입니다. 행 우측 링크를 누르면 해당 조건이 입력된 비교 화면이 바로 열립니다.</p><div class="table-wrap"><table class="ref-table"><thead><tr><th>월간 에이전트 실행 세션 수</th><th>3단 최적화 후 최종 월 청구액 (vs 원시 청구액)</th><th>① MCP 동적 로딩(Top-5 defer_loading) 월 절감</th><th>맞춤 시뮬레이션</th></tr></thead><tbody><tr><td><strong>10,000 회</strong></td><td>$1,029/월 (원시 $6,550 → $5,521 절감 · -84.3%)</td><td>$4,080/월 절감 (60툴 전체 주입 → Top-5 메타 검색 압축)</td><td><a class="tool-link" href="ai-agent-finops-allinone.html?monthly_sessions=10000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>18,000 회</strong></td><td>$1,852/월 (원시 $11,790 → $9,938 절감 · -84.3%)</td><td>$7,344/월 절감 (60툴 전체 주입 → Top-5 메타 검색 압축)</td><td><a class="tool-link" href="ai-agent-finops-allinone.html?monthly_sessions=18000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>25,000 회</strong></td><td>$2,573/월 (원시 $16,375 → $13,802 절감 · -84.3%)</td><td>$10,200/월 절감 (60툴 전체 주입 → Top-5 메타 검색 압축)</td><td><a class="tool-link" href="ai-agent-finops-allinone.html?monthly_sessions=25000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>50,000 회</strong></td><td>$5,145/월 (원시 $32,750 → $27,605 절감 · -84.3%)</td><td>$20,400/월 절감 (60툴 전체 주입 → Top-5 메타 검색 압축)</td><td><a class="tool-link" href="ai-agent-finops-allinone.html?monthly_sessions=50000&amp;compare=1#tool">이 조건 열기 →</a></td></tr><tr><td><strong>100,000 회</strong></td><td>$10,291/월 (원시 $65,500 → $55,209 절감 · -84.3%)</td><td>$40,800/월 절감 (60툴 전체 주입 → Top-5 메타 검색 압축)</td><td><a class="tool-link" href="ai-agent-finops-allinone.html?monthly_sessions=100000&amp;compare=1#tool">이 조건 열기 →</a></td></tr></tbody></table></div></section><section class="wrap notes" id="read"><h2>3단 최적화 폭포수 산식 읽기</h2><p class="cite-capsule" data-agent-summary="true"><strong>핵심 계산 기준:</strong> 총 턴 <code>N=core+waste</code>에서 턴당 관찰 누적 입력은 <code>N×(sys+mcp) + N(N+1)/2 × obs_in</code>의 O(N²) 구조를 따릅니다. ① MCP <code>defer_loading</code>으로 스키마를 <code>min(mcp, 2200)</code> 토큰으로 압축하고, ② <code>waste_turns</code>와 중복 검색 호출을 제거한 뒤, ③ 반복 입력 프리픽스에 모델별 캐시 할인율(74~90%)을 적용해 최종 월 청구액과 H100 80GB($1,752/월/장) 손익분기를 산출합니다.</p><div class="explain"><article><span class="num">01</span><h3>왜 8턴 에이전트는 6턴보다 비용이 33%가 아니라 65% 이상 비쌀까?</h3><p>이전 턴의 도구 응답이 매 턴 입력으로 다시 전송되기 때문에(<code>N(N+1)/2</code>), 마지막 과잉반추 2턴이 전체 세션 누적 입력 토큰의 35%~45%를 차지합니다.</p></article><article><span class="num">02</span><h3>MCP 동적 툴 검색의 즉각적 선형 절감</h3><p>60개 MCP 툴(약 19,200 토큰)을 8턴 매번 넣으면 세션당 15.3만 토큰이 스키마 전송에만 소모됩니다. Top-5 지연 로딩(2,200 토큰)은 이 항목만 88% 줄입니다.</p></article><article><span class="num">03</span><h3>최적화 후 GPU 셀프호스팅 판단선</h3><p>반드시 3단 최적화 이후의 실제 잔여 API 청구액을 H100 24/7 고정비(2장 기준 약 $3,504/월)와 비교해야 과잉 GPU 투자를 피할 수 있습니다.</p></article></div><details class="agent-spec"><summary>조건 딥링크 · AI 검색 연동 파라미터 규격</summary><p class="muted">URL 쿼리에 아래 파라미터를 붙여 열면 해당 조건이 즉시 입력·계산됩니다(<code>&amp;compare=1</code> 추가 시 기본 예시와 자동 비교).</p><p style="margin-top:8px"><code>monthly_sessions={monthly_sessions}&amp;core_turns={core_turns}&amp;waste_turns={waste_turns}&amp;mcp_tools_loaded={mcp_tools_loaded}&amp;obs_tokens_turn={obs_tokens_turn}&amp;cache_hit_pct={cache_hit_pct}&amp;search_calls_session={search_calls_session}&amp;model_tier={model_tier}</code></p><ul><li><code>monthly_sessions</code> — 월간 에이전트 실행 세션 수 (회) · 기본값 <code>25000</code></li><li><code>core_turns</code> — 세션당 핵심 추론·도구 턴 수 (턴) · 기본값 <code>6</code></li><li><code>waste_turns</code> — 확정 후 과잉반추 중복 턴 수 (턴) · 기본값 <code>2</code></li><li><code>mcp_tools_loaded</code> — 전체 주입 MCP 툴 스키마 개수 (개) · 기본값 <code>60</code></li><li><code>obs_tokens_turn</code> — 턴당 신규 관찰·출력 토큰 (토큰) · 기본값 <code>1400</code></li><li><code>cache_hit_pct</code> — 프롬프트 프리픽스 캐시 적중률 (%) · 기본값 <code>65</code></li><li><code>search_calls_session</code> — 세션당 외부 웹 검색 API 호출 (회) · 기본값 <code>2</code></li><li><code>model_tier</code> — 베이스 LLM 단가 · 캐시 티어 · 기본값 <code>0</code> · 선택값: 0=Claude Sonnet 4 ($3.0 / $15.0 · 캐시 90% 할인), 1=GPT-4.1 ($2.0 / $8.0 · 캐시 75% 할인), 2=Gemini 2.5 Pro ($1.25 / $10.0 · 캐시 75% 할인), 3=DeepSeek-V3 / Flash ($0.27 / $1.10 · 캐시 74%)</li></ul></details><div class="meta"><a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching" target="_blank" rel="noopener noreferrer">Anthropic 프롬프트 캐싱 및 툴 검색 공식 문서 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H4v16h16V10M13 11l8-8m-6 0h6v6"/></svg></a><span class="muted">작성 2026. 12. 31.</span><span class="verified-badge">기준 검증 · 2026. 12.</span></div></section>
+<section class="wrap more"><h2>추천하는 다른 페이지</h2><div class="chain"><a href="hub-ai-finops.html"><strong>AI·클라우드 비용 플레이북</strong> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="mcp-context-bloat-cost.html"><strong>MCP 스키마 토큰·동적 검색 원가</strong> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="agent-overreflection-waste.html">에이전트 과잉반추 토큰 낭비 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="vram-selfhost-breakeven.html">LLM VRAM·GPU 셀프호스팅 손익분기 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="table-llm-pricing.html">LLM 단가·MCP·VRAM 마스터표 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a href="./#topic-10">AI·개발 모두 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></a></div></section>
+</main>
+<footer><div class="wrap"><div><b>AI 에이전트 FinOps 원스톱 감사 보드</b>　Minbyul Jeong</div><div class="chain"><a href="./">하루도구 전체 목록</a><a href="en/ai-agent-finops-allinone.html" hreflang="en">English Version</a><a href="about.html">제작 기준</a><a href="about.html#privacy">개인정보 처리 안내</a><a href="https://github.com/minstar/haru-tools/issues">오류 제보</a></div></div></footer>
+<div id="status" role="status" hidden></div>
+
+<script src="site-config.js"></script><script src="tool.js"></script>
+<script>function __stageCost142(sessions,turns,mcpTok,obsTok,inRate,outRate,cacheHit,cacheDisc,searches){
+ var sysTok=1200+mcpTok;
+ var obsIn=obsTok*0.75, obsOut=obsTok*0.25;
+ var repInPerRun=turns*sysTok+(turns*(turns-1)/2)*obsIn;
+ var newInPerRun=turns*obsIn;
+ var outPerRun=turns*obsOut;
+ var effRepIn=repInPerRun*(1-cacheHit*cacheDisc);
+ var inCost=(sessions*(effRepIn+newInPerRun)/1e6)*inRate;
+ var outCost=(sessions*outPerRun/1e6)*outRate;
+ var searchCost=(sessions*searches/1000)*5.0;
+ var totalTokM=sessions*(repInPerRun+newInPerRun+outPerRun)/1e6;
+ return {total:inCost+outCost+searchCost,inCost:inCost,outCost:outCost,searchCost:searchCost,totalTokM:totalTokM};
+}
+function __calcFinops142(sessions,coreT,wasteT,mcpTools,obsTok,tier,cachePct,searches){
+ var tiers=[
+  {name:'Claude Sonnet 4',inR:3.0,outR:15.0,disc:0.90},
+  {name:'GPT-4.1',inR:2.0,outR:8.0,disc:0.75},
+  {name:'Gemini 2.5 Pro',inR:1.25,outR:10.0,disc:0.75},
+  {name:'DeepSeek-V3',inR:0.27,outR:1.10,disc:0.74}
+ ];
+ var m=tiers[tier]||tiers[0];
+ var rawTurns=coreT+wasteT;
+ var eagerMcp=mcpTools*320;
+ var optMcp=mcpTools>7?2200:eagerMcp;
+ var hit=Math.max(0,Math.min(0.95,cachePct/100));
+ var wasteSearch=wasteT>0?Math.round(searches*(wasteT/Math.max(1,rawTurns))*10)/10:0;
+ var optSearch=Math.max(0,searches-wasteSearch);
+
+ var s0=__stageCost142(sessions,rawTurns,eagerMcp,obsTok,m.inR,m.outR,0,m.disc,searches);
+ var s1=__stageCost142(sessions,rawTurns,optMcp,obsTok,m.inR,m.outR,0,m.disc,searches);
+ var s2=__stageCost142(sessions,coreT,optMcp,obsTok,m.inR,m.outR,0,m.disc,optSearch);
+ var s3=__stageCost142(sessions,coreT,optMcp,obsTok,m.inR,m.outR,hit,m.disc,optSearch);
+
+ var saveMcp=Math.max(0,s0.total-s1.total);
+ var saveWaste=Math.max(0,s1.total-s2.total);
+ var saveCache=Math.max(0,s2.total-s3.total);
+ var totalSaved=Math.max(0,s0.total-s3.total);
+ var savePct=s0.total>0?(totalSaved/s0.total*100):0;
+ var h100PairMo=3504;
+ return {
+  model:m,s0:s0,s1:s1,s2:s2,s3:s3,
+  saveMcp:saveMcp,saveWaste:saveWaste,saveCache:saveCache,
+  totalSaved:totalSaved,savePct:savePct,h100PairMo:h100PairMo,
+  rawPerRun:s0.total/sessions,optPerRun:s3.total/sessions
+ };
+}
+mount(142,function(vals,u){
+ var sessions=vals[0],coreT=vals[1],wasteT=vals[2],mcpTools=vals[3],obsTok=vals[4],cachePct=vals[5],searches=vals[6],tier=vals[7];
+ if(sessions<1||coreT<1||wasteT<0||mcpTools<0||obsTok<10)return [['입력 확인','세션 수·유효 턴 수·관찰 토큰 수를 0보다 큰 값으로 입력해 주세요.']];
+ var r=__calcFinops142(sessions,coreT,wasteT,mcpTools,obsTok,tier,cachePct,searches);
+ var usd=function(x){return '$'+u.n(x,x<100?2:0);};
+ var gpuMsg=r.s3.total>=r.h100PairMo
+  ?('월 '+u.n(r.s3.totalTokM,1)+'M tok · 최적화 후에도 H100 2장($3,504/월) 초과 → 오픈웨이트 셀프호스팅 검토 유리')
+  :('월 '+u.n(r.s3.totalTokM,1)+'M tok · 최적화 후 H100 2장($3,504/월)보다 '+usd(r.h100PairMo-r.s3.total)+' 저렴 → 상용 API 유지 유리');
+ return [
+  ['3단 최적화 후 최종 월 청구액 (vs 원시 청구액)',usd(r.s3.total)+'/월 (원시 '+usd(r.s0.total)+' → '+usd(r.totalSaved)+' 절감 · -'+u.n(r.savePct,1)+'%)'],
+  ['① MCP 동적 로딩(Top-5 defer_loading) 월 절감',usd(r.saveMcp)+'/월 절감 ('+mcpTools+'툴 전체 주입 → Top-5 메타 검색 압축)'],
+  ['② 과잉반추(Over-reflection) 조기종료 월 절감',usd(r.saveWaste)+'/월 절감 (중복 '+wasteT+'턴 및 불필요 검색 API 제거)'],
+  ['③ 프롬프트 캐싱('+cachePct+'%) 프리픽스 월 절감',usd(r.saveCache)+'/월 절감 ('+r.model.name+' 캐시 '+Math.round(r.model.disc*100)+'% 할인 적용)'],
+  ['월간 총 토큰량 & H100 GPU 셀프호스팅 판정',gpuMsg],
+  ['세션 1회당 유닛 이코노믹스 (최적화 전 → 후)','$'+u.n(r.rawPerRun,4)+'/run → $'+u.n(r.optPerRun,4)+'/run ('+r.model.name+' 기준)']
+ ];
+});enhance({
+ id:142,
+ mode:'lab',
+ focus:0,
+ params:['monthly_sessions','core_turns','waste_turns','mcp_tools_loaded','obs_tokens_turn','cache_hit_pct','search_calls_session','model_tier'],
+ presets:[
+  ['엔터프라이즈 멀티MCP (10만 세션 · 140툴 · Sonnet 4)',{'0':100000,'1':8,'2':3,'3':140,'4':1600,'5':70,'6':3,'7':0}],
+  ['고빈도 경량 라우팅 (30만 세션 · DeepSeek-V3)',{'0':300000,'1':5,'2':1,'3':30,'4':1200,'5':60,'6':1,'7':3}]
+ ],
+ chart:function(draw,v){
+  var r=__calcFinops142(v(0),v(1),v(2),v(3),v(4),v(7),v(5),v(6));
+  draw([
+   ['0. 최적화 전(원시)',r.s0.total,' USD',0],
+   ['1. MCP 동적로딩 후',r.s1.total,' USD',0],
+   ['2. 과잉반추 차단 후',r.s2.total,' USD',0],
+   ['3. 캐싱 최종 청구액',r.s3.total,' USD',0]
+  ],'AI 에이전트 3단 FinOps 최적화 월 비용 폭포수 (USD/월)');
+ },
+ extras:function(head,row,v,fields,u){
+  var r0=__calcFinops142(v(0),v(1),v(2),v(3),v(4),0,v(5),v(6));
+  var r1=__calcFinops142(v(0),v(1),v(2),v(3),v(4),1,v(5),v(6));
+  var r2=__calcFinops142(v(0),v(1),v(2),v(3),v(4),2,v(5),v(6));
+  var r3=__calcFinops142(v(0),v(1),v(2),v(3),v(4),3,v(5),v(6));
+  head('동일 트래픽의 모델 티어별 최적화 최종 월 청구액');
+  row('Claude Sonnet 4 (90% 캐시)','$'+u.n(r0.s3.total,0)+'/월 (원시 $'+u.n(r0.s0.total,0)+')');
+  row('GPT-4.1 (75% 캐시)','$'+u.n(r1.s3.total,0)+'/월 (원시 $'+u.n(r1.s0.total,0)+')');
+  row('Gemini 2.5 Pro (75% 캐시)','$'+u.n(r2.s3.total,0)+'/월 (원시 $'+u.n(r2.s0.total,0)+')');
+  row('DeepSeek-V3 / Flash (74% 캐시)','$'+u.n(r3.s3.total,0)+'/월 (원시 $'+u.n(r3.s0.total,0)+')');
+ }
+});</script></body></html>

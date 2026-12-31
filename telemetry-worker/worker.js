@@ -167,6 +167,10 @@ const SLUG_SEARCH_HINTS = {
   'agent-overreflection-waste': 'ai agent over reflection waste calculator overthinking extra reasoning turns redundant web search api calls early stopping token savings finops 에이전트 과잉반추 중복 추론 검색 API 토큰 낭비 조기종료',
   'expat-flat-tax-breakeven': 'korea 2026 2027 expat 19% flat tax vs progressive income tax break even foreign worker 20.9% local surtax 20 year rule company housing benefit non taxable meal dependents irp deduction 외국인 근로자 19% 단일세율 누진세율 사택 비과세 손익분기',
   'korea-f27-visa-points': 'korea 2026 2027 f-2-7 visa points calculator points based resident visa 80 points threshold age degree annual income gni topik korean level kiip bonus penalty stay duration 1 to 5 years F-2-7 점수제 거주비자 80점 합격선 사회통합프로그램',
+  'home-buying-allinone': 'korea home buying all in one board acquisition tax bokbi brokerage stress dsr 40 mortgage monthly cash gap 내집마련 올인원 보드 취득세 복비 스트레스 DSR 자금부족',
+  'job-offer-allinone': 'korea job offer raise all in one salary net pay 4 insurances severance signing bonus commute delta 이직 연봉 협상 올인원 실수령액 퇴직금 통근비',
+  'korea-trip-allinone': 'korea trip all in one savings fx exchange esim roaming seoul climate card tmoney vat tax refund 방한 여행 올인원 절약 환전 eSIM 기후동행카드 면세환급',
+  'ai-agent-finops-allinone': 'ai agent finops all in one 3 stage audit prompt caching mcp defer loading overreflection h100 selfhost breakeven AI 에이전트 FinOps 올인원 캐싱 MCP 셀프호스팅',
   'voice-reasoning-cost': 'ai realtime voice api reasoning model cost o3 o4-mini claude extended thinking gpt-4o realtime audio token per minute tts stt live api finops 음성 AI 실시간 API 추론 모델 토큰 원가',
   'etf-dividend-compound': 'korea 2026 2027 etf dividend drip compound growth calculator isa 9.9% pension irp 15.4% regular brokerage schd jepi s&p500 nasdaq100 monthly dividend tax drag 배당 재투자 복리 ETF ISA 절세 연금저축',
   'gift-tax-marriage': 'korea 2026 2027 gift tax calculator marriage childbirth deduction 100m 150m 300m couple parent child 50m minor 20m spouse 600m 10 year aggregation generation skipping 30% 3% self filing 증여세 혼인 출산 3억 공제 10년 합산 세대생략 신고세액공제',
@@ -188,7 +192,7 @@ const SLUG_SEARCH_HINTS = {
 const MCP_TOOLS = [
   {
     name: 'search_calculators',
-    description: 'Search 138 KO + 55 EN (193) interactive calculators + 7 bilingual Playbook Hubs + 16 Master Lookup Tables across Global AI/LLM Infra FinOps (MCP tool schema context bloat vs defer_loading, LLM VRAM & GPU self-hosting break-even, RL post-training GRPO rollout & tool-wait cost, AI agent over-reflection token waste, Realtime Voice & Reasoning API cost, GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3, $20/$200 plan vs BYOK API, prompt caching, multi-step agent search cost), Korea Customs, Business & Expat Tax/Visa (Korea Customs Import Duty & VAT $150/$200 de minimis, Sole Prop vs 1-Person Corp tax & NHIS break-even, 19% Expat Flat Tax 20.9% vs progressive break-even, F-2-7 Visa Points 80-pt calculator), Korean Year-End Tax Refund, Gift Tax Marriage 300M, ETF Dividend DRIP Compounding (ISA 9.9% vs 15.4%), & Mortgage Stress DSR, NPS Early (-30%) vs Delayed (+36%) Pension & Car Acquisition Tax/Installment, Korean Cheongyak & Housing (2027 Cheongyak safety margin & Stress DSR 3, 1-home upgrade tax, acquisition tax, Jeonse vs Wolse, brokerage fee), Retirement & Personal Finance, Korean Payroll & Labor (minimum wage & Juhyu, 6+6 parental leave, net salary, severance), and Korea Inbound Travel (FX & eSIM vs roaming, Climate Card vs T-money, VAT refund).',
+    description: 'Search 142 KO + 59 EN (201) interactive calculators + 7 bilingual Playbook Hubs + 16 Master Lookup Tables across 4 Bilingual One-Stop Integrated Simulation Boards (Home-Buying All-in-One, Job Offer & Raise All-in-One, Korea Trip Savings All-in-One, AI Agent FinOps All-in-One), Global AI/LLM Infra FinOps (MCP tool schema context bloat vs defer_loading, LLM VRAM & GPU self-hosting break-even, RL post-training GRPO rollout & tool-wait cost, AI agent over-reflection token waste, Realtime Voice & Reasoning API cost, GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3, $20/$200 plan vs BYOK API, prompt caching, multi-step agent search cost), Korea Customs, Business & Expat Tax/Visa (Korea Customs Import Duty & VAT $150/$200 de minimis, Sole Prop vs 1-Person Corp tax & NHIS break-even, 19% Expat Flat Tax 20.9% vs progressive break-even, F-2-7 Visa Points 80-pt calculator), Korean Year-End Tax Refund, Gift Tax Marriage 300M, ETF Dividend DRIP Compounding (ISA 9.9% vs 15.4%), & Mortgage Stress DSR, NPS Early (-30%) vs Delayed (+36%) Pension & Car Acquisition Tax/Installment, Korean Cheongyak & Housing (2027 Cheongyak safety margin & Stress DSR 3, 1-home upgrade tax, acquisition tax, Jeonse vs Wolse, brokerage fee), Retirement & Personal Finance, Korean Payroll & Labor (minimum wage & Juhyu, 6+6 parental leave, net salary, severance), and Korea Inbound Travel (FX & eSIM vs roaming, Climate Card vs T-money, VAT refund).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -241,8 +245,8 @@ async function handleMcpRpc(request, env, ctx, headers) {
     logBotHit(env, ctx, request, det.family, det.name, '/mcp', 'remote_mcp');
     return Response.json({
       name: 'haru-tools-remote-mcp',
-      version: '2.0.0',
-      catalog: '138 KO + 55 EN (193) + 16 Master Tables',
+      version: '2.1.0',
+      catalog: '142 KO + 59 EN (201) + 16 Master Tables',
       playbooks: '7 bilingual Playbook Hubs (4 KO + 3 EN)',
       widgets: `${ORIGIN_BASE}/widgets.html`,
       transport: 'streamable-http',
@@ -278,7 +282,7 @@ async function handleMcpRpc(request, env, ctx, headers) {
         result: {
           protocolVersion: negotiated,
           capabilities: { tools: {} },
-          serverInfo: { name: 'haru-tools-remote-mcp', version: '2.0.0' },
+          serverInfo: { name: 'haru-tools-remote-mcp', version: '2.1.0' },
           instructions: AGENT_HANDOFF_RULE
         }
       };
@@ -721,8 +725,8 @@ export default {
     // Root health & service discovery manifest on *.workers.dev
     return Response.json({
       service: 'haru-tools-telemetry-and-mcp-gateway',
-      version: '2.0.0',
-      catalog: '138 KO + 55 EN (193) + 16 Master Tables',
+      version: '2.1.0',
+      catalog: '142 KO + 59 EN (201) + 16 Master Tables',
       playbooks: '7 bilingual Playbook Hubs (4 KO + 3 EN)',
       status: 'healthy',
       endpoints: [

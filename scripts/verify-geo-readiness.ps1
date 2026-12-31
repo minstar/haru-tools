@@ -17,8 +17,8 @@
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $enDir = Join-Path $root "en"
-$expectedKo = 138
-$expectedEn = 55
+$expectedKo = 142
+$expectedEn = 59
 $expectedTotal = $expectedKo + $expectedEn
 $failures = New-Object System.Collections.Generic.List[string]
 
@@ -432,8 +432,8 @@ if (-not (Test-Path -LiteralPath $sitemapPath -PathType Leaf)) {
     $smRaw = Read-Utf8Text $sitemapPath
     [xml]$smXml = $smRaw
     $urlNodes = $smXml.SelectNodes("//*[local-name()='url']")
-    if ($urlNodes.Count -lt 220) {
-      Add-Failure "XML-Feeds" "sitemap.xml contains $($urlNodes.Count) <url> entries (expected >= 220 for $expectedKo KO + $expectedEn EN + 7 Hubs + 16 Master Tables + 2 Widgets + roots + info = 222 URLs)"
+    if ($urlNodes.Count -lt 228) {
+      Add-Failure "XML-Feeds" "sitemap.xml contains $($urlNodes.Count) <url> entries (expected >= 228 for $expectedKo KO + $expectedEn EN + 7 Hubs + 16 Master Tables + 2 Widgets + roots + info = 230 URLs)"
     }
     $prio03Count = ([regex]::Matches($smRaw, '<priority>0\.3</priority>')).Count
     $prio09Count = ([regex]::Matches($smRaw, '<priority>0\.9</priority>')).Count
@@ -462,7 +462,33 @@ if (-not (Test-Path -LiteralPath $feedPath -PathType Leaf)) {
     Add-Failure "XML-Feeds" "feed.xml failed [xml] parse: $($_.Exception.Message)"
   }
 }
-Write-Host "[5/7] JSON/XML consistency & root-bridge/ ($($bridgeAllFiles.Count) files; 7+ expected incl. ads.txt) validation complete"
+
+# 5j. PWA manifests, OpenSearch XML & Service Worker
+$null = Parse-JsonFile (Join-Path $root "manifest.webmanifest") "PWA-OpenSearch"
+$null = Parse-JsonFile (Join-Path $root "en\manifest.webmanifest") "PWA-OpenSearch"
+$osPath = Join-Path $root "opensearch.xml"
+if (-not (Test-Path -LiteralPath $osPath -PathType Leaf)) {
+  Add-Failure "PWA-OpenSearch" "Missing opensearch.xml"
+} else {
+  try {
+    [xml]$osXml = Read-Utf8Text $osPath
+    if ($null -eq $osXml.OpenSearchDescription) {
+      Add-Failure "PWA-OpenSearch" "opensearch.xml missing OpenSearchDescription root"
+    }
+  } catch {
+    Add-Failure "PWA-OpenSearch" "opensearch.xml failed [xml] parse: $($_.Exception.Message)"
+  }
+}
+$swPath = Join-Path $root "sw.js"
+if (-not (Test-Path -LiteralPath $swPath -PathType Leaf)) {
+  Add-Failure "PWA-OpenSearch" "Missing sw.js"
+} else {
+  $swRaw = Read-Utf8Text $swPath
+  if (-not $swRaw.Contains('url.origin !== self.location.origin')) {
+    Add-Failure "PWA-OpenSearch" "sw.js missing strict cross-origin bypass guard"
+  }
+}
+Write-Host "[5/7] JSON/XML/PWA consistency & root-bridge/ ($($bridgeAllFiles.Count) files; 7+ expected incl. ads.txt) validation complete"
 
 # ==============================================================================
 # 6. Verify mcp-server/SUBMISSION-KIT.md Cleanliness

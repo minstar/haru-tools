@@ -79,4 +79,90 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 .is-embed .worktop{margin-bottom:14px}
 .embed-credit{width:min(96%,1040px);margin:10px auto 16px;padding:10px 15px;border-radius:12px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
 .embed-credit a{color:var(--accent);font-weight:750;text-decoration:underline;text-underline-offset:3px}
-@media print{.ad-unit,.sponsor-slot,.agent-spec,.deeplink-note,.lang-pill,.live-mkt,.next-chain,.haru-slider,.embed-credit{display:none!important}}
+
+/* v2.1.0 UX, Input Ergonomics, Global Command Palette, Local Profile, Multi-Scenario & Goal-Seek */
+.control input[type=number]{appearance:textfield;-moz-appearance:textfield}
+.control input[type=number]::-webkit-outer-spin-button,.control input[type=number]::-webkit-inner-spin-button{appearance:none;margin:0}
+.home-pill,.cmd-pill,.pwa-install-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:.82rem;font-weight:720;line-height:1.2;white-space:nowrap}
+.home-pill:hover,.cmd-pill:hover,.pwa-install-btn:hover{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--shade) 45%,white)}
+.cmd-pill kbd{font:700 .7rem var(--mono);padding:2px 5px;border-radius:5px;background:color-mix(in srgb,var(--ink) 8%,white);color:var(--muted);border:1px solid var(--line)}
+.pwa-install-btn{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--accent);background:color-mix(in srgb,var(--shade) 50%,white)}
+dialog.haru-cmd{padding:0;width:min(94%,640px);max-height:min(82vh,680px);border:1px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 24px 60px rgba(10,24,42,.26);overflow:hidden}
+dialog.haru-cmd[open]{display:flex;flex-direction:column}
+dialog.haru-cmd::backdrop{background:rgba(12,24,38,.52);backdrop-filter:blur(2px)}
+.cmd-head{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line);background:#fff}
+.cmd-head svg{color:var(--accent);flex:none}
+.cmd-head input{flex:1;min-width:0;border:0;outline:none;font-size:1rem;font-weight:600;color:var(--ink);background:transparent;height:36px}
+.cmd-head button.cmd-close{padding:5px 9px;border-radius:8px;border:1px solid var(--line);font:700 .74rem var(--mono);color:var(--muted);background:#fafbfc}
+.cmd-body{overflow-y:auto;padding:10px 12px 14px;flex:1;min-height:180px}
+.cmd-group{margin-bottom:10px}
+.cmd-group-title{font-size:.73rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:6px 10px 4px;display:flex;align-items:center;justify-content:space-between}
+.cmd-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 11px;border-radius:11px;color:var(--ink);font-size:.9rem;line-height:1.38;text-decoration:none;border:1px solid transparent}
+.cmd-item:hover,.cmd-item[aria-selected="true"]{background:color-mix(in srgb,var(--shade) 70%,white);border-color:color-mix(in srgb,var(--accent) 30%,transparent);color:var(--accent)}
+.cmd-item-main{min-width:0;display:flex;flex-direction:column;gap:2px}
+.cmd-item-main strong{font-weight:740;color:inherit;font-size:.91rem}
+.cmd-item-main small{color:var(--muted);font-size:.77rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:460px}
+.cmd-badge{flex:none;font-size:.7rem;font-weight:750;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,white);color:var(--muted);white-space:nowrap}
+.cmd-badge.is-board{background:color-mix(in srgb,var(--accent) 14%,white);color:var(--accent)}
+.cmd-empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:.9rem}
+.cmd-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 15px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--paper) 75%,white);font-size:.76rem;color:var(--muted)}
+.cmd-foot .cmd-keys{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmd-foot kbd{font:700 .7rem var(--mono);padding:1px 5px;border-radius:4px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.haru-num-assist{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap;margin-top:3px;min-height:20px}
+.haru-unit-hint{font-size:.78rem;font-weight:720;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.haru-quick-chips{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.haru-quick-chips button{padding:3px 7px;min-height:24px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:.72rem;font-weight:700;line-height:1.15}
+.haru-quick-chips button:hover{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--shade) 45%,white)}
+.haru-quick-chips button.qc-zero{color:var(--muted)}
+.senior .haru-quick-chips button{min-height:36px;padding:6px 11px;font-size:.86rem}
+.senior .haru-unit-hint{font-size:.92rem}
+.llm-preset-bar{grid-column:1/-1;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 11px;border-radius:10px;border:1px dashed var(--line);background:color-mix(in srgb,var(--shade) 35%,white);margin:-2px 0 4px}
+.llm-preset-bar span{font-size:.76rem;font-weight:760;color:var(--accent);margin-right:2px}
+.llm-preset-bar button{padding:4px 9px;min-height:28px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.75rem;font-weight:700;color:var(--ink)}
+.llm-preset-bar button:hover{border-color:var(--accent);color:var(--accent)}
+.profile-bar{margin:0 0 16px;padding:9px 12px;border-radius:11px;border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line));background:color-mix(in srgb,var(--shade) 42%,white);display:flex;align-items:center;justify-content:space-between;gap:8px 10px;flex-wrap:wrap;font-size:.81rem}
+.profile-bar .pb-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--ink);font-weight:680}
+.profile-bar .pb-meta small{font-size:.74rem;color:var(--muted);font-weight:560}
+.profile-bar .pb-btns{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.profile-bar button{padding:5px 10px;min-height:30px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:.77rem;font-weight:720}
+.profile-bar button.pb-apply{background:var(--accent);border-color:var(--accent);color:#fff}
+.profile-bar button.pb-apply:hover{filter:brightness(.92);color:#fff}
+.profile-bar button:hover{border-color:var(--accent);color:var(--accent)}
+.scen-tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.scen-tab{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;min-height:32px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:.8rem;font-weight:700}
+.scen-tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.scen-tab .st-del{font-size:.78rem;opacity:.7;margin-left:2px;padding:0 2px}
+.scen-tab .st-del:hover{opacity:1;color:#d63939}
+.scen-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.scen-actions button{padding:5px 10px;min-height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:.78rem;font-weight:700;color:var(--ink)}
+.scen-actions button:hover{border-color:var(--accent);color:var(--accent)}
+.delta-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px dotted var(--line);font-size:.86rem}
+.delta-row:first-child{border-top:0;padding-top:0}
+.delta-row strong{color:var(--ink);font-weight:720}
+.delta-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font:700 .75rem var(--mono);white-space:nowrap}
+.delta-badge.up{background:#e6f6ee;color:#116b46}
+.delta-badge.down{background:#fdecec;color:#b42318}
+.delta-badge.flat{background:#eef2f6;color:#475569}
+.goal-seek-box{margin-top:16px;border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));border-radius:12px;padding:11px 14px;background:color-mix(in srgb,var(--shade) 34%,white)}
+.goal-seek-box summary{cursor:pointer;font-size:.87rem;font-weight:760;color:var(--accent);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.goal-seek-box summary::-webkit-details-marker{display:none}
+.goal-seek-box summary small{font-size:.75rem;font-weight:620;color:var(--muted)}
+.goal-seek-body{margin-top:11px;display:grid;gap:9px}
+.goal-seek-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.goal-seek-row .control{flex:1;min-width:170px;background:#fff}
+.goal-seek-row .control input{height:40px;font-size:.94rem}
+.goal-seek-row button.gs-run{padding:9px 15px;min-height:40px;border-radius:10px;background:var(--accent);color:#fff;font-size:.86rem;font-weight:760;white-space:nowrap}
+.goal-seek-row button.gs-run:hover{filter:brightness(.92);color:#fff}
+.goal-seek-msg{font-size:.81rem;color:var(--ink);font-weight:650;line-height:1.5}
+.haru-svg-chart{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.haru-svg-chart h4{margin:0 0 8px;font-size:.82rem;font-weight:760;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.haru-svg-chart h4 small{font-size:.74rem;font-weight:650;color:var(--accent)}
+.haru-svg-chart svg{display:block;width:100%;height:auto;max-height:185px}
+.haru-svg-legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:.74rem;color:var(--muted);font-weight:650}
+.haru-svg-legend span{display:inline-flex;align-items:center;gap:5px}
+.haru-svg-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.stacked-bar{display:flex;width:100%;height:14px;border-radius:999px;overflow:hidden;background:#eceff1;margin:8px 0 8px}
+.stacked-bar span{height:100%;display:block;min-width:2px}
+.is-embed .haru-quick-chips,.is-embed .profile-bar,.is-embed .home-pill,.is-embed .cmd-pill,.is-embed .pwa-install-btn{display:none!important}
+@media(max-width:680px){.home-pill span,.cmd-pill span,.cmd-pill kbd,.pwa-install-btn span{display:none}.home-pill,.cmd-pill,.pwa-install-btn{padding:6px 9px;min-height:36px}.cmd-item-main small{max-width:220px}}
+@media print{.ad-unit,.sponsor-slot,.agent-spec,.deeplink-note,.lang-pill,.live-mkt,.next-chain,.haru-slider,.embed-credit,.home-pill,.cmd-pill,.pwa-install-btn,.haru-cmd,.haru-num-assist,.profile-bar,.goal-seek-box,.scen-tabs,.scen-actions,.llm-preset-bar{display:none!important}}

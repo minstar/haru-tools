@@ -1,7 +1,7 @@
 # 하루도구 (Haru Tools) — 전체 도구 및 URL 파라미터 상세 명세 (llms-full.txt)
 
 기본 주소: https://minstar.github.io/haru-tools/ | 영문 허브: https://minstar.github.io/haru-tools/en/ | 기준 검증일: 2026-12-31
-구성: 한국어 도구 138종 + 영문 트윈 도구 55종 + 토픽 허브 4종
+구성: 한국어 도구 142종 + 영문 트윈 도구 59종 + 토픽 허브 4종
 딥링크 공통 옵션: 쿼리에 &compare=1 추가 시 기본 예시 결과와 전달된 조건의 차이를 즉시 비교 표시합니다.
 
 ## 금융·저축 (26)
@@ -390,7 +390,7 @@
   - `biz_tax_credit_pct` (number, 단위: %, 기본값: `0`): 창업중소기업·중소기업 특별세액감면율
   - `sole_nhis_mode` (select, 기본값: `0`, 선택값: 0=전업 개인사업자·프리랜서 (지역가입자 건보 8.01% + 연금 9% 전액), 1=직장인 겸업 부업 (보수외소득 2,000만 초과분만 건보 8.01% · 연금 제외)): 개인사업자 건강보험·국민연금 가입 유형
 
-## 생활비·주거 (16)
+## 생활비·주거 (17)
 
 ### [14] 관리비 두 장 — 아파트 관리비를 같은 면적으로 비교
 - KO URL: https://minstar.github.io/haru-tools/apartment-bills.html
@@ -629,6 +629,21 @@
   - `new_loan_amt` (number, 단위: 원, 기본값: `450000000`): 신규 주택 실행 예정 대출액
   - `temp_two_home` (select, 기본값: `1`, 선택값: 0=일반 과세 양도 (비과세 미충족 · 일반 장특 최대 30%), 1=일시적 2주택 3년 내 처분 · 1주택 비과세 (12억 비과세 + 장특 최대 80%), 2=처분 기한 도과 · 조정지역 2주택 취득 (신규 취득세 8% 중과)): 1세대 1주택 · 일시적 2주택 요건
   - `area_over85` (select, 기본값: `0`, 선택값: 0=85㎡ 이하 (농특세 비과세 · 9억 초과 합계 3.3%), 1=85㎡ 초과 (농특세 0.2% 추가 · 9억 초과 합계 3.5%)): 신규 주택 전용면적 85㎡ 초과 여부
+
+### [139] 내집마련 원스톱 통합 보드 — 원스톱 보드 · DSR 40% + 취득세 + 복비 + 최대 집값
+- KO URL: https://minstar.github.io/haru-tools/home-buying-allinone.html | EN URL: https://minstar.github.io/haru-tools/en/home-buying-allinone.html
+- Deep-Link Template: available_cash={available_cash}&annual_income={annual_income}&target_home_price={target_home_price}&loan_rate_pct={loan_rate_pct}&loan_years={loan_years}&stress_dsr_mode={stress_dsr_mode}&first_time_buyer={first_time_buyer}
+- 해결 질문: 내집마련 원스톱 통합 시뮬레이터 · 얼마짜리 집까지 살 수 있을까?
+- 설명: 보유 현금과 연소득을 한 번만 입력하면 2026·2027 스트레스 DSR 40% 최대 대출한도, 6~9억 사선세율 취득세·생애최초 200만 감면, 법정 중개보수, 잔금일 총 필요현금, 월 원리금 상환액과 실제 매수 가능한 최대 아파트 가격을 한 화면에서 동시 계산합니다.
+- 기본 예시 계산 요약: 매수 가능 판정 & 최대 매수 한도: 현금 26,715,131원 부족 · 현실 최대 매수 한도 825,000,000원 | 필요 주담대 원금 vs 스트레스 DSR·LTV 한도: 필요 대출 578,323,320원 > 한도 551,608,189원 (26,715,131원 초과 · DSR 551,608,189원) | 취득세 + 법정 복비 + 등기 부대비용 합계: 28,323,320원 (취득세 22,733,320원 [2.67%] + 복비 3,740,000원 + 등기·인지 1,850,000원) | 잔금일 총 필요 현금 (자기자본 + 부대비용): 326,715,131원 (주택 자기자본 298,391,811원 + 부대비용 28,323,320원)
+- 입력 파라미터:
+  - `available_cash` (number, 단위: 원, 기본값: `300000000`): 보유 가용 현금·전세보증금
+  - `annual_income` (number, 단위: 원, 기본값: `95000000`): 부부 합산 세전 연소득
+  - `target_home_price` (number, 단위: 원, 기본값: `850000000`): 검토 중인 매수 희망 주택가격
+  - `loan_rate_pct` (number, 단위: %, 기본값: `4.1`): 예상 주담대 금리
+  - `loan_years` (select, 기본값: `30`, 선택값: 30=30년 원리금균등, 40=40년 원리금균등, 20=20년 원리금균등): 대출 만기
+  - `stress_dsr_mode` (select, 기본값: `1.5`, 선택값: 1.5=수도권 스트레스 DSR 3단계 (+1.5%p 가산 · LTV 70%), 0.75=비수도권·혼합형 스트레스 DSR (+0.75%p · LTV 70%), 0=정책대출·신생아특례·생애최초 (스트레스 0%p · LTV 80%)): 스트레스 DSR · LTV 규제 트랙
+  - `first_time_buyer` (select, 기본값: `1`, 선택값: 1=생애최초 1주택 · 전용 85㎡ 이하 (12억 이하 취득세 최대 220만 감면), 0=일반 1주택 · 전용 85㎡ 이하 (농특세 비과세), 2=일반 1주택 · 전용 85㎡ 초과 (농특세 +0.2% 가산)): 생애최초 감면 · 전용면적 구분 (1주택 취득)
 
 ## 겨울·가족여행 (10)
 
@@ -921,7 +936,7 @@
   - `stall_wait_min` (number, 단위: 분, 기본값: `15`): 점포 대기
   - `target_meal_min` (number, 단위: 분, 기본값: `35`): 식사에 남길 시간
 
-## 방한여행 (9)
+## 방한여행 (10)
 
 ### [45] 서울역 짐 한 칸 — 서울역 캐리어 보관함 비교
 - KO URL: https://minstar.github.io/haru-tools/seoul-bag-fit.html | EN URL: https://minstar.github.io/haru-tools/en/seoul-bag-fit.html
@@ -1052,6 +1067,21 @@
   - `atm_withdrawals` (number, 단위: 회, 기본값: `2`): 해외카드 한국 ATM 인출 횟수 (회당 기기수수료 3,600원 기준)
   - `roaming_day_krw` (number, 단위: 원, 기본값: `14000`): 자국 통신사 해외로밍 1일 요금
   - `esim_total_krw` (number, 단위: 원, 기본값: `22000`): 방한 무제한·대용량 eSIM 총 요금
+
+### [141] 방한 여행 원스톱 절약 보드 — 원스톱 보드 · 환전+eSIM + 기후동행 + 부가세 환급
+- KO URL: https://minstar.github.io/haru-tools/korea-trip-allinone.html | EN URL: https://minstar.github.io/haru-tools/en/korea-trip-allinone.html
+- Deep-Link Template: trip_days={trip_days}&travelers={travelers}&shopping_per_person_krw={shopping_per_person_krw}&cash_spend_per_person_krw={cash_spend_per_person_krw}&daily_transit_rides={daily_transit_rides}&fx_usd_rate={fx_usd_rate}&icn_arex_plan={icn_arex_plan}
+- 해결 질문: 방한 여행 원스톱 절약 보드 · 환전·eSIM·기후동행카드·면세환급 총정리
+- 설명: 방한 체류 일수, 동행 인원, 쇼핑·현금 예산, 하루 지하철 탑승 횟수만 입력하면 공항 환전·로밍 대비 명동/트래블카드+eSIM 절약액, 서울 기후동행카드 관광권 vs 티머니(출국 AREX 무료 규정), 외국인 부가세 면세 환급 구간표와 세관 확인 기준을 한 번에 계산합니다.
+- 기본 예시 계산 요약: 스마트 방한 전략 총 절약·환급 합계: 196,000원 절약·환급 (약 $142 USD · 2인 5일 합산) | ① 환전·통신 절약 (트래블카드+eSIM vs 공항·로밍): 99,100원 절약 (환전 스프레드 23,100원 + eSIM 통신 76,000원) | ② 서울 교통패스 판정 (기후동행 vs 티머니): 기후동행카드 관광권 추천 · 2인 총 32,900원 절약 (1인 22,450원 vs 티머니 38,900원) | ③ 외국인 부가세(VAT) 면세 환급 & 세관 확인: 64,000원 (1인 32,000원 · 즉시환급 또는 공항 키오스크 간편 환급 대상)
+- 입력 파라미터:
+  - `trip_days` (select, 기본값: `5`, 선택값: 2=2일 (2일권 8,000원), 3=3일 (3일권 10,000원), 5=5일 (5일권 15,000원), 7=7일 (7일권 20,000원), 10=10일 (7일+3일권 30,000원)): 한국 체류 일정
+  - `travelers` (number, 단위: 명, 기본값: `2`): 동행 인원수
+  - `shopping_per_person_krw` (number, 단위: 원, 기본값: `450000`): 1인당 면세·올리브영·백화점 쇼핑 예산
+  - `cash_spend_per_person_krw` (number, 단위: 원, 기본값: `350000`): 1인당 시장·식당·환전 예산
+  - `daily_transit_rides` (number, 단위: 회, 기본값: `4`): 하루 평균 서울 지하철·버스 탑승 횟수
+  - `fx_usd_rate` (number, 단위: 원/USD, 기본값: `1380`): 기준 환율 (USD/KRW)
+  - `icn_arex_plan` (select, 기본값: `2`, 선택값: 2=입국 티머니(4,450원) + 출국 기후동행 무료 하차, 1=출국 서울→인천공항만 이용 (기후동행 0원 무료), 0=공항 리무진버스·택시 별도 이용): 인천공항철도(AREX 일반열차) 이용 계획
 
 ## 신앙·일상 (9)
 
@@ -1469,7 +1499,7 @@
   - `same_day_other_usd` (number, 단위: USD, 기본값: `0`): 같은 날 입항 타 직구 주문액 (합산과세)
   - `customs_fx_krw` (number, 단위: 원/USD, 기본값: `1380`): 관세청 주간 고시 과세환율
 
-## 일·학습 (14)
+## 일·학습 (15)
 
 ### [82] 시험과 지원 사이 — 자격시험과 지원 마감
 - KO URL: https://minstar.github.io/haru-tools/exam-dates.html
@@ -1673,7 +1703,22 @@
   - `extra_bonus_pts` (number, 단위: 점, 기본값: `2`): 기타 가점 (사회봉사·중앙부처 추천 등)
   - `penalty_pts` (number, 단위: 점, 기본값: `0`): 출입국법·국내법 위반 감점
 
-## AI·개발 (13)
+### [140] 이직·연봉협상 원스톱 보드 — 원스톱 보드 · 실수령 순증 + 13분할 함정 + DSR 상승분
+- KO URL: https://minstar.github.io/haru-tools/job-offer-allinone.html | EN URL: https://minstar.github.io/haru-tools/en/job-offer-allinone.html
+- Deep-Link Template: current_salary={current_salary}&offer_salary={offer_salary}&offer_bonus_yr={offer_bonus_yr}&nontax_monthly={nontax_monthly}&dependents={dependents}&sev_mode={sev_mode}&commute_extra_mo={commute_extra_mo}
+- 해결 질문: 이직·연봉협상 원스톱 비교 보드 · 오퍼 수락하면 통장과 대출한도가 얼마나 늘까?
+- 설명: 현 직장 연봉과 이직 오퍼(기본급+성과급+비과세 식대+퇴직금 포함 여부)를 한 번만 입력하면 월 실수령액 순증가분, 인상분 한계 공제율, 퇴직금 가치 포함 연간 세후 총보상, 주담대 스트레스 DSR 40% 추가 대출 여력을 한 화면에서 비교합니다.
+- 기본 예시 계산 요약: 이직 실익 판정 & 월 실수령액 순증: +885,617원/월 순증 (통근·식비 차감 실질 +835,617원/월 · 연 총보상 +14,432,835원) | 연간 세후 총보상 (월급+성과급+퇴직금): 68,352,804원 vs 현재 53,919,969원 (+14,432,835원 · 세후 성과급 3,238,764원) | 연봉 인상분 세후 유지율 & 한계 공제율: 세전 인상분 19,000,000원 중 73% 실수령 (한계 공제율 27%) | 월 실수령액 · 4대보험·세금 비교: 현재 월 4,090,553원 (공제 742,780원) → 오퍼 월 4,976,170원 (공제 1,023,830원)
+- 입력 파라미터:
+  - `current_salary` (number, 단위: 원, 기본값: `58000000`): 현 직장 계약 연봉 (퇴직금 별도)
+  - `offer_salary` (number, 단위: 원, 기본값: `72000000`): 이직 오퍼 기본 연봉
+  - `offer_bonus_yr` (number, 단위: 원, 기본값: `5000000`): 오퍼 연간 확정 성과급·사이닝 연환산
+  - `nontax_monthly` (number, 단위: 원, 기본값: `200000`): 월 비과세 식대·자가운전보조금
+  - `dependents` (number, 단위: 명, 기본값: `1`): 본인 포함 공제 대상 가족 수
+  - `sev_mode` (select, 기본값: `0`, 선택값: 0=퇴직금 별도 (표준 12개월 분할 · 연 1/12 퇴직금 별도 적립), 1=퇴직금 포함 계약 (13개월 분할 · 실제 기본급 7.7% 축소 주의)): 오퍼 퇴직금 계약 방식
+  - `commute_extra_mo` (number, 단위: 원, 기본값: `50000`): 이직 시 추가 월 통근·식비 증감
+
+## AI·개발 (14)
 
 ### [88] 일곱 모델 견적서 — 모델 7종 월간 비용
 - KO URL: https://minstar.github.io/haru-tools/llm-budget.html | EN URL: https://minstar.github.io/haru-tools/en/llm-budget.html
@@ -1885,6 +1930,22 @@
   - `active_top_k` (number, 단위: 개, 기본값: `5`): 동적 검색(defer_loading) 시 활성 Top-K 툴 수
   - `cache_hit_pct` (number, 단위: %, 기본값: `55`): 프롬프트 캐싱 적중률 (Cache Hit)
   - `in_rate_1m` (number, 단위: $/1M, 기본값: `3`): 베이스 모델 입력 토큰 단가 (1M 기준)
+
+### [142] AI 에이전트 FinOps 원스톱 감사 — 원스톱 보드 · MCP + 과잉반추 + 캐싱 + H100 손익분기
+- KO URL: https://minstar.github.io/haru-tools/ai-agent-finops-allinone.html | EN URL: https://minstar.github.io/haru-tools/en/ai-agent-finops-allinone.html
+- Deep-Link Template: monthly_sessions={monthly_sessions}&core_turns={core_turns}&waste_turns={waste_turns}&mcp_tools_loaded={mcp_tools_loaded}&obs_tokens_turn={obs_tokens_turn}&cache_hit_pct={cache_hit_pct}&search_calls_session={search_calls_session}&model_tier={model_tier}
+- 해결 질문: AI 에이전트 원가·최적화 원스톱 감사 보드 · 3단 레버로 월 API 청구액 70%+ 압축
+- 설명: 월간 에이전트 세션, 유효·과잉반추 턴 수, MCP 툴 스키마 개수, 모델 티어, 캐시 적중률을 한 번만 입력하면 최적화 전 O(N²) 누적 청구액부터 ① MCP 동적 로딩(defer_loading) ② 과잉반추 조기종료 ③ 프롬프트 캐싱 3단 절감 폭포수와 H100 GPU 셀프호스팅 손익분기를 한 화면에서 감사합니다.
+- 기본 예시 계산 요약: 3단 최적화 후 최종 월 청구액 (vs 원시 청구액): $2,573/월 (원시 $16,375 → $13,802 절감 · -84.3%) | ① MCP 동적 로딩(Top-5 defer_loading) 월 절감: $10,200/월 절감 (60툴 전체 주입 → Top-5 메타 검색 압축) | ② 과잉반추(Over-reflection) 조기종료 월 절감: $2,016/월 절감 (중복 2턴 및 불필요 검색 API 제거) | ③ 프롬프트 캐싱(65%) 프리픽스 월 절감: $1,586/월 절감 (Claude Sonnet 4 캐시 90% 할인 적용)
+- 입력 파라미터:
+  - `monthly_sessions` (number, 단위: 회, 기본값: `25000`): 월간 에이전트 실행 세션 수
+  - `core_turns` (number, 단위: 턴, 기본값: `6`): 세션당 핵심 추론·도구 턴 수
+  - `waste_turns` (number, 단위: 턴, 기본값: `2`): 확정 후 과잉반추 중복 턴 수
+  - `mcp_tools_loaded` (number, 단위: 개, 기본값: `60`): 전체 주입 MCP 툴 스키마 개수
+  - `obs_tokens_turn` (number, 단위: 토큰, 기본값: `1400`): 턴당 신규 관찰·출력 토큰
+  - `cache_hit_pct` (number, 단위: %, 기본값: `65`): 프롬프트 프리픽스 캐시 적중률
+  - `search_calls_session` (number, 단위: 회, 기본값: `2`): 세션당 외부 웹 검색 API 호출
+  - `model_tier` (select, 기본값: `0`, 선택값: 0=Claude Sonnet 4 ($3.0 / $15.0 · 캐시 90% 할인), 1=GPT-4.1 ($2.0 / $8.0 · 캐시 75% 할인), 2=Gemini 2.5 Pro ($1.25 / $10.0 · 캐시 75% 할인), 3=DeepSeek-V3 / Flash ($0.27 / $1.10 · 캐시 74%)): 베이스 LLM 단가 · 캐시 티어
 
 ## 이동·교통 (5)
 

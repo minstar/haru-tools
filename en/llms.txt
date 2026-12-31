@@ -1,4 +1,4 @@
-# Haru Tools — Global AI Infra FinOps & Korea Expat/Statutory Finance Calculators (55 EN Tools)
+# Haru Tools — Global AI Infra FinOps & Korea Expat/Statutory Finance Calculators (59 EN Tools)
 
 > Zero-login, browser-local interactive calculators spotlighting **Global AI Infra FinOps** (`vram-selfhost-breakeven`, `rl-posttraining-cost`, `agent-overreflection-waste`, `voice-reasoning-cost`), **Korea Expat & Statutory Finance** (`expat-flat-tax-breakeven`, `korea-f27-visa-points`, Year-End Tax 25%, Gift Tax 300M, ETF DRIP, Stress DSR 40%), and Korea Inbound Travel—with **pre-filled URL query parameter deep-links (`URL-as-API`)** and verified December 2026 pricing & statutory brackets.
 
@@ -26,7 +26,7 @@
 - [2026–2027 Korea Tourist VAT Refund (22 Tiers) & Seoul Climate Card Break-Even Table](https://minstar.github.io/haru-tools/en/table-korea-travel-vat-pass.html): ₩15k–₩5M receipt brackets, ≥₩75k Customs trigger & 1–7 Day Climate Card free outbound AREX rides.
 - [Free Embeddable Calculator Widgets Gallery (12 Flagship Tools · ?embed=1)](https://minstar.github.io/haru-tools/en/widgets.html): Ad-free, zero-cookie auto-resizing iframe widgets for blogs, Notion & technical docs.
 
-## AI & Cloud FinOps Calculators (13)
+## AI & Cloud FinOps Calculators (14)
 
 ### [LLM API Pricing Calculator · GPT-4.1 vs Claude Sonnet 4 vs Gemini 2.5 vs DeepSeek](https://minstar.github.io/haru-tools/en/llm-budget.html)
 - Deep-Link Template: `monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}`
@@ -106,7 +106,13 @@
 - Baseline Output: Monthly API Savings & Architecture Verdict: Dynamic Tool Search saves $4,497/mo (86.7% cheaper · $53,968/yr saved) | Per-Turn Schema Footprint (Eager vs. Dynamic): 26,880 tok → 2,200 tok (saves 24,680 tok / 91.8% · 200K window 13.4%→1.1%) | Eager Loading Monthly Schema Bill: $5,189/mo (3,225.6M raw schema tokens/mo · all 84 tools resent every turn)
 - Query Parameters: `monthly_sessions, turns_per_session, mcp_servers, tools_per_server, tokens_per_tool, active_top_k, cache_hit_pct, in_rate_1m`
 
-## Korea Travel, Airport, Transit & Sightseeing Calculators (15)
+### [2026–2027 AI Agent FinOps All-in-One Cost & Optimization Audit Board · MCP, Over-Reflection, Cache & GPU · Haru Tools](https://minstar.github.io/haru-tools/en/ai-agent-finops-allinone.html)
+- Deep-Link Template: `monthly_sessions={monthly_sessions}&core_turns={core_turns}&waste_turns={waste_turns}&mcp_tools_loaded={mcp_tools_loaded}&obs_tokens_turn={obs_tokens_turn}&cache_hit_pct={cache_hit_pct}&search_calls_session={search_calls_session}&model_tier={model_tier}`
+- Solves: Audit production AI agent monthly spend in one screen: combine O(N^2) multi-step context replay, MCP tool schema defer_loading savings, over-reflection early stopping, prompt caching (74%–90%), and H100 self-hosting break-even.
+- Baseline Output: Optimized vs. Raw Monthly Agent Bill: $2,573/mo (Raw $16,375 → Save $13,802 · -84.3%) | 1. MCP Top-5 defer_loading Monthly Savings: $10,200/mo saved (compresses 60 eager tools to Top-5 search) | 2. Over-Reflection Early-Stop Savings: $2,016/mo saved (eliminates 2 wasted turns & redundant searches)
+- Query Parameters: `monthly_sessions, core_turns, waste_turns, mcp_tools_loaded, obs_tokens_turn, cache_hit_pct, search_calls_session, model_tier`
+
+## Korea Travel, Airport, Transit & Sightseeing Calculators (16)
 
 ### [National Museum of Korea Late Entry & Hours Planner · Wed/Sat Night Opening | Haru Tools](https://minstar.github.io/haru-tools/en/museum-last-entry.html)
 - Deep-Link Template: `visit_date={visit_date}&arr_time={arr_time}&prep_min={prep_min}&per_gallery_min={per_gallery_min}&rest_move_min={rest_move_min}`
@@ -198,7 +204,13 @@
 - Baseline Output: Upfront Cash & Monthly Loan Payment: Upfront 15,280,902 KRW · 693,600 KRW/mo (48 mo · All-in 48,573,702 KRW) | Net Car Acquisition Tax (After Relief): 2,672,720 KRW (Tax base 38,181,818 KRW × 7% · Relief 0 KRW) | Total Registration Costs (Tax + Bond + Fees): 3,280,902 KRW (Tax 2,672,720 + Bond 458,182 + Fees 150,000 KRW)
 - Query Parameters: `vehicle_price, car_type, bond_discount_pct, down_payment, loan_rate_pct, loan_months, extra_reg_fee`
 
-## Living, Renting & Shopping in Korea Calculators (27)
+### [2026–2027 South Korea Trip All-in-One Savings Board · FX, eSIM, Climate Card & VAT Refund · Haru Tools](https://minstar.github.io/haru-tools/en/korea-trip-allinone.html)
+- Deep-Link Template: `trip_days={trip_days}&travelers={travelers}&shopping_per_person_krw={shopping_per_person_krw}&cash_spend_per_person_krw={cash_spend_per_person_krw}&daily_transit_rides={daily_transit_rides}&fx_usd_rate={fx_usd_rate}&icn_arex_plan={icn_arex_plan}`
+- Solves: Enter your Korea trip days, travelers, shopping budget, and daily rides once to calculate total savings across City FX/WOWPASS + eSIM vs. airport roaming, Seoul Climate Card (free outbound AREX to ICN) vs. T-money, and 2026 Korea Tourist VAT Refund brackets.
+- Baseline Output: Total Smart Korea Trip Savings & Refunds: ₩196,000 saved/refunded (~$142 USD · 2 travelers, 5d) | 1. FX Spread & eSIM Savings vs. Airport/Roaming: ₩99,100 saved (FX ₩23,100 + eSIM ₩76,000) | 2. Optimal Seoul Transit Pass Verdict: Buy Climate Card Pass · Save ₩32,900 for 2 (₩22,450 vs. T-money ₩38,900/pp)
+- Query Parameters: `trip_days, travelers, shopping_per_person_krw, cash_spend_per_person_krw, daily_transit_rides, fx_usd_rate, icn_arex_plan`
+
+## Living, Renting & Shopping in Korea Calculators (29)
 
 ### [Korea Lump-Sum Fixed Deposit vs. Monthly Installment Savings Calculator · 13/24 Rule, Parking Yield & 1.4% Tax | Haru Tools](https://minstar.github.io/haru-tools/en/savings-pair.html)
 - Deep-Link Template: `dep_org={dep_org}&sav_org={sav_org}&monthly={monthly}&months={months}&dep_rate={dep_rate}&dep_bonus={dep_bonus}&sav_rate={sav_rate}&sav_bonus={sav_bonus}&wait_rate={wait_rate}&tax_rate={tax_rate}`
@@ -361,3 +373,15 @@
 - Solves: Auto-check South Korea $200 US list-clearance and $150 rest-of-world de minimis duty thresholds, same-day arrival combined taxation, and exact CIF customs duty (0%/8%/13%/20%) plus 10% import VAT. $240 US apparel + $18 shipping owes ₩86,510 total tax.
 - Baseline Output: Customs Verdict & Total Tax Due: Taxable (+$40 over cap) · ₩86,510 total (Duty ₩46,280 + VAT ₩40,230) | De Minimis Check vs. Statutory Cap: $240 vs. $200 cap (item value check; $18 intl freight excluded from cap test) | Taxable CIF Value (Item + Intl Freight): ₩356,040 ($258 × ₩1,380/USD · intl shipping included once taxable)
 - Query Parameters: `origin_mode, item_duty_pct, item_price_usd, intl_ship_usd, same_day_other_usd, customs_fx_krw`
+
+### [2026–2027 South Korea Home-Buying All-in-One Board · Stress DSR 40%, Acquisition Tax & Max Price · Haru Tools](https://minstar.github.io/haru-tools/en/home-buying-allinone.html)
+- Deep-Link Template: `available_cash={available_cash}&annual_income={annual_income}&target_home_price={target_home_price}&loan_rate_pct={loan_rate_pct}&loan_years={loan_years}&stress_dsr_mode={stress_dsr_mode}&first_time_buyer={first_time_buyer}`
+- Solves: Enter your cash and annual income once to simultaneously compute South Korea Stress DSR 40% borrowing cap, 1-home acquisition tax (₩600M–₩900M sliding scale & ₩2.2M first-time relief), legal brokerage cap, monthly payment, and true maximum affordable home price.
+- Baseline Output: Affordability Verdict & Max Home Price: Short by ₩26,715,131 · Max Affordable Home ₩825,000,000 | Required Mortgage vs. Stress DSR / LTV Cap: Loan Needed ₩578,323,320 > Cap ₩551,608,189 (exceeds by ₩26,715,131 · DSR ₩551,608,189) | Acquisition Tax + Legal Bokbi + Reg Fees: ₩28,323,320 (Acq Tax ₩22,733,320 [2.67%] + Bokbi ₩3,740,000 + Reg ₩1,850,000)
+- Query Parameters: `available_cash, annual_income, target_home_price, loan_rate_pct, loan_years, stress_dsr_mode, first_time_buyer`
+
+### [2026–2027 South Korea Job Offer & Salary Raise All-in-One Board · Net Pay, Severance & DSR Boost · Haru Tools](https://minstar.github.io/haru-tools/en/job-offer-allinone.html)
+- Deep-Link Template: `current_salary={current_salary}&offer_salary={offer_salary}&offer_bonus_yr={offer_bonus_yr}&nontax_monthly={nontax_monthly}&dependents={dependents}&sev_mode={sev_mode}&commute_extra_mo={commute_extra_mo}`
+- Solves: Compare your current Korean salary against a new job offer (base + bonus + non-taxable meal + 12-month vs. 13-month severance trap) to see net monthly pay increase, marginal tax rate, total after-tax annual comp, and Stress DSR 40% mortgage capacity boost.
+- Baseline Output: Offer Verdict & Net Monthly Raise: +₩885,617/mo net raise (after commute +₩835,617/mo · annual +₩14,432,835) | Annual After-Tax Total Comp (Pay+Bonus+Sev): ₩68,352,804 vs. current ₩53,919,969 (+₩14,432,835 · net bonus ₩3,238,764) | Marginal Raise Retention & Deduction Rate: Keep 73% of ₩19,000,000 raise (marginal tax+ins 27%)
+- Query Parameters: `current_salary, offer_salary, offer_bonus_yr, nontax_monthly, dependents, sev_mode, commute_extra_mo`

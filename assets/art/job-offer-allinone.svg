@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" fill="none">
+  <rect x="18" y="24" width="348" height="292" rx="26" fill="#e7f5ef" stroke="#c1e1d4" stroke-width="2"/>
+  <rect x="44" y="52" width="296" height="42" rx="12" fill="#14684f"/>
+  <text x="64" y="78" fill="#ffffff" font-family="system-ui,sans-serif" font-size="14" font-weight="800">JOB OFFER · NET RAISE &amp; DSR BOARD</text>
+  <rect x="44" y="114" width="132" height="122" rx="16" fill="#ffffff" stroke="#c1e1d4" stroke-width="2"/>
+  <text x="60" y="140" fill="#526a62" font-family="system-ui,sans-serif" font-size="12" font-weight="700">CURRENT</text>
+  <rect x="60" y="162" width="84" height="16" rx="8" fill="#cbd5e1"/>
+  <rect x="60" y="188" width="66" height="16" rx="8" fill="#94a3b8"/>
+  <text x="60" y="224" fill="#334155" font-family="system-ui,sans-serif" font-size="13" font-weight="800">Base 12m</text>
+  <path d="M184 174H202M196 166L204 174L196 182" stroke="#14684f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="208" y="114" width="132" height="122" rx="16" fill="#ffffff" stroke="#14684f" stroke-width="2.5"/>
+  <text x="224" y="140" fill="#14684f" font-family="system-ui,sans-serif" font-size="12" font-weight="800">NEW OFFER</text>
+  <rect x="224" y="158" width="100" height="18" rx="9" fill="#14684f"/>
+  <rect x="224" y="184" width="82" height="16" rx="8" fill="#38a169"/>
+  <text x="224" y="224" fill="#14684f" font-family="system-ui,sans-serif" font-size="13" font-weight="800">+Net +DSR</text>
+  <rect x="44" y="254" width="296" height="42" rx="12" fill="#ffffff" stroke="#c1e1d4" stroke-width="2"/>
+  <text x="64" y="280" fill="#142b27" font-family="system-ui,sans-serif" font-size="13" font-weight="700">4-Insurances · Marginal Tax · Severance</text>
+</svg>

@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>광고 · 카테고리 스폰서 미디어킷 (Live Telemetry Media Kit) · 하루도구 Haru Tools</title>
 <meta name="description" content="하루도구(Haru Tools) AI FinOps, 금융·연금·절세, 주거·대출, 방한 여행(Korea Travel) 카테고리 직접 스폰서십 및 실시간 검증 트래픽 DB 기반 미디어킷입니다.">
-<link rel="canonical" href="https://minstar.github.io/haru-tools/advertise.html"><meta name="google-adsense-account" content="ca-pub-3115373189689319">
+<link rel="canonical" href="https://minstar.github.io/haru-tools/advertise.html"><meta name="google-adsense-account" content="ca-pub-3115373189689319"><link rel="manifest" href="manifest.webmanifest"><link rel="search" type="application/opensearchdescription+xml" title="Haru Tools" href="https://minstar.github.io/haru-tools/opensearch.xml">
 <meta name="theme-color" content="#1548c9">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
 <link rel="stylesheet" href="haru.css">
@@ -78,8 +78,8 @@
     <div class="mk-stats" aria-label="실시간 플랫폼 지표">
       <div class="mk-stat">
         <span data-ko>가동 중인 시뮬레이터</span><span data-en>Live Interactive Calculators</span>
-        <strong id="mTotalTools">193</strong>
-        <small id="mToolsSub">138 KO + 55 EN · 16 Master Tables</small>
+        <strong id="mTotalTools">201</strong>
+        <small id="mToolsSub">142 KO + 59 EN · 16 Master Tables</small>
       </div>
       <div class="mk-stat">
         <span data-ko>에이전트 디스커버리 표면</span><span data-en>Agent Discovery Surfaces</span>
@@ -112,7 +112,7 @@
 
     <div class="v-grid">
       <article class="v-card" data-cat="ai-finops">
-        <div class="v-head"><span class="v-badge">1 · AI &amp; Cloud FinOps (KO + EN)</span><span class="v-count">28 Pages (13 KO + 13 EN + 2 Hubs)</span></div>
+        <div class="v-head"><span class="v-badge">1 · AI &amp; Cloud FinOps (KO + EN)</span><span class="v-count">30 Pages (14 KO + 14 EN + 2 Hubs)</span></div>
         <h3 data-ko>AI 엔지니어링 · VRAM 셀프호스팅·RL 사후학습·음성/추론 API · 클라우드 인프라</h3>
         <h3 data-en>AI Engineering, VRAM Self-Hosting, RL GRPO, Voice/Reasoning APIs &amp; Cloud Infra</h3>
         <p data-ko>LLM VRAM·GPU 셀프호스팅 vs API 손익분기(<code>vram-selfhost-breakeven</code>), RL 사후학습 GRPO 원가(<code>rl-posttraining-cost</code>), 에이전트 과잉반추 토큰 낭비(<code>agent-overreflection-waste</code>), AI 음성 Realtime·추론 Thinking 원가, GPT-4.1·Claude Sonnet 4·Gemini 2.5·DeepSeek 토큰 견적, 프롬프트 캐싱·배치 손익분기, $20/$200 월 구독 vs BYOK API, RAG·GPU·R2 비용을 설계하는 실무 개발자·CTO 타깃.</p>
@@ -236,9 +236,9 @@
     getAb('headless_total')
   ]).then(([tools,snap,abPv,abBot,abHead])=>{
     if(tools){
-      const ko=Number(tools.totalKoreanTools)||135, en=Number(tools.totalEnglishTools)||52;
+      const ko=Number(tools.totalKoreanTools)||142, en=Number(tools.totalEnglishTools)||59;
       document.getElementById('mTotalTools').textContent=String(ko+en);
-      document.getElementById('mToolsSub').textContent=ko+' KO + '+en+' EN · 7 Playbooks';
+      document.getElementById('mToolsSub').textContent=ko+' KO + '+en+' EN · 16 Master Tables';
     }
     const isCleanSnap=snap && snap.schema_version==='1.2';
     const pv=isCleanSnap?Math.max(Number(snap?.kpis?.total_human_pageviews)||0, abPv):abPv;

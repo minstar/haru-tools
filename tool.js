@@ -23,12 +23,24 @@ const I18N=IS_EN?{
   toastPng:'Saved 1080×1080 PNG summary card.',
   embedBtn:'Embed Widget',embedTitle:'Copy free responsive iframe embed code for blogs, Notion, or WordPress',
   toastEmbed:'Copied responsive iframe embed code.',
+  briefBtn:'3-Line Summary',briefTitle:'Copy a clean 3-line summary + recalculable deep-link for Slack, chat, or posts',
+  toastBrief:'Copied 3-line summary with deep-link.',
+  homeBtn:'All Tools',homeTitle:'Back to Haru Tools directory',
+  cmdBtn:'Search',cmdPlaceholder:'Search 201 calculators, 16 tables, playbooks... (ESC to close)',
+  cmdRecent:'Recently Used',cmdSaved:'Saved Tools',cmdBoards:'One-Stop Boards & Master Tables',cmdResults:'Search Results',
+  cmdEmpty:'No matching calculators or tables found.',cmdInstall:'Install App (Offline)',
+  scenAdd:'+ Save Scenario',scenLoad:'Load Inputs',scenVsLink:'Copy A vs B Link',
+  toastVsLink:'Copied A vs B side-by-side comparison URL.',toastScenLoaded:'Loaded saved scenario inputs.',
+  scenPersistNote:'Saved scenarios persist locally in this browser and are never sent to any server.',
+  profileTitle:'My Saved Numbers',profileLocal:'Local-only',profileSave:'Save',profileApply:'Auto-fill',profileClear:'Clear',
+  toastProfileSaved:'Saved your default numbers locally in this browser.',toastProfileApplied:'Applied your saved numbers.',toastProfileCleared:'Cleared local saved numbers.',
+  gsTitle:'Reverse Goal-Seek Solver',gsHint:'Find the exact input for your target result',gsRun:'Solve & Apply',
   mdColItem:'Metric',mdColVal:'Result',mdFooterPrefix:'Calculated with Haru Tools — Live interactive scenario: ',
   deepLinkState:'Pre-filled via link',presetSuffix:' · Preset',myCond:'My inputs',initPreset:'Default',
   checkState:'Check inputs',checkDetail:'Review input values',
   noDiff:'Modified metrics will appear here when values change.',
-  frozenSuffix:' · Saved baseline',replaceSnap:'Update baseline',compareBtn:'Compare results',
-  toastSnap:'Baseline pinned in this tab. Change any input to compare.',
+  frozenSuffix:' · Saved baseline',replaceSnap:'+ Save scenario',compareBtn:'Compare results',
+  toastSnap:'Saved scenario locally in this browser. Change any input to compare.',
   doneWord:'done',
   deeplinkBanner:'Calculated immediately from your link parameters. Change any input on the left to test other scenarios.',
   adLabel:'ADVERTISEMENT'
@@ -52,12 +64,24 @@ const I18N=IS_EN?{
   toastPng:'1080×1080 결과 요약 카드(PNG)를 저장했습니다.',
   embedBtn:'위젯 퍼가기',embedTitle:'블로그·티스토리·워드프레스에 바로 삽입하는 무료 반응형 위젯 HTML 코드를 복사합니다',
   toastEmbed:'무료 위젯 퍼가기(iframe) 코드를 복사했습니다.',
+  briefBtn:'3줄 요약 복사',briefTitle:'카카오톡·슬랙·블라인드에 바로 붙여넣기 좋은 핵심 3줄 요약과 조건 재계산 링크를 복사합니다',
+  toastBrief:'카톡·슬랙용 3줄 요약과 재계산 링크를 복사했습니다.',
+  homeBtn:'전체 목록',homeTitle:'하루도구 전체 계산기 목록으로 이동',
+  cmdBtn:'검색',cmdPlaceholder:'201개 계산기·16개 조견표·플레이북 즉시 검색... (ESC 닫기)',
+  cmdRecent:'최근 사용한 도구',cmdSaved:'저장한 도구',cmdBoards:'원스톱 통합 보드 · 마스터 조회표',cmdResults:'검색 결과',
+  cmdEmpty:'일치하는 계산기나 조견표가 없습니다.',cmdInstall:'앱 설치 (오프라인)',
+  scenAdd:'+ 시나리오 보관',scenLoad:'입력 불러오기',scenVsLink:'A vs B 비교 링크',
+  toastVsLink:'두 시나리오를 나란히 비교하는 A vs B 공유 링크를 복사했습니다.',toastScenLoaded:'보관한 시나리오의 입력값을 불러왔습니다.',
+  scenPersistNote:'보관한 시나리오는 이 기기 브라우저에만 자동 저장되며 서버로 전송되지 않습니다.',
+  profileTitle:'내 기본 조건',profileLocal:'이 브라우저에만 저장',profileSave:'기억하기',profileApply:'1클릭 채우기',profileClear:'지우기',
+  toastProfileSaved:'내 기본 조건을 이 브라우저에 로컬 저장했습니다.',toastProfileApplied:'저장된 내 기본 조건을 자동으로 채웠습니다.',toastProfileCleared:'로컬 기본 조건을 초기화했습니다.',
+  gsTitle:'목표값으로 거꾸로 역산 (Goal-Seek)',gsHint:'원하는 결과값을 넣으면 필요한 입력값을 자동 역산',gsRun:'역산 적용',
   mdColItem:'항목',mdColVal:'계산 결과',mdFooterPrefix:'계산 출처 및 조건 바꿔 다시 계산하기: ',
   deepLinkState:'링크 맞춤 조건',presetSuffix:' · 예시',myCond:'내 조건',initPreset:'처음 예시',
   checkState:'입력 점검',checkDetail:'조건을 확인해 주세요',
   noDiff:'같은 이름의 항목에서 달라진 값이 여기에 표시됩니다.',
-  frozenSuffix:' · 보관한 결과',replaceSnap:'현재 값으로 교체',compareBtn:'결과 비교하기',
-  toastSnap:'이 탭에 결과를 잠시 보관했어요. 조건을 바꿔 비교하세요.',
+  frozenSuffix:' · 보관 시나리오',replaceSnap:'+ 시나리오 추가',compareBtn:'결과 비교하기',
+  toastSnap:'이 브라우저에 시나리오를 보관했어요. 조건을 바꿔 나란히 비교하세요.',
   doneWord:'완료',
   deeplinkBanner:'전달된 맞춤 조건으로 바로 계산했습니다. 왼쪽 입력값을 바꿔 다른 시나리오와 비교해 보세요.',
   adLabel:'ADVERTISEMENT · 광고'
@@ -292,7 +316,7 @@ function emitHaruBeacon(eventType,extra={}){
               if(safePk)keys.push('pk_'+safePk);
             }
           }
-        }else if(eventType==='copy_markdown'||eventType==='copy_deeplink'||eventType==='copy_embed'||eventType==='export_png'||eventType==='export_csv'){
+        }else if(eventType==='copy_markdown'||eventType==='copy_deeplink'||eventType==='copy_embed'||eventType==='copy_brief'||eventType==='copy_vs_link'||eventType==='export_png'||eventType==='export_csv'){
           keys.push('copy_total','tc_'+lang+'_'+slug);
         }else if(eventType==='webmcp_execute'){
           keys.push('webmcp_total');
@@ -652,6 +676,388 @@ function buildEmbedSnippet(fields){
  return '<iframe src="'+embedUrl+'" title="'+safeTitle+'" width="100%" height="720" loading="lazy" style="border:1px solid #dbe1e9;border-radius:16px;background:#fff;max-width:100%" referrerpolicy="no-referrer-when-downgrade"></iframe>\n<p style="font-size:13px;margin:8px 0 0;color:#506079">'+credit+'</p>';
 }
 
+function buildBriefSummary(fields,resultPairs,focusIdx){
+ const title=($('h1')?.textContent||document.title||'Haru Tools').trim();
+ const url=buildDeepLinkUrl(fields);
+ const sep=url.includes('?')?'&':'?';
+ const liveUrl=url+sep+'compare=1#tool';
+ const fi=resultPairs[focusIdx]?focusIdx:0;
+ const picked=[];
+ if(resultPairs[fi])picked.push(resultPairs[fi]);
+ for(let i=0;i<resultPairs.length&&picked.length<3;i++){if(i!==fi)picked.push(resultPairs[i]);}
+ const head=IS_EN?('📌 [Haru Tools] '+title):('📌 [하루도구] '+title);
+ const body=picked.map(([k,val])=>'• '+k+': '+val).join('\n');
+ const tail=IS_EN?('👉 Recalculate with your numbers: '+liveUrl):('👉 내 조건으로 바로 비교하기: '+liveUrl);
+ return head+'\n'+body+'\n'+tail;
+}
+
+function buildVsDeepLinkUrl(fields,baselineInputs){
+ const baseUrl=buildDeepLinkUrl(fields);
+ const pairs=[];
+ if(baselineInputs&&typeof baselineInputs==='object'){
+   for(const [k,val] of Object.entries(baselineInputs)){
+     if(val!==''&&val!==null&&val!==undefined)pairs.push(encodeURIComponent(k)+':'+encodeURIComponent(String(val)));
+   }
+ }
+ const sep=baseUrl.includes('?')?'&':'?';
+ return baseUrl+sep+(pairs.length?('vs='+pairs.join(',')+'&'):'')+'compare=1#tool';
+}
+
+function formatKrwWords(val,isEn){
+ const n=Math.round(Number(val));
+ if(!Number.isFinite(n))return '';
+ const sign=n<0?'-':'';
+ const a=Math.abs(n);
+ if(isEn){
+   if(a>=1e9)return sign+'₩'+(a/1e9).toFixed(a%1e9===0?0:2).replace(/\.?0+$/,'')+'B ('+sign+u.n(a)+' KRW)';
+   if(a>=1e6)return sign+'₩'+(a/1e6).toFixed(a%1e6===0?0:1).replace(/\.0$/,'')+'M ('+sign+u.n(a)+' KRW)';
+   if(a>=1e4)return sign+'₩'+(a/1e3).toFixed(0)+'K';
+   return '';
+ }
+ if(a<10000)return '';
+ const jo=Math.floor(a/1e12);
+ const eok=Math.floor((a%1e12)/1e8);
+ const man=Math.floor((a%1e8)/1e4);
+ const rem=a%1e4;
+ const parts=[];
+ if(jo)parts.push(u.n(jo)+'조');
+ if(eok)parts.push(u.n(eok)+'억');
+ if(man)parts.push(u.n(man)+'만');
+ if(rem&&!jo&&!eok)parts.push(u.n(rem));
+ return sign+parts.join(' ')+' 원';
+}
+
+function formatFieldReadout(val,unit,isEn){
+ const n=Number(val);
+ if(!Number.isFinite(n)||n===0)return '';
+ const ut=(unit||'').trim();
+ if(ut==='원'||ut==='KRW'||ut==='원/월'||ut==='원/년')return formatKrwWords(n,isEn);
+ if(ut==='만원'||ut==='만 원')return formatKrwWords(n*10000,isEn);
+ if(ut==='M KRW'||ut==='백만원')return isEn?('₩'+u.n(n,1)+'M ('+formatKrwWords(n*1000000,false)+')'):formatKrwWords(n*1000000,false);
+ if(ut==='USD'||ut==='$'){
+   if(Math.abs(n)>=1e6)return '$'+(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M ($'+u.n(n)+')';
+   if(Math.abs(n)>=1000)return '$'+(n/1e3).toFixed(1).replace(/\.0$/,'')+'K ($'+u.n(n)+')';
+   return '';
+ }
+ if(/토큰|tokens?|회|calls?|runs?|건|세션|sessions?|prompts?/i.test(ut)){
+   const a=Math.abs(n);
+   if(a>=1e6)return (n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M '+(isEn?ut:('('+u.n(Math.round(n/1e4))+'만 '+ut+')'));
+   if(a>=1e4)return isEn?((n/1e3).toFixed(1).replace(/\.0$/,'')+'K '+ut):(u.n(n/1e4,1)+'만 '+ut);
+ }
+ return '';
+}
+
+function parsePrimaryMetric(str){
+ const s=String(str||'');
+ const m=s.match(/(₩|\$)?(-?\d[\d,]*(?:\.\d+)?)\s*(원|KRW|%|USD|GB|만\s*원|개월|년|회|tok\/s|M)?/);
+ if(!m)return null;
+ const num=Number(m[2].replace(/,/g,''));
+ if(!Number.isFinite(num))return null;
+ const unit=(m[1]||'')+(m[3]||'');
+ return {num,unit};
+}
+
+function parseFirstCurrencyNumber(str,preferDollar=false){
+ const s=String(str||'');
+ if(preferDollar){
+   const dm=s.match(/\$\s*(-?\d[\d,]*(?:\.\d+)?)/);
+   if(dm)return Number(dm[1].replace(/,/g,''));
+ }
+ const km=s.match(/(?:₩\s*)?(-?\d[\d,]*(?:\.\d+)?)\s*(?:원|KRW)/);
+ if(km)return Number(km[1].replace(/,/g,''));
+ const w2=s.match(/₩\s*(-?\d[\d,]*(?:\.\d+)?)/);
+ if(w2)return Number(w2[1].replace(/,/g,''));
+ const any=s.match(/(-?\d[\d,]*(?:\.\d+)?)/);
+ return any?Number(any[1].replace(/,/g,'')):NaN;
+}
+
+function drawSvgCurve(container,cfg){
+ if(!container||!cfg||!Array.isArray(cfg.series)||!cfg.series.length)return;
+ const W=460,H=168,padL=46,padR=16,padT=18,padB=28;
+ const allX=[],allY=[];
+ cfg.series.forEach(s=>s.pts.forEach(([x,y])=>{if(Number.isFinite(x)&&Number.isFinite(y)){allX.push(x);allY.push(y);}}));
+ if(allX.length<2||allY.length<2)return;
+ const minX=Math.min(...allX),maxX=Math.max(...allX);
+ const minY=Math.min(0,...allY),maxY=Math.max(...allY)*1.08;
+ if(!(maxX>minX)||!(maxY>minY))return;
+ const sx=x=>padL+(x-minX)/(maxX-minX)*(W-padL-padR);
+ const sy=y=>H-padB-(y-minY)/(maxY-minY)*(H-padT-padB);
+ const fmtY=cfg.fmtY||(v=>Math.abs(v)>=1e8?(v/1e8).toFixed(1)+'억':Math.abs(v)>=1e4?(v/1e4).toFixed(0)+'만':u.n(v,0));
+ const fmtX=cfg.fmtX||(v=>u.n(v,0));
+ const ns='http://www.w3.org/2000/svg';
+ const el=(tag,attrs={})=>{const n=document.createElementNS(ns,tag);for(const [k,val] of Object.entries(attrs))n.setAttribute(k,String(val));return n;};
+ const wrap=make('div','','haru-svg-chart');
+ const h4=make('h4',cfg.title||'');
+ if(cfg.subtitle)h4.append(make('small',cfg.subtitle));
+ const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':cfg.title||'Trend chart'});
+ [0,0.5,1].forEach(r=>{
+   const yy=padT+(1-r)*(H-padT-padB);
+   const val=minY+r*(maxY-minY);
+   svg.append(el('line',{x1:padL,y1:yy,x2:W-padR,y2:yy,stroke:'#dce3ec','stroke-width':1,'stroke-dasharray':r===0?'':'3 3'}));
+   const tx=el('text',{x:padL-6,y:yy+3,'text-anchor':'end',fill:'#64748b','font-size':10,'font-family':'ui-monospace,Consolas,monospace'});
+   tx.textContent=fmtY(val);
+   svg.append(tx);
+ });
+ [minX,(minX+maxX)/2,maxX].forEach((xv,idx)=>{
+   const tx=el('text',{x:sx(xv),y:H-8,'text-anchor':idx===0?'start':idx===2?'end':'middle',fill:'#64748b','font-size':10,'font-family':'ui-monospace,Consolas,monospace'});
+   tx.textContent=fmtX(xv);
+   svg.append(tx);
+ });
+ if(Number.isFinite(cfg.currentX)&&cfg.currentX>=minX&&cfg.currentX<=maxX){
+   const cx=sx(cfg.currentX);
+   svg.append(el('line',{x1:cx,y1:padT,x2:cx,y2:H-padB,stroke:'#94a3b8','stroke-width':1.3,'stroke-dasharray':'4 3'}));
+ }
+ cfg.series.forEach(s=>{
+   const d=s.pts.map(([x,y],i)=>(i===0?'M':'L')+sx(x).toFixed(1)+','+sy(y).toFixed(1)).join(' ');
+   svg.append(el('path',{d,fill:'none',stroke:s.color,'stroke-width':2.4,'stroke-linecap':'round','stroke-linejoin':'round','stroke-dasharray':s.dashed?'5 4':''}));
+ });
+ if(cfg.breakEven&&Number.isFinite(cfg.breakEven.x)&&Number.isFinite(cfg.breakEven.y)&&cfg.breakEven.x>=minX&&cfg.breakEven.x<=maxX){
+   const bx=sx(cfg.breakEven.x),by=sy(cfg.breakEven.y);
+   svg.append(el('circle',{cx:bx,cy:by,r:5,fill:'#ffffff',stroke:'#d9480f','stroke-width':2.5}));
+   const bl=el('text',{x:Math.min(W-padR-4,Math.max(padL+4,bx)),y:Math.max(padT+10,by-9),'text-anchor':bx>W*0.72?'end':'middle',fill:'#c2410c','font-size':10,'font-weight':700});
+   bl.textContent=cfg.breakEven.label||'Break-even';
+   svg.append(bl);
+ }
+ wrap.append(h4,svg);
+ const leg=make('div','','haru-svg-legend');
+ cfg.series.forEach(s=>{
+   const item=make('span','');
+   const dot=make('i','');dot.style.background=s.color;
+   item.append(dot,s.name);
+   leg.append(item);
+ });
+ wrap.append(leg);
+ container.append(wrap);
+}
+
+function drawStackedComposition(container,title,segments){
+ if(!container||!Array.isArray(segments)||!segments.length)return;
+ const total=segments.reduce((a,s)=>a+Math.max(0,s.val),0);
+ if(!(total>0))return;
+ const wrap=make('div','','haru-svg-chart');
+ wrap.append(make('h4',title));
+ const bar=make('div','','stacked-bar');
+ const leg=make('div','','haru-svg-legend');
+ segments.forEach(s=>{
+   if(s.val<=0)return;
+   const pct=s.val/total*100;
+   const seg=make('span','');
+   seg.style.width=pct.toFixed(2)+'%';
+   seg.style.background=s.color;
+   seg.title=s.name+' '+pct.toFixed(1)+'%';
+   bar.append(seg);
+   const item=make('span','');
+   const dot=make('i','');dot.style.background=s.color;
+   item.append(dot,s.name+' '+pct.toFixed(1)+'%');
+   leg.append(item);
+ });
+ wrap.append(bar,leg);
+ container.append(wrap);
+}
+
+let __haruDeferredPwa=null;
+function initPwaSupport(){
+ if(IS_EMBED)return;
+ const canSw=location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+ if(canSw && 'serviceWorker' in navigator){
+   window.addEventListener('load',()=>{
+     navigator.serviceWorker.register((IS_EN?'../':'')+'sw.js').catch(()=>{});
+   },{once:true});
+ }
+ window.addEventListener('beforeinstallprompt',e=>{
+   e.preventDefault();
+   __haruDeferredPwa=e;
+   const btn=$('#cmdPwaBtn');
+   if(btn)btn.hidden=false;
+ });
+}
+
+let __haruCmdCatalog=null;
+function mountCommandPaletteAndHeader(){
+ if(IS_EMBED)return;
+ const utils=$('header .utilities');
+ if(utils && !$('#cmdOpen')){
+   const homeA=make('a','','home-pill');
+   homeA.href='./';
+   homeA.title=I18N.homeTitle;
+   homeA.setAttribute('aria-label',I18N.homeTitle);
+   homeA.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg><span>'+I18N.homeBtn+'</span>';
+   const cmdBtn=make('button','','cmd-pill');
+   cmdBtn.type='button';cmdBtn.id='cmdOpen';
+   cmdBtn.setAttribute('aria-label',I18N.cmdBtn+' (Ctrl+K)');
+   cmdBtn.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>'+I18N.cmdBtn+'</span><kbd>⌘K</kbd>';
+   utils.prepend(homeA,cmdBtn);
+   cmdBtn.onclick=()=>openCmdPalette();
+ }
+ let dlg=null,inp=null,body=null,activeIdx=0,flatLinks=[];
+ const resolveHref=(slug,isEnItem)=>{
+   const clean=String(slug||'').replace(/^en\//,'');
+   if(IS_EN)return isEnItem?(clean+'.html'):('../'+clean+'.html');
+   return isEnItem?('en/'+clean+'.html'):(clean+'.html');
+ };
+ const loadCatalog=async()=>{
+   if(__haruCmdCatalog)return __haruCmdCatalog;
+   try{
+     const cached=sessionStorage.getItem('haru.cmd_idx_v21');
+     if(cached){__haruCmdCatalog=JSON.parse(cached);return __haruCmdCatalog;}
+   }catch{}
+   try{
+     const res=await fetch((IS_EN?'../':'')+'api/v1/index.json');
+     if(res.ok){
+       const d=await res.json();
+       __haruCmdCatalog=d;
+       try{sessionStorage.setItem('haru.cmd_idx_v21',JSON.stringify(d));}catch{}
+       return d;
+     }
+   }catch{}
+   return null;
+ };
+ const setHighlight=idx=>{
+   if(!flatLinks.length)return;
+   activeIdx=(idx+flatLinks.length)%flatLinks.length;
+   flatLinks.forEach((a,i)=>{
+     a.setAttribute('aria-selected',String(i===activeIdx));
+     if(i===activeIdx)a.scrollIntoView({block:'nearest'});
+   });
+ };
+ const renderList=(q='')=>{
+   if(!body)return;
+   body.replaceChildren();
+   flatLinks=[];activeIdx=0;
+   const d=__haruCmdCatalog;
+   const norm=s=>String(s||'').toLowerCase().normalize('NFC').replace(/\s+/g,'');
+   const tokens=String(q||'').trim().split(/\s+/).filter(Boolean).map(norm);
+   const addGroup=(title,items)=>{
+     if(!items.length)return;
+     const grp=make('div','','cmd-group');
+     grp.append(make('div',title,'cmd-group-title'));
+     items.forEach(it=>{
+       const a=make('a','','cmd-item');
+       a.href=it.href;
+       a.setAttribute('role','option');
+       const main=make('div','','cmd-item-main');
+       main.append(make('strong',it.title));
+       if(it.sub)main.append(make('small',it.sub));
+       const badge=make('span',it.badge||'','cmd-badge'+(it.isBoard?' is-board':''));
+       a.append(main,badge);
+       a.onmouseenter=()=>setHighlight(flatLinks.indexOf(a));
+       grp.append(a);
+       flatLinks.push(a);
+     });
+     body.append(grp);
+   };
+   if(!tokens.length){
+     let rec=[];try{rec=JSON.parse(get('recent_tools','[]'))||[];}catch{rec=[];}
+     if(Array.isArray(rec)&&rec.length){
+       addGroup(I18N.cmdRecent,rec.slice(0,5).map(r=>({
+         title:r.title,sub:r.slug,href:resolveHref(r.slug,IS_EN&&r.lang==='en'),badge:IS_EN?'Recent':'최근'
+       })));
+     }
+     if(d){
+       const pool=IS_EN?(d.english_calculators||[]):(d.korean_calculators||[]);
+       const savedIds=new Set(get('saved').split(',').filter(Boolean));
+       const savedItems=pool.filter(t=>savedIds.has(String(t.id))).slice(0,6).map(t=>({
+         title:t.short_name||t.title,sub:t.question||t.title,href:resolveHref(t.slug,IS_EN),badge:IS_EN?'Saved':'저장됨'
+       }));
+       if(savedItems.length)addGroup(I18N.cmdSaved,savedItems);
+       const oneStopSlugs=['home-buying-allinone','job-offer-allinone','korea-trip-allinone','ai-agent-finops-allinone'];
+       const featured=pool.filter(t=>oneStopSlugs.includes(t.slug)).map(t=>({
+         title:t.short_name||t.title,sub:t.question||t.title,href:resolveHref(t.slug,IS_EN),badge:IS_EN?'All-in-One':'원스톱 보드',isBoard:true
+       }));
+       const tbls=(d.master_tables||[]).filter(tb=>IS_EN?tb.lang==='en':tb.lang==='ko').slice(0,4).map(tb=>({
+         title:tb.title.split('·')[0].trim(),sub:tb.description,href:resolveHref(tb.slug,tb.lang==='en'),badge:IS_EN?'Master Table':'조견표'
+       }));
+       addGroup(I18N.cmdBoards,[...featured,...tbls]);
+     }
+     if(!flatLinks.length)body.append(make('p',I18N.cmdEmpty,'cmd-empty'));
+     else setHighlight(0);
+     return;
+   }
+   if(!d){body.append(make('p',IS_EN?'Loading catalog...':'도구 목록을 불러오는 중...','cmd-empty'));return;}
+   const entries=[];
+   const prim=IS_EN?(d.english_calculators||[]):(d.korean_calculators||[]);
+   const sec=IS_EN?(d.korean_calculators||[]):(d.english_calculators||[]);
+   const seen=new Set();
+   const pushEntry=(item)=>{
+     const hay=norm([item.title,item.sub,item.slug,item.badge,item.extra].join(' '));
+     if(tokens.every(tk=>hay.includes(tk)))entries.push(item);
+   };
+   prim.forEach(t=>{
+     seen.add(t.slug);
+     const isBoard=/allinone$/.test(t.slug);
+     pushEntry({title:t.short_name||t.title,sub:t.question||t.title,slug:t.slug,href:resolveHref(t.slug,IS_EN),badge:isBoard?(IS_EN?'All-in-One':'원스톱'):t.category,isBoard,extra:(t.parameters||[]).join(' ')});
+   });
+   (d.master_tables||[]).filter(tb=>IS_EN?tb.lang==='en':tb.lang==='ko').forEach(tb=>{
+     pushEntry({title:tb.title.split('·')[0].trim(),sub:tb.description,slug:tb.slug,href:resolveHref(tb.slug,tb.lang==='en'),badge:IS_EN?'Table':'조견표',extra:tb.category});
+   });
+   (d.topic_hubs||[]).filter(h=>h.slug!=='en'&&(IS_EN?h.lang==='en':h.lang!=='en')).forEach(h=>{
+     pushEntry({title:h.title.split('·')[0].trim(),sub:h.description,slug:h.slug,href:resolveHref(h.slug,h.lang==='en'),badge:IS_EN?'Playbook':'플레이북',extra:h.category});
+   });
+   sec.forEach(t=>{
+     if(seen.has(t.slug))return;
+     pushEntry({title:t.short_name||t.title,sub:t.question||t.title,slug:t.slug,href:resolveHref(t.slug,!IS_EN),badge:IS_EN?'KO':'EN',extra:t.category});
+   });
+   if(entries.length)addGroup(I18N.cmdResults+' ('+entries.length+')',entries.slice(0,24));
+   else body.append(make('p',I18N.cmdEmpty,'cmd-empty'));
+   if(flatLinks.length)setHighlight(0);
+ };
+ const ensureDialog=()=>{
+   if(dlg)return;
+   dlg=document.createElement('dialog');
+   dlg.id='haruCmdModal';dlg.className='haru-cmd';
+   dlg.setAttribute('aria-label',I18N.cmdBtn);
+   const hd=make('div','','cmd-head');
+   hd.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+   inp=document.createElement('input');
+   inp.type='search';inp.placeholder=I18N.cmdPlaceholder;inp.autocomplete='off';inp.setAttribute('aria-label',I18N.cmdBtn);
+   const clsBtn=make('button','ESC','cmd-close');clsBtn.type='button';clsBtn.onclick=()=>dlg.close();
+   hd.append(inp,clsBtn);
+   body=make('div','','cmd-body');body.setAttribute('role','listbox');
+   const ft=make('div','','cmd-foot');
+   const keys=make('div','','cmd-keys');
+   keys.innerHTML='<kbd>↑</kbd><kbd>↓</kbd> '+(IS_EN?'Move':'이동')+' · <kbd>Enter</kbd> '+(IS_EN?'Open':'열기')+' · <kbd>ESC</kbd> '+(IS_EN?'Close':'닫기');
+   const pwaBtn=make('button','','pwa-install-btn');
+   pwaBtn.id='cmdPwaBtn';pwaBtn.type='button';pwaBtn.hidden=!__haruDeferredPwa;
+   pwaBtn.innerHTML='📲 <span>'+I18N.cmdInstall+'</span>';
+   pwaBtn.onclick=async()=>{
+     if(!__haruDeferredPwa)return;
+     __haruDeferredPwa.prompt();
+     try{await __haruDeferredPwa.userChoice;}catch{}
+     __haruDeferredPwa=null;pwaBtn.hidden=true;
+   };
+   ft.append(keys,pwaBtn);
+   dlg.append(hd,body,ft);
+   document.body.append(dlg);
+   dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+   inp.addEventListener('input',()=>renderList(inp.value));
+   inp.addEventListener('keydown',e=>{
+     if(e.key==='ArrowDown'){e.preventDefault();setHighlight(activeIdx+1);}
+     else if(e.key==='ArrowUp'){e.preventDefault();setHighlight(activeIdx-1);}
+     else if(e.key==='Enter'&&flatLinks[activeIdx]){e.preventDefault();location.href=flatLinks[activeIdx].href;}
+   });
+ };
+ const openCmdPalette=async()=>{
+   ensureDialog();
+   if(!dlg.open)dlg.showModal();
+   inp.value='';
+   renderList('');
+   inp.focus();
+   if(!__haruCmdCatalog){
+     await loadCatalog();
+     if(dlg.open)renderList(inp.value);
+   }
+ };
+ window.addEventListener('keydown',e=>{
+   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();dlg&&dlg.open?dlg.close():openCmdPalette();return;}
+   if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+     const tag=(document.activeElement?.tagName||'').toUpperCase();
+     if(tag!=='INPUT'&&tag!=='TEXTAREA'&&tag!=='SELECT'&&!document.activeElement?.isContentEditable){
+       e.preventDefault();openCmdPalette();
+     }
+   }
+ });
+}
+
 function renderResultCardPng(fields,resultPairs,focusIdx){
  if(!resultPairs||!resultPairs.length)return;
  const W=1080,H=1080;
@@ -887,15 +1293,15 @@ const NEXT_CHAINS={
   {slug:'savings-pair',en:true,ko:'여유 목돈 정기예금 일시예치 vs 적금+파킹통장',enTxt:'Compare Lump-Sum Deposit vs. Installment Savings',map:()=>({})}
  ],
  107:[
+  {slug:'korea-trip-allinone',en:true,ko:'방한 여행 환전·기후동행·면세환급 원스톱 절약 보드',enTxt:'Open Korea Trip All-in-One Savings Board (FX + Pass + VAT)',map:v=>({trip_days:v(0),daily_transit_rides:v(1),icn_arex_plan:v(4)})},
   {slug:'korea-esim-exchange',en:true,ko:'이 여행 일수로 공항 환전·로밍 vs 명동·eSIM 절약액',enTxt:'Compare Airport FX & Roaming vs. Myeongdong + eSIM',map:v=>({trip_days:v(0)})},
   {slug:'korea-tax-refund',en:true,ko:'방한 쇼핑 부가세 즉시·사후 면세 환급액 계산',enTxt:'Calculate Korea Tourist VAT Tax Refund Brackets',map:()=>({})},
-  {slug:'airport-fares',en:true,ko:'인천공항 리무진버스 vs 택시·자차 장기주차 비교',enTxt:'Compare Incheon Airport Bus vs. Taxi vs. Parking',map:()=>({})},
   {slug:'table-korea-travel-vat-pass',en:true,isTable:true,ko:'방한 면세 환급표(22구간) & 서울 기후동행 손익분기표',enTxt:'Korea VAT Refund (22 Tiers) & Climate Card Master Table'}
  ],
  108:[
+  {slug:'korea-trip-allinone',en:true,ko:'이 쇼핑액으로 방한 여행 환전·패스·환급 원스톱 절약 보드',enTxt:'Model Total Korea Trip Savings (FX + Pass + VAT Refund)',map:v=>({shopping_per_person_krw:Math.round(v(0)+v(1)+v(2))})},
   {slug:'korea-esim-exchange',en:true,ko:'이 쇼핑 예산 기준 공항 환전 vs 명동·트래블카드 절약액',enTxt:'Compare Korea FX Spread & eSIM Savings for This Spend',map:v=>({cash_budget_krw:Math.round(v(0)+v(1)+v(2))})},
   {slug:'korea-transit-pass',en:true,ko:'서울 기후동행카드 관광권 vs 티머니 손익분기',enTxt:'Check Seoul Climate Card vs. T-money Break-Even',map:()=>({})},
-  {slug:'jagalchi-bill-split',en:true,ko:'부산 자갈치시장 활어·상차림 1인당 결제 정산',enTxt:'Split Busan Jagalchi Seafood & Table-Setting Bill',map:()=>({})},
   {slug:'table-korea-travel-vat-pass',en:true,isTable:true,ko:'방한 면세 환급 구간표(1.5만~500만) & 기후동행표',enTxt:'Korea Tourist VAT Refund & Seoul Climate Card Table'}
  ],
  114:[
@@ -938,9 +1344,9 @@ const NEXT_CHAINS={
   {slug:'table-llm-pricing',en:true,isTable:true,ko:'LLM API 단가 · MCP 세금 · GPU VRAM 마스터표',enTxt:'LLM API Pricing, MCP Context Tax & GPU VRAM Table'}
  ],
  133:[
+  {slug:'ai-agent-finops-allinone',en:true,ko:'AI 에이전트 FinOps 원스톱 감사 보드 (MCP+과잉반추+캐싱 통합)',enTxt:'Open AI Agent FinOps All-in-One Cost & Optimization Board',map:v=>({monthly_sessions:v(0),core_turns:v(1),waste_turns:v(2)})},
   {slug:'mcp-context-bloat-cost',en:true,ko:'이 트래픽·단가로 MCP 스키마 컨텍스트 비대화 절감액',enTxt:'Audit MCP Tool Schema Context Bloat with This Traffic',map:v=>({monthly_sessions:v(0),turns_per_session:Math.max(2,Math.round(v(1)+v(2))),in_rate_1m:v(5)})},
   {slug:'agent-search-cost',en:true,ko:'이 턴 수·단가로 멀티스텝 에이전트 O(N²) 토큰·검색 장부',enTxt:'Model Multi-Step ReAct Agent Cost with These Turns',map:v=>({runs:v(0),steps:Math.max(2,Math.round(v(1)+v(2))),in_price:v(5),out_price:v(6)})},
-  {slug:'prompt-cache-cost',en:true,ko:'이 호출량·단가로 프롬프트 캐싱 TTL·배치 50% 손익분기',enTxt:'Cut Repeated Turn Spend with Prompt Caching & 50% Batch',map:v=>({calls:v(0),in_price:v(5),out_price:v(6)})},
   {slug:'table-llm-pricing',en:true,isTable:true,ko:'LLM API 단가 · MCP 세금 · GPU VRAM 마스터표',enTxt:'LLM API Pricing, MCP Context Tax & GPU VRAM Table'}
  ],
  134:[
@@ -956,9 +1362,9 @@ const NEXT_CHAINS={
   {slug:'table-expat-tax-visa',en:true,isTable:true,ko:'외국인 19% 단일세율 손익분기표 & F-2-7 소득배점표 (22구간)',enTxt:'Expat 19% Flat Tax Break-Even & F-2-7 Visa Table'}
  ],
  136:[
+  {slug:'ai-agent-finops-allinone',en:true,ko:'AI 에이전트 FinOps 원스톱 감사 보드 (MCP+과잉반추+캐싱+GPU)',enTxt:'Open AI Agent FinOps All-in-One Cost & Optimization Board',map:v=>({monthly_sessions:v(0),core_turns:v(1),mcp_tools_loaded:Math.round(v(2)*v(3)),cache_hit_pct:v(6)})},
   {slug:'prompt-cache-cost',en:true,ko:'이 MCP 스키마 토큰으로 프롬프트 캐싱 90% 손익분기 계산',enTxt:'Model Prompt Caching ROI for This MCP Schema Size',map:v=>({calls:Math.round(v(0)*v(1)),prefix_tokens:Math.round(v(2)*v(3)*v(4)),in_price:v(7),hit_rate:v(6)})},
   {slug:'agent-search-cost',en:true,ko:'이 세션·턴 수로 멀티스텝 에이전트 O(N²) 토큰·검색 장부',enTxt:'Model Multi-Step ReAct Agent Cost with This Session Volume',map:v=>({runs:v(0),steps:v(1),sys_tokens:Math.round(v(2)*v(3)*v(4)),in_price:v(7),cache_hit:v(6)})},
-  {slug:'agent-overreflection-waste',en:true,ko:'이 호출량으로 에이전트 과잉반추(Over-reflection) 낭비 정산',enTxt:'Audit AI Agent Over-Reflection Waste at This Traffic',map:v=>({monthly_queries:v(0),in_rate_1m:v(7)})},
   {slug:'table-llm-pricing',en:true,isTable:true,ko:'LLM API 단가 · MCP 10~208툴 세금 · VRAM 마스터표',enTxt:'LLM API Pricing, MCP 10–208 Tool Tax & VRAM Table'}
  ],
  137:[
@@ -973,6 +1379,30 @@ const NEXT_CHAINS={
   {slug:'korea-esim-exchange',en:true,ko:'해외결제 환전·트래블카드 환율 스프레드 절약액 계산',enTxt:'Compare Korea FX Spread & Travel Card Savings',map:v=>({cash_budget_krw:Math.round((v(2)+v(3))*v(5))})},
   {slug:'table-korea-travel-vat-pass',en:true,isTable:true,ko:'방한 면세 환급 구간표(1.5만~500만) & 기후동행 손익분기표',enTxt:'Korea Tourist VAT Refund & Seoul Climate Card Table'}
  ],
+ 139:[
+  {slug:'mortgage-dsr-schedule',en:true,ko:'이 대출 조건의 원리금균등·원금균등·체증식 월 상환표',enTxt:'Compare Equal P&I, Principal & Graduated Mortgage Schedules',map:v=>({loan_amount:Math.max(10000000,v(2)-v(0)),annual_rate:v(3),loan_years:v(4),annual_income:v(1),stress_add_rate:v(5)})},
+  {slug:'home-acquisition-tax',en:true,ko:'이 매수가 기준 취득세·생애최초 감면·복비 상세 정산',enTxt:'Verify Detailed Home Acquisition Tax & First-Time Relief',map:v=>({purchase_price:v(2),first_time:v(6)===1?1:0,area_over85:v(6)===2?1:0})},
+  {slug:'cheongyak-home-board',en:true,ko:'이 자본·연소득으로 2027 수도권 청약 안전마진 보드 점검',enTxt:'Check 2027 Seoul/Metro Cheongyak Affordability Board',map:v=>({total_cash:v(0),annual_income:v(1),loan_rate:v(3)})},
+  {slug:'table-home-acquisition-tax',en:true,isTable:true,ko:'2026·2027 아파트 2억~30억 취득세·복비 전체 조견표',enTxt:'2026–2027 Korea Home Acquisition Tax & Brokerage Table'}
+ ],
+ 140:[
+  {slug:'salary-net-pay',en:true,ko:'이직 오퍼 연봉의 4대보험·간이세액 월급 명세서 상세',enTxt:'Inspect Full Monthly Net Salary & 4-Insurances Statement',map:v=>({annual_salary:v(1),sev_included:v(5),nontax_monthly:v(3),dependents:v(4)})},
+  {slug:'home-buying-allinone',en:true,ko:'이직 연봉으로 내집마련 최대 매수가·DSR 원스톱 시뮬레이션',enTxt:'Check Home-Buying Max Price & DSR with New Offer Salary',map:v=>({annual_income:v(1)+v(2)})},
+  {slug:'year-end-tax-refund',en:true,ko:'이직 후 새 연봉 기준 연말정산 카드 25%·IRP 환급 전략',enTxt:'Plan Year-End Tax Refund & 25% Card Split at New Salary',map:v=>({annual_salary:v(1)+v(2)})},
+  {slug:'table-salary-net-pay',en:true,isTable:true,ko:'2026·2027 연봉 2,400만~2억 실수령액 전체표 (34구간)',enTxt:'2026–2027 Korea Net Salary Master Table (₩24M–₩200M)'}
+ ],
+ 141:[
+  {slug:'korea-transit-pass',en:true,ko:'서울 기후동행카드 관광권 vs 티머니 정밀 손익분기',enTxt:'Detailed Seoul Climate Card vs. T-money Break-Even',map:v=>({pass_days:v(0)>7?7:v(0),rides_per_day:v(4),arex_dir:v(6)})},
+  {slug:'korea-tax-refund',en:true,ko:'영수증 3건별 부가세 즉시·공항 사후 환급액 정밀 계산',enTxt:'Calculate Per-Receipt Korea Tourist VAT Refund',map:v=>({r1:Math.round(v(2)*0.5),r2:Math.round(v(2)*0.3),r3:Math.round(v(2)*0.2)})},
+  {slug:'korea-esim-exchange',en:true,ko:'공항 환전·로밍 vs 명동·WOWPASS + eSIM 세부 비교',enTxt:'Detailed Korea FX Spread & eSIM vs. Roaming Savings',map:v=>({trip_days:v(0),cash_budget_krw:v(3)})},
+  {slug:'table-korea-travel-vat-pass',en:true,isTable:true,ko:'방한 면세 환급 구간표(22구간) & 기후동행 손익분기표',enTxt:'Korea Tourist VAT Refund & Seoul Climate Card Table'}
+ ],
+ 142:[
+  {slug:'mcp-context-bloat-cost',en:true,ko:'이 MCP 툴 수로 동적 툴 검색(defer_loading) 상세 감사',enTxt:'Deep-Dive MCP Context Bloat vs. Dynamic Tool Search Audit',map:v=>({monthly_sessions:v(0),turns_per_session:v(1)+v(2),mcp_servers:Math.max(1,Math.round(v(3)/12)),tools_per_server:12,cache_hit_pct:v(5)})},
+  {slug:'agent-overreflection-waste',en:true,ko:'과잉반추(Over-reflection) 중복 턴·검색 낭비 상세 정산',enTxt:'Deep-Dive AI Agent Over-Reflection Token & Search Audit',map:v=>({monthly_queries:v(0),confirm_turn:v(1),extra_waste_turns:v(2)})},
+  {slug:'vram-selfhost-breakeven',en:true,ko:'이 월 토큰 규모에서 H100 GPU 셀프호스팅 vs API 손익분기',enTxt:'Check H100 GPU Self-Hosting vs. Commercial API Break-Even',map:v=>({monthly_tokens_m:Math.max(10,Math.round(v(0)*(v(1)+v(2))*v(4)/1e6))})},
+  {slug:'table-llm-pricing',en:true,isTable:true,ko:'LLM API 단가 · MCP 10~208툴 세금 · VRAM 마스터표',enTxt:'LLM API Pricing, MCP Context Tax & GPU VRAM Table'}
+ ],
  106:[
   {slug:'sole-vs-corp-tax',en:true,ko:'개인사업자·프리랜서 vs 1인 법인 세금·건보료 손익분기 비교',enTxt:'Compare Sole Prop vs. 1-Person Corporation Tax & NHIS',map:(v)=>({annual_net_profit:Math.round(v(1)*(1-v(2)/100))})},
   {slug:'salary-net-pay',en:true,ko:'법인 전환 시 대표이사 급여 4대보험·월 실수령액 명세서',enTxt:'Check Monthly Net Salary & 4-Insurances Breakdown',map:()=>({})},
@@ -985,9 +1415,9 @@ const NEXT_CHAINS={
   {slug:'table-deposit-interest',en:true,isTable:true,ko:'예금 15.4% vs 상호금융 1.4% vs ISA 9.9% 세후 비교표',enTxt:'Korea Deposit 15.4% vs. Mutual 1.4% vs. ISA Tax Table'}
  ],
  109:[
+  {slug:'job-offer-allinone',en:true,ko:'이직·연봉협상 원스톱 보드 (현 연봉 vs 오퍼 실수령·DSR)',enTxt:'Compare Job Offer Raise, Net Pay & DSR All-in-One',map:v=>({current_salary:v(0),offer_salary:Math.round(v(0)*1.2),nontax_monthly:v(2),dependents:v(3)})},
   {slug:'year-end-tax-refund',en:true,ko:'이 연봉으로 연말정산 카드 25% 환급액 계산',enTxt:'Check Korea Year-End Tax Refund with this salary',map:v=>({annual_salary:v(0)})},
   {slug:'sole-vs-corp-tax',en:true,ko:'개인사업자·프리랜서 vs 1인 법인 세금·건보료 손익분기',enTxt:'Compare Korea Sole Prop vs. 1-Person Corp Tax & NHIS',map:v=>({annual_net_profit:v(0)})},
-  {slug:'expat-flat-tax-breakeven',en:true,ko:'외국인 근로자 19% 단일세율 vs 누진세율 손익분기',enTxt:'Check Korea Expat 19% Flat Tax vs. Progressive Break-Even',map:v=>({base_salary_krw:v(0)})},
   {slug:'mortgage-dsr-schedule',en:true,ko:'이 소득으로 주담대 DSR 40% 한도·월 상환액',enTxt:'Check Mortgage Stress DSR 40% limit with this income',map:v=>({annual_income:v(0)})},
   {slug:'table-salary-net-pay',en:true,isTable:true,ko:'2026·2027 연봉 2,400만~2억 월 실수령액 전체표 (34구간)',enTxt:'2026–2027 Korea Net Salary Master Table (₩24M–₩200M)'}
  ],
@@ -998,6 +1428,7 @@ const NEXT_CHAINS={
   {slug:'jeonse-vs-wolse',en:true,ko:'월세 세액공제 17%·15% vs 전세대출 실부담',enTxt:'Compare Jeonse loan vs. Wolse monthly rent tax credit',map:()=>({})}
  ],
  125:[
+  {slug:'home-buying-allinone',en:true,ko:'내집마련 원스톱 보드 (DSR+취득세+복비+최대 매수가 한 번에)',enTxt:'Open Home-Buying All-in-One Board (DSR + Tax + Max Price)',map:v=>({annual_income:v(4),loan_rate_pct:v(1),stress_dsr_mode:v(5)})},
   {slug:'cheongyak-home-board',en:true,ko:'이 소득으로 2027 청약 매수가능 분양가 보드',enTxt:'Check 2027 Cheongyak affordability & safety margin',map:v=>({annual_income:v(4)})},
   {slug:'loan-refinance-break',en:true,ko:'기존 주담대 갈아타기(대환) 손익분기 개월',enTxt:'Check mortgage refinancing break-even months',map:v=>({loan_balance:v(0),old_rate:v(1)})},
   {slug:'loan-prepay-break',en:true,ko:'여유자금 중도상환 vs 정기예금 세후 수익 비교',enTxt:'Compare loan prepayment vs. time deposit after-tax',map:()=>({})}
@@ -1018,9 +1449,9 @@ const NEXT_CHAINS={
   {slug:'loan-refinance-break',en:true,ko:'대환대출 중도상환수수료·인지세 손익분기',enTxt:'Check mortgage refinancing break-even months',map:()=>({})}
  ],
  113:[
+  {slug:'home-buying-allinone',en:true,ko:'이 매수가로 내집마련 원스톱 보드 (DSR+취득세+복비+잔금)',enTxt:'Model This Price in Home-Buying All-in-One Board',map:v=>({target_home_price:v(0),available_cash:Math.round(v(0)*0.35)})},
   {slug:'mortgage-dsr-schedule',en:true,ko:'이 매수가 60% 주담대 월 상환액·스트레스 DSR 계산',enTxt:'Check 60% LTV Mortgage Payment & Stress DSR 40%',map:v=>({loan_amount:Math.round(v(0)*0.6)})},
   {slug:'home-upgrade-tax',en:true,ko:'이 매수가로 1주택 상급지 갈아타기 12억 비과세 정산',enTxt:'Calculate 1-Home Upgrade Net Cash at This Purchase Price',map:v=>({new_buy_price:v(0)})},
-  {slug:'cheongyak-home-board',en:true,ko:'2027 수도권 청약 안전마진·매수한도 보드',enTxt:'Check 2027 Cheongyak Affordability & Safety Margin',map:v=>({total_cash:Math.round(v(0)*0.4)})},
   {slug:'table-home-acquisition-tax',en:true,isTable:true,ko:'2026·2027 아파트 2억~30억 취득세·복비 전체 조견표',enTxt:'2026–2027 Korea Home Acquisition Tax & Brokerage Table'}
  ],
  116:[
@@ -1198,6 +1629,16 @@ function enhance(config) {
    };
    actionsBox.append(dlBtn);
  }
+ if(actionsBox && !$('#copyBrief')){
+   const brBtn=make('button',I18N.briefBtn,'pill');
+   brBtn.id='copyBrief';brBtn.type='button';brBtn.title=I18N.briefTitle;
+   brBtn.onclick=async()=>{
+     const txt=buildBriefSummary(fields,content(),focus);
+     try{await navigator.clipboard.writeText(txt);say(I18N.toastBrief);trackEvent('copy_brief',{tool_id:id,lang:IS_EN?'en':'ko'});emitHaruBeacon('copy_brief',{tool_id:id});}
+     catch{prompt(I18N.briefBtn,txt)}
+   };
+   actionsBox.append(brBtn);
+ }
  if(actionsBox && !$('#copyMd')){
    const mdBtn=make('button',I18N.copyMdBtn,'pill');
    mdBtn.id='copyMd';mdBtn.type='button';mdBtn.title=I18N.copyMdTitle;
@@ -1259,38 +1700,124 @@ function enhance(config) {
    window.addEventListener('load',postEmbedHeight);
  }
 
- /* Auto-synced interactive range sliders on numeric inputs (1-drag live scenario tuning) */
+ /* Auto-synced interactive range sliders + live Korean/Global unit readout & quick-add chips (P2) */
  const sliderPairs=[];
+ const hintPairs=[];
+ const calcSliderMax=(f,defVal,sMin,rawMax,unit)=>{
+   if(Number.isFinite(rawMax)&&rawMax<=sMin)return NaN;
+   let sMax=Number.isFinite(rawMax)?rawMax:Math.max(defVal*4,sMin+100);
+   const isKrw=/^(원|KRW|원\/월|원\/년)$/.test(unit);
+   const isUsd=/^(USD|\$)$/.test(unit);
+   if(defVal===0){
+     if(isKrw&&sMax>=100000000)sMax=Math.min(sMax,500000000);
+     else if(isKrw&&sMax>10000000)sMax=Math.min(sMax,100000000);
+     else if(isUsd&&sMax>=1000)sMax=Math.min(sMax,10000);
+     else if(sMax>1000000)sMax=Math.min(sMax,sMin+50000000);
+   }else if(defVal>0&&sMax>Math.max(defVal*5,1000)){
+     sMax=Math.min(sMax,Math.ceil(defVal*4));
+   }
+   return sMax;
+ };
  fields.forEach(f=>{
    const fieldBox=f.closest('.field'), ctrl=f.closest('.control');
-   if(f.type!=='number'||!fieldBox||!ctrl||fieldBox.classList.contains('enhanced')||fieldBox.querySelector('.haru-slider'))return;
+   if(f.type!=='number'||!fieldBox||!ctrl||fieldBox.classList.contains('enhanced'))return;
+   /* Prevent accidental mouse-wheel number mutation while scrolling */
+   f.addEventListener('wheel',()=>{if(document.activeElement===f)f.blur();},{passive:true});
+   const unit=(ctrl.querySelector('small')?.textContent||'').trim();
    const defVal=Number(f.value);
    const rawMin=f.min!==''?Number(f.min):0;
    const rawMax=f.max!==''?Number(f.max):NaN;
-   if(!Number.isFinite(defVal)||defVal<0)return;
-   if(Number.isFinite(rawMax)&&rawMax<=rawMin)return;
    const sMin=Number.isFinite(rawMin)?rawMin:0;
-   let sMax=Number.isFinite(rawMax)?rawMax:Math.max(defVal*4,sMin+100);
-   if(defVal===0 && sMax>10000)sMax=Math.min(sMax,sMin+10000000);
-   else if(defVal>0 && sMax>Math.max(defVal*5,1000))sMax=Math.min(sMax,Math.ceil(defVal*4));
-   const span=sMax-sMin;
-   if(!(span>0))return;
-   const rawStep=(f.step&&f.step!=='any')?Number(f.step):NaN;
-   let sStep;
-   if(Number.isFinite(rawStep)&&rawStep>0&&(span/rawStep)<=400){sStep=rawStep;}
-   else{
-     const mag=Math.pow(10,Math.floor(Math.log10(span/100)));
-     const norm=(span/100)/mag;
-     sStep=(norm<1.5?1:norm<3.5?2:norm<7.5?5:10)*mag;
-     if(Number.isFinite(rawStep)&&rawStep>0)sStep=Math.max(rawStep,Math.round(sStep/rawStep)*rawStep);
+   let insertAfterEl=ctrl;
+   if(!fieldBox.querySelector('.haru-slider')&&Number.isFinite(defVal)&&defVal>=0){
+     const sMax=calcSliderMax(f,defVal,sMin,rawMax,unit);
+     const span=sMax-sMin;
+     if(Number.isFinite(span)&&span>0){
+       const rawStep=(f.step&&f.step!=='any')?Number(f.step):NaN;
+       let sStep;
+       if(Number.isFinite(rawStep)&&rawStep>0&&(span/rawStep)<=400){sStep=rawStep;}
+       else{
+         const mag=Math.pow(10,Math.floor(Math.log10(span/100)));
+         const norm=(span/100)/mag;
+         sStep=(norm<1.5?1:norm<3.5?2:norm<7.5?5:10)*mag;
+         if(Number.isFinite(rawStep)&&rawStep>0)sStep=Math.max(rawStep,Math.round(sStep/rawStep)*rawStep);
+       }
+       const sl=document.createElement('input');
+       sl.type='range';sl.className='haru-slider';sl.tabIndex=-1;sl.setAttribute('aria-hidden','true');
+       sl.min=String(sMin);sl.max=String(sMax);sl.step=String(sStep);sl.value=String(defVal);
+       sl.oninput=()=>{f.value=sl.value;f.dispatchEvent(new Event('input',{bubbles:true}));};
+       ctrl.after(sl);
+       insertAfterEl=sl;
+       sliderPairs.push([f,sl]);
+     }
    }
-   const sl=document.createElement('input');
-   sl.type='range';sl.className='haru-slider';sl.tabIndex=-1;sl.setAttribute('aria-hidden','true');
-   sl.min=String(sMin);sl.max=String(sMax);sl.step=String(sStep);sl.value=String(defVal);
-   sl.oninput=()=>{f.value=sl.value;f.dispatchEvent(new Event('input',{bubbles:true}));};
-   ctrl.after(sl);
-   sliderPairs.push([f,sl]);
+   const isKrw=/^(원|KRW|원\/월|원\/년)$/.test(unit);
+   const needsAssist=isKrw||/^(만원|만 원|M KRW|백만원|USD|\$)$/.test(unit)||/토큰|tokens?|회|calls?|runs?|건|세션|sessions?|prompts?/i.test(unit);
+   if(needsAssist&&!fieldBox.querySelector('.haru-num-assist')){
+     const assist=make('div','','haru-num-assist');
+     const hint=make('span','','haru-unit-hint');
+     hint.setAttribute('aria-live','off');
+     assist.append(hint);
+     const pName=f.dataset.param||'';
+     const wantChips=isKrw&&!IS_EMBED&&(defVal>=1000000||(Number.isFinite(rawMax)&&rawMax>=50000000));
+     if(wantChips){
+       const chips=make('div','','haru-quick-chips');
+       const bigAsset=defVal>=100000000||/price|loan|cash|deposit|asset|gift|profit|sale|buy|bal|home/i.test(pName);
+       const steps=bigAsset
+         ?(IS_EN?[['+10M',10000000],['+50M',50000000],['+100M',100000000]]:[['+1천만',10000000],['+5천만',50000000],['+1억',100000000]])
+         :(IS_EN?[['+1M',1000000],['+5M',5000000],['+10M',10000000]]:[['+100만',1000000],['+500만',5000000],['+1천만',10000000]]);
+       steps.forEach(([lbl,delta])=>{
+         const cb=make('button',lbl);cb.type='button';
+         cb.onclick=()=>{
+           const cur=Number(f.value)||0;
+           let nxt=cur+delta;
+           if(Number.isFinite(rawMax))nxt=Math.min(rawMax,nxt);
+           f.value=String(nxt);
+           f.dispatchEvent(new Event('input',{bubbles:true}));
+         };
+         chips.append(cb);
+       });
+       if(sMin<=0){
+         const zb=make('button',IS_EN?'0':'0원','qc-zero');zb.type='button';
+         zb.onclick=()=>{f.value='0';f.dispatchEvent(new Event('input',{bubbles:true}));};
+         chips.append(zb);
+       }
+       assist.append(chips);
+     }
+     insertAfterEl.after(assist);
+     hintPairs.push([f,unit,hint,assist]);
+   }
  });
+ /* 1-click Frontier LLM Model Preset Bar for llm-budget (id 88) */
+ if(id===88&&!$('#llmPresetBar')){
+   const firstModelField=fields[3]?.closest('.field');
+   if(firstModelField){
+     let lastModelInput=fields[9]||fields[3];
+     fields.slice(3).forEach(mf=>mf.addEventListener('focus',()=>{lastModelInput=mf;}));
+     const bar=make('div','','llm-preset-bar');bar.id='llmPresetBar';
+     bar.append(make('span',IS_EN?'Quick Model Presets (fills active slot):':'최신 모델 단가 1클릭 채우기:'));
+     const modelPresets=[
+       ['o3 ($2/$8)','o3, 2.0, 8.0'],
+       ['Claude Opus 4 ($15/$75)','Claude Opus 4, 15.0, 75.0'],
+       ['Claude Sonnet 4 ($3/$15)','Claude Sonnet 4, 3.0, 15.0'],
+       ['GPT-4.1 ($2/$8)','GPT-4.1, 2.0, 8.0'],
+       ['Gemini 2.5 Pro ($1.25/$10)','Gemini 2.5 Pro, 1.25, 10.0'],
+       ['DeepSeek-R1 ($0.55/$2.19)','DeepSeek-R1, 0.55, 2.19'],
+       ['Gemini 2.5 Flash ($0.15/$0.6)','Gemini 2.5 Flash, 0.15, 0.6']
+     ];
+     modelPresets.forEach(([lbl,val])=>{
+       const mb=make('button',lbl);mb.type='button';
+       mb.onclick=()=>{
+         if(!lastModelInput)return;
+         lastModelInput.value=val;
+         lastModelInput.dispatchEvent(new Event('input',{bubbles:true}));
+         say(IS_EN?('Inserted '+lbl):lbl+' 단가를 입력했습니다.');
+       };
+       bar.append(mb);
+     });
+     firstModelField.before(bar);
+   }
+ }
  const syncSliders=()=>{
    for(const [f,sl] of sliderPairs){
      const cur=Number(f.value);
@@ -1299,7 +1826,90 @@ function enhance(config) {
      if(cur<Number(sl.min))sl.min=String(cur);
      sl.value=String(cur);
    }
+   for(const [f,unit,hint,assist] of hintPairs){
+     const txt=formatFieldReadout(f.value,unit,IS_EN);
+     hint.textContent=txt;
+     assist.hidden=!txt&&!assist.querySelector('.haru-quick-chips');
+   }
  };
+
+ /* Opt-In Browser-Local "My Saved Numbers" Cross-Calculator Profile (P3) */
+ const PROFILE_GROUPS=[
+   {key:'annual_salary',ko:'연봉',en:'Salary',params:['annual_salary','annual_income','base_salary_krw','gross_pay','annual_net_profit','current_salary'],scaleParams:{annual_income_m:1e-6}},
+   {key:'total_cash',ko:'가용현금',en:'Cash',params:['total_cash','available_cash','my_cash','initial_principal','down_payment','cash_budget_krw','gift_amount']},
+   {key:'dependents',ko:'부양가족',en:'Dependents',params:['dependents','dependents_cnt']},
+   {key:'children_cnt',ko:'자녀',en:'Children',params:['children_u20']},
+   {key:'loan_rate',ko:'금리',en:'Rate',params:['loan_rate','annual_rate','loan_rate_pct','new_rate']},
+   {key:'home_price',ko:'주택가',en:'Home',params:['purchase_price','home_price','target_home_price','new_buy_price']},
+   {key:'loan_amount',ko:'대출금',en:'Loan',params:['loan_amount','loan_balance','new_loan_amt']}
+ ];
+ const matchedProfileFields=[];
+ fields.forEach(f=>{
+   const pk=f.dataset.param||'';
+   for(const g of PROFILE_GROUPS){
+     if(g.params.includes(pk)){matchedProfileFields.push({field:f,group:g,scale:1});break;}
+     if(g.scaleParams&&g.scaleParams[pk]){matchedProfileFields.push({field:f,group:g,scale:g.scaleParams[pk]});break;}
+   }
+ });
+ if(matchedProfileFields.length&&!IS_EMBED&&!document.body.classList.contains('senior')&&!$('#profileBar')){
+   const readProf=()=>{try{return JSON.parse(get('my_profile_v1','{}'))||{};}catch{return {};}};
+   const pBar=make('div','','profile-bar');pBar.id='profileBar';
+   const pMeta=make('div','','pb-meta');
+   const pPreview=make('small','','pb-prev');
+   pMeta.append(make('span','⚡ '+I18N.profileTitle),pPreview);
+   const pBtns=make('div','','pb-btns');
+   const saveBtn=make('button',I18N.profileSave);saveBtn.type='button';
+   const applyBtn=make('button',I18N.profileApply,'pb-apply');applyBtn.type='button';
+   const clearBtn=make('button',I18N.profileClear);clearBtn.type='button';
+   const renderProfUi=()=>{
+     const prof=readProf();
+     const avail=matchedProfileFields.filter(m=>prof[m.group.key]!==undefined&&prof[m.group.key]!=='');
+     applyBtn.hidden=!avail.length;
+     clearBtn.hidden=!Object.keys(prof).length;
+     if(avail.length){
+       const parts=[];const seenG=new Set();
+       avail.forEach(m=>{
+         if(seenG.has(m.group.key))return;seenG.add(m.group.key);
+         const raw=Number(prof[m.group.key]);
+         const disp=m.group.key==='loan_rate'?(raw+'%'):(m.group.key==='dependents'||m.group.key==='children_cnt')?(raw+(IS_EN?'':'명')):(formatKrwWords(raw,IS_EN)||u.n(raw));
+         parts.push((IS_EN?m.group.en:m.group.ko)+' '+disp);
+       });
+       pPreview.textContent=parts.slice(0,3).join(' · ')+' · 🔒 '+I18N.profileLocal;
+     }else{
+       pPreview.textContent='🔒 '+I18N.profileLocal;
+     }
+   };
+   saveBtn.onclick=()=>{
+     const prof=readProf();
+     matchedProfileFields.forEach(m=>{
+       const num=Number(m.field.value);
+       if(Number.isFinite(num)&&num>=0)prof[m.group.key]=Math.round((num/m.scale)*1000)/1000;
+     });
+     save('my_profile_v1',JSON.stringify(prof));
+     renderProfUi();
+     say(I18N.toastProfileSaved);
+   };
+   applyBtn.onclick=()=>{
+     const prof=readProf();
+     let applied=0;
+     matchedProfileFields.forEach(m=>{
+       if(prof[m.group.key]===undefined)return;
+       const vScaled=Math.round(Number(prof[m.group.key])*m.scale*1000)/1000;
+       if(Number.isFinite(vScaled)&&applyFieldQueryValue(m.field,String(vScaled)))applied++;
+     });
+     if(applied){syncSliders();form.dispatchEvent(new Event('input',{bubbles:true}));say(I18N.toastProfileApplied);}
+   };
+   clearBtn.onclick=()=>{
+     save('my_profile_v1','{}');
+     renderProfUi();
+     say(I18N.toastProfileCleared);
+   };
+   pBtns.append(applyBtn,saveBtn,clearBtn);
+   pBar.append(pMeta,pBtns);
+   renderProfUi();
+   const fieldsWrap=form.querySelector('.fields');
+   if(fieldsWrap)fieldsWrap.before(pBar);
+ }
 
  /* Record recently used calculator locally (slug + title only, zero input PII) */
  (function recordRecentTool(){
@@ -1374,9 +1984,97 @@ function enhance(config) {
      bar.style.width=Math.min(100,num/max*100)+'%';track.append(bar);line.append(make('span',label),track,make('b',u.n(num,p)+unit));g.append(line)
    }
  };
+ function renderFlagshipVisual(g){
+   if(!g||!__haruRuntime||typeof __haruRuntime.calc!=='function')return;
+   const curVals=fields.map(f=>f.type==='time'?+f.value.slice(0,2)*60+Number(f.value.slice(3)):['number','select-one'].includes(f.type)?Number(f.value):f.value);
+   if(id===109){
+     const out=__haruRuntime.calc(curVals,u);
+     const netM=parseFirstCurrencyNumber(out[0]?.[1]), insM=parseFirstCurrencyNumber(out[2]?.[1]), taxM=parseFirstCurrencyNumber(out[3]?.[1]);
+     if(netM>0)drawStackedComposition(g,IS_EN?'Monthly Gross Pay Composition':'월 세전 급여 구성 비율',[
+       {name:IS_EN?'Net Pay':'실수령액',val:netM,color:'#15654e'},
+       {name:IS_EN?'4-Insurances':'4대보험',val:Math.max(0,insM),color:'#2b6cb0'},
+       {name:IS_EN?'Income Tax':'소득·지방세',val:Math.max(0,taxM),color:'#c05621'}
+     ]);
+   }else if(id===137){
+     const ptsSole=[],ptsCorp=[];
+     let beX=NaN,beY=NaN;
+     const maxP=Math.max(300000000,Math.ceil(curVals[0]*1.5/50000000)*50000000);
+     for(let p=30000000;p<=maxP;p+=Math.round((maxP-30000000)/10)){
+       const tv=curVals.slice();tv[0]=p;
+       const r=__haruRuntime.calc(tv,u);
+       const sB=parseFirstCurrencyNumber(r[1]?.[1]),cB=parseFirstCurrencyNumber(r[2]?.[1]);
+       if(Number.isFinite(sB)&&Number.isFinite(cB)){
+         ptsSole.push([p,sB]);ptsCorp.push([p,cB]);
+         if(Number.isNaN(beX)&&cB<=sB){beX=p;beY=cB;}
+       }
+     }
+     drawSvgCurve(g,{
+       title:IS_EN?'Annual Tax+NHIS Burden Curve (Sole vs. 1-Person Corp)':'연 순이익 구간별 개인 vs 1인 법인 총부담 곡선',
+       subtitle:Number.isFinite(beX)?(IS_EN?('Break-even ~₩'+u.n(beX/1e6,0)+'M'):('손익분기 약 '+u.n(beX/1e4,0)+'만 원')):'',
+       series:[
+         {name:IS_EN?'Sole Prop Burden':'개인사업자 총부담',pts:ptsSole,color:'#c2410c'},
+         {name:IS_EN?'1-Person Corp Burden':'1인 법인 총부담',pts:ptsCorp,color:'#15654e'}
+       ],
+       currentX:curVals[0],
+       breakEven:Number.isFinite(beX)?{x:beX,y:beY,label:IS_EN?'Break-Even':'손익분기'}:null,
+       fmtX:x=>IS_EN?('₩'+Math.round(x/1e6)+'M'):(Math.round(x/1e4)>=10000?(x/1e8).toFixed(1)+'억':Math.round(x/1e4)+'만'),
+       fmtY:y=>IS_EN?('₩'+Math.round(y/1e6)+'M'):(y>=1e8?(y/1e8).toFixed(1)+'억':Math.round(y/1e4)+'만')
+     });
+   }else if(id===131){
+     const ptsSelf=[],ptsApi=[];
+     const maxM=Math.max(2000,Math.ceil(curVals[7]*2/500)*500);
+     let beX=NaN,beY=NaN;
+     for(let m=Math.max(50,Math.round(maxM/10));m<=maxM;m+=Math.round(maxM/10)){
+       const tv=curVals.slice();tv[7]=m;
+       const r=__haruRuntime.calc(tv,u);
+       const sC=parseFirstCurrencyNumber(r[3]?.[1],true),aC=parseFirstCurrencyNumber(r[4]?.[1],true);
+       if(Number.isFinite(sC)&&Number.isFinite(aC)){
+         ptsSelf.push([m,sC]);ptsApi.push([m,aC]);
+         if(Number.isNaN(beX)&&aC>=sC){beX=m;beY=sC;}
+       }
+     }
+     drawSvgCurve(g,{
+       title:IS_EN?'GPU Self-Hosting vs. Commercial API Break-Even Curve':'월간 토큰량별 GPU 셀프호스팅 vs 상용 API 손익분기 곡선',
+       subtitle:Number.isFinite(beX)?(IS_EN?('Crosses ~'+u.n(beX)+'M tok/mo'):('역전 구간 약 '+u.n(beX)+'M tok/월')):'',
+       series:[
+         {name:IS_EN?'24/7 GPU Self-Host':'GPU 셀프호스팅(고정)',pts:ptsSelf,color:'#4f46e5',dashed:true},
+         {name:IS_EN?'Commercial API':'상용 LLM API',pts:ptsApi,color:'#c2410c'}
+       ],
+       currentX:curVals[7],
+       breakEven:Number.isFinite(beX)?{x:beX,y:beY,label:IS_EN?'Break-Even':'손익분기'}:null,
+       fmtX:x=>u.n(x)+'M',
+       fmtY:y=>'$'+u.n(y,0)
+     });
+   }else if(id===130){
+     const ptsDef=[],ptsReg=[];
+     const yrs=Math.max(2,Math.min(40,Math.round(curVals[2])));
+     const step=Math.max(1,Math.ceil(yrs/10));
+     for(let y=1;y<=yrs;y+=step){
+       const tv=curVals.slice();tv[2]=y;
+       const r=__haruRuntime.calc(tv,u);
+       const wD=parseFirstCurrencyNumber(r[1]?.[1]),wR=parseFirstCurrencyNumber(r[2]?.[1]);
+       if(Number.isFinite(wD)&&Number.isFinite(wR)){ptsDef.push([y,wD]);ptsReg.push([y,wR]);}
+     }
+     if(ptsDef.length&&ptsDef[ptsDef.length-1][0]!==yrs){
+       const r=__haruRuntime.calc(curVals,u);
+       const wD=parseFirstCurrencyNumber(r[1]?.[1]),wR=parseFirstCurrencyNumber(r[2]?.[1]);
+       if(Number.isFinite(wD)&&Number.isFinite(wR)){ptsDef.push([yrs,wD]);ptsReg.push([yrs,wR]);}
+     }
+     drawSvgCurve(g,{
+       title:IS_EN?'Year-by-Year After-Tax Compounding (ISA/Pension vs. 15.4%)':'연차별 세후 복리 자산 궤적 (ISA·연금 vs 일반 15.4%)',
+       series:[
+         {name:IS_EN?'ISA / Pension (Deferred)':'절세계좌(ISA·연금)',pts:ptsDef,color:'#15654e'},
+         {name:IS_EN?'Regular Account (15.4%)':'일반계좌(15.4%)',pts:ptsReg,color:'#94a3b8',dashed:true}
+       ],
+       fmtX:x=>x+(IS_EN?'y':'년'),
+       fmtY:y=>IS_EN?('₩'+Math.round(y/1e6)+'M'):(y>=1e8?(y/1e8).toFixed(1)+'억':Math.round(y/1e4)+'만')
+     });
+   }
+ }
+
  function chart(){
    const g=$('#graphic');if(!g)return;g.replaceChildren();
-   if(typeof config.chart==='function'){config.chart(draw,v,fields,u);return;}
+   if(typeof config.chart==='function'){config.chart(draw,v,fields,u);renderFlagshipVisual(g);return;}
    if(id===1){
     const k=v(3),m=v(2),p=k*m,rate=(1-v(9)/100)/1200;
     draw([['예금',p*k*(v(4)+v(5))*rate],['적금',m*k*((k+1)*(v(6)+v(7))+(k-1)*v(8))/2*rate]],'우대 적용 시 세후 이자 · 대기 이자 포함')
@@ -1395,6 +2093,7 @@ function enhance(config) {
      draw(items.sort((a,b)=>a[1]-b[1]),IS_EN?'Estimated monthly cost by model':'입력 단가별 월 예상 비용')
    }else if(id===92)draw([[IS_EN?'Generation':'생성',v(0)*v(1)*(v(2)*v(4)+v(3)*v(5))/1e6,' USD',4],[IS_EN?'Judge':'판정',v(0)*v(1)*(v(6)*v(8)+v(7)*v(9))/1e6,' USD',4]],IS_EN?'Cost across repeated runs':'반복 횟수를 반영한 비용');
    else if(id===97)draw([['A팀',v(0),'승'],['B팀',v(3),'승']],'현재 승수');
+   renderFlagshipVisual(g);
  }
  function extras(ok,r){
    const box=$('#extra');if(!box)return;box.replaceChildren();if(!ok)return;
@@ -1420,11 +2119,136 @@ function enhance(config) {
    if(id===99){head(v(3)===1?'통제된 구간은 제외하세요':'아직 확인이 필요한 항목');const items=['탐방로 통제','예약 조건','교통편'].filter((t,i)=>v(i+3)===2);row('미확인 '+items.length+'건',items.join(' · ')||'출발 전 공지 다시 확인')}
  }
 
+ /* Persistent Multi-Scenario Vault (up to 4 localStorage scenarios + A-vs-B URL + numeric delta badges) (P3) */
+ const curSlugForStore=(location.pathname.split('/').pop()||'tool').replace(/\.html$/,'');
+ const scenStorageKey='scenarios.'+(IS_EN?'en_':'ko_')+curSlugForStore;
+ let savedScenarios=[];
+ let activeScenIdx=-1;
+ const persistNote=$('#comparison')?.parentElement?.querySelector('.muted');
+ if(persistNote && !IS_EMBED)persistNote.textContent=I18N.scenPersistNote;
+
+ const captureInputsObj=()=>{
+   const obj={};
+   fields.forEach((f,i)=>{obj[f.dataset.param||('f'+i)]=f.value;});
+   return obj;
+ };
+ const saveScenList=()=>{
+   if(IS_EMBED)return;
+   try{save(scenStorageKey,JSON.stringify(savedScenarios.slice(0,4)));}catch{}
+ };
+ const renderScenarioChrome=()=>{
+   const cmp=$('#comparison');
+   if(!cmp)return;
+   let tabRow=cmp.querySelector('.scen-tabs');
+   let actRow=cmp.querySelector('.scen-actions');
+   if(!savedScenarios.length){
+     if(tabRow)tabRow.remove();
+     if(actRow)actRow.remove();
+     return;
+   }
+   if(!tabRow){tabRow=make('div','','scen-tabs');cmp.querySelector('.row')?.after(tabRow);}
+   if(!actRow){actRow=make('div','','scen-actions');tabRow.after(actRow);}
+   tabRow.replaceChildren(...savedScenarios.map((sc,idx)=>{
+     const b=make('button','','scen-tab');b.type='button';
+     b.setAttribute('aria-pressed',String(idx===activeScenIdx));
+     b.append(make('span',sc.name));
+     const del=make('span','×','st-del');
+     del.title=IS_EN?'Remove scenario':'시나리오 삭제';
+     del.onclick=e=>{
+       e.stopPropagation();
+       savedScenarios.splice(idx,1);
+       if(!savedScenarios.length){
+         activeScenIdx=-1;before=null;
+         $('#frozen')?.replaceChildren();$('#compared')?.replaceChildren();
+         cmp.hidden=true;if(snap)snap.textContent=I18N.compareBtn;
+       }else{
+         activeScenIdx=Math.min(activeScenIdx,savedScenarios.length-1);
+         selectScenario(activeScenIdx);
+       }
+       saveScenList();render();
+     };
+     b.append(del);
+     b.onclick=()=>{selectScenario(idx);render();};
+     return b;
+   }));
+   actRow.replaceChildren();
+   const activeSc=savedScenarios[activeScenIdx];
+   if(activeSc&&activeSc.inputs){
+     const loadBtn=make('button',I18N.scenLoad);loadBtn.type='button';
+     loadBtn.onclick=()=>{
+       fields.forEach((f,i)=>{
+         const k=f.dataset.param||('f'+i);
+         if(activeSc.inputs[k]!==undefined)applyFieldQueryValue(f,activeSc.inputs[k]);
+       });
+       syncSliders();form.dispatchEvent(new Event('input',{bubbles:true}));
+       say(I18N.toastScenLoaded);
+     };
+     const vsBtn=make('button',I18N.scenVsLink);vsBtn.type='button';
+     vsBtn.onclick=async()=>{
+       const vsUrl=buildVsDeepLinkUrl(fields,activeSc.inputs);
+       try{await navigator.clipboard.writeText(vsUrl);say(I18N.toastVsLink);emitHaruBeacon('copy_vs_link',{tool_id:id});}
+       catch{prompt(I18N.scenVsLink,vsUrl);}
+     };
+     actRow.append(loadBtn,vsBtn);
+   }
+ };
+ function selectScenario(idx){
+   const sc=savedScenarios[idx];
+   if(!sc)return;
+   activeScenIdx=idx;
+   before=sc.results;
+   const list=$('#frozen');if(!list)return;list.replaceChildren();
+   before.forEach(([a,b])=>{const p=make('div','');p.append(make('dt',a),make('dd',b));list.append(p)});
+   if($('#comparison'))$('#comparison').hidden=false;
+   if($('#freezeTitle'))$('#freezeTitle').textContent=sc.name+I18N.frozenSuffix;
+   if(snap)snap.textContent=I18N.replaceSnap;
+   renderScenarioChrome();
+ }
+ function snapshotCurrent(labelText,persist=true){
+  if(!snap)return;
+  const rowsNow=content();
+  if(!rowsNow.length)return;
+  const letters=['A','B','C','D'];
+  const autoName=labelText||((IS_EN?'Scenario ':'안 ')+letters[savedScenarios.length%4]+(sample>0&&presets[sample-1]?(' · '+presets[sample-1][0].slice(0,14)):''));
+  const entry={id:Date.now(),name:autoName,inputs:captureInputsObj(),results:rowsNow};
+  if(savedScenarios.length>=4)savedScenarios.shift();
+  savedScenarios.push(entry);
+  selectScenario(savedScenarios.length-1);
+  if(persist)saveScenList();
+ }
+ function renderDeltaComparison(result){
+   const current=$('#compared');
+   if(!current||!before||!snap)return;
+   current.replaceChildren();
+   for(const [a,b] of result){
+     const prev=before.find(t=>t[0]===a);
+     if(prev&&prev[1]!==b){
+       const rowEl=make('div','','delta-row');
+       const left=make('div','');
+       left.append(make('strong',a),make('div',prev[1]+'  →  '+b,'muted'));
+       rowEl.append(left);
+       const pm=parsePrimaryMetric(prev[1]), cm=parsePrimaryMetric(b);
+       if(pm&&cm&&pm.unit===cm.unit){
+         const diff=cm.num-pm.num;
+         const pct=pm.num!==0?(diff/Math.abs(pm.num)*100):0;
+         const cls=diff>0?'up':diff<0?'down':'flat';
+         const sign=diff>0?'▲ +':diff<0?'▼ ':'';
+         const unitDisp=pm.unit==='%'?'%p':pm.unit;
+         const diffFmt=(pm.unit==='$'||pm.unit==='₩')?(pm.unit+u.n(Math.abs(diff),Math.abs(diff)<100?2:0)):(u.n(diff,Math.abs(diff)<100?1:0)+unitDisp);
+         const badgeTxt=(diff<0&&/^\$|₩/.test(pm.unit)?'▼ -':sign)+diffFmt+(pm.num!==0?(' ('+(diff>0?'+':'')+pct.toFixed(1)+'%)'):'');
+         rowEl.append(make('span',badgeTxt,'delta-badge '+cls));
+       }
+       current.append(rowEl);
+     }
+   }
+   if(!current.children.length)current.append(make('p',I18N.noDiff));
+ }
+
  function render(){
   const result=content(),ok=!!result.length&&!/확인할 항목|입력 확인|조건 확인|다시 입력|입력 오류|사용 방식 확인|시간표 다시 보기|날짜 확인|일자 확인|일정 확인|길이 확인|열차 시각 확인|시간 조정|Check input|Invalid|Review/i.test(result[0][0]);
   extras(ok,result);
   if(snap)snap.disabled=!ok;
-  for(const btn of [$('#copy'),$('#showcard'),$('#shareLink'),$('#copyMd'),$('#exportCsv'),$('#saveCardPng'),$('#copyEmbed')])if(btn)btn.disabled=!ok;
+  for(const btn of [$('#copy'),$('#copyBrief'),$('#showcard'),$('#shareLink'),$('#copyMd'),$('#exportCsv'),$('#saveCardPng'),$('#copyEmbed')])if(btn)btn.disabled=!ok;
   demoButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(sample===i)));
   if(ok){
    const n=result[focus]?focus:0;
@@ -1438,24 +2262,12 @@ function enhance(config) {
    chart();
    updateNextChain(true);
   }else{if(lookup)lookup.textContent=I18N.checkState;if(watch)watch.textContent=I18N.checkDetail;if($('#graphic'))$('#graphic').replaceChildren();updateNextChain(false);}
-  if(before&&snap){
-    const current=$('#compared');current.replaceChildren();
-    for(const [a,b] of result){let prev=before.find(t=>t[0]===a);if(prev&&prev[1]!==b)current.append(make('p',a+'   '+prev[1]+'  →  '+b))}
-    if(!current.children.length)current.append(make('p',I18N.noDiff));
-  }
+  renderDeltaComparison(result);
   if(embedCreditLink){
     const dUrl=buildDeepLinkUrl(fields);
     embedCreditLink.href=dUrl+(dUrl.includes('?')?'&compare=1#tool':'?compare=1#tool');
     postEmbedHeight();
   }
- }
- function snapshotCurrent(labelText){
-  if(!snap)return;
-  before=content();const list=$('#frozen');if(!list)return;list.replaceChildren();
-  before.forEach(([a,b])=>{const p=make('div','');p.append(make('dt',a),make('dd',b));list.append(p)});
-  if($('#comparison'))$('#comparison').hidden=false;
-  if($('#freezeTitle'))$('#freezeTitle').textContent=(labelText||state.textContent)+I18N.frozenSuffix;
-  snap.textContent=I18N.replaceSnap;
  }
  function choose(i){
    fromDeepLink=false;
@@ -1469,14 +2281,41 @@ function enhance(config) {
  form.addEventListener('input',()=>{fromDeepLink=false;sample=-1;syncSliders();render()});
  if($('#reset'))$('#reset').addEventListener('click',()=>{fromDeepLink=false;sample=0;const banner=$('#deeplinkBanner');if(banner)banner.hidden=true;syncSliders();render()});
  form.addEventListener('submit',render);
+ syncSliders();
  render();
 
- /* Hydrate URL Query Parameters (Agent Deep-Link Handoff) */
+ /* Restore saved browser-local scenarios if no incoming URL comparison override */
+ if(!IS_EMBED && !location.search.includes('vs=')){
+   try{
+     const stored=JSON.parse(get(scenStorageKey,'[]'))||[];
+     if(Array.isArray(stored)&&stored.length){
+       savedScenarios=stored.filter(s=>s&&Array.isArray(s.results)&&s.results.length).slice(0,4);
+       if(savedScenarios.length){selectScenario(savedScenarios.length-1);render();}
+     }
+   }catch{}
+ }
+
+ /* Hydrate URL Query Parameters (Agent Deep-Link Handoff + A vs B &vs= Comparison) */
  if(location.search.length>1){
    const sp=new URLSearchParams(location.search);
    const presetIdx=Number(sp.get('preset'));
    let hydratedCount=0;
-   if(sp.get('compare')==='1'){snapshotCurrent(I18N.initPreset);}
+   const vsRaw=sp.get('vs');
+   if(vsRaw){
+     const vsPairs=vsRaw.split(',').map(p=>p.split(':')).filter(a=>a.length===2);
+     let vsHyd=0;
+     vsPairs.forEach(([vk,vv])=>{
+       const kDec=decodeURIComponent(vk),vDec=decodeURIComponent(vv);
+       const tf=fields.find((f,i)=>(f.dataset.param||('f'+i))===kDec);
+       if(tf&&applyFieldQueryValue(tf,vDec))vsHyd++;
+     });
+     if(vsHyd>0){
+       syncSliders();form.oninput();render();
+       snapshotCurrent(IS_EN?'Shared Scenario A':'공유 기준안 A',false);
+     }
+   }else if(sp.get('compare')==='1'){
+     snapshotCurrent(I18N.initPreset,false);
+   }
    if(Number.isInteger(presetIdx)&&presetIdx>=1&&presetIdx<=presets.length){
      choose(presetIdx);
      hydratedCount++;
@@ -1511,9 +2350,97 @@ function enhance(config) {
  }
 
  if(snap)snap.onclick=()=>{
-  snapshotCurrent();render();say(I18N.toastSnap)
+  snapshotCurrent('',true);render();say(I18N.toastSnap)
  };
- if($('#unsnap'))$('#unsnap').onclick=()=>{before=null;$('#frozen').replaceChildren();$('#compared').replaceChildren();$('#comparison').hidden=true;snap.textContent=I18N.compareBtn;snap.focus()};
+ if($('#unsnap'))$('#unsnap').onclick=()=>{savedScenarios=[];activeScenIdx=-1;before=null;saveScenList();$('#frozen').replaceChildren();$('#compared').replaceChildren();$('#comparison').hidden=true;renderScenarioChrome();snap.textContent=I18N.compareBtn;snap.focus()};
+
+ /* Universal Binary-Search Reverse Goal-Seek Solver (P5) */
+ const GOAL_SEEK_MAP={
+   109:{fieldIdx:0,rowIdx:0,labelKo:'원하는 월 실수령액',labelEn:'Target monthly net pay',unitKo:'원',unitEn:'KRW',min:12000000,max:1000000000,round:10000,defTarget:5000000,dollar:false},
+   125:{fieldIdx:0,rowIdx:0,labelKo:'감당 가능한 월 상환액',labelEn:'Target monthly payment',unitKo:'원',unitEn:'KRW',min:10000000,max:3000000000,round:100000,defTarget:2000000,dollar:false},
+   130:{fieldIdx:0,rowIdx:0,labelKo:'목표 최종 세후 자산',labelEn:'Target final net wealth',unitKo:'원',unitEn:'KRW',min:0,max:3000000000,round:100000,defTarget:500000000,dollar:false},
+   137:{fieldIdx:0,rowIdx:3,labelKo:'목표 연간 세후 소득',labelEn:'Target annual after-tax net',unitKo:'원',unitEn:'KRW',min:20000000,max:1500000000,round:100000,defTarget:120000000,dollar:false},
+   126:{fieldIdx:0,rowIdx:1,labelKo:'목표 납부 증여세 이하',labelEn:'Target gift tax cap',unitKo:'원',unitEn:'KRW',min:10000000,max:3000000000,round:100000,defTarget:10000000,dollar:false},
+   113:{fieldIdx:0,rowIdx:0,labelKo:'목표 취득세·부대비용',labelEn:'Target acquisition tax',unitKo:'원',unitEn:'KRW',min:100000000,max:5000000000,round:1000000,defTarget:20000000,dollar:false},
+   88:{fieldIdx:0,rowIdx:0,labelKo:'월 최저 모델 예산 한도',labelEn:'Target lowest monthly bill',unitKo:'USD',unitEn:'USD',min:100,max:50000000,round:100,defTarget:100,dollar:true},
+   101:{fieldIdx:0,rowIdx:0,labelKo:'목표 월 API 예산 한도',labelEn:'Target monthly API budget',unitKo:'USD',unitEn:'USD',min:100,max:50000000,round:100,defTarget:200,dollar:true},
+   102:{fieldIdx:0,rowIdx:0,labelKo:'목표 월 에이전트 예산',labelEn:'Target monthly agent budget',unitKo:'USD',unitEn:'USD',min:100,max:10000000,round:100,defTarget:500,dollar:true},
+   136:{fieldIdx:0,rowIdx:1,labelKo:'목표 월 MCP 스키마 비용',labelEn:'Target monthly MCP cost',unitKo:'USD',unitEn:'USD',min:100,max:10000000,round:100,defTarget:300,dollar:true},
+   139:{fieldIdx:2,rowIdx:4,labelKo:'목표 월 원리금 상환액',labelEn:'Target monthly mortgage payment',unitKo:'원',unitEn:'KRW',min:150000000,max:4000000000,round:1000000,defTarget:2200000,dollar:false},
+   140:{fieldIdx:1,rowIdx:0,labelKo:'목표 이직 후 월 실수령 증가액',labelEn:'Target monthly net raise',unitKo:'원',unitEn:'KRW',min:24000000,max:1000000000,round:100000,defTarget:1000000,dollar:false},
+   142:{fieldIdx:0,rowIdx:0,labelKo:'최적화 후 목표 월 예산',labelEn:'Target optimized monthly budget',unitKo:'USD',unitEn:'USD',min:100,max:5000000,round:100,defTarget:500,dollar:true}
+ };
+ const gsCfg=config.goalSeek||GOAL_SEEK_MAP[id];
+ if(gsCfg && __haruRuntime && typeof __haruRuntime.calc==='function' && fields[gsCfg.fieldIdx] && !$('#goalSeekBox')){
+   const gsBox=document.createElement('details');
+   gsBox.className='goal-seek-box';gsBox.id='goalSeekBox';
+   const sum=document.createElement('summary');
+   sum.append(make('span','🎯 '+I18N.gsTitle),make('small',IS_EN?gsCfg.labelEn:gsCfg.labelKo));
+   const bd=make('div','','goal-seek-body');
+   const rowDiv=make('div','','goal-seek-row');
+   const ctrlSpan=make('span','','control');
+   const gsInp=document.createElement('input');
+   gsInp.type='number';gsInp.min='0';gsInp.step='any';gsInp.value=String(gsCfg.defTarget||'');
+   gsInp.setAttribute('aria-label',IS_EN?gsCfg.labelEn:gsCfg.labelKo);
+   ctrlSpan.append(gsInp,make('small',IS_EN?gsCfg.unitEn:gsCfg.unitKo));
+   const gsRun=make('button',I18N.gsRun,'gs-run');gsRun.type='button';
+   const gsHint=make('span','','haru-unit-hint');
+   const gsMsg=make('div','','goal-seek-msg');
+   const syncGsHint=()=>{gsHint.textContent=formatFieldReadout(gsInp.value,IS_EN?gsCfg.unitEn:gsCfg.unitKo,IS_EN);};
+   gsInp.addEventListener('input',syncGsHint);syncGsHint();
+   gsRun.onclick=()=>{
+     const target=Number(gsInp.value);
+     if(!Number.isFinite(target)||target<0)return;
+     const baseVals=fields.map(f=>f.type==='time'?+f.value.slice(0,2)*60+Number(f.value.slice(3)):['number','select-one'].includes(f.type)?Number(f.value):f.value);
+     const evalAt=x=>{
+       const tv=baseVals.slice();tv[gsCfg.fieldIdx]=x;
+       try{
+         const res=__haruRuntime.calc(tv,u);
+         if(!res||!res[gsCfg.rowIdx])return NaN;
+         if(typeof gsCfg.extract==='function')return gsCfg.extract(res);
+         return parseFirstCurrencyNumber(res[gsCfg.rowIdx][1],Boolean(gsCfg.dollar));
+       }catch{return NaN;}
+     };
+     const fEl=fields[gsCfg.fieldIdx];
+     const loBound=Math.max(gsCfg.min,fEl.min!==''?Number(fEl.min):gsCfg.min);
+     const hiBound=Math.min(gsCfg.max,fEl.max!==''?Number(fEl.max):gsCfg.max);
+     const samples=[];
+     for(let i=0;i<=16;i++){
+       const sx=loBound+(hiBound-loBound)*(i/16);
+       const sy=evalAt(sx);
+       if(Number.isFinite(sy))samples.push([sx,sy]);
+     }
+     if(samples.length<2){gsMsg.textContent=IS_EN?'Unable to solve within valid range.':'현재 조건 범위 내에서 역산할 수 없습니다.';return;}
+     let lo=loBound,hi=hiBound;
+     const asc=samples[samples.length-1][1]>=samples[0][1];
+     for(let i=0;i<samples.length-1;i++){
+       const y0=samples[i][1],y1=samples[i+1][1];
+       if((asc&&y0<=target&&target<=y1)||(!asc&&y0>=target&&target>=y1)){lo=samples[i][0];hi=samples[i+1][0];break;}
+     }
+     for(let it=0;it<50;it++){
+       const mid=(lo+hi)/2;
+       const ym=evalAt(mid);
+       if(!Number.isFinite(ym))break;
+       if(asc){if(ym<target)lo=mid;else hi=mid;}
+       else{if(ym>target)lo=mid;else hi=mid;}
+     }
+     const stepR=gsCfg.round||1;
+     const solved=Math.max(loBound,Math.min(hiBound,Math.round(((lo+hi)/2)/stepR)*stepR));
+     fEl.value=String(solved);
+     syncSliders();
+     form.dispatchEvent(new Event('input',{bubbles:true}));
+     const solvedFmt=formatFieldReadout(solved,(fEl.parentElement?.querySelector('small')?.textContent||'').trim(),IS_EN)||u.n(solved);
+     const fLbl=(fEl.closest('label')?.childNodes[0]?.textContent||'').trim();
+     gsMsg.textContent=IS_EN
+       ?('Solved '+fLbl+' ≈ '+u.n(solved)+' ('+solvedFmt+') — applied to calculator!')
+       :('역산 완료: '+fLbl+' ≈ '+u.n(solved)+' ('+solvedFmt+') → 왼쪽 입력란에 즉시 반영했습니다.');
+     say(gsMsg.textContent);
+   };
+   rowDiv.append(ctrlSpan,gsRun);
+   bd.append(rowDiv,gsHint,gsMsg);
+   gsBox.append(sum,bd);
+   form.append(gsBox);
+ }
  const checks=$$('#tasks input');
  function tally(){if(!$('#done')||!$('#meter')||!checks.length)return;const n=checks.filter(c=>c.checked).length;$('#done').textContent=n===checks.length?checks.length+' / '+checks.length+'  '+I18N.doneWord:n+' / '+checks.length;$('#meter').style.width=100*n/checks.length+'%'}
  if(checks.length){checks.forEach(x=>x.onchange=tally);if($('#startOver'))$('#startOver').onclick=()=>{checks.forEach(x=>x.checked=false);tally()};tally();}
@@ -1545,6 +2472,8 @@ function enhance(config) {
    });
  }
  window.addEventListener('pageshow',()=>{tally();if(id===57&&$('#clock')&&!$('#clock').textContent&&$('#stop'))$('#stop').click()});
+ mountCommandPaletteAndHeader();
+ initPwaSupport();
  registerWebMcpTool(id,fields,form,content);
  initMonetizationAndAnalytics(id);
 }

@@ -377,7 +377,7 @@ foreach ($slug in $allSlugs) {
 $apiV1Dir = Join-Path (Join-Path $root "api") "v1"
 $indexDoc = [ordered]@{
   api_version            = "1.0.0"
-  catalog_version        = "2.0.0"
+  catalog_version        = "2.1.0"
   site                   = "$siteNameKo ($siteNameEn)"
   baseUrl                = $baseUrl
   verifiedAt             = $verifiedAt
@@ -467,10 +467,10 @@ function Copy-ObjectToOrdered([object]$InputObj) {
   return $ord
 }
 
-$finSlugs    = @("sole-vs-corp-tax", "expat-flat-tax-breakeven", "korea-f27-visa-points", "etf-dividend-compound", "year-end-tax-refund", "gift-tax-marriage", "mortgage-dsr-schedule", "nps-early-delayed", "car-tax-installment", "retirement-pension-nhis", "pension-irp-tax", "loan-refinance-break", "capital-gains-check", "deposit-coverage", "savings-pair", "isa-tax-compare", "loan-prepay-break", "interest-withholding", "rollover-threshold", "freelance-tax-reserve", "salary-net-pay", "severance-pay", "minimum-wage-juhyu", "parental-leave-pay")
-$houseSlugs  = @("cheongyak-home-board", "home-upgrade-tax", "home-acquisition-tax", "seoul-home-fee", "jeonse-vs-wolse", "rent-exchange", "guarantee-paperwork", "rent-cashbook", "apartment-bills")
-$aiSlugs     = @("mcp-context-bloat-cost", "vram-selfhost-breakeven", "rl-posttraining-cost", "agent-overreflection-waste", "voice-reasoning-cost", "ai-plan-vs-api", "prompt-cache-cost", "agent-search-cost", "r2-cost", "llm-budget", "embed-cost", "eval-budget", "gpu-hours")
-$travelSlugs = @("korea-customs-duty", "korea-esim-exchange", "korea-transit-pass", "korea-tax-refund", "incheon-transit-window", "seoul-bag-fit", "gwangjang-order-card", "busan-loop-return", "haeundae-capsule-fare", "jagalchi-bill-split")
+$finSlugs    = @("job-offer-allinone", "sole-vs-corp-tax", "expat-flat-tax-breakeven", "korea-f27-visa-points", "etf-dividend-compound", "year-end-tax-refund", "gift-tax-marriage", "mortgage-dsr-schedule", "nps-early-delayed", "car-tax-installment", "retirement-pension-nhis", "pension-irp-tax", "loan-refinance-break", "capital-gains-check", "deposit-coverage", "savings-pair", "isa-tax-compare", "loan-prepay-break", "interest-withholding", "rollover-threshold", "freelance-tax-reserve", "salary-net-pay", "severance-pay", "minimum-wage-juhyu", "parental-leave-pay")
+$houseSlugs  = @("home-buying-allinone", "cheongyak-home-board", "home-upgrade-tax", "home-acquisition-tax", "seoul-home-fee", "jeonse-vs-wolse", "rent-exchange", "guarantee-paperwork", "rent-cashbook", "apartment-bills")
+$aiSlugs     = @("ai-agent-finops-allinone", "mcp-context-bloat-cost", "vram-selfhost-breakeven", "rl-posttraining-cost", "agent-overreflection-waste", "voice-reasoning-cost", "ai-plan-vs-api", "prompt-cache-cost", "agent-search-cost", "r2-cost", "llm-budget", "embed-cost", "eval-budget", "gpu-hours")
+$travelSlugs = @("korea-trip-allinone", "korea-customs-duty", "korea-esim-exchange", "korea-transit-pass", "korea-tax-refund", "incheon-transit-window", "seoul-bag-fit", "gwangjang-order-card", "busan-loop-return", "haeundae-capsule-fare", "jagalchi-bill-split")
 
 $finSection = Copy-ObjectToOrdered $rawBench.finance
 $finSection["topic_hub_url"]           = "$baseUrl/hub-finance-tax.html"
@@ -553,7 +553,7 @@ $mcpDoc = [ordered]@{
   schema_version   = "1.0"
   name             = "haru-tools"
   display_name     = "$siteNameEn ($siteNameKo) - URL-as-API Calculators & Statutory Benchmarks"
-  version          = "2.0.0"
+  version          = "2.1.0"
   verified_at      = $verifiedAt
   description      = "Zero-backend bilingual ($($koDirectory.Count) KO / $($enDirectory.Count) EN + 7 bilingual Playbook Hubs + 16 Master Lookup Tables + Free Embed Widgets) calculators and statutory benchmarks for Global AI/Cloud FinOps (MCP context bloat vs. defer_loading, LLM VRAM & GPU self-hosting break-even, RL post-training GRPO cost, agent over-reflection waste, Realtime Voice & Reasoning API, GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3), Korea Business, Customs & Expat Tax/Visa (Korea Customs Import Duty `$150/`$200 de minimis & CIF VAT, Sole Prop vs. 1-Person Corp break-even, 19% Expat Flat Tax break-even, F-2-7 Visa Points 80-pt), Korean 2026/2027 Year-End Tax Refund, Marriage 300M Gift Tax, ETF Dividend DRIP Compounding, Mortgage Stress DSR 40%, NPS Early/Delayed Pension, Car Acquisition Tax & Installment, 2027 Cheongyak & Stress DSR 3, 1-home upgrade tax, retirement private pension & NHIS dependent cliff, personal finance, payroll/minimum wage/parental leave 6+6/severance, Seoul housing, and Korea Inbound Travel. Exposes a zero-install remote Streamable HTTP MCP endpoint, a local stdio MCP server (mcp-server/), CLI Agent Skills (skills/), in-browser WebMCP tools (navigator.modelContext), and CORS-enabled JSON endpoints (/api/v1/)."
   homepage         = "$baseUrl/"
@@ -631,6 +631,7 @@ foreach ($tbl in $masterTables) {
 
 # 6b. Add Top High-CPC Korean Calculators & Flagship English Twins
 $featuredKoSlugs = @(
+  "home-buying-allinone", "job-offer-allinone", "korea-trip-allinone", "ai-agent-finops-allinone",
   "korea-customs-duty", "mcp-context-bloat-cost", "sole-vs-corp-tax",
   "vram-selfhost-breakeven", "rl-posttraining-cost", "agent-overreflection-waste", "expat-flat-tax-breakeven", "korea-f27-visa-points",
   "cheongyak-home-board", "home-upgrade-tax", "retirement-pension-nhis",
@@ -684,7 +685,7 @@ foreach ($s in $enBySlug.Keys) {
   $title = Clean-Text $en.title
   $desc = Clean-Text $en.description
   $question = Clean-Text $en.h1
-  $cat = if ($s -in $aiSlugs) { "AI FinOps" } elseif ($s -in @("korea-customs-duty", "sole-vs-corp-tax", "expat-flat-tax-breakeven", "korea-f27-visa-points", "etf-dividend-compound", "year-end-tax-refund", "mortgage-dsr-schedule", "gift-tax-marriage", "nps-early-delayed", "car-tax-installment", "cheongyak-home-board", "home-upgrade-tax", "retirement-pension-nhis", "pension-irp-tax", "loan-refinance-break", "salary-net-pay", "severance-pay", "minimum-wage-juhyu", "parental-leave-pay", "unemployment-benefit", "annual-leave-pay", "capital-gains-check", "deposit-coverage", "home-acquisition-tax", "jeonse-vs-wolse", "seoul-home-fee", "isa-tax-compare", "loan-prepay-break", "savings-pair", "freelance-tax-reserve")) { "Living & Taxes in Korea" } else { "Korea Inbound Travel" }
+  $cat = if ($s -in $aiSlugs) { "AI FinOps" } elseif ($s -in @("home-buying-allinone", "job-offer-allinone", "korea-customs-duty", "sole-vs-corp-tax", "expat-flat-tax-breakeven", "korea-f27-visa-points", "etf-dividend-compound", "year-end-tax-refund", "mortgage-dsr-schedule", "gift-tax-marriage", "nps-early-delayed", "car-tax-installment", "cheongyak-home-board", "home-upgrade-tax", "retirement-pension-nhis", "pension-irp-tax", "loan-refinance-break", "salary-net-pay", "severance-pay", "minimum-wage-juhyu", "parental-leave-pay", "unemployment-benefit", "annual-leave-pay", "capital-gains-check", "deposit-coverage", "home-acquisition-tax", "jeonse-vs-wolse", "seoul-home-fee", "isa-tax-compare", "loan-prepay-break", "savings-pair", "freelance-tax-reserve")) { "Living & Taxes in Korea" } else { "Korea Inbound Travel" }
   $canUrl = "$baseUrl/en/$s.html"
   $deepUrl = Add-FeedAttribution (Build-UrlWithQuery $canUrl (Clean-Text $en.sampleDeepLink) $true)
   $apiUrl = "$baseUrl/api/v1/tools/$s.json"
@@ -897,7 +898,7 @@ $openApiDoc = [ordered]@{
   info    = [ordered]@{
     title       = "Haru Tools ($siteNameKo) Deep-Link Handoff & Static JSON API"
     description = "서버 비용 없는 정적 URL 쿼리 기반 계산기·시뮬레이터($($koDirectory.Count) KO + $($enDirectory.Count) EN + 7 Bilingual Playbooks + 16 Master Lookup Tables) 및 `/api/v1/*` JSON 규격입니다. AI 에이전트가 사용자의 조건에 맞는 실행 링크(`&compare=1#tool`)를 조합할 때 참조합니다."
-    version     = "2.0.0"
+    version     = "2.1.0"
   }
   servers = @($oaServers.ToArray())
   paths   = $oaPaths
