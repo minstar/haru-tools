@@ -1,1018 +1,1262 @@
 {
-    "schema_version":  "1.2",
-    "mode":  "hybrid_cloudflare_d1_and_abacus",
-    "updatedAt":  "2026-12-31T04:55:03Z",
-    "counterNamespace":  "haru-tools-minstar-v1",
-    "githubTraffic":  {
-                          "views14d":  40,
-                          "uniqueVisitors14d":  3,
-                          "clones14d":  46,
-                          "uniqueCloners14d":  29
-                      },
-    "kpis":  {
-                 "total_human_pageviews":  40,
-                 "en_pageviews":  6,
-                 "external_human_visits":  24,
-                 "deeplink_hydrations":  2,
-                 "ai_referred_human_visits":  1,
-                 "headless_browser_visits":  5,
-                 "dark_agent_visits":  1,
-                 "total_bot_crawls":  1054
-             },
-    "dailyHuman":  {
-                       "2026-12-30":  {
-                                          "day":  "2026-12-30",
-                                          "human_views":  22,
-                                          "ai_referrals":  1,
-                                          "deeplinks":  1
-                                      },
-                       "2026-12-29":  {
-                                          "day":  "2026-12-29",
-                                          "human_views":  10,
-                                          "ai_referrals":  0,
-                                          "deeplinks":  0
-                                      },
-                       "2026-12-31":  {
-                                          "day":  "2026-12-31",
-                                          "human_views":  13,
-                                          "ai_referrals":  0,
-                                          "deeplinks":  0
-                                      },
-                       "2026-12-27":  {
-                                          "day":  "2026-12-27",
-                                          "human_views":  0,
-                                          "ai_referrals":  0,
-                                          "deeplinks":  0
-                                      },
-                       "2026-12-28":  {
-                                          "day":  "2026-12-28",
-                                          "human_views":  0,
-                                          "ai_referrals":  0,
-                                          "deeplinks":  0
-                                      },
-                       "2026-12-25":  {
-                                          "day":  "2026-12-25",
-                                          "human_views":  0,
-                                          "ai_referrals":  0,
-                                          "deeplinks":  0
-                                      },
-                       "2026-12-26":  {
-                                          "day":  "2026-12-26",
-                                          "human_views":  0,
-                                          "ai_referrals":  0,
-                                          "deeplinks":  0
-                                      }
-                   },
-    "dailyBots":  {
-                      "2026-12-30":  871,
-                      "2026-12-31":  183
-                  },
-    "byAgent":  {
-                    "bing|search_engine":  1,
-                    "direct|direct":  20,
-                    "github|community":  1,
-                    "dark_app_or_cli|dark_agent_deeplink":  1
-                },
-    "byBot":  {
-                  "Generic-Agent-Fetch|openapi_agent":  102,
-                  "MCP:MCP-Registry-Scanner|mcp_remote":  10,
-                  "GPTBot|openai":  184,
-                  "MCP-Registry-Scanner|mcp_registry":  18,
-                  "MCP:claude-ai|mcp_remote":  7,
-                  "Headless-Agent-Browser|headless":  5,
-                  "MCP:talaria-catalog|mcp_remote":  12,
-                  "Browser-API-Inspector|openapi_agent":  17,
-                  "MCP-HTTP-Discovery|mcp_remote":  36,
-                  "MCP:glama|mcp_remote":  10,
-                  "MCP:mcpbeat|mcp_remote":  12,
-                  "Node-MCP-Fetch|cli_sdk":  8,
-                  "Exa-Tavily-Jina|ai_search":  10,
-                  "MCP:contextdog|mcp_remote":  15,
-                  "Automated-DeepLink-Scanner|headless_scanner":  13,
-                  "MCP:MCPLibraryAudit|mcp_remote":  12,
-                  "MCP:alalanet-prober|mcp_remote":  35,
-                  "MCP:glimind-probe|mcp_remote":  29,
-                  "MCP:Python-HTTP|mcp_remote":  22,
-                  "MCP:mcp|mcp_remote":  11,
-                  "MCP:Remote-MCP-Client|mcp_remote":  234
-              },
-    "bySurface":  {
-                      "llms_txt":  1,
-                      "manifest_openapi":  139,
-                      "ko_directory":  22,
-                      "en_page":  48,
-                      "en_directory":  4,
-                      "topic_hub":  4,
-                      "ko_page":  140,
-                      "hub":  3,
-                      "remote_mcp":  705,
-                      "ko_tool":  17,
-                      "static_api":  4,
-                      "en_tool":  7,
-                      "scanner_burst":  13
-                  },
-    "topTools":  {
-                     "ai-plan-vs-api|en":  {
-                                               "slug":  "ai-plan-vs-api",
-                                               "lang":  "en",
-                                               "views":  1,
-                                               "ai_views":  1,
-                                               "deeplinks":  1,
-                                               "copies":  0
-                                           },
-                     "korea-tax-refund|ko":  {
-                                                 "slug":  "korea-tax-refund",
-                                                 "lang":  "ko",
-                                                 "views":  1,
-                                                 "ai_views":  1,
-                                                 "deeplinks":  1,
-                                                 "copies":  0
-                                             },
-                     "parental-leave-pay|en":  {
-                                                   "slug":  "parental-leave-pay",
-                                                   "lang":  "en",
-                                                   "views":  1,
-                                                   "ai_views":  1,
-                                                   "deeplinks":  1,
-                                                   "copies":  0
-                                               },
-                     "about|ko":  {
-                                      "slug":  "about",
-                                      "lang":  "ko",
-                                      "views":  1,
-                                      "ai_views":  0,
-                                      "deeplinks":  0,
-                                      "copies":  0
-                                  },
-                     "mortgage-dsr-schedule|en":  {
-                                                      "slug":  "mortgage-dsr-schedule",
-                                                      "lang":  "en",
-                                                      "views":  1,
-                                                      "ai_views":  1,
-                                                      "deeplinks":  1,
-                                                      "copies":  0
-                                                  },
-                     "jeonse-vs-wolse|en":  {
-                                                "slug":  "jeonse-vs-wolse",
-                                                "lang":  "en",
-                                                "views":  3,
-                                                "ai_views":  0,
-                                                "deeplinks":  0,
-                                                "copies":  0
-                                            },
-                     "mortgage-dsr-schedule|ko":  {
-                                                      "slug":  "mortgage-dsr-schedule",
-                                                      "lang":  "ko",
-                                                      "views":  1,
-                                                      "ai_views":  1,
-                                                      "deeplinks":  1,
-                                                      "copies":  0
-                                                  },
-                     "vram-selfhost-breakeven|ko":  {
-                                                        "slug":  "vram-selfhost-breakeven",
-                                                        "lang":  "ko",
-                                                        "views":  4,
-                                                        "ai_views":  0,
-                                                        "deeplinks":  0,
-                                                        "copies":  0
-                                                    },
-                     "science-visit-notes|ko":  {
-                                                    "slug":  "science-visit-notes",
-                                                    "lang":  "ko",
-                                                    "views":  1,
-                                                    "ai_views":  0,
-                                                    "deeplinks":  0,
-                                                    "copies":  0
-                                                },
-                     "year-end-tax-refund|en":  {
-                                                    "slug":  "year-end-tax-refund",
-                                                    "lang":  "en",
-                                                    "views":  1,
-                                                    "ai_views":  1,
-                                                    "deeplinks":  1,
-                                                    "copies":  0
-                                                },
-                     "etf-dividend-compound|ko":  {
-                                                      "slug":  "etf-dividend-compound",
-                                                      "lang":  "ko",
-                                                      "views":  1,
-                                                      "ai_views":  0,
-                                                      "deeplinks":  0,
-                                                      "copies":  0
-                                                  },
-                     "index|ko":  {
-                                      "slug":  "index",
-                                      "lang":  "ko",
-                                      "views":  6,
-                                      "ai_views":  0,
-                                      "deeplinks":  0,
-                                      "copies":  0
-                                  },
-                     "llm-budget|en":  {
-                                           "slug":  "llm-budget",
-                                           "lang":  "en",
-                                           "views":  3,
-                                           "ai_views":  1,
-                                           "deeplinks":  0,
-                                           "copies":  0
-                                       },
-                     "rent-cashbook|ko":  {
-                                              "slug":  "rent-cashbook",
-                                              "lang":  "ko",
-                                              "views":  1,
-                                              "ai_views":  0,
-                                              "deeplinks":  0,
-                                              "copies":  0
-                                          },
-                     "loan-refinance-break|ko":  {
-                                                     "slug":  "loan-refinance-break",
-                                                     "lang":  "ko",
-                                                     "views":  1,
-                                                     "ai_views":  1,
-                                                     "deeplinks":  1,
-                                                     "copies":  0
-                                                 },
-                     "hub-finance-tax|ko":  {
-                                                "slug":  "hub-finance-tax",
-                                                "lang":  "ko",
-                                                "views":  2,
-                                                "ai_views":  0,
-                                                "deeplinks":  0,
-                                                "copies":  0
-                                            },
-                     "minimum-wage-juhyu|en":  {
-                                                   "slug":  "minimum-wage-juhyu",
-                                                   "lang":  "en",
-                                                   "views":  1,
-                                                   "ai_views":  1,
-                                                   "deeplinks":  1,
-                                                   "copies":  0
-                                               },
-                     "year-end-tax-refund|ko":  {
-                                                    "slug":  "year-end-tax-refund",
-                                                    "lang":  "ko",
-                                                    "views":  1,
-                                                    "ai_views":  1,
-                                                    "deeplinks":  1,
-                                                    "copies":  0
-                                                },
-                     "advertise|ko":  {
-                                          "slug":  "advertise",
-                                          "lang":  "ko",
-                                          "views":  2,
-                                          "ai_views":  0,
-                                          "deeplinks":  0,
-                                          "copies":  0
-                                      },
-                     "deposit-coverage|ko":  {
-                                                 "slug":  "deposit-coverage",
-                                                 "lang":  "ko",
-                                                 "views":  1,
-                                                 "ai_views":  1,
-                                                 "deeplinks":  1,
-                                                 "copies":  0
-                                             },
-                     "home-acquisition-tax|ko":  {
-                                                     "slug":  "home-acquisition-tax",
-                                                     "lang":  "ko",
-                                                     "views":  1,
-                                                     "ai_views":  1,
-                                                     "deeplinks":  1,
-                                                     "copies":  0
-                                                 },
-                     "ai-plan-vs-api|ko":  {
-                                               "slug":  "ai-plan-vs-api",
-                                               "lang":  "ko",
-                                               "views":  1,
-                                               "ai_views":  0,
-                                               "deeplinks":  1,
-                                               "copies":  0
-                                           },
-                     "korea-transit-pass|en":  {
-                                                   "slug":  "korea-transit-pass",
-                                                   "lang":  "en",
-                                                   "views":  1,
-                                                   "ai_views":  1,
-                                                   "deeplinks":  1,
-                                                   "copies":  0
-                                               },
-                     "appliance-label-guide|ko":  {
-                                                      "slug":  "appliance-label-guide",
-                                                      "lang":  "ko",
-                                                      "views":  1,
-                                                      "ai_views":  0,
-                                                      "deeplinks":  0,
-                                                      "copies":  0
-                                                  },
-                     "isa-tax-compare|en":  {
-                                                "slug":  "isa-tax-compare",
-                                                "lang":  "en",
-                                                "views":  1,
-                                                "ai_views":  1,
-                                                "deeplinks":  1,
-                                                "copies":  0
-                                            },
-                     "pension-irp-tax|en":  {
-                                                "slug":  "pension-irp-tax",
-                                                "lang":  "en",
-                                                "views":  0,
-                                                "ai_views":  1,
-                                                "deeplinks":  1,
-                                                "copies":  0
-                                            },
-                     "korea-transit-pass|ko":  {
-                                                   "slug":  "korea-transit-pass",
-                                                   "lang":  "ko",
-                                                   "views":  1,
-                                                   "ai_views":  1,
-                                                   "deeplinks":  1,
-                                                   "copies":  0
-                                               },
-                     "severance-pay|en":  {
-                                              "slug":  "severance-pay",
-                                              "lang":  "en",
-                                              "views":  1,
-                                              "ai_views":  1,
-                                              "deeplinks":  1,
-                                              "copies":  0
-                                          },
-                     "couple-craft-cost|ko":  {
-                                                  "slug":  "couple-craft-cost",
-                                                  "lang":  "ko",
-                                                  "views":  1,
-                                                  "ai_views":  0,
-                                                  "deeplinks":  0,
-                                                  "copies":  0
-                                              },
-                     "parental-leave-pay|ko":  {
-                                                   "slug":  "parental-leave-pay",
-                                                   "lang":  "ko",
-                                                   "views":  1,
-                                                   "ai_views":  1,
-                                                   "deeplinks":  1,
-                                                   "copies":  0
-                                               },
-                     "return-cost|en":  {
-                                            "slug":  "return-cost",
-                                            "lang":  "en",
-                                            "views":  1,
-                                            "ai_views":  0,
-                                            "deeplinks":  0,
-                                            "copies":  0
-                                        },
-                     "llm-budget|ko":  {
-                                           "slug":  "llm-budget",
-                                           "lang":  "ko",
-                                           "views":  3,
-                                           "ai_views":  1,
-                                           "deeplinks":  1,
-                                           "copies":  0
-                                       },
-                     "jeonse-vs-wolse|ko":  {
-                                                "slug":  "jeonse-vs-wolse",
-                                                "lang":  "ko",
-                                                "views":  1,
-                                                "ai_views":  1,
-                                                "deeplinks":  1,
-                                                "copies":  0
-                                            },
-                     "savings-pair|en":  {
-                                             "slug":  "savings-pair",
-                                             "lang":  "en",
-                                             "views":  0,
-                                             "ai_views":  0,
-                                             "deeplinks":  1,
-                                             "copies":  0
-                                         },
-                     "rent-exchange|ko":  {
-                                              "slug":  "rent-exchange",
-                                              "lang":  "ko",
-                                              "views":  3,
-                                              "ai_views":  1,
-                                              "deeplinks":  1,
-                                              "copies":  0
-                                          },
-                     "korea-tax-refund|en":  {
-                                                 "slug":  "korea-tax-refund",
-                                                 "lang":  "en",
-                                                 "views":  1,
-                                                 "ai_views":  0,
-                                                 "deeplinks":  0,
-                                                 "copies":  0
-                                             },
-                     "skills|ko":  {
-                                       "slug":  "skills",
-                                       "lang":  "ko",
-                                       "views":  1,
-                                       "ai_views":  0,
-                                       "deeplinks":  0,
-                                       "copies":  0
-                                   },
-                     "korea-esim-exchange|en":  {
-                                                    "slug":  "korea-esim-exchange",
-                                                    "lang":  "en",
-                                                    "views":  1,
-                                                    "ai_views":  0,
-                                                    "deeplinks":  0,
-                                                    "copies":  0
-                                                },
-                     "isa-tax-compare|ko":  {
-                                                "slug":  "isa-tax-compare",
-                                                "lang":  "ko",
-                                                "views":  1,
-                                                "ai_views":  1,
-                                                "deeplinks":  1,
-                                                "copies":  0
-                                            },
-                     "android-text-size|ko":  {
-                                                  "slug":  "android-text-size",
-                                                  "lang":  "ko",
-                                                  "views":  2,
-                                                  "ai_views":  0,
-                                                  "deeplinks":  0,
-                                                  "copies":  0
-                                              },
-                     "loan-refinance-break|en":  {
-                                                     "slug":  "loan-refinance-break",
-                                                     "lang":  "en",
-                                                     "views":  1,
-                                                     "ai_views":  0,
-                                                     "deeplinks":  1,
-                                                     "copies":  0
-                                                 },
-                     "salary-net-pay|en":  {
-                                               "slug":  "salary-net-pay",
-                                               "lang":  "en",
-                                               "views":  3,
-                                               "ai_views":  1,
-                                               "deeplinks":  1,
-                                               "copies":  0
-                                           },
-                     "en/index|en":  {
-                                         "slug":  "en/index",
-                                         "lang":  "en",
-                                         "views":  1,
-                                         "ai_views":  0,
-                                         "deeplinks":  0,
-                                         "copies":  0
-                                     },
-                     "seoul-bag-fit|en":  {
-                                              "slug":  "seoul-bag-fit",
-                                              "lang":  "en",
-                                              "views":  1,
-                                              "ai_views":  0,
-                                              "deeplinks":  0,
-                                              "copies":  0
-                                          },
-                     "minimum-wage-juhyu|ko":  {
-                                                   "slug":  "minimum-wage-juhyu",
-                                                   "lang":  "ko",
-                                                   "views":  1,
-                                                   "ai_views":  0,
-                                                   "deeplinks":  1,
-                                                   "copies":  0
-                                               },
-                     "airport-fares|ko":  {
-                                              "slug":  "airport-fares",
-                                              "lang":  "ko",
-                                              "views":  2,
-                                              "ai_views":  0,
-                                              "deeplinks":  0,
-                                              "copies":  0
-                                          },
-                     "salary-net-pay|ko":  {
-                                               "slug":  "salary-net-pay",
-                                               "lang":  "ko",
-                                               "views":  1,
-                                               "ai_views":  1,
-                                               "deeplinks":  1,
-                                               "copies":  0
-                                           },
-                     "en/hub-korea-tax-finance|en":  {
-                                                         "slug":  "en/hub-korea-tax-finance",
-                                                         "lang":  "en",
-                                                         "views":  1,
-                                                         "ai_views":  0,
-                                                         "deeplinks":  0,
-                                                         "copies":  0
-                                                     },
-                     "en/hub-ai-finops|en":  {
-                                                 "slug":  "en/hub-ai-finops",
-                                                 "lang":  "en",
-                                                 "views":  1,
-                                                 "ai_views":  0,
-                                                 "deeplinks":  0,
-                                                 "copies":  0
-                                             },
-                     "freelance-tax-reserve|ko":  {
-                                                      "slug":  "freelance-tax-reserve",
-                                                      "lang":  "ko",
-                                                      "views":  1,
-                                                      "ai_views":  1,
-                                                      "deeplinks":  1,
-                                                      "copies":  0
-                                                  },
-                     "severance-pay|ko":  {
-                                              "slug":  "severance-pay",
-                                              "lang":  "ko",
-                                              "views":  1,
-                                              "ai_views":  1,
-                                              "deeplinks":  1,
-                                              "copies":  0
-                                          }
-                 },
-    "topParams":  {
-                      "debit_cash_spend":  1,
-                      "special_track":  1,
-                      "hourly_wage":  1,
-                      "loan_amount":  1,
-                      "old_sell_price":  1,
-                      "annual_rate":  1,
-                      "leave_months_a":  1,
-                      "total_cash":  1,
-                      "nps_monthly":  2,
-                      "private_pension_yr":  1,
-                      "annual_income":  1,
-                      "credit_spend":  1,
-                      "ordinary_wage_a":  1
-                  },
-    "recentEvents":  [
-                         {
-                             "ts":  "2026-12-31T03:17:10.054Z",
-                             "event_type":  "pageview",
-                             "slug":  "advertise",
-                             "lang":  "ko",
-                             "channel":  "internal_nav",
-                             "source_name":  "haru_internal",
-                             "param_count":  1,
-                             "has_compare":  0,
-                             "country":  "KR"
-                         },
-                         {
-                             "ts":  "2026-12-31T03:17:09.701Z",
-                             "event_type":  "sponsor_click",
-                             "slug":  "airport-fares",
-                             "lang":  "ko",
-                             "channel":  "community",
-                             "source_name":  "github",
-                             "param_count":  0,
-                             "has_compare":  0,
-                             "country":  "KR"
-                         },
-                         {
-                             "ts":  "2026-12-31T03:16:48.081Z",
-                             "event_type":  "pageview",
-                             "slug":  "airport-fares",
-                             "lang":  "ko",
-                             "channel":  "community",
-                             "source_name":  "github",
-                             "param_count":  0,
-                             "has_compare":  0,
-                             "country":  "KR"
-                         },
-                         {
-                             "ts":  "2026-12-31T03:15:48.312Z",
-                             "event_type":  "pageview",
-                             "slug":  "about",
-                             "lang":  "ko",
-                             "channel":  "internal_nav",
-                             "source_name":  "haru_internal",
-                             "param_count":  0,
-                             "has_compare":  0,
-                             "country":  "KR"
-                         },
-                         {
-                             "ts":  "2026-12-31T03:15:37.655Z",
-                             "event_type":  "pageview",
-                             "slug":  "etf-dividend-compound",
-                             "lang":  "ko",
-                             "channel":  "internal_nav",
-                             "source_name":  "haru_internal",
-                             "param_count":  0,
-                             "has_compare":  0,
-                             "country":  "KR"
-                         },
-                         {
-                             "ts":  "2026-12-31T03:15:35.118Z",
-                             "event_type":  "pageview",
-                             "slug":  "vram-selfhost-breakeven",
-                             "lang":  "ko",
-                             "channel":  "internal_nav",
-                             "source_name":  "haru_internal",
-                             "param_count":  0,
-                             "has_compare":  0,
-                             "country":  "KR"
-                         },
-                         {
-                             "ts":  "2026-12-31T03:15:33.018Z",
-                             "event_type":  "pageview",
-                             "slug":  "index",
-                             "lang":  "ko",
-                             "channel":  "internal_nav",
-                             "source_name":  "haru_internal",
-                             "param_count":  0,
-                             "has_compare":  0,
-                             "country":  "KR"
-                         },
-                         {
-                             "ts":  "2026-12-31T03:15:25.806Z",
-                             "event_type":  "pageview",
-                             "slug":  "hub-finance-tax",
-                             "lang":  "ko",
-                             "channel":  "internal_nav",
-                             "source_name":  "haru_internal",
-                             "param_count":  0,
-                             "has_compare":  0,
-                             "country":  "KR"
-                         },
-                         {
-                             "ts":  "2026-12-31T03:15:21.912Z",
-                             "event_type":  "pageview",
-                             "slug":  "en/hub-korea-tax-finance",
-                             "lang":  "en",
-                             "channel":  "internal_nav",
-                             "source_name":  "haru_internal",
-                             "param_count":  0,
-                             "has_compare":  0,
-                             "country":  "KR"
-                         },
-                         {
-                             "ts":  "2026-12-31T03:15:07.142Z",
-                             "event_type":  "pageview",
-                             "slug":  "vram-selfhost-breakeven",
-                             "lang":  "ko",
-                             "channel":  "internal_nav",
-                             "source_name":  "haru_internal",
-                             "param_count":  0,
-                             "has_compare":  0,
-                             "country":  "KR"
-                         },
-                         {
-                             "ts":  "2026-12-31T03:14:41.346Z",
-                             "event_type":  "pageview",
-                             "slug":  "index",
-                             "lang":  "ko",
-                             "channel":  "internal_nav",
-                             "source_name":  "haru_internal",
-                             "param_count":  0,
-                             "has_compare":  0,
-                             "country":  "KR"
-                         },
-                         {
-                             "ts":  "2026-12-31T02:31:36.010Z",
-                             "event_type":  "pageview",
-                             "slug":  "vram-selfhost-breakeven",
-                             "lang":  "ko",
-                             "channel":  "internal_nav",
-                             "source_name":  "haru_internal",
-                             "param_count":  0,
-                             "has_compare":  0,
-                             "country":  "KR"
-                         },
-                         {
-                             "ts":  "2026-12-31T02:31:28.338Z",
-                             "event_type":  "pageview",
-                             "slug":  "index",
-                             "lang":  "ko",
-                             "channel":  "internal_nav",
-                             "source_name":  "haru_internal",
-                             "param_count":  0,
-                             "has_compare":  0,
-                             "country":  "KR"
-                         },
-                         {
-                             "ts":  "2026-12-31T01:54:34.311Z",
-                             "event_type":  "pageview",
-                             "slug":  "llm-budget",
-                             "lang":  "ko",
-                             "channel":  "direct",
-                             "source_name":  "direct",
-                             "param_count":  0,
-                             "has_compare":  0,
-                             "country":  "RU"
-                         },
-                         {
-                             "ts":  "2026-12-30T22:07:18.386Z",
-                             "event_type":  "pageview",
-                             "slug":  "advertise",
-                             "lang":  "ko",
-                             "channel":  "internal_nav",
-                             "source_name":  "haru_internal",
-                             "param_count":  0,
-                             "has_compare":  0,
-                             "country":  "KR"
-                         },
-                         {
-                             "ts":  "2026-12-30T22:07:12.482Z",
-                             "event_type":  "pageview",
-                             "slug":  "en/index",
-                             "lang":  "en",
-                             "channel":  "internal_nav",
-                             "source_name":  "haru_internal",
-                             "param_count":  0,
-                             "has_compare":  0,
-                             "country":  "KR"
-                         },
-                         {
-                             "ts":  "2026-12-30T22:06:59.515Z",
-                             "event_type":  "pageview",
-                             "slug":  "vram-selfhost-breakeven",
-                             "lang":  "ko",
-                             "channel":  "internal_nav",
-                             "source_name":  "haru_internal",
-                             "param_count":  0,
-                             "has_compare":  0,
-                             "country":  "KR"
-                         },
-                         {
-                             "ts":  "2026-12-30T22:06:53.097Z",
-                             "event_type":  "pageview",
-                             "slug":  "index",
-                             "lang":  "ko",
-                             "channel":  "internal_nav",
-                             "source_name":  "haru_internal",
-                             "param_count":  0,
-                             "has_compare":  0,
-                             "country":  "KR"
-                         },
-                         {
-                             "ts":  "2026-12-30T19:12:33.319Z",
-                             "event_type":  "pageview",
-                             "slug":  "index",
-                             "lang":  "ko",
-                             "channel":  "direct",
-                             "source_name":  "direct",
-                             "param_count":  0,
-                             "has_compare":  0,
-                             "country":  "DE"
-                         },
-                         {
-                             "ts":  "2026-12-30T17:20:37.244Z",
-                             "event_type":  "deeplink_hydrated",
-                             "slug":  "home-acquisition-tax",
-                             "lang":  "ko",
-                             "channel":  "shared_deeplink",
-                             "source_name":  "dark_app_or_cli",
-                             "param_count":  1,
-                             "has_compare":  1,
-                             "country":  "US"
-                         },
-                         {
-                             "ts":  "2026-12-30T17:20:37.230Z",
-                             "event_type":  "pageview",
-                             "slug":  "home-acquisition-tax",
-                             "lang":  "ko",
-                             "channel":  "dark_agent_deeplink",
-                             "source_name":  "dark_app_or_cli",
-                             "param_count":  2,
-                             "has_compare":  1,
-                             "country":  "US"
-                         },
-                         {
-                             "ts":  "2026-12-30T14:01:36.255Z",
-                             "event_type":  "pageview",
-                             "slug":  "appliance-label-guide",
-                             "lang":  "ko",
-                             "channel":  "direct",
-                             "source_name":  "direct",
-                             "param_count":  0,
-                             "has_compare":  0,
-                             "country":  "IE"
-                         },
-                         {
-                             "ts":  "2026-12-30T13:29:31.614Z",
-                             "event_type":  "pageview",
-                             "slug":  "en/hub-ai-finops",
-                             "lang":  "en",
-                             "channel":  "direct",
-                             "source_name":  "direct",
-                             "param_count":  0,
-                             "has_compare":  0,
-                             "country":  "US"
-                         },
-                         {
-                             "ts":  "2026-12-30T13:29:01.409Z",
-                             "event_type":  "pageview",
-                             "slug":  "hub-finance-tax",
-                             "lang":  "ko",
-                             "channel":  "direct",
-                             "source_name":  "direct",
-                             "param_count":  0,
-                             "has_compare":  0,
-                             "country":  "US"
-                         },
-                         {
-                             "ts":  "2026-12-30T13:12:30.070Z",
-                             "event_type":  "pageview",
-                             "slug":  "airport-fares",
-                             "lang":  "ko",
-                             "channel":  "direct",
-                             "source_name":  "direct",
-                             "param_count":  0,
-                             "has_compare":  0,
-                             "country":  "RU"
-                         }
-                     ],
-    "recentBots":  [
-                       {
-                           "ts":  "2026-12-30T15:30:06.495Z",
-                           "bot_name":  "Automated-DeepLink-Scanner",
-                           "bot_family":  "headless_scanner",
-                           "path":  "/haru-tools/burst-49",
-                           "surface_type":  "scanner_burst",
-                           "country":  "US"
-                       },
-                       {
-                           "ts":  "2026-12-30T15:20:08.859Z",
-                           "bot_name":  "Automated-DeepLink-Scanner",
-                           "bot_family":  "headless_scanner",
-                           "path":  "/haru-tools/burst-135",
-                           "surface_type":  "scanner_burst",
-                           "country":  "US"
-                       },
-                       {
-                           "ts":  "2026-12-30T15:10:01.271Z",
-                           "bot_name":  "Automated-DeepLink-Scanner",
-                           "bot_family":  "headless_scanner",
-                           "path":  "/haru-tools/burst-141",
-                           "surface_type":  "scanner_burst",
-                           "country":  "US"
-                       },
-                       {
-                           "ts":  "2026-12-30T15:00:00.882Z",
-                           "bot_name":  "Automated-DeepLink-Scanner",
-                           "bot_family":  "headless_scanner",
-                           "path":  "/haru-tools/burst-127",
-                           "surface_type":  "scanner_burst",
-                           "country":  "US"
-                       },
-                       {
-                           "ts":  "2026-12-30T14:50:04.176Z",
-                           "bot_name":  "Automated-DeepLink-Scanner",
-                           "bot_family":  "headless_scanner",
-                           "path":  "/haru-tools/burst-109",
-                           "surface_type":  "scanner_burst",
-                           "country":  "US"
-                       },
-                       {
-                           "ts":  "2026-12-30T14:40:02.821Z",
-                           "bot_name":  "Automated-DeepLink-Scanner",
-                           "bot_family":  "headless_scanner",
-                           "path":  "/haru-tools/burst-103",
-                           "surface_type":  "scanner_burst",
-                           "country":  "US"
-                       },
-                       {
-                           "ts":  "2026-12-30T14:30:03.343Z",
-                           "bot_name":  "Automated-DeepLink-Scanner",
-                           "bot_family":  "headless_scanner",
-                           "path":  "/haru-tools/burst-62",
-                           "surface_type":  "scanner_burst",
-                           "country":  "US"
-                       },
-                       {
-                           "ts":  "2026-12-30T14:20:03.127Z",
-                           "bot_name":  "Automated-DeepLink-Scanner",
-                           "bot_family":  "headless_scanner",
-                           "path":  "/haru-tools/burst-74",
-                           "surface_type":  "scanner_burst",
-                           "country":  "US"
-                       },
-                       {
-                           "ts":  "2026-12-30T14:10:05.772Z",
-                           "bot_name":  "Automated-DeepLink-Scanner",
-                           "bot_family":  "headless_scanner",
-                           "path":  "/haru-tools/burst-115",
-                           "surface_type":  "scanner_burst",
-                           "country":  "US"
-                       },
-                       {
-                           "ts":  "2026-12-30T14:00:00.276Z",
-                           "bot_name":  "Automated-DeepLink-Scanner",
-                           "bot_family":  "headless_scanner",
-                           "path":  "/haru-tools/burst-100",
-                           "surface_type":  "scanner_burst",
-                           "country":  "US"
-                       },
-                       {
-                           "ts":  "2026-12-30T13:50:02.610Z",
-                           "bot_name":  "Automated-DeepLink-Scanner",
-                           "bot_family":  "headless_scanner",
-                           "path":  "/haru-tools/burst-83",
-                           "surface_type":  "scanner_burst",
-                           "country":  "US"
-                       },
-                       {
-                           "ts":  "2026-12-30T13:40:04.993Z",
-                           "bot_name":  "Automated-DeepLink-Scanner",
-                           "bot_family":  "headless_scanner",
-                           "path":  "/haru-tools/burst-50",
-                           "surface_type":  "scanner_burst",
-                           "country":  "US"
-                       },
-                       {
-                           "ts":  "2026-12-30T13:31:36.467Z",
-                           "bot_name":  "Automated-DeepLink-Scanner",
-                           "bot_family":  "headless_scanner",
-                           "path":  "/haru-tools/burst-22",
-                           "surface_type":  "scanner_burst",
-                           "country":  "US"
-                       },
-                       {
-                           "ts":  "2026-12-31T04:51:24.866Z",
-                           "bot_name":  "Generic-Agent-Fetch",
-                           "bot_family":  "openapi_agent",
-                           "path":  "/.well-known/oauth-protected-resource",
-                           "surface_type":  "manifest_openapi",
-                           "country":  "DE"
-                       },
-                       {
-                           "ts":  "2026-12-31T04:51:24.514Z",
-                           "bot_name":  "Generic-Agent-Fetch",
-                           "bot_family":  "openapi_agent",
-                           "path":  "/.well-known/oauth-protected-resource/mcp",
-                           "surface_type":  "manifest_openapi",
-                           "country":  "DE"
-                       },
-                       {
-                           "ts":  "2026-12-31T04:51:24.438Z",
-                           "bot_name":  "MCP-HTTP-Discovery",
-                           "bot_family":  "mcp_remote",
-                           "path":  "/mcp",
-                           "surface_type":  "remote_mcp",
-                           "country":  "DE"
-                       },
-                       {
-                           "ts":  "2026-12-31T04:51:24.367Z",
-                           "bot_name":  "MCP:Remote-MCP-Client",
-                           "bot_family":  "mcp_remote",
-                           "path":  "/mcptools/list",
-                           "surface_type":  "remote_mcp",
-                           "country":  "DE"
-                       },
-                       {
-                           "ts":  "2026-12-31T04:51:24.215Z",
-                           "bot_name":  "MCP:Remote-MCP-Client",
-                           "bot_family":  "mcp_remote",
-                           "path":  "/mcptools/list",
-                           "surface_type":  "remote_mcp",
-                           "country":  "DE"
-                       },
-                       {
-                           "ts":  "2026-12-31T04:51:24.075Z",
-                           "bot_name":  "MCP:ToolhandBotMCPtester",
-                           "bot_family":  "mcp_remote",
-                           "path":  "/mcpinitialize",
-                           "surface_type":  "remote_mcp",
-                           "country":  "DE"
-                       },
-                       {
-                           "ts":  "2026-12-31T04:51:13.395Z",
-                           "bot_name":  "MCP:Remote-MCP-Client",
-                           "bot_family":  "mcp_remote",
-                           "path":  "/mcptools/list",
-                           "surface_type":  "remote_mcp",
-                           "country":  "US"
-                       },
-                       {
-                           "ts":  "2026-12-31T04:51:12.906Z",
-                           "bot_name":  "MCP:glimind-probe",
-                           "bot_family":  "mcp_remote",
-                           "path":  "/mcpinitialize",
-                           "surface_type":  "remote_mcp",
-                           "country":  "US"
-                       },
-                       {
-                           "ts":  "2026-12-31T04:50:45.136Z",
-                           "bot_name":  "MCP:Remote-MCP-Client",
-                           "bot_family":  "mcp_remote",
-                           "path":  "/mcptools/list",
-                           "surface_type":  "remote_mcp",
-                           "country":  "US"
-                       },
-                       {
-                           "ts":  "2026-12-31T04:50:44.753Z",
-                           "bot_name":  "MCP:glimind-probe",
-                           "bot_family":  "mcp_remote",
-                           "path":  "/mcpinitialize",
-                           "surface_type":  "remote_mcp",
-                           "country":  "US"
-                       },
-                       {
-                           "ts":  "2026-12-31T04:46:29.169Z",
-                           "bot_name":  "MCP:Remote-MCP-Client",
-                           "bot_family":  "mcp_remote",
-                           "path":  "/mcptools/list",
-                           "surface_type":  "remote_mcp",
-                           "country":  "KR"
-                       },
-                       {
-                           "ts":  "2026-12-31T04:46:28.842Z",
-                           "bot_name":  "MCP:contextdog",
-                           "bot_family":  "mcp_remote",
-                           "path":  "/mcpinitialize",
-                           "surface_type":  "remote_mcp",
-                           "country":  "KR"
-                       }
-                   ]
+  "schema_version": "1.2",
+  "mode": "hybrid_cloudflare_d1_and_abacus",
+  "updatedAt": "2026-12-31T06:51:14Z",
+  "counterNamespace": "haru-tools-minstar-v1",
+  "githubTraffic": {
+    "views14d": 40,
+    "uniqueVisitors14d": 3,
+    "clones14d": 46,
+    "uniqueCloners14d": 29
+  },
+  "kpis": {
+    "total_bot_crawls": 1264,
+    "en_pageviews": 25,
+    "deeplink_hydrations": 2,
+    "total_human_pageviews": 85,
+    "dark_agent_visits": 1,
+    "ai_referred_human_visits": 1,
+    "headless_browser_visits": 5,
+    "external_human_visits": 70
+  },
+  "dailyHuman": {
+    "2026-12-27": {
+      "day": "2026-12-27",
+      "human_views": 0,
+      "ai_referrals": 0,
+      "deeplinks": 0
+    },
+    "2026-12-26": {
+      "day": "2026-12-26",
+      "human_views": 0,
+      "ai_referrals": 0,
+      "deeplinks": 0
+    },
+    "2026-12-29": {
+      "day": "2026-12-29",
+      "human_views": 10,
+      "ai_referrals": 0,
+      "deeplinks": 0
+    },
+    "2026-12-31": {
+      "day": "2026-12-31",
+      "human_views": 63,
+      "ai_referrals": 0,
+      "deeplinks": 0
+    },
+    "2026-12-28": {
+      "day": "2026-12-28",
+      "human_views": 0,
+      "ai_referrals": 0,
+      "deeplinks": 0
+    },
+    "2026-12-25": {
+      "day": "2026-12-25",
+      "human_views": 0,
+      "ai_referrals": 0,
+      "deeplinks": 0
+    },
+    "2026-12-30": {
+      "day": "2026-12-30",
+      "human_views": 22,
+      "ai_referrals": 1,
+      "deeplinks": 1
+    }
+  },
+  "dailyBots": {
+    "2026-12-30": 871,
+    "2026-12-31": 393
+  },
+  "byAgent": {
+    "dark_app_or_cli|dark_agent_deeplink": 1,
+    "direct|direct": 22,
+    "github|community": 1,
+    "bing|search_engine": 1
+  },
+  "byBot": {
+    "MCP:Remote-MCP-Client|mcp_remote": 274,
+    "MCP:glimind-probe|mcp_remote": 36,
+    "MCP:mcp|mcp_remote": 13,
+    "MCP-Registry-Scanner|mcp_registry": 26,
+    "MCP:glama|mcp_remote": 11,
+    "MCP:MCP-Registry-Scanner|mcp_remote": 11,
+    "MCP:mcpbeat|mcp_remote": 19,
+    "MCP:claude-ai|mcp_remote": 9,
+    "GPTBot|openai": 185,
+    "Browser-API-Inspector|openapi_agent": 30,
+    "MCP-HTTP-Discovery|mcp_remote": 42,
+    "MCP:MCPLibraryAudit|mcp_remote": 16,
+    "Node-MCP-Fetch|cli_sdk": 9,
+    "MCP:contextdog|mcp_remote": 16,
+    "Headless-Agent-Browser|headless": 5,
+    "Exa-Tavily-Jina|ai_search": 60,
+    "Automated-DeepLink-Scanner|headless_scanner": 13,
+    "MCP:alalanet-prober|mcp_remote": 39,
+    "MCP:talaria-catalog|mcp_remote": 16,
+    "MCP:Python-HTTP|mcp_remote": 25,
+    "Generic-Agent-Fetch|openapi_agent": 110
+  },
+  "bySurface": {
+    "en_tool": 9,
+    "static_api": 4,
+    "manifest_openapi": 167,
+    "en_page": 67,
+    "ko_directory": 22,
+    "ko_tool": 21,
+    "ko_page": 171,
+    "remote_mcp": 836,
+    "topic_hub": 4,
+    "hub": 3,
+    "en_directory": 4,
+    "scanner_burst": 13,
+    "llms_txt": 2
+  },
+  "topTools": {
+    "severance-pay|en": {
+      "slug": "severance-pay",
+      "lang": "en",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "korea-esim-exchange|en": {
+      "slug": "korea-esim-exchange",
+      "lang": "en",
+      "views": 3,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "pension-irp-tax|en": {
+      "slug": "pension-irp-tax",
+      "lang": "en",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "science-visit-notes|ko": {
+      "slug": "science-visit-notes",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "parental-leave-pay|en": {
+      "slug": "parental-leave-pay",
+      "lang": "en",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "en/hub-ai-finops|en": {
+      "slug": "en/hub-ai-finops",
+      "lang": "en",
+      "views": 1,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "etf-dividend-compound|ko": {
+      "slug": "etf-dividend-compound",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "en/index|en": {
+      "slug": "en/index",
+      "lang": "en",
+      "views": 1,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "agent-search-cost|ko": {
+      "slug": "agent-search-cost",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "prompt-cache-cost|en": {
+      "slug": "prompt-cache-cost",
+      "lang": "en",
+      "views": 0,
+      "ai_views": 0,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "isa-tax-compare|ko": {
+      "slug": "isa-tax-compare",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "isa-tax-compare|en": {
+      "slug": "isa-tax-compare",
+      "lang": "en",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "appliance-label-guide|ko": {
+      "slug": "appliance-label-guide",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "korea-transit-pass|en": {
+      "slug": "korea-transit-pass",
+      "lang": "en",
+      "views": 3,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "pension-irp-tax|ko": {
+      "slug": "pension-irp-tax",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "llm-budget|en": {
+      "slug": "llm-budget",
+      "lang": "en",
+      "views": 3,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "couple-craft-cost|ko": {
+      "slug": "couple-craft-cost",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "deposit-coverage|ko": {
+      "slug": "deposit-coverage",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "agent-search-cost|en": {
+      "slug": "agent-search-cost",
+      "lang": "en",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "home-acquisition-tax|en": {
+      "slug": "home-acquisition-tax",
+      "lang": "en",
+      "views": 3,
+      "ai_views": 1,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "capital-gains-check|ko": {
+      "slug": "capital-gains-check",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "year-end-tax-refund|en": {
+      "slug": "year-end-tax-refund",
+      "lang": "en",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "advertise|ko": {
+      "slug": "advertise",
+      "lang": "ko",
+      "views": 2,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "r2-cost|en": {
+      "slug": "r2-cost",
+      "lang": "en",
+      "views": 2,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "loan-refinance-break|ko": {
+      "slug": "loan-refinance-break",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "rent-exchange|ko": {
+      "slug": "rent-exchange",
+      "lang": "ko",
+      "views": 3,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "korea-tax-refund|ko": {
+      "slug": "korea-tax-refund",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "year-end-tax-refund|ko": {
+      "slug": "year-end-tax-refund",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "return-cost|en": {
+      "slug": "return-cost",
+      "lang": "en",
+      "views": 2,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "loan-refinance-break|en": {
+      "slug": "loan-refinance-break",
+      "lang": "en",
+      "views": 1,
+      "ai_views": 0,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "home-acquisition-tax|ko": {
+      "slug": "home-acquisition-tax",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "vram-selfhost-breakeven|ko": {
+      "slug": "vram-selfhost-breakeven",
+      "lang": "ko",
+      "views": 4,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "jacket-fit|ko": {
+      "slug": "jacket-fit",
+      "lang": "ko",
+      "views": 2,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "index|ko": {
+      "slug": "index",
+      "lang": "ko",
+      "views": 8,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "parental-leave-pay|ko": {
+      "slug": "parental-leave-pay",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "loan-prepay-break|ko": {
+      "slug": "loan-prepay-break",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "prompt-cache-cost|ko": {
+      "slug": "prompt-cache-cost",
+      "lang": "ko",
+      "views": 2,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "about|ko": {
+      "slug": "about",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "seoul-home-fee|en": {
+      "slug": "seoul-home-fee",
+      "lang": "en",
+      "views": 3,
+      "ai_views": 0,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "korea-transit-pass|ko": {
+      "slug": "korea-transit-pass",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "voice-reasoning-cost|en": {
+      "slug": "voice-reasoning-cost",
+      "lang": "en",
+      "views": 1,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "freelance-tax-reserve|ko": {
+      "slug": "freelance-tax-reserve",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "cheongyak-home-board|ko": {
+      "slug": "cheongyak-home-board",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "loan-prepay-break|en": {
+      "slug": "loan-prepay-break",
+      "lang": "en",
+      "views": 5,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "severance-pay|ko": {
+      "slug": "severance-pay",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "savings-pair|ko": {
+      "slug": "savings-pair",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "minimum-wage-juhyu|en": {
+      "slug": "minimum-wage-juhyu",
+      "lang": "en",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "installment-months|ko": {
+      "slug": "installment-months",
+      "lang": "ko",
+      "views": 2,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "salary-net-pay|en": {
+      "slug": "salary-net-pay",
+      "lang": "en",
+      "views": 5,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "jeonse-vs-wolse|ko": {
+      "slug": "jeonse-vs-wolse",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "ai-plan-vs-api|en": {
+      "slug": "ai-plan-vs-api",
+      "lang": "en",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "unemployment-benefit|ko": {
+      "slug": "unemployment-benefit",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "stroller-box|ko": {
+      "slug": "stroller-box",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "seoul-home-fee|ko": {
+      "slug": "seoul-home-fee",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "mortgage-dsr-schedule|en": {
+      "slug": "mortgage-dsr-schedule",
+      "lang": "en",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "income-gap|ko": {
+      "slug": "income-gap",
+      "lang": "ko",
+      "views": 2,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "rent-cashbook|ko": {
+      "slug": "rent-cashbook",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "android-text-size|ko": {
+      "slug": "android-text-size",
+      "lang": "ko",
+      "views": 3,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "en/hub-korea-tax-finance|en": {
+      "slug": "en/hub-korea-tax-finance",
+      "lang": "en",
+      "views": 1,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "ai-plan-vs-api|ko": {
+      "slug": "ai-plan-vs-api",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 0,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "iphone-scan-steps|ko": {
+      "slug": "iphone-scan-steps",
+      "lang": "ko",
+      "views": 2,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "mortgage-dsr-schedule|ko": {
+      "slug": "mortgage-dsr-schedule",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "stream-market-morning|ko": {
+      "slug": "stream-market-morning",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "hub-finance-tax|ko": {
+      "slug": "hub-finance-tax",
+      "lang": "ko",
+      "views": 2,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "korea-tax-refund|en": {
+      "slug": "korea-tax-refund",
+      "lang": "en",
+      "views": 1,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "skills|ko": {
+      "slug": "skills",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "minimum-wage-juhyu|ko": {
+      "slug": "minimum-wage-juhyu",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 0,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "korea-esim-exchange|ko": {
+      "slug": "korea-esim-exchange",
+      "lang": "ko",
+      "views": 3,
+      "ai_views": 1,
+      "deeplinks": 2,
+      "copies": 0
+    },
+    "after-work|ko": {
+      "slug": "after-work",
+      "lang": "ko",
+      "views": 2,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "savings-pair|en": {
+      "slug": "savings-pair",
+      "lang": "en",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "seoul-bag-fit|en": {
+      "slug": "seoul-bag-fit",
+      "lang": "en",
+      "views": 2,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "salary-net-pay|ko": {
+      "slug": "salary-net-pay",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "jeonse-vs-wolse|en": {
+      "slug": "jeonse-vs-wolse",
+      "lang": "en",
+      "views": 3,
+      "ai_views": 0,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "airport-fares|ko": {
+      "slug": "airport-fares",
+      "lang": "ko",
+      "views": 3,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "annual-leave-pay|ko": {
+      "slug": "annual-leave-pay",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "llm-budget|ko": {
+      "slug": "llm-budget",
+      "lang": "ko",
+      "views": 4,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "table-sole-vs-corp|ko": {
+      "slug": "table-sole-vs-corp",
+      "lang": "ko",
+      "views": 1,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "coex-book-exchange|ko": {
+      "slug": "coex-book-exchange",
+      "lang": "ko",
+      "views": 2,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    },
+    "cheongyak-home-board|en": {
+      "slug": "cheongyak-home-board",
+      "lang": "en",
+      "views": 1,
+      "ai_views": 1,
+      "deeplinks": 1,
+      "copies": 0
+    },
+    "seoul-bag-fit|ko": {
+      "slug": "seoul-bag-fit",
+      "lang": "ko",
+      "views": 2,
+      "ai_views": 0,
+      "deeplinks": 0,
+      "copies": 0
+    }
+  },
+  "topParams": {
+    "nps_monthly": 2,
+    "ordinary_wage_a": 1,
+    "annual_income": 1,
+    "sub_price_usd": 1,
+    "hourly_wage": 1,
+    "tasks_per_day": 1,
+    "debit_cash_spend": 1,
+    "annual_rate": 1,
+    "old_sell_price": 1,
+    "total_cash": 1,
+    "purchase_price": 1,
+    "pension_contrib": 1,
+    "special_track": 1,
+    "cash_budget_krw": 2,
+    "trip_days": 2,
+    "runs": 1,
+    "irp_contrib": 1,
+    "annual_salary": 1,
+    "leave_months_a": 1,
+    "calls": 1,
+    "credit_spend": 1,
+    "monthly_reqs": 1,
+    "loan_amount": 1,
+    "loan_balance": 1,
+    "private_pension_yr": 1
+  },
+  "recentEvents": [
+    {
+      "ts": "2026-12-31T06:18:27.109Z",
+      "event_type": "pageview",
+      "slug": "en/table-salary-net-pay",
+      "lang": "en",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T06:18:26.694Z",
+      "event_type": "pageview",
+      "slug": "seoul-home-fee",
+      "lang": "en",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T06:18:24.871Z",
+      "event_type": "pageview",
+      "slug": "loan-prepay-break",
+      "lang": "en",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T06:18:23.706Z",
+      "event_type": "pageview",
+      "slug": "llm-budget",
+      "lang": "ko",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T06:18:17.117Z",
+      "event_type": "pageview",
+      "slug": "en/table-sole-vs-corp",
+      "lang": "en",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T06:18:15.548Z",
+      "event_type": "pageview",
+      "slug": "rent-exchange",
+      "lang": "ko",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T06:18:14.723Z",
+      "event_type": "pageview",
+      "slug": "after-work",
+      "lang": "ko",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T06:18:13.786Z",
+      "event_type": "pageview",
+      "slug": "palace-arrival",
+      "lang": "ko",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T06:18:12.716Z",
+      "event_type": "pageview",
+      "slug": "table-sole-vs-corp",
+      "lang": "ko",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T06:18:12.633Z",
+      "event_type": "pageview",
+      "slug": "installment-months",
+      "lang": "ko",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T06:18:12.213Z",
+      "event_type": "pageview",
+      "slug": "income-gap",
+      "lang": "ko",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T06:18:12.163Z",
+      "event_type": "pageview",
+      "slug": "rollover-threshold",
+      "lang": "ko",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T05:23:53.489Z",
+      "event_type": "pageview",
+      "slug": "stream-market-morning",
+      "lang": "ko",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T05:23:49.646Z",
+      "event_type": "pageview",
+      "slug": "voice-reasoning-cost",
+      "lang": "en",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T05:23:46.974Z",
+      "event_type": "pageview",
+      "slug": "seoul-bag-fit",
+      "lang": "ko",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T05:23:46.628Z",
+      "event_type": "pageview",
+      "slug": "jacket-fit",
+      "lang": "ko",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T05:23:45.413Z",
+      "event_type": "pageview",
+      "slug": "android-text-size",
+      "lang": "ko",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T05:23:42.979Z",
+      "event_type": "pageview",
+      "slug": "korea-esim-exchange",
+      "lang": "en",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T05:23:42.9Z",
+      "event_type": "pageview",
+      "slug": "seoul-transfer-cost",
+      "lang": "en",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T05:23:42.535Z",
+      "event_type": "pageview",
+      "slug": "festival-stages",
+      "lang": "ko",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T05:23:40.417Z",
+      "event_type": "pageview",
+      "slug": "korea-transit-pass",
+      "lang": "en",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T05:23:38.93Z",
+      "event_type": "pageview",
+      "slug": "income-gap",
+      "lang": "ko",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T05:23:38.305Z",
+      "event_type": "pageview",
+      "slug": "llm-budget",
+      "lang": "en",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T05:23:37.534Z",
+      "event_type": "pageview",
+      "slug": "coex-book-exchange",
+      "lang": "ko",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T05:23:35.163Z",
+      "event_type": "pageview",
+      "slug": "home-acquisition-tax",
+      "lang": "en",
+      "channel": "direct",
+      "source_name": "direct",
+      "param_count": 0,
+      "has_compare": 0,
+      "country": "RU"
+    }
+  ],
+  "recentBots": [
+    {
+      "ts": "2026-12-31T06:48:15.358Z",
+      "bot_name": "MCP:Python-HTTP",
+      "bot_family": "mcp_remote",
+      "path": "/mcptools/list",
+      "surface_type": "remote_mcp",
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T06:48:15.282Z",
+      "bot_name": "MCP:mcp",
+      "bot_family": "mcp_remote",
+      "path": "/mcpinitialize",
+      "surface_type": "remote_mcp",
+      "country": "RU"
+    },
+    {
+      "ts": "2026-12-31T06:40:36.975Z",
+      "bot_name": "MCP:Remote-MCP-Client",
+      "bot_family": "mcp_remote",
+      "path": "/mcptools/list",
+      "surface_type": "remote_mcp",
+      "country": "US"
+    },
+    {
+      "ts": "2026-12-31T06:40:36.809Z",
+      "bot_name": "MCP:glimind-probe",
+      "bot_family": "mcp_remote",
+      "path": "/mcpinitialize",
+      "surface_type": "remote_mcp",
+      "country": "US"
+    },
+    {
+      "ts": "2026-12-31T06:40:26.14Z",
+      "bot_name": "MCP:alalanet-prober",
+      "bot_family": "mcp_remote",
+      "path": "/mcpinitialize",
+      "surface_type": "remote_mcp",
+      "country": "DE"
+    },
+    {
+      "ts": "2026-12-31T06:40:13.169Z",
+      "bot_name": "MCP-HTTP-Discovery",
+      "bot_family": "mcp_remote",
+      "path": "/mcp",
+      "surface_type": "remote_mcp",
+      "country": "US"
+    },
+    {
+      "ts": "2026-12-31T06:40:13.17Z",
+      "bot_name": "MCP:Remote-MCP-Client",
+      "bot_family": "mcp_remote",
+      "path": "/mcptools/list",
+      "surface_type": "remote_mcp",
+      "country": "US"
+    },
+    {
+      "ts": "2026-12-31T06:40:13.152Z",
+      "bot_name": "MCP:odel-probe",
+      "bot_family": "mcp_remote",
+      "path": "/mcpinitialize",
+      "surface_type": "remote_mcp",
+      "country": "US"
+    },
+    {
+      "ts": "2026-12-31T06:39:49.128Z",
+      "bot_name": "MCP:Remote-MCP-Client",
+      "bot_family": "mcp_remote",
+      "path": "/mcptools/list",
+      "surface_type": "remote_mcp",
+      "country": "FI"
+    },
+    {
+      "ts": "2026-12-31T06:39:49.005Z",
+      "bot_name": "MCP:teppi-probe",
+      "bot_family": "mcp_remote",
+      "path": "/mcpinitialize",
+      "surface_type": "remote_mcp",
+      "country": "FI"
+    },
+    {
+      "ts": "2026-12-31T06:38:42.086Z",
+      "bot_name": "MCP-HTTP-Discovery",
+      "bot_family": "mcp_remote",
+      "path": "/mcp",
+      "surface_type": "remote_mcp",
+      "country": "US"
+    },
+    {
+      "ts": "2026-12-31T06:38:41.856Z",
+      "bot_name": "Generic-Agent-Fetch",
+      "bot_family": "openapi_agent",
+      "path": "/.well-known/x402.json",
+      "surface_type": "manifest_openapi",
+      "country": "US"
+    },
+    {
+      "ts": "2026-12-31T06:38:41.56Z",
+      "bot_name": "Generic-Agent-Fetch",
+      "bot_family": "openapi_agent",
+      "path": "/.well-known/x402",
+      "surface_type": "manifest_openapi",
+      "country": "US"
+    },
+    {
+      "ts": "2026-12-31T06:28:45.885Z",
+      "bot_name": "MCP:mcpbeat",
+      "bot_family": "mcp_remote",
+      "path": "/mcpinitialize",
+      "surface_type": "remote_mcp",
+      "country": "FI"
+    },
+    {
+      "ts": "2026-12-31T06:27:46.928Z",
+      "bot_name": "MCP:Remote-MCP-Client",
+      "bot_family": "mcp_remote",
+      "path": "/mcptools/list",
+      "surface_type": "remote_mcp",
+      "country": "FI"
+    },
+    {
+      "ts": "2026-12-31T06:27:46.783Z",
+      "bot_name": "MCP:mcpwatch",
+      "bot_family": "mcp_remote",
+      "path": "/mcpinitialize",
+      "surface_type": "remote_mcp",
+      "country": "FI"
+    },
+    {
+      "ts": "2026-12-31T06:27:33.88Z",
+      "bot_name": "MCP:Remote-MCP-Client",
+      "bot_family": "mcp_remote",
+      "path": "/mcptools/list",
+      "surface_type": "remote_mcp",
+      "country": "DE"
+    },
+    {
+      "ts": "2026-12-31T06:27:33.798Z",
+      "bot_name": "MCP:lastseen-schema-probe",
+      "bot_family": "mcp_remote",
+      "path": "/mcpinitialize",
+      "surface_type": "remote_mcp",
+      "country": "DE"
+    },
+    {
+      "ts": "2026-12-31T06:27:02.7Z",
+      "bot_name": "MCP:Remote-MCP-Client",
+      "bot_family": "mcp_remote",
+      "path": "/mcptools/list",
+      "surface_type": "remote_mcp",
+      "country": "FI"
+    },
+    {
+      "ts": "2026-12-31T06:27:02.608Z",
+      "bot_name": "MCP:mcpwatch",
+      "bot_family": "mcp_remote",
+      "path": "/mcpinitialize",
+      "surface_type": "remote_mcp",
+      "country": "FI"
+    },
+    {
+      "ts": "2026-12-31T06:26:55.277Z",
+      "bot_name": "MCP:Remote-MCP-Client",
+      "bot_family": "mcp_remote",
+      "path": "/mcptools/list",
+      "surface_type": "remote_mcp",
+      "country": "FR"
+    },
+    {
+      "ts": "2026-12-31T06:26:54.93Z",
+      "bot_name": "MCP:mcptry-health-check",
+      "bot_family": "mcp_remote",
+      "path": "/mcpinitialize",
+      "surface_type": "remote_mcp",
+      "country": "FR"
+    },
+    {
+      "ts": "2026-12-31T06:25:01.712Z",
+      "bot_name": "MCP:Remote-MCP-Client",
+      "bot_family": "mcp_remote",
+      "path": "/mcptools/list",
+      "surface_type": "remote_mcp",
+      "country": "BE"
+    },
+    {
+      "ts": "2026-12-31T06:25:01.66Z",
+      "bot_name": "MCP:forendi-mcp-scanner",
+      "bot_family": "mcp_remote",
+      "path": "/mcpinitialize",
+      "surface_type": "remote_mcp",
+      "country": "BE"
+    },
+    {
+      "ts": "2026-12-31T06:25:00.181Z",
+      "bot_name": "GPTBot",
+      "bot_family": "openai",
+      "path": "/.well-known/glama.json",
+      "surface_type": "manifest_openapi",
+      "country": "US"
+    }
+  ]
 }
