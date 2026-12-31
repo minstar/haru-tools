@@ -1,4 +1,4 @@
-# Haru Tools — Global AI Infra FinOps & Korea Expat/Statutory Finance Calculators (59 EN Tools)
+# Haru Tools — Global AI Infra FinOps & Korea Expat/Statutory Finance Calculators (62 EN Tools)
 
 > Zero-login, browser-local interactive calculators spotlighting **Global AI Infra FinOps** (`vram-selfhost-breakeven`, `rl-posttraining-cost`, `agent-overreflection-waste`, `voice-reasoning-cost`), **Korea Expat & Statutory Finance** (`expat-flat-tax-breakeven`, `korea-f27-visa-points`, Year-End Tax 25%, Gift Tax 300M, ETF DRIP, Stress DSR 40%), and Korea Inbound Travel—with **pre-filled URL query parameter deep-links (`URL-as-API`)** and verified December 2026 pricing & statutory brackets.
 
@@ -26,7 +26,7 @@
 - [2026–2027 Korea Tourist VAT Refund (22 Tiers) & Seoul Climate Card Break-Even Table](https://minstar.github.io/haru-tools/en/table-korea-travel-vat-pass.html): ₩15k–₩5M receipt brackets, ≥₩75k Customs trigger & 1–7 Day Climate Card free outbound AREX rides.
 - [Free Embeddable Calculator Widgets Gallery (12 Flagship Tools · ?embed=1)](https://minstar.github.io/haru-tools/en/widgets.html): Ad-free, zero-cookie auto-resizing iframe widgets for blogs, Notion & technical docs.
 
-## AI & Cloud FinOps Calculators (14)
+## AI & Cloud FinOps Calculators (15)
 
 ### [LLM API Pricing Calculator · GPT-4.1 vs Claude Sonnet 4 vs Gemini 2.5 vs DeepSeek](https://minstar.github.io/haru-tools/en/llm-budget.html)
 - Deep-Link Template: `monthly_reqs={monthly_reqs}&input_tokens={input_tokens}&output_tokens={output_tokens}&model_a={model_a}&model_b={model_b}&model_c={model_c}&model_d={model_d}&model_e={model_e}&model_f={model_f}&model_g={model_g}`
@@ -111,6 +111,12 @@
 - Solves: Audit production AI agent monthly spend in one screen: combine O(N^2) multi-step context replay, MCP tool schema defer_loading savings, over-reflection early stopping, prompt caching (74%–90%), and H100 self-hosting break-even.
 - Baseline Output: Optimized vs. Raw Monthly Agent Bill: $2,573/mo (Raw $16,375 → Save $13,802 · -84.3%) | 1. MCP Top-5 defer_loading Monthly Savings: $10,200/mo saved (compresses 60 eager tools to Top-5 search) | 2. Over-Reflection Early-Stop Savings: $2,016/mo saved (eliminates 2 wasted turns & redundant searches)
 - Query Parameters: `monthly_sessions, core_turns, waste_turns, mcp_tools_loaded, obs_tokens_turn, cache_hit_pct, search_calls_session, model_tier`
+
+### [2027 AI Coding Agent Team Cost & ROI Calculator · Flat Seats vs. Cached BYOK API · Haru Tools](https://minstar.github.io/haru-tools/en/coding-agent-team-cost.html)
+- Deep-Link Template: `dev_seats={dev_seats}&seat_price_usd={seat_price_usd}&overage_per_dev_usd={overage_per_dev_usd}&daily_agent_runs={daily_agent_runs}&avg_input_tok={avg_input_tok}&cache_hit_pct={cache_hit_pct}&thinking_mult={thinking_mult}&dev_hourly_usd={dev_hourly_usd}`
+- Solves: Compare engineering team flat-seat AI coding subscriptions (Cursor Teams, Claude Code Max/Team, Copilot Enterprise + overage) against 90% prompt-cached BYOK API with extended thinking token multipliers, plus developer-hours-saved ROI.
+- Baseline Output: Cheaper Billing Model & Monthly Savings: Cached BYOK API wins · Saves $366.01/mo ($4,392.07/yr) | Optimal Monthly Team AI Budget (Per Dev): $653.99/mo ($54.5/dev · $7,847.93/yr) | Flat Seats (+Overage) vs. Cached BYOK API: Flat Seats $1,020/mo vs. Cached BYOK $653.99/mo
+- Query Parameters: `dev_seats, seat_price_usd, overage_per_dev_usd, daily_agent_runs, avg_input_tok, cache_hit_pct, thinking_mult, dev_hourly_usd`
 
 ## Korea Travel, Airport, Transit & Sightseeing Calculators (16)
 
@@ -210,7 +216,7 @@
 - Baseline Output: Total Smart Korea Trip Savings & Refunds: ₩196,000 saved/refunded (~$142 USD · 2 travelers, 5d) | 1. FX Spread & eSIM Savings vs. Airport/Roaming: ₩99,100 saved (FX ₩23,100 + eSIM ₩76,000) | 2. Optimal Seoul Transit Pass Verdict: Buy Climate Card Pass · Save ₩32,900 for 2 (₩22,450 vs. T-money ₩38,900/pp)
 - Query Parameters: `trip_days, travelers, shopping_per_person_krw, cash_spend_per_person_krw, daily_transit_rides, fx_usd_rate, icn_arex_plan`
 
-## Living, Renting & Shopping in Korea Calculators (29)
+## Living, Renting & Shopping in Korea Calculators (31)
 
 ### [Korea Lump-Sum Fixed Deposit vs. Monthly Installment Savings Calculator · 13/24 Rule, Parking Yield & 1.4% Tax | Haru Tools](https://minstar.github.io/haru-tools/en/savings-pair.html)
 - Deep-Link Template: `dep_org={dep_org}&sav_org={sav_org}&monthly={monthly}&months={months}&dep_rate={dep_rate}&dep_bonus={dep_bonus}&sav_rate={sav_rate}&sav_bonus={sav_bonus}&wait_rate={wait_rate}&tax_rate={tax_rate}`
@@ -263,7 +269,7 @@
 ### [Korea Net Salary & 4-Insurance Take-Home Pay Calculator · 2026–2027 Tax | Haru Tools](https://minstar.github.io/haru-tools/en/salary-net-pay.html)
 - Deep-Link Template: `annual_salary={annual_salary}&sev_included={sev_included}&nontax_monthly={nontax_monthly}&dependents={dependents}&children_u20={children_u20}&pension_rate={pension_rate}`
 - Solves: On a 50M KRW Korean salary (200k non-tax meal), 4 insurances (373k) and tax (209k) leave 3,584,477 KRW/mo net (86.0% take-home). Check your 2026 Korean paycheck.
-- Baseline Output: Estimated Monthly Net Pay: 3,584,477 KRW (13.97% total deduction) | Monthly Gross · Total Deductions: Gross 4,166,667 KRW · Deducted 582,190 KRW (Taxable 3,966,667 KRW) | 4 Major Insurances (Employee Share): 373,010 KRW (Pension 178,500 · NHIS 140,610 · LTC 18,200 · EI 35,700)
+- Baseline Output: Estimated Monthly Net Pay: 3,564,297 KRW (14.46% total deduction) | Monthly Gross · Total Deductions: Gross 4,166,667 KRW · Deducted 602,370 KRW (Taxable 3,966,667 KRW) | 4 Major Insurances (Employee Share): 396,450 KRW (Pension 198,330 · NHIS 142,600 · LTC 19,820 · EI 35,700)
 - Query Parameters: `annual_salary, sev_included, nontax_monthly, dependents, children_u20, pension_rate`
 
 ### [Korea Severance Pay & 3-Month Average Wage Calculator · Tax & IRP | Haru Tools](https://minstar.github.io/haru-tools/en/severance-pay.html)
@@ -311,7 +317,7 @@
 ### [Korea Minimum Wage & Weekly Holiday Pay (Juhyu Sudang) Calculator (2026–2027) · 15-Hour Rule & 209h Monthly Pay | Haru Tools](https://minstar.github.io/haru-tools/en/minimum-wage-juhyu.html)
 - Deep-Link Template: `hourly_wage={hourly_wage}&weekly_hours={weekly_hours}&work_days={work_days}&weeks_per_month={weeks_per_month}&night_ot_hours_wk={night_ot_hours_wk}&biz_size={biz_size}&deduct_mode={deduct_mode}`
 - Solves: At Korea's 2026 minimum wage (10,320 KRW/hr) for 20 hrs/wk, weekly holiday pay (Juhyu Sudang 41,280 KRW/wk) lifts your effective wage to 12,384 KRW/hr and net pay to 975,602 KRW/mo. Model the 15-hour rule, 209h monthly pay, and 4-insurance vs. 3.3% deductions.
-- Baseline Output: Estimated Monthly Net Pay: 975,602 KRW (4-Ins · 9.34% withheld) | Monthly Gross Pay · Paid Hours: 1,076,170 KRW (104.3 paid hrs/mo) | Weekly Holiday Pay (15-Hour Rule): 41,280 KRW/wk · 179,362 KRW/mo (4 paid hrs/wk)
+- Baseline Output: Estimated Monthly Net Pay: 1,004,272 KRW (4-Ins · 10% withheld) | Monthly Gross Pay · Paid Hours: 1,115,796 KRW (104.3 paid hrs/mo) | Weekly Holiday Pay (15-Hour Rule): 42,800 KRW/wk · 185,966 KRW/mo (4 paid hrs/wk)
 - Query Parameters: `hourly_wage, weekly_hours, work_days, weeks_per_month, night_ot_hours_wk, biz_size, deduct_mode`
 
 ### [Korea Parental Leave Pay & 6+6 Dual-Parent Bonus Calculator (2026–2027) · Up to 4.5M/mo + Infant Allowance | Haru Tools](https://minstar.github.io/haru-tools/en/parental-leave-pay.html)
@@ -383,5 +389,17 @@
 ### [2026–2027 South Korea Job Offer & Salary Raise All-in-One Board · Net Pay, Severance & DSR Boost · Haru Tools](https://minstar.github.io/haru-tools/en/job-offer-allinone.html)
 - Deep-Link Template: `current_salary={current_salary}&offer_salary={offer_salary}&offer_bonus_yr={offer_bonus_yr}&nontax_monthly={nontax_monthly}&dependents={dependents}&sev_mode={sev_mode}&commute_extra_mo={commute_extra_mo}`
 - Solves: Compare your current Korean salary against a new job offer (base + bonus + non-taxable meal + 12-month vs. 13-month severance trap) to see net monthly pay increase, marginal tax rate, total after-tax annual comp, and Stress DSR 40% mortgage capacity boost.
-- Baseline Output: Offer Verdict & Net Monthly Raise: +₩885,617/mo net raise (after commute +₩835,617/mo · annual +₩14,432,835) | Annual After-Tax Total Comp (Pay+Bonus+Sev): ₩68,352,804 vs. current ₩53,919,969 (+₩14,432,835 · net bonus ₩3,238,764) | Marginal Raise Retention & Deduction Rate: Keep 73% of ₩19,000,000 raise (marginal tax+ins 27%)
+- Baseline Output: Offer Verdict & Net Monthly Raise: +₩879,697/mo net raise (after commute +₩829,697/mo · annual +₩14,354,835) | Annual After-Tax Total Comp (Pay+Bonus+Sev): ₩67,992,204 vs. current ₩53,637,369 (+₩14,354,835 · net bonus ₩3,231,804) | Marginal Raise Retention & Deduction Rate: Keep 72.6% of ₩19,000,000 raise (marginal tax+ins 27.4%)
 - Query Parameters: `current_salary, offer_salary, offer_bonus_yr, nontax_monthly, dependents, sev_mode, commute_extra_mo`
+
+### [2027 South Korea Paycheck & Tax Law Impact Calculator · NPS 5.0%, ₩14M Rent Credit & ₩1M Marriage Grant · Haru Tools](https://minstar.github.io/haru-tools/en/paycheck-2027-impact.html)
+- Deep-Link Template: `annual_salary={annual_salary}&nontax_monthly={nontax_monthly}&dependents={dependents}&monthly_rent={monthly_rent}&marrying_2027={marrying_2027}&youth_savings_track={youth_savings_track}`
+- Solves: Compare your 2026 vs. 2027 Korean monthly net paycheck under the new 5.0% National Pension (₩6.59M cap) and 13.90% LTC rates, combined with the expanded ₩14M monthly rent tax credit, ₩1M marriage cash grant, and 2027 Youth Future Savings match.
+- Baseline Output: 2027 Net Annual Cashflow Impact: +₩434,040/yr net gain (Pay -₩135,960 + 2027 Benefits +₩570,000) | 2027 Monthly Net Pay (vs. 2026): ₩4,192,660/mo (vs. 2026 ₩4,203,990 · -₩11,330/mo · -₩135,960/yr) | 2027 4-Insurances Change Detail: NPS +₩12,000 · LTC +₩1,310 (Total +₩13,310/mo)
+- Query Parameters: `annual_salary, nontax_monthly, dependents, monthly_rent, marrying_2027, youth_savings_track`
+
+### [2027 Korea Youth Future Savings Calculator · 6%/15%/25% Gov Match & 0% Tax-Exempt · Haru Tools](https://minstar.github.io/haru-tools/en/youth-future-savings.html)
+- Deep-Link Template: `monthly_deposit={monthly_deposit}&track={track}&bank_rate_pct={bank_rate_pct}&months={months}&compare_bank_rate={compare_bank_rate}`
+- Solves: Calculate 3-year maturity payouts for Korea's 2027 FSC Youth Future Savings (up to ₩500K/mo, ₩18M principal) with 6% General (income cap removed), 15% SME preferential, or 25% non-metro regional government matching and 0% tax-exempt interest vs. 15.4% taxed bank savings.
+- Baseline Output: 3-Year Tax-Free Maturity Payout: ₩21,948,750 (Equiv. 16.82% taxed bank APR) | Total Return Breakdown (Interest + Match): +₩3,948,750 (0% Bank Interest ₩1,248,750 + Gov Match ₩2,700,000) | Total Principal & Selected Track: ₩18,000,000 (36 mo · SME Preferential (15%))
+- Query Parameters: `monthly_deposit, track, bank_rate_pct, months, compare_bank_rate`

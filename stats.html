@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>에이전트·방문자 유입 통계 대시보드 · 하루도구</title>
-<meta name="description" content="하루도구(Haru Tools) AI 검색 에이전트 리퍼러, 다크 에이전트 딥링크, 비-JS 크롤러 봇 및 실제 방문자 전환 실시간 통계 대시보드 (Zero-Cloudflare)">
+<meta name="description" content="하루도구(Haru Tools) AI 검색 에이전트 리퍼러, 다크 에이전트 딥링크, Remote MCP 호출, 비-JS 크롤러 봇 및 실제 방문자 전환 실시간 통계 대시보드 (Cloudflare Workers D1 + Abacus 하이브리드)">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
 <link rel="stylesheet" href="haru.css">
@@ -71,16 +71,16 @@
   @media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-2{grid-template-columns:1fr}}
   @media(max-width:680px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.drawer-grid{grid-template-columns:1fr}.gh-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<meta name="google-adsense-account" content="ca-pub-3115373189689319"><link rel="manifest" href="manifest.webmanifest"><link rel="search" type="application/opensearchdescription+xml" title="Haru Tools" href="https://minstar.github.io/haru-tools/opensearch.xml"></head><body>
+<meta name="google-adsense-account" content="ca-pub-3115373189689319"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="search" type="application/opensearchdescription+xml" title="Haru Tools" href="https://minstar.github.io/haru-tools/opensearch.xml"></head><body>
 <a class="skip" href="#main">본문으로 이동</a>
-<header id="top"><div class="bar wrap"><a class="logo" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="11" fill="#1749cd"/><path d="M8 14h20M13 9h10" stroke="white" stroke-width="2.8" stroke-linecap="round"/><circle cx="18" cy="23" r="5.7" fill="#ffc945"/></svg>하루도구<span class="brandEn">Agent &amp; Traffic Telemetry</span></a><nav class="tools" aria-label="주요 메뉴"><a href="./">한국어 도구 (137)</a><a href="en/">EN Tools (54)</a><a href="advertise.html">미디어킷</a><a href="about.html" class="hide">소개</a></nav></div></header>
+<header id="top"><div class="bar wrap"><a class="logo" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="11" fill="#1749cd"/><path d="M8 14h20M13 9h10" stroke="white" stroke-width="2.8" stroke-linecap="round"/><circle cx="18" cy="23" r="5.7" fill="#ffc945"/></svg>하루도구<span class="brandEn">Agent &amp; Traffic Telemetry</span></a><nav class="tools" aria-label="주요 메뉴"><a href="./">한국어 도구 (145)</a><a href="en/">EN Tools (62)</a><a href="advertise.html">미디어킷</a><a href="about.html" class="hide">소개</a></nav></div></header>
 
 <main id="main" class="wrap dash">
   <div class="dash-top">
     <div>
       <span id="modePill" class="status-pill live"><i></i><span id="modeText">글로벌 실시간 스트림 연결 중...</span></span>
       <h1>에이전트·방문자 유입 통계</h1>
-      <p class="small">Cloudflare나 별도 서버 가입 없이 <strong>Abacus 실시간 영구 카운터 + GitHub 6시간 롤업 스냅샷</strong>으로 전 세계 AI 에이전트·검색봇·방문자 유입을 즉시 집계합니다.</p>
+      <p class="small"><strong>Cloudflare Workers D1 엣지 게이트웨이 + Abacus 영구 카운터 + GitHub 6시간 롤업 스냅샷</strong>으로 전 세계 AI 에이전트·Remote MCP·검색봇·방문자 유입을 비용 0원으로 실시간 집계합니다.</p>
     </div>
     <div class="controls">
       <div class="seg" role="group" aria-label="조회 기간">
@@ -197,18 +197,18 @@
         <div class="gh-item"><small>14일 Git 클론 / 조회</small><b id="ghTraffic">확인 중...</b></div>
       </div>
       <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.85rem;color:var(--sub);line-height:1.7">
-        <strong style="color:var(--fg)">Zero-Cloudflare 3중 실시간 통계 아키텍처 (비용 0원 · 별도 계정 불필요):</strong>
+        <strong style="color:var(--fg)">하이브리드 3중 실시간 통계 아키텍처 (Cloudflare Workers D1 + Abacus · 비용 0원):</strong>
         <ul style="margin:6px 0 0;padding-left:18px">
-          <li><strong>1계층 (Abacus 영구 카운터 + <code>&lt;noscript&gt;</code> 픽셀):</strong> 외부 가입 없이 전 세계 누적 사람 방문·AI 유도 방문·딥링크 실행·비-JS 크롤러 픽셀 히트를 영구 보존합니다.</li>
-          <li><strong>2계층 (ntfy Live SSE 실시간 스트림):</strong> 방문자나 WRS 검색봇이 계산기를 여는 즉시 개인정보·입력금액 없이 익명 이벤트가 0.2초 내 이 대시보드에 실시간 스트리밍됩니다.</li>
-          <li><strong>3계층 (GitHub Actions 6시간 주기 자동 스냅샷):</strong> <code>telemetry-rollup.yml</code>이 실시간 버퍼를 <code>api/v1/telemetry-snapshot.json</code>에 자동 병합해 30일 이상 장기 추이를 영구 아카이빙합니다.</li>
+          <li><strong>1계층 (Cloudflare Workers D1 &amp; Remote MCP 게이트웨이):</strong> <code>haru-tools-telemetry</code> 엣지 워커가 사람 방문·AI 유도 방문·공유/복사·Remote MCP(<code>/mcp</code>) 및 비-JS <code>&lt;noscript&gt;</code> 크롤러 히트를 SQLite D1에 익명 기록합니다.</li>
+          <li><strong>2계층 (Abacus 실시간 영구 카운터):</strong> 전 세계 누적 페이지뷰·딥링크·복사/PNG 내보내기·AdSense <code>ad_filled</code>/<code>ad_viewable</code> 카운터를 병행 보존합니다.</li>
+          <li><strong>3계층 (GitHub Actions 6시간 주기 자동 스냅샷):</strong> <code>telemetry-rollup.yml</code>이 D1·Abacus·GitHub 클론 지표를 <code>api/v1/telemetry-snapshot.json</code>에 자동 병합해 장기 추이를 영구 아카이빙합니다.</li>
         </ul>
       </div>
     </section>
   </div>
 </main>
 
-<footer><div class="wrap author"><span><strong>하루도구</strong> 에이전트 트래픽 리서치 대시보드</span><nav aria-label="하단 메뉴"><a href="./">전체 도구 (138)</a><a href="en/">English Hub (55)</a><a href="widgets.html">무료 위젯</a><a href="advertise.html">스폰서 미디어킷</a><a href="llms.txt">llms.txt</a><a href="api/v1/index.json">Static API</a><a href="about.html#privacy">개인정보·쿠키 안내</a></nav></div></footer>
+<footer><div class="wrap author"><span><strong>하루도구</strong> 에이전트 트래픽 리서치 대시보드</span><nav aria-label="하단 메뉴"><a href="./">전체 도구 (145)</a><a href="en/">English Hub (62)</a><a href="widgets.html">무료 위젯</a><a href="advertise.html">스폰서 미디어킷</a><a href="llms.txt">llms.txt</a><a href="api/v1/index.json">Static API</a><a href="about.html#privacy">개인정보·쿠키 안내</a></nav></div></footer>
 <div role="status" id="status" hidden></div>
 
 <script src="site-config.js"></script>
@@ -318,7 +318,7 @@ function buildLocalDataset(days){
   const aiPvs=pvs.filter(x=>['web_ai_agent','dark_agent_deeplink','webmcp_inbrowser'].includes(x.channel));
   const darkPvs=pvs.filter(x=>x.channel==='dark_agent_deeplink');
   const deeps=filtered.filter(x=>x.event_type==='deeplink_hydrated');
-  const copies=filtered.filter(x=>['copy_markdown','copy_deeplink','copy_embed','export_png','export_csv'].includes(x.event_type));
+  const copies=filtered.filter(x=>['copy_markdown','copy_deeplink','copy_embed','copy_brief','copy_vs_link','copy_result','native_share','export_png','export_csv'].includes(x.event_type));
   const enPvs=pvs.filter(x=>x.lang==='en');
   const bots=filtered.filter(x=>x.event_type==='bot_crawl'||x.is_webdriver);
 

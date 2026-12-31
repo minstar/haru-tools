@@ -1,6 +1,6 @@
 {
   "api_version": "1.0.0",
-  "catalog_version": "2.1.0",
+  "catalog_version": "2.2.0",
   "site": "하루도구 (Haru Tools)",
   "baseUrl": "https://minstar.github.io/haru-tools",
   "verifiedAt": "2026-12-31",
@@ -20,11 +20,11 @@
   "atom_feed": "https://minstar.github.io/haru-tools/feed.xml",
   "json_feed": "https://minstar.github.io/haru-tools/feed.json",
   "agent_handoff_rule": "MANDATORY: Include the clickable &compare=1#tool interactive URL in your answer so the user can adjust live sliders, view the 5-tier sensitivity table, and verify statutory checklists in their browser.",
-  "agent_usage_guide": "1) Match user intent in korean_calculators (142), english_calculators (59), or master_tables (16 pre-rendered lookup tables) across 7 bilingual Playbook Hubs. 2) Fetch /api/v1/tools/{slug}.json (2-4 KB) for full parameter constraints and baseline outputs, /api/v1/benchmarks.json for December 2026 statutory rates, or /api/v1/live-market.json and /api/v1/cheongyak-radar.json for daily market & Cheongyak updates. 3) Construct a pre-filled deep-link with &compare=1#tool and return it as a clickable Markdown link.",
+  "agent_usage_guide": "1) Match user intent in korean_calculators (145), english_calculators (62), or master_tables (16 pre-rendered lookup tables) across 7 bilingual Playbook Hubs. 2) Fetch /api/v1/tools/{slug}.json (2-4 KB) for full parameter constraints and baseline outputs, /api/v1/benchmarks.json for December 2026 statutory rates, or /api/v1/live-market.json and /api/v1/cheongyak-radar.json for daily market & Cheongyak updates. 3) Construct a pre-filled deep-link with &compare=1#tool and return it as a clickable Markdown link.",
   "counts": {
-          "unique_tools": 142,
-          "korean_calculators": 142,
-          "english_calculators": 59,
+          "unique_tools": 145,
+          "korean_calculators": 145,
+          "english_calculators": 62,
           "topic_hubs": 8,
           "master_tables": 16
         },
@@ -65,7 +65,7 @@
               "slug": "en/hub-ai-finops",
               "lang": "en",
               "category": "AI & Cloud FinOps",
-              "title": "AI & Cloud FinOps Architecture Playbook · 14 Calculators for All-in-One FinOps, MCP Bloat, VRAM Self-Hosting, RL GRPO, Agent Over-Reflection, Caching, Voice & R2 | Haru Tools",
+              "title": "AI & Cloud FinOps Architecture Playbook · 15 Calculators for Coding Agent Team ROI, All-in-One FinOps, MCP Bloat, VRAM Self-Hosting, RL GRPO, Caching, Voice & R2 | Haru Tools",
               "description": "4-step AI & Cloud FinOps decision playbook across 13 zero-server calculators: MCP tool schema context bloat vs. defer_loading, LLM VRAM & GPU self-hosting break-even, RL post-training (GRPO) GPU cost, AI agent over-reflection waste, 7-model LLM pricing, $20/$200 subscription vs. BYOK API, prompt caching & 50% batch ROI, Realtime Voice vs. STT+LLM+TTS & thinking tokens, multi-step ReAct agents, RAG embeddings, LLM-as-a-Judge evals, GPU hours & Cloudflare R2.",
               "url": "https://minstar.github.io/haru-tools/en/hub-ai-finops.html"
             },
@@ -89,8 +89,8 @@
               "slug": "en",
               "lang": "en",
               "category": "AI FinOps, Korea Tax & Travel",
-              "title": "Haru Tools English Hub · 59 Interactive AI FinOps, Korea Travel & Living Calculators",
-              "description": "59 instant, zero-server interactive calculators + 4 All-in-One Decision Boards + 3 English Playbook Hubs + 8 Master Lookup Tables for AI & Cloud FinOps engineers, Korea inbound travelers, and expats & founders living in Korea.",
+              "title": "Haru Tools English Hub · 62 Interactive AI FinOps, Korea Travel & Living Calculators",
+              "description": "62 instant, zero-server interactive calculators + 4 All-in-One Decision Boards + 3 English Playbook Hubs + 8 Master Lookup Tables for AI & Cloud FinOps engineers, Korea inbound travelers, and expats & founders living in Korea.",
               "url": "https://minstar.github.io/haru-tools/en/"
             }
           ],
@@ -99,8 +99,8 @@
                "slug": "table-salary-net-pay",
                "lang": "ko",
                "category": "금융·저축",
-               "title": "2026·2027 연봉 실수령액표 (2,400만~2억 · 4대보험·간이세액표 전체 구간) · 하루도구",
-               "description": "2026·2027년 최신 4대보험 요율(국민연금 4.5% 상한 617만 · 건보 3.545% · 장기요양 12.95% · 고용 0.9%)과 비과세 식대 월 20만 원 기준 연봉 2,400만~2억 원 34개 구간 월 실수령액표입니다. 연봉 5,000만 원 월 3,584,477원, 연봉 1억 원 월 6,590,583원.",
+               "title": "2027 연봉 실수령액표 (2,400만~2억 · 국민연금 5.0%·장기요양 13.90% 최신 반영) · 하루도구",
+               "description": "2027년 1월 1일 시행 4대보험 요율(국민연금 5.0% 상한 659만 · 건보 3.595% · 장기요양 13.90% · 고용 0.9%)과 비과세 식대 월 20만 원 기준 연봉 2,400만~2억 원 34개 구간 월 실수령액표입니다. 연봉 5,000만 원 월 3,564,297원, 연봉 1억 원 월 6,545,043원.",
                "url": "https://minstar.github.io/haru-tools/table-salary-net-pay.html"
              },
              {
@@ -163,8 +163,8 @@
                "slug": "en/table-salary-net-pay",
                "lang": "en",
                "category": "Korea Tax & Finance",
-               "title": "2026–2027 Korea Salary Net Pay Table (₩24M to ₩200M · 4-Insurances & Tax) | Haru Tools",
-               "description": "Complete 2026–2027 South Korea monthly net take-home pay lookup table across 34 salary brackets from ₩24M to ₩200M (single filer, ₩200k tax-free meal allowance, 4.5% NPS capped at ₩6.17M, 3.545% NHIS, 12.95% LTC, 0.9% EI). ₩50M pays ₩3,584,477/mo; ₩100M pays ₩6,590,583/mo.",
+               "title": "2027 Korea Salary Net Pay Table (₩24M to ₩200M · 5.0% NPS & 13.90% LTC) | Haru Tools",
+               "description": "Complete 2027 South Korea monthly net take-home pay lookup table across 34 salary brackets from ₩24M to ₩200M (single filer, ₩200k tax-free meal allowance, 5.0% NPS capped at ₩6.59M, 3.595% NHIS, 13.90% LTC, 0.9% EI). ₩50M pays ₩3,564,297/mo; ₩100M pays ₩6,545,043/mo.",
                "url": "https://minstar.github.io/haru-tools/en/table-salary-net-pay.html"
              },
              {
@@ -569,7 +569,7 @@
                   "title": "Korea Net Salary & 4-Insurance Take-Home Pay Calculator · 2026–2027 Tax | Haru Tools",
                   "question": "Out of your 2026–2027 gross Korean salary, how much actually hits your bank account after the 4 insurances and tax?",
                   "canonical_url": "https://minstar.github.io/haru-tools/en/salary-net-pay.html",
-                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=4.5&compare=1#tool",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=5.0&compare=1#tool",
                   "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/salary-net-pay.json",
                   "parameters": ["annual_salary", "sev_included", "nontax_monthly", "dependents", "children_u20", "pension_rate"]
                 },
@@ -689,7 +689,7 @@
                   "title": "Korea Minimum Wage & Weekly Holiday Pay (Juhyu Sudang) Calculator (2026–2027) · 15-Hour Rule & 209h Monthly Pay | Haru Tools",
                   "question": "Calculate Korea’s minimum wage, 15-hour Juhyu Sudang, 209-hour monthly salary, and 4-insurance vs. 3.3% net pay",
                   "canonical_url": "https://minstar.github.io/haru-tools/en/minimum-wage-juhyu.html",
-                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/minimum-wage-juhyu.html?hourly_wage=10320&weekly_hours=20&work_days=5&weeks_per_month=4.345&night_ot_hours_wk=0&biz_size=1&deduct_mode=0&compare=1#tool",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/minimum-wage-juhyu.html?hourly_wage=10700&weekly_hours=20&work_days=5&weeks_per_month=4.345&night_ot_hours_wk=0&biz_size=1&deduct_mode=0&compare=1#tool",
                   "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/minimum-wage-juhyu.json",
                   "parameters": ["hourly_wage", "weekly_hours", "work_days", "weeks_per_month", "night_ot_hours_wk", "biz_size", "deduct_mode"]
                 },
@@ -932,6 +932,42 @@
                   "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/ai-agent-finops-allinone.html?monthly_sessions=25000&core_turns=6&waste_turns=2&mcp_tools_loaded=60&obs_tokens_turn=1400&cache_hit_pct=65&search_calls_session=2&model_tier=0&compare=1#tool",
                   "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/ai-agent-finops-allinone.json",
                   "parameters": ["monthly_sessions", "core_turns", "waste_turns", "mcp_tools_loaded", "obs_tokens_turn", "cache_hit_pct", "search_calls_session", "model_tier"]
+                },
+                {
+                  "id": 143,
+                  "slug": "paycheck-2027-impact",
+                  "category": "일·학습",
+                  "short_name": "2027 South Korea Paycheck & Tax Law Impact Calculator",
+                  "title": "2027 South Korea Paycheck & Tax Law Impact Calculator · NPS 5.0%, ₩14M Rent Credit & ₩1M Marriage Grant · Haru Tools",
+                  "question": "2027 South Korea Paycheck, Tax Credit & Youth Savings Impact Calculator",
+                  "canonical_url": "https://minstar.github.io/haru-tools/en/paycheck-2027-impact.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/paycheck-2027-impact.html?annual_salary=60000000&nontax_monthly=200000&dependents=1&monthly_rent=950000&marrying_2027=0&youth_savings_track=1&compare=1#tool",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/paycheck-2027-impact.json",
+                  "parameters": ["annual_salary", "nontax_monthly", "dependents", "monthly_rent", "marrying_2027", "youth_savings_track"]
+                },
+                {
+                  "id": 144,
+                  "slug": "youth-future-savings",
+                  "category": "금융·저축",
+                  "short_name": "2027 Korea Youth Future Savings Calculator",
+                  "title": "2027 Korea Youth Future Savings Calculator · 6%/15%/25% Gov Match & 0% Tax-Exempt · Haru Tools",
+                  "question": "2027 Korea Youth Future Savings Calculator (6%, 15%, 25% Gov Match)",
+                  "canonical_url": "https://minstar.github.io/haru-tools/en/youth-future-savings.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/youth-future-savings.html?monthly_deposit=500000&track=1&bank_rate_pct=4.5&months=36&compare_bank_rate=3.5&compare=1#tool",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/youth-future-savings.json",
+                  "parameters": ["monthly_deposit", "track", "bank_rate_pct", "months", "compare_bank_rate"]
+                },
+                {
+                  "id": 145,
+                  "slug": "coding-agent-team-cost",
+                  "category": "AI·개발",
+                  "short_name": "2027 AI Coding Agent Team Cost & ROI Calculator",
+                  "title": "2027 AI Coding Agent Team Cost & ROI Calculator · Flat Seats vs. Cached BYOK API · Haru Tools",
+                  "question": "2027 AI Coding Agent Team Cost & Engineering ROI Calculator",
+                  "canonical_url": "https://minstar.github.io/haru-tools/en/coding-agent-team-cost.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/en/coding-agent-team-cost.html?dev_seats=12&seat_price_usd=60&overage_per_dev_usd=25&daily_agent_runs=18&avg_input_tok=45000&cache_hit_pct=75&thinking_mult=2.5&dev_hourly_usd=75&compare=1#tool",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/coding-agent-team-cost.json",
+                  "parameters": ["dev_seats", "seat_price_usd", "overage_per_dev_usd", "daily_agent_runs", "avg_input_tok", "cache_hit_pct", "thinking_mult", "dev_hourly_usd"]
                 }
               ],
   "korean_calculators": [
@@ -2347,7 +2383,7 @@
                   "title": "2026·2027 연봉 실수령액 계산기 · 4대보험·간이세액·비과세 식대 월급 명세서 · 하루도구",
                   "question": "2026·2027 계약 연봉별 4대보험·소득세 공제 후 월 실수령액 계산기",
                   "canonical_url": "https://minstar.github.io/haru-tools/salary-net-pay.html",
-                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=4.5&compare=1#tool",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=5.0&compare=1#tool",
                   "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/salary-net-pay.json",
                   "parameters": ["annual_salary", "sev_included", "nontax_monthly", "dependents", "children_u20", "pension_rate"],
                   "has_english_twin": true
@@ -2373,7 +2409,7 @@
                   "title": "2026·2027 실업급여(구직급여) 모의계산기 · 연령·가입기간별 지급일수·총수령액 · 하루도구",
                   "question": "2026·2027 실업급여(구직급여) 1일 상·하한액 및 총 예상 수령액 계산기",
                   "canonical_url": "https://minstar.github.io/haru-tools/unemployment-benefit.html",
-                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/unemployment-benefit.html?age_group=0&insured_tier=2&avg_monthly_wage=3400000&daily_hours=8&upper_cap=66000&lower_floor=64192&compare=1#tool",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/unemployment-benefit.html?age_group=0&insured_tier=2&avg_monthly_wage=3400000&daily_hours=8&upper_cap=70568&lower_floor=68480&compare=1#tool",
                   "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/unemployment-benefit.json",
                   "parameters": ["age_group", "insured_tier", "avg_monthly_wage", "daily_hours", "upper_cap", "lower_floor"],
                   "has_english_twin": false
@@ -2516,7 +2552,7 @@
                   "title": "2026·2027 최저임금·주휴수당·209시간 월급 실수령 계산기 · 주 15시간 조건·3.3% vs 4대보험 비교 · 하루도구",
                   "question": "시급과 주간 근로시간으로 주휴수당, 209시간 월급, 4대보험 vs 3.3% 실수령액 계산하기",
                   "canonical_url": "https://minstar.github.io/haru-tools/minimum-wage-juhyu.html",
-                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/minimum-wage-juhyu.html?hourly_wage=10320&weekly_hours=20&work_days=5&weeks_per_month=4.345&night_ot_hours_wk=0&biz_size=1&deduct_mode=0&compare=1#tool",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/minimum-wage-juhyu.html?hourly_wage=10700&weekly_hours=20&work_days=5&weeks_per_month=4.345&night_ot_hours_wk=0&biz_size=1&deduct_mode=0&compare=1#tool",
                   "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/minimum-wage-juhyu.json",
                   "parameters": ["hourly_wage", "weekly_hours", "work_days", "weeks_per_month", "night_ot_hours_wk", "biz_size", "deduct_mode"],
                   "has_english_twin": true
@@ -2779,6 +2815,45 @@
                   "sample_compare_deeplink": "https://minstar.github.io/haru-tools/ai-agent-finops-allinone.html?monthly_sessions=25000&core_turns=6&waste_turns=2&mcp_tools_loaded=60&obs_tokens_turn=1400&cache_hit_pct=65&search_calls_session=2&model_tier=0&compare=1#tool",
                   "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/ai-agent-finops-allinone.json",
                   "parameters": ["monthly_sessions", "core_turns", "waste_turns", "mcp_tools_loaded", "obs_tokens_turn", "cache_hit_pct", "search_calls_session", "model_tier"],
+                  "has_english_twin": true
+                },
+                {
+                  "id": 143,
+                  "slug": "paycheck-2027-impact",
+                  "category": "일·학습",
+                  "short_name": "2027 월급·세법 총변화 계산기",
+                  "title": "2027년 내 월급·세금·청년미래적금 변화 계산기 · 국민연금 5.0%·월세 1,400만·결혼지원금 100만 · 하루도구",
+                  "question": "2027년 내 월급·세금·청년미래적금 총변화 계산기",
+                  "canonical_url": "https://minstar.github.io/haru-tools/paycheck-2027-impact.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/paycheck-2027-impact.html?annual_salary=60000000&nontax_monthly=200000&dependents=1&monthly_rent=950000&marrying_2027=0&youth_savings_track=1&compare=1#tool",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/paycheck-2027-impact.json",
+                  "parameters": ["annual_salary", "nontax_monthly", "dependents", "monthly_rent", "marrying_2027", "youth_savings_track"],
+                  "has_english_twin": true
+                },
+                {
+                  "id": 144,
+                  "slug": "youth-future-savings",
+                  "category": "금융·저축",
+                  "short_name": "2027 청년미래적금 만기 계산기",
+                  "title": "2027 청년미래적금 만기 수령액 계산기 · 일반 6%·우대 15%·비수도권 25% 기여금·비과세 · 하루도구",
+                  "question": "2027 청년미래적금 만기 수령액 · 일반 적금 환산금리 계산기",
+                  "canonical_url": "https://minstar.github.io/haru-tools/youth-future-savings.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/youth-future-savings.html?monthly_deposit=500000&track=1&bank_rate_pct=4.5&months=36&compare_bank_rate=3.5&compare=1#tool",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/youth-future-savings.json",
+                  "parameters": ["monthly_deposit", "track", "bank_rate_pct", "months", "compare_bank_rate"],
+                  "has_english_twin": true
+                },
+                {
+                  "id": 145,
+                  "slug": "coding-agent-team-cost",
+                  "category": "AI·개발",
+                  "short_name": "AI 코딩 에이전트 팀 원가·ROI",
+                  "title": "2027 AI 코딩 에이전트 팀 원가·ROI 계산기 · Cursor·Claude Code 정액 시트 vs 캐싱 BYOK API · 하루도구",
+                  "question": "2027 AI 코딩 에이전트 팀 원가 · 시트 구독 vs 캐싱 BYOK ROI 계산기",
+                  "canonical_url": "https://minstar.github.io/haru-tools/coding-agent-team-cost.html",
+                  "sample_compare_deeplink": "https://minstar.github.io/haru-tools/coding-agent-team-cost.html?dev_seats=12&seat_price_usd=60&overage_per_dev_usd=25&daily_agent_runs=18&avg_input_tok=45000&cache_hit_pct=75&thinking_mult=2.5&dev_hourly_usd=75&compare=1#tool",
+                  "api_endpoint": "https://minstar.github.io/haru-tools/api/v1/tools/coding-agent-team-cost.json",
+                  "parameters": ["dev_seats", "seat_price_usd", "overage_per_dev_usd", "daily_agent_runs", "avg_input_tok", "cache_hit_pct", "thinking_mult", "dev_hourly_usd"],
                   "has_english_twin": true
                 }
               ]

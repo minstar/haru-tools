@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'haru-pwa-v2.1.0';
+const CACHE_NAME = 'haru-pwa-v2.2.0';
 const CORE_SHELL = [
   './',
   './index.html',
@@ -12,6 +12,8 @@ const CORE_SHELL = [
   './tool.js',
   './site-config.js',
   './mark.svg',
+  './assets/icon-192.png',
+  './assets/apple-touch-icon.png',
   './api/v1/index.json',
   './api/v1/live-market.json'
 ];

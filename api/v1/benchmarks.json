@@ -302,11 +302,11 @@
                             "title_ko": "2026·2027 연봉 실수령액 계산기 · 4대보험·간이세액·비과세 식대 월급 명세서 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/salary-net-pay.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary={annual_salary}&sev_included={sev_included}&nontax_monthly={nontax_monthly}&dependents={dependents}&children_u20={children_u20}&pension_rate={pension_rate}&compare=1#tool",
-                            "sample_deeplink": "https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=4.5&compare=1#tool",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=5.0&compare=1#tool",
                             "title_en": "Korea Net Salary & 4-Insurance Take-Home Pay Calculator · 2026–2027 Tax | Haru Tools",
                             "en_canonical_url": "https://minstar.github.io/haru-tools/en/salary-net-pay.html",
                             "en_deeplink_template": "https://minstar.github.io/haru-tools/en/salary-net-pay.html?annual_salary={annual_salary}&sev_included={sev_included}&nontax_monthly={nontax_monthly}&dependents={dependents}&children_u20={children_u20}&pension_rate={pension_rate}&compare=1#tool",
-                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=4.5&compare=1#tool"
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=5.0&compare=1#tool"
                           },
                           {
                             "slug": "severance-pay",
@@ -326,11 +326,11 @@
                             "title_ko": "2026·2027 최저임금·주휴수당·209시간 월급 실수령 계산기 · 주 15시간 조건·3.3% vs 4대보험 비교 · 하루도구",
                             "canonical_url": "https://minstar.github.io/haru-tools/minimum-wage-juhyu.html",
                             "deeplink_template": "https://minstar.github.io/haru-tools/minimum-wage-juhyu.html?hourly_wage={hourly_wage}&weekly_hours={weekly_hours}&work_days={work_days}&weeks_per_month={weeks_per_month}&night_ot_hours_wk={night_ot_hours_wk}&biz_size={biz_size}&deduct_mode={deduct_mode}&compare=1#tool",
-                            "sample_deeplink": "https://minstar.github.io/haru-tools/minimum-wage-juhyu.html?hourly_wage=10320&weekly_hours=20&work_days=5&weeks_per_month=4.345&night_ot_hours_wk=0&biz_size=1&deduct_mode=0&compare=1#tool",
+                            "sample_deeplink": "https://minstar.github.io/haru-tools/minimum-wage-juhyu.html?hourly_wage=10700&weekly_hours=20&work_days=5&weeks_per_month=4.345&night_ot_hours_wk=0&biz_size=1&deduct_mode=0&compare=1#tool",
                             "title_en": "Korea Minimum Wage & Weekly Holiday Pay (Juhyu Sudang) Calculator (2026–2027) · 15-Hour Rule & 209h Monthly Pay | Haru Tools",
                             "en_canonical_url": "https://minstar.github.io/haru-tools/en/minimum-wage-juhyu.html",
                             "en_deeplink_template": "https://minstar.github.io/haru-tools/en/minimum-wage-juhyu.html?hourly_wage={hourly_wage}&weekly_hours={weekly_hours}&work_days={work_days}&weeks_per_month={weeks_per_month}&night_ot_hours_wk={night_ot_hours_wk}&biz_size={biz_size}&deduct_mode={deduct_mode}&compare=1#tool",
-                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/minimum-wage-juhyu.html?hourly_wage=10320&weekly_hours=20&work_days=5&weeks_per_month=4.345&night_ot_hours_wk=0&biz_size=1&deduct_mode=0&compare=1#tool"
+                            "en_sample_deeplink": "https://minstar.github.io/haru-tools/en/minimum-wage-juhyu.html?hourly_wage=10700&weekly_hours=20&work_days=5&weeks_per_month=4.345&night_ot_hours_wk=0&biz_size=1&deduct_mode=0&compare=1#tool"
                           },
                           {
                             "slug": "parental-leave-pay",
@@ -377,7 +377,8 @@
           "monthlyRentTaxCredit": {
                          "under55mPct": 17,
                          "under80mPct": 15,
-                         "annualLimitKrw": 10000000
+                         "annualLimitKrw": 14000000,
+                         "prior2026LimitKrw": 10000000
                        },
           "topic_hub_url": "https://minstar.github.io/haru-tools/hub-housing-living.html",
           "en_hub_url": "https://minstar.github.io/haru-tools/en/hub-korea-tax-finance.html",

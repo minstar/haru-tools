@@ -17,8 +17,8 @@
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $enDir = Join-Path $root "en"
-$expectedKo = 142
-$expectedEn = 59
+$expectedKo = 145
+$expectedEn = 62
 $expectedTotal = $expectedKo + $expectedEn
 $failures = New-Object System.Collections.Generic.List[string]
 
@@ -432,8 +432,8 @@ if (-not (Test-Path -LiteralPath $sitemapPath -PathType Leaf)) {
     $smRaw = Read-Utf8Text $sitemapPath
     [xml]$smXml = $smRaw
     $urlNodes = $smXml.SelectNodes("//*[local-name()='url']")
-    if ($urlNodes.Count -lt 228) {
-      Add-Failure "XML-Feeds" "sitemap.xml contains $($urlNodes.Count) <url> entries (expected >= 228 for $expectedKo KO + $expectedEn EN + 7 Hubs + 16 Master Tables + 2 Widgets + roots + info = 230 URLs)"
+    if ($urlNodes.Count -lt 234) {
+      Add-Failure "XML-Feeds" "sitemap.xml contains $($urlNodes.Count) <url> entries (expected >= 234 for $expectedKo KO + $expectedEn EN + 7 Hubs + 16 Master Tables + 2 Widgets + roots + info = 236 URLs)"
     }
     $prio03Count = ([regex]::Matches($smRaw, '<priority>0\.3</priority>')).Count
     $prio09Count = ([regex]::Matches($smRaw, '<priority>0\.9</priority>')).Count
@@ -463,9 +463,17 @@ if (-not (Test-Path -LiteralPath $feedPath -PathType Leaf)) {
   }
 }
 
-# 5j. PWA manifests, OpenSearch XML & Service Worker
+# 5j. PWA manifests, PNG Icons, OpenSearch XML & Service Worker
 $null = Parse-JsonFile (Join-Path $root "manifest.webmanifest") "PWA-OpenSearch"
 $null = Parse-JsonFile (Join-Path $root "en\manifest.webmanifest") "PWA-OpenSearch"
+foreach ($pngRel in @("assets\icon-192.png", "assets\icon-512.png", "assets\icon-512-maskable.png", "assets\apple-touch-icon.png")) {
+  $pngFull = Join-Path $root $pngRel
+  if (-not (Test-Path -LiteralPath $pngFull -PathType Leaf)) {
+    Add-Failure "PWA-OpenSearch" "Missing required PWA PNG icon: $pngRel"
+  } elseif ((Get-Item -LiteralPath $pngFull).Length -le 500) {
+    Add-Failure "PWA-OpenSearch" "PWA PNG icon too small (<=500B): $pngRel"
+  }
+}
 $osPath = Join-Path $root "opensearch.xml"
 if (-not (Test-Path -LiteralPath $osPath -PathType Leaf)) {
   Add-Failure "PWA-OpenSearch" "Missing opensearch.xml"
@@ -610,6 +618,22 @@ const requests = [
         compare: true
       }
     }
+  },
+  {
+    jsonrpc: '2.0',
+    id: 8,
+    method: 'tools/call',
+    params: {
+      name: 'calculate_and_handoff',
+      arguments: {
+        slug: 'salary-net-pay',
+        lang: 'ko',
+        params: {
+          annual_salary: 60000000,
+          dependents: 1
+        }
+      }
+    }
   }
 ];
 
@@ -665,14 +689,14 @@ if (!initRes || initRes.error || !initRes.result || !initRes.result.serverInfo) 
   errors.push('initialize failed or returned no serverInfo');
 }
 
-// Assert 2: tools/list returns exact 3 tools
+// Assert 2: tools/list returns exact 4 tools
 const listRes = byId.get(2);
 if (!listRes || listRes.error || !listRes.result || !Array.isArray(listRes.result.tools)) {
   errors.push('tools/list failed or returned invalid tools array');
 } else {
   const names = listRes.result.tools.map((t) => t.name).sort();
-  const expected = ['build_prefilled_deeplink', 'get_verified_benchmarks', 'search_calculators'];
-  if (names.length !== 3 || expected.some((e, i) => names[i] !== e)) {
+  const expected = ['build_prefilled_deeplink', 'calculate_and_handoff', 'get_verified_benchmarks', 'search_calculators'];
+  if (names.length !== 4 || expected.some((e, i) => names[i] !== e)) {
     errors.push(`tools/list mismatch: got [${names.join(', ')}], expected [${expected.join(', ')}]`);
   }
 }
@@ -701,11 +725,17 @@ if (t7 && (!t7.includes('/en/agent-search-cost.html?') || !t7.includes('runs=100
   errors.push('build_prefilled_deeplink for agent-search-cost did not return a valid &compare=1 deep-link');
 }
 
+// Assert 5: calculate_and_handoff instant 2027 compute on salary-net-pay
+const t8 = getText(8);
+if (t8 && (!t8.includes('Instant 2027 Verified Compute') || !t8.includes('KRW') || !t8.includes('utm_source=mcp_haru'))) {
+  errors.push('calculate_and_handoff for salary-net-pay did not return verified 2027 KRW output and utm_source=mcp_haru');
+}
+
 if (errors.length > 0) {
   for (const e of errors) console.error('FAIL: ' + e);
   process.exit(1);
 }
-console.log('MCP_SMOKE_OK: initialize, tools/list (3 tools), search_calculators (3 new KO slugs), build_prefilled_deeplink (cheongyak-home-board & agent-search-cost)');
+console.log('MCP_SMOKE_OK: initialize, tools/list (4 tools), search_calculators, build_prefilled_deeplink, calculate_and_handoff (2027 live compute)');
 '@
   $tmpSmoke = Join-Path ([System.IO.Path]::GetTempPath()) ("haru-mcp-smoke-" + [guid]::NewGuid().ToString("N") + ".mjs")
   $utf8NoBom = New-Object System.Text.UTF8Encoding($false)

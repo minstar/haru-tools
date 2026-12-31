@@ -1,7 +1,7 @@
 {
-  "name": "하루도구 (Haru Tools) — 2026·2027 금융·세무·주담대·AI FinOps 계산기",
+  "name": "하루도구 (Haru Tools) — 2027 금융·세무·주담대·AI FinOps 계산기",
   "short_name": "하루도구",
-  "description": "로그인 없이 오프라인에서도 작동하는 201개 금융·세무·주담대·청약·AI 인프라 FinOps·방한 여행 의사결정 계산기 및 16종 마스터 조회표",
+  "description": "로그인 없이 오프라인에서도 작동하는 207개 금융·세무·주담대·청약·청년미래적금·AI 인프라 FinOps·방한 여행 의사결정 계산기 및 16종 마스터 조회표",
   "start_url": "./?utm_source=pwa",
   "scope": "./",
   "display": "standalone",
@@ -11,6 +11,24 @@
   "lang": "ko-KR",
   "categories": ["finance", "utilities", "productivity"],
   "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
     {
       "src": "mark.svg",
       "sizes": "any",

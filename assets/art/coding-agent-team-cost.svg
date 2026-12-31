@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" fill="none">
+  <rect x="18" y="24" width="348" height="292" rx="26" fill="#ebeaff" stroke="#c7c4f7" stroke-width="2"/>
+  <rect x="44" y="50" width="296" height="42" rx="12" fill="#4338ca"/>
+  <text x="58" y="76" fill="#ffffff" font-family="system-ui,sans-serif" font-size="14" font-weight="800">2027 AI CODING AGENT TEAM FINOPS</text>
+  <rect x="44" y="112" width="134" height="122" rx="16" fill="#ffffff" stroke="#c7c4f7" stroke-width="2"/>
+  <text x="60" y="138" fill="#475569" font-family="system-ui,sans-serif" font-size="12" font-weight="700">FLAT SEATS</text>
+  <rect x="60" y="156" width="96" height="16" rx="8" fill="#818cf8"/>
+  <rect x="60" y="182" width="68" height="16" rx="8" fill="#c7d2fe"/>
+  <text x="60" y="220" fill="#1e293b" font-family="system-ui,sans-serif" font-size="12" font-weight="800">Seat + Overage</text>
+  <text x="186" y="178" fill="#4338ca" font-family="system-ui,sans-serif" font-size="15" font-weight="900">VS</text>
+  <rect x="210" y="112" width="130" height="122" rx="16" fill="#ffffff" stroke="#4338ca" stroke-width="2.5"/>
+  <text x="224" y="138" fill="#4338ca" font-family="system-ui,sans-serif" font-size="12" font-weight="800">CACHED BYOK</text>
+  <rect x="224" y="156" width="74" height="16" rx="8" fill="#4338ca"/>
+  <rect x="224" y="182" width="92" height="16" rx="8" fill="#10b981"/>
+  <text x="224" y="220" fill="#4338ca" font-family="system-ui,sans-serif" font-size="12" font-weight="800">90% Cache ROI</text>
+  <rect x="44" y="254" width="296" height="42" rx="12" fill="#ffffff" stroke="#c7c4f7" stroke-width="2"/>
+  <text x="58" y="280" fill="#171d36" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Cursor · Claude Code · Thinking Tokens</text>
+</svg>

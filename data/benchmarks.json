@@ -21,8 +21,27 @@
     "monthlyRentTaxCredit": {
       "under55mPct": 17,
       "under80mPct": 15,
-      "annualLimitKrw": 10000000
+      "annualLimitKrw": 14000000,
+      "prior2026LimitKrw": 10000000
     }
+  },
+  "koreaLabor2027": {
+    "effectiveDate": "2027-01-01",
+    "minimumWageHourlyKrw": 10700,
+    "minimumWageMonthly209Krw": 2236300,
+    "npsEmployeeRatePct": 5.0,
+    "npsTotalRatePct": 10.0,
+    "npsMonthlyFloorKrw": 410000,
+    "npsMonthlyCapKrw": 6590000,
+    "nhisEmployeeRatePct": 3.595,
+    "nhisTotalRatePct": 7.19,
+    "ltcOfNhisPct": 13.9,
+    "eiEmployeeRatePct": 0.9,
+    "unemploymentDailyFloorKrw": 68480,
+    "unemploymentDailyCapKrw": 70568,
+    "youthFutureSavingsMonthlyCapKrw": 500000,
+    "youthFutureSavingsMatchPcts": [6, 15, 25],
+    "marriageCashGrantCoupleKrw": 1000000
   },
   "aiFinOps": {
     "promptCaching": {

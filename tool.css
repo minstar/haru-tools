@@ -163,6 +163,14 @@ dialog.haru-cmd::backdrop{background:rgba(12,24,38,.52);backdrop-filter:blur(2px
 .haru-svg-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .stacked-bar{display:flex;width:100%;height:14px;border-radius:999px;overflow:hidden;background:#eceff1;margin:8px 0 8px}
 .stacked-bar span{height:100%;display:block;min-width:2px}
+.ad-unit.ad-approved{min-height:250px}
+.more-actions{position:relative;display:inline-flex;align-items:center}
+.more-actions>summary{list-style:none;cursor:pointer;user-select:none}
+.more-actions>summary::-webkit-details-marker{display:none}
+.more-actions[open]>summary{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--shade) 45%,white)}
+.more-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:196px;padding:7px;border-radius:13px;border:1px solid var(--line);background:#fff;box-shadow:0 12px 32px rgba(15,23,42,.14);display:grid;gap:4px}
+.more-menu .pill{width:100%;justify-content:flex-start;text-align:left;border:1px solid transparent;background:transparent;padding:8px 11px;min-height:36px;border-radius:9px;font-size:.83rem}
+.more-menu .pill:hover{background:color-mix(in srgb,var(--shade) 55%,white);border-color:color-mix(in srgb,var(--accent) 26%,var(--line));color:var(--accent)}
 .is-embed .haru-quick-chips,.is-embed .profile-bar,.is-embed .home-pill,.is-embed .cmd-pill,.is-embed .pwa-install-btn{display:none!important}
-@media(max-width:680px){.home-pill span,.cmd-pill span,.cmd-pill kbd,.pwa-install-btn span{display:none}.home-pill,.cmd-pill,.pwa-install-btn{padding:6px 9px;min-height:36px}.cmd-item-main small{max-width:220px}}
-@media print{.ad-unit,.sponsor-slot,.agent-spec,.deeplink-note,.lang-pill,.live-mkt,.next-chain,.haru-slider,.embed-credit,.home-pill,.cmd-pill,.pwa-install-btn,.haru-cmd,.haru-num-assist,.profile-bar,.goal-seek-box,.scen-tabs,.scen-actions,.llm-preset-bar{display:none!important}}
+@media(max-width:680px){.home-pill span,.cmd-pill span,.cmd-pill kbd,.pwa-install-btn span{display:none}.home-pill,.cmd-pill,.pwa-install-btn{padding:6px 9px;min-height:36px}.cmd-item-main small{max-width:220px}.more-menu{left:0;right:auto}}
+@media print{.ad-unit,.sponsor-slot,.agent-spec,.deeplink-note,.lang-pill,.live-mkt,.next-chain,.haru-slider,.embed-credit,.home-pill,.cmd-pill,.pwa-install-btn,.haru-cmd,.haru-num-assist,.profile-bar,.goal-seek-box,.scen-tabs,.scen-actions,.llm-preset-bar,.more-actions{display:none!important}}

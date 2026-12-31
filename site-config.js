@@ -7,6 +7,7 @@ window.HARU_SITE = {
   statsEndpoint: "https://haru-tools-telemetry.minstar-haru.workers.dev",
   adsenseClient: "ca-pub-3115373189689319",
   adsenseAutoAds: true,
+  adsenseApproved: false,
   adsenseSlots: {
     postResult: "4346586768",
     midContent: "4346586768",

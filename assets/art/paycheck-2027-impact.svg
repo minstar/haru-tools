@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 340" fill="none">
+  <rect x="18" y="24" width="348" height="292" rx="26" fill="#e4f5ef" stroke="#bfe2d5" stroke-width="2"/>
+  <rect x="44" y="50" width="296" height="42" rx="12" fill="#0f6b50"/>
+  <text x="62" y="76" fill="#ffffff" font-family="system-ui,sans-serif" font-size="14" font-weight="800">2027 KOREA PAYCHECK &amp; TAX IMPACT</text>
+  <rect x="44" y="110" width="136" height="126" rx="16" fill="#ffffff" stroke="#bfe2d5" stroke-width="2"/>
+  <text x="60" y="136" fill="#526a62" font-family="system-ui,sans-serif" font-size="12" font-weight="700">2026 BASELINE</text>
+  <text x="60" y="164" fill="#334155" font-family="system-ui,sans-serif" font-size="13" font-weight="700">NPS 4.75%</text>
+  <text x="60" y="188" fill="#64748b" font-family="system-ui,sans-serif" font-size="12" font-weight="600">LTC 13.14%</text>
+  <text x="60" y="214" fill="#64748b" font-family="system-ui,sans-serif" font-size="12" font-weight="600">Rent Cap 10M</text>
+  <path d="M186 173H202M196 165L204 173L196 181" stroke="#0f6b50" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="208" y="110" width="132" height="126" rx="16" fill="#ffffff" stroke="#0f6b50" stroke-width="2.5"/>
+  <text x="222" y="136" fill="#0f6b50" font-family="system-ui,sans-serif" font-size="12" font-weight="800">2027 NEW LAW</text>
+  <text x="222" y="164" fill="#142b27" font-family="system-ui,sans-serif" font-size="13" font-weight="800">NPS 5.00%</text>
+  <text x="222" y="188" fill="#0f6b50" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Rent Cap 14M</text>
+  <text x="222" y="214" fill="#0f6b50" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Marriage +1M</text>
+  <rect x="44" y="254" width="296" height="42" rx="12" fill="#ffffff" stroke="#bfe2d5" stroke-width="2"/>
+  <text x="60" y="280" fill="#142b27" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Paycheck Delta · Rent Credit · Youth Match</text>
+</svg>

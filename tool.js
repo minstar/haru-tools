@@ -23,10 +23,11 @@ const I18N=IS_EN?{
   toastPng:'Saved 1080×1080 PNG summary card.',
   embedBtn:'Embed Widget',embedTitle:'Copy free responsive iframe embed code for blogs, Notion, or WordPress',
   toastEmbed:'Copied responsive iframe embed code.',
-  briefBtn:'3-Line Summary',briefTitle:'Copy a clean 3-line summary + recalculable deep-link for Slack, chat, or posts',
+  briefBtn:'3-Line Summary',briefTitle:'Share or copy a clean 3-line summary + recalculable deep-link for chat, Slack, or posts',
   toastBrief:'Copied 3-line summary with deep-link.',
+  moreBtn:'Export · Widget ▾',
   homeBtn:'All Tools',homeTitle:'Back to Haru Tools directory',
-  cmdBtn:'Search',cmdPlaceholder:'Search 201 calculators, 16 tables, playbooks... (ESC to close)',
+  cmdBtn:'Search',cmdPlaceholder:'Search 207 calculators, 16 tables, playbooks... (ESC to close)',
   cmdRecent:'Recently Used',cmdSaved:'Saved Tools',cmdBoards:'One-Stop Boards & Master Tables',cmdResults:'Search Results',
   cmdEmpty:'No matching calculators or tables found.',cmdInstall:'Install App (Offline)',
   scenAdd:'+ Save Scenario',scenLoad:'Load Inputs',scenVsLink:'Copy A vs B Link',
@@ -64,10 +65,11 @@ const I18N=IS_EN?{
   toastPng:'1080×1080 결과 요약 카드(PNG)를 저장했습니다.',
   embedBtn:'위젯 퍼가기',embedTitle:'블로그·티스토리·워드프레스에 바로 삽입하는 무료 반응형 위젯 HTML 코드를 복사합니다',
   toastEmbed:'무료 위젯 퍼가기(iframe) 코드를 복사했습니다.',
-  briefBtn:'3줄 요약 복사',briefTitle:'카카오톡·슬랙·블라인드에 바로 붙여넣기 좋은 핵심 3줄 요약과 조건 재계산 링크를 복사합니다',
+  briefBtn:'3줄 요약·공유',briefTitle:'카카오톡·슬랙·블라인드에 바로 공유하거나 붙여넣기 좋은 핵심 3줄 요약과 조건 재계산 링크',
   toastBrief:'카톡·슬랙용 3줄 요약과 재계산 링크를 복사했습니다.',
+  moreBtn:'내보내기·위젯 ▾',
   homeBtn:'전체 목록',homeTitle:'하루도구 전체 계산기 목록으로 이동',
-  cmdBtn:'검색',cmdPlaceholder:'201개 계산기·16개 조견표·플레이북 즉시 검색... (ESC 닫기)',
+  cmdBtn:'검색',cmdPlaceholder:'207개 계산기·16개 조견표·플레이북 즉시 검색... (ESC 닫기)',
   cmdRecent:'최근 사용한 도구',cmdSaved:'저장한 도구',cmdBoards:'원스톱 통합 보드 · 마스터 조회표',cmdResults:'검색 결과',
   cmdEmpty:'일치하는 계산기나 조견표가 없습니다.',cmdInstall:'앱 설치 (오프라인)',
   scenAdd:'+ 시나리오 보관',scenLoad:'입력 불러오기',scenVsLink:'A vs B 비교 링크',
@@ -316,7 +318,7 @@ function emitHaruBeacon(eventType,extra={}){
               if(safePk)keys.push('pk_'+safePk);
             }
           }
-        }else if(eventType==='copy_markdown'||eventType==='copy_deeplink'||eventType==='copy_embed'||eventType==='copy_brief'||eventType==='copy_vs_link'||eventType==='export_png'||eventType==='export_csv'){
+        }else if(eventType==='copy_markdown'||eventType==='copy_deeplink'||eventType==='copy_embed'||eventType==='copy_brief'||eventType==='copy_vs_link'||eventType==='copy_result'||eventType==='native_share'||eventType==='export_png'||eventType==='export_csv'){
           keys.push('copy_total','tc_'+lang+'_'+slug);
         }else if(eventType==='webmcp_execute'){
           keys.push('webmcp_total');
@@ -475,11 +477,14 @@ function initMonetizationAndAnalytics(toolId){
       }
       return true;
     };
-    if(isQuiet){
+    const isThinPage=!$('#reference')&&!$('#scenarios');
+    const singleBottomOnly=isQuiet||isThinPage||(!cfg.adsenseApproved&&!$('#reference'));
+    if(singleBottomOnly){
       if(mountSlot(slots.preRelated,preRelTarget,'before','wrap ad-safe-gap',{fullWidth:true,lazy:true,name:'preRelated',format:formats.preRelated}))mountedPreRelAd=true;
     }else{
       mountSlot(slots.postResult,postResTarget,'after','',{fullWidth:false,lazy:false,name:'postResult',format:formats.postResult});
-      const hasMidAd=mountSlot(slots.midContent,midTarget,'after','wrap',{fullWidth:true,lazy:false,name:'midContent',format:formats.midContent});
+      const midCls='wrap'+(cfg.adsenseApproved?' ad-approved':'');
+      const hasMidAd=mountSlot(slots.midContent,midTarget,'after',midCls,{fullWidth:true,lazy:false,name:'midContent',format:formats.midContent});
       if(mountSlot(slots.preRelated,preRelTarget,'before','wrap',{fullWidth:true,lazy:hasMidAd,name:'preRelated',format:formats.preRelated}))mountedPreRelAd=true;
     }
   }
@@ -611,8 +616,8 @@ function mount(id,calc){
  }
  box.oninput=()=>display();box.onsubmit=e=>{e.preventDefault();display();$('#results').focus({preventScroll:true});$('#results').scrollIntoView({block:'center',behavior:'auto'})};
  if($('#reset'))$('#reset').onclick=reset;if($('#print'))$('#print').onclick=()=>print();
- if($('#copy'))$('#copy').onclick=async()=>{const t=$('h1').textContent+'\n'+[...rows.children].map(el=>el.innerText.replace(/\n+/g,'  ')).join('\n');try{await navigator.clipboard.writeText(t);say(I18N.copied)}catch{const r=document.createRange();r.selectNodeContents(rows);window.getSelection().removeAllRanges();window.getSelection().addRange(r);say(I18N.copyManual)}};
- if($('#share'))$('#share').onclick=async()=>{let url=document.querySelector('link[rel=canonical]')?.href||location.href.split('?')[0];try{await navigator.clipboard.writeText(url);say(I18N.copiedBaseUrl)}catch{prompt(I18N.promptUrl,url)}};
+ if($('#copy'))$('#copy').onclick=async()=>{const deep=buildDeepLinkUrl(fields);const sep=deep.includes('?')?'&':'?';const attrUrl=deep+sep+'compare=1#tool';const footer=IS_EN?('\n👉 Re-calculate with my inputs: '+attrUrl):('\n👉 내 조건으로 다시 계산: '+attrUrl);const t=$('h1').textContent+'\n'+[...rows.children].map(el=>el.innerText.replace(/\n+/g,'  ')).join('\n')+footer;try{await navigator.clipboard.writeText(t);say(I18N.copied);trackEvent('copy_result',{tool_id:id,lang:IS_EN?'en':'ko'});emitHaruBeacon('copy_result',{tool_id:id});}catch{const r=document.createRange();r.selectNodeContents(rows);window.getSelection().removeAllRanges();window.getSelection().addRange(r);say(I18N.copyManual)}};
+ if($('#share'))$('#share').onclick=async()=>{const deep=buildDeepLinkUrl(fields);const sep=deep.includes('?')?'&':'?';const shareUrl=deep+sep+'compare=1#tool';const topEl=rows.querySelector('div');const topTxt=topEl?topEl.innerText.replace(/\n+/g,': ').trim():'';if(typeof navigator.share==='function'){try{await navigator.share({title:document.title,text:($('h1')?.textContent||document.title)+(topTxt?' — '+topTxt:''),url:shareUrl});trackEvent('native_share',{tool_id:id,lang:IS_EN?'en':'ko',origin:'header'});emitHaruBeacon('native_share',{tool_id:id,param_keys:'header'});return;}catch(err){if(err&&err.name==='AbortError')return;}}try{await navigator.clipboard.writeText(shareUrl);say(I18N.copiedDeepLink);trackEvent('copy_deeplink',{tool_id:id,lang:IS_EN?'en':'ko'});emitHaruBeacon('copy_deeplink',{tool_id:id});}catch{prompt(I18N.promptUrl,shareUrl)}};
  if(id===82&&$('#ics'))$('#ics').onclick=()=>{
    if(!box.reportValidity())return;let dates=fields.map(f=>f.value);if(dates.slice(0,3).some((v,i)=>v>dates[i+1]))return say('시험 일정 순서를 확인해 주세요.');
    const short=d=>d.replaceAll('-',''),stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
@@ -898,7 +903,7 @@ function mountCommandPaletteAndHeader(){
  const loadCatalog=async()=>{
    if(__haruCmdCatalog)return __haruCmdCatalog;
    try{
-     const cached=sessionStorage.getItem('haru.cmd_idx_v21');
+     const cached=sessionStorage.getItem('haru.cmd_idx_v22');
      if(cached){__haruCmdCatalog=JSON.parse(cached);return __haruCmdCatalog;}
    }catch{}
    try{
@@ -906,7 +911,7 @@ function mountCommandPaletteAndHeader(){
      if(res.ok){
        const d=await res.json();
        __haruCmdCatalog=d;
-       try{sessionStorage.setItem('haru.cmd_idx_v21',JSON.stringify(d));}catch{}
+       try{sessionStorage.setItem('haru.cmd_idx_v22',JSON.stringify(d));}catch{}
        return d;
      }
    }catch{}
@@ -960,7 +965,7 @@ function mountCommandPaletteAndHeader(){
          title:t.short_name||t.title,sub:t.question||t.title,href:resolveHref(t.slug,IS_EN),badge:IS_EN?'Saved':'저장됨'
        }));
        if(savedItems.length)addGroup(I18N.cmdSaved,savedItems);
-       const oneStopSlugs=['home-buying-allinone','job-offer-allinone','korea-trip-allinone','ai-agent-finops-allinone'];
+       const oneStopSlugs=['home-buying-allinone','job-offer-allinone','korea-trip-allinone','ai-agent-finops-allinone','paycheck-2027-impact','youth-future-savings','coding-agent-team-cost'];
        const featured=pool.filter(t=>oneStopSlugs.includes(t.slug)).map(t=>({
          title:t.short_name||t.title,sub:t.question||t.title,href:resolveHref(t.slug,IS_EN),badge:IS_EN?'All-in-One':'원스톱 보드',isBoard:true
        }));
@@ -1398,9 +1403,27 @@ const NEXT_CHAINS={
   {slug:'table-korea-travel-vat-pass',en:true,isTable:true,ko:'방한 면세 환급 구간표(22구간) & 기후동행 손익분기표',enTxt:'Korea Tourist VAT Refund & Seoul Climate Card Table'}
  ],
  142:[
+  {slug:'coding-agent-team-cost',en:true,ko:'2027 AI 코딩 에이전트 팀 원가 (정액 시트 vs 캐싱 BYOK API)',enTxt:'Compare 2027 AI Coding Agent Team Cost (Flat Seats vs. Cached BYOK)',map:()=>({})},
   {slug:'mcp-context-bloat-cost',en:true,ko:'이 MCP 툴 수로 동적 툴 검색(defer_loading) 상세 감사',enTxt:'Deep-Dive MCP Context Bloat vs. Dynamic Tool Search Audit',map:v=>({monthly_sessions:v(0),turns_per_session:v(1)+v(2),mcp_servers:Math.max(1,Math.round(v(3)/12)),tools_per_server:12,cache_hit_pct:v(5)})},
   {slug:'agent-overreflection-waste',en:true,ko:'과잉반추(Over-reflection) 중복 턴·검색 낭비 상세 정산',enTxt:'Deep-Dive AI Agent Over-Reflection Token & Search Audit',map:v=>({monthly_queries:v(0),confirm_turn:v(1),extra_waste_turns:v(2)})},
-  {slug:'vram-selfhost-breakeven',en:true,ko:'이 월 토큰 규모에서 H100 GPU 셀프호스팅 vs API 손익분기',enTxt:'Check H100 GPU Self-Hosting vs. Commercial API Break-Even',map:v=>({monthly_tokens_m:Math.max(10,Math.round(v(0)*(v(1)+v(2))*v(4)/1e6))})},
+  {slug:'table-llm-pricing',en:true,isTable:true,ko:'LLM API 단가 · MCP 10~208툴 세금 · VRAM 마스터표',enTxt:'LLM API Pricing, MCP Context Tax & GPU VRAM Table'}
+ ],
+ 143:[
+  {slug:'salary-net-pay',en:true,ko:'2027 연봉 4대보험(국민연금 5.0%·장기요양 13.90%) 상세 명세서',enTxt:'Inspect Full 2027 Monthly Net Salary & 4-Insurances Statement',map:v=>({annual_salary:v(0),nontax_monthly:v(1),dependents:v(2)})},
+  {slug:'youth-future-savings',en:true,ko:'2027 청년미래적금 6%·15%·25% 정부기여금 만기 수령액 정밀 계산',enTxt:'Calculate 2027 Korea Youth Future Savings (6%/15%/25% Gov Match)',map:()=>({})},
+  {slug:'jeonse-vs-wolse',en:true,ko:'2027 월세 세액공제 1,400만 상향 반영 전세 vs 월세 실부담',enTxt:'Compare Jeonse vs. Wolse with 2027 ₩14M Rent Credit Cap',map:v=>({w_rent:v(3)})},
+  {slug:'table-salary-net-pay',en:true,isTable:true,ko:'2027 연봉 2,400만~2억 월 실수령액 전체표 (34구간)',enTxt:'2027 Korea Net Salary Master Table (₩24M–₩200M)'}
+ ],
+ 144:[
+  {slug:'paycheck-2027-impact',en:true,ko:'2027년 내 월급·월세 1,400만·결혼 100만·적금 종합 변화표',enTxt:'Model 2027 Korea Paycheck, ₩14M Rent Credit & Savings Impact',map:()=>({})},
+  {slug:'isa-tax-compare',en:true,ko:'만기 목돈 중개형 ISA 9.9% 비과세·손익통산 굴리기 비교',enTxt:'Roll Maturity Proceeds into Brokerage ISA 9.9% Tax-Loss Netting',map:()=>({})},
+  {slug:'savings-pair',en:true,ko:'일반 은행 15.4% 정기예금 vs 적금+파킹통장 세후 수익 비교',enTxt:'Compare Regular 15.4% Bank Deposit vs. Installment Savings',map:()=>({})},
+  {slug:'table-deposit-interest',en:true,isTable:true,ko:'예금 15.4% vs 상호금융 1.4% vs ISA 9.9% 세후 비교표',enTxt:'Korea Deposit 15.4% vs. Mutual 1.4% vs. ISA Tax Table'}
+ ],
+ 145:[
+  {slug:'ai-agent-finops-allinone',en:true,ko:'AI 에이전트 FinOps 원스톱 감사 보드 (MCP+과잉반추+캐싱+GPU)',enTxt:'Open AI Agent FinOps All-in-One Cost & Optimization Board',map:()=>({})},
+  {slug:'ai-plan-vs-api',en:true,ko:'개인 개발자 $20/$200 월 정액 구독 vs 캐싱 BYOK 손익분기',enTxt:'Compare Individual $20/$200 Flat Plan vs. Cached BYOK API',map:v=>({plan_usd:v(1),cache_hit:v(5)})},
+  {slug:'mcp-context-bloat-cost',en:true,ko:'코딩 에이전트 MCP 툴 스키마 비대화 vs 동적 로딩 토큰 절감',enTxt:'Audit Coding Agent MCP Tool Schema Context Bloat',map:()=>({})},
   {slug:'table-llm-pricing',en:true,isTable:true,ko:'LLM API 단가 · MCP 10~208툴 세금 · VRAM 마스터표',enTxt:'LLM API Pricing, MCP Context Tax & GPU VRAM Table'}
  ],
  106:[
@@ -1521,39 +1544,39 @@ const NEXT_CHAINS={
 
 const DEFAULT_CHAIN_BY_CLASS={
  lab:[
-  {slug:'ai-plan-vs-api',en:true,ko:'$20/$200 AI 월 구독 vs 캐싱 BYOK API 손익분기',enTxt:'Compare $20/$200 AI Plan vs. Cached BYOK API',map:()=>({})},
-  {slug:'prompt-cache-cost',en:true,ko:'프롬프트 캐싱 90% 할인·배치 50% 손익분기',enTxt:'Check Prompt Caching TTL & 50% Batch ROI',map:()=>({})},
-  {slug:'llm-budget',en:true,ko:'GPT-4.1·Claude·Gemini 모델별 월간 토큰 예산',enTxt:'Compare GPT-4.1, Claude & Gemini Monthly Budgets',map:()=>({})}
+  {slug:'ai-agent-finops-allinone',en:true,ko:'AI 에이전트 FinOps 원스톱 감사 보드 (캐싱·MCP·GPU 통합)',enTxt:'Open AI Agent FinOps All-in-One Cost & Optimization Board',map:()=>({})},
+  {slug:'coding-agent-team-cost',en:true,ko:'2027 AI 코딩 에이전트 팀 원가 (정액 시트 vs 캐싱 BYOK)',enTxt:'Compare 2027 AI Coding Agent Team Cost (Seats vs. BYOK)',map:()=>({})},
+  {slug:'prompt-cache-cost',en:true,ko:'프롬프트 캐싱 90% 할인·배치 50% 손익분기',enTxt:'Check Prompt Caching TTL & 50% Batch ROI',map:()=>({})}
  ],
  money:[
-  {slug:'year-end-tax-refund',en:true,ko:'2026·2027 연말정산 카드 25% 환급액 계산',enTxt:'Calculate Korea Year-End Tax Refund & 25% Card Rule',map:()=>({})},
-  {slug:'gift-tax-marriage',en:true,ko:'혼인·출산 3억 증여세 공제·10년 합산 계산',enTxt:'Calculate Korea Marriage 300M Gift Tax Deduction',map:()=>({})},
-  {slug:'pension-irp-tax',en:true,ko:'연금저축·IRP 900만 16.5% 세액공제 환급액',enTxt:'Compare Pension / IRP 16.5% Tax Credit Refund',map:()=>({})}
+  {slug:'paycheck-2027-impact',en:true,ko:'2027년 내 월급·세금·청년미래적금 총변화 원스톱 계산',enTxt:'Calculate 2027 Korea Paycheck, Tax & Youth Savings Impact',map:()=>({})},
+  {slug:'youth-future-savings',en:true,ko:'2027 청년미래적금 6%·15%·25% 정부기여금 만기 수령액',enTxt:'Calculate 2027 Korea Youth Future Savings (6%/15%/25% Match)',map:()=>({})},
+  {slug:'job-offer-allinone',en:true,ko:'이직·연봉협상 원스톱 보드 (2027 실수령·퇴직금·DSR)',enTxt:'Compare Job Offer Raise, 2027 Net Pay & DSR All-in-One',map:()=>({})}
  ],
  home:[
+  {slug:'home-buying-allinone',en:true,ko:'내집마련 원스톱 보드 (취득세·복비·스트레스 DSR 한 번에)',enTxt:'Open Home-Buying All-in-One Board (Tax + Bokbi + DSR)',map:()=>({})},
   {slug:'mortgage-dsr-schedule',en:true,ko:'주담대 원리금균등·원금균등·스트레스 DSR 40%',enTxt:'Compare Mortgage Payments & Stress DSR 40% Cap',map:()=>({})},
-  {slug:'cheongyak-home-board',en:true,ko:'2027 수도권 청약 매수한도·안전마진 보드',enTxt:'Check 2027 Cheongyak Affordability & Safety Margin',map:()=>({})},
   {slug:'home-acquisition-tax',en:true,ko:'주택 매매 취득세 6~9억 사선세율·생애최초 감면',enTxt:'Calculate Korea Home Acquisition Tax & Relief',map:()=>({})}
  ],
  desk:[
-  {slug:'salary-net-pay',en:true,ko:'2026 연봉 4대보험·간이세액 월 실수령액',enTxt:'Check Monthly Net Salary & 4-Insurances Breakdown',map:()=>({})},
-  {slug:'year-end-tax-refund',en:true,ko:'연말정산 카드 25% 소득공제·환급액 계산',enTxt:'Calculate Korea Year-End Tax Refund & 25% Card Rule',map:()=>({})},
-  {slug:'severance-pay',en:true,ko:'3개월 평균임금·상여금·통상임금 퇴직금 정산',enTxt:'Calculate Statutory Severance Pay & IRP Tax',map:()=>({})}
+  {slug:'job-offer-allinone',en:true,ko:'이직·연봉협상 원스톱 보드 (2027 실수령·퇴직금·DSR)',enTxt:'Compare Job Offer Raise, 2027 Net Pay & DSR All-in-One',map:()=>({})},
+  {slug:'paycheck-2027-impact',en:true,ko:'2027년 내 월급·국민연금 5.0%·월세 1,400만 종합 변화표',enTxt:'Model 2027 Korea Paycheck & Revised Tax Law Impact',map:()=>({})},
+  {slug:'salary-net-pay',en:true,ko:'2027 연봉 4대보험·간이세액 월 실수령액 명세서',enTxt:'Check 2027 Monthly Net Salary & 4-Insurances Breakdown',map:()=>({})}
  ],
  travel:[
-  {slug:'korea-esim-exchange',en:true,ko:'공항 환전·로밍 vs 명동·트래블카드 + eSIM 절약액',enTxt:'Compare Airport FX & Roaming vs. Myeongdong + eSIM',map:()=>({})},
+  {slug:'korea-trip-allinone',en:true,ko:'방한 여행 환전·eSIM·기후동행·면세 원스톱 절약 보드',enTxt:'Open Korea Trip All-in-One Savings Board (FX + Pass + VAT)',map:()=>({})},
   {slug:'korea-transit-pass',en:true,ko:'서울 기후동행카드 관광권 vs 티머니 손익분기',enTxt:'Check Seoul Climate Card vs. T-money Break-Even',map:()=>({})},
   {slug:'korea-tax-refund',en:true,ko:'외국인 면세 부가세 환급표 & 7.5만 세관 기준',enTxt:'Calculate Korea Tourist VAT Tax Refund Brackets',map:()=>({})}
  ],
  transit:[
+  {slug:'korea-trip-allinone',en:true,ko:'방한 여행 환전·eSIM·기후동행·면세 원스톱 절약 보드',enTxt:'Open Korea Trip All-in-One Savings Board (FX + Pass + VAT)',map:()=>({})},
   {slug:'car-tax-installment',en:true,ko:'자동차 취등록세·공채·할부 월 납입금 계산',enTxt:'Calculate Korea Car Acquisition Tax & Installment',map:()=>({})},
-  {slug:'korea-transit-pass',en:true,ko:'서울 기후동행카드 관광권 vs 티머니 손익분기',enTxt:'Check Seoul Climate Card vs. T-money Break-Even',map:()=>({})},
-  {slug:'airport-fares',en:true,ko:'인천공항 자차 장기주차 vs 리무진버스·택시 비교',enTxt:'Compare Incheon Airport Bus vs. Taxi vs. Parking',map:()=>({})}
+  {slug:'korea-transit-pass',en:true,ko:'서울 기후동행카드 관광권 vs 티머니 손익분기',enTxt:'Check Seoul Climate Card vs. T-money Break-Even',map:()=>({})}
  ],
  default:[
-  {slug:'year-end-tax-refund',en:true,ko:'2026·2027 연말정산 카드 25% 환급액 계산',enTxt:'Calculate Korea Year-End Tax Refund & 25% Card Rule',map:()=>({})},
-  {slug:'salary-net-pay',en:true,ko:'연봉 4대보험·간이세액 월 실수령액 명세서',enTxt:'Check Monthly Net Salary & 4-Insurances Breakdown',map:()=>({})},
-  {slug:'mortgage-dsr-schedule',en:true,ko:'주담대 원리금균등·원금균등·스트레스 DSR 40%',enTxt:'Compare Mortgage Payments & Stress DSR 40% Cap',map:()=>({})}
+  {slug:'paycheck-2027-impact',en:true,ko:'2027년 내 월급·세금·청년미래적금 총변화 원스톱 계산',enTxt:'Calculate 2027 Korea Paycheck, Tax & Youth Savings Impact',map:()=>({})},
+  {slug:'salary-net-pay',en:true,ko:'2027 연봉 4대보험·간이세액 월 실수령액 명세서',enTxt:'Check 2027 Monthly Net Salary & 4-Insurances Breakdown',map:()=>({})},
+  {slug:'home-buying-allinone',en:true,ko:'내집마련 원스톱 보드 (취득세·복비·스트레스 DSR 한 번에)',enTxt:'Open Home-Buying All-in-One Board (Tax + Bokbi + DSR)',map:()=>({})}
  ]
 };
 
@@ -1602,85 +1625,110 @@ function enhance(config) {
 
  const content=()=>Array.from(lines.querySelectorAll('div')).filter(el=>el.querySelector('dt')&&el.querySelector('dd')).map(el=>[el.querySelector('dt').textContent,el.querySelector('dd').textContent]);
 
- /* Add 1-Tap Native Share, Deep-Link Copy & Markdown Table Copy (Viral Backlink Loop) inside #results .actions */
+ /* 3+1 Primary Share Hub inside #results .actions (Compare + 3-Line Share + PNG Card + Overflow Menu) */
  const actionsBox=$('#results .actions');
- if(actionsBox && typeof navigator.share==='function' && !$('#nativeShare')){
-   const shBtn=make('button',IS_EN?'Share':'카톡·공유','pill');
-   shBtn.id='nativeShare';shBtn.type='button';
-   shBtn.onclick=async()=>{
-     const url=buildDeepLinkUrl(fields);
-     const topRow=content()[0];
-     const summary=($('h1')?.textContent||document.title)+(topRow?' — '+topRow[0]+': '+topRow[1]:'');
-     try{
-       await navigator.share({title:document.title,text:summary,url});
-       trackEvent('copy_deeplink',{tool_id:id,lang:IS_EN?'en':'ko',method:'web_share'});
-       emitHaruBeacon('copy_deeplink',{tool_id:id,param_keys:'web_share'});
-     }catch{}
-   };
-   actionsBox.append(shBtn);
- }
- if(actionsBox && !$('#shareLink')){
+ if(actionsBox && !$('#moreActionsMenu')){
+   const existingCopy=$('#copy'), existingPrint=$('#print');
+   if(!$('#copyBrief')){
+     const brBtn=make('button',I18N.briefBtn,'pill');
+     brBtn.id='copyBrief';brBtn.type='button';brBtn.title=I18N.briefTitle;
+     brBtn.onclick=async()=>{
+       const txt=buildBriefSummary(fields,content(),focus);
+       const deep=buildDeepLinkUrl(fields);
+       const sep=deep.includes('?')?'&':'?';
+       const shareUrl=deep+sep+'compare=1#tool';
+       if(typeof navigator.share==='function' && (window.matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints>0)){
+         try{
+           await navigator.share({title:document.title,text:txt,url:shareUrl});
+           trackEvent('native_share',{tool_id:id,lang:IS_EN?'en':'ko',origin:'brief_btn'});
+           emitHaruBeacon('native_share',{tool_id:id,param_keys:'brief_btn'});
+           return;
+         }catch(err){if(err&&err.name==='AbortError')return;}
+       }
+       try{await navigator.clipboard.writeText(txt);say(I18N.toastBrief);trackEvent('copy_brief',{tool_id:id,lang:IS_EN?'en':'ko'});emitHaruBeacon('copy_brief',{tool_id:id});}
+       catch{prompt(I18N.briefBtn,txt)}
+     };
+     actionsBox.append(brBtn);
+   }
+   if(!$('#saveCardPng')){
+     const pngBtn=make('button',I18N.pngBtn,'pill');
+     pngBtn.id='saveCardPng';pngBtn.type='button';pngBtn.title=I18N.pngTitle;
+     pngBtn.onclick=()=>{
+       renderResultCardPng(fields,content(),focus);
+       say(I18N.toastPng);
+       trackEvent('export_png',{tool_id:id,lang:IS_EN?'en':'ko'});
+       emitHaruBeacon('export_png',{tool_id:id});
+     };
+     actionsBox.append(pngBtn);
+   }
+   const moreDet=document.createElement('details');
+   moreDet.className='more-actions';moreDet.id='moreActionsMenu';
+   const moreSum=document.createElement('summary');
+   moreSum.className='pill';moreSum.textContent=I18N.moreBtn;
+   const moreMenu=make('div','','more-menu');
+   const closeMore=()=>{moreDet.open=false;};
+
    const dlBtn=make('button',I18N.shareLinkBtn,'pill');
    dlBtn.id='shareLink';dlBtn.type='button';dlBtn.title=I18N.shareLinkTitle;
    dlBtn.onclick=async()=>{
-     const url=buildDeepLinkUrl(fields);
+     closeMore();
+     const deep=buildDeepLinkUrl(fields);
+     const sep=deep.includes('?')?'&':'?';
+     const url=deep+sep+'compare=1#tool';
      try{await navigator.clipboard.writeText(url);say(I18N.copiedDeepLink);trackEvent('copy_deeplink',{tool_id:id,lang:IS_EN?'en':'ko'});emitHaruBeacon('copy_deeplink',{tool_id:id});}
      catch{prompt(I18N.promptUrl,url)}
    };
-   actionsBox.append(dlBtn);
- }
- if(actionsBox && !$('#copyBrief')){
-   const brBtn=make('button',I18N.briefBtn,'pill');
-   brBtn.id='copyBrief';brBtn.type='button';brBtn.title=I18N.briefTitle;
-   brBtn.onclick=async()=>{
-     const txt=buildBriefSummary(fields,content(),focus);
-     try{await navigator.clipboard.writeText(txt);say(I18N.toastBrief);trackEvent('copy_brief',{tool_id:id,lang:IS_EN?'en':'ko'});emitHaruBeacon('copy_brief',{tool_id:id});}
-     catch{prompt(I18N.briefBtn,txt)}
-   };
-   actionsBox.append(brBtn);
- }
- if(actionsBox && !$('#copyMd')){
+   moreMenu.append(dlBtn);
+
+   if(existingCopy){
+     const origCopyClick=existingCopy.onclick;
+     existingCopy.onclick=e=>{closeMore();if(origCopyClick)origCopyClick(e);};
+     moreMenu.append(existingCopy);
+   }
+
    const mdBtn=make('button',I18N.copyMdBtn,'pill');
    mdBtn.id='copyMd';mdBtn.type='button';mdBtn.title=I18N.copyMdTitle;
    mdBtn.onclick=async()=>{
+     closeMore();
      const md=buildMarkdownReport(fields,content());
      try{await navigator.clipboard.writeText(md);say(I18N.copiedMd);trackEvent('copy_markdown',{tool_id:id,lang:IS_EN?'en':'ko'});emitHaruBeacon('copy_markdown',{tool_id:id});}
      catch{prompt('Markdown',md)}
    };
-   actionsBox.append(mdBtn);
- }
- if(actionsBox && !$('#exportCsv')){
+   moreMenu.append(mdBtn);
+
    const csvBtn=make('button',I18N.csvBtn,'pill');
    csvBtn.id='exportCsv';csvBtn.type='button';csvBtn.title=I18N.csvTitle;
    csvBtn.onclick=()=>{
+     closeMore();
      const slug=(location.pathname.split('/').pop()||'haru-tool').replace(/\.html$/,'');
      download(buildCsvReport(fields,content()),slug+'-haru.csv','text/csv;charset=utf-8');
      say(I18N.toastCsv);
      trackEvent('export_csv',{tool_id:id,lang:IS_EN?'en':'ko'});
      emitHaruBeacon('export_csv',{tool_id:id});
    };
-   actionsBox.append(csvBtn);
- }
- if(actionsBox && !$('#saveCardPng')){
-   const pngBtn=make('button',I18N.pngBtn,'pill');
-   pngBtn.id='saveCardPng';pngBtn.type='button';pngBtn.title=I18N.pngTitle;
-   pngBtn.onclick=()=>{
-     renderResultCardPng(fields,content(),focus);
-     say(I18N.toastPng);
-     trackEvent('export_png',{tool_id:id,lang:IS_EN?'en':'ko'});
-     emitHaruBeacon('export_png',{tool_id:id});
-   };
-   actionsBox.append(pngBtn);
- }
- if(actionsBox && !IS_EMBED && !document.body.classList.contains('senior') && !$('#copyEmbed')){
-   const embBtn=make('button',I18N.embedBtn,'pill');
-   embBtn.id='copyEmbed';embBtn.type='button';embBtn.title=I18N.embedTitle;
-   embBtn.onclick=async()=>{
-     const snip=buildEmbedSnippet(fields);
-     try{await navigator.clipboard.writeText(snip);say(I18N.toastEmbed);trackEvent('copy_embed',{tool_id:id,lang:IS_EN?'en':'ko'});emitHaruBeacon('copy_embed',{tool_id:id});}
-     catch{prompt(IS_EN?'Embed HTML':'위젯 HTML 코드',snip)}
-   };
-   actionsBox.append(embBtn);
+   moreMenu.append(csvBtn);
+
+   if(!IS_EMBED && !document.body.classList.contains('senior')){
+     const embBtn=make('button',I18N.embedBtn,'pill');
+     embBtn.id='copyEmbed';embBtn.type='button';embBtn.title=I18N.embedTitle;
+     embBtn.onclick=async()=>{
+       closeMore();
+       const snip=buildEmbedSnippet(fields);
+       try{await navigator.clipboard.writeText(snip);say(I18N.toastEmbed);trackEvent('copy_embed',{tool_id:id,lang:IS_EN?'en':'ko'});emitHaruBeacon('copy_embed',{tool_id:id});}
+       catch{prompt(IS_EN?'Embed HTML':'위젯 HTML 코드',snip)}
+     };
+     moreMenu.append(embBtn);
+   }
+
+   if(existingPrint){
+     const origPrintClick=existingPrint.onclick;
+     existingPrint.onclick=e=>{closeMore();if(origPrintClick)origPrintClick(e);};
+     moreMenu.append(existingPrint);
+   }
+
+   moreDet.append(moreSum,moreMenu);
+   actionsBox.append(moreDet);
+   document.addEventListener('click',e=>{if(moreDet.open && !moreDet.contains(e.target))moreDet.open=false;});
  }
  let embedCreditLink=null;
  const postEmbedHeight=()=>{
@@ -2368,7 +2416,10 @@ function enhance(config) {
    136:{fieldIdx:0,rowIdx:1,labelKo:'목표 월 MCP 스키마 비용',labelEn:'Target monthly MCP cost',unitKo:'USD',unitEn:'USD',min:100,max:10000000,round:100,defTarget:300,dollar:true},
    139:{fieldIdx:2,rowIdx:4,labelKo:'목표 월 원리금 상환액',labelEn:'Target monthly mortgage payment',unitKo:'원',unitEn:'KRW',min:150000000,max:4000000000,round:1000000,defTarget:2200000,dollar:false},
    140:{fieldIdx:1,rowIdx:0,labelKo:'목표 이직 후 월 실수령 증가액',labelEn:'Target monthly net raise',unitKo:'원',unitEn:'KRW',min:24000000,max:1000000000,round:100000,defTarget:1000000,dollar:false},
-   142:{fieldIdx:0,rowIdx:0,labelKo:'최적화 후 목표 월 예산',labelEn:'Target optimized monthly budget',unitKo:'USD',unitEn:'USD',min:100,max:5000000,round:100,defTarget:500,dollar:true}
+   142:{fieldIdx:0,rowIdx:0,labelKo:'최적화 후 목표 월 예산',labelEn:'Target optimized monthly budget',unitKo:'USD',unitEn:'USD',min:100,max:5000000,round:100,defTarget:500,dollar:true},
+   143:{fieldIdx:0,rowIdx:1,labelKo:'목표 2027 월 실수령액',labelEn:'Target 2027 monthly net pay',unitKo:'원',unitEn:'KRW',min:24000000,max:500000000,round:100000,defTarget:4500000,dollar:false},
+   144:{fieldIdx:0,rowIdx:0,labelKo:'목표 3년 만기 수령액',labelEn:'Target 3-yr maturity payout',unitKo:'원',unitEn:'KRW',min:50000,max:500000,round:10000,defTarget:20000000,dollar:false},
+   145:{fieldIdx:0,rowIdx:1,labelKo:'목표 팀 월 AI 코딩 예산',labelEn:'Target team monthly AI coding budget',unitKo:'USD',unitEn:'USD',min:1,max:500,round:1,defTarget:2000,dollar:true}
  };
  const gsCfg=config.goalSeek||GOAL_SEEK_MAP[id];
  if(gsCfg && __haruRuntime && typeof __haruRuntime.calc==='function' && fields[gsCfg.fieldIdx] && !$('#goalSeekBox')){

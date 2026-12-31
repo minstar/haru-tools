@@ -125,6 +125,7 @@ $cfg.updatedAt = (Get-Date).ToString("yyyy-MM-dd")
 [System.IO.File]::WriteAllText($cfgPath, ($cfg | ConvertTo-Json -Depth 6), $utf8NoBom)
 
 $autoBool = if ($cfg.adsenseAutoAds) { "true" } else { "false" }
+$approvedBool = if ($cfg.adsenseApproved) { "true" } else { "false" }
 $sponBool = if ($cfg.sponsorFallback) { "true" } else { "false" }
 $partnerJson = if ($null -ne $cfg.partnerCampaigns) { $cfg.partnerCampaigns | ConvertTo-Json -Depth 5 -Compress } else { "{}" }
 if ([string]::IsNullOrWhiteSpace($partnerJson) -or $partnerJson -eq "null") { $partnerJson = "{}" }
@@ -138,6 +139,7 @@ window.HARU_SITE = {
   statsEndpoint: "$($cfg.statsEndpoint)",
   adsenseClient: "$($cfg.adsenseClient)",
   adsenseAutoAds: $autoBool,
+  adsenseApproved: $approvedBool,
   adsenseSlots: {
     postResult: "$($cfg.adsenseSlots.postResult)",
     midContent: "$($cfg.adsenseSlots.midContent)",

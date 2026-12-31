@@ -156,8 +156,8 @@ $hubByCategory = @{
   '시니어·디지털' = @{ file = "hub-housing-living.html"; label = "생활비·주거·요금 플레이북"; isPrimary = $false }
   '신앙·일상'     = @{ file = "hub-finance-tax.html"; label = "생활 자금·절세 플레이북"; isPrimary = $false }
 }
-$scenarioTargetCats = @('금융·저축','생활비·주거','AI·개발','방한여행')
-$scenarioExtraSlugs = @('freelance-tax-reserve','airport-fares','salary-net-pay','severance-pay','unemployment-benefit','annual-leave-pay','minimum-wage-juhyu','parental-leave-pay','korea-f27-visa-points','home-buying-allinone','job-offer-allinone','korea-trip-allinone','ai-agent-finops-allinone')
+$scenarioTargetCats = @('금융·저축','생활비·주거','AI·개발','방한여행','일·학습','계절·쇼핑','이동·교통','겨울·가족여행','데이트·주말','가족·문화','취미·야외')
+$scenarioExtraSlugs = @('freelance-tax-reserve','airport-fares','salary-net-pay','severance-pay','unemployment-benefit','annual-leave-pay','minimum-wage-juhyu','parental-leave-pay','korea-f27-visa-points','home-buying-allinone','job-offer-allinone','korea-trip-allinone','ai-agent-finops-allinone','paycheck-2027-impact','youth-future-savings','coding-agent-team-cost')
 
 $enDir = Join-Path $root "en"
 $enTwinSlugs = @{}
@@ -208,11 +208,13 @@ function Process-ToolFile([System.IO.FileInfo]$f, [bool]$isEn) {
   $html = [regex]::Replace($html, '<link rel="alternate" hreflang="[^"]+" href="[^"]+">', '')
   $html = [regex]::Replace($html, '<link rel="alternate" type="application/(?:json|atom\+xml)"[^>]*>', '')
   $html = [regex]::Replace($html, '<link rel="manifest" href="[^"]+">', '')
+  $html = [regex]::Replace($html, '<link rel="apple-touch-icon" href="[^"]+">', '')
   $html = [regex]::Replace($html, '<link rel="search" type="application/opensearchdescription\+xml"[^>]*>', '')
   $isAdRestricted = ($html -match '<body\b[^>]*class="[^"]*\bsenior\b') -or (($html -match '<body\b[^>]*class="[^"]*\bquiet\b') -and ($html -match 'id="timer"'))
   $toolAdScript = if ($isAdRestricted) { "" } else { $adsenseAutoScriptTag }
   $manifestHref = "manifest.webmanifest"
-  $headInject = "$adsenseMetaTag$toolAdScript<link rel=`"manifest`" href=`"$manifestHref`"><link rel=`"search`" type=`"application/opensearchdescription+xml`" title=`"Haru Tools`" href=`"$baseUrl/opensearch.xml`"><meta property=`"article:modified_time`" content=`"$todayStr`"><link rel=`"alternate`" type=`"application/json`" title=`"Tool JSON Schema`" href=`"$baseUrl/api/v1/tools/$slug.json`"><link rel=`"alternate`" type=`"application/atom+xml`" title=`"Haru Tools Feed`" href=`"$baseUrl/feed.xml`">"
+  $appleIconHref = "$($relPrefix)assets/apple-touch-icon.png"
+  $headInject = "$adsenseMetaTag$toolAdScript<link rel=`"manifest`" href=`"$manifestHref`"><link rel=`"apple-touch-icon`" href=`"$appleIconHref`"><link rel=`"search`" type=`"application/opensearchdescription+xml`" title=`"Haru Tools`" href=`"$baseUrl/opensearch.xml`"><meta property=`"article:modified_time`" content=`"$todayStr`"><link rel=`"alternate`" type=`"application/json`" title=`"Tool JSON Schema`" href=`"$baseUrl/api/v1/tools/$slug.json`"><link rel=`"alternate`" type=`"application/atom+xml`" title=`"Haru Tools Feed`" href=`"$baseUrl/feed.xml`">"
   if ($isEn -or $enTwinSlugs.ContainsKey($slug)) {
     $koHref = "$baseUrl/$slug.html"
     $enHref = "$baseUrl/en/$slug.html"
@@ -316,7 +318,7 @@ function Process-ToolFile([System.IO.FileInfo]$f, [bool]$isEn) {
 
   $cm = $cardLookup[$slug]
   $catName = if ($cm -and $cm.category) { $cm.category } else { "생활 도구" }
-  $wantScenarioMatrix = $isEn -or ($catName -in $scenarioTargetCats) -or ($slug -in $scenarioExtraSlugs)
+  $wantScenarioMatrix = (-not $isAdRestricted) -and ($isEn -or ($catName -in $scenarioTargetCats) -or ($slug -in $scenarioExtraSlugs))
 
   # Static SSR Pre-rendering + Multi-Tier Scenario Matrix via Chakra
   $ssrSummary = @()
@@ -693,10 +695,10 @@ if ($idxHtml -match '<a href="en/">EN \(\d+\)</a>') {
 $hubStripHtml = @"
 <section class="wrap hub-strip" aria-label="주제별 의사결정 플레이북"><div class="row"><h2>연령·주제별 심화 플레이북 · Global Calculators</h2><span class="small">기준 검증 · 2026. 12.</span></div><div class="hub-grid">
 <a class="hub-card" href="hub-housing-living.html"><small>30·40대 주거·청약 17선</small><strong>내집마련·청약·갈아타기·취득세</strong><span>내집마련 원스톱, 2027 청약 안전마진, 상급지 갈아타기, 복비</span></a>
-<a class="hub-card" href="hub-finance-tax.html"><small>금융·연말정산·이직·법인 27선</small><strong>이직협상·연말정산·1인 법인·증여</strong><span>이직 원스톱, 개인 vs 1인 법인, 카드 25% 환급, 외국인 19% 단일세율</span></a>
-<a class="hub-card" href="hub-ai-finops.html"><small>AI·클라우드 14선</small><strong>AI FinOps 감사·MCP·VRAM·RL</strong><span>`$200 구독 vs BYOK API, AI FinOps 원스톱 감사, MCP 스키마, VRAM</span></a>
+<a class="hub-card" href="hub-finance-tax.html"><small>금융·연말정산·이직·법인 29선</small><strong>2027 월급변화·청년미래적금·법인</strong><span>2027 월급·세금 변화, 청년미래적금 6~25%, 이직 원스톱, 1인 법인</span></a>
+<a class="hub-card" href="hub-ai-finops.html"><small>AI·클라우드 15선</small><strong>AI 코딩팀·FinOps·MCP·VRAM</strong><span>`$200 구독 vs BYOK API, 코딩팀 ROI, MCP 스키마, VRAM</span></a>
 <a class="hub-card" href="hub-korea-travel.html"><small>방한·국내 여행 12선</small><strong>방한 원스톱·환전·기후동행·면세</strong><span>방한 원스톱 절약, 트래블카드·명동 환전, 관광권, 부가세 환급표</span></a>
-<a class="hub-card" href="en/" hreflang="en"><small>ENGLISH · $totalEnCount TOOLS</small><strong>AI FinOps, Travel &amp; Living</strong><span>Interactive English calculators, 4 All-in-One boards &amp; 3 playbooks</span></a>
+<a class="hub-card" href="en/" hreflang="en"><small>ENGLISH · $totalEnCount TOOLS</small><strong>AI FinOps, Travel &amp; Living</strong><span>Interactive English calculators, 2027 boards &amp; 3 playbooks</span></a>
 </div><div class="lookup-strip" aria-label="2026·2027 마스터 기준표 및 무료 위젯 바로가기"><span class="lk-badge">📊 2026–2027 마스터 조회표 (8종)</span><a href="table-salary-net-pay.html">연봉 실수령액표</a><a href="table-sole-vs-corp.html">개인 vs 1인 법인표</a><a href="table-home-acquisition-tax.html">아파트 취득세·복비표</a><a href="table-gift-tax.html">증여세·혼인 3억표</a><a href="table-deposit-interest.html">예금 이자·ISA 표</a><a href="table-expat-tax-visa.html">외국인 19%·F-2-7표</a><a href="table-llm-pricing.html">LLM·MCP·VRAM 표</a><a href="table-korea-travel-vat-pass.html">면세·기후동행 표</a><a href="widgets.html">무료 위젯 퍼가기 (12종)</a></div></section>
 "@
 if ($idxHtml -match '(?s)<section class="wrap hub-strip".*?</section>') {
@@ -726,8 +728,11 @@ foreach ($df in $dirTargets) {
   $dh = [regex]::Replace($dh, '<meta\s+name="google-adsense-account"\s+content="[^"]*">', '')
   $dh = [regex]::Replace($dh, '<script\s+async\s+src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js\?client=[^"]+"[^>]*>\s*</script>', '')
   $dh = [regex]::Replace($dh, '<link rel="manifest" href="[^"]+">', '')
+  $dh = [regex]::Replace($dh, '<link rel="apple-touch-icon"[^>]*>', '')
   $dh = [regex]::Replace($dh, '<link rel="search" type="application/opensearchdescription\+xml"[^>]*>', '')
-  $pwaDirTags = "<link rel=`"manifest`" href=`"manifest.webmanifest`"><link rel=`"search`" type=`"application/opensearchdescription+xml`" title=`"Haru Tools`" href=`"$baseUrl/opensearch.xml`">"
+  $isEnDirFile = ($df.DirectoryName -eq $enDir)
+  $dirAppleIcon = if ($isEnDirFile) { "../assets/apple-touch-icon.png" } else { "assets/apple-touch-icon.png" }
+  $pwaDirTags = "<link rel=`"manifest`" href=`"manifest.webmanifest`"><link rel=`"apple-touch-icon`" href=`"$dirAppleIcon`"><link rel=`"search`" type=`"application/opensearchdescription+xml`" title=`"Haru Tools`" href=`"$baseUrl/opensearch.xml`">"
   $dirHeadTags = if ($df.Name -in @("about.html", "advertise.html", "stats.html", "widgets.html")) { "$adsenseMetaTag$pwaDirTags" } else { "$adsenseMetaTag$adsenseAutoScriptTag$pwaDirTags" }
   if ($dirHeadTags -ne "") {
     if ($dh -match '<link rel="canonical" href="[^"]+">') {

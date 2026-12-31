@@ -54,14 +54,14 @@ const escHtml = (s) =>
  * ============================================================================ */
 
 /** Exact __calcSalary109 from salary-net-pay.html */
-function calcSalary109(ann, sevInc = 0, nontax = 200000, deps = 1, kids = 0, penR = 4.5) {
+function calcSalary109(ann, sevInc = 0, nontax = 200000, deps = 1, kids = 0, penR = 5.0) {
   const divM = sevInc === 1 ? 13 : 12;
   const grossMo = Math.round(ann / divM);
   const taxableMo = Math.max(0, grossMo - nontax);
   const insOf = (tMo) => {
-    const p = tMo <= 0 ? 0 : Math.floor((Math.min(6170000, Math.max(390000, tMo)) * (penR / 100)) / 10) * 10;
-    const h = Math.floor((tMo * 0.03545) / 10) * 10;
-    const c = Math.floor((h * 0.1295) / 10) * 10;
+    const p = tMo <= 0 ? 0 : Math.floor((Math.min(6590000, Math.max(410000, tMo)) * (penR / 100)) / 10) * 10;
+    const h = Math.floor((tMo * 0.03595) / 10) * 10;
+    const c = Math.floor((h * 0.1390) / 10) * 10;
     const e = Math.floor((tMo * 0.009) / 10) * 10;
     return [p, h, c, e, p + h + c + e];
   };
@@ -619,7 +619,25 @@ function renderLookupPage(spec) {
     )
     .join('\n      ');
 
-  const jumpsHtml = spec.jumps
+  const boardMap = {
+    'table-salary-net-pay': { href: 'job-offer-allinone.html', ko: '⚡ 이직·연봉협상 원스톱 보드 →', en: '⚡ Job Offer & Raise All-in-One →' },
+    'table-sole-vs-corp': { href: 'job-offer-allinone.html', ko: '⚡ 이직·연봉협상 원스톱 보드 →', en: '⚡ Job Offer & Raise All-in-One →' },
+    'table-expat-tax-visa': { href: 'job-offer-allinone.html', ko: '⚡ 이직·연봉협상 원스톱 보드 →', en: '⚡ Job Offer & Raise All-in-One →' },
+    'table-home-acquisition-tax': { href: 'home-buying-allinone.html', ko: '⚡ 내집마련 원스톱 통합 보드 →', en: '⚡ Home-Buying All-in-One Board →' },
+    'table-gift-tax': { href: 'home-buying-allinone.html', ko: '⚡ 내집마련 원스톱 통합 보드 →', en: '⚡ Home-Buying All-in-One Board →' },
+    'table-deposit-interest': { href: 'home-buying-allinone.html', ko: '⚡ 내집마련 원스톱 통합 보드 →', en: '⚡ Home-Buying All-in-One Board →' },
+    'table-llm-pricing': { href: 'ai-agent-finops-allinone.html', ko: '⚡ AI 에이전트 FinOps 원스톱 감사 →', en: '⚡ AI Agent FinOps All-in-One Audit →' },
+    'table-korea-travel-vat-pass': { href: 'korea-trip-allinone.html', ko: '⚡ 방한 여행 원스톱 절약 보드 →', en: '⚡ Korea Trip All-in-One Savings →' },
+  };
+  const boardLink = boardMap[spec.slug];
+  const mergedJumps = boardLink && !spec.jumps.some((j) => j.href === boardLink.href)
+    ? [...spec.jumps, { href: boardLink.href, label: isEn ? boardLink.en : boardLink.ko }]
+    : spec.jumps;
+  const mergedCrossLinks = boardLink && !spec.crossLinks.some((l) => l.href === boardLink.href)
+    ? [{ href: boardLink.href, label: isEn ? boardLink.en.replace(/^⚡\s*|\s*→$/g, '') : boardLink.ko.replace(/^⚡\s*|\s*→$/g, '') }, ...spec.crossLinks]
+    : spec.crossLinks;
+
+  const jumpsHtml = mergedJumps
     .map((j, idx) => `<a class="jump-link${idx === 0 ? ' accent' : ''}" href="${escHtml(j.href)}">${escHtml(j.label)}</a>`)
     .join('\n      ');
 
@@ -635,7 +653,7 @@ function renderLookupPage(spec) {
     )
     .join('\n      ');
 
-  const crossLinksHtml = spec.crossLinks.map((l) => `<a href="${escHtml(l.href)}">${escHtml(l.label)}</a>`).join('\n      ');
+  const crossLinksHtml = mergedCrossLinks.map((l) => `<a href="${escHtml(l.href)}">${escHtml(l.label)}</a>`).join('\n      ');
 
   return `<!doctype html>
 <html lang="${isEn ? 'en' : 'ko'}">
@@ -782,7 +800,7 @@ function buildSalaryTables() {
     24e6, 26e6, 28e6, 30e6, 32e6, 34e6, 36e6, 38e6, 40e6, 42e6, 45e6, 48e6, 50e6, 52e6, 55e6, 58e6, 60e6, 65e6, 70e6,
     75e6, 80e6, 85e6, 90e6, 95e6, 100e6, 110e6, 120e6, 130e6, 140e6, 150e6, 160e6, 170e6, 180e6, 200e6,
   ];
-  const rows = salaries.map((s) => calcSalary109(s, 0, 200000, 1, 0, 4.5));
+  const rows = salaries.map((s) => calcSalary109(s, 0, 200000, 1, 0, 5.0));
   const r50 = rows.find((r) => r.ann === 50e6);
   const r70 = rows.find((r) => r.ann === 70e6);
   const r100 = rows.find((r) => r.ann === 100e6);
@@ -790,7 +808,7 @@ function buildSalaryTables() {
 
   const koTrs = rows
     .map((r) => {
-      const qs = `annual_salary=${r.ann}&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=4.5&compare=1#tool`;
+      const qs = `annual_salary=${r.ann}&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=5&compare=1#tool`;
       return `<tr>
 <td><strong>${fmtManKo(r.ann)}</strong></td>
 <td>${fmtKrwKo(r.grossMo)}</td>
@@ -805,7 +823,7 @@ function buildSalaryTables() {
 
   const enTrs = rows
     .map((r) => {
-      const qs = `annual_salary=${r.ann}&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=4.5&compare=1#tool`;
+      const qs = `annual_salary=${r.ann}&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=5&compare=1#tool`;
       return `<tr>
 <td><strong>${fmtMkrwEn(r.ann)}</strong></td>
 <td>${fmtKrwEn(r.grossMo)}</td>
@@ -823,23 +841,23 @@ function buildSalaryTables() {
     slug: 'table-salary-net-pay',
     bodyClass: 'hub-fin',
     themeColor: '#1548c9',
-    title: '2026·2027 연봉 실수령액표 (2,400만~2억 · 4대보험·간이세액표 전체 구간) · 하루도구',
-    description: `2026·2027년 최신 4대보험 요율(국민연금 4.5% 상한 617만 · 건보 3.545% · 장기요양 12.95% · 고용 0.9%)과 비과세 식대 월 20만 원 기준 연봉 2,400만~2억 원 34개 구간 월 실수령액표입니다. 연봉 5,000만 원 월 ${fmtKrwKo(r50.netMo)}, 연봉 1억 원 월 ${fmtKrwKo(r100.netMo)}.`,
-    datasetName: '2026·2027 대한민국 연봉별 4대보험·소득세·월 실수령액 마스터 조회표 (34개 구간)',
+    title: '2027 연봉 실수령액표 (2,400만~2억 · 국민연금 5.0%·장기요양 13.90% 최신 반영) · 하루도구',
+    description: `2027년 1월 1일 시행 4대보험 요율(국민연금 5.0% 상한 659만 · 건보 3.595% · 장기요양 13.90% · 고용 0.9%)과 비과세 식대 월 20만 원 기준 연봉 2,400만~2억 원 34개 구간 월 실수령액표입니다. 연봉 5,000만 원 월 ${fmtKrwKo(r50.netMo)}, 연봉 1억 원 월 ${fmtKrwKo(r100.netMo)}.`,
+    datasetName: '2027 대한민국 연봉별 4대보험·소득세·월 실수령액 마스터 조회표 (34개 구간)',
     variables: ['연봉 세전', '월 세전 급여', '4대보험 근로자 부담액', '근로소득세 및 지방소득세', '월 예상 실수령액', '실효 공제율'],
     hubFile: 'hub-finance-tax.html',
     hubLabel: '금융·절세 플레이북',
-    crumbLabel: '2026·2027 연봉 실수령액표',
+    crumbLabel: '2027 연봉 실수령액표',
     calcFile: 'salary-net-pay.html',
     navCalcLabel: '연봉 실수령 계산기',
-    kickerBadge: 'MASTER LOOKUP TABLE · 34 BRACKETS',
-    kickerSub: '비과세 식대 20만 원 · 부양가족 1인(본인) · 퇴직금 별도 12분할 기준',
-    h1: '2026·2027 연봉 실수령액표 (2,400만 원 ~ 2억 원 한눈에 보기)',
-    leadHtml: `국세청 근로소득 간이세액표와 2026·2027 4대보험 요율(국민연금 <strong>4.5% · 상한 월 617만 원</strong>, 건강보험 <strong>3.545%</strong>, 장기요양 <strong>12.95%</strong>, 고용보험 <strong>0.9%</strong>)을 적용해 연봉 <strong>2,400만 원부터 2억 원까지 34개 구간</strong>의 월 실수령액을 사전 계산했습니다. 부양가족 수·자녀 수·퇴직금 포함(13분할) 조건을 바꾸려면 각 행 우측 <strong>[맞춤 계산 &rarr;]</strong> 버튼을 누르세요.`,
+    kickerBadge: 'MASTER LOOKUP TABLE · 2027 RATES · 34 BRACKETS',
+    kickerSub: '2027.1.1 시행 국민연금 5.0% (상한 659만) · 비과세 식대 20만 원 · 부양가족 1인 기준',
+    h1: '2027 연봉 실수령액표 (2,400만 원 ~ 2억 원 · 국민연금 10% 반영)',
+    leadHtml: `국세청 근로소득 간이세액표와 <strong>2027년 1월 1일 시행 4대보험 요율</strong>(국민연금 <strong>5.0% · 상한 월 659만 원</strong>, 건강보험 <strong>3.595%</strong>, 장기요양 <strong>13.90%</strong>, 고용보험 <strong>0.9%</strong>)을 적용해 연봉 <strong>2,400만 원부터 2억 원까지 34개 구간</strong>의 월 실수령액을 사전 계산했습니다. 2026년 요율과 비교하거나 부양가족·자녀 조건을 바꾸려면 <strong>[맞춤 계산 &rarr;]</strong> 버튼을 누르세요.`,
     metrics: [
       { label: '연봉 5,000만 원 월 실수령', val: fmtKrwKo(r50.netMo), sub: `공제 ${fmtKrwKo(r50.totalDed)} · 실효 공제율 ${r50.dedRate.toFixed(1)}%` },
       { label: '연봉 7,000만 원 월 실수령', val: fmtKrwKo(r70.netMo), sub: `공제 ${fmtKrwKo(r70.totalDed)} · 실효 공제율 ${r70.dedRate.toFixed(1)}%` },
-      { label: '연봉 1억 원 월 실수령', val: fmtKrwKo(r100.netMo), sub: `연금 상한(월 277,650원) 적용 · 공제율 ${r100.dedRate.toFixed(1)}%` },
+      { label: '연봉 1억 원 월 실수령', val: fmtKrwKo(r100.netMo), sub: `연금 상한(월 329,500원) 적용 · 공제율 ${r100.dedRate.toFixed(1)}%` },
       { label: '연봉 1.5억 원 월 실수령', val: fmtKrwKo(r150.netMo), sub: `공제 ${fmtKrwKo(r150.totalDed)} · 실효 공제율 ${r150.dedRate.toFixed(1)}%` },
     ],
     jumps: [
@@ -852,7 +870,7 @@ function buildSalaryTables() {
     <div class="sec-head">
       <span class="sec-eyebrow">2026–2027 Verified Payroll Table</span>
       <h2 id="sec-matrix">연봉 구간별 월 실수령액 · 4대보험 · 세금 전체 조회표 (34개 구간)</h2>
-      <p>기준 조건: 퇴직금 별도(12분할) · 비과세 식대 월 20만 원 · 공제대상 부양가족 1명(본인) · 20세 이하 자녀 0명 · 국민연금 근로자 4.5%.</p>
+      <p>기준 조건: 퇴직금 별도(12분할) · 비과세 식대 월 20만 원 · 공제대상 부양가족 1명(본인) · 20세 이하 자녀 0명 · 2027 국민연금 근로자 5.0% (상한 659만).</p>
     </div>
     <div class="tbl-filter">
       <input id="tblSearch" type="search" placeholder="연봉 숫자 검색 (예: 5,000만, 8,000만, 1억)..." aria-label="연봉 구간 검색" autocomplete="off">
@@ -873,10 +891,10 @@ ${koTrs}
     rulesHeading: '2026·2027 연봉 실수령액 핵심 공제 기준 요약',
     rules: [
       {
-        title: '4대보험 근로자 부담 요율 및 상한선',
+        title: '2027 4대보험 근로자 부담 요율 및 상한선',
         items: [
-          '<strong>국민연금 4.5%:</strong> 기준소득월액 하한 39만 원 ~ 상한 <strong>월 617만 원</strong>(월 연금 보험료 최대 277,650원 고정). 연봉 약 7,650만 원(식대 20만 포함) 이상부터 연금 공제가 고정됩니다.',
-          '<strong>건강보험 3.545% + 장기요양 12.95%:</strong> 과세 월급에 건강보험료 3.545%를 곱하고, 산출된 건보료의 12.95%를 장기요양보험료로 추가 징수합니다(합산 약 4.004%).',
+          '<strong>국민연금 5.0% (총 10.0%):</strong> 기준소득월액 하한 41만 원 ~ 상한 <strong>월 659만 원</strong>(월 연금 보험료 최대 329,500원 고정). 연봉 약 8,148만 원(식대 20만 포함) 이상부터 연금 공제가 고정됩니다.',
+          '<strong>건강보험 3.595% + 장기요양 13.90%:</strong> 과세 월급에 건강보험료 3.595%를 곱하고, 산출된 건보료의 13.90%(소득 대비 0.4997%)를 장기요양보험료로 추가 징수합니다(합산 약 4.095%).',
           '<strong>고용보험 0.9%:</strong> 실업급여 근로자 부담분 0.9%가 과세 월급 기준으로 공제됩니다.',
         ],
       },
@@ -897,9 +915,9 @@ ${koTrs}
         aHtml: `비과세 식대 월 20만 원·부양가족 1인(본인)·퇴직금 별도 12분할 기준으로 연봉 5,000만 원의 월 실수령액은 <strong>${fmtKrwKo(r50.netMo)}</strong>(실효 공제율 ${r50.dedRate.toFixed(1)}%), 연봉 1억 원의 월 실수령액은 <strong>${fmtKrwKo(r100.netMo)}</strong>(실효 공제율 ${r100.dedRate.toFixed(1)}%)입니다. <a href="salary-net-pay.html?annual_salary=100000000&amp;compare=1#tool">연봉 1억 맞춤 계산 열기</a>에서 자녀·부양가족을 추가해 볼 수 있습니다.`,
       },
       {
-        q: '연봉이 8,000만 원을 넘으면 국민연금 보험료가 왜 더 늘어나지 않나요?',
-        aText: '국민연금에는 기준소득월액 상한(월 617만 원)이 존재하기 때문입니다. 비과세 식대 20만 원을 제외한 과세 월급이 617만 원을 넘으면(연봉 약 7,650만 원 이상) 근로자 국민연금 부담액은 월 277,650원으로 상한 고정됩니다.',
-        aHtml: '국민연금에는 기준소득월액 상한(<strong>월 617만 원</strong>)이 존재하기 때문입니다. 비과세 식대 20만 원을 제외한 과세 월급이 617만 원을 넘으면(연봉 약 7,650만 원 이상) 근로자 국민연금 부담액은 <strong>월 277,650원</strong>으로 고정됩니다.',
+        q: '연봉이 8,200만 원을 넘으면 국민연금 보험료가 왜 더 늘어나지 않나요?',
+        aText: '국민연금에는 기준소득월액 상한(2026.7~2027.6 기준 월 659만 원)이 존재하기 때문입니다. 비과세 식대 20만 원을 제외한 과세 월급이 659만 원을 넘으면(연봉 약 8,148만 원 이상) 근로자 국민연금 부담액은 2027년 5.0% 기준 월 329,500원으로 상한 고정됩니다.',
+        aHtml: '국민연금에는 기준소득월액 상한(<strong>월 659만 원</strong>)이 존재하기 때문입니다. 비과세 식대 20만 원을 제외한 과세 월급이 659만 원을 넘으면(연봉 약 8,148만 원 이상) 근로자 국민연금 부담액은 2027년 5.0% 기준 <strong>월 329,500원</strong>으로 고정됩니다.',
       },
       {
         q: '외국인 근로자(19% 단일세율 선택)나 프리랜서(3.3%)는 이 표와 어떻게 다른가요?',
@@ -907,7 +925,7 @@ ${koTrs}
         aHtml: '외국인 근로자는 <a href="expat-flat-tax-breakeven.html">외국인 19% 단일세율 손익분기 계산기</a>에서 일반 누진세율과 비교해야 하며, 프리랜서·개인사업자는 <a href="table-sole-vs-corp.html">개인사업자 vs 1인 법인 세금 비교표</a>에서 지역건보 8.01%와 종소세 부담을 확인하세요.',
       },
     ],
-    footNoteHtml: `<strong>기준 검증 및 면책 안내 (${MODIFIED_DATE} 갱신):</strong> 본 표는 국세청 근로소득 간이세액표와 2026·2027 4대보험 근로자 요율(국민연금 4.5% · 건강보험 3.545% · 장기요양 12.95% · 고용보험 0.9%)에 따라 계산되었습니다. 실제 급여명세서는 회사의 원천징수 비율 선택(80%/100%/120%), 추가 비과세 수당(육아·연구보조비·차량유지비), 부양가족 수에 따라 차이가 납니다.`,
+    footNoteHtml: `<strong>기준 검증 및 면책 안내 (${MODIFIED_DATE} 갱신):</strong> 본 표는 국세청 근로소득 간이세액표와 2027년 1월 1일 시행 4대보험 근로자 요율(국민연금 5.0% 상한 659만 · 건강보험 3.595% · 장기요양 13.90% · 고용보험 0.9%)에 따라 계산되었습니다. 실제 급여명세서는 회사의 원천징수 비율 선택(80%/100%/120%), 추가 비과세 수당(육아·연구보조비·차량유지비), 부양가족 수에 따라 차이가 납니다.`,
     crossLinks: [
       { href: 'salary-net-pay.html', label: '연봉 실수령액 맞춤 계산기' },
       { href: 'table-sole-vs-corp.html', label: '개인사업자 vs 1인 법인 세금 비교표' },
@@ -922,23 +940,23 @@ ${koTrs}
     slug: 'table-salary-net-pay',
     bodyClass: 'hub-fin',
     themeColor: '#1548c9',
-    title: '2026–2027 Korea Salary Net Pay Table (₩24M to ₩200M · 4-Insurances & Tax) | Haru Tools',
-    description: `Complete 2026–2027 South Korea monthly net take-home pay lookup table across 34 salary brackets from ₩24M to ₩200M (single filer, ₩200k tax-free meal allowance, 4.5% NPS capped at ₩6.17M, 3.545% NHIS, 12.95% LTC, 0.9% EI). ₩50M pays ${fmtKrwEn(r50.netMo)}/mo; ₩100M pays ${fmtKrwEn(r100.netMo)}/mo.`,
-    datasetName: '2026–2027 South Korea Annual Salary Net Pay & 4-Insurances Lookup Table (34 Brackets)',
+    title: '2027 Korea Salary Net Pay Table (₩24M to ₩200M · 5.0% NPS & 13.90% LTC) | Haru Tools',
+    description: `Complete 2027 South Korea monthly net take-home pay lookup table across 34 salary brackets from ₩24M to ₩200M (single filer, ₩200k tax-free meal allowance, 5.0% NPS capped at ₩6.59M, 3.595% NHIS, 13.90% LTC, 0.9% EI). ₩50M pays ${fmtKrwEn(r50.netMo)}/mo; ₩100M pays ${fmtKrwEn(r100.netMo)}/mo.`,
+    datasetName: '2027 South Korea Annual Salary Net Pay & 4-Insurances Lookup Table (34 Brackets)',
     variables: ['Annual Gross Salary KRW', 'Monthly Gross Pay', 'Korea 4-Insurances Employee Share', 'National & Local Income Tax', 'Monthly Net Take-Home Pay', 'Effective Deduction Rate'],
     hubFile: 'hub-korea-tax-finance.html',
     hubLabel: 'Korea Tax & Finance Playbook',
-    crumbLabel: '2026–2027 Korea Net Salary Table',
+    crumbLabel: '2027 Korea Net Salary Table',
     calcFile: 'salary-net-pay.html',
     navCalcLabel: 'Net Salary Calculator',
-    kickerBadge: 'MASTER LOOKUP TABLE · 34 BRACKETS',
-    kickerSub: 'Single filer (1 dependent) · ₩200,000/mo tax-free meal · 12-month split (severance separate)',
-    h1: '2026–2027 South Korea Salary Net Pay Table (₩24M – ₩200M KRW)',
-    leadHtml: `Pre-computed monthly net take-home pay across <strong>34 South Korea salary brackets (₩24M to ₩200M)</strong> using NTS simplified income tax withholding and statutory 4-insurances rates (National Pension <strong>4.5%</strong> capped at ₩6.17M/mo, NHIS <strong>3.545%</strong>, Long-Term Care <strong>12.95%</strong>, Employment Insurance <strong>0.9%</strong>). Click <strong>[Customize &rarr;]</strong> on any row to add dependents, children, severance-included (13-split), or check the <a href="expat-flat-tax-breakeven.html">19% Expat Flat Tax</a>.`,
+    kickerBadge: 'MASTER LOOKUP TABLE · 2027 RATES · 34 BRACKETS',
+    kickerSub: '2027.01.01 NPS 5.0% (₩6.59M cap) · ₩200,000/mo tax-free meal · 12-month split',
+    h1: '2027 South Korea Salary Net Pay Table (₩24M – ₩200M KRW)',
+    leadHtml: `Pre-computed monthly net take-home pay across <strong>34 South Korea salary brackets (₩24M to ₩200M)</strong> using NTS simplified income tax withholding and official <strong>2027-01-01 4-insurances rates</strong> (National Pension <strong>5.0%</strong> capped at ₩6.59M/mo, NHIS <strong>3.595%</strong>, Long-Term Care <strong>13.90%</strong>, Employment Insurance <strong>0.9%</strong>). Click <strong>[Customize &rarr;]</strong> on any row to add dependents, compare 2026 rates, or check the <a href="expat-flat-tax-breakeven.html">19% Expat Flat Tax</a>.`,
     metrics: [
       { label: '₩50M KRW / yr Net Pay', val: `${fmtKrwEn(r50.netMo)}/mo`, sub: `Deductions ${fmtKrwEn(r50.totalDed)} (${r50.dedRate.toFixed(1)}%)` },
       { label: '₩70M KRW / yr Net Pay', val: `${fmtKrwEn(r70.netMo)}/mo`, sub: `Deductions ${fmtKrwEn(r70.totalDed)} (${r70.dedRate.toFixed(1)}%)` },
-      { label: '₩100M KRW / yr Net Pay', val: `${fmtKrwEn(r100.netMo)}/mo`, sub: `NPS capped at ₩277,650/mo (${r100.dedRate.toFixed(1)}%)` },
+      { label: '₩100M KRW / yr Net Pay', val: `${fmtKrwEn(r100.netMo)}/mo`, sub: `NPS capped at ₩329,500/mo (${r100.dedRate.toFixed(1)}%)` },
       { label: '₩150M KRW / yr Net Pay', val: `${fmtKrwEn(r150.netMo)}/mo`, sub: `Deductions ${fmtKrwEn(r150.totalDed)} (${r150.dedRate.toFixed(1)}%)` },
     ],
     jumps: [
@@ -951,7 +969,7 @@ ${koTrs}
     <div class="sec-head">
       <span class="sec-eyebrow">2026–2027 Verified Korea Payroll Matrix</span>
       <h2 id="sec-matrix">Monthly Net Take-Home Pay by Annual Salary (₩24M – ₩200M)</h2>
-      <p>Baseline: 12-month split (severance separate), ₩200,000/mo non-taxable meal allowance, 1 dependent (self), 0 children under 20, 4.5% NPS employee rate.</p>
+      <p>Baseline: 12-month split (severance separate), ₩200,000/mo non-taxable meal allowance, 1 dependent (self), 0 children under 20, 2027 5.0% NPS employee rate (₩6.59M cap).</p>
     </div>
     <div class="tbl-filter">
       <input id="tblSearch" type="search" placeholder="Filter salary bracket (e.g. 50M, 80M, 100M, 150M)..." aria-label="Filter salary bracket" autocomplete="off">
@@ -972,10 +990,10 @@ ${enTrs}
     rulesHeading: 'Korea 2026–2027 Payroll Withholding & Expat Notes',
     rules: [
       {
-        title: 'Employee 4-Insurances Rates & Statutory Caps',
+        title: '2027 Employee 4-Insurances Rates & Statutory Caps',
         items: [
-          '<strong>National Pension (NPS) 4.5%:</strong> Applied to taxable monthly pay between ₩390,000 and <strong>₩6,170,000</strong> (maximum employee contribution fixed at ₩277,650/mo above ~₩76.5M salary).',
-          '<strong>NHIS 3.545% + Long-Term Care 12.95%:</strong> Combined health deduction equals ~4.004% of taxable monthly salary.',
+          '<strong>National Pension (NPS) 5.0% (10.0% total):</strong> Applied to taxable monthly pay between ₩410,000 and <strong>₩6,590,000</strong> (maximum employee contribution fixed at ₩329,500/mo above ~₩81.5M salary).',
+          '<strong>NHIS 3.595% + Long-Term Care 13.90%:</strong> Combined health deduction equals ~4.095% of taxable monthly salary.',
           '<strong>Employment Insurance 0.9%:</strong> Standard employee unemployment insurance share (visa exemptions may apply depending on E-series/F-series status).',
         ],
       },
@@ -996,9 +1014,9 @@ ${enTrs}
         aHtml: `With a ₩200,000 tax-free meal allowance and 1 dependent (self), a ₩50M annual salary nets <strong>${fmtKrwEn(r50.netMo)}/month</strong> (${r50.dedRate.toFixed(1)}% total deductions), and a ₩100M salary nets <strong>${fmtKrwEn(r100.netMo)}/month</strong> (${r100.dedRate.toFixed(1)}% total deductions). Open the <a href="salary-net-pay.html?annual_salary=100000000&amp;compare=1#tool">₩100M live calculator</a> to add family dependents or children.`,
       },
       {
-        q: 'Why does Korea National Pension stop increasing around ₩76.5M salary?',
-        aText: 'Korea National Pension caps standard monthly income at ₩6,170,000. Once monthly taxable pay exceeds ₩6.17M, the employee 4.5% pension deduction stays capped at ₩277,650 per month.',
-        aHtml: 'Korea National Pension caps standard monthly income at <strong>₩6,170,000</strong>. Once monthly taxable pay exceeds ₩6.17M, the employee 4.5% pension deduction stays capped at <strong>₩277,650 per month</strong>.',
+        q: 'Why does Korea National Pension stop increasing around ₩81.5M salary in 2027?',
+        aText: 'Korea National Pension caps standard monthly income at ₩6,590,000 (Jul 2026–Jun 2027). Once monthly taxable pay exceeds ₩6.59M, the 2027 employee 5.0% pension deduction stays capped at ₩329,500 per month.',
+        aHtml: 'Korea National Pension caps standard monthly income at <strong>₩6,590,000</strong> (Jul 2026–Jun 2027). Once monthly taxable pay exceeds ₩6.59M, the 2027 employee 5.0% pension deduction stays capped at <strong>₩329,500 per month</strong>.',
       },
       {
         q: 'Should expats earning ₩150M+ use progressive withholding or the 19% flat tax?',

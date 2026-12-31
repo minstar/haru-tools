@@ -89,4 +89,5 @@ body:has(dialog.haru-cmd[open]){overflow:hidden}
 .cmd-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 15px;border-top:1px solid var(--line);background:#f9fafb;font-size:.76rem;color:var(--sub)}
 .cmd-foot .cmd-keys{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .cmd-foot kbd{font:700 .7rem ui-monospace,Consolas,monospace;padding:1px 5px;border-radius:4px;border:1px solid var(--line);background:#fff;color:var(--fg)}
+#everydayCards .card{content-visibility:auto;contain-intrinsic-size:auto 310px}
 @media(max-width:640px){.cmd-pill span,.cmd-pill kbd,.pwa-install-btn span{display:none}.cmd-pill,.pwa-install-btn{padding:6px 9px}.cmd-item-main small{max-width:220px}}

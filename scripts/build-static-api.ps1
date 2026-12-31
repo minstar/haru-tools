@@ -377,7 +377,7 @@ foreach ($slug in $allSlugs) {
 $apiV1Dir = Join-Path (Join-Path $root "api") "v1"
 $indexDoc = [ordered]@{
   api_version            = "1.0.0"
-  catalog_version        = "2.1.0"
+  catalog_version        = "2.2.0"
   site                   = "$siteNameKo ($siteNameEn)"
   baseUrl                = $baseUrl
   verifiedAt             = $verifiedAt
@@ -553,7 +553,7 @@ $mcpDoc = [ordered]@{
   schema_version   = "1.0"
   name             = "haru-tools"
   display_name     = "$siteNameEn ($siteNameKo) - URL-as-API Calculators & Statutory Benchmarks"
-  version          = "2.1.0"
+  version          = "2.2.0"
   verified_at      = $verifiedAt
   description      = "Zero-backend bilingual ($($koDirectory.Count) KO / $($enDirectory.Count) EN + 7 bilingual Playbook Hubs + 16 Master Lookup Tables + Free Embed Widgets) calculators and statutory benchmarks for Global AI/Cloud FinOps (MCP context bloat vs. defer_loading, LLM VRAM & GPU self-hosting break-even, RL post-training GRPO cost, agent over-reflection waste, Realtime Voice & Reasoning API, GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3), Korea Business, Customs & Expat Tax/Visa (Korea Customs Import Duty `$150/`$200 de minimis & CIF VAT, Sole Prop vs. 1-Person Corp break-even, 19% Expat Flat Tax break-even, F-2-7 Visa Points 80-pt), Korean 2026/2027 Year-End Tax Refund, Marriage 300M Gift Tax, ETF Dividend DRIP Compounding, Mortgage Stress DSR 40%, NPS Early/Delayed Pension, Car Acquisition Tax & Installment, 2027 Cheongyak & Stress DSR 3, 1-home upgrade tax, retirement private pension & NHIS dependent cliff, personal finance, payroll/minimum wage/parental leave 6+6/severance, Seoul housing, and Korea Inbound Travel. Exposes a zero-install remote Streamable HTTP MCP endpoint, a local stdio MCP server (mcp-server/), CLI Agent Skills (skills/), in-browser WebMCP tools (navigator.modelContext), and CORS-enabled JSON endpoints (/api/v1/)."
   homepage         = "$baseUrl/"
@@ -898,7 +898,7 @@ $openApiDoc = [ordered]@{
   info    = [ordered]@{
     title       = "Haru Tools ($siteNameKo) Deep-Link Handoff & Static JSON API"
     description = "서버 비용 없는 정적 URL 쿼리 기반 계산기·시뮬레이터($($koDirectory.Count) KO + $($enDirectory.Count) EN + 7 Bilingual Playbooks + 16 Master Lookup Tables) 및 `/api/v1/*` JSON 규격입니다. AI 에이전트가 사용자의 조건에 맞는 실행 링크(`&compare=1#tool`)를 조합할 때 참조합니다."
-    version     = "2.1.0"
+    version     = "2.2.0"
   }
   servers = @($oaServers.ToArray())
   paths   = $oaPaths

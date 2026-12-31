@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI·클라우드 FinOps 설계 플레이북 · MCP 스키마 토큰·VRAM 셀프호스팅·RL 사후학습·에이전트 과잉반추·토큰·캐싱·GPU·R2 원가 가이드 13선 · 하루도구</title>
 <meta name="description" content="MCP 툴 스키마 컨텍스트 비대화 vs 동적 툴 검색(defer_loading), LLM VRAM·GPU 셀프호스팅 vs API 손익분기, RL 사후학습(GRPO) 원가, AI 에이전트 과잉반추(Over-reflection) 토큰 낭비, 음성 Realtime·추론, 프롬프트 캐싱 TTL·배치 50% 할인, RAG 임베딩·R2·평가·GPU 대여까지 13개 시뮬레이터로 4단계 점검하는 AI·클라우드 FinOps 의사결정 플레이북입니다.">
-<link rel="canonical" href="https://minstar.github.io/haru-tools/hub-ai-finops.html"><meta name="google-adsense-account" content="ca-pub-3115373189689319"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3115373189689319" crossorigin="anonymous"></script><link rel="manifest" href="manifest.webmanifest"><link rel="search" type="application/opensearchdescription+xml" title="Haru Tools" href="https://minstar.github.io/haru-tools/opensearch.xml"><link rel="alternate" hreflang="ko" href="https://minstar.github.io/haru-tools/hub-ai-finops.html"><link rel="alternate" hreflang="en" href="https://minstar.github.io/haru-tools/en/hub-ai-finops.html"><link rel="alternate" hreflang="x-default" href="https://minstar.github.io/haru-tools/en/hub-ai-finops.html">
+<link rel="canonical" href="https://minstar.github.io/haru-tools/hub-ai-finops.html"><meta name="google-adsense-account" content="ca-pub-3115373189689319"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3115373189689319" crossorigin="anonymous"></script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="search" type="application/opensearchdescription+xml" title="Haru Tools" href="https://minstar.github.io/haru-tools/opensearch.xml"><link rel="alternate" hreflang="ko" href="https://minstar.github.io/haru-tools/hub-ai-finops.html"><link rel="alternate" hreflang="en" href="https://minstar.github.io/haru-tools/en/hub-ai-finops.html"><link rel="alternate" hreflang="x-default" href="https://minstar.github.io/haru-tools/en/hub-ai-finops.html">
 <meta name="theme-color" content="#4b32a8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="article:modified_time" content="2026-12-31">
@@ -222,7 +222,7 @@
   </div>
 
   <section class="hub-hero" aria-labelledby="hub-title">
-    <div class="hub-kicker"><span>AI · CLOUD FINOPS PLAYBOOK</span> 13개 원가 시뮬레이터 통합 가이드</div>
+    <div class="hub-kicker"><span>AI · CLOUD FINOPS PLAYBOOK</span> 15개 원가 시뮬레이터 통합 가이드</div>
     <h1 id="hub-title">AI·클라우드 FinOps 설계 플레이북: VRAM 셀프호스팅·RL 사후학습·에이전트 과잉반추·토큰·캐싱·GPU·R2 가이드</h1>
     <p class="hub-lead">프로덕션 LLM 서비스의 월간 청구서는 단일 1M 토큰 단가표만으로 결정되지 않습니다. <strong>입·출력 토큰 가중치에 따른 베이스 모델 선별</strong>에서 출발해, <strong>프롬프트 캐싱 TTL·배치 50% 할인 손익분기</strong>, <strong>멀티스텝 검색 에이전트의 O(N²) 컨텍스트 누적 및 검색 API 수수료</strong>, 그리고 <strong>RAG 청크 재색인·R2 요청 올림 과금·CI 평가·GPU 셋업 유휴 비용</strong>까지 4단계 순서로 검증해야 실제 유닛 이코노믹스(Unit Economics)가 잡힙니다.</p>
 
@@ -250,9 +250,10 @@
     </div>
 
     <nav class="hub-jumps" aria-label="플레이북 섹션 이동">
-      <a class="jump-link accent" href="ai-agent-finops-allinone.html">⚡ AI 에이전트 FinOps 원스톱 3단 감사 보드 &rarr;</a>
+      <a class="jump-link accent" href="coding-agent-team-cost.html">⚡ 2027 AI 코딩 에이전트 팀 원가·ROI 계산기 &rarr;</a>
+      <a class="jump-link" href="ai-agent-finops-allinone.html">AI 에이전트 FinOps 원스톱 3단 감사 보드 &rarr;</a>
       <a class="jump-link" href="#playbook">1. 4단계 FinOps 의사결정 순서도</a>
-      <a class="jump-link" href="#matrix">2. 14대 도구 시나리오 &amp; 조건 딥링크 표</a>
+      <a class="jump-link" href="#matrix">2. 15대 도구 시나리오 &amp; 조건 딥링크 표</a>
       <a class="jump-link" href="#thresholds">3. 아키텍처별 원가 누수 체크리스트</a>
       <a class="jump-link" href="#faq">4. 복합 설계 FAQ</a>
       <a class="jump-link" href="en/hub-ai-finops.html" hreflang="en" lang="en">English Playbook (en/hub-ai-finops.html)</a>
@@ -278,6 +279,7 @@
         <div class="step-links">
           <a class="tool-pill" href="llm-budget.html">일곱 모델 견적서 열기 &rarr;</a>
           <a class="tool-pill" href="voice-reasoning-cost.html">음성 Realtime·추론 원가 &rarr;</a>
+          <a class="tool-pill" href="coding-agent-team-cost.html">AI 코딩 에이전트 팀 원가·ROI &rarr;</a>
           <a class="tool-pill" href="ai-plan-vs-api.html">구독($20/$200) vs API 비교 &rarr;</a>
           <a class="tool-pill" href="llm-budget.html?monthly_reqs=50000&amp;input_tokens=1500&amp;output_tokens=3000&amp;compare=1">코드·추론 비중 시뮬레이션</a>
         </div>

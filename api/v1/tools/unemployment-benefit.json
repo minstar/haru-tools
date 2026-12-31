@@ -15,15 +15,15 @@
         "canonical_url": "https://minstar.github.io/haru-tools/unemployment-benefit.html",
         "url_template": "https://minstar.github.io/haru-tools/unemployment-benefit.html?age_group={age_group}&insured_tier={insured_tier}&avg_monthly_wage={avg_monthly_wage}&daily_hours={daily_hours}&upper_cap={upper_cap}&lower_floor={lower_floor}&compare=1#tool",
         "query_template": "age_group={age_group}&insured_tier={insured_tier}&avg_monthly_wage={avg_monthly_wage}&daily_hours={daily_hours}&upper_cap={upper_cap}&lower_floor={lower_floor}",
-        "sample_deeplink": "https://minstar.github.io/haru-tools/unemployment-benefit.html?age_group=0&insured_tier=2&avg_monthly_wage=3400000&daily_hours=8&upper_cap=66000&lower_floor=64192&compare=1#tool",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/unemployment-benefit.html?age_group=0&insured_tier=2&avg_monthly_wage=3400000&daily_hours=8&upper_cap=70568&lower_floor=68480&compare=1#tool",
         "default_results": [
-                    "적용 1일 구직급여일액: 66,000원 (평균임금 60% 68,000원 → 상한액 적용)",
+                    "적용 1일 구직급여일액: 68,480원 (평균임금 60% 68,000원 → 하한액 보장)",
                     "법정 소정급여일수: 180일 (50세 미만 · 3년 이상~5년 미만)",
-                    "총 예상 구직급여 수령액 (비과세): 11,880,000원 (180일 전액 수급 시)",
-                    "28일(4주) 실업인정 회차당 입금액: 1,848,000원 (1차 실업인정 8일분은 528,000원)",
-                    "조기재취업수당 참고액 (1/2 시점 재취업): 2,970,000원 (90일 이상 남기고 12개월 계속 고용 시 잔여분의 50%)"
+                    "총 예상 구직급여 수령액 (비과세): 12,326,400원 (180일 전액 수급 시)",
+                    "28일(4주) 실업인정 회차당 입금액: 1,917,440원 (1차 실업인정 8일분은 547,840원)",
+                    "조기재취업수당 참고액 (1/2 시점 재취업): 3,081,600원 (90일 이상 남기고 12개월 계속 고용 시 잔여분의 50%)"
                   ],
-        "citation_markdown": "[2026·2027 실업급여(구직급여) 모의계산기 · 연령·가입기간별 지급일수·총수령액 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/unemployment-benefit.html?age_group=0&insured_tier=2&avg_monthly_wage=3400000&daily_hours=8&upper_cap=66000&lower_floor=64192&compare=1#tool)"
+        "citation_markdown": "[2026·2027 실업급여(구직급여) 모의계산기 · 연령·가입기간별 지급일수·총수령액 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/unemployment-benefit.html?age_group=0&insured_tier=2&avg_monthly_wage=3400000&daily_hours=8&upper_cap=70568&lower_floor=68480&compare=1#tool)"
       },
   "parameters": [
             {
@@ -70,9 +70,9 @@
               "index": 4,
               "param": "upper_cap",
               "type": "number",
-              "default": "66000",
+              "default": "70568",
               "unit": "원",
-              "label": "구직급여 1일 상한액 기준",
+              "label": "구직급여 1일 상한액 기준 (2027 하한 103% 연동)",
               "min": null,
               "max": null,
               "step": null
@@ -81,9 +81,9 @@
               "index": 5,
               "param": "lower_floor",
               "type": "number",
-              "default": "64192",
+              "default": "68480",
               "unit": "원",
-              "label": "8시간 기준 1일 하한액 기준",
+              "label": "8시간 기준 1일 하한액 (2027년 68,480원)",
               "min": null,
               "max": null,
               "step": null

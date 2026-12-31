@@ -17,10 +17,10 @@
         "query_template": "current_salary={current_salary}&offer_salary={offer_salary}&offer_bonus_yr={offer_bonus_yr}&nontax_monthly={nontax_monthly}&dependents={dependents}&sev_mode={sev_mode}&commute_extra_mo={commute_extra_mo}",
         "sample_deeplink": "https://minstar.github.io/haru-tools/job-offer-allinone.html?current_salary=58000000&offer_salary=72000000&offer_bonus_yr=5000000&nontax_monthly=200000&dependents=1&sev_mode=0&commute_extra_mo=50000&compare=1#tool",
         "default_results": [
-                    "이직 실익 판정 & 월 실수령액 순증: +885,617원/월 순증 (통근·식비 차감 실질 +835,617원/월 · 연 총보상 +14,432,835원)",
-                    "연간 세후 총보상 (월급+성과급+퇴직금): 68,352,804원 vs 현재 53,919,969원 (+14,432,835원 · 세후 성과급 3,238,764원)",
-                    "연봉 인상분 세후 유지율 & 한계 공제율: 세전 인상분 19,000,000원 중 73% 실수령 (한계 공제율 27%)",
-                    "월 실수령액 · 4대보험·세금 비교: 현재 월 4,090,553원 (공제 742,780원) → 오퍼 월 4,976,170원 (공제 1,023,830원)",
+                    "이직 실익 판정 & 월 실수령액 순증: +879,697원/월 순증 (통근·식비 차감 실질 +829,697원/월 · 연 총보상 +14,354,835원)",
+                    "연간 세후 총보상 (월급+성과급+퇴직금): 67,992,204원 vs 현재 53,637,369원 (+14,354,835원 · 세후 성과급 3,231,804원)",
+                    "연봉 인상분 세후 유지율 & 한계 공제율: 세전 인상분 19,000,000원 중 72.6% 실수령 (한계 공제율 27.4%)",
+                    "월 실수령액 · 4대보험·세금 비교: 현재 월 4,067,003원 (공제 766,330원) → 오퍼 월 4,946,700원 (공제 1,053,300원)",
                     "이직 시 주담대 스트레스 DSR 40% 한도 변화: +110,321,638원 (현재 336,771,315원 → 이직 후 447,092,953원)",
                     "퇴직금 계약 방식 & 협상 체크포인트: 표준 12분할 퇴직금 별도 · 연간 퇴직금 적립가치 6,000,000원 (현 직장 대비 +1,166,667원)"
                   ],
@@ -36,10 +36,10 @@
         "query_template": "current_salary={current_salary}&offer_salary={offer_salary}&offer_bonus_yr={offer_bonus_yr}&nontax_monthly={nontax_monthly}&dependents={dependents}&sev_mode={sev_mode}&commute_extra_mo={commute_extra_mo}",
         "sample_deeplink": "https://minstar.github.io/haru-tools/en/job-offer-allinone.html?current_salary=58000000&offer_salary=72000000&offer_bonus_yr=5000000&nontax_monthly=200000&dependents=1&sev_mode=0&commute_extra_mo=50000&compare=1#tool",
         "default_results": [
-                    "Offer Verdict & Net Monthly Raise: +₩885,617/mo net raise (after commute +₩835,617/mo · annual +₩14,432,835)",
-                    "Annual After-Tax Total Comp (Pay+Bonus+Sev): ₩68,352,804 vs. current ₩53,919,969 (+₩14,432,835 · net bonus ₩3,238,764)",
-                    "Marginal Raise Retention & Deduction Rate: Keep 73% of ₩19,000,000 raise (marginal tax+ins 27%)",
-                    "Monthly Net Pay & Deductions Side-by-Side: Current ₩4,090,553/mo (ded ₩742,780) → Offer ₩4,976,170/mo (ded ₩1,023,830)",
+                    "Offer Verdict & Net Monthly Raise: +₩879,697/mo net raise (after commute +₩829,697/mo · annual +₩14,354,835)",
+                    "Annual After-Tax Total Comp (Pay+Bonus+Sev): ₩67,992,204 vs. current ₩53,637,369 (+₩14,354,835 · net bonus ₩3,231,804)",
+                    "Marginal Raise Retention & Deduction Rate: Keep 72.6% of ₩19,000,000 raise (marginal tax+ins 27.4%)",
+                    "Monthly Net Pay & Deductions Side-by-Side: Current ₩4,067,003/mo (ded ₩766,330) → Offer ₩4,946,700/mo (ded ₩1,053,300)",
                     "Korea Mortgage Stress DSR 40% Capacity Delta: +₩110,321,638 (Current ₩336,771,315 → Offer ₩447,092,953)",
                     "Severance Clause & Negotiation Check: Standard ÷12 separate severance · annual accrual ₩6,000,000 (+₩1,166,667 vs current)"
                   ],

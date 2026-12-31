@@ -12,6 +12,7 @@
     "statsEndpoint":  "https://haru-tools-telemetry.minstar-haru.workers.dev",
     "adsenseClient":  "ca-pub-3115373189689319",
     "adsenseAutoAds":  true,
+    "adsenseApproved":  false,
     "adsensePublisherId":  "pub-3115373189689319",
     "adsenseSlots":  {
                          "postResult":  "4346586768",

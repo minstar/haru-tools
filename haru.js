@@ -103,8 +103,8 @@ if($('#cards')){
    strip.dataset.seasonalMounted='1';
    const m=new Date(Date.now()+32400000).getUTCMonth()+1;
    const SEASONAL_KO={
-     1:[['hangang-sled-family','한강 눈썰매장 가족'],['sunrise-departure','해돋이 출발 시각'],['year-end-tax-refund','연말정산 카드 25%']],
-     2:[['moving-receipts','이사 비용 정산표'],['seoul-home-fee','서울 복비 상한'],['asan-bath-compare','온천 가족탕 비교']],
+     1:[['paycheck-2027-impact','2027 월급·세금 변화'],['youth-future-savings','2027 청년미래적금'],['year-end-tax-refund','연말정산 카드 25%']],
+     2:[['year-end-tax-refund','연말정산 2월 환급'],['drive-share','설날 귀성 교통비'],['seoul-home-fee','봄 이사 복비 상한']],
      3:[['seoul-class-commute','통학·통근 시간'],['seokchon-loop','석촌호수 산책'],['exam-dates','자격시험 일정표']],
      4:[['easter-dates','부활절·봄 일정'],['palace-arrival','고궁 관람 도착'],['weekend-ballpark','야구장 주말 예산']],
      5:[['freelance-tax-reserve','3.3% 5월 종소세'],['sole-vs-corp-tax','개인 vs 1인 법인'],['child-museum-sessions','어린이박물관 회차']],
@@ -114,11 +114,11 @@ if($('#cards')){
      9:[['gift-tax-marriage','추석·혼인 증여세'],['rail-day','명절 기차 이동'],['seorak-turnaround','설악산 단풍 회차']],
      10:[['seorak-turnaround','설악산 단풍 회차'],['festival-stages','가을 축제 동선'],['pension-irp-tax','연금·IRP 세액공제']],
      11:[['korea-customs-duty','블프 직구 관부가세'],['pension-irp-tax','연말 IRP 900만 절세'],['coat-length','겨울 코트 기장']],
-     12:[['korea-customs-duty','연말 직구 관부가세'],['hangang-sled-family','한강 눈썰매장 가족'],['sunrise-departure','해돋이 출발 시각']]
+     12:[['paycheck-2027-impact','2027 월급·세금 변화'],['youth-future-savings','2027 청년미래적금'],['korea-customs-duty','연말 직구 관부가세']]
    };
    const SEASONAL_EN={
-     1:[['year-end-tax-refund','Year-End Tax 25%'],['expat-flat-tax-breakeven','19% Expat Flat Tax'],['korea-tax-refund','Korea VAT Refund']],
-     2:[['jeonse-vs-wolse','Jeonse vs. Wolse'],['seoul-home-fee','Seoul Bokbi Cap'],['korea-f27-visa-points','F-2-7 Visa Points']],
+     1:[['paycheck-2027-impact','2027 Korea Pay Impact'],['youth-future-savings','Youth Future Savings'],['year-end-tax-refund','Year-End Tax 25%']],
+     2:[['jeonse-vs-wolse','Jeonse vs. Wolse'],['korea-f27-visa-points','F-2-7 Visa Points'],['korea-trip-allinone','Korea Trip Savings']],
      3:[['palace-arrival','Seoul Palace Hours'],['korea-transit-pass','Seoul Climate Card'],['salary-net-pay','Korea Net Salary']],
      4:[['palace-arrival','Spring Palace Timing'],['korea-esim-exchange','Korea FX & eSIM'],['korea-tax-refund','Korea VAT Refund']],
      5:[['sole-vs-corp-tax','May Global Tax · Corp'],['expat-flat-tax-breakeven','19% Flat Tax B/E'],['korea-esim-exchange','Korea FX & eSIM']],
@@ -128,7 +128,7 @@ if($('#cards')){
      9:[['gift-tax-marriage','Gift Tax ₩300M'],['korea-transit-pass','Autumn Climate Card'],['gwangjang-order-card','Gwangjang Order Card']],
      10:[['pension-irp-tax','IRP 16.5% Credit'],['korea-tax-refund','Korea VAT Refund'],['palace-arrival','Autumn Palace Hours']],
      11:[['korea-customs-duty','Black Friday Duty $200'],['return-cost','Overseas Return Loss'],['pension-irp-tax','Year-End IRP Credit']],
-     12:[['korea-customs-duty','Korea Customs $150/$200'],['pension-irp-tax','Year-End IRP Credit'],['korea-tax-refund','Korea VAT Refund']]
+     12:[['paycheck-2027-impact','2027 Korea Pay Impact'],['coding-agent-team-cost','AI Coding Team ROI'],['korea-customs-duty','Korea Customs $150/$200']]
    };
    const dirSlugs=new Set($$('#cards .card h3 a, #everydayCards .card h3 a').map(a=>(a.getAttribute('href')||'').replace(/\.html.*$/,'')));
    const existing=new Set(Array.from(strip.querySelectorAll('a')).map(a=>(a.getAttribute('href')||'').replace(/\.html.*$/,'')));
@@ -405,7 +405,7 @@ if($('#cards')){
      }else{
        left.append(
          make('span',isEn?'DIRECT CATEGORY SPONSORSHIP · MEDIA KIT':'카테고리 스폰서 배너 · 실시간 미디어킷','sp-tag'),
-         make('strong',isEn?'Reach high-intent users & AI-referred sessions across 201 interactive calculators, 7 playbooks & 16 master tables':'201개 인터랙티브 계산기 · 7대 플레이북 · 16종 마스터 조회표의 고관여 사용자에게 도달하세요'),
+         make('strong',isEn?'Reach high-intent users & AI-referred sessions across 207 interactive calculators, 7 playbooks & 16 master tables':'207개 인터랙티브 계산기 · 7대 플레이북 · 16종 마스터 조회표의 고관여 사용자에게 도달하세요'),
          make('span',isEn?'Zero-cookie contextual sponsorship · Live verified traffic & AI agent telemetry':'쿠키 무사용 문맥 광고 · 실시간 검증된 에이전트·방문자 DB 지표를 투명하게 공개합니다')
        );
        btn.textContent=isEn?'Advertise · Live Media Kit →':'광고·스폰서 미디어킷 →';
@@ -470,14 +470,14 @@ if($('#cards')){
  const loadCatalog=async()=>{
    if(cmdCatalog)return cmdCatalog;
    try{
-     const cached=sessionStorage.getItem('haru.cmd_idx_v21');
+     const cached=sessionStorage.getItem('haru.cmd_idx_v22');
      if(cached){cmdCatalog=JSON.parse(cached);return cmdCatalog;}
    }catch{}
    try{
      const res=await fetch(relPrefix+'api/v1/index.json');
      if(res.ok){
        cmdCatalog=await res.json();
-       try{sessionStorage.setItem('haru.cmd_idx_v21',JSON.stringify(cmdCatalog));}catch{}
+       try{sessionStorage.setItem('haru.cmd_idx_v22',JSON.stringify(cmdCatalog));}catch{}
        return cmdCatalog;
      }
    }catch{}
@@ -526,7 +526,7 @@ if($('#cards')){
          title:t.short_name||t.title,sub:t.question||t.title,href:resolveHref(t.slug,isEn),badge:isEn?'Saved':'저장됨'
        }));
        if(savedItems.length)addGroup(isEn?'Saved Tools':'저장한 도구',savedItems);
-       const oneStopSlugs=['home-buying-allinone','job-offer-allinone','korea-trip-allinone','ai-agent-finops-allinone'];
+       const oneStopSlugs=['home-buying-allinone','job-offer-allinone','korea-trip-allinone','ai-agent-finops-allinone','paycheck-2027-impact','youth-future-savings','coding-agent-team-cost'];
        const featured=pool.filter(t=>oneStopSlugs.includes(t.slug)).map(t=>({
          title:t.short_name||t.title,sub:t.question||t.title,href:resolveHref(t.slug,isEn),badge:isEn?'All-in-One':'원스톱 보드',isBoard:true
        }));
@@ -574,7 +574,7 @@ if($('#cards')){
    hd.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
    inp=document.createElement('input');
    inp.type='search';inp.autocomplete='off';
-   inp.placeholder=isEn?'Search 201 calculators, 16 tables, playbooks... (ESC to close)':'201개 계산기·16개 조견표·플레이북 즉시 검색... (ESC 닫기)';
+   inp.placeholder=isEn?'Search 207 calculators, 16 tables, playbooks... (ESC to close)':'207개 계산기·16개 조견표·플레이북 즉시 검색... (ESC 닫기)';
    const cls=make('button','ESC','cmd-close');cls.type='button';cls.onclick=()=>dlg.close();
    hd.append(inp,cls);
    body=make('div','','cmd-body');body.setAttribute('role','listbox');

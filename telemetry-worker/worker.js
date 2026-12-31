@@ -7,8 +7,8 @@
  *    - GET  /api/stats/pixel.gif     -> 1x1 noscript & preview-bot fallback pixel
  *    - GET  /api/stats/summary?days= -> Serves aggregated SQL metrics to /stats.html
  * 2. Zero-Install Remote Streamable HTTP MCP Server:
- *    - POST /mcp (and GET /mcp info) -> Implements MCP JSON-RPC 2.0 (2024-11-05 / 2025-03-26) over HTTPS (`search_calculators`,
- *      `get_calculator_schema`, `build_prefilled_calculator_link`, `get_verified_benchmarks`) and logs every remote MCP call to `bot_hits`.
+ *    - POST /mcp (and GET /mcp info) -> Implements MCP JSON-RPC 2.0 (2024-11-05 / 2025-03-26 / 2025-06-18) over HTTPS (`calculate_and_handoff`,
+ *      `search_calculators`, `get_calculator_schema`, `build_prefilled_calculator_link`, `get_verified_benchmarks`) and logs every remote MCP call to `bot_hits`.
  * 3. Live Edge Agent Discovery Gateway & Custom-Domain Passthrough:
  *    - Proxies `/api/v1/*` (including `/api/v1/live-market.json` & `/api/v1/cheongyak-radar.json`), `/llms.txt`, `/llms-full.txt`, `/en/llms.txt`, `/openapi.json`, `/feed.xml`, `/feed.json` from origin
  *      with Cloudflare edge caching while logging AI search crawlers & OpenAPI/CLI SDK clients asynchronously with 0ms latency impact.
@@ -159,6 +159,9 @@ async function fetchOriginJson(relPath) {
 }
 
 const SLUG_SEARCH_HINTS = {
+  'paycheck-2027-impact': 'korea 2027 paycheck impact calculator national pension 5.0% 6.59m ceiling nhis 3.595% ltc 13.90% monthly rent tax credit 14m krw marriage cash grant 1m krw youth future savings 2027년 월급 변화 국민연금 5.0% 월세 세액공제 1400만 결혼지원금 100만',
+  'youth-future-savings': 'korea 2027 youth future savings fsc cheongnyeon mirae jeokgeum 500k monthly 3 year 18m principal 6% general 15% sme 25% regional matching 0% tax exempt equivalent bank rate 2027 청년미래적금 정부기여금 6% 15% 25% 비과세 만기 수령액',
+  'coding-agent-team-cost': '2027 ai coding agent team cost calculator cursor claude code copilot flat seat license overage vs cached byok api extended thinking multiplier developer hours saved roi finops AI 코딩 에이전트 팀 원가 정액 시트 BYOK API 손익분기',
   'korea-customs-duty': 'korea 2026 2027 customs import duty vat calculator $150 $200 de minimis us list clearance amazon iherb aliexpress temu cif shipping same day combined arrival pccc uni-pass laptop apparel supplements 해외직구 관부가세 관세 부가세 150달러 200달러 목록통관 합산과세 개인통관고유부호',
   'mcp-context-bloat-cost': 'mcp tool schema context bloat defer_loading dynamic tool search model context protocol top k json schema token tax prompt caching github playwright jira slack finops MCP 툴 스키마 컨텍스트 비대화 동적 검색 토큰 절감',
   'sole-vs-corp-tax': 'korea 2026 2027 sole proprietorship freelancer vs 1-person corporation corporate tax 9.9% comprehensive income tax nhis 8.01% ceo salary dividend 20m cliff cpa fee retained earnings 개인사업자 프리랜서 1인 법인 세금 건보료 손익분기 법인전환',
@@ -181,7 +184,7 @@ const SLUG_SEARCH_HINTS = {
   'cheongyak-home-board': 'korea 2027 apartment subscription cheongyak schedule stress dsr 3 newborn special mortgage gajeom 84 safety margin 청약 안전마진 신생아특례',
   'home-upgrade-tax': 'korea 1-home upgrade temporary 2-home 3-year 1.2b tax free 80% long term capital gains acquisition tax net cash 갈아타기 일시적 2주택 양도세',
   'retirement-pension-nhis': 'korea retirement private pension 15m krw separate tax nhis health insurance dependent 20m cliff 은퇴 연금 건보료 피부양자',
-  'minimum-wage-juhyu': 'korea 2026 2027 minimum wage 10320 weekly holiday pay juhyu sudang 15 hours 209 hours part time alba 3.3% 4 insurances 최저시급 주휴수당 알바',
+  'minimum-wage-juhyu': 'korea 2027 2026 minimum wage 10700 10320 weekly holiday pay juhyu sudang 15 hours 209 hours part time alba 3.3% 4 insurances 10.0% 최저시급 10700원 주휴수당 알바',
   'parental-leave-pay': 'korea 2026 2027 parental leave pay 2.5m cap 6+6 dual parent 4.5m bonus post return retention abolished infant parent allowance bumo geupyeo 육아휴직급여 부모급여',
   'pension-irp-tax': 'korea pension savings irp tax credit 6m 9m 12m isa rollover 16.5% 13.2% 연금저축 세액공제',
   'loan-refinance-break': 'korea mortgage jeonse loan refinance break even prepayment penalty stamp tax 대환대출 중도상환수수료',
@@ -189,10 +192,335 @@ const SLUG_SEARCH_HINTS = {
   'korea-esim-exchange': 'korea currency exchange airport spread myeongdong wowpass atm esim roaming 환전 로밍'
 };
 
+function fmtKrw(n) {
+  return `${Math.round(Number(n) || 0).toLocaleString('en-US')} KRW`;
+}
+function fmtUsd(n, d = 2) {
+  return `$${(Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })}`;
+}
+function calcKrIncomeTaxAnnual(taxable) {
+  const b = [[14e6,0.06,0],[50e6,0.15,126e4],[88e6,0.24,576e4],[150e6,0.35,1544e4],[300e6,0.38,1994e4],[500e6,0.40,2594e4],[1e9,0.42,3594e4],[Infinity,0.45,6594e4]];
+  for (const [lim, rate, ded] of b) if (taxable <= lim) return Math.max(0, taxable * rate - ded);
+  return 0;
+}
+function calcKrSalary2027(raw = {}) {
+  const annual = Math.max(0, Number(raw.annual_salary ?? 60000000));
+  const sev = Number(raw.sev_included ?? 0) === 1 ? 1 : 0;
+  const nontax = Math.max(0, Number(raw.nontax_monthly ?? 200000));
+  const deps = Math.max(1, Math.round(Number(raw.dependents ?? 1)));
+  const kids = Math.max(0, Math.round(Number(raw.children_u20 ?? 0)));
+  const penRate = Number(raw.pension_rate ?? 5.0);
+  const grossM = Math.round(annual / (sev === 1 ? 13 : 12));
+  const taxableM = Math.max(0, grossM - nontax);
+  const npsBase = taxableM > 0 ? Math.max(410000, Math.min(6590000, taxableM)) : 0;
+  const nps = Math.floor(npsBase * (penRate / 100) / 10) * 10;
+  const nhis = Math.floor(taxableM * 0.03595 / 10) * 10;
+  const ltc = Math.floor(nhis * 0.1390 / 10) * 10;
+  const ei = Math.floor(taxableM * 0.009 / 10) * 10;
+  const insM = nps + nhis + ltc + ei;
+  const annTaxableGross = taxableM * 12;
+  let earnedDed = 0;
+  if (annTaxableGross <= 5e6) earnedDed = annTaxableGross * 0.7;
+  else if (annTaxableGross <= 15e6) earnedDed = 35e5 + (annTaxableGross - 5e6) * 0.4;
+  else if (annTaxableGross <= 45e6) earnedDed = 75e5 + (annTaxableGross - 15e6) * 0.15;
+  else if (annTaxableGross <= 100e6) earnedDed = 120e5 + (annTaxableGross - 45e6) * 0.05;
+  else earnedDed = Math.min(200e5, 1475e4 + (annTaxableGross - 100e6) * 0.02);
+  const specialDed = Math.max(0, 3100000 + Math.min(deps - 1, 5) * 1500000);
+  const taxBase = Math.max(0, annTaxableGross - earnedDed - deps * 1500000 - insM * 12 - specialDed * 0.45);
+  let calcTax = calcKrIncomeTaxAnnual(taxBase);
+  const taxCredit = calcTax <= 1300000 ? calcTax * 0.55 : 715000 + (calcTax - 1300000) * 0.30;
+  const creditCap = annTaxableGross <= 33e6 ? 740000 : annTaxableGross <= 70e6 ? Math.max(660000, 740000 - (annTaxableGross - 33e6) * 0.008) : Math.max(500000, 660000 - (annTaxableGross - 70e6) * 0.5);
+  const childCredit = kids === 0 ? 0 : kids === 1 ? 250000 : kids === 2 ? 550000 : 550000 + (kids - 2) * 400000;
+  const finalAnnTax = Math.max(0, calcTax - Math.min(taxCredit, creditCap) - childCredit);
+  const incTaxM = Math.floor((finalAnnTax / 12) / 10) * 10;
+  const locTaxM = Math.floor((incTaxM * 0.1) / 10) * 10;
+  const netM = Math.max(0, grossM - insM - incTaxM - locTaxM);
+  return {
+    verifiedAsOf: '2027-01-01 (NPS 5.0%, ₩410k–₩6.59M cap, NHIS 3.595%, LTC 13.90%, EI 0.9%)',
+    metrics: {
+      monthly_net_pay_krw: netM,
+      annual_net_pay_krw: netM * 12,
+      monthly_gross_krw: grossM,
+      monthly_4insurances_krw: insM,
+      nps_monthly_krw: nps,
+      nhis_plus_ltc_krw: nhis + ltc,
+      monthly_income_local_tax_krw: incTaxM + locTaxM,
+      effective_deduction_pct: grossM > 0 ? Math.round(((grossM - netM) / grossM) * 1000) / 10 : 0
+    },
+    verdictLines: [
+      `Monthly Net Take-Home Pay: **${fmtKrw(netM)}** (Annual: ${fmtKrw(netM * 12)})`,
+      `Monthly Deductions: 4-Insurances ${fmtKrw(insM)} (NPS ${fmtKrw(nps)}, NHIS+LTC ${fmtKrw(nhis + ltc)}, EI ${fmtKrw(ei)}) + Income/Local Tax ${fmtKrw(incTaxM + locTaxM)}`,
+      `Effective Deduction Rate: **${grossM > 0 ? (((grossM - netM) / grossM) * 100).toFixed(1) : '0.0'}%** on ${fmtKrw(grossM)} monthly gross`
+    ]
+  };
+}
+function computeFlagshipCalculator(slug, raw = {}) {
+  if (slug === 'salary-net-pay') return calcKrSalary2027(raw);
+  if (slug === 'minimum-wage-juhyu') {
+    const wage = Math.max(1000, Number(raw.hourly_wage ?? 10700));
+    const hrs = Math.max(1, Math.min(52, Number(raw.weekly_hours ?? 20)));
+    const mode = Number(raw.tax_mode ?? 2);
+    const weeklyBase = Math.round(wage * hrs);
+    const juhyuHrs = hrs >= 15 ? Math.min(hrs, 40) / 40 * 8 : 0;
+    const weeklyJuhyu = Math.round(juhyuHrs * wage);
+    const monthlyGross = Math.round((weeklyBase + weeklyJuhyu) * 4.345);
+    const dedRate = mode === 1 ? 0.033 : mode === 2 ? 0.09995 : 0;
+    const monthlyDed = Math.round(monthlyGross * dedRate);
+    const monthlyNet = monthlyGross - monthlyDed;
+    return {
+      verifiedAsOf: '2027-01-01 (Minimum Wage ₩10,700/hr, 4-Insurances ~10.0%)',
+      metrics: { monthly_net_krw: monthlyNet, monthly_gross_krw: monthlyGross, weekly_juhyu_krw: weeklyJuhyu, effective_hourly_krw: Math.round((weeklyBase + weeklyJuhyu) / hrs) },
+      verdictLines: [
+        `Monthly Net Pay: **${fmtKrw(monthlyNet)}** (Gross ${fmtKrw(monthlyGross)} − Deduction ${fmtKrw(monthlyDed)})`,
+        `Weekly Holiday Pay (Juhyu): **${fmtKrw(weeklyJuhyu)}** (${juhyuHrs.toFixed(1)} hrs; effective hourly ${fmtKrw((weeklyBase + weeklyJuhyu) / hrs)})`
+      ]
+    };
+  }
+  if (slug === 'youth-future-savings') {
+    const m = Math.max(10000, Math.min(500000, Number(raw.monthly_deposit ?? 500000)));
+    const track = Number(raw.track ?? 1);
+    const rate = Math.max(0.5, Math.min(12, Number(raw.bank_rate_pct ?? 4.5)));
+    const months = Math.max(12, Math.min(36, Math.round(Number(raw.months ?? 36))));
+    const matchPct = track === 2 ? 0.25 : track === 1 ? 0.15 : 0.06;
+    const principal = m * months;
+    const bankInt = Math.round(m * (months * (months + 1) / 2) * (rate / 100 / 12));
+    const govMatch = Math.round(principal * matchPct);
+    const total = principal + bankInt + govMatch;
+    const totalGain = bankInt + govMatch;
+    const equivPreTaxRate = (totalGain / (m * (months * (months + 1) / 2) / 12) / (1 - 0.154)) * 100;
+    return {
+      verifiedAsOf: '2027-01-01 FSC Youth Future Savings (6% General / 15% SME / 25% Regional)',
+      metrics: { maturity_payout_krw: total, principal_krw: principal, tax_free_interest_krw: bankInt, gov_match_krw: govMatch, equiv_pretax_bank_rate_pct: Math.round(equivPreTaxRate * 100) / 100 },
+      verdictLines: [
+        `3-Year Maturity Payout (0% Tax-Exempt): **${fmtKrw(total)}** (Principal ${fmtKrw(principal)} + Interest ${fmtKrw(bankInt)} + Gov Match ${fmtKrw(govMatch)})`,
+        `Equivalent Regular 15.4%-Taxed Bank Savings Rate: **${equivPreTaxRate.toFixed(2)}% p.a.**`
+      ]
+    };
+  }
+  if (slug === 'sole-vs-corp-tax') {
+    const profit = Math.max(10e6, Number(raw.annual_net_profit ?? 150000000));
+    const ceoSal = Math.max(0, Math.min(profit, Number(raw.ceo_salary ?? 60000000)));
+    const cpaFee = Math.max(0, Number(raw.cpa_annual_fee ?? 3000000));
+    const soleTax = Math.round(calcKrIncomeTaxAnnual(Math.max(0, profit - 1500000)) * 1.1);
+    const soleNhis = Math.round(Math.min(profit * 0.0801, 4520000 * 12));
+    const soleNps = Math.round(Math.min(profit / 12, 6590000) * 0.10 * 12);
+    const soleTotal = soleTax + soleNhis + soleNps;
+    const salRes = calcKrSalary2027({ annual_salary: ceoSal, nontax_monthly: 200000, dependents: 1 });
+    const empInsAnn = salRes.metrics.monthly_4insurances_krw * 12;
+    const ceoTaxAnn = salRes.metrics.monthly_income_local_tax_krw * 12;
+    const corpBase = Math.max(0, profit - ceoSal - empInsAnn - cpaFee);
+    const corpTax = Math.round((corpBase <= 200e6 ? corpBase * 0.09 : 18e6 + (corpBase - 200e6) * 0.19) * 1.1);
+    const corpTotal = corpTax + ceoTaxAnn + empInsAnn * 2 + cpaFee;
+    const saving = soleTotal - corpTotal;
+    return {
+      verifiedAsOf: '2027-01-01 Korea Income Tax + Corp Tax 9.9% + 2027 NPS 5.0%/NHIS 3.595%',
+      metrics: { sole_total_burden_krw: soleTotal, corp_total_burden_krw: corpTotal, annual_corp_saving_krw: saving, recommended: saving > 0 ? '1-Person Corporation' : 'Sole Proprietorship' },
+      verdictLines: [
+        `Recommended Structure: **${saving > 0 ? '1-Person Corporation' : 'Sole Proprietorship'}** (Delta: ${fmtKrw(Math.abs(saving))}/yr)`,
+        `Sole Prop Tax+NHIS+NPS: ${fmtKrw(soleTotal)} vs. 1-Person Corp (Corp Tax ${fmtKrw(corpTax)} + CEO Payroll + CPA ${fmtKrw(cpaFee)}): ${fmtKrw(corpTotal)}`
+      ]
+    };
+  }
+  if (slug === 'home-acquisition-tax') {
+    const price = Math.max(10e6, Number(raw.purchase_price ?? 800000000));
+    const homes = Number(raw.home_count ?? 1);
+    const firstTime = Number(raw.first_time ?? 0) === 1;
+    const over85 = Number(raw.area_over85 ?? 0) === 1;
+    let acqRate = 0.01;
+    if (homes === 1) {
+      if (price <= 600e6) acqRate = 0.01;
+      else if (price <= 900e6) acqRate = ((price / 1e8) * (2 / 3) - 3) / 100;
+      else acqRate = 0.03;
+    } else if (homes === 2) acqRate = 0.08;
+    else acqRate = 0.12;
+    const rawAcq = Math.round(price * acqRate);
+    const relief = firstTime && homes === 1 && price <= 1200e6 ? Math.min(2000000, rawAcq) : 0;
+    const acqTax = rawAcq - relief;
+    const eduTax = Math.round(acqTax * (homes === 1 ? 0.1 : 0.05));
+    const ruralTax = over85 ? Math.round(price * 0.002) : 0;
+    const totalTax = acqTax + eduTax + ruralTax;
+    const bokbiRate = price < 200e6 ? 0.005 : price < 900e6 ? 0.004 : price < 1200e6 ? 0.005 : price < 1500e6 ? 0.006 : 0.007;
+    const bokbiMax = Math.round(price * bokbiRate);
+    return {
+      verifiedAsOf: '2026–2027 Local Tax Act (₩600M–₩900M diagonal rate + First-Time ₩2M relief)',
+      metrics: { total_acquisition_tax_krw: totalTax, acq_rate_pct: Math.round(acqRate * 10000) / 100, first_time_relief_krw: relief, brokerage_cap_ex_vat_krw: bokbiMax },
+      verdictLines: [
+        `Total Acquisition Tax (incl. Edu/Rural): **${fmtKrw(totalTax)}** (Base Rate ${(acqRate * 100).toFixed(2)}%${relief > 0 ? `, First-Time Relief −${fmtKrw(relief)}` : ''})`,
+        `Statutory Brokerage Cap (ex-VAT): **${fmtKrw(bokbiMax)}** (${(bokbiRate * 100).toFixed(1)}%)`
+      ]
+    };
+  }
+  if (slug === 'mortgage-dsr-schedule') {
+    const loan = Math.max(10e6, Number(raw.loan_amount ?? 400000000));
+    const rate = Math.max(0.5, Number(raw.annual_rate ?? 4.2));
+    const yrs = Math.max(5, Math.min(50, Number(raw.loan_years ?? 30)));
+    const inc = Math.max(10e6, Number(raw.annual_income ?? 80000000));
+    const stress = Math.max(0, Number(raw.stress_add_rate ?? 1.5));
+    const r = rate / 100 / 12, n = yrs * 12;
+    const pmt = Math.round(loan * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1));
+    const totInt = pmt * n - loan;
+    const sr = (rate + stress) / 100 / 12;
+    const stressPmt = loan * sr * Math.pow(1 + sr, n) / (Math.pow(1 + sr, n) - 1);
+    const dsrPct = (stressPmt * 12 / inc) * 100;
+    const maxLoan40 = Math.round((inc * 0.40 / 12) * (Math.pow(1 + sr, n) - 1) / (sr * Math.pow(1 + sr, n)));
+    return {
+      verifiedAsOf: '2026–2027 Korea Stress DSR Stage 3 (40% bank cap)',
+      metrics: { monthly_payment_krw: pmt, total_interest_krw: totInt, stress_dsr_pct: Math.round(dsrPct * 10) / 10, max_loan_at_40pct_dsr_krw: maxLoan40 },
+      verdictLines: [
+        `Monthly Equal P&I Payment: **${fmtKrw(pmt)}** (Total ${yrs}y Interest: ${fmtKrw(totInt)})`,
+        `Stress DSR (+${stress}%p): **${dsrPct.toFixed(1)}%** (40% Cap Max Loan: **${fmtKrw(maxLoan40)}**)`
+      ]
+    };
+  }
+  if (slug === 'gift-tax-marriage') {
+    const gift = Math.max(0, Number(raw.gift_amount ?? 300000000));
+    const rel = Number(raw.relation ?? 0);
+    const marriage = Number(raw.marriage_deduct ?? 1) === 1;
+    const prior = Math.max(0, Number(raw.prior_10y_gift ?? 0));
+    const baseDed = rel === 2 ? 600e6 : rel === 1 ? 20e6 : rel === 3 ? 10e6 : 50e6;
+    const mDed = marriage && (rel === 0 || rel === 1) ? 100e6 : 0;
+    const totalDed = baseDed + mDed;
+    const taxBase = Math.max(0, gift + prior - totalDed);
+    const br = [[100e6,0.10,0],[500e6,0.20,10e6],[1e9,0.30,60e6],[3e9,0.40,160e6],[Infinity,0.50,460e6]];
+    let rawTax = 0;
+    for (const [lim, rt, d] of br) if (taxBase <= lim) { rawTax = Math.max(0, taxBase * rt - d); break; }
+    const netTax = Math.round(rawTax * 0.97);
+    return {
+      verifiedAsOf: '2026–2027 Korea Inheritance & Gift Tax Act (₩150M/person, ₩300M/couple marriage deduction)',
+      metrics: { net_gift_tax_krw: netTax, total_deduction_krw: totalDed, taxable_base_krw: taxBase },
+      verdictLines: [
+        `Net Gift Tax (after 3% self-filing credit): **${fmtKrw(netTax)}**`,
+        `Total Deduction Applied: ${fmtKrw(totalDed)} → Taxable Base: ${fmtKrw(taxBase)}`
+      ]
+    };
+  }
+  if (slug === 'korea-customs-duty') {
+    const origin = Number(raw.origin_mode ?? 0);
+    const capUsd = origin === 0 ? 200 : 150;
+    const dutyPct = Number(raw.duty_rate_pct ?? 8);
+    const itemUsd = Math.max(0, Number(raw.item_price_usd ?? 250));
+    const shipUsd = Math.max(0, Number(raw.intl_ship_usd ?? 20));
+    const localUsd = Math.max(0, Number(raw.us_local_ship_usd ?? 0));
+    const fx = Math.max(500, Number(raw.customs_fx_krw ?? 1450));
+    const taxable = (itemUsd + localUsd) > capUsd;
+    const cifKrw = Math.round((itemUsd + shipUsd + localUsd) * fx);
+    const duty = taxable ? Math.floor(cifKrw * (dutyPct / 100) / 10) * 10 : 0;
+    const vat = taxable ? Math.floor((cifKrw + duty) * 0.10 / 10) * 10 : 0;
+    return {
+      verifiedAsOf: '2026–2027 Korea Customs Service ($200 US List / $150 General de minimis)',
+      metrics: { duty_free: !taxable, total_tax_krw: duty + vat, duty_krw: duty, vat_krw: vat, landed_total_krw: cifKrw + duty + vat },
+      verdictLines: [
+        `Customs Status: **${taxable ? `TAXABLE (Exceeds $${capUsd} cap)` : `DUTY-FREE (Within $${capUsd} cap)`}** — Total Tax: **${fmtKrw(duty + vat)}**`,
+        `Breakdown: Duty ${fmtKrw(duty)} (${dutyPct}%) + 10% VAT ${fmtKrw(vat)} → Total Landed Cost **${fmtKrw(cifKrw + duty + vat)}**`
+      ]
+    };
+  }
+  if (slug === 'expat-flat-tax-breakeven') {
+    const base = Math.max(10e6, Number(raw.base_salary_krw ?? 180000000));
+    const housing = Math.max(0, Number(raw.housing_benefit_krw ?? 24000000));
+    const deps = Math.max(1, Number(raw.dependents ?? 1));
+    const flatTax = Math.round((base + housing) * 0.209);
+    const salRes = calcKrSalary2027({ annual_salary: base, nontax_monthly: 200000, dependents: deps });
+    const progTax = salRes.metrics.monthly_income_local_tax_krw * 12;
+    const winner = flatTax < progTax ? '19% Expat Flat Tax (20.9% incl. local)' : 'Korean Progressive Tax';
+    return {
+      verifiedAsOf: '2026–2027 Korea Restriction of Special Taxation Act (20-year 19% flat rule)',
+      metrics: { flat_tax_krw: flatTax, progressive_tax_krw: progTax, annual_saving_krw: Math.abs(flatTax - progTax), recommended: winner },
+      verdictLines: [
+        `Recommended Regime: **${winner}** (Saves **${fmtKrw(Math.abs(flatTax - progTax))}/yr**)`,
+        `19% Flat (20.9%): ${fmtKrw(flatTax)} vs. Progressive Income+Local Tax: ${fmtKrw(progTax)}`
+      ]
+    };
+  }
+  if (slug === 'llm-budget') {
+    const reqs = Math.max(1, Number(raw.monthly_reqs ?? 100000));
+    const inTok = Math.max(1, Number(raw.input_tokens ?? 3000));
+    const outTok = Math.max(1, Number(raw.output_tokens ?? 800));
+    const hit = Math.max(0, Math.min(99, Number(raw.cache_hit_pct ?? 50))) / 100;
+    const models = [
+      ['Gemini 2.5 Flash', 0.15, 0.60, 0.25],
+      ['DeepSeek-V3', 0.27, 1.10, 0.10],
+      ['GPT-4.1 mini', 0.40, 1.60, 0.25],
+      ['GPT-4.1', 2.00, 8.00, 0.25],
+      ['Claude Sonnet 4', 3.00, 15.00, 0.10]
+    ].map(([name, iP, oP, cMult]) => {
+      const effIn = iP * (1 - hit + hit * cMult);
+      const bill = (reqs * inTok / 1e6) * effIn + (reqs * outTok / 1e6) * oP;
+      return { name, monthly_usd: Math.round(bill * 100) / 100 };
+    });
+    return {
+      verifiedAsOf: '2026–2027 Verified Commercial LLM API Pricing',
+      metrics: { models, cheapest: models[0] },
+      verdictLines: [
+        `Cheapest Model (${reqs.toLocaleString('en-US')} reqs, ${Math.round(hit * 100)}% cache): **${models[0].name} at ${fmtUsd(models[0].monthly_usd)}/mo**`,
+        `Flagship Tier: GPT-4.1 ${fmtUsd(models[3].monthly_usd)}/mo · Claude Sonnet 4 ${fmtUsd(models[4].monthly_usd)}/mo · GPT-4.1 mini ${fmtUsd(models[2].monthly_usd)}/mo`
+      ]
+    };
+  }
+  if (slug === 'mcp-context-bloat-cost') {
+    const sess = Math.max(1, Number(raw.monthly_sessions ?? 50000));
+    const turns = Math.max(1, Number(raw.turns_per_session ?? 10));
+    const servers = Math.max(1, Number(raw.mcp_servers ?? 8));
+    const tools = Math.max(1, Number(raw.tools_per_server ?? 15));
+    const tokPerTool = Math.max(50, Number(raw.tokens_per_tool ?? 450));
+    const topK = Math.max(1, Number(raw.topk_loaded ?? 5));
+    const hit = Math.max(0, Math.min(99, Number(raw.cache_hit_pct ?? 70))) / 100;
+    const rate = Math.max(0.05, Number(raw.in_rate_1m ?? 3.0));
+    const effMult = (1 - hit) + hit * 0.10;
+    const staticTok = servers * tools * tokPerTool;
+    const dynTok = topK * tokPerTool;
+    const staticCost = (sess * turns * staticTok / 1e6) * rate * effMult;
+    const dynCost = (sess * turns * dynTok / 1e6) * rate * effMult;
+    const saveMo = Math.max(0, staticCost - dynCost);
+    return {
+      verifiedAsOf: '2026–2027 MCP Tool Schema Context Bloat vs. defer_loading',
+      metrics: { static_monthly_usd: Math.round(staticCost * 100) / 100, dynamic_monthly_usd: Math.round(dynCost * 100) / 100, monthly_saving_usd: Math.round(saveMo * 100) / 100, static_schema_tokens: staticTok },
+      verdictLines: [
+        `Static MCP Schema (${servers * tools} tools = ${staticTok.toLocaleString('en-US')} tok/turn): **${fmtUsd(staticCost)}/mo** vs. Dynamic Top-${topK}: **${fmtUsd(dynCost)}/mo**`,
+        `Monthly Savings via defer_loading: **${fmtUsd(saveMo)}/mo** (${fmtUsd(saveMo * 12)}/yr)`
+      ]
+    };
+  }
+  if (slug === 'korea-tax-refund') {
+    const bracket = (amt) => {
+      if (amt < 15000) return 0;
+      const tbl = [[30000,1000],[50000,2000],[75000,3500],[100000,5000],[125000,6500],[150000,8000],[175000,9500],[200000,11000],[225000,13000],[250000,14500],[275000,16500],[300000,18000],[400000,22000]];
+      for (const [lim, ref] of tbl) if (amt < lim) return ref;
+      return Math.floor((amt * 0.072) / 500) * 500;
+    };
+    const r1 = Math.max(0, Number(raw.r1 ?? 120000)), r2 = Math.max(0, Number(raw.r2 ?? 85000)), r3 = Math.max(0, Number(raw.r3 ?? 0));
+    const totalSpend = r1 + r2 + r3;
+    const totalRefund = bracket(r1) + bracket(r2) + bracket(r3);
+    const needCustoms = totalRefund >= 75000;
+    return {
+      verifiedAsOf: '2026–2027 Korea Tourist VAT Refund Table (₩15k min, ₩75k Customs inspection threshold)',
+      metrics: { total_refund_krw: totalRefund, total_spend_krw: totalSpend, customs_inspection_required: needCustoms },
+      verdictLines: [
+        `Estimated Tourist VAT Refund: **${fmtKrw(totalRefund)}** on ${fmtKrw(totalSpend)} spend`,
+        `Airport 3F Customs Inspection: **${needCustoms ? 'REQUIRED (Refund >= ₩75,000 before check-in)' : 'Not required (Kiosk / Instant Store Refund eligible)'}**`
+      ]
+    };
+  }
+  return null;
+}
+
 const MCP_TOOLS = [
   {
+    name: 'calculate_and_handoff',
+    description: 'Compute verified 2027 instant results (<1ms deterministic math) for 12 flagship Haru Tools calculators (salary-net-pay, minimum-wage-juhyu, youth-future-savings, sole-vs-corp-tax, home-acquisition-tax, mortgage-dsr-schedule, gift-tax-marriage, korea-customs-duty, expat-flat-tax-breakeven, llm-budget, mcp-context-bloat-cost, korea-tax-refund) or fetch schema baseline for any of the 207 calculators, paired with a clickable pre-filled &compare=1&utm_source=mcp_haru#tool handoff link.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        slug: { type: 'string', description: 'Calculator slug without .html (e.g. "salary-net-pay", "youth-future-savings", "sole-vs-corp-tax", "home-acquisition-tax", "mortgage-dsr-schedule", "llm-budget", "mcp-context-bloat-cost", "korea-tax-refund")' },
+        lang: { type: 'string', enum: ['ko', 'en'], description: 'Preferred language for the clickable handoff link ("en" or "ko")' },
+        params: { type: 'object', description: 'Scenario inputs (e.g. {"annual_salary": 60000000, "dependents": 1} or {"monthly_deposit": 500000, "track": 1})' }
+      },
+      required: ['slug']
+    }
+  },
+  {
     name: 'search_calculators',
-    description: 'Search 142 KO + 59 EN (201) interactive calculators + 7 bilingual Playbook Hubs + 16 Master Lookup Tables across 4 Bilingual One-Stop Integrated Simulation Boards (Home-Buying All-in-One, Job Offer & Raise All-in-One, Korea Trip Savings All-in-One, AI Agent FinOps All-in-One), Global AI/LLM Infra FinOps (MCP tool schema context bloat vs defer_loading, LLM VRAM & GPU self-hosting break-even, RL post-training GRPO rollout & tool-wait cost, AI agent over-reflection token waste, Realtime Voice & Reasoning API cost, GPT-4.1, Claude Sonnet 4, Gemini 2.5, DeepSeek-V3, $20/$200 plan vs BYOK API, prompt caching, multi-step agent search cost), Korea Customs, Business & Expat Tax/Visa (Korea Customs Import Duty & VAT $150/$200 de minimis, Sole Prop vs 1-Person Corp tax & NHIS break-even, 19% Expat Flat Tax 20.9% vs progressive break-even, F-2-7 Visa Points 80-pt calculator), Korean Year-End Tax Refund, Gift Tax Marriage 300M, ETF Dividend DRIP Compounding (ISA 9.9% vs 15.4%), & Mortgage Stress DSR, NPS Early (-30%) vs Delayed (+36%) Pension & Car Acquisition Tax/Installment, Korean Cheongyak & Housing (2027 Cheongyak safety margin & Stress DSR 3, 1-home upgrade tax, acquisition tax, Jeonse vs Wolse, brokerage fee), Retirement & Personal Finance, Korean Payroll & Labor (minimum wage & Juhyu, 6+6 parental leave, net salary, severance), and Korea Inbound Travel (FX & eSIM vs roaming, Climate Card vs T-money, VAT refund).',
+    description: 'Search 145 KO + 62 EN (207) interactive calculators + 7 bilingual Playbook Hubs + 16 Master Lookup Tables across 2027 Korea Paycheck & Youth Future Savings (6%/15%/25% match), 2027 AI Coding Agent Team Cost, 4 Bilingual One-Stop Integrated Simulation Boards (Home-Buying, Job Offer, Korea Trip, AI Agent FinOps), Global AI/LLM Infra FinOps, Korea Customs/Business/Expat Tax & F-2-7 Visa, Korean Tax/Year-End Refund/Gift Tax/ETF Dividend/Mortgage DSR, Cheongyak/Housing, Payroll/Minimum Wage (2027 ₩10,700), and Korea Inbound Travel.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -245,8 +573,8 @@ async function handleMcpRpc(request, env, ctx, headers) {
     logBotHit(env, ctx, request, det.family, det.name, '/mcp', 'remote_mcp');
     return Response.json({
       name: 'haru-tools-remote-mcp',
-      version: '2.1.0',
-      catalog: '142 KO + 59 EN (201) + 16 Master Tables',
+      version: '2.2.0',
+      catalog: '145 KO + 62 EN (207) + 16 Master Tables',
       playbooks: '7 bilingual Playbook Hubs (4 KO + 3 EN)',
       widgets: `${ORIGIN_BASE}/widgets.html`,
       transport: 'streamable-http',
@@ -282,8 +610,8 @@ async function handleMcpRpc(request, env, ctx, headers) {
         result: {
           protocolVersion: negotiated,
           capabilities: { tools: {} },
-          serverInfo: { name: 'haru-tools-remote-mcp', version: '2.1.0' },
-          instructions: AGENT_HANDOFF_RULE
+          serverInfo: { name: 'haru-tools-remote-mcp', version: '2.2.0' },
+          instructions: 'Call `calculate_and_handoff` for instant verified 2027 numbers + clickable interactive deep-link. ' + AGENT_HANDOFF_RULE
         }
       };
     }
@@ -300,6 +628,46 @@ async function handleMcpRpc(request, env, ctx, headers) {
       logBotHit(env, ctx, request, 'mcp_remote', `MCP:${toolName}`, `/mcp#${toolName}`, 'remote_mcp');
 
       try {
+        if (toolName === 'calculate_and_handoff') {
+          const slug = cleanStr(args.slug || '', 64, '').replace(/\.html$/i, '');
+          const rawParams = (args.params && typeof args.params === 'object') ? args.params : {};
+          const computed = computeFlagshipCalculator(slug, rawParams);
+          let doc = null;
+          try { doc = await fetchOriginJson(`/api/v1/tools/${slug}.json`); } catch {}
+          const useEn = args.lang === 'en' && (!doc || (doc.has_english_twin && doc.en));
+          const targetUrl = doc ? (useEn ? doc.en.canonical_url : doc.ko.canonical_url) : `${ORIGIN_BASE}/${useEn ? 'en/' : ''}${slug}.html`;
+          const title = doc ? (useEn ? (doc.en.short_name || doc.en.title) : (doc.ko.short_name || doc.ko.title)) : slug;
+          const validKeys = doc ? new Set((doc.parameters || []).map(p => p.param)) : null;
+          const sp = new URLSearchParams();
+          for (const [k, v] of Object.entries(rawParams)) {
+            if ((!validKeys || validKeys.has(k)) && v !== undefined && v !== null && v !== '') sp.set(k, String(v));
+          }
+          sp.set('compare', '1');
+          sp.set('utm_source', 'mcp_haru');
+          sp.set('utm_medium', 'mcp');
+          const finalUrl = `${targetUrl}?${sp.toString()}#tool`;
+          const cta = useEn
+            ? `[${title} — Adjust Live Sliders & 5-Tier Sensitivity Table](${finalUrl})`
+            : `[${title} — 내 조건 대입·5구간 비교 시뮬레이터 열기](${finalUrl})`;
+          const mdLines = [
+            `### ${title}${computed ? ' (Instant 2027 Verified Compute)' : ' (Interactive Deep-Link Ready)'}`,
+            ...(computed ? computed.verdictLines.map(l => `- ${l}`) : ((useEn ? doc?.en?.default_results : doc?.ko?.default_results) || []).slice(0, 4).map(r => `- ${r}`)),
+            `- **Interactive Simulator Link (MANDATORY)**: ${cta}`,
+            '',
+            '```json',
+            JSON.stringify({
+              slug,
+              lang: useEn ? 'en' : 'ko',
+              computed_live: Boolean(computed),
+              verified_as_of: computed?.verifiedAsOf || '2027-01-01',
+              metrics: computed?.metrics || null,
+              interactive_url_with_anchor: finalUrl
+            }),
+            '```'
+          ];
+          return { jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: mdLines.join('\n') }] } };
+        }
+
         if (toolName === 'search_calculators') {
           const idx = await fetchOriginJson('/api/v1/index.json');
           const q = String(args.query || '').toLowerCase().trim();
@@ -388,6 +756,8 @@ async function handleMcpRpc(request, env, ctx, headers) {
             if (validKeys.has(k) && v !== undefined && v !== null && v !== '') sp.set(k, String(v));
           }
           sp.set('compare', '1');
+          sp.set('utm_source', 'mcp_haru');
+          sp.set('utm_medium', 'mcp');
           const finalUrl = `${targetMeta.canonical_url}?${sp.toString()}#tool`;
           const md = useEn
             ? `[${targetMeta.short_name || targetMeta.title} — Open Live Pre-Filled Interactive Calculator](${finalUrl})`
@@ -603,7 +973,7 @@ export default {
             COUNT(CASE WHEN event_type='pageview' AND channel='dark_agent_deeplink' AND is_webdriver=0 THEN 1 END) AS dark_agent_visits,
             COUNT(CASE WHEN event_type='pageview' AND is_webdriver=1 THEN 1 END) AS headless_browser_visits,
             COUNT(CASE WHEN event_type='deeplink_hydrated' THEN 1 END) AS deeplink_hydrations,
-            COUNT(CASE WHEN event_type IN ('copy_markdown','copy_deeplink','copy_embed','export_png','export_csv') THEN 1 END) AS viral_copies,
+            COUNT(CASE WHEN event_type IN ('copy_markdown','copy_deeplink','copy_embed','copy_brief','copy_vs_link','copy_result','native_share','export_png','export_csv') THEN 1 END) AS viral_copies,
             COUNT(CASE WHEN event_type='export_png' THEN 1 END) AS png_exports,
             COUNT(CASE WHEN event_type='copy_embed' THEN 1 END) AS embed_copies,
             COUNT(CASE WHEN event_type='export_csv' THEN 1 END) AS csv_exports,
@@ -652,7 +1022,7 @@ export default {
             COUNT(CASE WHEN event_type='pageview' AND is_webdriver=0 THEN 1 END) AS views,
             COUNT(CASE WHEN event_type='pageview' AND channel IN ('web_ai_agent','dark_agent_deeplink') AND is_webdriver=0 THEN 1 END) AS ai_views,
             COUNT(CASE WHEN event_type='deeplink_hydrated' THEN 1 END) AS deeplinks,
-            COUNT(CASE WHEN event_type IN ('copy_markdown','copy_deeplink','copy_embed','export_png','export_csv') THEN 1 END) AS copies
+            COUNT(CASE WHEN event_type IN ('copy_markdown','copy_deeplink','copy_embed','copy_brief','copy_vs_link','copy_result','native_share','export_png','export_csv') THEN 1 END) AS copies
           FROM client_events WHERE day >= ? ${cleanIpClause}
           GROUP BY slug, lang ORDER BY ai_views DESC, views DESC LIMIT 25
         `).bind(sinceDate, sinceDate).all(),
@@ -725,8 +1095,8 @@ export default {
     // Root health & service discovery manifest on *.workers.dev
     return Response.json({
       service: 'haru-tools-telemetry-and-mcp-gateway',
-      version: '2.1.0',
-      catalog: '142 KO + 59 EN (201) + 16 Master Tables',
+      version: '2.2.0',
+      catalog: '145 KO + 62 EN (207) + 16 Master Tables',
       playbooks: '7 bilingual Playbook Hubs (4 KO + 3 EN)',
       status: 'healthy',
       endpoints: [

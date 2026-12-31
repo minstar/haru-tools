@@ -15,16 +15,16 @@
         "canonical_url": "https://minstar.github.io/haru-tools/salary-net-pay.html",
         "url_template": "https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary={annual_salary}&sev_included={sev_included}&nontax_monthly={nontax_monthly}&dependents={dependents}&children_u20={children_u20}&pension_rate={pension_rate}&compare=1#tool",
         "query_template": "annual_salary={annual_salary}&sev_included={sev_included}&nontax_monthly={nontax_monthly}&dependents={dependents}&children_u20={children_u20}&pension_rate={pension_rate}",
-        "sample_deeplink": "https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=4.5&compare=1#tool",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=5.0&compare=1#tool",
         "default_results": [
-                    "월 예상 실수령액: 3,584,477원 (실효 공제율 13.97%)",
-                    "월 세전 급여 · 공제 합계: 세전 4,166,667원 · 공제 582,190원 (과세 3,966,667원)",
-                    "4대보험 근로자 부담 합계: 373,010원 (연금 178,500 · 건보 140,610 · 요양 18,200 · 고용 35,700원)",
-                    "근로소득세 · 지방소득세 합계: 209,180원 (소득세 190,170원 + 지방세 19,010원)",
-                    "연간 예상 실수령 총액 (12개월): 43,013,724원",
-                    "비과세 급여 월 공제 절감 효과: 월 48,180원 실수령 증가 (연 578,160원 절감)"
+                    "월 예상 실수령액: 3,564,297원 (실효 공제율 14.46%)",
+                    "월 세전 급여 · 공제 합계: 세전 4,166,667원 · 공제 602,370원 (과세 3,966,667원)",
+                    "4대보험 근로자 부담 합계: 396,450원 (연금 198,330 · 건보 142,600 · 요양 19,820 · 고용 35,700원)",
+                    "근로소득세 · 지방소득세 합계: 205,920원 (소득세 187,200원 + 지방세 18,720원)",
+                    "연간 예상 실수령 총액 (12개월): 42,771,564원",
+                    "비과세 급여 월 공제 절감 효과: 월 49,190원 실수령 증가 (연 590,280원 절감)"
                   ],
-        "citation_markdown": "[2026·2027 연봉 실수령액 계산기 · 4대보험·간이세액·비과세 식대 월급 명세서 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=4.5&compare=1#tool)"
+        "citation_markdown": "[2026·2027 연봉 실수령액 계산기 · 4대보험·간이세액·비과세 식대 월급 명세서 · 하루도구 - 내 조건 대입·비교 시뮬레이터 열기](https://minstar.github.io/haru-tools/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=5.0&compare=1#tool)"
       },
   "en": {
         "title": "Korea Net Salary & 4-Insurance Take-Home Pay Calculator · 2026–2027 Tax | Haru Tools",
@@ -34,16 +34,16 @@
         "canonical_url": "https://minstar.github.io/haru-tools/en/salary-net-pay.html",
         "url_template": "https://minstar.github.io/haru-tools/en/salary-net-pay.html?annual_salary={annual_salary}&sev_included={sev_included}&nontax_monthly={nontax_monthly}&dependents={dependents}&children_u20={children_u20}&pension_rate={pension_rate}&compare=1#tool",
         "query_template": "annual_salary={annual_salary}&sev_included={sev_included}&nontax_monthly={nontax_monthly}&dependents={dependents}&children_u20={children_u20}&pension_rate={pension_rate}",
-        "sample_deeplink": "https://minstar.github.io/haru-tools/en/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=4.5&compare=1#tool",
+        "sample_deeplink": "https://minstar.github.io/haru-tools/en/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=5.0&compare=1#tool",
         "default_results": [
-                    "Estimated Monthly Net Pay: 3,584,477 KRW (13.97% total deduction)",
-                    "Monthly Gross · Total Deductions: Gross 4,166,667 KRW · Deducted 582,190 KRW (Taxable 3,966,667 KRW)",
-                    "4 Major Insurances (Employee Share): 373,010 KRW (Pension 178,500 · NHIS 140,610 · LTC 18,200 · EI 35,700)",
-                    "Income Tax + 10% Local Income Tax: 209,180 KRW (Income 190,170 KRW + Local 19,010 KRW)",
-                    "Annual Net Take-Home (12 Months): 43,013,724 KRW",
-                    "Non-Taxable Allowance Monthly Savings: +48,180 KRW/mo take-home (+578,160 KRW/yr saved)"
+                    "Estimated Monthly Net Pay: 3,564,297 KRW (14.46% total deduction)",
+                    "Monthly Gross · Total Deductions: Gross 4,166,667 KRW · Deducted 602,370 KRW (Taxable 3,966,667 KRW)",
+                    "4 Major Insurances (Employee Share): 396,450 KRW (Pension 198,330 · NHIS 142,600 · LTC 19,820 · EI 35,700)",
+                    "Income Tax + 10% Local Income Tax: 205,920 KRW (Income 187,200 KRW + Local 18,720 KRW)",
+                    "Annual Net Take-Home (12 Months): 42,771,564 KRW",
+                    "Non-Taxable Allowance Monthly Savings: +49,190 KRW/mo take-home (+590,280 KRW/yr saved)"
                   ],
-        "citation_markdown": "[Korea Net Salary & 4-Insurance Take-Home Pay Calculator · 2026–2027 Tax | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=4.5&compare=1#tool)"
+        "citation_markdown": "[Korea Net Salary & 4-Insurance Take-Home Pay Calculator · 2026–2027 Tax | Haru Tools - Open Live Pre-Filled Interactive Calculator](https://minstar.github.io/haru-tools/en/salary-net-pay.html?annual_salary=50000000&sev_included=0&nontax_monthly=200000&dependents=1&children_u20=0&pension_rate=5.0&compare=1#tool)"
       },
   "parameters": [
             {
@@ -113,13 +113,13 @@
               "index": 5,
               "param": "pension_rate",
               "type": "number",
-              "default": "4.5",
+              "default": "5.0",
               "unit": "%",
-              "label": "국민연금 근로자 부담률 (연금개혁 궤적 조정 가능)",
+              "label": "국민연금 근로자 부담률 (2027년 5.0% · 2026년 4.75%)",
               "min": null,
               "max": null,
               "step": null,
-              "label_en": "National Pension employee rate (adjustable for pension reform trajectory)",
+              "label_en": "National Pension employee rate (2027: 5.0% · 2026: 4.75%)",
               "unit_en": "%"
             }
           ],
