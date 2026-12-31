@@ -40,27 +40,31 @@ function ConvertTo-Hashtable($obj) {
   return $h
 }
 
-$kpis = ConvertTo-Hashtable $snap.kpis
-$dailyHuman = ConvertTo-Hashtable $snap.dailyHuman
-$dailyBots  = ConvertTo-Hashtable $snap.dailyBots
-$byAgent    = ConvertTo-Hashtable $snap.byAgent
-$byBot      = ConvertTo-Hashtable $snap.byBot
-$bySurface  = ConvertTo-Hashtable $snap.bySurface
-$topTools   = ConvertTo-Hashtable $snap.topTools
-$topParams  = ConvertTo-Hashtable $snap.topParams
+$isV12 = ($snap -and ($snap.schema_version -eq "1.2"))
+$kpis       = if ($isV12) { ConvertTo-Hashtable $snap.kpis } else { @{} }
+$dailyHuman = if ($isV12) { ConvertTo-Hashtable $snap.dailyHuman } else { @{} }
+$dailyBots  = if ($isV12) { ConvertTo-Hashtable $snap.dailyBots } else { @{} }
+$byAgent    = if ($isV12) { ConvertTo-Hashtable $snap.byAgent } else { @{} }
+$byBot      = if ($isV12) { ConvertTo-Hashtable $snap.byBot } else { @{} }
+$bySurface  = if ($isV12) { ConvertTo-Hashtable $snap.bySurface } else { @{} }
+$topTools   = if ($isV12) { ConvertTo-Hashtable $snap.topTools } else { @{} }
+$topParams  = if ($isV12) { ConvertTo-Hashtable $snap.topParams } else { @{} }
 
 $kpiMap = @{
-  pv_total       = "total_human_pageviews"
-  ext_total      = "external_human_visits"
-  ai_total       = "ai_referred_human_visits"
-  dark_total     = "dark_agent_visits"
-  headless_total = "headless_browser_visits"
-  bot_total      = "total_bot_crawls"
-  bot_noscript   = "noscript_bot_crawls"
-  deep_total     = "deeplink_hydrations"
-  copy_total     = "viral_copies"
-  webmcp_total   = "webmcp_calls"
-  en_total       = "en_pageviews"
+  pv_total            = "total_human_pageviews"
+  ext_total           = "external_human_visits"
+  ai_total            = "ai_referred_human_visits"
+  dark_total          = "dark_agent_visits"
+  headless_total      = "headless_browser_visits"
+  bot_total           = "total_bot_crawls"
+  bot_noscript        = "noscript_bot_crawls"
+  deep_total          = "deeplink_hydrations"
+  copy_total          = "viral_copies"
+  webmcp_total        = "webmcp_calls"
+  en_total            = "en_pageviews"
+  ad_filled_total     = "ad_filled_views"
+  ad_viewable_total   = "ad_viewable_impressions"
+  ai_ad_viewable_total = "ai_ad_viewable_impressions"
 }
 foreach ($ak in $kpiMap.Keys) {
   $v = Get-Abacus $ak
@@ -233,8 +237,8 @@ if ($env:GH_TRAFFIC_TOKEN) {
 }
 
 $modeStr = "zero_cloudflare_abacus_rollup"
-$recentEventsOut = @($(if ($snap.recentEvents) { $snap.recentEvents } else { @() }))
-$recentBotsOut   = @($(if ($snap.recentBots) { $snap.recentBots } else { @() }))
+$recentEventsOut = @($(if ($isV12 -and $snap.recentEvents) { $snap.recentEvents } else { @() }))
+$recentBotsOut   = @($(if ($isV12 -and $snap.recentBots) { $snap.recentBots } else { @() }))
 
 # Merge live Cloudflare Worker D1 summary when statsEndpoint is configured
 $statsEp = if ($cfg.statsEndpoint) { ([string]$cfg.statsEndpoint).Trim().TrimEnd('/') } else { "" }
@@ -243,28 +247,64 @@ if ($statsEp -match '^https?://') {
     $d1 = Invoke-RestMethod -Uri "$statsEp/api/stats/summary" -TimeoutSec 10
     if ($d1 -and $d1.ok -and $d1.kpis) {
       $modeStr = "hybrid_cloudflare_d1_and_abacus"
-      foreach ($kp in $d1.kpis.PSObject.Properties) {
-        $dv = [int]$kp.Value
-        if ($dv -gt ([int]$kpis[$kp.Name])) { $kpis[$kp.Name] = $dv }
-      }
-      foreach ($dh in @($d1.dailyHuman)) {
-        if (-not $dh.day) { continue }
-        $prevD = if ($dailyHuman.ContainsKey($dh.day)) { $dailyHuman[$dh.day] } else { $null }
-        $dailyHuman[$dh.day] = [ordered]@{
-          day          = [string]$dh.day
-          human_views  = [Math]::Max([int]$dh.human_views, $(if ($prevD) { [int]$prevD.human_views } else { 0 }))
-          ai_referrals = [Math]::Max([int]$dh.ai_referrals, $(if ($prevD) { [int]$prevD.ai_referrals } else { 0 }))
-          deeplinks    = [Math]::Max([int]$dh.deeplinks, $(if ($prevD) { [int]$prevD.deeplinks } else { 0 }))
+      $hasV2Filter = ($null -ne $d1.filterVersion) -and ([string]$d1.filterVersion -match '^v2')
+      $d1Dark = [int]($d1.kpis.dark_agent_visits)
+      $abAi = [int]($kpis["ai_referred_human_visits"])
+      $isPollutedBurst = (-not $hasV2Filter) -and ($d1Dark -gt 100) -and ($abAi -lt 20)
+
+      if ($isPollutedBurst) {
+        $modeStr = "hybrid_cloudflare_d1_burst_filtered"
+        $burstKey = "Automated-DeepLink-Scanner|headless_scanner"
+        if ($d1Dark -gt ([int]$byBot[$burstKey])) { $byBot[$burstKey] = $d1Dark }
+        $d1BotsTotal = [int]($d1.kpis.total_bot_crawls) + $d1Dark
+        if ($d1BotsTotal -gt ([int]$kpis["total_bot_crawls"])) { $kpis["total_bot_crawls"] = $d1BotsTotal }
+        foreach ($adField in @("ad_filled_views","ad_viewable_impressions","ai_ad_viewable_impressions","viral_copies","webmcp_calls")) {
+          if ($d1.kpis.PSObject.Properties[$adField]) {
+            $av = [int]$d1.kpis.$adField
+            if ($av -gt ([int]$kpis[$adField])) { $kpis[$adField] = $av }
+          }
+        }
+      } else {
+        foreach ($kp in $d1.kpis.PSObject.Properties) {
+          $dv = [int]$kp.Value
+          if ($dv -gt ([int]$kpis[$kp.Name])) { $kpis[$kp.Name] = $dv }
+        }
+        foreach ($dh in @($d1.dailyHuman)) {
+          if (-not $dh.day) { continue }
+          $prevD = if ($dailyHuman.ContainsKey($dh.day)) { $dailyHuman[$dh.day] } else { $null }
+          $dailyHuman[$dh.day] = [ordered]@{
+            day          = [string]$dh.day
+            human_views  = [Math]::Max([int]$dh.human_views, $(if ($prevD) { [int]$prevD.human_views } else { 0 }))
+            ai_referrals = [Math]::Max([int]$dh.ai_referrals, $(if ($prevD) { [int]$prevD.ai_referrals } else { 0 }))
+            deeplinks    = [Math]::Max([int]$dh.deeplinks, $(if ($prevD) { [int]$prevD.deeplinks } else { 0 }))
+          }
+        }
+        foreach ($ba in @($d1.byAgent)) {
+          if (-not $ba.source_name) { continue }
+          $ak = "$($ba.source_name)|$($ba.channel)"
+          if ([int]$ba.cnt -gt ([int]$byAgent[$ak])) { $byAgent[$ak] = [int]$ba.cnt }
+        }
+        foreach ($tt in @($d1.topTools)) {
+          if (-not $tt.slug) { continue }
+          $tk = "$($tt.slug)|$($tt.lang)"
+          $prevT = if ($topTools.ContainsKey($tk)) { $topTools[$tk] } else { $null }
+          $topTools[$tk] = [ordered]@{
+            slug      = [string]$tt.slug
+            lang      = [string]$tt.lang
+            views     = [Math]::Max([int]$tt.views, $(if ($prevT) { [int]$prevT.views } else { 0 }))
+            ai_views  = [Math]::Max([int]$tt.ai_views, $(if ($prevT) { [int]$prevT.ai_views } else { 0 }))
+            deeplinks = [Math]::Max([int]$tt.deeplinks, $(if ($prevT) { [int]$prevT.deeplinks } else { 0 }))
+            copies    = [Math]::Max([int]$tt.copies, $(if ($prevT) { [int]$prevT.copies } else { 0 }))
+          }
+        }
+        if ($d1.recentEvents -and @($d1.recentEvents).Count -gt 0) {
+          $recentEventsOut = @(@($d1.recentEvents) | Select-Object -First 25)
         }
       }
+
       foreach ($db in @($d1.dailyBots)) {
         if (-not $db.day) { continue }
         if ([int]$db.bot_crawls -gt ([int]$dailyBots[$db.day])) { $dailyBots[$db.day] = [int]$db.bot_crawls }
-      }
-      foreach ($ba in @($d1.byAgent)) {
-        if (-not $ba.source_name) { continue }
-        $ak = "$($ba.source_name)|$($ba.channel)"
-        if ([int]$ba.cnt -gt ([int]$byAgent[$ak])) { $byAgent[$ak] = [int]$ba.cnt }
       }
       foreach ($bb in @($d1.byBot)) {
         if (-not $bb.bot_name) { continue }
@@ -274,22 +314,6 @@ if ($statsEp -match '^https?://') {
       foreach ($bs in @($d1.bySurface)) {
         if (-not $bs.surface_type) { continue }
         if ([int]$bs.cnt -gt ([int]$bySurface[$bs.surface_type])) { $bySurface[$bs.surface_type] = [int]$bs.cnt }
-      }
-      foreach ($tt in @($d1.topTools)) {
-        if (-not $tt.slug) { continue }
-        $tk = "$($tt.slug)|$($tt.lang)"
-        $prevT = if ($topTools.ContainsKey($tk)) { $topTools[$tk] } else { $null }
-        $topTools[$tk] = [ordered]@{
-          slug      = [string]$tt.slug
-          lang      = [string]$tt.lang
-          views     = [Math]::Max([int]$tt.views, $(if ($prevT) { [int]$prevT.views } else { 0 }))
-          ai_views  = [Math]::Max([int]$tt.ai_views, $(if ($prevT) { [int]$prevT.ai_views } else { 0 }))
-          deeplinks = [Math]::Max([int]$tt.deeplinks, $(if ($prevT) { [int]$prevT.deeplinks } else { 0 }))
-          copies    = [Math]::Max([int]$tt.copies, $(if ($prevT) { [int]$prevT.copies } else { 0 }))
-        }
-      }
-      if ($d1.recentEvents -and @($d1.recentEvents).Count -gt 0) {
-        $recentEventsOut = @(@($d1.recentEvents) | Select-Object -First 25)
       }
       if ($d1.recentBots -and @($d1.recentBots).Count -gt 0) {
         $recentBotsOut = @(@($d1.recentBots) | Select-Object -First 25)
@@ -301,7 +325,7 @@ if ($statsEp -match '^https?://') {
 }
 
 $outDoc = [ordered]@{
-  schema_version   = "1.1"
+  schema_version   = "1.2"
   mode             = $modeStr
   updatedAt        = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
   counterNamespace = $ns

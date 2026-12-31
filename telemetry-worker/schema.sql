@@ -15,12 +15,19 @@ CREATE TABLE IF NOT EXISTS client_events (
   param_count INTEGER NOT NULL DEFAULT 0,
   param_keys TEXT NOT NULL DEFAULT '',
   is_webdriver INTEGER NOT NULL DEFAULT 0,
-  country TEXT NOT NULL DEFAULT 'XX'
+  country TEXT NOT NULL DEFAULT 'XX',
+  ip_hash TEXT NOT NULL DEFAULT ''
 );
 
 CREATE INDEX IF NOT EXISTS idx_client_events_day ON client_events(day);
 CREATE INDEX IF NOT EXISTS idx_client_events_channel ON client_events(day, channel);
 CREATE INDEX IF NOT EXISTS idx_client_events_slug ON client_events(day, slug);
+CREATE INDEX IF NOT EXISTS idx_client_events_ip ON client_events(day, ip_hash);
+
+CREATE TABLE IF NOT EXISTS telemetry_meta (
+  k TEXT PRIMARY KEY,
+  v TEXT NOT NULL
+);
 
 CREATE TABLE IF NOT EXISTS bot_hits (
   id INTEGER PRIMARY KEY AUTOINCREMENT,

@@ -70,16 +70,44 @@ if($('#cards')){
  const AI_AGENTS=[['chatgpt',/chatgpt\.com|openai\.com/i],['perplexity',/perplexity\.ai/i],['claude',/claude\.ai|anthropic\.com/i],['gemini',/gemini\.google\.com/i],['copilot',/copilot\.microsoft\.com|bing\.com\/chat/i],['grok',/grok\.com|x\.ai/i],['deepseek',/deepseek\.com/i],['genspark',/genspark\.ai/i],['felo',/felo\.ai/i],['wrtn',/wrtn\.ai/i],['liner',/getliner\.com|liner\.com/i],['phind',/phind\.com/i],['you',/you\.com/i],['kagi',/kagi\.com/i]];
  const SEARCH_ENGINES=[['google',/google\./i],['bing',/bing\.com/i],['naver',/naver\.com/i],['brave',/search\.brave\.com/i],['duckduckgo',/duckduckgo\.com/i]];
  const COMMUNITIES=[['github',/github\.com/i],['reddit',/reddit\.com/i],['hackernews',/news\.ycombinator\.com/i],['velog',/velog\.io/i],['tistory',/tistory\.com/i],['brunch',/brunch\.co\.kr/i]];
- const BOT_UA=[['openai','OAI-SearchBot',/OAI-SearchBot/i],['openai','ChatGPT-User',/ChatGPT-User/i],['openai','GPTBot',/GPTBot/i],['perplexity','PerplexityBot',/PerplexityBot|Perplexity-User/i],['anthropic','ClaudeBot',/Claude-SearchBot|Claude-User|ClaudeBot|anthropic-ai/i],['google','Google-Extended',/Google-Extended|GoogleOther|Google-InspectionTool/i],['google','Google-Lighthouse',/Chrome-Lighthouse|PageSpeed|Google-PageRenderer/i],['google','Mediapartners-AdSense',/Mediapartners-Google|AdsBot-Google/i],['google','Googlebot',/Googlebot/i],['microsoft','Bingbot',/bingbot|adidxbot|BingPreview/i],['naver','Naver-Yeti',/Yeti|NaverBot/i],['apple','Applebot',/Applebot/i],['ai_search','AI-Crawler',/ExaBot|Tavily|Firecrawl|Jina|CCBot|YouBot|Phind|DuckAssistBot|Archive\.org|ia_archiver/i]];
+ const BOT_UA=[['openai','OAI-SearchBot',/OAI-SearchBot/i],['openai','ChatGPT-User',/ChatGPT-User/i],['openai','GPTBot',/GPTBot/i],['perplexity','PerplexityBot',/PerplexityBot|Perplexity-User/i],['anthropic','ClaudeBot',/Claude-SearchBot|Claude-User|ClaudeBot|anthropic-ai/i],['google','Google-Extended',/Google-Extended|GoogleOther|Google-InspectionTool|Google-Read-Aloud|Storebot-Google|FeedFetcher-Google|APIs-Google|Google-Safety/i],['google','Google-Lighthouse',/Chrome-Lighthouse|PageSpeed|Google-PageRenderer|PTST\//i],['google','Mediapartners-AdSense',/Mediapartners-Google|AdsBot-Google/i],['google','Googlebot',/Googlebot/i],['microsoft','Bingbot',/bingbot|adidxbot|BingPreview/i],['naver','Naver-Yeti',/Yeti|NaverBot/i],['apple','Applebot',/Applebot/i],['ai_search','AI-Crawler',/ExaBot|Tavily|Firecrawl|Jina|CCBot|YouBot|Phind|DuckAssistBot|Bytespider|Amazonbot|meta-externalagent|FacebookBot|AhrefsBot|SemrushBot|MJ12bot|DotBot|PetalBot|DataForSeoBot|Barkrowler|Archive\.org|ia_archiver/i],['feed','Feed-Fetcher',/Feedly|Inoreader|NewsBlur|urlscan|Prerender|Rendertron/i]];
  const sp=new URLSearchParams(location.search);
- const src=(sp.get('utm_source')||sp.get('ref')||sp.get('source')||document.referrer||'').trim();
+ const utmSource=(sp.get('utm_source')||'').trim();
+ const utmMedium=(sp.get('utm_medium')||'').trim();
+ const src=(utmSource||sp.get('ref')||sp.get('source')||document.referrer||'').trim();
  const ua=navigator.userAgent||'';
  let botMatch=null;for(const [bf,bn,rx] of BOT_UA){if(rx.test(ua)){botMatch={family:bf,name:bn};break;}}
- const isWebdriver=Boolean(botMatch)||Boolean(navigator.webdriver)||/HeadlessChrome|Playwright|Puppeteer|Selenium|Operator/i.test(ua);
+ const detectHeadless=()=>{
+   try{
+     if(Boolean(navigator.webdriver)||/HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|Operator|Cypress|Electron/i.test(ua))return true;
+     if(window.outerWidth===0 && window.outerHeight===0)return true;
+     if(!navigator.languages || navigator.languages.length===0)return true;
+     if(window.innerWidth===800 && window.innerHeight===600 && (!navigator.plugins||navigator.plugins.length===0) && !('ontouchstart' in window) && (navigator.maxTouchPoints||0)===0){
+       const c=document.createElement('canvas');
+       const gl=c.getContext('webgl')||c.getContext('experimental-webgl');
+       const ext=gl&&gl.getExtension('WEBGL_debug_renderer_info');
+       const rend=ext?String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)||''):'';
+       if(/SwiftShader|llvmpipe|Mesa OffScreen/i.test(rend))return true;
+     }
+   }catch{}
+   return false;
+ };
+ const isRapidSweep=()=>{
+   try{
+     const now=Date.now();
+     const raw=JSON.parse(sessionStorage.getItem('haru.ext_sweep')||'[]');
+     const recent=raw.filter(t=>now-t<30000);
+     recent.push(now);
+     sessionStorage.setItem('haru.ext_sweep',JSON.stringify(recent.slice(-12)));
+     return recent.length>=5;
+   }catch{return false;}
+ };
+ let isWebdriver=Boolean(botMatch)||detectHeadless();
  let agent='',channel='direct',sourceName='direct';
  for(const [n,rx] of AI_AGENTS){if(rx.test(src)){agent=n;channel='web_ai_agent';sourceName=n;break;}}
  if(botMatch){channel='wrs_crawler';sourceName=botMatch.name;}
  else if(isWebdriver){channel='browser_agent';sourceName=agent||'headless_browser';}
+ else if(/^haru_feed$/i.test(utmSource)||/^feed$/i.test(utmMedium)){channel='syndication_feed';sourceName='atom_json_feed';}
  else if(!agent){
    let sameHost=false;
    if(document.referrer){try{sameHost=(new URL(document.referrer).hostname===location.hostname);}catch{}}
@@ -87,17 +115,21 @@ if($('#cards')){
    else{
      for(const [n,rx] of SEARCH_ENGINES){if(rx.test(src)){channel='search_engine';sourceName=n;break;}}
      if(channel==='direct'){for(const [n,rx] of COMMUNITIES){if(rx.test(src)){channel='community';sourceName=n;break;}}}
-     if(channel==='direct' && !document.referrer && [...sp.keys()].filter(k=>!/^(utm_|ref$|source$|fbclid$|gclid$)/i.test(k)).length>=1){channel='dark_agent_deeplink';sourceName='dark_app_or_cli';}
+     if(channel==='direct' && !document.referrer && [...sp.keys()].filter(k=>!/^(utm_|ref$|source$|fbclid$|gclid$)/i.test(k)).length>=1){
+       if(isRapidSweep()){channel='browser_agent';sourceName='automated_scanner';isWebdriver=true;}
+       else{channel='dark_agent_deeplink';sourceName='dark_app_or_cli';}
+     }
      if(channel==='direct' && src){channel='referral';sourceName=src.replace(/^https?:\/\//,'').split('/')[0].slice(0,40);}
    }
  }
  const rawName=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'')||'index';
  const surface=rawName.startsWith('hub-')?'hub':(isEn?'en_directory':(rawName==='about'?'about':'ko_directory'));
- if(rawName!=='stats'){
-   const slugVal=isEn&&rawName==='index'?'en/index':(isEn?'en/'+rawName:rawName);
-   const pKeys=[...sp.keys()].slice(0,6).join(',');
+ const slugVal=isEn&&rawName==='index'?'en/index':(isEn?'en/'+rawName:rawName);
+ const isLocal=location.protocol==='file:'||/^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+ const sendDirBeacon=(evType,pKeysOverride)=>{
+   const pKeys=pKeysOverride!==undefined?pKeysOverride:[...sp.keys()].slice(0,6).join(',');
    const payload={
-     ts:new Date().toISOString(),event_type:botMatch?'bot_crawl':'pageview',slug:slugVal,
+     ts:new Date().toISOString(),event_type:botMatch?'bot_crawl':evType,slug:slugVal,
      surface,lang:isEn?'en':'ko',channel,source_name:sourceName,bot_family:botMatch?botMatch.family:'',tool_id:0,
      has_compare:0,param_count:[...sp.keys()].length,param_keys:pKeys,is_webdriver:isWebdriver?1:0
    };
@@ -106,7 +138,6 @@ if($('#cards')){
      prev.unshift(payload);if(prev.length>60)prev.length=60;
      localStorage.setItem('haru.telemetry_log',JSON.stringify(prev));
    }catch{}
-   const isLocal=location.protocol==='file:'||/^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
    let endpoint=(cfg.statsEndpoint||'').trim();
    if(!endpoint){try{endpoint=(localStorage.getItem('haru.stats_endpoint')||'').trim();}catch{}}
    if(endpoint && /^https?:\/\//i.test(endpoint)){
@@ -120,14 +151,22 @@ if($('#cards')){
        setTimeout(()=>{
          const safeNs=ns.replace(/[^a-zA-Z0-9_-]/g,'');
          const keys=[];
-         if(botMatch){keys.push('bot_total','bot_'+sourceName,'surf_'+surface,'d_bot_'+dayKey);}
-         else if(isWebdriver){keys.push('headless_total','bot_total','surf_'+surface,'d_bot_'+dayKey);}
-         else{
-           keys.push('pv_total','surf_'+surface,'d_pv_'+dayKey);
-           if(channel!=='internal_nav')keys.push('ext_total','src_'+sourceName);
-           if(isEn)keys.push('en_total');
-           if(['web_ai_agent','dark_agent_deeplink'].includes(channel))keys.push('ai_total','d_ai_'+dayKey);
-           if(channel==='dark_agent_deeplink')keys.push('dark_total');
+         if(evType==='pageview'){
+           if(botMatch){keys.push('bot_total','bot_'+sourceName,'surf_'+surface,'d_bot_'+dayKey);}
+           else if(isWebdriver){keys.push('headless_total','bot_total','surf_'+surface,'d_bot_'+dayKey);}
+           else{
+             keys.push('pv_total','surf_'+surface,'d_pv_'+dayKey);
+             if(channel!=='internal_nav')keys.push('ext_total','src_'+sourceName);
+             if(isEn)keys.push('en_total');
+             if(['web_ai_agent','dark_agent_deeplink'].includes(channel))keys.push('ai_total','d_ai_'+dayKey);
+             if(channel==='dark_agent_deeplink')keys.push('dark_total');
+           }
+         }else if(evType==='ad_filled'){
+           keys.push('ad_filled_total');
+           if(['web_ai_agent','dark_agent_deeplink'].includes(channel))keys.push('ai_ad_filled_total');
+         }else if(evType==='ad_viewable'){
+           keys.push('ad_viewable_total');
+           if(['web_ai_agent','dark_agent_deeplink'].includes(channel))keys.push('ai_ad_viewable_total');
          }
          for(const k of keys){
            const sk=String(k).replace(/[^a-zA-Z0-9_-]/g,'_').slice(0,60);
@@ -136,7 +175,8 @@ if($('#cards')){
        },0);
      }
    }
- }
+ };
+ if(rawName!=='stats')sendDirBeacon('pageview');
  if(cfg.gaMeasurementId && !window.__haruGaLoaded){
    window.__haruGaLoaded=true;
    const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(cfg.gaMeasurementId);document.head.appendChild(s);
@@ -146,35 +186,96 @@ if($('#cards')){
  }
  const isHub=rawName.startsWith('hub-');
  const isSpecial=rawName==='stats'||rawName==='advertise'||rawName==='about';
+ const isAdSenseCrawler=/Mediapartners-Google|AdsBot-Google/i.test(ua);
+ const allowAdSense=(!botMatch && !isWebdriver) || isAdSenseCrawler;
  let mountedBottomDirAd=false;
 
- if(cfg.adsenseClient && /^ca-pub-\d{10,20}$/.test(cfg.adsenseClient) && !isSpecial){
+ if(cfg.adsenseClient && /^ca-pub-\d{10,20}$/.test(cfg.adsenseClient) && !isSpecial && allowAdSense){
    const slots=cfg.adsenseSlots||{};
    const hasDirSlot=Boolean(slots.directoryMid||slots.hubMid||slots.hubPreFaq);
    if((cfg.adsenseAutoAds!==false || hasDirSlot) && !window.__haruAdScript && !document.querySelector('script[src*="adsbygoogle.js"]')){
      window.__haruAdScript=true;
      const ad=document.createElement('script');ad.async=true;ad.crossOrigin='anonymous';ad.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+cfg.adsenseClient;document.head.appendChild(ad);
    }
-   const mountDirSlot=(slotId,target,where,extraCls='')=>{
+   const watchDirViewable=(wrap,slotName)=>{
+     if(isAdSenseCrawler||wrap.__haruViewObs||typeof IntersectionObserver!=='function')return;
+     wrap.__haruViewObs=true;
+     let timer=null;
+     const io=new IntersectionObserver((entries)=>{
+       const e=entries[0];
+       if(e && e.isIntersecting && e.intersectionRatio>=0.5){
+         if(!timer){
+           timer=setTimeout(()=>{
+             if(!window.__haruAdViewableSent){
+               window.__haruAdViewableSent=true;
+               sendDirBeacon('ad_viewable',slotName);
+             }
+             io.disconnect();
+           },1000);
+         }
+       }else if(timer){clearTimeout(timer);timer=null;}
+     },{threshold:0.5});
+     io.observe(wrap);
+   };
+   const mountDirSlot=(slotId,target,where,extraCls='',opts={})=>{
      if(!slotId||!target)return false;
+     const lazy=Boolean(opts.lazy);
+     const slotName=opts.name||'dir_slot';
      const wrap=make('aside','',('ad-dir '+extraCls).trim());wrap.setAttribute('aria-label',isEn?'Advertisement':'광고');
      const cap=make('span',isEn?'ADVERTISEMENT':'ADVERTISEMENT · 광고','ad-dir-label');
      const ins=document.createElement('ins');ins.className='adsbygoogle';ins.style.display='block';
      ins.dataset.adClient=cfg.adsenseClient;ins.dataset.adSlot=String(slotId);ins.dataset.adFormat='auto';ins.dataset.fullWidthResponsive='true';
      wrap.append(cap,ins);
      if(typeof MutationObserver==='function'){
-       const syncSt=()=>{const st=ins.getAttribute('data-ad-status');wrap.classList.toggle('is-filled',st==='filled');wrap.classList.toggle('is-unfilled',st==='unfilled');};
+       const syncSt=()=>{
+         const st=ins.getAttribute('data-ad-status');
+         wrap.classList.toggle('is-filled',st==='filled');
+         wrap.classList.toggle('is-unfilled',st==='unfilled');
+         if(st==='filled'){
+           if(!isAdSenseCrawler && !window.__haruAdFilledSent){
+             window.__haruAdFilledSent=true;
+             sendDirBeacon('ad_filled',slotName);
+           }
+           watchDirViewable(wrap,slotName);
+         }
+       };
        new MutationObserver(syncSt).observe(ins,{attributes:true,attributeFilter:['data-ad-status']});
      }
      if(where==='before')target.before(wrap); else target.after(wrap);
-     try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch{}
+     const pushWhenReady=()=>{
+       if(ins.dataset.haruPushed==='1')return;
+       const doPush=()=>{
+         if(ins.dataset.haruPushed==='1')return;
+         if(wrap.getBoundingClientRect().width<120)return false;
+         ins.dataset.haruPushed='1';
+         try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch{}
+         return true;
+       };
+       requestAnimationFrame(()=>{
+         if(doPush())return;
+         if(typeof ResizeObserver==='function'){
+           const ro=new ResizeObserver(()=>{if(doPush())ro.disconnect();});
+           ro.observe(wrap);
+         }
+         window.addEventListener('load',()=>{doPush();},{once:true});
+       });
+     };
+     if(lazy && !isAdSenseCrawler && typeof IntersectionObserver==='function'){
+       const lio=new IntersectionObserver((entries)=>{
+         if(entries.some(e=>e.isIntersecting)){lio.disconnect();pushWhenReady();}
+       },{rootMargin:'350px 0px'});
+       lio.observe(wrap);
+     }else{
+       pushWhenReady();
+     }
      return true;
    };
    if(isHub){
-     mountDirSlot(slots.hubMid||slots.directoryMid,$('#matrix'),'before');
-     if(mountDirSlot(slots.hubPreFaq,$('#faq'),'before'))mountedBottomDirAd=true;
+     mountDirSlot(slots.hubMid||slots.directoryMid,$('#matrix'),'before','',{lazy:false,name:'hubMid'});
+     if(mountDirSlot(slots.hubPreFaq||slots.directoryMid,$('#faq'),'before','',{lazy:true,name:'hubPreFaq'}))mountedBottomDirAd=true;
    }else if($('#topics')){
-     mountDirSlot(slots.directoryMid,$('#topics'),'before','wrap');
+     mountDirSlot(slots.directoryMid,$('#topics'),'before','wrap',{lazy:false,name:'directoryMid'});
+     if(mountDirSlot(slots.directoryMid,$('footer'),'before','wrap',{lazy:true,name:'directoryBottom'}))mountedBottomDirAd=true;
    }
  }
 

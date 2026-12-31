@@ -10,14 +10,14 @@ window.HARU_SITE = {
   adsenseSlots: {
     postResult: "4346586768",
     midContent: "4346586768",
-    preRelated: "",
+    preRelated: "4346586768",
     directoryMid: "4346586768",
-    hubMid: "",
-    hubPreFaq: ""
+    hubMid: "4346586768",
+    hubPreFaq: "4346586768"
   },
   ethicalAdsPublisher: "",
   kakaoAdFitUnit: "",
-  sponsorFallback: true,
+  sponsorFallback: false,
   partnerCampaigns: {},
   gaMeasurementId: ""
 };

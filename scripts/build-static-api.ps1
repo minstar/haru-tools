@@ -152,6 +152,16 @@ function Build-UrlWithQuery([string]$Canonical, [string]$QueryStr, [bool]$AddCom
   return "${Canonical}?${q}${anchor}"
 }
 
+function Add-FeedAttribution([string]$Url) {
+  if ([string]::IsNullOrWhiteSpace($Url)) { return $Url }
+  if ($Url -match '(?i)(^|[?&])utm_source=') { return $Url }
+  $hashIdx = $Url.IndexOf('#')
+  $basePart = if ($hashIdx -ge 0) { $Url.Substring(0, $hashIdx) } else { $Url }
+  $hashPart = if ($hashIdx -ge 0) { $Url.Substring($hashIdx) } else { "" }
+  $sep = if ($basePart.Contains('?')) { '&' } else { '?' }
+  return "${basePart}${sep}utm_source=haru_feed&utm_medium=feed${hashPart}"
+}
+
 # ==============================================================================
 # 1. Generate api/v1/tools/{slug}.json and compact directory arrays
 # ==============================================================================
@@ -601,7 +611,7 @@ foreach ($s in $featuredKoSlugs) {
   $question = Clean-Text $ko.h1
   $cat = Clean-Text $ko.category
   $canUrl = "$baseUrl/$s.html"
-  $deepUrl = Build-UrlWithQuery $canUrl (Clean-Text $ko.sampleDeepLink) $true
+  $deepUrl = Add-FeedAttribution (Build-UrlWithQuery $canUrl (Clean-Text $ko.sampleDeepLink) $true)
   $apiUrl = "$baseUrl/api/v1/tools/$s.json"
   $defList = @($ko.defaultResults | ForEach-Object { Clean-Text $_ })
   $pList = (@($ko.parameters | ForEach-Object { Clean-Text $_.param }) -join ", ")
@@ -637,7 +647,7 @@ foreach ($s in $enBySlug.Keys) {
   $question = Clean-Text $en.h1
   $cat = if ($s -in $aiSlugs) { "AI FinOps" } elseif ($s -in @("expat-flat-tax-breakeven", "korea-f27-visa-points", "etf-dividend-compound", "year-end-tax-refund", "mortgage-dsr-schedule", "gift-tax-marriage", "nps-early-delayed", "car-tax-installment", "cheongyak-home-board", "home-upgrade-tax", "retirement-pension-nhis", "pension-irp-tax", "loan-refinance-break", "salary-net-pay", "severance-pay", "minimum-wage-juhyu", "parental-leave-pay", "unemployment-benefit", "annual-leave-pay", "capital-gains-check", "deposit-coverage", "home-acquisition-tax", "jeonse-vs-wolse", "seoul-home-fee", "isa-tax-compare", "loan-prepay-break", "savings-pair", "freelance-tax-reserve")) { "Living & Taxes in Korea" } else { "Korea Inbound Travel" }
   $canUrl = "$baseUrl/en/$s.html"
-  $deepUrl = Build-UrlWithQuery $canUrl (Clean-Text $en.sampleDeepLink) $true
+  $deepUrl = Add-FeedAttribution (Build-UrlWithQuery $canUrl (Clean-Text $en.sampleDeepLink) $true)
   $apiUrl = "$baseUrl/api/v1/tools/$s.json"
   $defList = @($en.defaultResults | ForEach-Object { Clean-Text $_ })
   $pList = (@($en.parameters | ForEach-Object { Clean-Text $_.param }) -join ", ")

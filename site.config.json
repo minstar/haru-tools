@@ -16,16 +16,16 @@
     "adsenseSlots":  {
                          "postResult":  "4346586768",
                          "midContent":  "4346586768",
-                         "preRelated":  "",
+                         "preRelated":  "4346586768",
                          "directoryMid":  "4346586768",
-                         "hubMid":  "",
-                         "hubPreFaq":  ""
+                         "hubMid":  "4346586768",
+                         "hubPreFaq":  "4346586768"
                      },
     "ethicalAdsPublisher":  "",
     "kakaoAdFitUnit":  "",
-    "sponsorFallback":  true,
+    "sponsorFallback":  false,
     "gaMeasurementId":  "",
-    "updatedAt":  "2026-12-30",
+    "updatedAt":  "2026-12-31",
     "partnerCampaigns":  {
 
                          }

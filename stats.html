@@ -73,7 +73,7 @@
 </style>
 <meta name="google-adsense-account" content="ca-pub-3115373189689319"></head><body>
 <a class="skip" href="#main">본문으로 이동</a>
-<header id="top"><div class="bar wrap"><a class="logo" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="11" fill="#1749cd"/><path d="M8 14h20M13 9h10" stroke="white" stroke-width="2.8" stroke-linecap="round"/><circle cx="18" cy="23" r="5.7" fill="#ffc945"/></svg>하루도구<span class="brandEn">Agent &amp; Traffic Telemetry</span></a><nav class="tools" aria-label="주요 메뉴"><a href="./">한국어 도구 (118)</a><a href="en/">EN Tools (32)</a><a href="advertise.html">미디어킷</a><a href="about.html" class="hide">소개</a></nav></div></header>
+<header id="top"><div class="bar wrap"><a class="logo" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="11" fill="#1749cd"/><path d="M8 14h20M13 9h10" stroke="white" stroke-width="2.8" stroke-linecap="round"/><circle cx="18" cy="23" r="5.7" fill="#ffc945"/></svg>하루도구<span class="brandEn">Agent &amp; Traffic Telemetry</span></a><nav class="tools" aria-label="주요 메뉴"><a href="./">한국어 도구 (135)</a><a href="en/">EN Tools (52)</a><a href="advertise.html">미디어킷</a><a href="about.html" class="hide">소개</a></nav></div></header>
 
 <main id="main" class="wrap dash">
   <div class="dash-top">
@@ -120,7 +120,7 @@
     <article class="kpi"><span>다크 에이전트(앱·CLI)</span><strong id="kDark">0</strong><small id="kDarkSub">무레퍼러 다변수 프리필 착지</small></article>
     <article class="kpi"><span>검색엔진·AI 봇 크롤링</span><strong id="kBot">0</strong><small id="kBotSub">WRS 렌더링 + 비-JS 픽셀</small></article>
     <article class="kpi"><span>프리필 딥링크 실행</span><strong id="kDeep">0</strong><small id="kDeepSub">URL-as-API 조건 자동 입력</small></article>
-    <article class="kpi"><span>고단가 영문(/en/) · 복사</span><strong id="kEn">0%</strong><small id="kCopySub">바이럴 표·링크 복사 0회</small></article>
+    <article class="kpi"><span>유효 광고 노출 (AdSense)</span><strong id="kAdView">0</strong><small id="kAdSub">채움 0 · AI유입 유효 0 · EN 0%</small></article>
   </section>
 
   <div class="grid-2">
@@ -208,7 +208,7 @@
   </div>
 </main>
 
-<footer><div class="wrap author"><span><strong>하루도구</strong> 에이전트 트래픽 리서치 대시보드</span><nav aria-label="하단 메뉴"><a href="./">전체 도구 (118)</a><a href="en/">English Hub (32)</a><a href="advertise.html">스폰서 미디어킷</a><a href="llms.txt">llms.txt</a><a href="api/v1/index.json">Static API</a><a href="about.html#privacy">개인정보·쿠키 안내</a></nav></div></footer>
+<footer><div class="wrap author"><span><strong>하루도구</strong> 에이전트 트래픽 리서치 대시보드</span><nav aria-label="하단 메뉴"><a href="./">전체 도구 (135)</a><a href="en/">English Hub (52)</a><a href="advertise.html">스폰서 미디어킷</a><a href="llms.txt">llms.txt</a><a href="api/v1/index.json">Static API</a><a href="about.html#privacy">개인정보·쿠키 안내</a></nav></div></footer>
 <div role="status" id="status" hidden></div>
 
 <script src="site-config.js"></script>
@@ -423,11 +423,14 @@ async function buildZeroCfGlobalDataset(days){
       getAbacusCount(ns,'src_google'),
       getAbacusCount(ns,'src_bing'),
       getAbacusCount(ns,'src_naver'),
-      getAbacusCount(ns,'src_github')
-    ]):Promise.resolve(new Array(25).fill(0))
+      getAbacusCount(ns,'src_github'),
+      getAbacusCount(ns,'ad_filled_total'),
+      getAbacusCount(ns,'ad_viewable_total'),
+      getAbacusCount(ns,'ai_ad_viewable_total')
+    ]):Promise.resolve(new Array(28).fill(0))
   ]);
 
-  const snap=snapRes||{};
+  const snap=(snapRes && snapRes.schema_version==='1.2')?snapRes:{};
   if(snap.githubTraffic){
     const gt=snap.githubTraffic;
     const el=$('#ghTraffic');
@@ -436,7 +439,8 @@ async function buildZeroCfGlobalDataset(days){
   const kpis=Object.assign({
     external_human_visits:0,total_human_pageviews:0,ai_referred_human_visits:0,
     dark_agent_visits:0,headless_browser_visits:0,deeplink_hydrations:0,
-    viral_copies:0,webmcp_calls:0,en_pageviews:0,total_bot_crawls:0,noscript_bot_crawls:0
+    viral_copies:0,webmcp_calls:0,en_pageviews:0,total_bot_crawls:0,noscript_bot_crawls:0,
+    ad_filled_views:0,ad_viewable_impressions:0,ai_ad_viewable_impressions:0
   }, snap.kpis||{});
 
   const dayMap={};
@@ -460,7 +464,8 @@ async function buildZeroCfGlobalDataset(days){
     abPv,abExt,abAi,abDark,abHead,abBot,abNoJs,abDeep,abCopy,abWmcp,abEn,
     dPvToday,dAiToday,dBotToday,
     bBing,bGoogle,bYeti,bOai,bPplx,
-    sChatgpt,sPplx,sGoogle,sBing,sNaver,sGithub
+    sChatgpt,sPplx,sGoogle,sBing,sNaver,sGithub,
+    abAdFill,abAdView,abAiAdView
   ]=abCore;
 
   kpis.total_human_pageviews=Math.max(kpis.total_human_pageviews,abPv);
@@ -473,6 +478,9 @@ async function buildZeroCfGlobalDataset(days){
   kpis.viral_copies=Math.max(kpis.viral_copies,abCopy);
   kpis.webmcp_calls=Math.max(kpis.webmcp_calls,abWmcp);
   kpis.en_pageviews=Math.max(kpis.en_pageviews,abEn);
+  kpis.ad_filled_views=Math.max(Number(kpis.ad_filled_views)||0,abAdFill);
+  kpis.ad_viewable_impressions=Math.max(Number(kpis.ad_viewable_impressions)||0,abAdView);
+  kpis.ai_ad_viewable_impressions=Math.max(Number(kpis.ai_ad_viewable_impressions)||0,abAiAdView);
   kpis.total_bot_crawls=Math.max(kpis.total_bot_crawls, Math.max(abBot, kpis.headless_browser_visits) + kpis.noscript_bot_crawls);
 
   if(dayMap[todayKey]){
@@ -587,14 +595,14 @@ function renderDashboard(data){
   $('#kBotSub').textContent='비-JS 픽셀 '+fmt(k.noscript_bot_crawls||0)+' · 헤드리스 '+fmt(k.headless_browser_visits);
   $('#kDeep').textContent=fmt(k.deeplink_hydrations);
   $('#kDeepSub').textContent=(pv>0?Math.round((Number(k.deeplink_hydrations)||0)/pv*100):0)+'% 조건 프리필 착지';
-  $('#kEn').textContent=enPct+'%';
-  $('#kCopySub').textContent='바이럴 표·링크 복사 '+fmt(k.viral_copies)+'회';
+  $('#kAdView').textContent=fmt(k.ad_viewable_impressions||0);
+  $('#kAdSub').textContent='채움 '+fmt(k.ad_filled_views||0)+' · AI유입 유효 '+fmt(k.ai_ad_viewable_impressions||0)+' · EN '+enPct+'%';
   $('#windowLabel').textContent='최근 '+data.windowDays+'일';
 
   const pill=$('#modePill'), mTxt=$('#modeText');
   pill.className='status-pill'+(data.mode==='live'?' live':(data.mode==='demo'?' demo':''));
   mTxt.textContent=data.mode==='live'
-    ?(data.backend==='zero-cf'?'실시간 글로벌 통계 활성 (Zero-Cloudflare · GitHub Snapshot + Abacus Live)':'실시간 커스텀 API 연결됨')
+    ?(data.backend==='zero-cf'?'실시간 글로벌 통계 활성 (스캐너 버스트 필터 · Snapshot + Abacus Live)':(data.backend==='filtered'?'실시간 글로벌 통계 (자동 스캐너 버스트 필터 활성)':'실시간 Cloudflare D1 연결됨 (v2 버스트 필터 활성)'))
     :(data.mode==='demo'?'리서치 데모 데이터 미리보기 중':'현재 브라우저 로컬 인스펙터 모드');
   $('#streamSourceLabel').textContent=data.mode==='live'?'전 세계 크롤러·방문자 실시간 집계 (30초 자동갱신)':(data.mode==='demo'?'데모 시뮬레이션 스트림':'현재 브라우저 검증 로그');
 
@@ -682,6 +690,21 @@ async function refreshData(){
       const res=await fetch(customEp.replace(/\/$/,'')+'/api/stats/summary?days='+windowDays,{headers});
       const js=await res.json();
       if(!res.ok||!js.ok)throw new Error(js.error||'HTTP '+res.status);
+      if(!js.filterVersion && Number(js.kpis?.dark_agent_visits||0)>100){
+        const cleanGlobal=await buildZeroCfGlobalDataset(windowDays);
+        if(Number(cleanGlobal.kpis?.ai_referred_human_visits||0)<20){
+          const burstCnt=Number(js.kpis.dark_agent_visits)||0;
+          cleanGlobal.kpis.total_bot_crawls=Math.max(Number(cleanGlobal.kpis.total_bot_crawls)||0, (Number(js.kpis.total_bot_crawls)||0)+burstCnt);
+          const mergedBots=[{bot_name:'Automated-DeepLink-Scanner',bot_family:'headless_scanner',cnt:burstCnt}, ...(js.byBot||[])];
+          cleanGlobal.byBot=mergedBots.sort((a,b)=>b.cnt-a.cnt).slice(0,20);
+          cleanGlobal.bySurface=js.bySurface||cleanGlobal.bySurface;
+          cleanGlobal.dailyBots=js.dailyBots||cleanGlobal.dailyBots;
+          cleanGlobal.recentBots=js.recentBots||cleanGlobal.recentBots;
+          cleanGlobal.mode='live';cleanGlobal.backend='filtered';
+          renderDashboard(cleanGlobal);
+          return;
+        }
+      }
       js.mode='live';js.backend='custom';
       renderDashboard(js);
       return;

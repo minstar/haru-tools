@@ -31,20 +31,70 @@ const BOT_PATTERNS = [
   ['anthropic', 'Claude-SearchBot', /Claude-SearchBot/i],
   ['anthropic', 'Claude-User', /Claude-User/i],
   ['anthropic', 'ClaudeBot', /ClaudeBot|anthropic-ai/i],
-  ['google', 'Google-Extended', /Google-Extended|GoogleOther|Google-InspectionTool|Google-CloudVertexBot/i],
+  ['google', 'Google-Extended', /Google-Extended|GoogleOther|Google-InspectionTool|Google-CloudVertexBot|Google-Read-Aloud|Storebot-Google|FeedFetcher-Google|APIs-Google|Google-Safety/i],
   ['google', 'Mediapartners-AdSense', /Mediapartners-Google|AdsBot-Google/i],
   ['google', 'Googlebot', /Googlebot/i],
   ['microsoft', 'Bingbot', /bingbot|adidxbot|BingPreview|IndexNow/i],
   ['naver', 'Naver-Yeti', /Yeti|NaverBot/i],
   ['apple', 'Applebot', /Applebot/i],
   ['brave', 'Brave-Crawler', /Brave/i],
-  ['meta_social', 'Social-PreviewBot', /Slackbot|Twitterbot|facebookexternalhit|Discordbot|kakaotalk-scrap|LinkedInBot|TelegramBot/i],
-  ['ai_search', 'Exa-Tavily-Jina', /ExaBot|Tavily|Firecrawl|Jina|CCBot|YouBot|Phind|DuckAssistBot|Bytespider|PetalBot|YandexBot/i],
+  ['meta_social', 'Social-PreviewBot', /Slackbot|Twitterbot|facebookexternalhit|Discordbot|kakaotalk-scrap|LinkedInBot|TelegramBot|meta-externalagent|FacebookBot/i],
+  ['ai_search', 'Exa-Tavily-Jina', /ExaBot|Tavily|Firecrawl|Jina|CCBot|YouBot|Phind|DuckAssistBot|Bytespider|PetalBot|YandexBot|Amazonbot|AhrefsBot|SemrushBot|MJ12bot|DotBot|DataForSeoBot|Barkrowler/i],
+  ['headless_scanner', 'Automated-Headless-Client', /HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|Feedly|Inoreader|urlscan|Prerender|Rendertron/i],
   ['mcp_registry', 'MCP-Registry-Scanner', /Smithery|Glama|PulseMCP|mcp-inspector|ModelContextProtocol/i],
   ['cli_sdk', 'Python-HTTP', /python-httpx|python-requests|aiohttp|urllib/i],
   ['cli_sdk', 'Node-MCP-Fetch', /node-fetch|undici|axios|haru-tools-mcp/i],
   ['cli_sdk', 'cURL-Go-CLI', /\bcurl\/|Go-http-client|Wget|PowerShell/i]
 ];
+
+const DATACENTER_ASN_RX = /Amazon|AWS|DigitalOcean|Hetzner|OVH|Linode|Akamai|Vultr|Choopa|Oracle|Alibaba|Tencent|Contabo|Leaseweb|M247|Datacamp|Scaleway|Microsoft Corporation|Google Cloud/i;
+const BURST_MAP = new Map();
+let __dbCleanPromise = null;
+
+async function shortDailyIpHash(day, ip) {
+  if (!ip) return '';
+  try {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${day}:haru-v2:${ip}`));
+    return Array.from(new Uint8Array(buf)).slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join('');
+  } catch {
+    return '';
+  }
+}
+
+async function ensureDbClean(env) {
+  if (!env.DB) return;
+  if (__dbCleanPromise) return __dbCleanPromise;
+  __dbCleanPromise = (async () => {
+    try {
+      await env.DB.prepare(`CREATE TABLE IF NOT EXISTS telemetry_meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)`).run();
+      try { await env.DB.prepare(`ALTER TABLE client_events ADD COLUMN ip_hash TEXT NOT NULL DEFAULT ''`).run(); } catch {}
+      try { await env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_client_events_ip ON client_events(day, ip_hash)`).run(); } catch {}
+      const flag = await env.DB.prepare(`SELECT v FROM telemetry_meta WHERE k = 'burst_clean_v2'`).first();
+      if (!flag || flag.v !== '1') {
+        const bursts = await env.DB.prepare(`
+          SELECT substr(ts,1,15) AS bkt, country, MIN(ts) AS min_ts, substr(MIN(ts),1,10) AS d,
+                 COUNT(CASE WHEN event_type='pageview' THEN 1 END) AS pv_cnt
+          FROM client_events
+          WHERE channel != 'internal_nav'
+          GROUP BY bkt, country
+          HAVING pv_cnt >= 20
+        `).all();
+        for (const row of (bursts.results || [])) {
+          await env.DB.prepare(
+            `INSERT INTO bot_hits (ts, day, bot_family, bot_name, path, surface_type, country) VALUES (?, ?, ?, ?, ?, ?, ?)`
+          ).bind(row.min_ts, row.d, 'headless_scanner', 'Automated-DeepLink-Scanner', `/haru-tools/burst-${row.pv_cnt}`, 'scanner_burst', row.country || 'XX').run();
+          await env.DB.prepare(
+            `DELETE FROM client_events WHERE substr(ts,1,15) = ? AND country = ? AND channel != 'internal_nav'`
+          ).bind(row.bkt, row.country).run();
+        }
+        await env.DB.prepare(`INSERT OR REPLACE INTO telemetry_meta (k, v) VALUES ('burst_clean_v2', '1')`).run();
+      }
+    } catch {
+      __dbCleanPromise = null;
+    }
+  })();
+  return __dbCleanPromise;
+}
 
 const GIF_1X1 = new Uint8Array([
   71,73,70,56,57,97,1,0,1,0,128,0,0,0,0,0,255,255,255,33,249,4,1,0,0,0,0,44,0,0,0,0,1,0,1,0,0,2,2,68,1,0,59
@@ -419,6 +469,7 @@ export default {
     // 1. Client Beacon Collector: POST /api/stats/collect
     if (url.pathname === '/api/stats/collect' && request.method === 'POST') {
       if (!env.DB) return Response.json({ ok: false, error: 'D1 DB binding missing' }, { status: 500, headers });
+      await ensureDbClean(env);
       let data = {};
       try { data = JSON.parse(await request.text()); } catch { return Response.json({ ok: false }, { status: 400, headers }); }
 
@@ -426,11 +477,11 @@ export default {
       const detectedBot = classifyBot(ua);
       const slug = cleanStr(data.slug, 80, 'index');
       const lang = data.lang === 'en' ? 'en' : 'ko';
+      const botPath = lang === 'en' ? `/en/${slug}.html` : `/${slug}.html`;
 
       // If a known Search Engine / AI Search Crawler (e.g. Googlebot WRS, Bingbot JS, Naver Yeti, PerplexityBot) executed JS,
       // record it cleanly in bot_hits so AdSense/human visit metrics stay pure while search-crawler visibility is captured!
       if (detectedBot) {
-        const botPath = lang === 'en' ? `/en/${slug}.html` : `/${slug}.html`;
         logBotHit(env, ctx, request, detectedBot.family, detectedBot.name, botPath);
         return Response.json({ ok: true, classified: 'bot_wrs', bot: detectedBot.name }, { status: 202, headers });
       }
@@ -446,12 +497,45 @@ export default {
       const paramKeys = cleanStr(data.param_keys, 120, '');
       const isWebdriver = data.is_webdriver ? 1 : 0;
       const country = cleanStr(request.cf?.country || 'XX', 4, 'XX');
+      const ipHash = await shortDailyIpHash(day, request.headers.get('CF-Connecting-IP') || '');
+      const asOrg = String(request.cf?.asOrganization || '');
+
+      if (isWebdriver && eventType === 'pageview') {
+        logBotHit(env, ctx, request, 'headless_scanner', cleanStr(sourceName, 48, 'Headless-Browser'), botPath, 'headless_wrs');
+        return Response.json({ ok: true, classified: 'headless_browser' }, { status: 202, headers });
+      }
+
+      if (ipHash && channel !== 'internal_nav') {
+        const nowMs = Date.now();
+        if (BURST_MAP.size > 2000) BURST_MAP.clear();
+        const rec = BURST_MAP.get(ipHash) || { pvs: [], darks: [], flagged: false };
+        rec.pvs = rec.pvs.filter(t => nowMs - t < 120000);
+        rec.darks = rec.darks.filter(t => nowMs - t < 120000);
+        if (eventType === 'pageview') {
+          rec.pvs.push(nowMs);
+          if (channel === 'dark_agent_deeplink') rec.darks.push(nowMs);
+        }
+        const pvs60s = rec.pvs.filter(t => nowMs - t < 60000).length;
+        const isBurst = rec.flagged || pvs60s >= 6 || rec.darks.length >= 4 || (DATACENTER_ASN_RX.test(asOrg) && rec.pvs.length >= 3);
+        if (isBurst) {
+          rec.flagged = true;
+          BURST_MAP.set(ipHash, rec);
+          if (eventType === 'pageview') {
+            logBotHit(env, ctx, request, 'headless_scanner', 'Automated-DeepLink-Scanner', botPath, 'scanner_burst');
+          }
+          ctx.waitUntil(
+            env.DB.prepare(`DELETE FROM client_events WHERE day = ? AND ip_hash = ? AND channel != 'internal_nav'`).bind(day, ipHash).run()
+          );
+          return Response.json({ ok: true, classified: 'scanner_burst' }, { status: 202, headers });
+        }
+        BURST_MAP.set(ipHash, rec);
+      }
 
       ctx.waitUntil(
         env.DB.prepare(
-          `INSERT INTO client_events (ts, day, event_type, slug, surface, lang, channel, source_name, has_compare, param_count, param_keys, is_webdriver, country)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-        ).bind(now, day, eventType, slug, surface, lang, channel, sourceName, hasCompare, paramCount, paramKeys, isWebdriver, country).run()
+          `INSERT INTO client_events (ts, day, event_type, slug, surface, lang, channel, source_name, has_compare, param_count, param_keys, is_webdriver, country, ip_hash)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        ).bind(now, day, eventType, slug, surface, lang, channel, sourceName, hasCompare, paramCount, paramKeys, isWebdriver, country, ipHash).run()
       );
       return Response.json({ ok: true }, { status: 202, headers });
     }
@@ -470,6 +554,7 @@ export default {
     // 3. Dashboard Summary API: GET /api/stats/summary?days=14
     if (url.pathname === '/api/stats/summary' && request.method === 'GET') {
       if (!env.DB) return Response.json({ ok: false, error: 'D1 DB binding missing' }, { status: 500, headers });
+      await ensureDbClean(env);
       if (env.STATS_READ_TOKEN) {
         const auth = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '').trim();
         const tokenParam = (url.searchParams.get('token') || '').trim();
@@ -480,6 +565,7 @@ export default {
 
       const days = Math.max(1, Math.min(90, Number(url.searchParams.get('days')) || 14));
       const sinceDate = new Date(Date.now() - (days - 1) * 86400000).toISOString().slice(0, 10);
+      const cleanIpClause = `AND (ip_hash = '' OR ip_hash NOT IN (SELECT ip_hash FROM client_events WHERE day >= ? AND ip_hash != '' AND event_type='pageview' AND channel!='internal_nav' GROUP BY day, ip_hash HAVING COUNT(*) >= 15))`;
 
       const [kpiRow, dailyHuman, dailyBots, byChannel, byAgent, byBot, bySurface, topTools, topParams, recentEvents, recentBots] = await Promise.all([
         env.DB.prepare(`
@@ -492,30 +578,33 @@ export default {
             COUNT(CASE WHEN event_type='deeplink_hydrated' THEN 1 END) AS deeplink_hydrations,
             COUNT(CASE WHEN event_type IN ('copy_markdown','copy_deeplink') THEN 1 END) AS viral_copies,
             COUNT(CASE WHEN event_type='webmcp_execute' THEN 1 END) AS webmcp_calls,
-            COUNT(CASE WHEN event_type='pageview' AND lang='en' AND is_webdriver=0 THEN 1 END) AS en_pageviews
-          FROM client_events WHERE day >= ?
-        `).bind(sinceDate).first(),
+            COUNT(CASE WHEN event_type='pageview' AND lang='en' AND is_webdriver=0 THEN 1 END) AS en_pageviews,
+            COUNT(CASE WHEN event_type='ad_filled' AND is_webdriver=0 THEN 1 END) AS ad_filled_views,
+            COUNT(CASE WHEN event_type='ad_viewable' AND is_webdriver=0 THEN 1 END) AS ad_viewable_impressions,
+            COUNT(CASE WHEN event_type='ad_viewable' AND channel IN ('web_ai_agent','dark_agent_deeplink','webmcp_inbrowser') AND is_webdriver=0 THEN 1 END) AS ai_ad_viewable_impressions
+          FROM client_events WHERE day >= ? ${cleanIpClause}
+        `).bind(sinceDate, sinceDate).first(),
         env.DB.prepare(`
           SELECT day,
             COUNT(CASE WHEN event_type='pageview' AND is_webdriver=0 THEN 1 END) AS human_views,
             COUNT(CASE WHEN event_type='pageview' AND channel IN ('web_ai_agent','dark_agent_deeplink') AND is_webdriver=0 THEN 1 END) AS ai_referrals,
             COUNT(CASE WHEN event_type='deeplink_hydrated' THEN 1 END) AS deeplinks
-          FROM client_events WHERE day >= ? GROUP BY day ORDER BY day ASC
-        `).bind(sinceDate).all(),
+          FROM client_events WHERE day >= ? ${cleanIpClause} GROUP BY day ORDER BY day ASC
+        `).bind(sinceDate, sinceDate).all(),
         env.DB.prepare(`
           SELECT day, COUNT(*) AS bot_crawls
           FROM bot_hits WHERE day >= ? GROUP BY day ORDER BY day ASC
         `).bind(sinceDate).all(),
         env.DB.prepare(`
           SELECT channel, COUNT(*) AS cnt
-          FROM client_events WHERE day >= ? AND event_type='pageview'
+          FROM client_events WHERE day >= ? AND event_type='pageview' ${cleanIpClause}
           GROUP BY channel ORDER BY cnt DESC
-        `).bind(sinceDate).all(),
+        `).bind(sinceDate, sinceDate).all(),
         env.DB.prepare(`
           SELECT source_name, channel, COUNT(*) AS cnt
-          FROM client_events WHERE day >= ? AND event_type='pageview' AND channel IN ('web_ai_agent','dark_agent_deeplink','browser_agent','search_engine','community')
+          FROM client_events WHERE day >= ? AND event_type='pageview' AND channel IN ('web_ai_agent','dark_agent_deeplink','browser_agent','search_engine','community','syndication_feed') ${cleanIpClause}
           GROUP BY source_name, channel ORDER BY cnt DESC LIMIT 20
-        `).bind(sinceDate).all(),
+        `).bind(sinceDate, sinceDate).all(),
         env.DB.prepare(`
           SELECT bot_name, bot_family, COUNT(*) AS cnt
           FROM bot_hits WHERE day >= ?
@@ -532,18 +621,18 @@ export default {
             COUNT(CASE WHEN event_type='pageview' AND channel IN ('web_ai_agent','dark_agent_deeplink') AND is_webdriver=0 THEN 1 END) AS ai_views,
             COUNT(CASE WHEN event_type='deeplink_hydrated' THEN 1 END) AS deeplinks,
             COUNT(CASE WHEN event_type IN ('copy_markdown','copy_deeplink') THEN 1 END) AS copies
-          FROM client_events WHERE day >= ?
+          FROM client_events WHERE day >= ? ${cleanIpClause}
           GROUP BY slug, lang ORDER BY ai_views DESC, views DESC LIMIT 25
-        `).bind(sinceDate).all(),
+        `).bind(sinceDate, sinceDate).all(),
         env.DB.prepare(`
           SELECT param_keys, COUNT(*) AS cnt
-          FROM client_events WHERE day >= ? AND event_type='deeplink_hydrated' AND param_keys != ''
+          FROM client_events WHERE day >= ? AND event_type='deeplink_hydrated' AND param_keys != '' ${cleanIpClause}
           GROUP BY param_keys ORDER BY cnt DESC LIMIT 12
-        `).bind(sinceDate).all(),
+        `).bind(sinceDate, sinceDate).all(),
         env.DB.prepare(`
           SELECT ts, event_type, slug, lang, channel, source_name, param_count, has_compare, country
-          FROM client_events ORDER BY id DESC LIMIT 25
-        `).all(),
+          FROM client_events WHERE day >= ? ${cleanIpClause} ORDER BY id DESC LIMIT 25
+        `).bind(sinceDate, sinceDate).all(),
         env.DB.prepare(`
           SELECT ts, bot_name, bot_family, path, surface_type, country
           FROM bot_hits ORDER BY id DESC LIMIT 25
@@ -553,6 +642,7 @@ export default {
       const totalBotCrawls = (dailyBots.results || []).reduce((acc, r) => acc + (Number(r.bot_crawls) || 0), 0);
       return Response.json({
         ok: true,
+        filterVersion: 'v2-burst-guard',
         generatedAt: new Date().toISOString(),
         windowDays: days,
         sinceDate,

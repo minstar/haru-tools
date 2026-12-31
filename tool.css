@@ -36,7 +36,8 @@ h1,h2,h3{line-height:1.33;letter-spacing:-.053em;text-wrap:balance}h1{font-size:
 .agent-spec code{font-family:var(--mono);font-size:.81rem;background:color-mix(in srgb,var(--ink) 7%,white);padding:2px 6px;border-radius:5px;word-break:break-all}
 .agent-spec ul{margin:8px 0 0;padding-left:18px;color:var(--muted);line-height:1.7}
 ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
-.ad-unit{margin:0;padding:0;border:0;background:transparent;min-height:0;contain:layout style}
+.ad-unit{display:block;width:100%;min-width:0;margin:0;padding:0;border:0;background:transparent;min-height:0;overflow:hidden}
+.ad-unit ins.adsbygoogle{display:block;width:100%}
 .ad-unit.wrap{width:var(--width);margin-inline:auto}
 .ad-unit .ad-label{display:none;font:600 .69rem var(--mono);letter-spacing:.08em;color:var(--muted);margin-bottom:8px;text-transform:uppercase}
 .ad-unit.is-filled,.ad-unit:has(ins[data-ad-status="filled"]),.ad-unit.compact{margin-block:22px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}

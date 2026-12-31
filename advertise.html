@@ -240,7 +240,8 @@
       document.getElementById('mTotalTools').textContent=String(ko+en);
       document.getElementById('mToolsSub').textContent=ko+' KO + '+en+' EN · 7 Playbooks';
     }
-    const pv=Math.max(Number(snap?.kpis?.total_human_pageviews)||0, abPv);
+    const isCleanSnap=snap && snap.schema_version==='1.2';
+    const pv=isCleanSnap?Math.max(Number(snap?.kpis?.total_human_pageviews)||0, abPv):abPv;
     const bots=Math.max(Number(snap?.kpis?.total_bot_crawls)||0, Math.max(abBot,abHead));
     document.getElementById('mLiveHits').textContent=(pv+bots).toLocaleString();
     document.getElementById('mLiveSub').textContent='Web '+pv.toLocaleString()+' · Crawlers '+bots.toLocaleString();

@@ -18,7 +18,7 @@ param(
   [AllowEmptyString()][string]$HubPreFaqSlot = "",
   [AllowEmptyString()][string]$EthicalAdsPublisher = "",
   [AllowEmptyString()][string]$KakaoAdFitUnit = "",
-  [bool]$SponsorFallback = $true,
+  [bool]$SponsorFallback = $false,
   [AllowEmptyString()][string]$GaMeasurementId = "",
   [AllowEmptyString()][string]$StatsEndpoint = "",
   [AllowEmptyString()][string]$CounterNamespace = "",
@@ -40,7 +40,7 @@ foreach ($prop in @(
   @('adsenseAutoAds', $true),
   @('ethicalAdsPublisher', ''),
   @('kakaoAdFitUnit', ''),
-  @('sponsorFallback', $true),
+  @('sponsorFallback', $false),
   @('partnerCampaigns', ([PSCustomObject]@{})),
   @('googleVerifyCode', ''),
   @('naverVerifyCode', '')
