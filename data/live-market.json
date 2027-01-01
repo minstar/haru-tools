@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "verifiedDate": "2026-12-31",
+  "verifiedDate": "2027-01-01",
   "pipeline": "zero-cloudflare-github-actions-daily",
   "publicApiConnected": {
     "applyHomeDataGoKr": false,
@@ -10,11 +10,11 @@
   },
   "fx": {
     "source": "open.er-api.com",
-    "updatedAt": "2026-12-31T01:54:10Z",
-    "usd_krw": 1333.88,
-    "jpy100_krw": 821.05,
-    "eur_krw": 1414.35,
-    "cny_krw": 199.82
+    "updatedAt": "2027-01-01T02:05:10Z",
+    "usd_krw": 1329.67,
+    "jpy100_krw": 817.06,
+    "eur_krw": 1405.74,
+    "cny_krw": 199.16
   },
   "koreaFinanceRates": {
     "updatedAt": "2026-12-29",
@@ -51,9 +51,9 @@
     {
       "id": "claude-3-5-haiku-20241022",
       "name": "Claude Haiku 3.5",
-      "input_usd_per_1m": 0.8,
-      "output_usd_per_1m": 4.0,
-      "cache_read_usd_per_1m": 0.08
+      "input_usd_per_1m": 1.0,
+      "output_usd_per_1m": 5.0,
+      "cache_read_usd_per_1m": 0.1
     },
     {
       "id": "gemini/gemini-2.5-pro",
