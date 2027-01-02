@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "verifiedDate": "2027-01-01",
+  "verifiedDate": "2027-01-02",
   "pipeline": "zero-cloudflare-github-actions-daily",
   "publicApiConnected": {
     "applyHomeDataGoKr": false,
@@ -10,11 +10,11 @@
   },
   "fx": {
     "source": "open.er-api.com",
-    "updatedAt": "2027-01-01T02:05:10Z",
-    "usd_krw": 1329.67,
-    "jpy100_krw": 817.06,
-    "eur_krw": 1405.74,
-    "cny_krw": 199.16
+    "updatedAt": "2027-01-02T02:10:59Z",
+    "usd_krw": 1329.78,
+    "jpy100_krw": 816.77,
+    "eur_krw": 1404.44,
+    "cny_krw": 199.08
   },
   "koreaFinanceRates": {
     "updatedAt": "2026-12-29",
